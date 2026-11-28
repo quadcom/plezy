@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -15,7 +17,7 @@ import 'season_detail_screen.dart';
 /// The show screen's seasons as a row of posters, in place of the season tabs
 /// and episode list when season pages are on. Opening one goes to its
 /// [SeasonDetailScreen]. Fork-only (local/plans/season-rail-layout.md).
-class SeasonPosterRow extends StatelessWidget {
+class SeasonPosterRow extends StatefulWidget {
   const SeasonPosterRow({
     super.key,
     required this.seasons,
@@ -25,6 +27,7 @@ class SeasonPosterRow extends StatelessWidget {
     this.onNavigateDown,
     this.onRefresh,
     this.onListRefresh,
+    this.trailingInset = 0,
   });
 
   final List<MediaItem> seasons;
@@ -38,29 +41,84 @@ class SeasonPosterRow extends StatelessWidget {
   final void Function(MediaItem source)? onRefresh;
   final VoidCallback? onListRefresh;
 
+  /// Width on the right that the item page's poster cover lies over
+  /// (local/plans/cast-row-cutoff.md); a highlighted season is kept left of it.
+  final double trailingInset;
+
+  static const double _gap = 16;
+
+  @override
+  State<SeasonPosterRow> createState() => _SeasonPosterRowState();
+}
+
+class _SeasonPosterRowState extends State<SeasonPosterRow> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls just enough to show season [index] whole, left of any cover.
+  void _reveal(int index, double width) {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final visible = (position.viewportDimension - widget.trailingInset).clamp(width, double.infinity);
+    final left = index * (width + SeasonPosterRow._gap);
+    final right = left + width;
+    final offset = position.pixels;
+    double? target;
+    if (right + 8 > offset + visible) {
+      target = right + 8 - visible;
+    } else if (left - 8 < offset) {
+      target = left - 8;
+    }
+    if (target == null) return;
+    unawaited(
+      position.animateTo(
+        target.clamp(position.minScrollExtent, position.maxScrollExtent),
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOut,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final seasons = widget.seasons;
+    final focusNodes = widget.focusNodes;
     final width = MediaQuery.sizeOf(context).width >= 700 ? 150.0 : 110.0;
     return SizedBox(
       height: width * 3 / 2 + 52,
       child: ListView.separated(
+        controller: _scrollController,
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
+        // Room at the end so the last seasons can come out from under a cover.
+        padding: EdgeInsets.only(right: widget.trailingInset),
         itemCount: seasons.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 16),
-        itemBuilder: (context, i) => _SeasonTile(
-          season: seasons[i],
-          client: client,
-          width: width,
-          focusNode: i < focusNodes.length ? focusNodes[i] : null,
-          onOpen: () => onOpen(i),
-          onNavigateLeft: i > 0 && i - 1 < focusNodes.length ? () => focusNodes[i - 1].requestFocus() : null,
-          onNavigateRight: i + 1 < seasons.length && i + 1 < focusNodes.length
-              ? () => focusNodes[i + 1].requestFocus()
-              : null,
-          onNavigateDown: onNavigateDown,
-          onRefresh: onRefresh,
-          onListRefresh: onListRefresh,
+        separatorBuilder: (_, _) => const SizedBox(width: SeasonPosterRow._gap),
+        itemBuilder: (context, i) => Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onFocusChange: (focused) {
+            if (focused) _reveal(i, width);
+          },
+          child: _SeasonTile(
+            season: seasons[i],
+            client: widget.client,
+            width: width,
+            focusNode: i < focusNodes.length ? focusNodes[i] : null,
+            onOpen: () => widget.onOpen(i),
+            onNavigateLeft: i > 0 && i - 1 < focusNodes.length ? () => focusNodes[i - 1].requestFocus() : null,
+            onNavigateRight: i + 1 < seasons.length && i + 1 < focusNodes.length
+                ? () => focusNodes[i + 1].requestFocus()
+                : null,
+            onNavigateDown: widget.onNavigateDown,
+            onRefresh: widget.onRefresh,
+            onListRefresh: widget.onListRefresh,
+          ),
         ),
       ),
     );

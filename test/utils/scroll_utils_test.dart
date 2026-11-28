@@ -440,6 +440,35 @@ void main() {
       controller.dispose();
     });
 
+    testWidgets('trailingInset centres the item in the part of the row left uncovered', (tester) async {
+      final controller = ScrollController();
+      const itemExtent = 100.0;
+      const leadingPadding = 12.0;
+      const inset = 300.0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ListView(
+            scrollDirection: Axis.horizontal,
+            controller: controller,
+            children: List.generate(20, (i) => SizedBox(width: itemExtent, height: 100, child: Text('$i'))),
+          ),
+        ),
+      );
+
+      final viewport = controller.position.viewportDimension;
+      const index = 10;
+      scrollListToIndex(controller, index, itemExtent: itemExtent, trailingInset: inset, animate: false);
+      await tester.pump();
+
+      final expected = (leadingPadding + index * itemExtent + itemExtent / 2 - (viewport - inset) / 2).clamp(
+        0.0,
+        controller.position.maxScrollExtent,
+      );
+      expect(controller.offset, expected);
+      controller.dispose();
+    });
+
     testWidgets('clamps to 0 when target would be negative', (tester) async {
       final controller = ScrollController();
       const itemExtent = 100.0;

@@ -215,13 +215,16 @@ void scrollListToIndex(
   int index, {
   required double itemExtent,
   double leadingPadding = 12.0,
+  double trailingInset = 0,
   bool animate = true,
   Duration duration = const Duration(milliseconds: 150),
   Curve curve = Curves.easeOut,
 }) {
   if (controller.positions.length != 1 || itemExtent <= 0) return;
 
-  final viewport = controller.position.viewportDimension;
+  // [trailingInset]: width on the right that something lies over, so the item
+  // is centred in what is left of the row.
+  final viewport = (controller.position.viewportDimension - trailingInset).clamp(itemExtent, double.infinity);
   final maxExtent = controller.position.maxScrollExtent;
   if (!viewport.isFinite || !maxExtent.isFinite) return;
   final targetCenter = leadingPadding + (index * itemExtent) + (itemExtent / 2);

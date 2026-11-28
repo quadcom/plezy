@@ -432,10 +432,11 @@ void main() {
       expect(find.text('Go to show'), findsOneWidget);
     });
 
-    testWidgets('not for a show with one season', (tester) async {
+    testWidgets('also for a show with one season, which has its own show page now', (tester) async {
+      // local/plans/one-season-show-page.md
       await pump(tester, const SeasonDetailScreen(metadata: _show), seasonList: [_season(1)]);
       expect(find.text('Season 1'), findsOneWidget);
-      expect(find.text('Go to show'), findsNothing);
+      expect(find.text('Go to show'), findsOneWidget);
     });
 
     testWidgets('not for a show laid out in one row', (tester) async {
@@ -524,5 +525,35 @@ void main() {
     expect(find.text('Season 2'), findsOneWidget);
     expect(find.text('Season 9'), findsOneWidget);
     expect(find.text('The Expanse'), findsNothing);
+  });
+
+  testWidgets('a highlighted season is scrolled clear of the poster cover', (tester) async {
+    // local/plans/cast-row-cutoff.md: the last seasons can come out from under the cover.
+    final nodes = [for (var i = 0; i < 8; i++) FocusNode(debugLabel: 'season_$i')];
+    addTearDown(() {
+      for (final n in nodes) {
+        n.dispose();
+      }
+    });
+    await pump(
+      tester,
+      Scaffold(
+        body: SeasonPosterRow(
+          seasons: [for (var i = 1; i <= 8; i++) _season(i)],
+          client: null,
+          focusNodes: nodes,
+          onOpen: (_) {},
+          trailingInset: 1400,
+        ),
+      ),
+    );
+    // The window is 1920 wide (pump); the cover leaves 520. Season 4 sits at
+    // 3 * 166 = 498..648, partly under it.
+    nodes[3].requestFocus();
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final tile = tester.getRect(find.text('Season 4'));
+    expect(tile.right, lessThanOrEqualTo(1920 - 1400));
   });
 }

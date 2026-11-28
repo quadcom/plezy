@@ -48,6 +48,11 @@ class CastMemberStrip extends StatefulWidget {
   /// Names and roles at this many times their usual size.
   final double textScale;
 
+  /// Width on the right that something lies over (the item page's poster
+  /// cover, local/plans/cast-row-cutoff.md); the highlighted card is kept
+  /// left of it.
+  final double trailingInset;
+
   const CastMemberStrip({
     super.key,
     required this.members,
@@ -59,6 +64,7 @@ class CastMemberStrip extends StatefulWidget {
     this.circular = false,
     this.cardWidth,
     this.textScale = 1,
+    this.trailingInset = 0,
   });
 
   static const double _circularScale = 0.75;
@@ -135,6 +141,7 @@ class CastMemberStripState extends State<CastMemberStrip> {
       _focusedIndex,
       itemExtent: CastMemberStrip._itemExtentForCardWidth(_cardWidth()),
       leadingPadding: 0,
+      trailingInset: widget.trailingInset,
     );
   }
 
@@ -250,7 +257,8 @@ class CastMemberStripState extends State<CastMemberStrip> {
             controller: scrollController,
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
-            padding: const EdgeInsets.symmetric(vertical: 5),
+            // Room at the end so the last cards can come out from under a cover.
+            padding: EdgeInsets.only(top: 5, bottom: 5, right: widget.trailingInset),
             itemCount: widget.members.length,
             itemBuilder: (context, index) {
               final member = widget.members[index];

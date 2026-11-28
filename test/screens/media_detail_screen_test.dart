@@ -28,6 +28,8 @@ import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/providers/watch_state_store.dart';
 import 'package:plezy/screens/media_detail/big_screen_layout.dart';
 import 'package:plezy/screens/media_detail_screen.dart';
+import 'package:plezy/screens/season/season_detail_screen.dart';
+import 'package:plezy/screens/season/season_poster_row.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
 import 'package:plezy/services/plex_mappers.dart';
@@ -1807,6 +1809,19 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         expect(FocusManager.instance.primaryFocus?.debugLabel, 'overview');
       });
+    });
+
+    testWidgets('with season pages on, a one-season show keeps its own show page', (tester) async {
+      // local/plans/one-season-show-page.md: it used to jump straight to its
+      // season page, leaving that page no show to go back to.
+      resetSharedPreferencesForTest(initialAsync: {'fork_season_pages': true});
+      SettingsService.resetForTesting();
+      final show = buildShow(summary: 'A show about a family.');
+      await pumpPhoneDetail(tester, singleSeasonClient(show), show);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(SeasonDetailScreen), findsNothing);
+      expect(find.byType(MediaDetailScreen), findsOneWidget);
+      expect(find.byType(SeasonPosterRow), findsOneWidget);
     });
 
     testWidgets('phone hero title fallback uses the light theme foreground', (tester) async {

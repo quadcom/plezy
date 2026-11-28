@@ -27,6 +27,7 @@ import '../focus/key_event_utils.dart';
 import '../focus/input_mode_tracker.dart';
 import '../widgets/cast_member_strip.dart';
 import 'media_detail/big_screen_layout.dart';
+import 'media_detail/poster_cover.dart';
 import '../utils/obfuscation_utils.dart';
 import '../widgets/focus_builders.dart';
 import '../media/library_query.dart';
@@ -515,6 +516,15 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
   final _castStripKey = GlobalKey<CastMemberStripState>();
   final _castSectionKey = GlobalKey();
+
+  /// The big poster's box, so rows know whether it really hangs over them
+  /// (local/plans/cast-row-cutoff.md).
+  final _bigPosterKey = GlobalKey(debugLabel: 'big_poster');
+
+  /// How much of the cast row / seasons row the poster cover hides on the
+  /// right; 0 when the poster ends above the row.
+  double _castCoverInset = 0;
+  double _seasonRowCoverInset = 0;
   final _seasonsSectionKey = GlobalKey();
 
   // Focus target for the trailing info rows (studio / contentRating)
@@ -1899,24 +1909,28 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         shouldShowEpisodesDirectly = seasonsWithServerId.length <= 1;
       }
 
-      // Fork: with season pages on, a show the server flattens (one season, or
-      // Plex's "hide seasons") goes straight to its episodes.
+      // Fork: with season pages on, a one-season show keeps its own show page
+      // with a Seasons row of one, like any other show, so its season page has
+      // a show to go back to (local/plans/one-season-show-page.md). A show
+      // Plex lays out as one row ("hide seasons") goes straight to its episodes.
       if (shouldShowEpisodesDirectly && seasonsWithServerId.isNotEmpty && !widget.isOffline && seasonPagesEnabled()) {
-        final single = seasonsWithServerId.length == 1;
-        if (!mounted) return;
-        unawaited(
-          Navigator.of(context).pushReplacement(
-            detailPageRoute(
-              SeasonDetailScreen(
-                metadata: _fullMetadata ?? _metadata,
-                initialSeasonId: single ? seasonsWithServerId.first.id : null,
-                initialEpisodeId: widget.initialEpisodeId,
-                wholeShow: !single,
+        if (seasonsWithServerId.length == 1) {
+          shouldShowEpisodesDirectly = false;
+        } else {
+          if (!mounted) return;
+          unawaited(
+            Navigator.of(context).pushReplacement(
+              detailPageRoute(
+                SeasonDetailScreen(
+                  metadata: _fullMetadata ?? _metadata,
+                  initialEpisodeId: widget.initialEpisodeId,
+                  wholeShow: true,
+                ),
               ),
             ),
-          ),
-        );
-        return;
+          );
+          return;
+        }
       }
 
       _updateSeasonTabFocusNodes(seasonsWithServerId.length);
@@ -3848,17 +3862,21 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                       style: sectionTitleStyle,
                                     ),
                                     const SizedBox(height: 12),
-                                    SeasonPosterRow(
-                                      seasons: _seasons,
-                                      client: _getMediaClientForMetadata(context),
-                                      focusNodes: _seasonTabFocusNodes,
-                                      onOpen: (index) => unawaited(_openSeasonPage(index)),
-                                      onNavigateDown: _focusBelowSeasonPosters,
-                                      onRefresh: (source) {
-                                        _watchStateChanged = true;
-                                        unawaited(_refreshItemInPlace(source));
-                                      },
-                                      onListRefresh: () => unawaited(_loadSeasons()),
+                                    _withSeasonRowCover(
+                                      big,
+                                      SeasonPosterRow(
+                                        trailingInset: _seasonRowCoverInset,
+                                        seasons: _seasons,
+                                        client: _getMediaClientForMetadata(context),
+                                        focusNodes: _seasonTabFocusNodes,
+                                        onOpen: (index) => unawaited(_openSeasonPage(index)),
+                                        onNavigateDown: _focusBelowSeasonPosters,
+                                        onRefresh: (source) {
+                                          _watchStateChanged = true;
+                                          unawaited(_refreshItemInPlace(source));
+                                        },
+                                        onListRefresh: () => unawaited(_loadSeasons()),
+                                      ),
                                     ),
                                   ] else ...[
                                     Text(
@@ -5220,6 +5238,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           child: DetailEntrance(
             offset: const Offset(40, 0),
             child: RepaintBoundary(
+              key: _bigPosterKey,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: radius,
@@ -5410,35 +5429,42 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       onMemberTap: (index) => _navigateToActorMedia(roles[index]),
       cardWidth: big?.castCardWidth,
       textScale: big?.castTextScale ?? 1,
+      trailingInset: _castCoverInset,
     );
     if (big == null || widget.isOffline) return strip;
-    // The row slides under the poster on the right: fade it into the page
-    // colour before the poster's edge, solid from there to the window edge.
-    final background = Theme.of(context).scaffoldBackgroundColor;
-    // The page body starts at the title's edge (local/plans/detail-left-edge.md).
-    final contentLeft = big.titleLeft + MediaQuery.paddingOf(context).left;
-    final fadeLeft = big.posterLeft - contentLeft - big.castFade;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        strip,
-        Positioned(
-          top: 0,
-          bottom: 0,
-          left: fadeLeft,
-          right: -16,
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [background.withValues(alpha: 0), background],
-                  stops: [0, (big.castFade / (big.size.width - contentLeft - fadeLeft)).clamp(0.0, 1.0)],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+    return _withPosterCover(
+      big,
+      strip,
+      onInset: (inset) {
+        if (mounted && inset != _castCoverInset) setState(() => _castCoverInset = inset);
+      },
+    );
+  }
+
+  /// The show page's Seasons row under the poster cover (big screens only).
+  Widget _withSeasonRowCover(DetailBigScreenLayout? big, Widget row) {
+    if (big == null || widget.isOffline) return row;
+    return _withPosterCover(
+      big,
+      row,
+      onInset: (inset) {
+        if (mounted && inset != _seasonRowCoverInset) setState(() => _seasonRowCoverInset = inset);
+      },
+    );
+  }
+
+  /// Where the poster hangs over a row, the row fades into the page colour
+  /// before the poster's edge (local/plans/cast-row-cutoff.md); elsewhere it
+  /// runs to the window edge.
+  Widget _withPosterCover(DetailBigScreenLayout big, Widget row, {required ValueChanged<double> onInset}) {
+    return PosterCover(
+      posterKey: _bigPosterKey,
+      posterLeft: big.posterLeft,
+      windowRight: big.size.width,
+      fadeWidth: big.castFade,
+      color: Theme.of(context).scaffoldBackgroundColor,
+      onTrailingInsetChanged: onInset,
+      child: row,
     );
   }
 

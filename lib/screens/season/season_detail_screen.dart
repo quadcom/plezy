@@ -103,9 +103,6 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
   MediaItem? _onDeck;
   MediaItem? _trailer;
 
-  /// How many seasons the show has, when known.
-  int? _seasonCount;
-
   /// [_trailer] is the show's, played because the season has none of its own.
   bool _trailerIsShows = false;
 
@@ -235,10 +232,8 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
         extras = fetchedExtras;
       }
 
-      int? seasonCount;
       if (season == null && !widget.wholeShow && show != null) {
         final seasons = [for (final s in await fetchShowSeasons(client, show.id)) _stamp(s)];
-        seasonCount = seasons.length;
         if (seasons.isNotEmpty) {
           season =
               seasons[preferredSeasonIndex(
@@ -304,7 +299,6 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
         _onDeck = onDeck;
         _trailer = trailer;
         _trailerIsShows = picked?.isShowTrailer ?? false;
-        _seasonCount = seasonCount ?? show?.childCount;
         _extras = rowExtras;
         _selected = _firstLoad
             ? _initialSelection(episodes, onDeck)
@@ -778,9 +772,9 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
   }
 
   /// "Go to show" needs a show page above this one: not for a show laid out
-  /// as one rail, nor a show with a single season, whose show page opens
-  /// straight on this season page (local/plans/season-page-show-link.md).
-  bool get _showsGoToShow => _show != null && !widget.wholeShow && (_seasonCount ?? 2) > 1;
+  /// as one rail (local/plans/season-page-show-link.md). One-season shows have
+  /// their own show page too (local/plans/one-season-show-page.md).
+  bool get _showsGoToShow => _show != null && !widget.wholeShow;
 
   /// The show's own page, with its seasons row: back to it when it is the
   /// page below, else opened fresh.
