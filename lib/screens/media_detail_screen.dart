@@ -3050,9 +3050,13 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   }
 
   /// Fork: UP from the Season trailers row: the episodes or season tabs
-  /// above, as cast did before the row existed.
+  /// above, as cast did before the row existed. With season pages the show
+  /// page draws season posters and no episode list (the on-deck season's
+  /// episodes are still loaded for Play), so UP goes to the posters
+  /// (local/plans/cast-up-from-show-page.md).
   void _focusAboveSeasonTrailers() {
-    if (_episodes.isNotEmpty) {
+    final seasonPosterRow = _metadata.isShow && !_showEpisodesDirectly && _usesSeasonPages && _seasons.isNotEmpty;
+    if (_episodes.isNotEmpty && !seasonPosterRow) {
       final useLastEpisode = _episodes.length > 1;
       if (useLastEpisode) _suppressNextLastEpisodeFocusLoad = true;
       final target = useLastEpisode ? _lastEpisodeFocusNode : _firstEpisodeFocusNode;

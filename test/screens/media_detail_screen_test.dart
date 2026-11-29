@@ -16,6 +16,7 @@ import 'package:plezy/media/library_change_event.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_hub.dart';
 import 'package:plezy/media/media_item.dart';
+import 'package:plezy/media/media_role.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_rating.dart';
 import 'package:plezy/media/media_version.dart';
@@ -30,6 +31,7 @@ import 'package:plezy/screens/media_detail/big_screen_layout.dart';
 import 'package:plezy/screens/media_detail_screen.dart';
 import 'package:plezy/screens/season/season_detail_screen.dart';
 import 'package:plezy/screens/season/season_poster_row.dart';
+import 'package:plezy/widgets/cast_member_strip.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
 import 'package:plezy/services/plex_mappers.dart';
@@ -1822,6 +1824,40 @@ void main() {
       expect(find.byType(SeasonDetailScreen), findsNothing);
       expect(find.byType(MediaDetailScreen), findsOneWidget);
       expect(find.byType(SeasonPosterRow), findsOneWidget);
+    });
+
+    testWidgets('with season pages on, UP from cast goes back to the season posters', (tester) async {
+      // local/plans/cast-up-from-show-page.md: the on-deck season's episodes
+      // load for Play, and UP used to aim at their hidden list and go nowhere.
+      resetSharedPreferencesForTest(initialAsync: {'fork_season_pages': true});
+      SettingsService.resetForTesting();
+      final show = buildShow(summary: 'A show about a family.').copyWith(
+        roles: const [MediaRole(id: 'a1', tag: 'Actor One', role: 'Lead')],
+      );
+      final season1 = buildSeason(show, 1);
+      final season2 = buildSeason(show, 2);
+      final client = _FakeMediaServerClient(
+        show: show,
+        childrenByParent: {
+          show.id: [season1, season2],
+          season1.id: [buildEpisode(show, season1, 1), buildEpisode(show, season1, 2)],
+          season2.id: [buildEpisode(show, season2, 1)],
+        },
+      );
+      await pumpPhoneDetail(tester, client, show, bigTv: true);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+      expect(find.byType(SeasonPosterRow), findsOneWidget);
+      expect(find.byType(CastMemberStrip), findsOneWidget);
+
+      tester.state<CastMemberStripState>(find.byType(CastMemberStrip)).requestFocus();
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'cast_row');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(FocusManager.instance.primaryFocus?.debugLabel, startsWith('season_tab_'));
     });
 
     testWidgets('phone hero title fallback uses the light theme foreground', (tester) async {
