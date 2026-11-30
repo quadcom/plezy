@@ -17,6 +17,7 @@ import '../mixins/event_aware.dart';
 import '../services/settings_service.dart';
 import '../services/data_aggregation_service.dart';
 import '../services/system_shelf_service.dart';
+import '../services/library_events/remote_user_data_events.dart';
 import '../utils/app_logger.dart';
 import '../utils/coalesced_load_coordinator.dart';
 import '../utils/deletion_notifier.dart';
@@ -103,6 +104,8 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     this.libraryEventDebounce = const Duration(seconds: 3),
     this.libraryEventBlockedRetry = const Duration(seconds: 15),
     this.libraryEventCooldown = const Duration(minutes: 2),
+    this.remoteChangeDebounce = const Duration(seconds: 3),
+    RemoteUserDataEvents? remoteUserDataEvents,
     Future<void> Function(String profileId, List<MediaItem>)? syncSystemShelf,
     Future<void> Function(String profileId, List<MediaServerClient> clients)? syncServerSources,
     // A private field cannot be a named initializing formal callers can pass.
@@ -144,6 +147,9 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       onEvent: _onDeletion,
     );
     _libraryEventSubscription = LibraryContentNotifier().stream.listen(_onLibraryContentChanged);
+    _remoteUserDataSubscription = (remoteUserDataEvents ?? RemoteUserDataEvents.instance).changes.listen(
+      _onRemoteUserData,
+    );
   }
 
   final MultiServerProvider _multiServer;
@@ -173,6 +179,12 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
 
   static bool _neverBlocked() => false;
   StreamSubscription<LibraryChangeEvent>? _libraryEventSubscription;
+  StreamSubscription<RemoteUserDataChange>? _remoteUserDataSubscription;
+  Timer? _remoteChangeTimer;
+
+  /// Wait before refetching Continue Watching after another device's change,
+  /// so a burst (start, then a quick stop) costs one call.
+  final Duration remoteChangeDebounce;
   late final RefreshPacer _libraryEventPacer;
 
   /// Authoritative fetches tell the store which items the server re-observed,
@@ -987,6 +999,31 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     }
   }
 
+  /// Another device changed this user's watch state
+  /// (local/plans/watched-on-other-tv.md). Finished items already leave the
+  /// row through their watch event; what the row cannot learn from a patch is
+  /// a film or episode it does not hold yet (started on another TV), or
+  /// anything missed while the socket was down. Those cost one debounced
+  /// Continue Watching call, never a hub pass.
+  void _onRemoteUserData(RemoteUserDataChange change) {
+    if (isDisposed || _onDeckState != DiscoverLoadState.loaded) return;
+    final serverId = change.serverId.value;
+    final needsRefetch =
+        change.resync ||
+        change.entries.any(
+          (e) =>
+              !e.isContainer &&
+              e.positionMs > 0 &&
+              !_onDeck.any((item) => item.serverId == serverId && item.id == e.itemId),
+        );
+    if (!needsRefetch) return;
+    _remoteChangeTimer?.cancel();
+    _remoteChangeTimer = Timer(remoteChangeDebounce, () {
+      _remoteChangeTimer = null;
+      if (!isDisposed) unawaited(refreshContinueWatching());
+    });
+  }
+
   /// Background refresh of Continue Watching only. Concurrent events coalesce
   /// into the active request plus at most one trailing fresh request.
   Future<void> refreshContinueWatching() {
@@ -1333,6 +1370,10 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     _deletionSubscription = null;
     _libraryEventSubscription?.cancel();
     _libraryEventSubscription = null;
+    _remoteUserDataSubscription?.cancel();
+    _remoteUserDataSubscription = null;
+    _remoteChangeTimer?.cancel();
+    _remoteChangeTimer = null;
     _libraryEventPacer.dispose();
     _loadCoordinator.dispose();
     _pendingSystemShelfItems = null;

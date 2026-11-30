@@ -5,6 +5,7 @@ import '../media/ids.dart';
 import 'package:flutter/material.dart';
 
 import '../navigation/profile_navigation_scope.dart';
+import '../services/library_events/remote_user_data_events.dart';
 import '../services/device_performance.dart';
 import '../services/fullscreen_state_manager.dart';
 import 'package:flutter/services.dart';
@@ -392,6 +393,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   bool _isLoadingMetadata = true;
   bool _isDeleted = false;
   StreamSubscription<LibraryChangeEvent>? _libraryContentSubscription;
+  StreamSubscription<RemoteUserDataChange>? _remoteUserDataSubscription;
 
   bool get _canUseDetail => mounted && !_isDeleted;
   List<MediaItem>? _extras;
@@ -670,6 +672,33 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   /// A server push named items this page shows (a file swap keeps the id but
   /// changes versions and streams): refetch just those, quietly, so badges and
   /// the play status redraw without a loader or a scroll reset.
+  /// Another device changed this user's watch state
+  /// (local/plans/watched-on-other-tv.md). Films and episodes arrive as watch
+  /// patches; a show's or season's counts cannot be patched, so this page
+  /// refetches the show or the season posters the server named, and after a
+  /// socket reconnect (changes may have been missed) its own item once.
+  void _onRemoteUserData(RemoteUserDataChange change) {
+    if (!_canUseDetail || widget.isOffline || change.serverId.value != serverBoundServerId) return;
+    if (change.resync) {
+      unawaited(_refreshWatchState());
+      return;
+    }
+    final containers = {
+      for (final entry in change.entries)
+        if (entry.isContainer) entry.itemId,
+    };
+    if (containers.isEmpty) return;
+    if (containers.contains(_metadata.id)) unawaited(_refreshWatchState());
+    final seasons = [
+      for (final season in _seasons)
+        if (containers.contains(season.id)) season,
+    ];
+    if (seasons.isEmpty || seasons.length > _maxUpdatedRowRefreshes) return;
+    for (final season in seasons) {
+      unawaited(_refreshItemInPlace(season));
+    }
+  }
+
   void _refreshUpdatedItems(Set<String> updatedIds) {
     if (updatedIds.isEmpty) return;
     if (updatedIds.contains(_metadata.id)) unawaited(_refreshWatchState());
@@ -971,6 +1000,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _tvDetailInfoFocusNode = FocusNode(debugLabel: 'tv_detail_info');
     _infoRowsFocusNode = FocusNode(debugLabel: 'info_rows');
     _libraryContentSubscription = LibraryContentNotifier().stream.listen(_onLibraryContentChanged);
+    _remoteUserDataSubscription = RemoteUserDataEvents.instance.changes.listen(_onRemoteUserData);
     _loadFullMetadata();
     unawaited(_listenForPlaybackVersionChanges());
     _initWatchlistState();
@@ -1146,6 +1176,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   @override
   void dispose() {
     _libraryContentSubscription?.cancel();
+    _remoteUserDataSubscription?.cancel();
     for (final source in _watchlistListenedSources) {
       source.watchlistChanges.removeListener(_onWatchlistSourceChanged);
     }

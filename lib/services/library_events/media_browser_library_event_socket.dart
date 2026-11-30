@@ -6,6 +6,7 @@ import 'dart:convert';
 import '../../media/media_browser_dialect.dart';
 import 'library_event_socket.dart';
 import 'old_school_guide_events.dart';
+import 'remote_user_data_events.dart';
 
 /// MediaBrowser (Jellyfin/Emby) session socket:
 /// `ws(s)://<server><dialect.webSocketPath>?<dialect token key>=<token>&deviceId=<id>`.
@@ -33,6 +34,9 @@ import 'old_school_guide_events.dart';
 ///   when stored Old School guide entries change (PLAN_PFN_87); it goes to
 ///   [OldSchoolGuideEvents], not the library-change path; so does
 ///   `OldSchoolRemindersChanged` (PLAN_PFN_100).
+/// - `UserDataChanged` carries this user's new watch state for items changed on
+///   any device (`{"UserId", "UserDataList": [UserItemDataDto...]}`); it goes to
+///   [RemoteUserDataEvents] (local/plans/watched-on-other-tv.md).
 class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   MediaBrowserLibraryEventSocket({
     required super.serverId,
@@ -40,13 +44,17 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
     required this.baseUrl,
     required this.accessToken,
     required this.deviceId,
+    String? cacheServerId,
     this.registerCapabilities,
     OldSchoolGuideEvents? oldSchoolGuideEvents,
+    RemoteUserDataEvents? remoteUserDataEvents,
     super.channelFactory,
     super.debounce = const Duration(seconds: 2),
     super.retryBaseDelay,
     super.maxConnectAttempts,
-  }) : _oldSchoolGuideEvents = oldSchoolGuideEvents ?? OldSchoolGuideEvents.instance;
+  }) : cacheServerId = cacheServerId ?? serverId.value,
+       _oldSchoolGuideEvents = oldSchoolGuideEvents ?? OldSchoolGuideEvents.instance,
+       _remoteUserDataEvents = remoteUserDataEvents ?? RemoteUserDataEvents.instance;
 
   final MediaBrowserDialect dialect;
 
@@ -55,11 +63,19 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   final String accessToken;
   final String deviceId;
 
+  /// The client's user-scoped cache id, so watch patches made from
+  /// `UserDataChanged` land under the same user as the client's own.
+  final String cacheServerId;
+
   /// Runs before each connect on dialects that need it (Emby's
   /// `POST /Sessions/Capabilities/Full`).
   final Future<void> Function()? registerCapabilities;
 
   final OldSchoolGuideEvents _oldSchoolGuideEvents;
+  final RemoteUserDataEvents _remoteUserDataEvents;
+
+  /// Set after the first connect, so only a reconnect asks pages to resync.
+  bool _connectedBefore = false;
 
   Timer? _keepAliveTimer;
 
@@ -103,6 +119,13 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
       case 'OldSchoolGuideChanged':
         final change = OldSchoolGuideChange.fromJson(serverId, message['Data']);
         if (change != null) _oldSchoolGuideEvents.notifyChanged(change);
+      case 'UserDataChanged':
+        final entries = RemoteUserData.listFromMessage(message['Data']);
+        if (entries.isNotEmpty) {
+          _remoteUserDataEvents.notify(
+            RemoteUserDataChange(serverId: serverId, cacheServerId: cacheServerId, entries: entries),
+          );
+        }
       case 'OldSchoolRemindersChanged':
         _oldSchoolGuideEvents.notifyRemindersChanged(serverId);
       case 'GeneralCommand':
@@ -113,8 +136,8 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
           if (shown != null) ServerMessages.instance.add(shown);
         }
       default:
-        // KeepAlive acks, RefreshProgress, UserDataChanged (future watch-state
-        // sync seam), session traffic — not library content.
+        // KeepAlive acks, RefreshProgress, session traffic — not library
+        // content.
         break;
     }
   }
@@ -161,9 +184,18 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   void _sendKeepAlive() => sendFrame(jsonEncode(const {'MessageType': 'KeepAlive'}));
 
   /// Notices may have been missed while the socket was down: an open Old
-  /// School guide re-fetches once.
+  /// School guide re-fetches once, and after a reconnect pages showing watch
+  /// state resync once.
   @override
-  void onConnected() => _oldSchoolGuideEvents.notifyConnected(serverId);
+  void onConnected() {
+    _oldSchoolGuideEvents.notifyConnected(serverId);
+    if (_connectedBefore) {
+      _remoteUserDataEvents.notify(
+        RemoteUserDataChange(serverId: serverId, cacheServerId: cacheServerId, resync: true),
+      );
+    }
+    _connectedBefore = true;
+  }
 
   @override
   void onDisconnected() {

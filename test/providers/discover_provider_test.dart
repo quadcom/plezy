@@ -17,6 +17,7 @@ import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/services/data_aggregation_service.dart';
 import 'package:plezy/services/library_events/library_event_service.dart';
+import 'package:plezy/services/library_events/remote_user_data_events.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/deletion_notifier.dart';
@@ -460,6 +461,68 @@ void main() {
     expect(shelfSyncs, hasLength(1));
     expect(shelfSyncs.single.$1, 'profile-a');
     expect(shelfSyncs.single.$2.first.viewOffsetMs, 30000);
+  });
+
+  // local/plans/watched-on-other-tv.md
+  group("another device's watch changes", () {
+    late RemoteUserDataEvents bus;
+    late DiscoverProvider scoped;
+
+    setUp(() async {
+      bus = RemoteUserDataEvents();
+      scoped = DiscoverProvider(
+        multiServer,
+        hiddenLibraries,
+        libraries,
+        profileId: 'profile-a',
+        isProfileBinding: () => isBinding,
+        remoteChangeDebounce: const Duration(milliseconds: 20),
+        remoteUserDataEvents: bus,
+      );
+      aggregation.onDeckResult = () => [_item('in-row')];
+      aggregation.hubsResult = () => [_hub('hub-1')];
+      await scoped.load();
+      await pumpEventQueue();
+    });
+
+    tearDown(() => scoped.dispose());
+
+    RemoteUserDataChange change(List<RemoteUserData> entries, {bool resync = false}) => RemoteUserDataChange(
+      serverId: ServerId('server_1'),
+      cacheServerId: 'server_1',
+      entries: entries,
+      resync: resync,
+    );
+
+    RemoteUserData entry(String id, {int positionMs = 0, bool container = false}) =>
+        RemoteUserData(itemId: id, played: false, positionMs: positionMs, isContainer: container);
+
+    test('a film started elsewhere refetches Continue Watching once, never the hubs', () async {
+      final onDeckBefore = aggregation.onDeckCalls;
+      final hubsBefore = aggregation.hubCalls;
+      bus.notify(change([entry('new-film', positionMs: 60000)]));
+      bus.notify(change([entry('new-film', positionMs: 120000)]));
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await pumpEventQueue();
+      expect(aggregation.onDeckCalls, onDeckBefore + 1);
+      expect(aggregation.hubCalls, hubsBefore);
+    });
+
+    test('a change to an item the row holds, or to a season, costs no call', () async {
+      final onDeckBefore = aggregation.onDeckCalls;
+      bus.notify(change([entry('in-row', positionMs: 60000), entry('season', positionMs: 1, container: true)]));
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await pumpEventQueue();
+      expect(aggregation.onDeckCalls, onDeckBefore);
+    });
+
+    test('a socket reconnect refetches Continue Watching once', () async {
+      final onDeckBefore = aggregation.onDeckCalls;
+      bus.notify(change(const [], resync: true));
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await pumpEventQueue();
+      expect(aggregation.onDeckCalls, onDeckBefore + 1);
+    });
   });
 
   test('watched-threshold progress refreshes continue watching only', () async {

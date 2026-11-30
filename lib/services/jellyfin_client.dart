@@ -505,6 +505,7 @@ class JellyfinClient
       baseUrl: () => _http.baseUrl,
       accessToken: connection.accessToken,
       deviceId: connection.deviceId,
+      cacheServerId: scopedServerId,
       // Emby needs it for library events; on every server it also says this
       // session shows server messages (local/plans/new-copy-toast.md).
       registerCapabilities: _registerSessionCapabilitiesForEvents,

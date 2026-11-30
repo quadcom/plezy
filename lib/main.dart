@@ -66,6 +66,7 @@ import 'providers/shader_provider.dart';
 import 'utils/snackbar_helper.dart';
 import 'services/multi_server_manager.dart';
 import 'services/library_events/library_event_service.dart';
+import 'services/remote_user_data_applier.dart';
 import 'services/offline_watch_sync_service.dart';
 import 'services/data_aggregation_service.dart';
 import 'services/credential_vault.dart';
@@ -1333,6 +1334,9 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
 
     PlexApiCache.initialize(_appDatabase);
     JellyfinApiCache.initialize(_appDatabase);
+    // Another device's watch changes reach open pages live
+    // (local/plans/watched-on-other-tv.md).
+    RemoteUserDataApplier.start(isPlayingHere: (globalKey) => VideoPlayerScreenState.activeGlobalKey == globalKey);
 
     _downloadManager = DownloadManagerService(
       database: _appDatabase,

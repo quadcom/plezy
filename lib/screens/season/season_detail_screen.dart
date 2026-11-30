@@ -16,12 +16,14 @@ import '../../media/media_item_types.dart';
 import '../../media/media_server_client.dart';
 import '../../media/media_trailer.dart';
 import '../../services/device_performance.dart';
+import '../../services/library_events/remote_user_data_events.dart';
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/formatters.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/provider_extensions.dart';
 import '../../utils/video_player_navigation.dart';
+import '../video_player_screen.dart';
 import '../../widgets/app_bar_back_button.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/cycling_media_backdrop.dart';
@@ -135,10 +137,36 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_load());
     });
+    _remoteUserDataSubscription = RemoteUserDataEvents.instance.changes.listen(_onRemoteUserData);
+  }
+
+  StreamSubscription<RemoteUserDataChange>? _remoteUserDataSubscription;
+  Timer? _remoteReloadTimer;
+
+  /// Another device changed this user's watch state
+  /// (local/plans/watched-on-other-tv.md). Episode cards take the change as a
+  /// watch patch on their own; the season's counts and which episode Play
+  /// resumes cannot be patched, so the page reloads once when the server names
+  /// this season (it sends the season with every episode change), or after a
+  /// socket reconnect. Not while this device is playing: returning from the
+  /// player reloads anyway.
+  void _onRemoteUserData(RemoteUserDataChange change) {
+    if (!mounted || _loading || widget.metadata.serverId != change.serverId.value) return;
+    final seasonId = _season?.id;
+    final named = seasonId != null && change.entries.any((e) => e.isContainer && e.itemId == seasonId);
+    if (!named && !change.resync) return;
+    if (VideoPlayerScreenState.activeGlobalKey != null) return;
+    _remoteReloadTimer?.cancel();
+    _remoteReloadTimer = Timer(const Duration(seconds: 1), () {
+      _remoteReloadTimer = null;
+      if (mounted && VideoPlayerScreenState.activeGlobalKey == null) unawaited(_load());
+    });
   }
 
   @override
   void dispose() {
+    _remoteUserDataSubscription?.cancel();
+    _remoteReloadTimer?.cancel();
     _railController.dispose();
     _primaryFocus.dispose();
     for (final node in _episodeFocus) {

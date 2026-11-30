@@ -11,6 +11,7 @@ import 'package:plezy/services/library_events/library_event_socket.dart';
 import 'package:plezy/services/library_events/media_browser_library_event_socket.dart';
 import 'package:plezy/services/library_events/old_school_guide_events.dart';
 import 'package:plezy/services/library_events/plex_library_event_socket.dart';
+import 'package:plezy/services/library_events/remote_user_data_events.dart';
 
 /// Ephemeral loopback websocket server standing in for a media server's
 /// notification endpoint. Real protocol boundary, torn down unconditionally.
@@ -146,6 +147,7 @@ void main() {
     MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
     Future<void> Function()? registerCapabilities,
     OldSchoolGuideEvents? oldSchoolGuideEvents,
+    RemoteUserDataEvents? remoteUserDataEvents,
   }) => track(
     MediaBrowserLibraryEventSocket(
       serverId: ServerId('mb_1'),
@@ -154,7 +156,9 @@ void main() {
       accessToken: 'access-1',
       deviceId: 'device-1',
       registerCapabilities: registerCapabilities,
+      cacheServerId: 'mb_1/user-1',
       oldSchoolGuideEvents: oldSchoolGuideEvents ?? OldSchoolGuideEvents(),
+      remoteUserDataEvents: remoteUserDataEvents ?? RemoteUserDataEvents(),
       debounce: const Duration(milliseconds: 100),
       retryBaseDelay: const Duration(milliseconds: 50),
     ),
@@ -476,6 +480,67 @@ void main() {
       expect(changes.single.to, DateTime.utc(2026, 10, 24, 22));
       // Not a library change.
       expect(libraryEvents, isEmpty);
+    });
+
+    // local/plans/watched-on-other-tv.md: another device's watch changes.
+    test('passes UserDataChanged to the remote user data bus, not the library path', () async {
+      final server = await startServer();
+      final bus = RemoteUserDataEvents();
+      final changes = <RemoteUserDataChange>[];
+      bus.changes.listen(changes.add);
+      final channel = mediaBrowserSocket(server, remoteUserDataEvents: bus);
+      final libraryEvents = <LibraryChangeEvent>[];
+      channel.events.listen(libraryEvents.add);
+      channel.start();
+      final socket = await server.nextConnection();
+
+      server.send(socket, {
+        'MessageType': 'UserDataChanged',
+        'Data': {
+          'UserId': 'user-1',
+          'UserDataList': [
+            // A film finished: played, resume cleared.
+            {'ItemId': 'film', 'Played': true, 'PlaybackPositionTicks': 0, 'PlayCount': 4},
+            // An episode stopped part way: 21 minutes in.
+            {'ItemId': 'episode', 'Played': false, 'PlaybackPositionTicks': 12600000000},
+            // Its season comes along; only containers carry UnplayedItemCount.
+            {'ItemId': 'season', 'Played': false, 'PlaybackPositionTicks': 0, 'UnplayedItemCount': 3},
+            {'Played': true},
+          ],
+        },
+      });
+      await _waitFor(() => changes.isNotEmpty);
+      final change = changes.single;
+      expect(change.serverId, 'mb_1');
+      expect(change.cacheServerId, 'mb_1/user-1');
+      expect(change.resync, isFalse);
+      expect([for (final e in change.entries) e.itemId], ['film', 'episode', 'season']);
+      expect(change.entries[0].played, isTrue);
+      expect(change.entries[0].positionMs, 0);
+      expect(change.entries[0].isContainer, isFalse);
+      expect(change.entries[1].played, isFalse);
+      expect(change.entries[1].positionMs, 21 * 60 * 1000);
+      expect(change.entries[2].isContainer, isTrue);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(libraryEvents, isEmpty);
+    });
+
+    test('a reconnect, not the first connect, asks pages to resync watch state', () async {
+      final server = await startServer();
+      final bus = RemoteUserDataEvents();
+      final changes = <RemoteUserDataChange>[];
+      bus.changes.listen(changes.add);
+      final channel = mediaBrowserSocket(server, remoteUserDataEvents: bus);
+      channel.start();
+      final first = await server.nextConnection();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(changes, isEmpty);
+
+      await first.close();
+      await _waitFor(() => server.sockets.length >= 2);
+      await _waitFor(() => changes.isNotEmpty);
+      expect(changes.single.resync, isTrue);
+      expect(changes.single.entries, isEmpty);
     });
 
     // local/plans/old-school-future-details.md, PlezyFin PLAN_PFN_100.

@@ -34,6 +34,10 @@ import '../video_player/video_mini_player.dart';
 
 const kUpNextRouteName = '/up_next';
 
+/// How long the Up Next page waits for a fresh Continue Watching list before it
+/// uses the one held since playback began.
+const upNextContinueWatchingWait = Duration(milliseconds: 1500);
+
 /// The Up Next page (local/plans/video-mini-player.md, stage 2; mock-up
 /// local/mockups/up-next). Back during the credits puts the video in the
 /// corner box and this page under it: what to watch next. Back again stops the
@@ -228,10 +232,26 @@ class _UpNextScreenState extends State<UpNextScreen> with SingleTickerProviderSt
   Future<void> _load() async {
     final item = widget.item;
     final client = _client;
-    var onDeck = const <MediaItem>[];
+    DiscoverProvider? found;
     try {
-      onDeck = context.read<DiscoverProvider>().onDeck;
+      found = context.read<DiscoverProvider>();
     } catch (_) {}
+    final discover = found;
+
+    // The home list was loaded before this (maybe two-hour) programme began:
+    // ask the server once now, beside the other rows, and fall back to the
+    // held list when it is slow (local/plans/watched-on-other-tv.md).
+    Future<List<MediaItem>> continueWatchingSource() async {
+      if (discover == null) return const [];
+      if (!widget.isOffline) {
+        try {
+          await discover.refreshContinueWatching().timeout(upNextContinueWatchingWait);
+        } catch (e) {
+          appLogger.d('Up Next: fresh Continue Watching not in time, using the held list', error: e);
+        }
+      }
+      return discover.onDeck;
+    }
 
     Future<List<MediaItem>> season() async {
       final next = widget.nextEpisode;
@@ -272,7 +292,11 @@ class _UpNextScreenState extends State<UpNextScreen> with SingleTickerProviderSt
       }
     }
 
-    final continueWatching = onDeck
+    final results = await Future.wait([season(), similar(), continueWatchingSource()]);
+    if (!mounted) return;
+    final seasonItems = results[0];
+    final similarItems = results[1];
+    final continueWatching = results[2]
         .where(
           (i) =>
               i.globalKey != item.globalKey &&
@@ -280,11 +304,6 @@ class _UpNextScreenState extends State<UpNextScreen> with SingleTickerProviderSt
         )
         .take(15)
         .toList();
-
-    final results = await Future.wait([season(), similar()]);
-    if (!mounted) return;
-    final seasonItems = results[0];
-    final similarItems = results[1];
     final rows = <_Row>[];
     final showName = item.grandparentTitle ?? item.title ?? '';
     if (_isEpisodePage) {
