@@ -35,6 +35,10 @@ class CastMemberStrip extends StatefulWidget {
   final void Function(int index)? onMemberTap;
   final VoidCallback? onNavigateUp;
   final VoidCallback? onNavigateDown;
+
+  /// Left on the first member (e.g. to the side menu). Null keeps Left inside
+  /// the strip.
+  final VoidCallback? onNavigateLeft;
   final String debugLabel;
 
   /// Round photos at three quarters of the poster width, names centred, and
@@ -60,6 +64,7 @@ class CastMemberStrip extends StatefulWidget {
     this.onMemberTap,
     this.onNavigateUp,
     this.onNavigateDown,
+    this.onNavigateLeft,
     this.debugLabel = 'cast_row',
     this.circular = false,
     this.cardWidth,
@@ -203,7 +208,12 @@ class CastMemberStripState extends State<CastMemberStrip> {
     if (!event.isActionable) return KeyEventResult.ignored;
 
     if (key.isLeftKey) {
-      _moveFocus(-1);
+      final onNavigateLeft = widget.onNavigateLeft;
+      if (_focusedIndex == 0 && onNavigateLeft != null) {
+        onNavigateLeft();
+      } else {
+        _moveFocus(-1);
+      }
       return KeyEventResult.handled;
     }
     if (key.isRightKey) {

@@ -70,6 +70,49 @@ void main() {
     expect(navigatedDown, 1);
   });
 
+  testWidgets('Left on the first member leaves through onNavigateLeft; elsewhere it steps back', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 720);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final key = GlobalKey<CastMemberStripState>();
+    var selectedIndex = -1;
+    var navigatedLeft = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: monoTheme(dark: true),
+        home: Scaffold(
+          body: CastMemberStrip(
+            key: key,
+            members: _members,
+            onMemberTap: (index) => selectedIndex = index,
+            onNavigateLeft: () => navigatedLeft++,
+          ),
+        ),
+      ),
+    );
+
+    key.currentState!.requestFocus();
+    await tester.pump();
+
+    // From the second member Left steps back to the first, not out.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(navigatedLeft, 0);
+
+    // On the first member Left leaves the strip.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(navigatedLeft, 1);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await tester.pump();
+    expect(selectedIndex, 0);
+  });
+
   testWidgets('renders member images with the square grid-cell decode budget', (tester) async {
     // Cast cards are poster-cell sized; the small avatar budget decodes them
     // below retina resolution and blurs them (issue #1591).

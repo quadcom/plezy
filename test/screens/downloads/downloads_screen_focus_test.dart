@@ -112,6 +112,27 @@ void main() {
     expect(find.text('Sync rules'), findsOneWidget);
   });
 
+  testWidgets('Down from the Manage tab reaches the list every time (local/plans/tv-focus-traps.md)', (tester) async {
+    _seedDownloadedMovies(downloadProvider, 2);
+    final screenKey = GlobalKey<DownloadsScreenState>();
+
+    await _pumpScreen(tester, db, downloadProvider, multiServerProvider, screenKey: screenKey);
+    final state = screenKey.currentState!;
+    expect(state.tabController.index, 0);
+
+    // Twice: the list's autofocus only fires the first time, so the second
+    // Down used to go nowhere.
+    for (var pass = 0; pass < 2; pass++) {
+      state.getTabChipFocusNode(0).requestFocus();
+      await tester.pumpAndSettle();
+      expect(state.getTabChipFocusNode(0).hasFocus, isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'DownloadTreeView_firstItem', reason: 'pass $pass');
+    }
+  });
+
   testWidgets('grid view renders downloaded offline cards in a bounded sliver grid', (tester) async {
     await SettingsService.instance.write(SettingsService.viewMode, ViewMode.grid);
     _seedDownloadedMovies(downloadProvider, 4);

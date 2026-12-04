@@ -115,6 +115,7 @@ class _SearchScreenState extends State<SearchScreen>
   String? _outsideQuery;
   JellyfinClient? _outsideClient;
   final _outsideFocusMemory = HubFocusMemory();
+  final _outsideHubKey = GlobalKey<HubSectionState>();
 
   /// Media-kind filter over the current results. Chips and the filtered view
   /// derive from [_searchCandidates] — the pre-rank pool behind the ranked
@@ -902,8 +903,38 @@ class _SearchScreenState extends State<SearchScreen>
     return searchResults.isEmpty ? focusSearchInput : null;
   }
 
-  VoidCallback? _downFromExtraRow(int index) =>
-      index < _extraRowKinds.length - 1 ? () => _focusExtraRow(index + 1) : null;
+  /// Down out of an extra row: the next one, or from the last into "Not in
+  /// your library" when it shows (local/plans/tv-focus-traps.md); chip rows eat
+  /// Down, so without this the row below could not be reached.
+  VoidCallback? _downFromExtraRow(int index) {
+    if (index < _extraRowKinds.length - 1) return () => _focusExtraRow(index + 1);
+    return _outsideTitles.isNotEmpty ? _focusOutsideRow : null;
+  }
+
+  void _focusOutsideRow() => _outsideHubKey.currentState?.requestFocusFromMemory();
+
+  /// Up out of "Not in your library": the last extra row with something to
+  /// focus, else the title result above (the focus system finds the card),
+  /// else the chips or the search bar. The row eats Up itself, so it must be
+  /// sent somewhere (local/plans/tv-focus-traps.md).
+  void _upFromOutsideRow() {
+    final rows = _extraRowKinds;
+    if (rows.isNotEmpty) {
+      _focusExtraRow(rows.length - 1);
+      return;
+    }
+    if (searchResults.isNotEmpty) {
+      final moved = FocusManager.instance.primaryFocus?.focusInDirection(TraversalDirection.up) ?? false;
+      if (moved) return;
+      _focusFirstResult();
+      return;
+    }
+    if (_showKindChips) {
+      _focusKindChips();
+    } else {
+      focusSearchInput();
+    }
+  }
 
   List<FocusNode> _chipNodesFor(SearchScopeKind kind, int count) {
     final nodes = _facetChipNodes.putIfAbsent(kind, () => []);
@@ -1022,6 +1053,7 @@ class _SearchScreenState extends State<SearchScreen>
                       ServerId(matches.first.serverId),
                     ),
                     onMemberTap: (i) => _openFacet(matches[i]),
+                    onNavigateLeft: _navigateToSidebar,
                     onNavigateUp: _upFromExtraRow(index),
                     onNavigateDown: _downFromExtraRow(index),
                   )
@@ -1144,10 +1176,19 @@ class _SearchScreenState extends State<SearchScreen>
                     child: Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 16),
                       child: HubSection(
+                        key: _outsideHubKey,
                         hub: outside,
                         focusMemory: _outsideFocusMemory,
                         icon: Symbols.add_circle_rounded,
                         onItemTap: _openOutside,
+                        // The row eats every arrow; give each a way out
+                        // (local/plans/tv-focus-traps.md). Down: nothing below.
+                        onVerticalNavigation: (isUp) {
+                          if (isUp) _upFromOutsideRow();
+                          return true;
+                        },
+                        onNavigateToSidebar: _navigateToSidebar,
+                        onBack: _navigateToSidebar,
                       ),
                     ),
                   ),

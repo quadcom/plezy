@@ -74,11 +74,19 @@ class DownloadTreeView extends StatefulWidget {
   });
 
   @override
-  State<DownloadTreeView> createState() => _DownloadTreeViewState();
+  State<DownloadTreeView> createState() => DownloadTreeViewState();
 }
 
-class _DownloadTreeViewState extends State<DownloadTreeView> with UnsuppressFocusFirstMixin<DownloadTreeView> {
+class DownloadTreeViewState extends State<DownloadTreeView> with UnsuppressFocusFirstMixin<DownloadTreeView> {
   final Set<String> _expandedNodes = {};
+
+  /// D-pad Down from the "Manage" tab chip (local/plans/tv-focus-traps.md).
+  /// Autofocus only runs once, so later presses need this. No rows: no-op.
+  void focusFirstItem() {
+    if (firstItemFocusNode.context != null && firstItemFocusNode.canRequestFocus) {
+      firstItemFocusNode.requestFocus();
+    }
+  }
 
   @override
   String get firstItemFocusDebugLabel => 'DownloadTreeView_firstItem';

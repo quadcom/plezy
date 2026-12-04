@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/media/library_layout.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
@@ -25,6 +29,7 @@ import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/screens/search_screen.dart';
+import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/services/settings_service.dart';
@@ -36,10 +41,12 @@ import 'package:plezy/widgets/app_menu.dart';
 import 'package:plezy/widgets/backend_badge.dart';
 import 'package:plezy/widgets/focusable_media_card.dart';
 import 'package:plezy/widgets/focusable_tab_chip.dart';
+import 'package:plezy/widgets/hub_section.dart';
 import 'package:plezy/widgets/loading_indicator_box.dart';
 import 'package:plezy/widgets/search_scope_panel.dart';
 import 'package:provider/provider.dart';
 
+import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/multi_server_fixtures.dart';
@@ -51,8 +58,10 @@ const _libraryTwo = MediaLibrary(id: '2', backend: MediaBackend.plex, title: 'Li
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUpAll(() {
+  setUpAll(() async {
     LocaleSettings.setLocaleSync(AppLocale.en);
+    // The "Not in your library" cards format dates.
+    await initializeDateFormatting();
   });
 
   setUp(() async {
@@ -882,6 +891,56 @@ void main() {
       expect(find.byType(SearchScopePanel), findsNothing);
     });
   });
+
+  group('Not in your library row: the remote never gets stuck (local/plans/tv-focus-traps.md)', () {
+    testWidgets('Up from the row goes back to the title results', (tester) async {
+      final (_, key) = await _pumpTvSearchScreen(tester, outsideTitles: _outsideFilms);
+      await tester.pumpAndSettle();
+
+      await _submitWithOutside(tester, key, 'outside');
+      expect(find.text(t.outsideTitles.notInYourLibrary), findsOneWidget);
+
+      tester.state<HubSectionState>(find.byType(HubSection)).requestFocusAt(1);
+      await tester.pumpAndSettle();
+      expect(_focusLabel(), 'hub_search_outside');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pumpAndSettle();
+      expect(_focusLabel(), isNot('hub_search_outside'));
+      expect(
+        FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<FocusableMediaCard>(),
+        isNotNull,
+      );
+    });
+
+    testWidgets('Down from the last chip row reaches the row, and Up goes back to the chip', (tester) async {
+      final (_, key) = await _pumpTvSearchScreen(
+        tester,
+        outsideTitles: _outsideFilms,
+        facets: {
+          SearchScopeKind.keywords: [_keyword('outside')],
+        },
+      );
+      await tester.pumpAndSettle();
+
+      await _submitWithOutside(tester, key, 'outside');
+      expect(find.text(t.outsideTitles.notInYourLibrary), findsOneWidget);
+
+      final chip = find.byWidgetPredicate((w) => w is Focus && w.focusNode?.debugLabel == 'SearchFacetChip_keywords_0');
+      expect(chip, findsWidgets);
+      (tester.widget(chip.first) as Focus).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      expect(_focusLabel(), 'SearchFacetChip_keywords_0');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      expect(_focusLabel(), 'hub_search_outside');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pumpAndSettle();
+      expect(_focusLabel(), 'SearchFacetChip_keywords_0');
+    });
+  });
 }
 
 Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchScreen(
@@ -896,6 +955,9 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
   List<MediaLibrary> libraries = const [],
   Map<SearchScopeKind, List<SearchFacetMatch>>? facets,
   AccountPreferencesController? accounts,
+  // PlezyFin `/PlezyFin/Search` results: registers a Jellyfin server that
+  // answers them, so the "Not in your library" row shows.
+  List<Map<String, Object?>>? outsideTitles,
 }) async {
   TvDetectionService.debugSetAppleTVOverride(true);
   tester.view.devicePixelRatio = 1.0;
@@ -925,6 +987,20 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
   if (registerClient) manager.debugRegisterClientForTesting(client);
   for (final additionalClient in additionalClients) {
     manager.debugRegisterClientForTesting(additionalClient);
+  }
+  if (outsideTitles != null) {
+    manager.debugRegisterClientForTesting(
+      JellyfinClient.forTesting(
+        connection: testJellyfinConnection(machineId: 'plezyfin-server'),
+        plezyFinRoutes: true,
+        httpClient: MockClient((request) async {
+          final body = request.url.path.endsWith('/PlezyFin/Search')
+              ? {'CanRequest': true, 'Results': outsideTitles}
+              : {'Items': const <Object>[], 'TotalRecordCount': 0};
+          return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json'});
+        }),
+      ),
+    );
   }
   final provider = testMultiServerProvider(manager);
   addTearDown(provider.dispose);
@@ -1055,6 +1131,31 @@ class _FakeAccounts extends AccountPreferencesController {
     return preferences;
   }
 }
+
+SearchFacetMatch _keyword(String name) => SearchFacetMatch(
+  kind: SearchScopeKind.keywords,
+  facet: MediaFacet(MediaFacetKind.tag, name),
+  name: name,
+  serverId: 'server_1',
+);
+
+const List<Map<String, Object?>> _outsideFilms = [
+  {'MediaType': 'movie', 'TmdbId': 101, 'Title': 'Outside One', 'ReleaseDate': '2020-01-01'},
+  {'MediaType': 'movie', 'TmdbId': 102, 'Title': 'Outside Two', 'ReleaseDate': '2021-01-01'},
+];
+
+/// The PlezyFin reply goes through the real HTTP stack, which only finishes
+/// outside the test's fake clock.
+Future<void> _submitWithOutside(WidgetTester tester, GlobalKey<State<SearchScreen>> key, String query) async {
+  (key.currentState! as SearchInputFocusable).submitSearchQuery(query);
+  for (var i = 0; i < 5; i++) {
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+  }
+  await tester.pumpAndSettle();
+}
+
+String? _focusLabel() => FocusManager.instance.primaryFocus?.debugLabel;
 
 SearchFacetMatch _person(String id, String name) => SearchFacetMatch(
   kind: SearchScopeKind.actors,

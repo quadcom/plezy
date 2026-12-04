@@ -53,6 +53,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
   final _tvShowsTabKey = GlobalKey<_DownloadsGridContentState>();
   final _moviesTabKey = GlobalKey<_DownloadsGridContentState>();
   final _musicTabKey = GlobalKey<_DownloadedMusicContentState>();
+  final _manageTreeKey = GlobalKey<DownloadTreeViewState>();
 
   @override
   List<FocusNode> get tabChipFocusNodes => [
@@ -113,7 +114,13 @@ class DownloadsScreenState extends State<DownloadsScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _activeOptionsTab()?.focusTopContent();
+      // "Manage" (tab 0) has no options tab; focus its list instead, or Down
+      // from its chip goes nowhere (local/plans/tv-focus-traps.md).
+      if (tabController.index == 0) {
+        _manageTreeKey.currentState?.focusFirstItem();
+      } else {
+        _activeOptionsTab()?.focusTopContent();
+      }
     });
   }
 
@@ -235,6 +242,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
                           }
 
                           return DownloadTreeView(
+                            key: _manageTreeKey,
                             downloads: downloadProvider.downloads,
                             metadata: downloadProvider.metadata,
                             onPause: downloadProvider.pauseDownload,
