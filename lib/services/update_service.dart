@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:auto_updater/auto_updater.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -43,14 +41,10 @@ class UpdateService {
   static bool get isUpdateCheckAvailable => isUpdateCheckEnabled && !PlatformDetector.isPackagedInstall();
 
   /// Whether the native auto_updater (Sparkle) should be used.
-  /// True on macOS (non-Homebrew) only. Windows never uses WinSparkle: its
-  /// feed is upstream's appcast, while the quadcom fork updates from its own
-  /// GitHub releases (WindowsAppUpdater).
-  static bool get useNativeUpdater {
-    if (!isUpdateCheckAvailable) return false;
-    if (Platform.isMacOS) return !_isHomebrewInstall();
-    return false;
-  }
+  /// Fork: never. Sparkle's feed is upstream's appcast, so it would move a
+  /// fork install onto upstream's Plezy; macOS and Windows both check the
+  /// fork's own GitHub releases instead (local/plans/macos-build.md).
+  static bool get useNativeUpdater => false;
 
   /// Initialize the native auto_updater (Sparkle/WinSparkle).
   /// Call once at startup if [useNativeUpdater] is true.
@@ -77,13 +71,6 @@ class UpdateService {
     } catch (error, stackTrace) {
       appLogger.e('Native update check failed', error: error, stackTrace: stackTrace);
     }
-  }
-
-  /// Check if the macOS app was installed via Homebrew.
-  /// Homebrew casks live under /opt/homebrew/Caskroom/ or /usr/local/Caskroom/.
-  static bool _isHomebrewInstall() {
-    final execPath = Platform.resolvedExecutable;
-    return execPath.contains('/Caskroom/') || execPath.contains('/homebrew/');
   }
 
   static Future<void> skipVersion(String version) async {

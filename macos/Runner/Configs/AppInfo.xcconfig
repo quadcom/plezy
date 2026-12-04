@@ -1,6 +1,10 @@
 
 PRODUCT_NAME = Plezy
 
-PRODUCT_BUNDLE_IDENTIFIER = com.edde746.plezy
+// Fork: its own app id, as on Android (local/plans/macos-build.md).
+PRODUCT_BUNDLE_IDENTIFIER = com.quadcom.plezy
 
 PRODUCT_COPYRIGHT = Copyright © 2025 edde746
+
+// Fork: Developer ID signing on buildbox-mac; bbm-sign-flutter.sh writes this file per build, absent elsewhere.
+#include? "Signing.xcconfig"
