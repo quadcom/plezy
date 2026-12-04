@@ -28,6 +28,7 @@ import '../../services/jellyfin_lan_discovery_service.dart';
 import '../../services/storage_service.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
+import '../../utils/dev_login.dart';
 import '../../utils/device_identity.dart';
 import '../../utils/platform_detector.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
@@ -99,6 +100,10 @@ class AddJellyfinScreen extends StatefulWidget {
   /// Address filled in and probed as the screen opens, for the Jellyfin
   /// dialect only. Defaults to [builtInJellyfinUrl]; empty means none.
   final String initialServerUrl;
+
+  /// Fork: sign in on the initial server as the `plezy-dev` test user, without a person (dev-login test
+  /// builds only, lib/utils/dev_login.dart). Ignored in a public build.
+  final bool devLogin;
   final FutureOr<JellyfinConnectionAuthService> Function()? _authServiceFactory;
   final FutureOr<List<DiscoveredJellyfinServer>> Function()? _localDiscoveryFactory;
 
@@ -107,6 +112,7 @@ class AddJellyfinScreen extends StatefulWidget {
     this.targetProfile,
     this.dialect = MediaBrowserDialect.jellyfin,
     this.initialServerUrl = builtInJellyfinUrl,
+    this.devLogin = false,
     @visibleForTesting this._authServiceFactory,
     @visibleForTesting this._localDiscoveryFactory,
   });
@@ -162,7 +168,14 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     _connectedMachineIds = {for (final c in connected) c.serverMachineId};
     setState(() => _urlController.text = url);
     await _probe(fromInitialServer: true);
+    if (_devLogin && mounted && _serverEndpoint != null) {
+      _usernameController.text = devLoginUsername;
+      _passwordController.text = devLoginPassword;
+      await _signIn();
+    }
   }
+
+  bool get _devLogin => isDevLoginBuild && widget.devLogin;
 
   Future<List<JellyfinConnection>> _existingConnections() async {
     try {
@@ -290,7 +303,8 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         // to Quick Connect when the server supports it.
         // A built-in server does the same wherever its QR code fits, so the
         // people it is shared with never type an address or a password.
-        final autoStart = qcEnabled && (PlatformDetector.isTV() || (fromInitialServer && quickConnectQrFits(context)));
+        final autoStart =
+            !_devLogin && qcEnabled && (PlatformDetector.isTV() || (fromInitialServer && quickConnectQrFits(context)));
         if (!autoStart) requestFocusAfterFrame(_usernameFocus);
         return autoStart;
       },

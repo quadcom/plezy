@@ -45,6 +45,7 @@ import 'dev/dev_actions.dart';
 import 'dev/startup_timeline.dart';
 import 'widgets/agent_control_scope.dart';
 import 'widgets/settings_builder.dart';
+import 'utils/dev_login.dart';
 import 'utils/platform_detector.dart';
 import 'utils/pointer_scroll_axis.dart';
 import 'services/apple_tv_remote_touch_service.dart';
@@ -1892,7 +1893,15 @@ class _AppShell extends StatelessWidget {
                       const SingleActivator(LogicalKeyboardKey.gameButtonB): const DismissIntent(),
                     },
                     builder: (context, child) {
-                      final shell = rootShell(child);
+                      var shell = rootShell(child);
+                      // Fork: a dev-login test build says so in the corner (local/plans/dev-login.md).
+                      if (isDevLoginBuild) {
+                        shell = Banner(
+                          message: 'DEV',
+                          location: BannerLocation.topEnd,
+                          child: Semantics(label: devBuildLabel, child: shell),
+                        );
+                      }
                       // Always mounted (no tree change when developer mode flips); only
                       // the VM service (opted-in builds) or the developer-mode dev
                       // channel can reach the service behind it.

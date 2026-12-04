@@ -8,6 +8,7 @@ import '../focus/key_event_utils.dart';
 import '../media/media_backend.dart';
 import '../media/media_browser_dialect.dart';
 import '../navigation/profile_session_screen.dart';
+import '../utils/dev_login.dart';
 import '../utils/navigation_transitions.dart';
 import '../widgets/backend_badge.dart';
 import 'settings/add_jellyfin_screen.dart';
@@ -36,6 +37,12 @@ class _AuthScreenState extends State<AuthScreen> {
   void initState() {
     super.initState();
     _errorMessage = widget.initialErrorMessage;
+    // Fork: an unattended test build signs in by itself (local/plans/dev-login.md).
+    if (isDevLoginBuild && devLoginAuto) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_connectToPlezyFin(devLogin: true));
+      });
+    }
   }
 
   Future<bool> _prepareDatabaseRecoveryForSignIn() async {
@@ -57,12 +64,14 @@ class _AuthScreenState extends State<AuthScreen> {
 
   /// PlezyFin is the only server Plezy signs in to (Adrian, 2026-10-31: "No
   /// plex, no Emby"). Plex and Emby sign-in live on the `plex-legacy` branch.
-  Future<void> _connectToPlezyFin() async {
+  Future<void> _connectToPlezyFin({bool devLogin = false}) async {
     if (!await _prepareDatabaseRecoveryForSignIn()) return;
     if (!mounted) return;
     final added = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => const AddJellyfinScreen(dialect: MediaBrowserDialect.jellyfin)),
+      MaterialPageRoute(
+        builder: (_) => AddJellyfinScreen(dialect: MediaBrowserDialect.jellyfin, devLogin: devLogin),
+      ),
     );
     if (!mounted || added != true) return;
     // The connection persisted and the manager registered the client; move
@@ -158,6 +167,19 @@ class _AuthScreenState extends State<AuthScreen> {
             label: Text(t.auth.connectToMediaBrowser(product: dialect.productName)),
           ),
         ),
+        // Fork: dev-login test builds only; compiled out of public builds (local/plans/dev-login.md).
+        if (isDevLoginBuild) ...[
+          const SizedBox(height: 12),
+          FocusableButton(
+            onPressed: () => unawaited(_connectToPlezyFin(devLogin: true)),
+            useBackgroundFocus: true,
+            child: OutlinedButton(
+              onPressed: () => unawaited(_connectToPlezyFin(devLogin: true)),
+              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+              child: const Text('Dev sign-in ($devLoginUsername)'),
+            ),
+          ),
+        ],
         if (_errorMessage != null) ...[
           const SizedBox(height: 16),
           Text(
