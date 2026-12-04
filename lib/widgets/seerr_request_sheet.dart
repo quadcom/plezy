@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../focus/dpad_navigator.dart';
 import '../focus/focusable_button.dart';
+import '../focus/input_mode_tracker.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_kind.dart';
 import '../models/seerr/seerr_details.dart';
@@ -315,7 +316,20 @@ class _SeerrRequestSheetState extends State<SeerrRequestSheet> {
         _loadFailed = true;
       });
     }
+    _focusFirstControlAfterLoad();
     _reconcileAuthority();
+  }
+
+  /// The sheet host places D-pad focus while only the spinner shows, so it
+  /// lands on no control; place it once the controls exist, unless it is
+  /// already inside the sheet (local/plans/tv-focus-traps.md 3d).
+  void _focusFirstControlAfterLoad() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !InputModeTracker.isKeyboardMode(context, listen: false)) return;
+      bool inSheet(FocusNode? node) => node?.context?.findAncestorStateOfType<_SeerrRequestSheetState>() == this;
+      if (inSheet(FocusManager.instance.primaryFocus)) return;
+      FocusScope.of(context).traversalDescendants.firstWhereOrNull(inSheet)?.requestFocus();
+    });
   }
 
   /// Servers-only reload for an advanced grant that landed after [_load]

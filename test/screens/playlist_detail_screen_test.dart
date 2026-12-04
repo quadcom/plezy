@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/dpad_select_long_press_controller.dart';
+import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/focus/key_event_utils.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -556,6 +557,37 @@ void main() {
     expect(_visiblePlaylistItemIds(tester), ['item_1', 'item_2']);
     expect(harness.client.activeMutationCount, 0);
     expect(harness.client.peakMutationCount, 1);
+  });
+
+  testWidgets('D-pad removing the last item hands focus to the app bar (local/plans/tv-focus-traps.md 3c)', (
+    tester,
+  ) async {
+    final harness = await _createHarness(_mediaItems(1));
+    await tester.pumpWidget(
+      InputModeTracker(
+        child: harness.wrap(const SizedBox(width: 1280, height: 720, child: PlaylistDetailScreen(playlist: _playlist))),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final listFocus = find.byWidgetPredicate(
+      (widget) => widget is Focus && widget.focusNode?.debugLabel == 'playlist_list',
+    );
+    tester.widget<Focus>(listFocus).focusNode!.requestFocus();
+    await tester.pump();
+
+    // Right moves to the row's remove button; SELECT removes the only item.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(harness.client.removeRequests, hasLength(1));
+    harness.client.completeRemove(0, true, applyToServer: true);
+    await tester.pumpAndSettle();
+
+    expect(listFocus, findsNothing);
+    final primary = FocusManager.instance.primaryFocus;
+    expect(primary?.context?.findAncestorWidgetOfExactType<FocusableActionBar>(), isNotNull);
   });
 
   testWidgets('D-pad walking a long playlist keeps the whole focused card on screen', (tester) async {

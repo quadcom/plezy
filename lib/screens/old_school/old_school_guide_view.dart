@@ -85,6 +85,7 @@ class _OldSchoolGuideViewState extends State<OldSchoolGuideView> {
     super.initState();
     _c.addListener(_onControllerChanged);
     _reminders.addListener(_onRemindersChanged);
+    FocusManager.instance.addListener(_onPrimaryFocusChanged);
     _clock = Timer.periodic(const Duration(seconds: 30), (_) => _onClockTick());
     _onControllerChanged();
     // Autofocus is not enough when the video shrinks into the corner: the
@@ -104,8 +105,27 @@ class _OldSchoolGuideViewState extends State<OldSchoolGuideView> {
     if (!widget.videoActive && _zone == _Zone.window) _zone = _Zone.grid;
   }
 
+  /// Focus can fall to nothing under the guide: a reminder notice's Switch
+  /// lets go of focus, and a tune that fails or finds nothing on left the
+  /// remote dead (local/plans/tv-focus-traps.md 3a). As the IPTV guide: while
+  /// this screen is on top, the guide takes focus back whenever nothing real
+  /// holds it (a dialog is its own route). Inside the player, the player's
+  /// own reclaim does this.
+  void _onPrimaryFocusChanged() {
+    if (widget.videoActive) return;
+    final primary = FocusManager.instance.primaryFocus;
+    if (primary != null && primary is! FocusScopeNode) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.videoActive || _focusNode.hasFocus) return;
+      if (ModalRoute.of(context)?.isCurrent == false) return;
+      final now = FocusManager.instance.primaryFocus;
+      if (now == null || now is FocusScopeNode) _focusNode.requestFocus();
+    });
+  }
+
   @override
   void dispose() {
+    FocusManager.instance.removeListener(_onPrimaryFocusChanged);
     _c.removeListener(_onControllerChanged);
     _reminders.removeListener(_onRemindersChanged);
     _clock?.cancel();

@@ -143,7 +143,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     _plezyFinState = widget.requestState;
     _syncDetailCollections(widget.item);
     unawaited(_resolveMatches(widget.item));
-    unawaited(_loadDetail());
+    unawaited(_loadDetail().whenComplete(() => _scheduleInitialFocus(detailLoaded: true)));
     final sources = context.read<CatalogSourcesProvider>();
     _watchlistSource = sources.watchlistSourceFor(widget.item);
     final source = _watchlistSource;
@@ -153,9 +153,36 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         unawaited(source.ensureWatchlistLoaded());
       }
     }
+    _scheduleInitialFocus();
+  }
+
+  bool _initialFocusPlaced = false;
+
+  /// First focus goes to the action bar. Fork: its buttons can arrive with the detail fetch (trailer, tmdb
+  /// id), so try again once that lands; with no buttons a D-pad user starts on the first section below, else
+  /// the back button (local/plans/tv-focus-traps.md 3e).
+  void _scheduleInitialFocus({bool detailLoaded = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _actionBarKey.currentState?.requestFocusOnFirst();
+      if (!mounted || _initialFocusPlaced) return;
+      if (detailLoaded) {
+        _initialFocusPlaced = true;
+        // Leave focus alone if the user already moved it while the detail loaded.
+        final primary = FocusManager.instance.primaryFocus;
+        if (primary != null && primary is! FocusScopeNode) return;
+      }
+      final actionBar = _actionBarKey.currentState;
+      if (_hasActions && actionBar != null) {
+        _initialFocusPlaced = true;
+        actionBar.requestFocusOnFirst();
+      } else if (detailLoaded && InputModeTracker.isKeyboardMode(context, listen: false)) {
+        if (_hasTextStops || _hasDetailActions || _hasLibraryMatches || _hasCast || _hasSectionsBelowCast) {
+          _focusSectionBelowActions();
+        } else {
+          _backButtonFocusNode.requestFocus();
+        }
+      }
     });
+    if (detailLoaded) WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override

@@ -94,6 +94,74 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'multiline');
   });
 
+  // local/plans/tv-focus-traps.md 3h
+  testWidgets('unwired multiline field lets Up/Down leave once the caret is at the text start/end', (tester) async {
+    final above = FocusNode(debugLabel: 'above');
+    final field = FocusNode(debugLabel: 'multiline');
+    final below = FocusNode(debugLabel: 'below');
+    addTearDown(above.dispose);
+    addTearDown(field.dispose);
+    addTearDown(below.dispose);
+    final c0 = TextEditingController();
+    final c1 = TextEditingController(text: 'line1\nline2');
+    final c2 = TextEditingController();
+    addTearDown(c0.dispose);
+    addTearDown(c1.dispose);
+    addTearDown(c2.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              FocusableTextField(
+                controller: c0,
+                focusNode: above,
+                tvTextInputPresentation: TvTextInputPresentation.platform,
+              ),
+              FocusableTextField(
+                controller: c1,
+                focusNode: field,
+                maxLines: 4,
+                tvTextInputPresentation: TvTextInputPresentation.platform,
+              ),
+              FocusableTextField(
+                controller: c2,
+                focusNode: below,
+                tvTextInputPresentation: TvTextInputPresentation.platform,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    field.requestFocus();
+    c1.selection = const TextSelection.collapsed(offset: 0);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'above');
+
+    // Back down the way a remote would (a direct requestFocus would leave the
+    // directional history pointing up and turn the next Down into a no-op).
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'multiline');
+    c1.selection = const TextSelection.collapsed(offset: 8);
+    await tester.pump();
+    // Mid-text the caret moves first; Down leaves only from the very end.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'multiline');
+    c1.selection = TextSelection.collapsed(offset: c1.text.length);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'below');
+  });
+
   testWidgets('back on a field with onBack fires once on key up and marks the frame handled', (tester) async {
     // The field must route back through the shared handler like every other
     // focusable: consume KeyDown, run onBack on KeyUp, and mark the frame so

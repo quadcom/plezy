@@ -65,6 +65,8 @@ class ExploreScreenState extends State<ExploreScreen>
   List<GlobalKey<HubSectionState>> _orderedHubKeys = const [];
   final _actionBarKey = GlobalKey<FocusableActionBarState>();
   final _sourceMenuKey = GlobalKey<AppMenuButtonState<CatalogSourceId>>();
+  // Fork: Left from Refresh lands on the title's source switcher (local/plans/tv-focus-traps.md 2g).
+  final _sourceSwitcherFocusNode = FocusNode(debugLabel: 'ExploreTitleSourceSwitcher');
 
   final _tvBrowseRailKey = GlobalKey<TvBrowseRailState>();
   final _hubFocusMemory = HubFocusMemory();
@@ -139,6 +141,7 @@ class ExploreScreenState extends State<ExploreScreen>
   void dispose() {
     _sources.removeListener(_onActiveSourceChanged);
     _spotlight.dispose();
+    _sourceSwitcherFocusNode.dispose();
     super.dispose();
   }
 
@@ -190,6 +193,16 @@ class ExploreScreenState extends State<ExploreScreen>
 
   void _navigateToSidebar() {
     MainScreenFocusScope.focusSidebarOf(context);
+  }
+
+  /// Fork: Left from the Refresh button: the title's source switcher when it is a dropdown, else the side
+  /// menu; the action bar ate Left before (local/plans/tv-focus-traps.md 2g).
+  void _navigateLeftFromActionBar() {
+    if (_sourceSwitcherFocusNode.context != null && _sourceSwitcherFocusNode.canRequestFocus) {
+      _sourceSwitcherFocusNode.requestFocus();
+    } else {
+      _navigateToSidebar();
+    }
   }
 
   static IconData _rowIcon(CatalogRowId? row) => switch (row) {
@@ -249,6 +262,7 @@ class ExploreScreenState extends State<ExploreScreen>
     }
     return FocusablePopupMenuButton<CatalogSourceId>(
       menuKey: _sourceMenuKey,
+      focusNode: _sourceSwitcherFocusNode,
       tooltip: t.explore.selectSource,
       semanticLabel: t.explore.selectSource,
       semanticValue: active.displayName,
@@ -308,6 +322,7 @@ class ExploreScreenState extends State<ExploreScreen>
         FocusableActionBar(
           key: _actionBarKey,
           onNavigateDown: searchFocusNode.requestFocus,
+          onNavigateLeft: _navigateLeftFromActionBar,
           actions: [
             FocusableAction(icon: Symbols.refresh_rounded, tooltip: t.common.refresh, onPressed: manualRefresh),
           ],
@@ -448,7 +463,9 @@ class ExploreScreenState extends State<ExploreScreen>
           FocusableActionBar(
             key: _actionBarKey,
             onNavigateLeft: _navigateToSidebar,
-            onNavigateDown: _tvBrowseRailKey.currentState?.requestFocus,
+            // Fork: closures, not tear-offs: currentState is null on the build that first mounts the rail or
+            // bar (local/plans/tv-focus-traps.md 2f).
+            onNavigateDown: _explore.rowHubs.isNotEmpty ? () => _tvBrowseRailKey.currentState?.requestFocus() : null,
             onBack: _navigateToSidebar,
             spacing: 4,
             actions: [
@@ -531,7 +548,7 @@ class ExploreScreenState extends State<ExploreScreen>
                   final rowHub = _rowForHub(hub);
                   return rowHub == null ? Future.value(hub.items) : _explore.loadAllForHub(rowHub);
                 },
-                onNavigateUp: _actionBarKey.currentState?.requestFocusOnFirst,
+                onNavigateUp: () => _actionBarKey.currentState?.requestFocusOnFirst(),
                 onNavigateToSidebar: _navigateToSidebar,
                 onBack: _navigateToSidebar,
                 tallPosterScale: TvBrowseRailLayout.compactTallPosterScale,

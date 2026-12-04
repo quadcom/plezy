@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
+import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/media/lyrics.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -44,8 +46,12 @@ class _FakeMusicService extends StubMusicPlaybackService {
   final StreamController<Object> _errorsController = StreamController<Object>.broadcast(sync: true);
   final List<Duration> seeks = [];
   Duration _position = Duration.zero;
+  final Lyrics? lyrics;
 
-  _FakeMusicService({required this.track, required this.context});
+  _FakeMusicService({required this.track, required this.context, this.lyrics});
+
+  @override
+  Future<Lyrics?> fetchLyrics(MediaItem track) async => lyrics;
 
   void advanceTo(MediaItem next) {
     track = next;
@@ -249,6 +255,31 @@ void main() {
       const Duration(minutes: 2) + step,
       reason: 'the step must build on the outside jump, not on the superseded pin',
     );
+  });
+
+  // local/plans/tv-focus-traps.md 3i
+  testWidgets('TV: LEFT from the first transport or utility control reaches the shown lyrics pane', (tester) async {
+    final service = _FakeMusicService(
+      track: _track(id: 'one', title: 'First Track', album: 'First Album', year: 1973),
+      context: const MusicPlayContext(title: 'Queue', kind: MusicPlayContextKind.tracks),
+      lyrics: const Lyrics(synced: false, lines: [LyricLine(text: 'la la la')]),
+    );
+
+    await pumpNowPlaying(tester, service, isTv: true);
+    await tester.tap(find.byTooltip(t.music.lyrics));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('la la la'), findsOneWidget);
+
+    final bars = tester.stateList<FocusableActionBarState>(find.byType(FocusableActionBar)).toList();
+    for (final bar in bars) {
+      bar.getFocusNode(0)!.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'now_playing_lyrics_pane');
+    }
+    expect(bars, hasLength(2));
   });
 
   testWidgets('seek progress resets immediately when the track changes', (tester) async {

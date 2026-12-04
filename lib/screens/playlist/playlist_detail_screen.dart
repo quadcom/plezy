@@ -396,6 +396,7 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
         _focusedIndex = (items.length - 1).clamp(0, items.length);
       }
     });
+    if (items.isEmpty) _focusAppBarIfFocusLost();
 
     Object? failure;
     var success = false;
@@ -425,6 +426,16 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
         setState(() => _isPlaylistMutationPending = false);
       }
     }
+  }
+
+  /// Fork: the list's Focus wrapper goes away with the last item, leaving nothing focused; hand
+  /// focus to the app-bar actions (local/plans/tv-focus-traps.md 3c).
+  void _focusAppBarIfFocusLost() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || items.isNotEmpty || !InputModeTracker.isKeyboardMode(context, listen: false)) return;
+      final primary = FocusManager.instance.primaryFocus;
+      if (primary == null || primary is FocusScopeNode) navigateToAppBar();
+    });
   }
 
   void _restorePlaylistOrder(List<MediaItem> order, {required int focusedIndex}) {

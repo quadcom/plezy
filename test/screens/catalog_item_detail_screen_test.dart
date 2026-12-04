@@ -1544,6 +1544,32 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'catalog_overview');
   });
 
+  testWidgets('first focus lands on an action bar that only appears with the detail (tv-focus-traps.md 3e)', (
+    tester,
+  ) async {
+    final detailCompleter = Completer<CatalogDetail>();
+    final source = _FakeCatalogSource(supportsWatchlist: false, detailCompleter: detailCompleter);
+    await _pumpDetail(tester, source);
+    expect(find.byType(FocusableActionBar), findsNothing);
+
+    detailCompleter.complete(
+      const CatalogDetail(
+        item: CatalogItem(
+          source: CatalogSourceId.trakt,
+          kind: MediaKind.movie,
+          title: 'Catalog Movie',
+          overview: 'Overview',
+          trailerUrl: 'https://example.com/trailer',
+          ids: CatalogItemIds(tmdb: 1),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(FocusableActionBar), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'catalog_trailer');
+  });
+
   testWidgets('pending watchlist action keeps initial focus and its press retries the snapshot', (tester) async {
     final source = _FakeCatalogSource(watchlistLoading: true);
     await _pumpDetail(tester, source);

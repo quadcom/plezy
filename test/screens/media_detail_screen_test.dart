@@ -2412,6 +2412,34 @@ void main() {
       expect(FocusManager.instance.primaryFocus?.debugLabel, 'season_tab_1');
     });
 
+    testWidgets('DOWN from a season tab with no episodes skips to cast (local/plans/tv-focus-traps.md 2d)', (
+      tester,
+    ) async {
+      final show = buildShow().copyWith(
+        roles: const [MediaRole(id: 'a1', tag: 'Actor One', role: 'Lead')],
+      );
+      final season1 = buildSeason(show, 1);
+      final season2 = buildSeason(show, 2);
+      final client = _FakeMediaServerClient(
+        show: show,
+        childrenByParent: {
+          show.id: [season1, season2],
+          season1.id: [buildEpisode(show, season1, 1)],
+          season2.id: const [],
+        },
+      );
+
+      await pumpPhoneDetail(tester, client, show, initialSeasonId: season2.id);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'season_tab_1');
+      expect(find.byType(CastMemberStrip), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'cast_row');
+    });
+
     testWidgets('season trailers get a row of their own, out of Extras (PLAN_PMB_56)', (tester) async {
       final show = buildShow();
       // Seasons in a row normally show the show's poster; these keep their own.

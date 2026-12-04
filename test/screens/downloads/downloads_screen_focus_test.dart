@@ -133,6 +133,26 @@ void main() {
     }
   });
 
+  testWidgets('Down on an empty Movies tab chips stays put (local/plans/tv-focus-traps.md 2e)', (tester) async {
+    final screenKey = GlobalKey<DownloadsScreenState>();
+
+    await _pumpScreen(tester, db, downloadProvider, multiServerProvider, screenKey: screenKey);
+    final state = screenKey.currentState!;
+    state.tabController.index = 2;
+    state.getTabChipFocusNode(2).requestFocus();
+    await tester.pumpAndSettle();
+    expect(find.text('No downloads yet'), findsWidgets);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    const groupingChip = 'downloads_downloads:movies_groupingChip';
+    expect(FocusManager.instance.primaryFocus?.debugLabel, groupingChip);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, groupingChip);
+  });
+
   testWidgets('grid view renders downloaded offline cards in a bounded sliver grid', (tester) async {
     await SettingsService.instance.write(SettingsService.viewMode, ViewMode.grid);
     _seedDownloadedMovies(downloadProvider, 4);

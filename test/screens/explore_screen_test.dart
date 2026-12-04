@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
@@ -460,6 +461,21 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
+  });
+
+  testWidgets('Left from the desktop Refresh button reaches the source switcher (tv-focus-traps.md 2g)', (
+    tester,
+  ) async {
+    await _pumpExplore(tester, tv: false);
+
+    tester.state<FocusableActionBarState>(find.byType(FocusableActionBar)).requestFocusOnFirst();
+    await tester.pump();
+    final refresh = FocusManager.instance.primaryFocus;
+    expect(refresh?.context?.findAncestorWidgetOfExactType<FocusableActionBar>(), isNotNull);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ExploreTitleSourceSwitcher');
   });
 
   group('inline search', () {

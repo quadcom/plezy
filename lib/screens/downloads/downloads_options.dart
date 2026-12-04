@@ -557,6 +557,8 @@ mixin DownloadsTabOptionsMixin<T extends StatefulWidget> on State<T> implements 
 
   /// Focus the first content item — the DOWN target of the chips bar.
   void _navigateToContent() {
+    // Fork: empty tab, nothing to land on: stay on the chip (local/plans/tv-focus-traps.md 2e).
+    if (firstItemFocusNode.context == null || !firstItemFocusNode.canRequestFocus) return;
     // Drop the chip's focus first so the item's request isn't racing the
     // chip's still-held primary focus (see library_browse_tab._navigateToGrid).
     if (FocusManager.instance.primaryFocus == _groupingChipFocusNode ||

@@ -484,6 +484,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   final FocusNode _firstEpisodeFocusNode = FocusNode(debugLabel: 'first_episode');
   final FocusNode _lastEpisodeFocusNode = FocusNode(debugLabel: 'last_episode');
   final FocusNode _initialEpisodeFocusNode = FocusNode(debugLabel: 'initial_episode');
+  // Fork: Retry under the season tabs when episodes fail (local/plans/tv-focus-traps.md 2d).
+  final FocusNode _seasonEpisodesRetryFocusNode = FocusNode(debugLabel: 'season_episodes_retry');
   String? _lastEpisodeFocusPinnedKey;
   bool _suppressNextLastEpisodeFocusLoad = false;
   bool _initialDetailFocusApplied = false;
@@ -1205,6 +1207,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _lastEpisodeFocusNode.removeListener(_onLastEpisodeFocusChanged);
     _lastEpisodeFocusNode.dispose();
     _initialEpisodeFocusNode.dispose();
+    _seasonEpisodesRetryFocusNode.dispose();
     super.dispose();
   }
 
@@ -2963,7 +2966,17 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                         _tvDetailRailKey.currentState?.requestFocus();
                         return;
                       }
-                      _firstEpisodeFocusNode.requestFocus();
+                      if (_firstEpisodeFocusNode.context != null) {
+                        _firstEpisodeFocusNode.requestFocus();
+                        return;
+                      }
+                      // Fork: no episode on screen (loading, empty, failed): Retry, else the next
+                      // section below (local/plans/tv-focus-traps.md 2d).
+                      if (_seasonEpisodesRetryFocusNode.context != null) {
+                        _seasonEpisodesRetryFocusNode.requestFocus();
+                        return;
+                      }
+                      _focusBelowSeasonPosters();
                     },
                     onLongPress: () => _showSeasonTabContextMenu(index),
                     onBack: () {
@@ -3172,7 +3185,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   /// Retryable error for a section whose fetch threw (vs. [_sectionEmpty], which
   /// means a successful-but-empty result). Reuses the app-wide [ErrorStateWidget]
   /// so the Retry button is dpad-focusable.
-  Widget _sectionError(String message, VoidCallback onRetry) {
+  Widget _sectionError(String message, VoidCallback onRetry, {FocusNode? retryFocusNode}) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: ErrorStateWidget(
@@ -3180,6 +3193,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         icon: Symbols.error_outline_rounded,
         onRetry: onRetry,
         retryLabel: t.common.retry,
+        actionFocusNode: retryFocusNode,
       ),
     );
   }
@@ -3928,6 +3942,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                       _sectionError(
                                         t.messages.episodesLoadFailed,
                                         () => unawaited(_fetchSeasonEpisodes(_selectedSeasonIndex)),
+                                        retryFocusNode: _seasonEpisodesRetryFocusNode,
                                       )
                                     else if (_episodes.isNotEmpty)
                                       _buildEpisodesList()

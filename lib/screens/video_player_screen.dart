@@ -132,6 +132,7 @@ import 'old_school/old_school_controller.dart';
 import 'old_school/old_school_guide_view.dart';
 import 'old_school/old_school_layout.dart';
 import 'old_school/old_school_overlays.dart';
+import 'old_school/old_school_reminder_host.dart';
 import 'media_detail_screen.dart';
 import '../models/old_school.dart';
 import '../widgets/video_controls/old_school_controls.dart';
@@ -1474,6 +1475,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     // Ensures a single stable focus target across loading → initialized phases.
     _screenFocusNode = playerSurfaceFocusNode('VideoPlayerScreen');
     _screenFocusNode.addListener(_onScreenFocusChanged);
+    // Focus back once a reminder notice lets go (local/plans/tv-focus-traps.md 3b).
+    OldSchoolReminderHost.holdsFocus.addListener(_onScreenFocusChanged);
     HardwareKeyboard.instance.addHandler(_primeInitializationNavigationFocus);
 
     appLogger.d('VideoPlayerScreen initialized for: ${_currentMetadata.title}');
@@ -2568,6 +2571,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _initializationErrorFocusNode.dispose();
 
     _screenFocusNode.removeListener(_onScreenFocusChanged);
+    OldSchoolReminderHost.holdsFocus.removeListener(_onScreenFocusChanged);
     HardwareKeyboard.instance.removeHandler(_primeInitializationNavigationFocus);
     _screenFocusNode.dispose();
 
@@ -2657,13 +2661,20 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// route on an ancestor navigator — the root-navigator profile picker on
   /// resume (#2034) — leaves `isCurrent` true, but CoveredRouteFocusBoundary
   /// then excludes the whole session from focus, so the request is a no-op.
+  ///
+  /// An Old School reminder notice keeps focus while it shows, so OK and
+  /// Back reach it (local/plans/tv-focus-traps.md 3b).
   void _onScreenFocusChanged() {
     if (_reclaimingFocus) return;
     if (!_screenFocusNode.hasFocus && mounted && !_isExiting.value) {
       _reclaimingFocus = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _reclaimingFocus = false;
-        if (mounted && !_isExiting.value && !_screenFocusNode.hasFocus && ModalRoute.of(context)?.isCurrent == true) {
+        if (mounted &&
+            !_isExiting.value &&
+            !_screenFocusNode.hasFocus &&
+            !OldSchoolReminderHost.holdsFocus.value &&
+            ModalRoute.of(context)?.isCurrent == true) {
           _screenFocusNode.requestFocus();
         }
       });

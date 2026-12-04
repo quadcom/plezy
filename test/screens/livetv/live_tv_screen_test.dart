@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -62,6 +63,36 @@ void main() {
     expect(find.text(t.liveTv.noFavoriteChannels), findsNothing);
     expect(find.byIcon(Symbols.star_outline_rounded), findsOneWidget);
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
+  });
+
+  // local/plans/tv-focus-traps.md 3g: F on the last favourite swaps the guide
+  // for the empty state; the remote must not be left with nothing focused.
+  testWidgets('removing the last favourite with F keeps a live focus on the empty state', (tester) async {
+    final harness = await _pumpLiveTvScreen(tester);
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      harness.dispose();
+    });
+
+    harness.liveTv.favorites.complete([FavoriteChannel(id: 'channel-a', source: 'server://server-a/provider-a')]);
+    await tester.pumpAndSettle();
+    expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
+
+    final guideFocus = find.byWidgetPredicate(
+      (widget) => widget is Focus && widget.focusNode?.debugLabel == 'guide_tab',
+    );
+    tester.widget<Focus>(guideFocus).focusNode!.requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GuideTab), findsNothing);
+    expect(find.text(t.liveTv.noFavoriteChannels), findsOneWidget);
+    final primary = FocusManager.instance.primaryFocus;
+    expect(primary, isNotNull);
+    expect(primary, isNot(isA<FocusScopeNode>()));
+    expect(primary!.context?.mounted, isTrue);
   });
 
   testWidgets('favorites matching no loaded channel show the favorites empty state', (tester) async {

@@ -169,6 +169,7 @@ class _ArtistDetailScreenState extends BaseMediaListDetailScreen<ArtistDetailScr
       spacing: 4,
       actions: getAppBarActions(),
       onNavigateDown: navigateToGrid,
+      onNavigateLeft: () => focusAppBarBackButton(context),
       onBack: () => Navigator.pop(context),
     );
 

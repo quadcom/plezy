@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/focus/focusable_button.dart';
+import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/seerr/seerr_session.dart';
@@ -161,8 +162,10 @@ Future<void> _pumpSheet(
   required int tmdbId,
   required String title,
   SeerrAccountProvider? account,
+  bool trackInputMode = false,
+  bool settle = true,
 }) async {
-  final app = MaterialApp(
+  final Widget app = MaterialApp(
     theme: ThemeData(extensions: const [testMonoTokens]),
     home: Builder(
       builder: (context) => Scaffold(
@@ -192,13 +195,18 @@ Future<void> _pumpSheet(
       ),
     ),
   );
+  final tracked = trackInputMode ? InputModeTracker(child: app) : app;
   await tester.pumpWidget(
-    account == null ? app : ChangeNotifierProvider<SeerrAccountProvider>.value(value: account, child: app),
+    account == null ? tracked : ChangeNotifierProvider<SeerrAccountProvider>.value(value: account, child: tracked),
   );
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('request'));
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await _pumpFrames(tester);
+  }
 }
 
 Map<String, dynamic> _sonarrServer() => {
@@ -337,6 +345,39 @@ void main() {
     expect(find.text('Season 2'), findsNothing);
     expect(find.text('request'), findsOneWidget);
     expect(find.text('Request submitted'), findsOneWidget);
+  });
+
+  // local/plans/tv-focus-traps.md 3d
+  testWidgets('D-pad focus lands on the first control once loading ends', (tester) async {
+    final pendingSettings = <Completer<http.Response>>[];
+    final mock = MockClient((request) async {
+      switch (request.url.path) {
+        case '/api/v1/settings/public':
+          return _gate(pendingSettings);
+        case '/api/v1/movie/550':
+          return _json({'id': 550, 'title': 'Fight Club'});
+      }
+      fail('unexpected request ${request.url.path}');
+    });
+    final source = _source(mock);
+
+    await _pumpSheet(
+      tester,
+      source: source,
+      kind: MediaKind.movie,
+      tmdbId: 550,
+      title: 'Fight Club',
+      trackInputMode: true,
+      settle: false,
+    );
+    InputModeTracker.reportNonPointerInput();
+    await _pumpFrames(tester);
+    expect(find.byType(LoadingIndicatorBox), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, isNot('seerr_request_submit'));
+
+    pendingSettings.single.complete(_json(_publicSettings()));
+    await tester.pumpAndSettle();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'seerr_request_submit');
   });
 
   testWidgets('movie that is already available offers nothing to request', (tester) async {

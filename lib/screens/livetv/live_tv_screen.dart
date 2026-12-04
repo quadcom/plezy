@@ -572,6 +572,24 @@ class _LiveTvScreenState extends State<LiveTvScreen>
         }
         _refreshFavoriteKeys();
       });
+      if (_guideShowsFavoritesEmptyState) _refocusAfterGuideEmptied();
+    });
+  }
+
+  /// The last favourite went with favourites-only on: the empty state
+  /// replaces the guide and its focus. If focus fell to nothing, its button
+  /// takes it, else the tab bar (local/plans/tv-focus-traps.md 3g). The
+  /// guide's node may still be primary here, its move not yet applied.
+  void _refocusAfterGuideEmptied() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      final primary = FocusManager.instance.primaryFocus;
+      if (primary != null && primary is! FocusScopeNode && primary.context?.mounted == true) return;
+      if (_guideEmptyStateActionFocusNode.context != null) {
+        _guideEmptyStateActionFocusNode.requestFocus();
+      } else {
+        focusTabBar();
+      }
     });
   }
 

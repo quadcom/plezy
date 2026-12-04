@@ -115,4 +115,21 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
   });
+
+  // local/plans/tv-focus-traps.md 3b: the player's focus reclaim waits while
+  // the notice holds focus.
+  testWidgets('with a keyboard, the notice says it holds focus until answered', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    try {
+      await pumpHost(tester);
+      expect(OldSchoolReminderHost.holdsFocus.value, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(OldSchoolReminderHost.holdsFocus.value, isFalse);
+      await finish(tester);
+      expect(OldSchoolReminderHost.holdsFocus.value, isFalse);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 }

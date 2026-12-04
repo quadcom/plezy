@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import '../focus/focusable_action_bar.dart';
 import '../focus/input_mode_tracker.dart';
@@ -7,12 +8,22 @@ import '../media/media_item.dart';
 import '../mixins/grid_focus_node_mixin.dart';
 import '../services/settings_service.dart';
 import '../utils/platform_detector.dart';
+import '../widgets/app_bar_back_button.dart';
 import '../widgets/settings_builder.dart';
 import '../widgets/focusable_media_card.dart';
 import '../widgets/media_card_sliver_layout.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/skeleton_media_card.dart';
 import '../widgets/system_bottom_inset.dart';
+
+/// LEFT from the first button of an app-bar action row: focus the screen's
+/// back arrow where one is shown. TVs hide it, so nothing is found there and
+/// the row keeps its edge trap (local/plans/tv-focus-traps.md 2h).
+void focusAppBarBackButton(BuildContext context) {
+  FocusScope.of(context).traversalDescendants
+      .firstWhereOrNull((node) => node.context?.findAncestorWidgetOfExactType<AppBarBackButton>() != null)
+      ?.requestFocus();
+}
 
 /// Mixin that provides common focus navigation functionality for detail screens.
 /// Handles app bar focus, back navigation, scroll-to-top, and grid item focus management.
@@ -141,6 +152,7 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
       FocusableActionBar(
         key: actionBarKey,
         onNavigateDown: navigateToGrid,
+        onNavigateLeft: () => focusAppBarBackButton(context),
         onBack: () => Navigator.pop(context),
         actions: getAppBarActions(),
       ),

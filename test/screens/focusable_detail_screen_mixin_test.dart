@@ -7,6 +7,7 @@ import 'package:plezy/mixins/grid_focus_node_mixin.dart';
 import 'package:plezy/screens/focusable_detail_screen_mixin.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/platform_detector.dart';
+import 'package:plezy/widgets/app_bar_back_button.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 
 void main() {
@@ -137,9 +138,28 @@ void main() {
     expect(find.byType(_TestDetailScreen), findsNothing);
     expect(find.text('Open collection detail'), findsOneWidget);
   });
+
+  // local/plans/tv-focus-traps.md 2h
+  testWidgets('LEFT from the first app-bar action reaches the back arrow', (tester) async {
+    await _pushDetailSurface(tester, surfaceName: 'collection', hasActions: true, backButton: true);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    final focusedContext = FocusManager.instance.primaryFocus?.context;
+    expect(focusedContext?.findAncestorWidgetOfExactType<AppBarBackButton>(), isNotNull);
+  });
 }
 
-Future<void> _pushDetailSurface(WidgetTester tester, {required String surfaceName, required bool hasActions}) async {
+Future<void> _pushDetailSurface(
+  WidgetTester tester, {
+  required String surfaceName,
+  required bool hasActions,
+  bool backButton = false,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       theme: monoTheme(dark: true).copyWith(platform: TargetPlatform.android),
@@ -148,7 +168,8 @@ Future<void> _pushDetailSurface(WidgetTester tester, {required String surfaceNam
           builder: (context) => TextButton(
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(
-                builder: (_) => _TestDetailScreen(surfaceName: surfaceName, hasActions: hasActions),
+                builder: (_) =>
+                    _TestDetailScreen(surfaceName: surfaceName, hasActions: hasActions, backButton: backButton),
               ),
             ),
             child: Text('Open $surfaceName detail'),
@@ -166,8 +187,9 @@ Future<void> _pushDetailSurface(WidgetTester tester, {required String surfaceNam
 class _TestDetailScreen extends StatefulWidget {
   final String surfaceName;
   final bool hasActions;
+  final bool backButton;
 
-  const _TestDetailScreen({this.surfaceName = 'detail', this.hasActions = false});
+  const _TestDetailScreen({this.surfaceName = 'detail', this.hasActions = false, this.backButton = false});
 
   @override
   State<_TestDetailScreen> createState() => _TestDetailScreenState();
@@ -193,7 +215,11 @@ class _TestDetailScreenState extends State<_TestDetailScreen>
   Widget build(BuildContext context) {
     return buildDetailScaffold(
       slivers: [
-        SliverAppBar(title: Text('${widget.surfaceName} detail'), actions: buildFocusableAppBarActions()),
+        SliverAppBar(
+          leading: widget.backButton ? const AppBarBackButton(style: BackButtonStyle.plain) : null,
+          title: Text('${widget.surfaceName} detail'),
+          actions: buildFocusableAppBarActions(),
+        ),
         SliverToBoxAdapter(
           child: Column(
             children: [

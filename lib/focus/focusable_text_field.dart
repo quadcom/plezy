@@ -282,13 +282,16 @@ KeyEventResult _handleInputKey({
   // field moves to its nearest neighbour instead of dead-ending (the field's
   // own onKeyEvent runs before EditableText, which would otherwise swallow the
   // arrow). Single-line only for UP/DOWN — multiline falls through so
-  // EditableText can move the caret between lines.
+  // EditableText can move the caret between lines, until the caret is at the
+  // text's start (UP) or end (DOWN), where EditableText would keep swallowing
+  // the arrow (local/plans/tv-focus-traps.md 3h).
+  final sel = controller.selection;
   if (key.isUpKey) {
     if (onNavigateUp != null) {
       onNavigateUp();
       return finish(KeyEventResult.handled, 'onNavigateUp');
     }
-    if (!isMultiline) {
+    if (!isMultiline || (sel.isCollapsed && sel.baseOffset == 0)) {
       final moved = node.focusInDirection(TraversalDirection.up);
       return finish(moved ? KeyEventResult.handled : KeyEventResult.ignored, 'focusInDirection-up');
     }
@@ -298,13 +301,12 @@ KeyEventResult _handleInputKey({
       onNavigateDown();
       return finish(KeyEventResult.handled, 'onNavigateDown');
     }
-    if (!isMultiline) {
+    if (!isMultiline || (sel.isCollapsed && sel.baseOffset == controller.text.length)) {
       final moved = node.focusInDirection(TraversalDirection.down);
       return finish(moved ? KeyEventResult.handled : KeyEventResult.ignored, 'focusInDirection-down');
     }
   }
 
-  final sel = controller.selection;
   if (sel.isCollapsed) {
     if (key.isLeftKey && sel.baseOffset == 0) {
       if (onNavigateLeft != null) {

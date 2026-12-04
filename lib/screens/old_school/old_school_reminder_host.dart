@@ -39,6 +39,11 @@ class OldSchoolReminderHost extends StatefulWidget {
 
   const OldSchoolReminderHost({super.key, required this.child, this.service, this.navigator});
 
+  /// Whether the notice holds the remote's focus. The video player's focus
+  /// reclaim waits while it does, so OK and Back reach the notice, and takes
+  /// focus back when it lets go (local/plans/tv-focus-traps.md 3b).
+  static final ValueNotifier<bool> holdsFocus = ValueNotifier(false);
+
   @override
   State<OldSchoolReminderHost> createState() => _OldSchoolReminderHostState();
 }
@@ -83,6 +88,7 @@ class _OldSchoolReminderHostState extends State<OldSchoolReminderHost> with Sing
     super.initState();
     _service.due.addListener(_onDue);
     _service.addListener(_tryPendingOpen);
+    _noticeFocus.addListener(_syncHoldsFocus);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _onDue();
     });
@@ -95,6 +101,9 @@ class _OldSchoolReminderHostState extends State<OldSchoolReminderHost> with Sing
       );
     }
   }
+
+  // Only while a notice shows: a closed notice never blocks the player's reclaim.
+  void _syncHoldsFocus() => OldSchoolReminderHost.holdsFocus.value = _noticeFocus.hasFocus && _showing != null;
 
   void _openFromNotification(String channelId) {
     _pendingOpen = channelId;
@@ -121,6 +130,8 @@ class _OldSchoolReminderHostState extends State<OldSchoolReminderHost> with Sing
     _tick?.cancel();
     _clearDrawn?.cancel();
     _entrance.dispose();
+    _noticeFocus.removeListener(_syncHoldsFocus);
+    OldSchoolReminderHost.holdsFocus.value = false;
     _noticeFocus.dispose();
     super.dispose();
   }
@@ -212,7 +223,14 @@ class _OldSchoolReminderHostState extends State<OldSchoolReminderHost> with Sing
         }
       });
     }
-    if (restoreFocus && previous != null && previous.context != null && previous.canRequestFocus) {
+    _syncHoldsFocus();
+    // A scope as "previous" would hand focus straight back to the notice, its
+    // remembered child (local/plans/tv-focus-traps.md 3b).
+    if (restoreFocus &&
+        previous != null &&
+        previous is! FocusScopeNode &&
+        previous.context != null &&
+        previous.canRequestFocus) {
       previous.requestFocus();
     } else if (_noticeFocus.hasFocus) {
       _noticeFocus.unfocus();

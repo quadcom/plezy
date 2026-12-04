@@ -29,6 +29,7 @@ import '../../utils/platform_detector.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/desktop_app_bar.dart';
 import '../../widgets/system_bottom_inset.dart';
+import '../focusable_detail_screen_mixin.dart' show focusAppBarBackButton;
 
 const previousStartupFailureKey = Key('logs-previous-startup-failure');
 
@@ -472,6 +473,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
                       pinned: true,
                       actions: [
                         FocusableActionBar(
+                          onNavigateLeft: () => focusAppBarBackButton(context),
                           actions: [
                             FocusableAction(
                               icon: Symbols.refresh_rounded,

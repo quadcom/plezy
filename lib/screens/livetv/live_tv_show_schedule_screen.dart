@@ -18,6 +18,7 @@ import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../../widgets/settings_section.dart';
+import '../focusable_detail_screen_mixin.dart' show focusAppBarBackButton;
 import 'live_tv_actions_mixin.dart';
 import 'livetv_recording_actions.dart';
 import 'livetv_styles.dart';
@@ -125,6 +126,7 @@ class _LiveTvShowScheduleScreenState extends State<LiveTvShowScheduleScreen>
           actions: showRecord
               ? [
                   FocusableActionBar(
+                    onNavigateLeft: () => focusAppBarBackButton(context),
                     actions: [
                       FocusableAction(
                         icon: Symbols.fiber_manual_record_rounded,

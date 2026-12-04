@@ -225,7 +225,12 @@ class _IptvGuideViewState extends State<IptvGuideView> {
       final channels = _c.channels;
       final filterChanged = _lastFilter != _c.filter;
       _lastFilter = _c.filter;
-      if (channels.isEmpty) return;
+      if (channels.isEmpty) {
+        // Row 0 keeps Up to the tabs working when a reload empties the list
+        // (local/plans/tv-focus-traps.md 3f).
+        _row = 0;
+        return;
+      }
       if (_row >= channels.length) _row = channels.length - 1;
       if (filterChanged && _placedInitialFocus) {
         _row = 0;

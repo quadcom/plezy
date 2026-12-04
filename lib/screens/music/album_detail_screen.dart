@@ -313,6 +313,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
       spacing: 4,
       actions: getAppBarActions(),
       onNavigateDown: navigateToGrid,
+      onNavigateLeft: () => focusAppBarBackButton(context),
       onBack: () => Navigator.pop(context),
     );
 

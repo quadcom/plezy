@@ -54,7 +54,7 @@ import '../../utils/error_message_utils.dart';
 /// edges trapped) · UP → seek bar (LEFT/RIGHT = ±10s with key-repeat
 /// acceleration) · seek UP → ⋮ overflow · transport DOWN → utility row
 /// (Lyrics, Queue) · Lyrics toggle focuses the lyrics pane (BACK/DOWN-out
-/// returns to transport) · BACK pops. Focus is always a text-based
+/// returns to transport; LEFT from a row's first control re-enters it) · BACK pops. Focus is always a text-based
 /// background fill.
 class NowPlayingScreen extends StatefulWidget {
   const NowPlayingScreen({super.key});
@@ -153,6 +153,16 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   }
 
   void _focusTransport() => _playPauseFocusNode.requestFocus();
+
+  /// TV: LEFT from the leftmost control reaches the lyrics pane beside the
+  /// controls while it shows (local/plans/tv-focus-traps.md 3i). Null keeps
+  /// the row's edge trap.
+  VoidCallback? get _tvLeftToLyrics {
+    if (!PlatformDetector.isTV() || !_showLyrics) return null;
+    return () {
+      if (_lyricsPaneFocusNode.context != null) _lyricsPaneFocusNode.requestFocus();
+    };
+  }
 
   void _pop() => Navigator.pop(context);
 
@@ -618,7 +628,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
         onPressed: showMenu,
         onNavigateDown: focusable ? _seekFocusNode.requestFocus : null,
         onNavigateUp: focusable ? () {} : null,
-        onNavigateLeft: focusable ? () {} : null,
+        onNavigateLeft: focusable ? (_tvLeftToLyrics ?? () {}) : null,
         onNavigateRight: focusable ? () {} : null,
         onBack: focusable ? _pop : null,
         useBackgroundFocus: focusable,
@@ -731,6 +741,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
       spacing: 8,
       onNavigateUp: _seekFocusNode.requestFocus,
       onNavigateDown: () => _utilityBarKey.currentState?.requestFocusOnFirst(),
+      onNavigateLeft: _tvLeftToLyrics,
       onBack: _pop,
       actions: [
         FocusableAction(
@@ -808,6 +819,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
         // Bottom of the chain — trap DOWN so focus can't escape the screen.
         // ignore: no-empty-block
         onNavigateDown: () {},
+        onNavigateLeft: _tvLeftToLyrics,
         onBack: _pop,
         actions: [
           FocusableAction(
