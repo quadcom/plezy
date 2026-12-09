@@ -13,6 +13,42 @@ JellyfinMediaItem _jfTrailer(String id, String title, {String? path}) =>
 void main() {
   const show = PlexMediaItem(id: 'show', kind: MediaKind.show, title: 'Monster');
 
+  group('isExtraVideo (no display switch for these)', () {
+    test('trailers and other extras count', () {
+      expect(isExtraVideo(_trailer('a', 'Monster')), isTrue);
+      expect(isExtraVideo(_jfTrailer('b', 'WAR')), isTrue);
+      expect(isExtraVideo(const PlexMediaItem(id: 'c', kind: MediaKind.clip, subtype: 'behindTheScenes')), isTrue);
+      expect(
+        isExtraVideo(const JellyfinMediaItem(id: 'd', kind: MediaKind.clip, raw: {'ExtraType': 'Featurette'})),
+        isTrue,
+      );
+    });
+
+    test('a Coming Soon film counts (its video is its trailer)', () {
+      const comingSoon = JellyfinMediaItem(
+        id: 'e',
+        kind: MediaKind.movie,
+        raw: {'Path': '/movies/Film (2027)/Film (2027) {edition-Trailer}.mkv'},
+      );
+      expect(isExtraVideo(comingSoon), isTrue);
+    });
+
+    test('main media, home videos and music videos do not', () {
+      expect(
+        isExtraVideo(const JellyfinMediaItem(id: 'f', kind: MediaKind.movie, raw: {'Path': '/m/Film.mkv'})),
+        isFalse,
+      );
+      expect(isExtraVideo(const JellyfinMediaItem(id: 'g', kind: MediaKind.episode)), isFalse);
+      expect(isExtraVideo(const PlexMediaItem(id: 'h', kind: MediaKind.clip, subtype: 'clip')), isFalse);
+      expect(isExtraVideo(const PlexMediaItem(id: 'i', kind: MediaKind.clip, subtype: 'musicVideo')), isFalse);
+      expect(
+        isExtraVideo(const JellyfinMediaItem(id: 'j', kind: MediaKind.clip, raw: {'Type': 'MusicVideo'})),
+        isFalse,
+      );
+      expect(isExtraVideo(const JellyfinMediaItem(id: 'k', kind: MediaKind.clip, raw: {'ExtraType': ''})), isFalse);
+    });
+  });
+
   group('trailerSeasonNumber', () {
     test('reads the season from PMB names', () {
       expect(trailerSeasonNumber(_trailer('a', 'Monster S02')), 2);

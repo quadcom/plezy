@@ -1878,7 +1878,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       showErrorSnackBar(context, t.discover.noTrailer);
       return;
     }
-    await navigateToVideoPlayer(context, metadata: trailer);
+    // A plain Season 0 episode to the player: say it is a trailer so the TV
+    // doesn't switch display mode for it.
+    await navigateToVideoPlayer(context, metadata: trailer, isTrailer: true);
   }
 
   /// A banner slide in the PlezyFin look (PLAN_SHA_16 part B, agreed with

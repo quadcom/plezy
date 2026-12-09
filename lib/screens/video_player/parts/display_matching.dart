@@ -21,9 +21,22 @@ extension _VideoPlayerDisplayMatchingMethods on VideoPlayerScreenState {
   /// [_oldSchoolFilmFps] whatever plays, so only the first open switches and
   /// leaving restores the TV's mode as any player exit does.
   /// Old School's Match source, while on, matches both like normal playback.
+  /// Trailers and other extras never switch (Adrian, 2026-12-08): only main
+  /// media is worth blanking the TV for.
   bool _matchesFrameRate(SettingsService settingsService) => widget.isOldSchool
       ? _oldSchoolMatchingSource || settingsService.read(SettingsService.oldSchoolFilmRate)
-      : settingsService.read(SettingsService.matchContentFrameRate);
+      : !_isExtraPlayback && settingsService.read(SettingsService.matchContentFrameRate);
+
+  /// The open item is a trailer or another extra, which skips display
+  /// matching everywhere but Old School (local/plans/trailer-no-rate-switch.md).
+  bool get _isExtraPlayback =>
+      isExtraVideo(_currentMetadata) || (widget.isTrailer && _currentMetadata.id == widget.metadata.id);
+
+  /// Log once per open that display matching was skipped for an extra.
+  void _logExtraMatchingSkip() {
+    if (widget.isOldSchool || !_isExtraPlayback) return;
+    appLogger.d('Display matching: skipped for trailer/extra ${_currentMetadata.id}');
+  }
 
   /// The rate a frame-rate switch aims for: the content's own, or film rate
   /// in Old School.
@@ -32,8 +45,9 @@ extension _VideoPlayerDisplayMatchingMethods on VideoPlayerScreenState {
 
   /// The user's resolution matching setting, off in Old School likewise
   /// unless Match source is on.
-  bool _matchesResolution(SettingsService settingsService) =>
-      widget.isOldSchool ? _oldSchoolMatchingSource : settingsService.read(SettingsService.matchContentResolution);
+  bool _matchesResolution(SettingsService settingsService) => widget.isOldSchool
+      ? _oldSchoolMatchingSource
+      : !_isExtraPlayback && settingsService.read(SettingsService.matchContentResolution);
 
   bool get _oldSchoolMatchingSource => widget.isOldSchool && _os.matchSourceEntry != null;
 
@@ -199,6 +213,13 @@ extension _VideoPlayerDisplayMatchingMethods on VideoPlayerScreenState {
   /// raises above 1.0 for PQ/HLG (and Dolby Vision base layers).
   Future<void> _applyWindowsDisplayMatching() async {
     if (player == null || _displayModeService == null) return;
+    // No refresh-rate or HDR switch for trailers and extras (Adrian,
+    // 2026-12-08). Nothing is applied, so nothing is restored on exit. Old
+    // School keeps its own rules.
+    if (!widget.isOldSchool && _isExtraPlayback) {
+      _logExtraMatchingSkip();
+      return;
+    }
 
     try {
       final output = await PlayerOutputFormat.read(player!);

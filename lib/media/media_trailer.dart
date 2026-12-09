@@ -27,6 +27,22 @@ bool isTrailerExtra(MediaItem extra) {
       (raw?['Type'] as String?)?.toLowerCase() == 'trailer';
 }
 
+/// Whether [item] is a trailer or another extra (featurette, behind the
+/// scenes, interview, deleted scene...) rather than main media. A Coming Soon
+/// film's own video is its trailer, so it counts too. Home videos and music
+/// videos are main media. The player skips display matching (frame rate,
+/// resolution, Windows refresh rate and HDR) for these (Adrian, 2026-12-08,
+/// local/plans/trailer-no-rate-switch.md).
+bool isExtraVideo(MediaItem item) {
+  if (isTrailerExtra(item) || item.isComingSoonStandIn) return true;
+  if (item case PlexMediaItem(:final subtype?)) {
+    final kind = subtype.toLowerCase();
+    return item.kind == MediaKind.clip && kind != 'clip' && kind != 'musicvideo';
+  }
+  final extraType = item.raw?['ExtraType'];
+  return extraType is String && extraType.isNotEmpty;
+}
+
 /// The season a trailer's name gives: "S02", "s2", "Season 2", "Season02",
 /// anywhere in the name, first match wins. PMB's own rule
 /// (`requests/app/trailers.py` `season_of`), shared with the web fork

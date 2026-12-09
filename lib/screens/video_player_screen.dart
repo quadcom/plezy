@@ -24,6 +24,7 @@ import '../media/media_server_user_profile.dart';
 import '../media/media_item.dart';
 import '../media/media_item_types.dart';
 import '../media/media_server_client.dart';
+import '../media/media_trailer.dart';
 import '../media/episode_collection.dart';
 import '../media/live_tv_support.dart';
 import '../models/livetv_capture_buffer.dart';
@@ -520,6 +521,11 @@ class VideoPlayerScreen extends StatefulWidget {
 
   bool get isIptv => iptv != null;
 
+  /// The caller is playing a trailer the item itself doesn't mark as one
+  /// (a New Shows series' Season 0 special). Display matching is skipped
+  /// for it, as for any extra (local/plans/trailer-no-rate-switch.md).
+  final bool isTrailer;
+
   const VideoPlayerScreen({
     super.key,
     required this.metadata,
@@ -540,6 +546,7 @@ class VideoPlayerScreen extends StatefulWidget {
     this.strictMediaSelection = false,
     this.isLaunchCurrent,
     this.launchObserver,
+    this.isTrailer = false,
   });
 
   @override
