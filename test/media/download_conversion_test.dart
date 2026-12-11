@@ -3,6 +3,7 @@ import 'package:plezy/media/download_conversion.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
 import 'package:plezy/services/jellyfin_download_conversion.dart';
 import 'package:plezy/services/jellyfin_playback_urls.dart';
+import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/quality_preset_labels.dart';
 
 // local/plans/download-quality-and-folder.md (plan 85)
@@ -87,6 +88,11 @@ void main() {
       TranscodeQualityPreset.p720_3mbps,
       TranscodeQualityPreset.p480_1_5mbps,
     ]);
+  });
+
+  test('downloads default to 720p and Stereo (Adrian, 2026-12-11)', () {
+    expect(SettingsService.downloadQualityPreset.defaultValue, TranscodeQualityPreset.p720_3mbps);
+    expect(SettingsService.downloadAudioFormat.defaultValue, DownloadAudioFormat.stereo);
   });
 
   test('a stored tag gives back the settings it was converted with', () {

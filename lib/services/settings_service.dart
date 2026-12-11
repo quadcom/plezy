@@ -613,18 +613,20 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// Quality new video downloads are converted to; Original keeps the file as it is.
   /// A device setting (local/plans/download-quality-and-folder.md): only the short
-  /// list in [downloadQualityChoices] is offered.
+  /// list in [downloadQualityChoices] is offered. Defaults to 720p 3 Mbps (Adrian,
+  /// 2026-12-11: "Set the default download quality on devices to 720p/stereo").
   static const downloadQualityPreset = EnumPref<TranscodeQualityPreset>(
     'download_quality_preset',
     values: TranscodeQualityPreset.values,
-    defaultValue: TranscodeQualityPreset.original,
+    defaultValue: TranscodeQualityPreset.p720_3mbps,
   );
 
-  /// Sound of new video downloads: original, AAC 5.1 or AAC stereo. A device setting.
+  /// Sound of new video downloads: original, AAC 5.1 or AAC stereo. A device setting,
+  /// Stereo by default (same request as [downloadQualityPreset]).
   static const downloadAudioFormat = EnumPref<DownloadAudioFormat>(
     'download_audio_format',
     values: DownloadAudioFormat.values,
-    defaultValue: DownloadAudioFormat.original,
+    defaultValue: DownloadAudioFormat.stereo,
   );
 
   /// Set once the first download has asked where downloads go (the storage
