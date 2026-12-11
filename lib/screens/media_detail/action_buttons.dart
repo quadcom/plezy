@@ -760,6 +760,11 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         icon: const AppIcon(Symbols.schedule_rounded, fill: 1),
         tooltip: currentFile != null && currentFile.contains('episodes')
             ? t.downloads.queuedFilesTooltip(files: currentFile)
+            // Plan 86: the server converts it ahead before it downloads.
+            : currentFile == 'server-queued'
+            ? t.downloads.preparingOnServerTooltip
+            : currentFile != null && currentFile.startsWith('server-converting:')
+            ? t.downloads.convertingOnServerTooltip(percent: currentFile.substring('server-converting:'.length))
             : t.downloads.queuedTooltip,
         interactive: false,
       );

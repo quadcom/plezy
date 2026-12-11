@@ -4807,6 +4807,12 @@ class Translations$downloads$en {
 	/// en: 'Queued'
 	String get queuedTooltip => 'Queued';
 
+	/// en: 'Waiting for the server to convert it'
+	String get preparingOnServerTooltip => 'Waiting for the server to convert it';
+
+	/// en: 'The server is converting it (${percent}%)'
+	String convertingOnServerTooltip({required Object percent}) => 'The server is converting it (${percent}%)';
+
 	/// en: 'Queued ${files}'
 	String queuedFilesTooltip({required Object files}) => 'Queued ${files}';
 
@@ -10079,6 +10085,8 @@ extension on Translations {
 			'downloads.deleting' => 'Deleting...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Deleting ${title}... (${current} of ${total})',
 			'downloads.queuedTooltip' => 'Queued',
+			'downloads.preparingOnServerTooltip' => 'Waiting for the server to convert it',
+			'downloads.convertingOnServerTooltip' => ({required Object percent}) => 'The server is converting it (${percent}%)',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Queued ${files}',
 			'downloads.downloadingTooltip' => 'Downloading...',
 			'downloads.downloadingFilesTooltip' => ({required Object files}) => 'Downloading ${files}',
@@ -10359,10 +10367,10 @@ extension on Translations {
 			'metadataEdit.squareArt' => 'Square Art',
 			'metadataEdit.selectPoster' => 'Select Poster',
 			'metadataEdit.selectBackground' => 'Select Background',
-			'metadataEdit.selectLogo' => 'Select Logo',
-			'metadataEdit.selectSquareArt' => 'Select Square Art',
 			_ => null,
 		} ?? switch (path) {
+			'metadataEdit.selectLogo' => 'Select Logo',
+			'metadataEdit.selectSquareArt' => 'Select Square Art',
 			'metadataEdit.fromUrl' => 'From URL',
 			'metadataEdit.uploadFile' => 'Upload File',
 			'metadataEdit.enterImageUrl' => 'Enter image URL',

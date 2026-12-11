@@ -61,6 +61,10 @@ class DownloadResolution {
   /// length up front and cannot resume halfway.
   final DownloadConversionPlan? conversion;
 
+  /// The sound track a converted copy keeps (backend stream index), for a server-prepared
+  /// download (plan 86). Null for originals.
+  final int? audioStreamIndex;
+
   bool get isConverted => conversion != null;
 
   const DownloadResolution({
@@ -69,5 +73,6 @@ class DownloadResolution {
     this.externalSubtitles = const [],
     this.externalSubtitlesResolved = true,
     this.conversion,
+    this.audioStreamIndex,
   });
 }

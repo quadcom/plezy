@@ -13,6 +13,7 @@ import '../database/app_database.dart';
 import '../database/download_operations.dart';
 import '../media/download_conversion.dart';
 import '../media/download_resolution.dart';
+import '../media/server_prepared_downloads.dart';
 import '../media/media_backend.dart';
 import '../media/media_item.dart';
 import '../media/media_item_merge.dart';
@@ -27,6 +28,7 @@ import 'jellyfin_cache_resolver.dart';
 import 'plex_api_cache.dart';
 import 'settings_service.dart';
 import 'saf_storage_service.dart';
+import 'server_prepared_download_coordinator.dart';
 import 'package:saf_util/saf_util_platform_interface.dart' show SafDocumentFile;
 import '../models/download_models.dart';
 import '../services/offline_mode_source.dart';
@@ -192,6 +194,17 @@ class DownloadManagerService {
 
   // Keys whose completion callback is in-flight — prevents orphan scan from re-queuing them
   final Set<String> _completingKeys = {};
+
+  // Plan 86: downloads PlezyFin converts ahead. Waiting ones are skipped by the queue until a
+  // status poll settles them, which re-drives the queue.
+  late final ServerPreparedDownloadCoordinator _serverPrep = ServerPreparedDownloadCoordinator(
+    onSettled: (_) {
+      final client = _fallbackClient;
+      if (client != null && !_disposed) unawaited(_processQueue(client));
+    },
+    onRequestCreated: (globalKey, requestId) => _database.updateDownloadServerRequest(globalKey, requestId),
+    onStatus: _emitServerPrepStatus,
+  );
 
   // Prevents concurrent _processQueue calls
   bool _isProcessingQueue = false;
@@ -582,6 +595,14 @@ class DownloadManagerService {
   Future<void> _deleteDownloadRowAndRelease(String globalKey) {
     return _serializeSafOwnership(() async {
       final row = await _database.getDownloadedMedia(globalKey);
+      // Plan 86: a deleted or cancelled download no longer needs the server's copy.
+      final serverRequestId = row?.serverRequestId;
+      if (serverRequestId != null) {
+        final client = await _getClientForDownloadKey(globalKey);
+        unawaited(_releaseServerRequest(globalKey, serverRequestId, client: client, clearRow: false));
+      } else {
+        _serverPrep.remove(globalKey);
+      }
       String? root = row?.safRootUri;
       final videoUri = row?.videoFilePath;
       if (root == null && videoUri != null && Uri.tryParse(videoUri)?.scheme == 'content') {
@@ -1907,7 +1928,9 @@ class DownloadManagerService {
             break;
           }
 
-          final nextItem = await _database.getNextQueueItem(excludedGlobalKeys: skippedGlobalKeys);
+          final nextItem = await _database.getNextQueueItem(
+            excludedGlobalKeys: {...skippedGlobalKeys, ..._serverPrep.waitingKeys},
+          );
           if (nextItem == null) break;
 
           // Resolve the correct client for the item's server/scope — skip if unavailable.
@@ -1924,6 +1947,8 @@ class DownloadManagerService {
             _consecutiveQueueFailures++;
           }
         }
+        // Plan 86: everything this pass handed to the server goes out in one Prepare per server.
+        await _serverPrep.flush();
         // A fresh pass gets a fresh skip set: a rerun request means server
         // availability may have changed under the pass that just finished.
       } while (_queueRerunRequested &&
@@ -2127,13 +2152,49 @@ class DownloadManagerService {
       if (resolution.mediaSourceId != null && resolution.mediaSourceId != existing.mediaSourceId) {
         await _database.updateDownloadMediaSource(globalKey, resolution.mediaSourceId);
       }
+      // Plan 86: a PlezyFin server that converts ahead turns this live conversion into a finished,
+      // resumable file. Older servers (no /PlezyFin/Downloads) keep the live path.
+      var fromServerFile = false;
+      if (resolution.isConverted && client is ServerPreparedDownloadsClient) {
+        final serverClient = client as ServerPreparedDownloadsClient;
+        if (await serverClient.serverDownloadsInfo() != null) {
+          final step = await _serverPreparedStep(globalKey, existing, serverClient, metadata, resolution, conversion);
+          switch (step) {
+            case _ServerStepWaiting():
+              await _database.updateDownloadStatus(globalKey, DownloadStatus.queued.index);
+              _emitServerPrepStatus(globalKey, _serverPrep.lastKnown(globalKey));
+              return true;
+            case _ServerStepReady(:final url):
+              resolution = DownloadResolution(
+                videoUrl: url,
+                mediaSourceId: resolution.mediaSourceId,
+                externalSubtitles: resolution.externalSubtitles,
+                externalSubtitlesResolved: resolution.externalSubtitlesResolved,
+                conversion: resolution.conversion,
+                audioStreamIndex: resolution.audioStreamIndex,
+              );
+              fromServerFile = true;
+            case _ServerStepOriginal():
+              resolution = await client.resolveDownload(
+                metadata,
+                mediaIndex: selectedMediaIndex,
+                mediaSourceId: existing.mediaSourceId,
+              );
+              if (resolution.videoUrl == null) throw Exception('Could not get video URL for $globalKey');
+            case _ServerStepLive():
+              break;
+          }
+        }
+      }
       final conversionTag = resolution.conversion?.storageTag;
       if (conversionTag != existing.conversionTag) {
         await _database.updateDownloadConversionTag(globalKey, conversionTag);
       }
-      // A converted stream arrives with no length; the estimate drives the progress bar
+      // A live converted stream arrives with no length; the estimate drives the progress bar
       // and the free-space check instead. It cannot resume halfway, so it never pauses.
-      final estimatedBytes = resolution.conversion?.estimatedBytes;
+      // A server-prepared file (plan 86) has a real length and resumes like an original.
+      final liveConversion = resolution.isConverted && !fromServerFile;
+      final estimatedBytes = liveConversion ? resolution.conversion?.estimatedBytes : null;
       final taskHeaders = <String, String>{
         if (estimatedBytes != null && estimatedBytes > 0) 'Known-Content-Length': '$estimatedBytes',
       };
@@ -2145,7 +2206,8 @@ class DownloadManagerService {
         return true;
       }
 
-      final ext = downloadExtensionFromUrl(resolution.videoUrl!) ?? 'mp4';
+      // A server-prepared file's address (`.../File`) carries no extension; it is always MKV.
+      final ext = fromServerFile ? 'mkv' : downloadExtensionFromUrl(resolution.videoUrl!) ?? 'mp4';
 
       final showYear = metadata.isEpisode
           ? await _fetchShowYear(serverId, metadata.grandparentId, clientScopeId: existing.clientScopeId)
@@ -2241,7 +2303,7 @@ class DownloadManagerService {
             requiresWiFi: requiresWiFi,
             headers: taskHeaders,
             retries: _nativeRetries,
-            allowPause: !resolution.isConverted,
+            allowPause: !liveConversion,
             metaData: globalKey,
             displayName: displayName,
           );
@@ -2724,6 +2786,9 @@ class DownloadManagerService {
 
       await _database.updateVideoFilePath(globalKey, storedPath);
       appLogger.d('Video download completed for $globalKey');
+      // Plan 86: tell PlezyFin the prepared file is saved, so it can drop its copy.
+      final serverRequestId = (await _database.getDownloadedMedia(globalKey))?.serverRequestId;
+      if (serverRequestId != null) unawaited(_releaseServerRequest(globalKey, serverRequestId));
 
       // ── Phase 2 (best-effort): supplementary downloads ──
       final persistedQueueItem = await (_database.select(
@@ -3038,6 +3103,119 @@ class DownloadManagerService {
     }
 
     return allSettled;
+  }
+
+  /// Plan 86: decide what a download the server can convert ahead does now.
+  Future<_ServerStep> _serverPreparedStep(
+    String globalKey,
+    DownloadedMediaItem row,
+    ServerPreparedDownloadsClient client,
+    MediaItem metadata,
+    DownloadResolution resolution,
+    DownloadConversion conversion,
+  ) async {
+    void addPending() => _serverPrep.addPending(
+      globalKey,
+      client,
+      ServerDownloadPrepareItem(
+        itemId: metadata.id,
+        mediaSourceId: resolution.mediaSourceId,
+        quality: conversion.quality.name,
+        audio: conversion.audio.name,
+        audioStreamIndex: resolution.audioStreamIndex,
+      ),
+    );
+
+    final requestId = row.serverRequestId;
+    var state = _serverPrep.lastKnown(globalKey);
+    if (state == null && requestId != null) {
+      try {
+        state = (await client.fetchServerDownloads([requestId])).where((r) => r.requestId == requestId).firstOrNull;
+      } catch (e) {
+        appLogger.w('Server download status for $globalKey failed; converting live instead', error: e);
+        return const _ServerStepLive();
+      }
+      state ??= ServerDownloadRequest(requestId: requestId, state: ServerDownloadState.unknown);
+    }
+    if (state == null) {
+      addPending();
+      return const _ServerStepWaiting();
+    }
+
+    switch (state.state) {
+      case ServerDownloadState.ready:
+        _serverPrep.remove(globalKey);
+        appLogger.i('Server-prepared file ready for $globalKey (${state.sizeBytes ?? '?'} bytes)');
+        return _ServerStepReady(client.serverDownloadFileUrl(state.requestId));
+      case ServerDownloadState.queued || ServerDownloadState.converting:
+        _serverPrep.addWaiting(globalKey, client, state.requestId);
+        return const _ServerStepWaiting();
+      case ServerDownloadState.original:
+        await _releaseServerRequest(globalKey, state.requestId, client: client as MediaServerClient);
+        return const _ServerStepOriginal();
+      case ServerDownloadState.failed:
+        appLogger.w('Server could not convert $globalKey (${state.reason ?? 'no reason'}); converting live instead');
+        if (state.requestId.isNotEmpty) {
+          await _releaseServerRequest(globalKey, state.requestId, client: client as MediaServerClient);
+        } else {
+          _serverPrep.remove(globalKey);
+        }
+        return const _ServerStepLive();
+      case ServerDownloadState.unknown:
+        // The server no longer knows the request (expired or reset): ask once more. A second
+        // miss in a row converts live, so it can never loop.
+        if (requestId != null) await _database.updateDownloadServerRequest(globalKey, null);
+        if (state.requestId.isEmpty || _serverPrepRetried.contains(globalKey)) {
+          _serverPrepRetried.remove(globalKey);
+          _serverPrep.remove(globalKey);
+          return const _ServerStepLive();
+        }
+        _serverPrepRetried.add(globalKey);
+        addPending();
+        return const _ServerStepWaiting();
+    }
+  }
+
+  final Set<String> _serverPrepRetried = {};
+
+  /// Release a server request (best effort) and forget it on the row.
+  Future<void> _releaseServerRequest(
+    String globalKey,
+    String requestId, {
+    MediaServerClient? client,
+    bool clearRow = true,
+  }) async {
+    _serverPrep.remove(globalKey);
+    _serverPrepRetried.remove(globalKey);
+    try {
+      final resolved = client ?? await _getClientForDownloadKey(globalKey);
+      if (resolved is ServerPreparedDownloadsClient) {
+        await (resolved as ServerPreparedDownloadsClient).releaseServerDownload(requestId);
+      }
+    } catch (e) {
+      appLogger.w('Could not release server download $requestId for $globalKey', error: e);
+    }
+    if (clearRow) {
+      try {
+        await _database.updateDownloadServerRequest(globalKey, null);
+      } catch (_) {
+        // Row already gone.
+      }
+    }
+  }
+
+  /// Show a waiting download as queued with what the server is doing: `server-queued` or
+  /// `server-converting:<percent>` in [DownloadProgress.currentFile] (the download button
+  /// turns those into words).
+  void _emitServerPrepStatus(String globalKey, ServerDownloadRequest? request) {
+    if (request != null && !request.state.isWaiting) return;
+    final converting = request?.state == ServerDownloadState.converting;
+    _emitProgress(
+      globalKey,
+      DownloadStatus.queued,
+      converting ? (request?.percent ?? 0) : 0,
+      currentFile: converting ? 'server-converting:${request?.percent ?? 0}' : 'server-queued',
+    );
   }
 
   void _emitProgress(
@@ -3990,6 +4168,7 @@ class DownloadManagerService {
 
   void dispose() {
     _disposed = true;
+    _serverPrep.dispose();
     for (final timer in _progressDebounceTimers.values) {
       timer.cancel();
     }
@@ -4072,4 +4251,30 @@ Future<bool> moveFileAcrossVolumes(File source, String targetPath) async {
     appLogger.w('Could not move ${source.path} to $targetPath', error: e);
     return false;
   }
+}
+
+/// What [DownloadManagerService] does with a download the server can convert ahead (plan 86).
+sealed class _ServerStep {
+  const _ServerStep();
+}
+
+/// On the server's queue: leave it queued; a status poll re-drives it.
+class _ServerStepWaiting extends _ServerStep {
+  const _ServerStepWaiting();
+}
+
+/// The finished file is ready at [url].
+class _ServerStepReady extends _ServerStep {
+  final String url;
+  const _ServerStepReady(this.url);
+}
+
+/// The server says nothing needs converting: download the original file.
+class _ServerStepOriginal extends _ServerStep {
+  const _ServerStepOriginal();
+}
+
+/// Convert live, as before plan 86.
+class _ServerStepLive extends _ServerStep {
+  const _ServerStepLive();
 }

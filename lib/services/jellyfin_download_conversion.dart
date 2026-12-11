@@ -3,6 +3,7 @@
 library;
 
 import '../media/download_conversion.dart';
+import '../models/transcode_quality_preset.dart';
 import '../utils/json_utils.dart';
 
 /// The audio stream a converted download keeps: the source's
@@ -57,6 +58,12 @@ DownloadSourceFacts jellyfinDownloadSourceFacts(Map<String, dynamic> source) {
     runtime: ticks == null || ticks <= 0 ? null : Duration(microseconds: ticks ~/ 10),
   );
 }
+
+/// The size a download at [preset] is capped to. Same as the player's preset except 480p,
+/// which downloads at 854x480 so a 16:9 film comes out 854x480 rather than 720x405
+/// (agreed with PlezyFin PLAN_PFN_141, 2026-12-11; plan 86).
+String? downloadResolutionFor(TranscodeQualityPreset preset) =>
+    preset == TranscodeQualityPreset.p480_1_5mbps ? '854x480' : preset.videoResolution;
 
 /// Width/height caps for a preset's `"1920x1080"` resolution string.
 ({int? width, int? height}) downloadPresetCaps(String? resolution) {

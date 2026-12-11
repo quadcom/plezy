@@ -366,7 +366,7 @@ class AppDatabase extends _$AppDatabase {
   static const FormatException _invalidRecoveryImage = FormatException('Invalid tvOS database recovery image');
 
   @override
-  int get schemaVersion => 24;
+  int get schemaVersion => 25;
 
   @override
   MigrationStrategy get migration {
@@ -756,6 +756,13 @@ class AppDatabase extends _$AppDatabase {
           await _ignoreAlreadyExists(
             'DownloadedMedia.conversionTag column',
             () => m.addColumn(downloadedMedia, downloadedMedia.conversionTag),
+          );
+        }
+        if (from < 25) {
+          appLogger.i('Adding DownloadedMedia.serverRequestId column (v25 migration)');
+          await _ignoreAlreadyExists(
+            'DownloadedMedia.serverRequestId column',
+            () => m.addColumn(downloadedMedia, downloadedMedia.serverRequestId),
           );
         }
       },

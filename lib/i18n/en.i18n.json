@@ -1942,6 +1942,8 @@
     "deleting": "Deleting...",
     "deletingWithProgress": "Deleting ${title}... (${current} of ${total})",
     "queuedTooltip": "Queued",
+    "preparingOnServerTooltip": "Waiting for the server to convert it",
+    "convertingOnServerTooltip": "The server is converting it (${percent}%)",
     "queuedFilesTooltip": "Queued ${files}",
     "downloadingTooltip": "Downloading...",
     "downloadingFilesTooltip": "Downloading ${files}",

@@ -74,6 +74,7 @@ import 'jellyfin_auth_header.dart';
 import 'jellyfin_endpoint_discovery.dart';
 import '../media/download_conversion.dart';
 import '../media/download_resolution.dart';
+import '../media/server_prepared_downloads.dart';
 import 'api_cache.dart';
 import 'bif_thumbnail_service.dart';
 import 'download_artwork_helpers.dart';
@@ -110,6 +111,7 @@ part 'jellyfin_client/parts/metadata_edit.dart';
 part 'jellyfin_client/parts/old_school.dart';
 part 'jellyfin_client/parts/iptv.dart';
 part 'jellyfin_client/parts/subtitles.dart';
+part 'jellyfin_client/parts/server_downloads.dart';
 part 'jellyfin_client/parts/titles.dart';
 
 /// Canonical declarations of the [JellyfinClient] internals that the `part`
@@ -282,6 +284,7 @@ class JellyfinClient
         _JellyfinOldSchoolMethods,
         _JellyfinIptvMethods,
         _JellyfinSubtitleMethods,
+        _JellyfinServerDownloadMethods,
         _JellyfinTitleMethods
     implements
         MediaServerClient,

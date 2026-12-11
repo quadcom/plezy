@@ -75,6 +75,10 @@ class DownloadedMedia extends Table {
   /// e.g. `p720_3mbps+stereo` (local/plans/download-quality-and-folder.md). Null for an
   /// original file and for rows from before v24.
   TextColumn get conversionTag => text().nullable()();
+
+  /// PlezyFin's request id while the server converts this download ahead (PLAN_SHA_86 /
+  /// PLAN_PFN_141). Cleared once the file is saved and the request released.
+  TextColumn get serverRequestId => text().nullable()();
 }
 
 /// Profile ownership for shared physical downloads.

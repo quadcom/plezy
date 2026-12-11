@@ -88,6 +88,9 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
     final videoUrl = plan == null
         ? buildDirectStreamUrl(item.id, container: bundle?.container, mediaSourceId: bundle?.pinnedSourceId)
         : _buildDownloadConversionUrl(item.id, bundle!, plan);
+    final int? keptAudioIndex = plan == null
+        ? null
+        : flexibleInt(jellyfinDownloadAudioStream(bundle!.selectedSource)?['Index']);
     if (plan != null) {
       appLogger.i(
         'Download of ${item.id} converted: video ${plan.convertVideo ? plan.quality.name : 'copied'}, '
@@ -116,6 +119,7 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
         mediaSourceId: selectedSourceId,
         externalSubtitlesResolved: false,
         conversion: plan,
+        audioStreamIndex: keptAudioIndex,
       );
     }
 
@@ -127,6 +131,7 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
         mediaSourceId: selectedSourceId,
         externalSubtitlesResolved: false,
         conversion: plan,
+        audioStreamIndex: keptAudioIndex,
       );
     }
     if (source['MediaStreams'] is! List) {
@@ -136,6 +141,7 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
         mediaSourceId: selectedSourceId,
         externalSubtitlesResolved: false,
         conversion: plan,
+        audioStreamIndex: keptAudioIndex,
       );
     }
 
@@ -148,6 +154,7 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
         mediaSourceId: selectedSourceId,
         externalSubtitlesResolved: false,
         conversion: plan,
+        audioStreamIndex: keptAudioIndex,
       );
     }
     final subtitleMediaSourceId = rawMediaSourceId as String? ?? item.id;
@@ -187,11 +194,12 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
       mediaSourceId: selectedSourceId,
       externalSubtitles: subtitles,
       conversion: plan,
+      audioStreamIndex: keptAudioIndex,
     );
   }
 
   String _buildDownloadConversionUrl(String itemId, JellyfinPlaybackBundle bundle, DownloadConversionPlan plan) {
-    final caps = downloadPresetCaps(plan.quality.videoResolution);
+    final caps = downloadPresetCaps(downloadResolutionFor(plan.quality));
     final audio = jellyfinDownloadAudioStream(bundle.selectedSource);
     return buildJellyfinDownloadConversionUrl(
       baseUrl: connection.baseUrl,
