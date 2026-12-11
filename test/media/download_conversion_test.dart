@@ -3,6 +3,7 @@ import 'package:plezy/media/download_conversion.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
 import 'package:plezy/services/jellyfin_download_conversion.dart';
 import 'package:plezy/services/jellyfin_playback_urls.dart';
+import 'package:plezy/utils/quality_preset_labels.dart';
 
 // local/plans/download-quality-and-folder.md (plan 85)
 void main() {
@@ -96,6 +97,13 @@ void main() {
       const DownloadConversion(quality: TranscodeQualityPreset.p720_3mbps, audio: DownloadAudioFormat.surround),
     );
     expect(DownloadConversion.fromStorageTag('nonsense'), DownloadConversion.original);
+  });
+
+  test('the Downloads tag says what a converted copy is', () {
+    expect(downloadConversionLabel(null), isNull);
+    expect(downloadConversionLabel('stereo'), 'Stereo');
+    expect(downloadConversionLabel('p720_3mbps+stereo'), '720p 3 Mbps · Stereo');
+    expect(downloadConversionLabel('p1080_8mbps'), '1080p 8 Mbps');
   });
 
   group('Jellyfin source facts', () {

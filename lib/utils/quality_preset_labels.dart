@@ -36,6 +36,18 @@ String downloadAudioFormatLabel(DownloadAudioFormat format) => switch (format) {
   DownloadAudioFormat.stereo => t.settings.downloadAudioStereo,
 };
 
+/// Words for a converted download's stored tag (plan 85), e.g. `720p 3 Mbps · Stereo`.
+/// Null for an original file.
+String? downloadConversionLabel(String? tag) {
+  if (tag == null || tag.isEmpty) return null;
+  final conversion = DownloadConversion.fromStorageTag(tag);
+  final parts = [
+    if (!conversion.quality.isOriginal) qualityPresetLabel(conversion.quality),
+    if (!conversion.audio.isOriginal) downloadAudioFormatLabel(conversion.audio),
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
 /// What the server is sending, e.g. `Converted by server: 1080p HEVC, 7.1 Mbps`.
 ///
 /// [width], [height] and [codec] are the player's own view of the stream and

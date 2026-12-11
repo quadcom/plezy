@@ -12,6 +12,7 @@ import '../../services/music/music_playback_service.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/music_navigation.dart';
 import '../../models/download_models.dart';
+import '../../widgets/download_conversion_badge.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/background_download_warning_banner.dart';
 import '../../widgets/focusable_tab_chip.dart';
@@ -454,15 +455,18 @@ class _DownloadsGridContentState extends State<_DownloadsGridContent>
       useWideAspectRatio: useWideAspectRatio,
       itemBuilder: (context, position) {
         final item = items[position.index];
-        return FocusableMediaCard(
-          item: item,
-          focusNode: attachFirstItemFocus && position.index == 0 ? firstItemFocusNode : null,
-          disableScale: position.disableScale,
-          onBack: widget.onBack,
-          isOffline: true, // Downloaded content works without server
-          fullBleedImage: fullCardLayout && position.isGrid,
-          onNavigateUp: position.isFirstRow ? firstRowUp : null,
-          onNavigateLeft: position.isFirstColumn ? navigateToSidebar : null,
+        return DownloadConversionBadge(
+          globalKey: item.globalKey,
+          child: FocusableMediaCard(
+            item: item,
+            focusNode: attachFirstItemFocus && position.index == 0 ? firstItemFocusNode : null,
+            disableScale: position.disableScale,
+            onBack: widget.onBack,
+            isOffline: true, // Downloaded content works without server
+            fullBleedImage: fullCardLayout && position.isGrid,
+            onNavigateUp: position.isFirstRow ? firstRowUp : null,
+            onNavigateLeft: position.isFirstColumn ? navigateToSidebar : null,
+          ),
         );
       },
     );
@@ -846,15 +850,18 @@ class _DownloadedMusicContentState extends State<_DownloadedMusicContent>
           fullBleedImage: fullCardLayout,
           itemBuilder: (context, position) {
             final item = sections[i].items[position.index];
-            return FocusableMediaCard(
-              item: item,
-              focusNode: i == 0 && position.index == 0 ? firstItemFocusNode : null,
-              disableScale: position.disableScale,
-              onBack: widget.onBack,
-              isOffline: true, // Downloaded content works without server
-              fullBleedImage: fullCardLayout && position.isGrid,
-              onNavigateUp: i == 0 && position.isFirstRow ? navigateToChips : null,
-              onNavigateLeft: position.isFirstColumn ? navigateToSidebar : null,
+            return DownloadConversionBadge(
+              globalKey: item.globalKey,
+              child: FocusableMediaCard(
+                item: item,
+                focusNode: i == 0 && position.index == 0 ? firstItemFocusNode : null,
+                disableScale: position.disableScale,
+                onBack: widget.onBack,
+                isOffline: true, // Downloaded content works without server
+                fullBleedImage: fullCardLayout && position.isGrid,
+                onNavigateUp: i == 0 && position.isFirstRow ? navigateToChips : null,
+                onNavigateLeft: position.isFirstColumn ? navigateToSidebar : null,
+              ),
             );
           },
         ),

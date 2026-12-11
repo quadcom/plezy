@@ -95,6 +95,10 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
   /// library once metadata carries one.
   final Map<String, ({String? libraryId, String? libraryTitle})> _downloadLibraries = {};
 
+  /// What each converted download was converted to (`DownloadedMedia.conversionTag`,
+  /// plan 85), keyed by globalKey; originals are absent. Drives the Downloads tag.
+  final Map<String, String> _conversionTags = {};
+
   // Track items currently being deleted with progress
   final Map<String, DeletionProgress> _deletionProgress = {};
 
@@ -340,6 +344,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       _metadata.remove(globalKey);
       _artworkPaths.remove(globalKey);
       _downloadLibraries.remove(globalKey);
+      _conversionTags.remove(globalKey);
       if (meta != null) {
         DeletionNotifier().notifyDeletedItem(item: meta, isDownloadOnly: true);
       }
@@ -411,6 +416,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       _deletionProgress.clear();
       _ownedDownloadKeys.clear();
       _downloadLibraries.clear();
+      _conversionTags.clear();
       await _loadDownloadOwners();
 
       final storageService = DownloadStorageService.instance;
@@ -437,6 +443,8 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
 
         _artworkPaths[item.globalKey] = DownloadedArtwork(thumbPath: item.thumbPath);
         _downloadLibraries[item.globalKey] = (libraryId: item.libraryId, libraryTitle: item.libraryTitle);
+        final conversionTag = item.conversionTag;
+        if (conversionTag != null) _conversionTags[item.globalKey] = conversionTag;
 
         if (_ownsDownloadKey(item.globalKey)) {
           await _hydrateDownloadMetadata(item.globalKey, pinned);
@@ -573,6 +581,9 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     _downloads[progress.globalKey] = downloadedAt == merged.downloadedAt
         ? merged
         : merged.copyWith(downloadedAt: downloadedAt);
+    if (merged.status == DownloadStatus.completed && previous?.status != DownloadStatus.completed) {
+      unawaited(_refreshConversionTag(merged.globalKey));
+    }
 
     // Sync artwork paths when they are available.
     if (merged.hasArtworkPaths) {
@@ -1292,6 +1303,25 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     return downloadedItem;
   }
 
+  /// What [globalKey]'s file was converted to (e.g. `p720_3mbps+stereo`), or null for
+  /// an original file. See [downloadConversionLabel] for the words shown.
+  String? conversionTag(String globalKey) => _conversionTags[globalKey];
+
+  Future<void> _refreshConversionTag(String globalKey) async {
+    try {
+      final tag = (await _database.getDownloadedMedia(globalKey))?.conversionTag;
+      if (tag == _conversionTags[globalKey]) return;
+      if (tag == null) {
+        _conversionTags.remove(globalKey);
+      } else {
+        _conversionTags[globalKey] = tag;
+      }
+      notifyListeners();
+    } catch (e) {
+      appLogger.w('Could not read the conversion tag of $globalKey', error: e);
+    }
+  }
+
   /// Get the local video file path for a downloaded item
   /// Returns null if not downloaded or file doesn't exist
   Future<String?> getVideoFilePath(String globalKey, {int? mediaIndex, String? mediaSourceId}) async {
@@ -1887,6 +1917,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     _metadata.remove(globalKey);
     _artworkPaths.remove(globalKey);
     _downloadLibraries.remove(globalKey);
+    _conversionTags.remove(globalKey);
     return released;
   }
 
