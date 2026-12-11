@@ -53,6 +53,8 @@ List<SettingsSearchEntry> settingsSearchEntries() {
       t.accountPreferences.sectionTitle,
       t.profiles.sectionTitle,
       s.downloads,
+      s.downloadQuality,
+      s.downloadAudio,
       s.downloadOnWifiOnly,
       s.autoRemoveWatchedDownloads,
       s.videoPlayerControls,

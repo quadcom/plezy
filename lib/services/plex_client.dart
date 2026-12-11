@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 
 import '../media/artist_discography.dart';
+import '../media/download_conversion.dart';
 import '../media/download_resolution.dart';
 import '../media/episode_collection.dart';
 import '../media/library_filter_result.dart';
@@ -4821,7 +4822,13 @@ class PlexClient
   }
 
   @override
-  Future<DownloadResolution> resolveDownload(MediaItem item, {int mediaIndex = 0, String? mediaSourceId}) async {
+  Future<DownloadResolution> resolveDownload(
+    MediaItem item, {
+    int mediaIndex = 0,
+    String? mediaSourceId,
+    // Plex downloads stay the original file (Plex is leaving Plezy; local/plans/plezyfin-only.md).
+    DownloadConversion conversion = DownloadConversion.original,
+  }) async {
     final playbackData = await getVideoPlaybackData(
       item.id,
       mediaIndex: mediaIndex,

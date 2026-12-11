@@ -5,6 +5,8 @@
 /// Plex or Jellyfin.
 library;
 
+import 'download_conversion.dart';
+
 /// Spec for a single external subtitle track that should be downloaded
 /// alongside the video file.
 ///
@@ -54,10 +56,18 @@ class DownloadResolution {
   /// supplementary-download queue pending so it can retry enrichment later.
   final bool externalSubtitlesResolved;
 
+  /// Set when [videoUrl] is a converted copy (Download quality / Download
+  /// audio settings) rather than the original file. A converted stream has no
+  /// length up front and cannot resume halfway.
+  final DownloadConversionPlan? conversion;
+
+  bool get isConverted => conversion != null;
+
   const DownloadResolution({
     required this.videoUrl,
     this.mediaSourceId,
     this.externalSubtitles = const [],
     this.externalSubtitlesResolved = true,
+    this.conversion,
   });
 }

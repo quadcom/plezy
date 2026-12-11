@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../i18n/strings.g.dart';
+import '../media/download_conversion.dart';
 import '../media/server_conversion.dart';
 import '../models/transcode_quality_preset.dart';
 import 'codec_utils.dart';
@@ -27,6 +28,13 @@ String qualityPresetLabel(TranscodeQualityPreset preset, {int? sourceBitrateKbps
   final bitrate = _formatBitrate(preset.videoBitrateKbps!);
   return t.videoControls.qualityPresetLabel(resolution: height, bitrate: bitrate);
 }
+
+/// Download audio setting label (plan 85): Original / Surround 5.1 / Stereo.
+String downloadAudioFormatLabel(DownloadAudioFormat format) => switch (format) {
+  DownloadAudioFormat.original => t.settings.downloadAudioOriginal,
+  DownloadAudioFormat.surround => t.settings.downloadAudioSurround,
+  DownloadAudioFormat.stereo => t.settings.downloadAudioStereo,
+};
 
 /// What the server is sending, e.g. `Converted by server: 1080p HEVC, 7.1 Mbps`.
 ///

@@ -52,6 +52,7 @@ class DownloadStorageService {
   SettingsService? _settingsService;
   String? _customDownloadPath;
   String _customPathType = 'file';
+  bool _artworkInsideFolder = false;
 
   bool get isUsingSaf =>
       (Platform.isAndroid || _safAvailableOverride) && _customPathType == 'saf' && _customDownloadPath != null;
@@ -64,6 +65,7 @@ class DownloadStorageService {
     _settingsService = settingsService;
     _customDownloadPath = settingsService.read(SettingsService.customDownloadPath);
     _customPathType = settingsService.read(SettingsService.customDownloadPathType) ?? 'file';
+    _artworkInsideFolder = settingsService.read(SettingsService.downloadArtworkInsideFolder);
     _baseDownloadsDir = null;
     _artworkDirectoryPath = null;
 
@@ -74,6 +76,7 @@ class DownloadStorageService {
     if (_settingsService != null) {
       _customDownloadPath = _settingsService!.read(SettingsService.customDownloadPath);
       _customPathType = _settingsService!.read(SettingsService.customDownloadPathType) ?? 'file';
+      _artworkInsideFolder = _settingsService!.read(SettingsService.downloadArtworkInsideFolder);
       _baseDownloadsDir = null;
       _artworkDirectoryPath = null;
       await getArtworkDirectory();
@@ -157,8 +160,9 @@ class DownloadStorageService {
     // If custom download path is set, put artwork alongside downloads
     if (_customDownloadPath != null && _customPathType == 'file') {
       final customDir = Directory(_customDownloadPath!);
-      final parent = customDir.parent;
-      final artworkDir = Directory(path.join(parent.path, 'artwork'));
+      final artworkDir = _artworkInsideFolder
+          ? Directory(path.join(customDir.path, '.artwork'))
+          : Directory(path.join(customDir.parent.path, 'artwork'));
       try {
         // Validate writeability for custom artwork path
         if (await isDirectoryWritable(artworkDir)) {

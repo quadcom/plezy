@@ -14,6 +14,7 @@ import 'package:path_provider_platform_interface/path_provider_platform_interfac
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/database/download_operations.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
+import 'package:plezy/media/download_conversion.dart';
 import 'package:plezy/media/download_resolution.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
@@ -2496,6 +2497,99 @@ void main() {
       expect(saf.persistedRoots, contains('content://root-b'));
     });
   });
+  // Plan 85 (local/plans/download-quality-and-folder.md): a new download folder brings the
+  // downloads already on the device along.
+  group('changeDownloadFolder', () {
+    late Directory tmpRoot;
+    late PathProviderPlatform previousPathProvider;
+
+    setUp(() async {
+      resetSharedPreferencesForTest();
+      SettingsService.resetForTesting();
+      DownloadStorageService.resetForTesting();
+      tmpRoot = await Directory.systemTemp.createTemp('dms_move_');
+      previousPathProvider = PathProviderPlatform.instance;
+      PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+      await DownloadStorageService.instance.initialize(await SettingsService.getInstance());
+    });
+
+    tearDown(() async {
+      DownloadStorageService.resetForTesting();
+      SettingsService.resetForTesting();
+      PathProviderPlatform.instance = previousPathProvider;
+      if (await tmpRoot.exists()) await tmpRoot.delete(recursive: true);
+    });
+
+    Future<void> seed(AppDatabase db, String key, DownloadStatus status, String videoPath) async {
+      await db.insertDownload(
+        serverId: ServerId('srv'),
+        ratingKey: key,
+        globalKey: 'srv:$key',
+        type: 'movie',
+        status: status.index,
+      );
+      await db.updateVideoFilePath('srv:$key', videoPath);
+    }
+
+    Future<File> write(String filePath) async {
+      final file = File(filePath);
+      await file.parent.create(recursive: true);
+      return file.writeAsString('data');
+    }
+
+    test('moves finished downloads and their side files, leaves one in progress', () async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final storage = DownloadStorageService.instance;
+      final oldRoot = (await storage.getDownloadsDirectory()).path;
+      final done = p.join(oldRoot, 'Movies', 'Arrival (2016)', 'Arrival (2016).mkv');
+      final subtitle = p.join(oldRoot, 'Movies', 'Arrival (2016)', 'subtitles', '3.srt');
+      final running = p.join(oldRoot, 'Movies', 'Dune (2021)', 'Dune (2021).mkv');
+      await write(done);
+      await write(subtitle);
+      await write(running);
+      await seed(db, 'done', DownloadStatus.completed, await storage.toRelativePath(done));
+      await seed(db, 'running', DownloadStatus.downloading, await storage.toRelativePath(running));
+
+      final manager = DownloadManagerService(
+        database: db,
+        storageService: storage,
+        clientResolver: (_, {clientScopeId}) => null,
+        downloadsSupportedOverride: false,
+      );
+      addTearDown(manager.dispose);
+
+      final newRoot = p.join(tmpRoot.path, 'sdcard', 'Plezy');
+      final result = await manager.changeDownloadFolder(newRoot);
+
+      expect(result.moved, 2);
+      expect(result.failed, 0);
+      expect(result.leftBehind, 1);
+      expect(File(p.join(newRoot, 'Movies', 'Arrival (2016)', 'Arrival (2016).mkv')).existsSync(), isTrue);
+      expect(File(p.join(newRoot, 'Movies', 'Arrival (2016)', 'subtitles', '3.srt')).existsSync(), isTrue);
+      expect(File(done).existsSync(), isFalse);
+      expect(File(running).existsSync(), isTrue);
+
+      final doneRow = await db.getDownloadedMedia('srv:done');
+      expect(doneRow!.videoFilePath, p.join(newRoot, 'Movies', 'Arrival (2016)', 'Arrival (2016).mkv'));
+      final runningRow = await db.getDownloadedMedia('srv:running');
+      expect(runningRow!.videoFilePath, await storage.toRelativePath(running));
+
+      final settings = await SettingsService.getInstance();
+      expect(settings.read(SettingsService.customDownloadPath), newRoot);
+      expect(settings.read(SettingsService.downloadArtworkInsideFolder), isTrue);
+      expect((await storage.getArtworkDirectory()).path, p.join(newRoot, '.artwork'));
+    });
+
+    test('moveFileAcrossVolumes keeps the original when the target cannot be written', () async {
+      final source = await write(p.join(tmpRoot.path, 'a', 'film.mkv'));
+      final blocker = await write(p.join(tmpRoot.path, 'blocked'));
+      // A file where the target folder should be makes the move fail.
+      final ok = await moveFileAcrossVolumes(source, p.join(blocker.path, 'film.mkv'));
+      expect(ok, isFalse);
+      expect(source.existsSync(), isTrue);
+    });
+  });
 }
 
 Future<_SupplementaryFixture> _createSupplementaryFixture({String? thumbPath}) async {
@@ -2618,6 +2712,7 @@ class _SupplementaryClient implements MediaServerClient {
   final MediaItem metadata;
   final FutureOr<DownloadResolution> Function() resolution;
   String? lastMediaSourceId;
+  DownloadConversion? lastConversion;
 
   @override
   ServerId get serverId => ServerId('srv');
@@ -2632,8 +2727,14 @@ class _SupplementaryClient implements MediaServerClient {
   Future<MediaItem?> fetchItem(String id) async => id == metadata.id ? metadata : null;
 
   @override
-  Future<DownloadResolution> resolveDownload(MediaItem item, {int mediaIndex = 0, String? mediaSourceId}) async {
+  Future<DownloadResolution> resolveDownload(
+    MediaItem item, {
+    int mediaIndex = 0,
+    String? mediaSourceId,
+    DownloadConversion conversion = DownloadConversion.original,
+  }) async {
     lastMediaSourceId = mediaSourceId;
+    lastConversion = conversion;
     return resolution();
   }
 

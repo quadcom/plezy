@@ -11,6 +11,7 @@ import 'package:plezy/utils/media_server_http_client.dart';
 import '../exceptions/media_server_exceptions.dart';
 import '../database/app_database.dart';
 import '../database/download_operations.dart';
+import '../media/download_conversion.dart';
 import '../media/download_resolution.dart';
 import '../media/media_backend.dart';
 import '../media/media_item.dart';
@@ -344,6 +345,14 @@ class DownloadManagerService {
     return _safStorage.resolvePersistedPermissionUri(location.path!);
   }
 
+  Future<DownloadConversion> _readDownloadConversion() async {
+    final settings = await SettingsService.getInstance();
+    return DownloadConversion(
+      quality: settings.read(SettingsService.downloadQualityPreset),
+      audio: settings.read(SettingsService.downloadAudioFormat),
+    );
+  }
+
   Future<void> setDownloadLocation({required String path, required String pathType, void Function()? checkCurrent}) {
     if (path.trim().isEmpty || (pathType != 'file' && pathType != 'saf')) {
       throw const FormatException('Invalid download location');
@@ -355,6 +364,124 @@ class DownloadManagerService {
 
   Future<void> resetDownloadLocation({void Function()? checkCurrent}) {
     return _serializeSafOwnership(() => _installDownloadLocation((path: null, type: null), checkCurrent: checkCurrent));
+  }
+
+  /// Make [newPath] the download folder and move the downloads already on this device into it
+  /// (local/plans/download-quality-and-folder.md, Adrian 2026-12-11: "1 yes").
+  ///
+  /// Files keep their place relative to the folder, so the subtitle, thumbnail and artwork
+  /// paths the app computes from the folder still match. A download still in progress is left
+  /// where it is and finishes there; its row keeps that path. Downloads in an Android
+  /// SAF-picked folder cannot be moved by path and stay where they are.
+  ///
+  /// A null [newPath] goes back to app storage.
+  Future<DownloadMoveResult> changeDownloadFolder(String? newPath, {SettingsService? settings}) async {
+    final prefs = settings ?? await SettingsService.getInstance();
+    final wasSaf = _storageService.isUsingSaf;
+    final oldRoot = wasSaf ? null : (await _storageService.getDownloadsDirectory()).path;
+    final oldArtwork = (await _storageService.getArtworkDirectory()).path;
+
+    final previousArtworkInside = prefs.read(SettingsService.downloadArtworkInsideFolder);
+    await prefs.write(SettingsService.downloadArtworkInsideFolder, true);
+    try {
+      if (newPath == null) {
+        await resetDownloadLocation();
+      } else {
+        await setDownloadLocation(path: newPath, pathType: 'file');
+      }
+    } catch (_) {
+      await prefs.write(SettingsService.downloadArtworkInsideFolder, previousArtworkInside);
+      await _storageService.refreshCustomPath();
+      rethrow;
+    }
+
+    final newRoot = (await _storageService.getDownloadsDirectory()).path;
+    final newArtwork = (await _storageService.getArtworkDirectory()).path;
+    if (oldRoot == null) {
+      appLogger.i('Download folder changed from a SAF folder; existing downloads stay there');
+      return const DownloadMoveResult(moved: 0, failed: 0, leftBehind: 0);
+    }
+    if (_sameOrNested(oldRoot, newRoot)) return const DownloadMoveResult(moved: 0, failed: 0, leftBehind: 0);
+
+    final rows = await _database.select(_database.downloadedMedia).get();
+    final inProgress = <String>{};
+    final completed = <DownloadedMediaItem, String>{};
+    for (final row in rows) {
+      final stored = row.videoFilePath;
+      if (stored == null || row.safRootUri != null || Uri.tryParse(stored)?.scheme == 'content') continue;
+      final absolute = path.normalize(await _storageService.ensureAbsolutePath(stored));
+      if (!path.isWithin(oldRoot, absolute)) continue;
+      if (row.status == DownloadStatus.completed.index) {
+        completed[row] = absolute;
+      } else {
+        inProgress
+          ..add(absolute)
+          ..add('$absolute.part');
+      }
+    }
+
+    var moved = 0;
+    var failed = 0;
+    final oldDir = Directory(oldRoot);
+    // Sync checks: nothing to walk is the common case (a first download), and it keeps
+    // that case free of async file work.
+    if (oldDir.existsSync()) {
+      await for (final entity in oldDir.list(recursive: true, followLinks: false)) {
+        if (entity is! File) continue;
+        final source = path.normalize(entity.path);
+        if (inProgress.contains(source)) continue;
+        // Artwork kept inside the old folder moves with the artwork step below.
+        if (path.isWithin(oldArtwork, source)) continue;
+        final target = path.join(newRoot, path.relative(source, from: oldRoot));
+        if (await moveFileAcrossVolumes(File(source), target)) {
+          moved++;
+        } else {
+          failed++;
+        }
+      }
+    }
+
+    for (final entry in completed.entries) {
+      final target = path.join(newRoot, path.relative(entry.value, from: oldRoot));
+      if (!await File(target).exists()) continue;
+      await _database.updateVideoFilePath(
+        entry.key.globalKey,
+        await _storageService.toRelativePath(target),
+        stampDownloadedAt: false,
+      );
+    }
+
+    if (!_sameOrNested(oldArtwork, newArtwork)) {
+      final artworkDir = Directory(oldArtwork);
+      if (artworkDir.existsSync()) {
+        await for (final entity in artworkDir.list(recursive: true, followLinks: false)) {
+          if (entity is! File) continue;
+          final target = path.join(newArtwork, path.relative(entity.path, from: oldArtwork));
+          if (!await moveFileAcrossVolumes(entity, target)) failed++;
+        }
+      }
+    }
+    await _deleteEmptyDirectories(oldDir);
+
+    final result = DownloadMoveResult(moved: moved, failed: failed, leftBehind: inProgress.length ~/ 2);
+    appLogger.i('Download folder moved $oldRoot -> $newRoot: $result');
+    return result;
+  }
+
+  static bool _sameOrNested(String a, String b) => path.equals(a, b) || path.isWithin(a, b) || path.isWithin(b, a);
+
+  Future<void> _deleteEmptyDirectories(Directory root) async {
+    if (!root.existsSync()) return;
+    final dirs = await root.list(recursive: true, followLinks: false).where((e) => e is Directory).toList();
+    // Deepest first, so a parent is empty by the time it is reached.
+    dirs.sort((a, b) => b.path.length.compareTo(a.path.length));
+    for (final dir in dirs) {
+      try {
+        if (await (dir as Directory).list().isEmpty) await dir.delete();
+      } catch (_) {
+        // Still in use or not ours to delete: leave it.
+      }
+    }
   }
 
   Future<void> _installDownloadLocation(DownloadLocationSnapshot next, {void Function()? checkCurrent}) async {
@@ -1974,10 +2101,15 @@ class DownloadManagerService {
       }
 
       final selectedMediaIndex = existing.mediaIndex;
+      // Download quality / Download audio (local/plans/download-quality-and-folder.md):
+      // read when the download starts, so a queued item follows today's settings.
+      // Music always stays the original file.
+      final conversion = metadata.isTrack ? DownloadConversion.original : await _readDownloadConversion();
       var resolution = await client.resolveDownload(
         metadata,
         mediaIndex: selectedMediaIndex,
         mediaSourceId: existing.mediaSourceId,
+        conversion: conversion,
       );
       if (resolution.videoUrl == null) {
         // Cache miss for the per-version fields — refresh from network.
@@ -1988,12 +2120,23 @@ class DownloadManagerService {
           metadata,
           mediaIndex: selectedMediaIndex,
           mediaSourceId: existing.mediaSourceId,
+          conversion: conversion,
         );
         if (resolution.videoUrl == null) throw Exception('Could not get video URL for $globalKey');
       }
       if (resolution.mediaSourceId != null && resolution.mediaSourceId != existing.mediaSourceId) {
         await _database.updateDownloadMediaSource(globalKey, resolution.mediaSourceId);
       }
+      final conversionTag = resolution.conversion?.storageTag;
+      if (conversionTag != existing.conversionTag) {
+        await _database.updateDownloadConversionTag(globalKey, conversionTag);
+      }
+      // A converted stream arrives with no length; the estimate drives the progress bar
+      // and the free-space check instead. It cannot resume halfway, so it never pauses.
+      final estimatedBytes = resolution.conversion?.estimatedBytes;
+      final taskHeaders = <String, String>{
+        if (estimatedBytes != null && estimatedBytes > 0) 'Known-Content-Length': '$estimatedBytes',
+      };
 
       if (await _isCancelledOrDeleted(globalKey)) {
         appLogger.d('Skipping enqueue for $globalKey: cancelled during preparation');
@@ -2054,6 +2197,7 @@ class DownloadManagerService {
             group: _downloadGroup,
             updates: Updates.statusAndProgress,
             requiresWiFi: requiresWiFi,
+            headers: taskHeaders,
             retries: _nativeRetries,
             allowPause: false,
             metaData: globalKey,
@@ -2095,8 +2239,9 @@ class DownloadManagerService {
             group: _downloadGroup,
             updates: Updates.statusAndProgress,
             requiresWiFi: requiresWiFi,
+            headers: taskHeaders,
             retries: _nativeRetries,
-            allowPause: true,
+            allowPause: !resolution.isConverted,
             metaData: globalKey,
             displayName: displayName,
           );
@@ -2732,6 +2877,8 @@ class DownloadManagerService {
             metadata,
             mediaIndex: record?.mediaIndex ?? 0,
             mediaSourceId: record?.mediaSourceId,
+            // A converted copy also needs its embedded text subtitles as side files.
+            conversion: DownloadConversion.fromStorageTag(record?.conversionTag),
           );
           if (resolution.externalSubtitlesResolved) {
             subtitles = resolution.externalSubtitles;
@@ -3880,4 +4027,49 @@ String? _safeDownloadExtension(String raw) {
   final ext = raw.split(RegExp(r'[,|]')).first.trim().replaceFirst(RegExp(r'^\.+'), '').toLowerCase();
   if (ext.isEmpty || !RegExp(r'^[a-z0-9][a-z0-9._-]{0,39}$').hasMatch(ext)) return null;
   return ext;
+}
+
+/// What [DownloadManagerService.changeDownloadFolder] did.
+class DownloadMoveResult {
+  /// Files moved into the new folder.
+  final int moved;
+
+  /// Files that could not be moved; they stay in the old folder.
+  final int failed;
+
+  /// Downloads still in progress, which finish in the old folder.
+  final int leftBehind;
+
+  const DownloadMoveResult({required this.moved, required this.failed, required this.leftBehind});
+
+  @override
+  String toString() => 'moved $moved, failed $failed, left behind $leftBehind';
+}
+
+/// Move [source] to [targetPath], creating folders as needed. A rename when both are on the
+/// same volume; otherwise copy, check the size matches, then delete the original. False (and
+/// the original kept) when anything fails.
+@visibleForTesting
+Future<bool> moveFileAcrossVolumes(File source, String targetPath) async {
+  try {
+    await Directory(path.dirname(targetPath)).create(recursive: true);
+    final target = File(targetPath);
+    if (await target.exists()) await target.delete();
+    try {
+      await source.rename(targetPath);
+      return true;
+    } on FileSystemException {
+      // Different volume (app storage -> SD card): copy instead.
+    }
+    final copied = await source.copy(targetPath);
+    if (await copied.length() != await source.length()) {
+      await copied.delete();
+      return false;
+    }
+    await source.delete();
+    return true;
+  } catch (e) {
+    appLogger.w('Could not move ${source.path} to $targetPath', error: e);
+    return false;
+  }
 }

@@ -124,6 +124,7 @@ class MainActivity : FlutterActivity() {
   private val externalPlayerChannel = ExternalPlayerChannel(this)
   private val userCertificateChannel = UserCertificateChannel()
   private val appUpdateChannel = AppUpdateChannel(this)
+  private val storageRootsChannel = StorageRootsChannel(this)
   private val voiceSearchChannel = VoiceSearchChannel(this)
   private val oldSchoolReminders = OldSchoolReminderAlarms(this)
   private val exitDiagnosticsRequested = AtomicBoolean(false)
@@ -952,6 +953,7 @@ class MainActivity : FlutterActivity() {
     externalPlayerChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     userCertificateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     appUpdateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
+    storageRootsChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     voiceSearchChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     oldSchoolReminders.attach(flutterEngine.dartExecutor.binaryMessenger)
 

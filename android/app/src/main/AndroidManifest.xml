@@ -22,6 +22,10 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- "All files access" (Android 11+): lets downloads go into a Plezy folder at the root of
+         the phone storage or SD card Adrian picks (local/plans/download-quality-and-folder.md).
+         Asked only when he picks such a root; Plezy is sideloaded, not on the Play Store. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
 
 
     <uses-feature android:name="android.software.leanback" android:required="false" />

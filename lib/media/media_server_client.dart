@@ -8,6 +8,7 @@ import '../utils/media_server_http_client.dart' show AbortController, MediaServe
 import '../utils/external_ids.dart';
 import '../utils/watch_state_notifier.dart';
 import 'artist_discography.dart';
+import 'download_conversion.dart';
 import 'download_resolution.dart';
 import 'ids.dart';
 import 'library_filter_result.dart';
@@ -837,7 +838,17 @@ abstract class MediaServerClient {
   /// malformed, the result carries the static-stream URL alone with
   /// [DownloadResolution.externalSubtitlesResolved] false, which the download
   /// pipeline treats as "retry subtitles later", never as a failed download.
-  Future<DownloadResolution> resolveDownload(MediaItem item, {int mediaIndex = 0, String? mediaSourceId});
+  ///
+  /// [conversion] carries the Download quality / Download audio settings. A
+  /// backend that can convert returns a converted URL with
+  /// [DownloadResolution.conversion] set when the file does not already meet
+  /// them; one that cannot ignores it and returns the original file.
+  Future<DownloadResolution> resolveDownload(
+    MediaItem item, {
+    int mediaIndex = 0,
+    String? mediaSourceId,
+    DownloadConversion conversion = DownloadConversion.original,
+  });
 
   /// Return [item] with `libraryId`/`libraryTitle` populated when the backend
   /// can resolve them. Plex items already carry librarySectionID/Title and are

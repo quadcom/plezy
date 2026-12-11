@@ -24,7 +24,10 @@ import '../../providers/download_provider.dart';
 import '../../providers/libraries_provider.dart';
 import '../../services/donation_service.dart';
 import '../../services/download_storage_service.dart';
-import '../../services/file_picker_service.dart';
+import '../../media/download_conversion.dart';
+import '../../models/transcode_quality_preset.dart';
+import '../../utils/quality_preset_labels.dart';
+import '../downloads/download_folder_chooser.dart';
 import '../../services/saf_storage_service.dart';
 import '../../services/settings_export_service.dart';
 import '../../providers/theme_provider.dart';
@@ -459,6 +462,25 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
               );
             },
           ),
+        // Plan 85: converted downloads (short list) and their sound.
+        SettingSelectionTile<TranscodeQualityPreset>(
+          pref: settings.SettingsService.downloadQualityPreset,
+          icon: Symbols.high_quality_rounded,
+          title: t.settings.downloadQuality,
+          subtitleBuilder: (p) => p.isOriginal
+              ? qualityPresetLabel(p)
+              : '${qualityPresetLabel(p)} · ${t.settings.downloadQualityConvertedNote}',
+          options: downloadQualityChoices.map((p) => DialogOption(value: p, title: qualityPresetLabel(p))).toList(),
+        ),
+        SettingSelectionTile<DownloadAudioFormat>(
+          pref: settings.SettingsService.downloadAudioFormat,
+          icon: Symbols.speaker_rounded,
+          title: t.settings.downloadAudio,
+          subtitleBuilder: downloadAudioFormatLabel,
+          options: DownloadAudioFormat.values
+              .map((a) => DialogOption(value: a, title: downloadAudioFormatLabel(a)))
+              .toList(),
+        ),
         SettingSwitchTile(
           focusNode: _focusTracker.get(_kDownloadOnWifiOnly),
           pref: settings.SettingsService.downloadOnWifiOnly,
@@ -779,6 +801,13 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   Future<void> _showDownloadLocationDialog() async {
+    // Plan 85: Android picks a storage root (phone storage, SD card) for the Plezy folder.
+    if (Platform.isAndroid) {
+      final changed = await chooseAndroidDownloadFolder(context);
+      // ignore: no-empty-block - setState triggers rebuild to reflect the new download path
+      if (changed && mounted) setState(() {});
+      return;
+    }
     final storageService = DownloadStorageService.instance;
     final isCustom = storageService.isUsingCustomPath();
 
@@ -847,8 +876,17 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           if (!mounted) return false;
           if (selectedPath != null) pathType = 'saf';
         } else {
-          selectedPath = await FilePickerService.instance.getDirectoryPath(dialogTitle: t.settings.selectFolder);
-          if (!mounted) return false;
+          // Plan 85: a desktop folder change moves the downloads already on this device.
+          final changed = await chooseDesktopDownloadFolder(
+            context,
+            writableChecker: widget.downloadDirectoryWritableChecker,
+          );
+          if (changed && mounted) {
+            await settings.SettingsService.instance.write(settings.SettingsService.downloadFolderAsked, true);
+            // ignore: no-empty-block - setState triggers rebuild to reflect new download path
+            if (mounted) setState(() {});
+          }
+          return changed;
         }
         if (selectedPath == null) return false;
 
@@ -875,7 +913,8 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   Future<void> _resetDownloadLocation() async {
-    await context.read<DownloadProvider>().resetDownloadLocation();
+    // Plan 85: going back to app storage brings the downloads along.
+    await context.read<DownloadProvider>().changeDownloadFolder(null);
 
     if (mounted) {
       // ignore: no-empty-block - setState triggers rebuild to reflect reset path

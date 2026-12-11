@@ -15,7 +15,7 @@ import '../providers/multi_server_provider.dart';
 import '../services/playlist_items_loader.dart';
 import '../services/settings_service.dart';
 import '../services/sync_rule_executor.dart';
-import '../widgets/background_download_warning_banner.dart';
+import '../screens/downloads/download_folder_chooser.dart';
 import '../widgets/dialog_action_button.dart';
 import '../widgets/focusable_list_tile.dart';
 import 'app_logger.dart';
@@ -94,7 +94,7 @@ Future<DownloadResult?> showDownloadOptionsAndQueue(
   required DownloadProvider downloadProvider,
   Future<void> Function()? onDelete,
 }) async {
-  if (!await confirmBackgroundDownloadRestrictions(context) || !context.mounted) return null;
+  if (!await confirmDownloadStart(context) || !context.mounted) return null;
 
   final kind = metadata.kind;
 
@@ -266,7 +266,7 @@ Future<DownloadResult?> showListDownloadOptionsAndQueue(
 }) async {
   assert(targetType == ContentTypes.collection || targetType == ContentTypes.playlist);
 
-  if (!await confirmBackgroundDownloadRestrictions(context) || !context.mounted) return null;
+  if (!await confirmDownloadStart(context) || !context.mounted) return null;
 
   final selectedFilter = await showOptionPickerDialog<DownloadFilter>(
     context,

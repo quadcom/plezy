@@ -580,7 +580,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
   /// with a fresh queue entry.
   Future<void> _retryDownload(DownloadProvider downloadProvider, MediaItem metadata, String globalKey) async {
     if (!_canUseDetail) return;
-    if (!await confirmBackgroundDownloadRestrictions(context) || !mounted || !_canUseDetail) return;
+    if (!await confirmDownloadStart(context) || !mounted || !_canUseDetail) return;
 
     final client = _getMediaClientForMetadata(context);
     if (client == null) return;
@@ -650,7 +650,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         await _showSyncRuleActions(context, downloadProvider, metadata, ruleKey: ruleKey, downloadGlobalKey: globalKey);
         return;
       }
-      if (!await confirmBackgroundDownloadRestrictions(context) || !_canUseDetail || !context.mounted) return;
+      if (!await confirmDownloadStart(context) || !_canUseDetail || !context.mounted) return;
 
       final client = _getMediaClientForMetadata(context);
       if (client == null) return;

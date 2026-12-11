@@ -528,6 +528,13 @@ extension DownloadDatabaseOperations on AppDatabase {
     );
   }
 
+  /// Record what a download is converted to (null = the original file).
+  Future<void> updateDownloadConversionTag(String globalKey, String? conversionTag) async {
+    await (update(downloadedMedia)..where((t) => t.globalKey.equals(globalKey))).write(
+      DownloadedMediaCompanion(conversionTag: Value(conversionTag)),
+    );
+  }
+
   Future<void> updateDownloadProgress(String globalKey, int progress, int downloadedBytes, int totalBytes) async {
     await (update(downloadedMedia)..where((t) => t.globalKey.equals(globalKey))).write(
       DownloadedMediaCompanion(

@@ -776,8 +776,24 @@ class _FixtureLibrariesProvider extends LibrariesProvider {
 }
 
 class _WritableDownloadStorage extends Fake implements DownloadStorageService {
+  // Plan 85: a folder change also moves existing downloads; nothing exists here to move.
+  static const _root = '/nonexistent/plezy-settings-test';
+
   @override
   Future<bool> isDirectoryWritable(Directory dir) async => true;
+
+  @override
+  bool get isUsingSaf => false;
+
+  @override
+  Future<Directory> getDownloadsDirectory() async =>
+      Directory(SettingsService.instance.read(SettingsService.customDownloadPath) ?? '$_root/downloads');
+
+  @override
+  Future<Directory> getArtworkDirectory() async => Directory('$_root/artwork');
+
+  @override
+  Future<void> refreshCustomPath() async {}
 }
 
 class _FakeHiddenLibrariesStorage implements StorageService {

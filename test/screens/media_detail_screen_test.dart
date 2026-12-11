@@ -2018,6 +2018,8 @@ void main() {
       final show = buildShow();
       final client = _FakeMediaServerClient(show: show, childrenByParent: const {});
       await pumpPhoneDetail(tester, client, show);
+      // Plan 85: the first download asks for a folder on desktop; this test is past that.
+      await SettingsService.instance.write(SettingsService.downloadFolderAsked, true);
       await tester.tap(find.byTooltip(t.downloads.downloadNow));
       await tester.pumpAndSettle();
       expect(find.text(t.downloads.unwatchedOnly), findsOneWidget);

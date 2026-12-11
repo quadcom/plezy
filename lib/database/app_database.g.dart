@@ -265,6 +265,17 @@ class $DownloadedMediaTable extends DownloadedMedia
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _conversionTagMeta = const VerificationMeta(
+    'conversionTag',
+  );
+  @override
+  late final GeneratedColumn<String> conversionTag = GeneratedColumn<String>(
+    'conversion_tag',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -290,6 +301,7 @@ class $DownloadedMediaTable extends DownloadedMedia
     mediaSourceId,
     libraryId,
     libraryTitle,
+    conversionTag,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -478,6 +490,15 @@ class $DownloadedMediaTable extends DownloadedMedia
         ),
       );
     }
+    if (data.containsKey('conversion_tag')) {
+      context.handle(
+        _conversionTagMeta,
+        conversionTag.isAcceptableOrUnknown(
+          data['conversion_tag']!,
+          _conversionTagMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -579,6 +600,10 @@ class $DownloadedMediaTable extends DownloadedMedia
         DriftSqlType.string,
         data['${effectivePrefix}library_title'],
       ),
+      conversionTag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conversion_tag'],
+      ),
     );
   }
 
@@ -618,6 +643,11 @@ class DownloadedMediaItem extends DataClass
   /// Null for rows enqueued before v23 or when resolution was skipped/failed.
   final String? libraryId;
   final String? libraryTitle;
+
+  /// What a converted download was converted to: [DownloadConversionPlan.storageTag],
+  /// e.g. `p720_3mbps+stereo` (local/plans/download-quality-and-folder.md). Null for an
+  /// original file and for rows from before v24.
+  final String? conversionTag;
   const DownloadedMediaItem({
     required this.id,
     required this.serverId,
@@ -642,6 +672,7 @@ class DownloadedMediaItem extends DataClass
     this.mediaSourceId,
     this.libraryId,
     this.libraryTitle,
+    this.conversionTag,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -694,6 +725,9 @@ class DownloadedMediaItem extends DataClass
     }
     if (!nullToAbsent || libraryTitle != null) {
       map['library_title'] = Variable<String>(libraryTitle);
+    }
+    if (!nullToAbsent || conversionTag != null) {
+      map['conversion_tag'] = Variable<String>(conversionTag);
     }
     return map;
   }
@@ -749,6 +783,9 @@ class DownloadedMediaItem extends DataClass
       libraryTitle: libraryTitle == null && nullToAbsent
           ? const Value.absent()
           : Value(libraryTitle),
+      conversionTag: conversionTag == null && nullToAbsent
+          ? const Value.absent()
+          : Value(conversionTag),
     );
   }
 
@@ -783,6 +820,7 @@ class DownloadedMediaItem extends DataClass
       mediaSourceId: serializer.fromJson<String?>(json['mediaSourceId']),
       libraryId: serializer.fromJson<String?>(json['libraryId']),
       libraryTitle: serializer.fromJson<String?>(json['libraryTitle']),
+      conversionTag: serializer.fromJson<String?>(json['conversionTag']),
     );
   }
   @override
@@ -812,6 +850,7 @@ class DownloadedMediaItem extends DataClass
       'mediaSourceId': serializer.toJson<String?>(mediaSourceId),
       'libraryId': serializer.toJson<String?>(libraryId),
       'libraryTitle': serializer.toJson<String?>(libraryTitle),
+      'conversionTag': serializer.toJson<String?>(conversionTag),
     };
   }
 
@@ -839,6 +878,7 @@ class DownloadedMediaItem extends DataClass
     Value<String?> mediaSourceId = const Value.absent(),
     Value<String?> libraryId = const Value.absent(),
     Value<String?> libraryTitle = const Value.absent(),
+    Value<String?> conversionTag = const Value.absent(),
   }) => DownloadedMediaItem(
     id: id ?? this.id,
     serverId: serverId ?? this.serverId,
@@ -873,6 +913,9 @@ class DownloadedMediaItem extends DataClass
         : this.mediaSourceId,
     libraryId: libraryId.present ? libraryId.value : this.libraryId,
     libraryTitle: libraryTitle.present ? libraryTitle.value : this.libraryTitle,
+    conversionTag: conversionTag.present
+        ? conversionTag.value
+        : this.conversionTag,
   );
   DownloadedMediaItem copyWithCompanion(DownloadedMediaCompanion data) {
     return DownloadedMediaItem(
@@ -925,6 +968,9 @@ class DownloadedMediaItem extends DataClass
       libraryTitle: data.libraryTitle.present
           ? data.libraryTitle.value
           : this.libraryTitle,
+      conversionTag: data.conversionTag.present
+          ? data.conversionTag.value
+          : this.conversionTag,
     );
   }
 
@@ -953,7 +999,8 @@ class DownloadedMediaItem extends DataClass
           ..write('mediaIndex: $mediaIndex, ')
           ..write('mediaSourceId: $mediaSourceId, ')
           ..write('libraryId: $libraryId, ')
-          ..write('libraryTitle: $libraryTitle')
+          ..write('libraryTitle: $libraryTitle, ')
+          ..write('conversionTag: $conversionTag')
           ..write(')'))
         .toString();
   }
@@ -983,6 +1030,7 @@ class DownloadedMediaItem extends DataClass
     mediaSourceId,
     libraryId,
     libraryTitle,
+    conversionTag,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1010,7 +1058,8 @@ class DownloadedMediaItem extends DataClass
           other.mediaIndex == this.mediaIndex &&
           other.mediaSourceId == this.mediaSourceId &&
           other.libraryId == this.libraryId &&
-          other.libraryTitle == this.libraryTitle);
+          other.libraryTitle == this.libraryTitle &&
+          other.conversionTag == this.conversionTag);
 }
 
 class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
@@ -1037,6 +1086,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
   final Value<String?> mediaSourceId;
   final Value<String?> libraryId;
   final Value<String?> libraryTitle;
+  final Value<String?> conversionTag;
   const DownloadedMediaCompanion({
     this.id = const Value.absent(),
     this.serverId = const Value.absent(),
@@ -1061,6 +1111,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
     this.mediaSourceId = const Value.absent(),
     this.libraryId = const Value.absent(),
     this.libraryTitle = const Value.absent(),
+    this.conversionTag = const Value.absent(),
   });
   DownloadedMediaCompanion.insert({
     this.id = const Value.absent(),
@@ -1086,6 +1137,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
     this.mediaSourceId = const Value.absent(),
     this.libraryId = const Value.absent(),
     this.libraryTitle = const Value.absent(),
+    this.conversionTag = const Value.absent(),
   }) : serverId = Value(serverId),
        ratingKey = Value(ratingKey),
        globalKey = Value(globalKey),
@@ -1115,6 +1167,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
     Expression<String>? mediaSourceId,
     Expression<String>? libraryId,
     Expression<String>? libraryTitle,
+    Expression<String>? conversionTag,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1141,6 +1194,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
       if (mediaSourceId != null) 'media_source_id': mediaSourceId,
       if (libraryId != null) 'library_id': libraryId,
       if (libraryTitle != null) 'library_title': libraryTitle,
+      if (conversionTag != null) 'conversion_tag': conversionTag,
     });
   }
 
@@ -1168,6 +1222,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
     Value<String?>? mediaSourceId,
     Value<String?>? libraryId,
     Value<String?>? libraryTitle,
+    Value<String?>? conversionTag,
   }) {
     return DownloadedMediaCompanion(
       id: id ?? this.id,
@@ -1193,6 +1248,7 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
       mediaSourceId: mediaSourceId ?? this.mediaSourceId,
       libraryId: libraryId ?? this.libraryId,
       libraryTitle: libraryTitle ?? this.libraryTitle,
+      conversionTag: conversionTag ?? this.conversionTag,
     );
   }
 
@@ -1270,6 +1326,9 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
     if (libraryTitle.present) {
       map['library_title'] = Variable<String>(libraryTitle.value);
     }
+    if (conversionTag.present) {
+      map['conversion_tag'] = Variable<String>(conversionTag.value);
+    }
     return map;
   }
 
@@ -1298,7 +1357,8 @@ class DownloadedMediaCompanion extends UpdateCompanion<DownloadedMediaItem> {
           ..write('mediaIndex: $mediaIndex, ')
           ..write('mediaSourceId: $mediaSourceId, ')
           ..write('libraryId: $libraryId, ')
-          ..write('libraryTitle: $libraryTitle')
+          ..write('libraryTitle: $libraryTitle, ')
+          ..write('conversionTag: $conversionTag')
           ..write(')'))
         .toString();
   }
@@ -6668,6 +6728,7 @@ typedef $$DownloadedMediaTableCreateCompanionBuilder =
       Value<String?> mediaSourceId,
       Value<String?> libraryId,
       Value<String?> libraryTitle,
+      Value<String?> conversionTag,
     });
 typedef $$DownloadedMediaTableUpdateCompanionBuilder =
     DownloadedMediaCompanion Function({
@@ -6694,6 +6755,7 @@ typedef $$DownloadedMediaTableUpdateCompanionBuilder =
       Value<String?> mediaSourceId,
       Value<String?> libraryId,
       Value<String?> libraryTitle,
+      Value<String?> conversionTag,
     });
 
 class $$DownloadedMediaTableFilterComposer
@@ -6817,6 +6879,11 @@ class $$DownloadedMediaTableFilterComposer
 
   ColumnFilters<String> get libraryTitle => $composableBuilder(
     column: $table.libraryTitle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conversionTag => $composableBuilder(
+    column: $table.conversionTag,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6944,6 +7011,11 @@ class $$DownloadedMediaTableOrderingComposer
     column: $table.libraryTitle,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get conversionTag => $composableBuilder(
+    column: $table.conversionTag,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DownloadedMediaTableAnnotationComposer
@@ -7049,6 +7121,11 @@ class $$DownloadedMediaTableAnnotationComposer
     column: $table.libraryTitle,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get conversionTag => $composableBuilder(
+    column: $table.conversionTag,
+    builder: (column) => column,
+  );
 }
 
 class $$DownloadedMediaTableTableManager
@@ -7111,6 +7188,7 @@ class $$DownloadedMediaTableTableManager
                 Value<String?> mediaSourceId = const Value.absent(),
                 Value<String?> libraryId = const Value.absent(),
                 Value<String?> libraryTitle = const Value.absent(),
+                Value<String?> conversionTag = const Value.absent(),
               }) => DownloadedMediaCompanion(
                 id: id,
                 serverId: serverId,
@@ -7135,6 +7213,7 @@ class $$DownloadedMediaTableTableManager
                 mediaSourceId: mediaSourceId,
                 libraryId: libraryId,
                 libraryTitle: libraryTitle,
+                conversionTag: conversionTag,
               ),
           createCompanionCallback:
               ({
@@ -7161,6 +7240,7 @@ class $$DownloadedMediaTableTableManager
                 Value<String?> mediaSourceId = const Value.absent(),
                 Value<String?> libraryId = const Value.absent(),
                 Value<String?> libraryTitle = const Value.absent(),
+                Value<String?> conversionTag = const Value.absent(),
               }) => DownloadedMediaCompanion.insert(
                 id: id,
                 serverId: serverId,
@@ -7185,6 +7265,7 @@ class $$DownloadedMediaTableTableManager
                 mediaSourceId: mediaSourceId,
                 libraryId: libraryId,
                 libraryTitle: libraryTitle,
+                conversionTag: conversionTag,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

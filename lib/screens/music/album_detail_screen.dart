@@ -25,7 +25,7 @@ import '../../utils/downloads_enabled.dart';
 import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/background_download_warning_banner.dart';
+import '../downloads/download_folder_chooser.dart';
 import '../../widgets/desktop_app_bar.dart';
 import '../../widgets/download_status_icon.dart';
 import '../../widgets/media_context_menu.dart';
@@ -180,7 +180,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
       return;
     }
 
-    if (!await confirmBackgroundDownloadRestrictions(context) || !mounted) return;
+    if (!await confirmDownloadStart(context) || !mounted) return;
 
     // Not downloaded (or partial/failed): queue the album — already-active
     // tracks are skipped inside the provider, so this also fills gaps.

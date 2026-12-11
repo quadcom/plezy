@@ -51,7 +51,12 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
   }
 
   @override
-  Future<DownloadResolution> resolveDownload(MediaItem item, {int mediaIndex = 0, String? mediaSourceId}) async {
+  Future<DownloadResolution> resolveDownload(
+    MediaItem item, {
+    int mediaIndex = 0,
+    String? mediaSourceId,
+    DownloadConversion conversion = DownloadConversion.original,
+  }) async {
     final bundle = await fetchPlaybackBundle(item.id, sourceIndex: mediaIndex, sourceId: mediaSourceId);
     final selectedSourceId = bundle?.selectedSourceId;
     final requestedSourceId = mediaSourceId?.trim();
@@ -72,9 +77,23 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
       return DownloadResolution(videoUrl: audioUrl, mediaSourceId: selectedSourceId, externalSubtitles: const []);
     }
 
+    // Download quality / Download audio (local/plans/download-quality-and-folder.md): convert
+    // only when the file does not already meet the settings.
+    final DownloadConversionPlan? plan = bundle == null || conversion.isOriginal
+        ? null
+        : planDownloadConversion(conversion, jellyfinDownloadSourceFacts(bundle.selectedSource));
+
     // Direct-stream the selected original file. Jellyfin's `Static=true`
     // skips the transcoder so the byte-for-byte source lands on disk.
-    final videoUrl = buildDirectStreamUrl(item.id, container: bundle?.container, mediaSourceId: bundle?.pinnedSourceId);
+    final videoUrl = plan == null
+        ? buildDirectStreamUrl(item.id, container: bundle?.container, mediaSourceId: bundle?.pinnedSourceId)
+        : _buildDownloadConversionUrl(item.id, bundle!, plan);
+    if (plan != null) {
+      appLogger.i(
+        'Download of ${item.id} converted: video ${plan.convertVideo ? plan.quality.name : 'copied'}, '
+        'audio ${plan.convertAudio ? plan.audio.name : 'copied'}',
+      );
+    }
 
     // External subtitle sidecars are listed in the per-source MediaStreams.
     // PlaybackInfo gives us the canonical view including DeliveryUrl when
@@ -92,35 +111,58 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
         error: error,
         stackTrace: stackTrace,
       );
-      return DownloadResolution(videoUrl: videoUrl, mediaSourceId: selectedSourceId, externalSubtitlesResolved: false);
+      return DownloadResolution(
+        videoUrl: videoUrl,
+        mediaSourceId: selectedSourceId,
+        externalSubtitlesResolved: false,
+        conversion: plan,
+      );
     }
 
     final source = _selectDownloadMediaSource(playbackInfo['MediaSources'] as List, selectedSourceId, mediaIndex);
     if (source == null) {
       appLogger.w('Jellyfin download subtitle enrichment returned no usable source; using the static stream');
-      return DownloadResolution(videoUrl: videoUrl, mediaSourceId: selectedSourceId, externalSubtitlesResolved: false);
+      return DownloadResolution(
+        videoUrl: videoUrl,
+        mediaSourceId: selectedSourceId,
+        externalSubtitlesResolved: false,
+        conversion: plan,
+      );
     }
     if (source['MediaStreams'] is! List) {
       appLogger.w('Jellyfin download subtitle enrichment returned malformed streams; using the static stream');
-      return DownloadResolution(videoUrl: videoUrl, mediaSourceId: selectedSourceId, externalSubtitlesResolved: false);
+      return DownloadResolution(
+        videoUrl: videoUrl,
+        mediaSourceId: selectedSourceId,
+        externalSubtitlesResolved: false,
+        conversion: plan,
+      );
     }
 
     final streams = source['MediaStreams'] as List;
     final rawMediaSourceId = source['Id'];
     if (rawMediaSourceId != null && rawMediaSourceId is! String) {
       appLogger.w('Jellyfin download subtitle enrichment returned an invalid source id; using the static stream');
-      return DownloadResolution(videoUrl: videoUrl, mediaSourceId: selectedSourceId, externalSubtitlesResolved: false);
+      return DownloadResolution(
+        videoUrl: videoUrl,
+        mediaSourceId: selectedSourceId,
+        externalSubtitlesResolved: false,
+        conversion: plan,
+      );
     }
     final subtitleMediaSourceId = rawMediaSourceId as String? ?? item.id;
     for (final raw in streams) {
       if (raw is! Map<String, dynamic>) continue;
       if (raw['Type'] != 'Subtitle') continue;
       final fields = parseJellyfinStreamFields(raw);
-      if (!fields.isExternalFile) continue;
+      final codec = fields.codec?.toLowerCase();
+      // A converted copy drops embedded subtitles, so the text ones are fetched as side
+      // files too. Picture subtitles (PGS, VobSub) cannot be, and are lost in that copy.
+      final embeddedTextForConversion = plan != null && !fields.isExternalFile && CodecUtils.isTextSubtitleCodec(codec);
+      if (!fields.isExternalFile && !embeddedTextForConversion) continue;
       final index = raw['Index'];
       if (index is! int) continue;
-      final codec = fields.codec?.toLowerCase();
-      final delivery = fields.deliveryUrl;
+      final delivery = fields.isExternalFile ? fields.deliveryUrl : null;
       final streamFile = _segment('Stream.${CodecUtils.getSubtitleExtension(codec)}');
       final url = _withApiKey(
         delivery != null && delivery.isNotEmpty
@@ -140,7 +182,34 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
       );
     }
 
-    return DownloadResolution(videoUrl: videoUrl, mediaSourceId: selectedSourceId, externalSubtitles: subtitles);
+    return DownloadResolution(
+      videoUrl: videoUrl,
+      mediaSourceId: selectedSourceId,
+      externalSubtitles: subtitles,
+      conversion: plan,
+    );
+  }
+
+  String _buildDownloadConversionUrl(String itemId, JellyfinPlaybackBundle bundle, DownloadConversionPlan plan) {
+    final caps = downloadPresetCaps(plan.quality.videoResolution);
+    final audio = jellyfinDownloadAudioStream(bundle.selectedSource);
+    return buildJellyfinDownloadConversionUrl(
+      baseUrl: connection.baseUrl,
+      accessToken: connection.accessToken,
+      tokenQueryParam: connection.dialect.tokenQueryParam,
+      deviceId: connection.deviceId,
+      itemId: itemId,
+      playSessionId: 'plezy-download-${DateTime.now().microsecondsSinceEpoch}',
+      mediaSourceId: bundle.pinnedSourceId,
+      audioStreamIndex: flexibleInt(audio?['Index']),
+      convertVideo: plan.convertVideo,
+      videoBitrateKbps: plan.quality.videoBitrateKbps,
+      maxWidth: caps.width,
+      maxHeight: caps.height,
+      convertAudio: plan.convertAudio,
+      audioBitrateKbps: plan.audio.bitrateKbps,
+      audioChannels: plan.audio.maxChannels,
+    );
   }
 
   Map<String, dynamic>? _selectDownloadMediaSource(List<dynamic> sources, String? selectedSourceId, int mediaIndex) {

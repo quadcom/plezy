@@ -61,3 +61,56 @@ String buildJellyfinTrickplayTileUrl({
 
 String _encodeQuery(Map<String, String> params) =>
     params.entries.map((e) => '${e.key}=${Uri.encodeQueryComponent(e.value)}').join('&');
+
+/// Converted-download URL (local/plans/download-quality-and-folder.md): one
+/// progressive `stream.mkv` from Jellyfin's transcoder, picture and sound
+/// each either converted to the given caps or copied untouched. MKV because
+/// a copied track can be anything (TrueHD, DTS, HEVC) and Plezy's own player
+/// is the only one reading the file.
+///
+/// [playSessionId] keeps the conversion job apart from whatever this device
+/// is playing at the same time.
+String buildJellyfinDownloadConversionUrl({
+  required String baseUrl,
+  required String accessToken,
+  required String tokenQueryParam,
+  required String deviceId,
+  required String itemId,
+  required String playSessionId,
+  String? mediaSourceId,
+  int? audioStreamIndex,
+  required bool convertVideo,
+  int? videoBitrateKbps,
+  int? maxWidth,
+  int? maxHeight,
+  required bool convertAudio,
+  int? audioBitrateKbps,
+  int? audioChannels,
+}) {
+  final params = <String, String>{
+    'Static': 'false',
+    tokenQueryParam: accessToken,
+    'DeviceId': deviceId,
+    'MediaSourceId': ?mediaSourceId,
+    'PlaySessionId': playSessionId,
+    'Container': 'mkv',
+    'AudioStreamIndex': ?audioStreamIndex?.toString(),
+    'VideoCodec': convertVideo ? 'h264' : 'copy',
+    'AllowVideoStreamCopy': convertVideo ? 'false' : 'true',
+    if (convertVideo) ...{
+      'VideoBitrate': ?(videoBitrateKbps == null ? null : '${videoBitrateKbps * 1000}'),
+      'MaxWidth': ?maxWidth?.toString(),
+      'MaxHeight': ?maxHeight?.toString(),
+    },
+    'AudioCodec': convertAudio ? 'aac' : 'copy',
+    'AllowAudioStreamCopy': convertAudio ? 'false' : 'true',
+    if (convertAudio) ...{
+      'AudioBitrate': ?(audioBitrateKbps == null ? null : '${audioBitrateKbps * 1000}'),
+      'AudioChannels': ?audioChannels?.toString(),
+      'MaxAudioChannels': ?audioChannels?.toString(),
+    },
+    // Subtitles travel as side files; nothing is burned into the picture.
+    'SubtitleMethod': 'Drop',
+  };
+  return '$baseUrl/Videos/${Uri.encodeComponent(itemId)}/stream.mkv?${_encodeQuery(params)}';
+}

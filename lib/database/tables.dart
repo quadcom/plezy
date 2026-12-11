@@ -70,6 +70,11 @@ class DownloadedMedia extends Table {
   /// Null for rows enqueued before v23 or when resolution was skipped/failed.
   TextColumn get libraryId => text().nullable()();
   TextColumn get libraryTitle => text().nullable()();
+
+  /// What a converted download was converted to: [DownloadConversionPlan.storageTag],
+  /// e.g. `p720_3mbps+stereo` (local/plans/download-quality-and-folder.md). Null for an
+  /// original file and for rows from before v24.
+  TextColumn get conversionTag => text().nullable()();
 }
 
 /// Profile ownership for shared physical downloads.

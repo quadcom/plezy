@@ -168,6 +168,13 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     return _downloadManager.setDownloadLocation(path: path, pathType: pathType, checkCurrent: checkCurrent);
   }
 
+  /// Make [path] the download folder and move existing downloads into it (plan 85).
+  Future<DownloadMoveResult> changeDownloadFolder(String? path) async {
+    final result = await _downloadManager.changeDownloadFolder(path);
+    notifyListeners();
+    return result;
+  }
+
   Future<void> resetDownloadLocation({void Function()? checkCurrent}) {
     return _downloadManager.resetDownloadLocation(checkCurrent: checkCurrent);
   }

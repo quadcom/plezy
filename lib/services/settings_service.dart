@@ -33,6 +33,7 @@ export 'base_shared_preferences_service.dart'
         NullableEnumPref,
         JsonPref;
 import '../models/audio_quality_preset.dart';
+import '../media/download_conversion.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../utils/dev_log_file.dart';
@@ -609,6 +610,32 @@ class SettingsService extends BaseSharedPreferencesService {
   static const customDownloadPathType = NullableStringPref('custom_download_path_type');
   static const downloadOnWifiOnly = BoolPref('download_on_wifi_only');
   static const autoRemoveWatchedDownloads = BoolPref('auto_remove_watched_downloads');
+
+  /// Quality new video downloads are converted to; Original keeps the file as it is.
+  /// A device setting (local/plans/download-quality-and-folder.md): only the short
+  /// list in [downloadQualityChoices] is offered.
+  static const downloadQualityPreset = EnumPref<TranscodeQualityPreset>(
+    'download_quality_preset',
+    values: TranscodeQualityPreset.values,
+    defaultValue: TranscodeQualityPreset.original,
+  );
+
+  /// Sound of new video downloads: original, AAC 5.1 or AAC stereo. A device setting.
+  static const downloadAudioFormat = EnumPref<DownloadAudioFormat>(
+    'download_audio_format',
+    values: DownloadAudioFormat.values,
+    defaultValue: DownloadAudioFormat.original,
+  );
+
+  /// Set once the first download has asked where downloads go (the storage
+  /// root on Android, a folder on Windows/Mac), so it is asked only once.
+  static const downloadFolderAsked = BoolPref('download_folder_asked');
+
+  /// Artwork for a custom download folder lives in `<folder>/.artwork` instead of a
+  /// sibling `artwork` folder. Set for every folder chosen from 2026-12-11 on, so a
+  /// Plezy folder at a storage root does not leave an `artwork` folder beside it;
+  /// folders chosen before keep the old place.
+  static const downloadArtworkInsideFolder = BoolPref('download_artwork_inside_folder');
 
   /// Set once the user has seen the pre-flight "background downloads are
   /// blocked" dialog. The persistent Downloads-screen banner covers repeat
@@ -1482,6 +1509,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// should travel between installations.
   static final List<Pref<Object?>> _resetOnlyPrefs = [
     customDownloadPathType,
+    downloadQualityPreset,
+    downloadAudioFormat,
+    downloadArtworkInsideFolder,
     mediaVersionPreferences,
     localLastPlayedAt,
     customDownloadPath,
@@ -1514,6 +1544,8 @@ class SettingsService extends BaseSharedPreferencesService {
     mpvConfigText,
     customRelayUrl,
     rememberedBrightnessLevel,
+    downloadQualityPreset,
+    downloadAudioFormat,
   ]);
 
   /// Numeric constraints used by both the settings tiles and typed callers.

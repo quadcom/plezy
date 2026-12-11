@@ -1026,6 +1026,66 @@ class Translations$settings$en {
 	/// en: 'Downloads are blocked on cellular. Use Wi-Fi or change the setting.'
 	String get cellularDownloadBlocked => 'Downloads are blocked on cellular. Use Wi-Fi or change the setting.';
 
+	/// en: 'Download quality'
+	String get downloadQuality => 'Download quality';
+
+	/// en: 'The server converts the file; a converted download can't pause or resume'
+	String get downloadQualityConvertedNote => 'The server converts the file; a converted download can\'t pause or resume';
+
+	/// en: 'Download audio'
+	String get downloadAudio => 'Download audio';
+
+	/// en: 'Original'
+	String get downloadAudioOriginal => 'Original';
+
+	/// en: 'Surround 5.1'
+	String get downloadAudioSurround => 'Surround 5.1';
+
+	/// en: 'Stereo'
+	String get downloadAudioStereo => 'Stereo';
+
+	/// en: 'Where should downloads go?'
+	String get downloadFolderTitle => 'Where should downloads go?';
+
+	/// en: 'Plezy folder on ${name}'
+	String downloadFolderPlezyOn({required Object name}) => 'Plezy folder on ${name}';
+
+	/// en: 'Inside the app (hidden, removed with the app)'
+	String get downloadFolderInsideApp => 'Inside the app (hidden, removed with the app)';
+
+	/// en: 'Choose another folder'
+	String get downloadFolderChooseOther => 'Choose another folder';
+
+	/// en: 'Choose where to save downloads'
+	String get downloadFolderPickTitle => 'Choose where to save downloads';
+
+	/// en: 'Allow All files access'
+	String get downloadFolderNeedsAccessTitle => 'Allow All files access';
+
+	/// en: 'To save in a Plezy folder, turn on "All files access" for Plezy on the next screen, then come back.'
+	String get downloadFolderNeedsAccess => 'To save in a Plezy folder, turn on "All files access" for Plezy on the next screen, then come back.';
+
+	/// en: 'Open settings'
+	String get downloadFolderOpenSettings => 'Open settings';
+
+	/// en: 'Plezy can't save there without All files access, so downloads stay inside the app.'
+	String get downloadFolderNoAccess => 'Plezy can\'t save there without All files access, so downloads stay inside the app.';
+
+	/// en: 'That storage can't be written to, so downloads go to Plezy's own folder on it.'
+	String get downloadFolderAppFolder => 'That storage can\'t be written to, so downloads go to Plezy\'s own folder on it.';
+
+	/// en: 'Moving your downloads…'
+	String get downloadFolderMoving => 'Moving your downloads…';
+
+	/// en: 'Downloads moved to ${path}'
+	String downloadFolderMoved({required Object path}) => 'Downloads moved to ${path}';
+
+	/// en: '${count} files could not be moved and stay in the old folder'
+	String downloadFolderMoveFailed({required Object count}) => '${count} files could not be moved and stay in the old folder';
+
+	/// en: '${count} downloads in progress will finish in the old folder'
+	String downloadFolderLeftBehind({required Object count}) => '${count} downloads in progress will finish in the old folder';
+
 	/// en: 'Maximum Volume'
 	String get maxVolume => 'Maximum Volume';
 
@@ -8560,6 +8620,26 @@ extension on Translations {
 			'settings.autoRemoveWatchedDownloads' => 'Auto-remove watched downloads',
 			'settings.autoRemoveWatchedDownloadsDescription' => 'Delete watched downloads automatically',
 			'settings.cellularDownloadBlocked' => 'Downloads are blocked on cellular. Use Wi-Fi or change the setting.',
+			'settings.downloadQuality' => 'Download quality',
+			'settings.downloadQualityConvertedNote' => 'The server converts the file; a converted download can\'t pause or resume',
+			'settings.downloadAudio' => 'Download audio',
+			'settings.downloadAudioOriginal' => 'Original',
+			'settings.downloadAudioSurround' => 'Surround 5.1',
+			'settings.downloadAudioStereo' => 'Stereo',
+			'settings.downloadFolderTitle' => 'Where should downloads go?',
+			'settings.downloadFolderPlezyOn' => ({required Object name}) => 'Plezy folder on ${name}',
+			'settings.downloadFolderInsideApp' => 'Inside the app (hidden, removed with the app)',
+			'settings.downloadFolderChooseOther' => 'Choose another folder',
+			'settings.downloadFolderPickTitle' => 'Choose where to save downloads',
+			'settings.downloadFolderNeedsAccessTitle' => 'Allow All files access',
+			'settings.downloadFolderNeedsAccess' => 'To save in a Plezy folder, turn on "All files access" for Plezy on the next screen, then come back.',
+			'settings.downloadFolderOpenSettings' => 'Open settings',
+			'settings.downloadFolderNoAccess' => 'Plezy can\'t save there without All files access, so downloads stay inside the app.',
+			'settings.downloadFolderAppFolder' => 'That storage can\'t be written to, so downloads go to Plezy\'s own folder on it.',
+			'settings.downloadFolderMoving' => 'Moving your downloads…',
+			'settings.downloadFolderMoved' => ({required Object path}) => 'Downloads moved to ${path}',
+			'settings.downloadFolderMoveFailed' => ({required Object count}) => '${count} files could not be moved and stay in the old folder',
+			'settings.downloadFolderLeftBehind' => ({required Object count}) => '${count} downloads in progress will finish in the old folder',
 			'settings.maxVolume' => 'Maximum Volume',
 			'settings.maxVolumeDescription' => 'Allow volume boost above 100% for quiet media',
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent}%',
@@ -8739,6 +8819,8 @@ extension on Translations {
 			'search.scopeHint.actors' => 'actors',
 			'search.scopeHint.keywords' => 'keywords',
 			'search.scopeHint.crew' => 'directors and writers',
+			_ => null,
+		} ?? switch (path) {
 			'search.scopeHint.genres' => 'genres',
 			'search.scopeHint.studios' => 'studios',
 			'search.scopeHint.year' => 'years',
@@ -8759,8 +8841,6 @@ extension on Translations {
 			'search.rows.noMatchYear' => 'year',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Set Shortcut for ${actionName}',
 			'hotkeys.clearShortcut' => 'Clear shortcut',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.noShortcutSet' => 'No shortcut set',
 			'hotkeys.currentShortcut' => 'Current shortcut:',
 			'hotkeys.pressToRecord' => 'Select to record a shortcut',
@@ -9253,6 +9333,8 @@ extension on Translations {
 			'profiles.removeConnection' => 'Remove',
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, PlezyFin, or Emby to another profile first.',
@@ -9273,8 +9355,6 @@ extension on Translations {
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
 			'connections.sectionTitle' => 'Connections',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Add connection',
 			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a PlezyFin or Emby server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: Plex, PlezyFin, Emby, or another profile connection',
@@ -9767,6 +9847,8 @@ extension on Translations {
 			'liveTv.recordEpisode' => 'Record Episode',
 			'liveTv.recordSeries' => 'Record Series',
 			'liveTv.recordOptions' => 'Record Options',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.saveTo' => 'Save to',
 			'liveTv.recordings' => 'Recordings',
 			'liveTv.scheduledRecordings' => 'Scheduled',
@@ -9787,8 +9869,6 @@ extension on Translations {
 			'liveTv.recordNotAvailable' => 'Recording not available for this program',
 			'liveTv.recordingCancelled' => 'Recording canceled',
 			'liveTv.recordingRuleDeleted' => 'Recording rule deleted',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.processRecordingRules' => 'Re-evaluate rules',
 			'liveTv.recordingInProgress' => 'Recording now',
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} scheduled',
@@ -10281,6 +10361,8 @@ extension on Translations {
 			'metadataEdit.selectBackground' => 'Select Background',
 			'metadataEdit.selectLogo' => 'Select Logo',
 			'metadataEdit.selectSquareArt' => 'Select Square Art',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.fromUrl' => 'From URL',
 			'metadataEdit.uploadFile' => 'Upload File',
 			'metadataEdit.enterImageUrl' => 'Enter image URL',
@@ -10301,8 +10383,6 @@ extension on Translations {
 			'metadataEdit.newestFirst' => 'Newest first',
 			'metadataEdit.keep' => 'Keep',
 			'metadataEdit.allEpisodes' => 'All episodes',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} latest episodes',
 			'metadataEdit.latestEpisode' => 'Latest episode',
 			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Episodes added in the past ${count} days',
