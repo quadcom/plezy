@@ -6249,6 +6249,9 @@ class Translations$oldSchool$en {
 	/// en: 'Off the air'
 	String get nothingOn => 'Off the air';
 
+	/// en: 'The film starts at ${time}'
+	String filmStartsAt({required Object time}) => 'The film starts at ${time}';
+
 	/// en: 'Coming attraction'
 	String get comingAttraction => 'Coming attraction';
 
@@ -10637,6 +10640,7 @@ extension on Translations {
 			'oldSchool.pressBackAgain' => 'Press Back again to leave',
 			'oldSchool.pickOnNow' => 'Pick something that\'s on now to start watching',
 			'oldSchool.nothingOn' => 'Off the air',
+			'oldSchool.filmStartsAt' => ({required Object time}) => 'The film starts at ${time}',
 			'oldSchool.comingAttraction' => 'Coming attraction',
 			'oldSchool.musicVideo' => 'Music video',
 			'oldSchool.specialPresentation' => 'Special presentation',

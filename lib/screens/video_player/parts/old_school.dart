@@ -448,10 +448,12 @@ extension _VideoPlayerOldSchoolMethods on VideoPlayerScreenState {
     }
     // The filler loops no more; its layer goes once the entry has opened.
     _os.fillerVideoOpen = false;
+    _os.heldForMissingPreRoll = false;
     try {
       await _oldSchoolPlayEntry(tune, reason: reason, generation: generation);
     } finally {
-      if (mounted && generation == _os.tuneGeneration) _oldSchoolEndStandby();
+      // A hold for a missing trailer keeps its card up until the film is due (plan 87).
+      if (mounted && generation == _os.tuneGeneration && !_os.heldForMissingPreRoll) _oldSchoolEndStandby();
     }
   }
 
@@ -563,7 +565,35 @@ extension _VideoPlayerOldSchoolMethods on VideoPlayerScreenState {
       return;
     }
     if (!mounted || generation != _os.tuneGeneration) return;
+    // Plan 87: a trailer that would not open no longer starts the film early (it ran 2:50
+    // ahead of the guide on 2026-12-13); hold on the card until the film's own time.
+    if (await _oldSchoolHoldForMissingPreRoll(tune, generation: generation)) return;
     await _oldSchoolPlayFilm(tune, reason: reason, generation: generation);
+  }
+
+  /// The film's own trailer would not open with minutes of it left: show the "Back soon"
+  /// card, pause, and tune again when the film is due (plan 87). False when there is
+  /// nothing to wait for, so the film plays now.
+  Future<bool> _oldSchoolHoldForMissingPreRoll(OldSchoolTune tune, {required int generation}) async {
+    // Start over plays the film from 0 now; there is no schedule to keep.
+    if (_os.filmFromStart) return false;
+    final wait = OldSchoolPlayerState.missingPreRollWait(tune, DateTime.now());
+    if (wait == null) return false;
+    appLogger.i('Old School: trailer of ${tune.now.itemId} would not open; holding ${wait.inSeconds}s for the film');
+    _os.heldForMissingPreRoll = true;
+    _os.standbyTimer?.cancel();
+    _os.standbyTimer = Timer(wait, () {
+      if (mounted && generation == _os.tuneGeneration) {
+        unawaited(_oldSchoolTune(tune.channelId, reason: 'after a missing trailer', showControls: false));
+      }
+    });
+    _setPlayerState(() {
+      _os.standbyTune = tune;
+      _os.fillerFailed = false;
+      _os.fillerVideoOpen = false;
+    });
+    await player?.pause();
+    return true;
   }
 
   /// Play [tune]'s film's own trailer: from its start on Start over, else

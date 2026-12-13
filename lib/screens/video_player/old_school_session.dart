@@ -106,6 +106,10 @@ class OldSchoolPlayerState {
   DateTime? startCardUntil;
   Timer? startCardTimer;
 
+  /// The film's own trailer would not open, so the "Back soon" card holds until the film's
+  /// scheduled start (local/plans/old-school-rejoin-live.md, plan 87).
+  bool heldForMissingPreRoll = false;
+
   /// A tune is in flight (channel change, carry-on or Back to live).
   bool tuning = false;
   int tuneGeneration = 0;
@@ -139,6 +143,18 @@ class OldSchoolPlayerState {
   static Duration shortFileRetuneWait(OldSchoolTune tune, DateTime deviceNow) {
     final wait = tune.now.end.difference(tune.serverNow(deviceNow)) + const Duration(milliseconds: 500);
     return wait < shortFileRetuneMin ? shortFileRetuneMin : wait;
+  }
+
+  /// How long to hold when [tune]'s film has a trailer that would not open (plan 87): the rest
+  /// of the trailer's minutes plus a moment, so the film starts at 0 on its scheduled time and
+  /// stays in step with the guide. Null when not in the trailer's minutes, or with less than
+  /// [standbyShortGap] of them left (then the film simply starts, as before).
+  static Duration? missingPreRollWait(OldSchoolTune tune, DateTime deviceNow) {
+    final entry = tune.now;
+    if (!tune.inPreRoll(entry, deviceNow)) return null;
+    final left = entry.preRollTime - tune.slotOffset(entry, deviceNow);
+    if (left < standbyShortGap) return null;
+    return left + const Duration(milliseconds: 300);
   }
 
   /// When to tune again during [tune]'s standby gap: a second after the next

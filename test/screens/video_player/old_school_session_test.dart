@@ -74,6 +74,43 @@ void main() {
     });
   });
 
+  // local/plans/old-school-rejoin-live.md (plan 87): Die Hard's trailer was gone on
+  // 2026-12-13, the film started at once and ran 2:50 ahead of the guide.
+  group('a film whose trailer would not open', () {
+    final start = DateTime.utc(2026, 12, 13, 15, 6, 28);
+    OldSchoolTune tune(DateTime received) => OldSchoolTune.fromJson('be-kind-rewind', {
+      'serverTime': received.toIso8601String(),
+      'now': {
+        'kind': 'show',
+        'itemType': 'Movie',
+        'itemId': 'die-hard-3',
+        'name': 'Die Hard: With a Vengeance',
+        'start': '2026-12-13T15:06:28Z',
+        'end': '2026-12-13T17:17:52Z',
+        'PreItemId': 'c3a840121ddd00409189c9d8c5960821',
+        'PreRunTimeTicks': 1703250000,
+      },
+    }, receivedAt: received)!;
+
+    test('holds for the rest of the trailer, then the film starts on its time', () {
+      final received = start.add(const Duration(seconds: 4));
+      expect(
+        OldSchoolPlayerState.missingPreRollWait(tune(received), received),
+        const Duration(milliseconds: 166325 + 300),
+      );
+    });
+
+    test('with only seconds of trailer left the film starts at once', () {
+      final received = start.add(const Duration(seconds: 168));
+      expect(OldSchoolPlayerState.missingPreRollWait(tune(received), received), isNull);
+    });
+
+    test('past the trailer there is nothing to wait for', () {
+      final received = start.add(const Duration(minutes: 10));
+      expect(OldSchoolPlayerState.missingPreRollWait(tune(received), received), isNull);
+    });
+  });
+
   // local/plans/old-school-standby-card.md: what covers a standby gap and
   // when the channel is asked again.
   group('standby gap', () {

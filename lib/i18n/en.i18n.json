@@ -2554,6 +2554,7 @@
     "pressBackAgain": "Press Back again to leave",
     "pickOnNow": "Pick something that's on now to start watching",
     "nothingOn": "Off the air",
+    "filmStartsAt": "The film starts at ${time}",
     "comingAttraction": "Coming attraction",
     "musicVideo": "Music video",
     "specialPresentation": "Special presentation",

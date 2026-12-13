@@ -74,6 +74,10 @@ class _OldSchoolScreenState extends State<OldSchoolScreen> {
   DateTime? _backNoteAt;
   Timer? _backNoteTimer;
 
+  /// A start waiting for its film because the film's trailer would not open (plan 87).
+  /// Any other tune, or leaving, cancels it.
+  Timer? _pendingStart;
+
   bool get _backNoteVisible {
     final at = _backNoteAt;
     return at != null && DateTime.now().difference(at) < OldSchoolPlayerState.backAgainWindow;
@@ -120,6 +124,7 @@ class _OldSchoolScreenState extends State<OldSchoolScreen> {
     // Method tear-offs compare equal, so a successor's stays.
     if (reminders.tuneInPlace == _tuneInPlace) reminders.tuneInPlace = null;
     _backNoteTimer?.cancel();
+    _pendingStart?.cancel();
     // Once the player has taken over, it owns the controller.
     if (!_handedOver) widget.controller.dispose();
     super.dispose();
@@ -147,6 +152,8 @@ class _OldSchoolScreenState extends State<OldSchoolScreen> {
   /// the guide up, with the video in the corner window.
   Future<void> _tune(OldSchoolChannel channel, {bool quiet = false}) async {
     if (_tuning) return;
+    _pendingStart?.cancel();
+    _pendingStart = null;
     setState(() => _tuning = true);
     final controller = widget.controller;
     try {
@@ -175,6 +182,23 @@ class _OldSchoolScreenState extends State<OldSchoolScreen> {
           appLogger.w('Old School: pre-roll trailer lookup failed', error: e, stackTrace: st);
         }
         if (!mounted) return;
+      }
+      // Plan 87: the trailer would not open with minutes of it left. Starting the film now
+      // would run it ahead of the guide (2:50 on 2026-12-13); start it on its own time.
+      if (trailer == null) {
+        final wait = OldSchoolPlayerState.missingPreRollWait(tune, DateTime.now());
+        if (wait != null) {
+          appLogger.i('Old School: trailer of ${entry.itemId} would not open; starting the film in ${wait.inSeconds}s');
+          _pendingStart = Timer(wait, () {
+            _pendingStart = null;
+            if (mounted) unawaited(_tune(channel, quiet: quiet));
+          });
+          if (!quiet) {
+            final at = TimeOfDay.fromDateTime(DateTime.now().add(wait)).format(context);
+            showAppSnackBar(context, t.oldSchool.filmStartsAt(time: at));
+          }
+          return;
+        }
       }
       final item = trailer ?? await controller.client.fetchItem(entry.itemId!);
       if (!mounted) return;
