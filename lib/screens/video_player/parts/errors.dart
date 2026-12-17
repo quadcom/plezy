@@ -73,7 +73,9 @@ extension _VideoPlayerErrorMethods on VideoPlayerScreenState {
         final message = switch (err.cause) {
           PlayerError.playerInitFailed => t.messages.playbackFailed,
           PlayerError.openTimedOut =>
-            lastLogError == null ? t.messages.playbackFailed : t.messages.playbackFailedDetail(error: lastLogError),
+            lastLogError == null
+                ? t.messages.playbackFailed
+                : t.messages.playbackFailedDetail(error: _redactPlayerError(lastLogError)),
           PlayerError.audioOutputFailed => t.messages.audioOutputFailed,
           _ => t.messages.playbackFailedDetail(error: _redactPlayerError(lastLogError ?? err.message)),
         };
@@ -228,8 +230,12 @@ extension _VideoPlayerErrorMethods on VideoPlayerScreenState {
       _http503Watchdog.onOpenPhase503();
     }
     if (log.level == PlayerLogLevel.error || log.level == PlayerLogLevel.fatal) {
-      appLogger.e('[Player LOG ERROR] [${log.prefix}] ${log.text}');
-      _lastLogError = _redactPlayerError(log.text.trim());
+      // Plan 88: a flood of these froze the Greatroom streamer; repeats are counted and the
+      // rest capped per second. The raw line is kept and only redacted when it is shown.
+      for (final line in _playerLogThrottle.add('[${log.prefix}] ${log.text}')) {
+        appLogger.e('[Player LOG ERROR] $line');
+      }
+      _lastLogError = log.text.trim();
     }
     if (SpuriousEofRecovery.isTransportFaultLog(log)) _transportFaultSeen = true;
     // A stream mpv gives up on at open (`error_on_track`) ends the file only

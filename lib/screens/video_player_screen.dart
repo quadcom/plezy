@@ -90,6 +90,7 @@ import '../dev/dev_channel.dart';
 import '../utils/app_logger.dart';
 import '../utils/dialogs.dart';
 import '../utils/log_redaction_manager.dart';
+import '../utils/player_log_throttle.dart';
 import '../utils/immersive_mode_guard.dart';
 import '../utils/live_tv_player_navigation.dart';
 import '../utils/player_utils.dart';
@@ -2477,6 +2478,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   @override
   void dispose() {
+    for (final line in _playerLogThrottle.flush()) {
+      appLogger.e('[Player LOG ERROR] $line');
+    }
     PlaybackCoordinator.instance.unregisterVideoSession(
       _shutdownVideo,
       retirement: () async {
@@ -2816,7 +2820,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     }
   }
 
+  /// The last error line the player logged, raw; redacted where it is shown.
   String? _lastLogError;
+
+  /// Counts repeats and caps the player's error lines per second (plan 88).
+  final PlayerLogThrottle _playerLogThrottle = PlayerLogThrottle();
 
   /// Whether the transport layer has logged a fault for the current file;
   /// latched per open, read by [SpuriousEofRecovery] to classify an EOF.

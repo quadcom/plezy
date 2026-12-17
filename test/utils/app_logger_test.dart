@@ -17,75 +17,43 @@ void main() {
     LogRedactionManager.clearTrackedValues();
   });
 
-  test('redacts message, error, and stack trace before storage and rendering', () {
-    const messageSecret = 'message.value-_/+~==';
-    const errorSecret = 'error.value-_/+~==';
-    const stackSecret = 'stack.value-_/+~==';
-    const passwordSecret = 'password.value-_/+~==';
-    final stackTrace = StackTrace.fromString(
-      '#0 connect (Authorization: Bearer $stackSecret)\n'
-      '#1 retry (package:plezy/connect.dart:12:4)',
-    );
+  // Adrian, 2026-12-17: "Log files don't need to be sanitized." Logs keep every field as
+  // written (local/plans/player-log-flood.md, PLAN_SHA_88); redacting each line froze the
+  // Greatroom streamer during a player error flood.
+  test('stores and renders message, error and stack trace as written', () {
+    const token = 'message.value-_/+~==';
+    final stackTrace = StackTrace.fromString('#0 connect (Authorization: Bearer stack.value)\n#1 retry');
 
-    final renderedLines = printer.log(
-      LogEvent(
-        Level.error,
-        'connect operation Authorization: Bearer $messageSecret status=pending',
-        error:
-            'request failed Authorization=Basic $errorSecret '
-            '{"password":"$passwordSecret","status":401}',
-        stackTrace: stackTrace,
-      ),
-    );
-
-    final rendered = renderedLines.join('\n');
-    final stored = MemoryLogOutput.getLogs().single;
-    final storedText = '${stored.message}\n${stored.error}\n${stored.stackTrace}';
-
-    for (final secret in [messageSecret, errorSecret, passwordSecret]) {
-      expect(rendered, isNot(contains(secret)));
-    }
-    for (final secret in [messageSecret, errorSecret, passwordSecret, stackSecret]) {
-      expect(storedText, isNot(contains(secret)));
-    }
-    expect(rendered, contains('connect operation'));
-    expect(rendered, contains('status=pending'));
-    expect(rendered, contains('request failed'));
-    expect(rendered, contains('"status":401'));
-    expect(storedText, contains('connect operation'));
-    expect(storedText, contains('"status":401'));
-    expect(storedText, contains('#1 retry'));
-    expect(storedText, contains('#0 connect'));
-  });
-
-  test('applies registered literal redaction to every logger field', () {
-    const registeredToken = 'registered-token-sentinel';
-    const registeredError = 'registered-error-sentinel';
-    const registeredStack = 'registered-stack-sentinel';
-    LogRedactionManager.registerToken(registeredToken);
-    LogRedactionManager.registerCustomValue(registeredError);
-    LogRedactionManager.registerCustomValue(registeredStack);
-
-    final rendered = MemoryAwareLogPrinter(_FieldRenderingPrinter())
+    final rendered = printer
         .log(
           LogEvent(
-            Level.warning,
-            'operation=refresh credential=$registeredToken status=starting',
-            error: 'category=remote detail=$registeredError status=failed',
-            stackTrace: StackTrace.fromString('#0 refresh $registeredStack\n#1 caller preserved'),
+            Level.error,
+            'connect operation Authorization: Bearer $token status=pending',
+            error: 'request failed {"password":"password.value","status":401}',
+            stackTrace: stackTrace,
           ),
         )
         .join('\n');
     final stored = MemoryLogOutput.getLogs().single;
-    final storedText = '${stored.message}\n${stored.error}\n${stored.stackTrace}';
 
-    for (final secret in [registeredToken, registeredError, registeredStack]) {
-      expect(rendered, isNot(contains(secret)));
-      expect(storedText, isNot(contains(secret)));
-    }
-    expect(rendered, contains('operation=refresh'));
-    expect(rendered, contains('status=failed'));
-    expect(rendered, contains('#1 caller preserved'));
+    expect(rendered, contains('Authorization: Bearer $token'));
+    expect(stored.message, 'connect operation Authorization: Bearer $token status=pending');
+    expect(stored.error, 'request failed {"password":"password.value","status":401}');
+    expect(stored.stackTrace.toString(), contains('Bearer stack.value'));
+  });
+
+  test('registered tokens are not redacted in logs either', () {
+    const registeredToken = 'registered-token-sentinel';
+    LogRedactionManager.registerToken(registeredToken);
+
+    final rendered = MemoryAwareLogPrinter(
+      _FieldRenderingPrinter(),
+    ).log(LogEvent(Level.warning, 'operation=refresh credential=$registeredToken status=starting')).join('\n');
+
+    expect(rendered, contains(registeredToken));
+    expect(MemoryLogOutput.getLogs().single.message, contains(registeredToken));
+    // The redaction itself still works for the text that leaves the log (on-screen errors).
+    expect(LogRedactionManager.redact('credential=$registeredToken'), isNot(contains(registeredToken)));
   });
 }
 

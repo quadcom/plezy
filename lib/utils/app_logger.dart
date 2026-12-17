@@ -3,7 +3,6 @@ import 'dart:collection';
 import 'package:logger/logger.dart';
 
 import 'dev_log_file.dart';
-import 'log_redaction_manager.dart';
 
 /// Represents a single log entry stored in memory
 class LogEntry {
@@ -66,11 +65,13 @@ class MemoryAwareLogPrinter extends LogPrinter {
 
   @override
   List<String> log(LogEvent event) {
-    final message = LogRedactionManager.redact(event.message.toString());
-    final error = event.error != null ? LogRedactionManager.redact(event.error.toString()) : null;
-    final stackTrace = event.stackTrace != null
-        ? StackTrace.fromString(LogRedactionManager.redact(event.stackTrace.toString()))
-        : null;
+    // Logs are kept as written (Adrian, 2026-12-17: "Log files don't need to be sanitized").
+    // Redacting every line froze the Greatroom streamer during a player error flood
+    // (local/plans/player-log-flood.md); text shown on screen or sent off the device is
+    // still redacted where it leaves.
+    final message = event.message.toString();
+    final error = event.error?.toString();
+    final stackTrace = event.stackTrace;
 
     final entry = LogEntry(
       timestamp: DateTime.now(),
