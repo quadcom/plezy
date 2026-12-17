@@ -88,6 +88,7 @@ import '../providers/shader_provider.dart';
 import '../providers/account_preferences_controller.dart';
 import '../dev/dev_channel.dart';
 import '../utils/app_logger.dart';
+import '../utils/flight_recorder.dart';
 import '../utils/dialogs.dart';
 import '../utils/log_redaction_manager.dart';
 import '../utils/player_log_throttle.dart';
@@ -2481,6 +2482,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     for (final line in _playerLogThrottle.flush()) {
       appLogger.e('[Player LOG ERROR] $line');
     }
+    // Plan 89: a player that closes normally did not freeze; its recorder file can go.
+    FlightRecorder.disarm();
     PlaybackCoordinator.instance.unregisterVideoSession(
       _shutdownVideo,
       retirement: () async {

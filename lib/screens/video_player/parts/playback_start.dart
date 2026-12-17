@@ -143,6 +143,8 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
 
     // Remembered before anything can fail so the failure view's Retry can
     // re-run exactly this open, resolve included.
+    // Plan 89: a freeze while a video opens leaves its last log lines for the next start.
+    FlightRecorder.armFor(const Duration(seconds: 60));
     _currentOpenRequest = _PlaybackOpenRequest(
       metadata: _currentMetadata,
       mediaIndex: _effectiveSelectedMediaIndex,

@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'package:logger/logger.dart';
 
 import 'dev_log_file.dart';
+import 'flight_recorder.dart';
 
 /// Represents a single log entry stored in memory
 class LogEntry {
@@ -73,6 +74,25 @@ class MemoryAwareLogPrinter extends LogPrinter {
     final error = event.error?.toString();
     final stackTrace = event.stackTrace;
 
+    // Plan 89: an error brings in the detail the log skipped in the last two minutes
+    // (the flight recorder), just ahead of the error itself.
+    if (event.level.value >= Level.error.value) {
+      final detail = FlightRecorder.takeUnlogged();
+      if (detail.isNotEmpty) {
+        final header = LogEntry(
+          timestamp: detail.first.timestamp,
+          level: Level.info,
+          message: 'Flight recorder: ${detail.length} detail line(s) from before this error',
+        );
+        MemoryLogOutput.add(header);
+        DevLogFile.add(header);
+        for (final entry in detail) {
+          MemoryLogOutput.add(entry);
+          DevLogFile.add(entry);
+        }
+      }
+    }
+
     final entry = LogEntry(
       timestamp: DateTime.now(),
       level: event.level,
@@ -98,7 +118,12 @@ class ProductionFilter extends LogFilter {
   bool isEnabledFor(Level level) => level.value >= _currentLevel.value;
 
   @override
-  bool shouldLog(LogEvent event) => isEnabledFor(event.level);
+  bool shouldLog(LogEvent event) {
+    final logged = isEnabledFor(event.level);
+    // Plan 89: every call is kept briefly, detail included, for the next error to bring in.
+    FlightRecorder.record(event, logged: logged);
+    return logged;
+  }
 }
 
 final _productionFilter = ProductionFilter();

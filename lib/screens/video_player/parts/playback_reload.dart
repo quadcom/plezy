@@ -401,6 +401,8 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
     String reason = 'media reload',
   }) async {
     if (_shuttingDown) return MediaReloadOutcome.superseded;
+    // Plan 89: a freeze while the next file opens (Old School tunes, next episode) leaves its log.
+    FlightRecorder.armFor(const Duration(seconds: 60));
     if (widget.isLive) {
       _clearEpisodeLoadingFlags();
       return MediaReloadOutcome.rejected;
