@@ -106,6 +106,18 @@ MediaItem? pickSeasonTrailer({
   for (final extra in showExtras) {
     if (isTrailerExtra(extra) && trailerSeasonNumber(extra) == seasonNumber) return extra;
   }
+  // Season 1 also takes the show's untagged trailer, newest first (Adrian, 2026-12-19: "The
+  // trailer they have should be considered the first season trailer"; PlezyFin PLAN_PFN_147a,
+  // plan 90 amendment). Matches the server's trailer buttons and the web.
+  if (seasonNumber == 1) {
+    MediaItem? newest;
+    for (final extra in showExtras) {
+      if (!isTrailerExtra(extra) || trailerSeasonNumber(extra) != null) continue;
+      final stamp = extra.updatedAt ?? extra.addedAt ?? 0;
+      if (newest == null || stamp > (newest.updatedAt ?? newest.addedAt ?? 0)) newest = extra;
+    }
+    return newest;
+  }
   return null;
 }
 

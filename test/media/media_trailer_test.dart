@@ -109,8 +109,28 @@ void main() {
       expect(pickSeasonTrailer(seasonNumber: 3, seasonExtras: const [], showExtras: showExtras), isNull);
       expect(pickSeasonTrailer(seasonNumber: 0, seasonExtras: const [], showExtras: showExtras), isNull);
       expect(
-        pickSeasonTrailer(seasonNumber: 1, seasonExtras: const [], showExtras: [_trailer('plain', 'Monster')]),
+        pickSeasonTrailer(seasonNumber: 2, seasonExtras: const [], showExtras: [_trailer('plain', 'Monster')]),
         isNull,
+      );
+    });
+
+    // Adrian, 2026-12-19 (PlezyFin PLAN_PFN_147a): "The trailer they have should be considered
+    // the first season trailer".
+    test("season 1 takes the show's untagged trailer, newest first", () {
+      final older = _trailer('old', 'Ahsoka').copyWith(updatedAt: 100);
+      final newer = _trailer('new', 'Ahsoka -').copyWith(updatedAt: 200);
+      expect(pickSeasonTrailer(seasonNumber: 1, seasonExtras: const [], showExtras: [older, newer])?.id, 'new');
+    });
+
+    test('season 1 keeps its own or S01 trailer over an untagged one', () {
+      final plain = _trailer('plain', 'Monster');
+      expect(
+        pickSeasonTrailer(
+          seasonNumber: 1,
+          seasonExtras: const [],
+          showExtras: [plain, _trailer('s1', 'Monster S01')],
+        )?.id,
+        's1',
       );
     });
 
@@ -135,8 +155,14 @@ void main() {
 
     test("else the show's trailer that names no season (Adrian, 2026-11-07)", () {
       final showExtras = [_trailer('s5', 'Show S05'), _trailer('plain', 'Show -')];
-      final picked = pickSeasonPageTrailer(seasonNumber: 1, seasonExtras: const [], showExtras: showExtras);
+      final picked = pickSeasonPageTrailer(seasonNumber: 2, seasonExtras: const [], showExtras: showExtras);
       expect((picked?.trailer.id, picked?.isShowTrailer), ('plain', true));
+    });
+
+    test("on season 1 the untagged trailer is the season's own (2026-12-19)", () {
+      final showExtras = [_trailer('s5', 'Show S05'), _trailer('plain', 'Show -')];
+      final picked = pickSeasonPageTrailer(seasonNumber: 1, seasonExtras: const [], showExtras: showExtras);
+      expect((picked?.trailer.id, picked?.isShowTrailer), ('plain', false));
     });
 
     test("last, the show trailer named for the highest season (the show copy)", () {
