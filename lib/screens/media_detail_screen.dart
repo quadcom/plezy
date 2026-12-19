@@ -48,6 +48,7 @@ import '../media/media_source_info.dart';
 import '../media/media_role.dart';
 import '../media/paged_media_list_state.dart';
 import '../media/media_trailer.dart';
+import '../services/jellyfin_client.dart';
 import '../widgets/media_card.dart';
 import '../widgets/media_rating_badge.dart';
 import '../widgets/fitted_metadata_line.dart';
@@ -397,6 +398,10 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
   bool get _canUseDetail => mounted && !_isDeleted;
   List<MediaItem>? _extras;
+
+  /// Plan 90: the show's trailer as PlezyFin chose it (PFN_147). Null until it answers, or
+  /// when the server does not choose (then the local pick stands).
+  ServerTrailerPick? _serverTrailer;
 
   /// Fork: each season's own extras by season id, for the Season trailers
   /// row (PLAN_PMB_56). Seasons not asked fall back to the show's trailers.
@@ -1860,6 +1865,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       // [_loadExtras] and [_loadRelatedHubs] short-circuit for non-Plex
       // backends; safe to call unconditionally.
       unawaited(_loadExtras());
+      unawaited(_loadServerTrailer());
       unawaited(_loadRelatedHubs());
     } catch (e) {
       // Fallback to passed metadata on error
@@ -2381,6 +2387,17 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       // Silently fail - the section won't appear if the fetch fails
       markLoadedIfLive();
     }
+  }
+
+  /// Plan 90: a PlezyFin server chooses a show's trailer (its newest season's, PFN_147).
+  /// One call per page load; nothing for films, offline pages or other servers.
+  Future<void> _loadServerTrailer() async {
+    if (widget.isOffline || !_metadata.isShow || !_canUseDetail) return;
+    final client = getServerBoundMediaClient(context);
+    if (client is! JellyfinClient) return;
+    final pick = await client.plezyFinTrailer(_metadata.id);
+    if (!_canUseDetail || pick == null) return;
+    setStateIfMounted(() => _serverTrailer = pick);
   }
 
   /// Load extras (trailers, featurettes, behind-the-scenes, etc.).
@@ -5450,6 +5467,14 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   /// Get the primary trailer from the extras list.
   /// The detail page's trailer. For a show: the newest season's (PLAN_PMB_56).
   MediaItem? _getPrimaryTrailer() {
+    // Plan 90: the server's choice wins; its "none" means no Trailer button.
+    final serverPick = _serverTrailer;
+    if (serverPick != null && _metadata.isShow) {
+      return serverPick.trailer?.copyWith(
+        serverId: _metadata.serverId ?? serverPick.trailer?.serverId,
+        serverName: _metadata.serverName ?? serverPick.trailer?.serverName,
+      );
+    }
     final seasonTrailers = _trailerRows.seasonTrailers;
     return pickShowTrailer(
       _metadata,

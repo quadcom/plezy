@@ -182,3 +182,13 @@ MediaItem? pickShowTrailer(MediaItem item, List<MediaItem> extras, {MediaItem? n
   }
   return newest ?? pickTrailer(item, extras) ?? newestSeasonTrailer;
 }
+
+/// The trailer the server chose for a show or season (PlezyFin PLAN_PFN_147; Plezy
+/// local/plans/server-picks-trailer.md, PLAN_SHA_90). [trailer] null means "no trailer
+/// button". [isShowTrailer] is true when a season gets the show's trailer ("Show trailer").
+class ServerTrailerPick {
+  final MediaItem? trailer;
+  final bool isShowTrailer;
+
+  const ServerTrailerPick({required this.trailer, required this.isShowTrailer});
+}

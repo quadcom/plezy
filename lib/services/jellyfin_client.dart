@@ -74,6 +74,7 @@ import 'jellyfin_auth_header.dart';
 import 'jellyfin_endpoint_discovery.dart';
 import '../media/download_conversion.dart';
 import '../media/download_resolution.dart';
+import '../media/media_trailer.dart';
 import '../media/server_prepared_downloads.dart';
 import 'api_cache.dart';
 import 'bif_thumbnail_service.dart';

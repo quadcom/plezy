@@ -15,6 +15,7 @@ import '../../media/media_item.dart';
 import '../../media/media_item_types.dart';
 import '../../media/media_server_client.dart';
 import '../../media/media_trailer.dart';
+import '../../services/jellyfin_client.dart';
 import '../../services/device_performance.dart';
 import '../../services/library_events/remote_user_data_events.dart';
 import '../../services/settings_service.dart';
@@ -276,6 +277,11 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
       // The season's own trailer comes from its extras (PLAN_PMB_56); fetched
       // alongside the episodes.
       final seasonExtrasFuture = season == null ? null : _fetchExtras(client, season.id);
+      // Plan 90: a PlezyFin server chooses the trailer (PFN_147); null = it does not, keep ours.
+      final trailerTarget = season ?? show;
+      final serverTrailerFuture = client is JellyfinClient && trailerTarget != null
+          ? client.plezyFinTrailer(trailerTarget.id)
+          : Future<ServerTrailerPick?>.value();
 
       // On a reload, fetch as many episodes as were showing, so the
       // selection stays put in a long season.
@@ -295,12 +301,18 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
         pages++;
       }
       final seasonExtras = await seasonExtrasFuture;
+      final serverTrailer = await serverTrailerFuture;
       if (!mounted) return;
 
       // A season page plays its own trailer, else the show trailer named
       // for it, else the show's trailer (Adrian, 2026-11-07); never one named
       // for another season. The whole-show page keeps the show's.
-      final picked = show == null
+      final serverPicked = serverTrailer?.trailer;
+      final picked = serverTrailer != null
+          ? (serverPicked == null
+                ? null
+                : (trailer: serverPicked, isShowTrailer: season != null && serverTrailer.isShowTrailer))
+          : show == null
           ? null
           : (seasonExtras == null
                 ? switch (pickShowTrailer(show, extras)) {

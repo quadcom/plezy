@@ -18,6 +18,28 @@ mixin _JellyfinTitleMethods on _JellyfinClientInternals {
     return PlezyFinPersonPage.fromJson(response.data);
   }
 
+  /// `GET /PlezyFin/Trailer/{id}` (PLAN_PFN_147): the trailer the server chose for a show
+  /// (its newest season's) or a season (its own, else the show's). Adrian, 2026-12-19:
+  /// "\"show's own trailer\" is the most recent seasons trailer and each season has it's own
+  /// trailer for that particular season". Null when the server does not choose (older
+  /// server, 404, or the call failed): the caller keeps its own pick then.
+  Future<ServerTrailerPick?> plezyFinTrailer(String itemId) async {
+    try {
+      final response = await _http.get('/PlezyFin/Trailer/${_segment(itemId)}');
+      if (response.statusCode == 404 || response.statusCode == 400) return null;
+      throwIfHttpError(response);
+      final data = response.data;
+      if (data is! Map) return null;
+      final raw = data['Trailer'] ?? data['trailer'];
+      final reason = data['Reason'] ?? data['reason'];
+      final trailer = raw is Map<String, dynamic> ? _mapItem(raw) : null;
+      return ServerTrailerPick(trailer: trailer, isShowTrailer: reason == 'newest-season');
+    } catch (e) {
+      appLogger.w('JellyfinClient: PlezyFin trailer pick for $itemId failed; using the local pick', error: e);
+      return null;
+    }
+  }
+
   /// `GET /PlezyFin/Search?q=`: films and shows on TMDb matching [query]. Null
   /// when this account may not request (403) or the route is missing (404):
   /// search then stays library-only. Other failures throw.
