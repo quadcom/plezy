@@ -151,29 +151,85 @@ MediaItem? pickSeasonTrailer({
   return newest == null ? null : (trailer: newest, isShowTrailer: true);
 }
 
-/// A season page's Trailers & Extras row: the season's trailers, then its
-/// other extras, then the show's extras, each item once. A show trailer
-/// named for another season is left out. Same as the web fork (PLAN_PFN_109).
+/// A season page's Trailers & Extras row: the season's own trailers, then its other extras,
+/// then the show's extras. Of the show's trailers only those tagged for this season, plus on
+/// season 1 the untagged one(s) when season 1 has no trailer of its own or S01-tagged (Adrian,
+/// 2026-12-19: an untagged show trailer is season 1's). Never another season's. Non-trailer
+/// show extras stay. A season-folder trailer and a show-level copy of the same file (same name,
+/// and same size when both report one) count once, while Media Bridge moves every trailer into
+/// the show's Trailers folder (PLAN_SHA_91, PlezyFin PLAN_PFN_149). Same as the web.
 List<MediaItem> seasonPageExtras({
   required int? seasonNumber,
   required List<MediaItem> seasonExtras,
   required List<MediaItem> showExtras,
 }) {
   final seen = <String>{};
-  bool otherSeasons(MediaItem extra) {
-    if (seasonNumber == null || !isTrailerExtra(extra)) return false;
-    final named = trailerSeasonNumber(extra);
-    return named != null && named != seasonNumber;
+  final files = <String, int?>{};
+
+  // True when [trailer] is a file already listed (same name, and same size when both know it).
+  bool sameFileListed(MediaItem trailer) {
+    final stem = _trailerMatchStem(trailer);
+    if (stem == null) return false;
+    final size = _trailerFileSize(trailer);
+    if (files.containsKey(stem)) {
+      final listed = files[stem];
+      if (listed == null || size == null || listed == size) return true;
+      return false;
+    }
+    files[stem] = size;
+    return false;
   }
+
+  final seasonHasOwn =
+      seasonExtras.any(isTrailerExtra) ||
+      (seasonNumber != null &&
+          showExtras.any((extra) => isTrailerExtra(extra) && trailerSeasonNumber(extra) == seasonNumber));
+
+  bool showTrailerBelongs(MediaItem extra) {
+    if (seasonNumber == null) return true;
+    final named = trailerSeasonNumber(extra);
+    if (named != null) return named == seasonNumber;
+    return seasonNumber == 1 && !seasonHasOwn;
+  }
+
+  int stamp(MediaItem item) => item.updatedAt ?? item.addedAt ?? 0;
+  final showTrailers = [
+    for (final extra in showExtras)
+      if (isTrailerExtra(extra) && showTrailerBelongs(extra)) extra,
+  ]..sort((a, b) => stamp(b).compareTo(stamp(a)));
 
   return [
     for (final extra in seasonExtras)
-      if (isTrailerExtra(extra) && seen.add(extra.id)) extra,
+      if (isTrailerExtra(extra) && seen.add(extra.id) && !sameFileListed(extra)) extra,
     for (final extra in seasonExtras)
       if (!isTrailerExtra(extra) && seen.add(extra.id)) extra,
+    for (final extra in showTrailers)
+      if (seen.add(extra.id) && !sameFileListed(extra)) extra,
     for (final extra in showExtras)
-      if (!otherSeasons(extra) && seen.add(extra.id)) extra,
+      if (!isTrailerExtra(extra) && seen.add(extra.id)) extra,
   ];
+}
+
+/// A trailer's file name for matching copies: lower case, YouTube id cut.
+String? _trailerMatchStem(MediaItem trailer) {
+  final stem = trailerFileStem(trailer);
+  if (stem == null || stem.isEmpty) return null;
+  return stem.replaceFirst(_youTubeIdSuffix, '').trim().toLowerCase();
+}
+
+/// The trailer file's size in bytes when the server reports it (Jellyfin `Size` or its first
+/// media source's), else null.
+int? _trailerFileSize(MediaItem trailer) {
+  final raw = trailer.raw;
+  if (raw == null) return null;
+  final direct = raw['Size'];
+  if (direct is num) return direct.toInt();
+  final sources = raw['MediaSources'];
+  if (sources is List && sources.isNotEmpty && sources.first is Map) {
+    final size = (sources.first as Map)['Size'];
+    if (size is num) return size.toInt();
+  }
+  return null;
 }
 
 /// The trailer a show's Trailer button plays: the show trailer named for

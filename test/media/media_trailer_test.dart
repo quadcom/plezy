@@ -183,7 +183,40 @@ void main() {
         seasonExtras: [featurette, seasonTrailer],
         showExtras: [showTrailer, seasonTrailer],
       ).map((e) => e.id);
-      expect(ids, ['st', 'f', 'sh']);
+      // Season 1 has its own trailer, so the untagged show trailer is not listed (plan 91).
+      expect(ids, ['st', 'f']);
+    });
+
+    // PLAN_SHA_91 (Adrian, 2026-12-19: all trailers in one Trailers folder; untagged = season 1's).
+    test('season 2 lists its tagged show trailer, never the untagged one or another season\'s', () {
+      const featurette = PlexMediaItem(id: 'f', kind: MediaKind.clip, subtype: 'featurette', title: 'Making of');
+      final ids = seasonPageExtras(
+        seasonNumber: 2,
+        seasonExtras: const [],
+        showExtras: [
+          _trailer('plain', 'Monster -'),
+          _trailer('s1', 'Monster S01-trailer'),
+          _trailer('s2', 'Monster S02-trailer'),
+          featurette,
+        ],
+      ).map((e) => e.id);
+      expect(ids, ['s2', 'f']);
+    });
+
+    test('season 1 without its own lists the untagged show trailer', () {
+      final ids = seasonPageExtras(
+        seasonNumber: 1,
+        seasonExtras: const [],
+        showExtras: [_trailer('plain', 'Ahsoka -'), _trailer('s2', 'Ahsoka S02-trailer')],
+      ).map((e) => e.id);
+      expect(ids, ['plain']);
+    });
+
+    test('a season-folder trailer and its show-level copy count once', () {
+      final inSeason = _jfTrailer('old', 'Monster', path: '/tv/Monster/Season 02/trailers/Monster S02-trailer.mkv');
+      final inShow = _jfTrailer('new', 'Monster', path: '/tv/Monster/Trailers/Monster S02-trailer.mkv');
+      final ids = seasonPageExtras(seasonNumber: 2, seasonExtras: [inSeason], showExtras: [inShow]).map((e) => e.id);
+      expect(ids, ['old']);
     });
 
     test("leaves out show trailers named for another season", () {

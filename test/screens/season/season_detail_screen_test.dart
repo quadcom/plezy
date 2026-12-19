@@ -399,13 +399,26 @@ void main() {
     testWidgets("a season without one plays the show's trailer (Adrian, 2026-11-07)", (tester) async {
       await pump(
         tester,
+        const SeasonDetailScreen(metadata: _show, initialSeasonId: 's2'),
+        extras: {
+          'show': [trailer('t1', 'The Expanse S01'), trailer('plain', 'The Expanse -')],
+        },
+      );
+      expect(find.text('Show trailer'), findsOneWidget);
+      expect(find.text('Watch trailer'), findsNothing);
+    });
+
+    // Adrian, 2026-12-19: an untagged show trailer is season 1's own.
+    testWidgets("season 1 plays the untagged show trailer as its own", (tester) async {
+      await pump(
+        tester,
         const SeasonDetailScreen(metadata: _show, initialSeasonId: 's1'),
         extras: {
           'show': [trailer('t2', 'The Expanse S02'), trailer('plain', 'The Expanse -')],
         },
       );
-      expect(find.text('Show trailer'), findsOneWidget);
-      expect(find.text('Watch trailer'), findsNothing);
+      expect(find.text('Watch trailer'), findsOneWidget);
+      expect(find.text('Show trailer'), findsNothing);
     });
 
     testWidgets('the season page lists trailers and extras under the episodes', (tester) async {
