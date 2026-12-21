@@ -65,7 +65,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$kk errors = _Translations$errors$kk._(_root);
 	@override late final _Translations$libraries$kk libraries = _Translations$libraries$kk._(_root);
 	@override late final _Translations$about$kk about = _Translations$about$kk._(_root);
-	@override late final _Translations$serverSelection$kk serverSelection = _Translations$serverSelection$kk._(_root);
 	@override late final _Translations$hubDetail$kk hubDetail = _Translations$hubDetail$kk._(_root);
 	@override late final _Translations$logs$kk logs = _Translations$logs$kk._(_root);
 	@override late final _Translations$startup$kk startup = _Translations$startup$kk._(_root);
@@ -84,8 +83,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$kk performanceOverlay = _Translations$performanceOverlay$kk._(_root);
 	@override late final _Translations$externalPlayer$kk externalPlayer = _Translations$externalPlayer$kk._(_root);
 	@override late final _Translations$metadataEdit$kk metadataEdit = _Translations$metadataEdit$kk._(_root);
-	@override late final _Translations$matchScreen$kk matchScreen = _Translations$matchScreen$kk._(_root);
-	@override late final _Translations$serverTasks$kk serverTasks = _Translations$serverTasks$kk._(_root);
 	@override late final _Translations$trakt$kk trakt = _Translations$trakt$kk._(_root);
 	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$kk extends Translations$auth$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Plex арқылы кіру';
-	@override String get showQRCode => 'QR кодты көрсету';
-	@override String get authenticate => 'Растау';
-	@override String get authenticationTimeout => 'Растау уақыты өтті. Қайтадан байқап көріңіз.';
-	@override String get scanQRToSignIn => 'Кіру үшін осы QR кодты сканерлеңіз';
-	@override String get waitingForAuth => 'Растау күтілуде...\nБраузеріңізден кіріңіз.';
-	@override String get useBrowser => 'Браузерді пайдалану';
-	@override String get or => 'немесе';
 	@override String connectToMediaBrowser({required Object product}) => '${product} қосылу';
 	@override String get quickConnect => 'Жылдам қосылу';
 	@override String get useQuickConnect => 'Жылдам қосылуды пайдалану';
@@ -125,7 +114,6 @@ class _Translations$auth$kk extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Бас тарту';
 	@override String get quickConnectExpired => 'Жылдам қосылу мерзімі өтті. Қайтадан байқап көріңіз.';
 	@override String get localDataRecoveryRequired => 'Plezy жергілікті кіру мәліметтерін қалпына келтіре алмады. Қайтадан кіріңіз.';
-	@override String get pinCheckRejected => 'Plex PIN кодын тексеру қабылданбады';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$kk extends Translations$common$en {
 	@override String get delete => 'Өшіру';
 	@override String get edit => 'Өңдеу';
 	@override String get shuffle => 'Араластыру';
-	@override String get addTo => 'Қосу...';
 	@override String get createNew => 'Жаңасын жасау';
 	@override String get connect => 'Қосылу';
 	@override String get disconnect => 'Ажырату';
@@ -268,10 +255,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get episodeAction => 'Бөлім әрекеті';
 	@override String get episodePlay => 'Ойнату';
 	@override String get episodeDetails => 'Толығырақ ашу';
-	@override String get useGlobalHubs => 'Басты бет құрылымын пайдалану';
-	@override String get useGlobalHubsDescription => 'Біріктірілген басты бет бөлімдерін көрсету.';
-	@override String get showServerNameOnHubs => 'Бөлімдерде сервер атын көрсету';
-	@override String get showServerNameOnHubsDescription => 'Бөлім тақырыптарында әрдайым сервер атын көрсету.';
 	@override String get groupLibrariesByServer => 'Кітапханаларды сервер бойынша топтау';
 	@override String get groupLibrariesByServerDescription => 'Мүйістік мәзірдегі кітапханаларды серверлер бойынша топтау.';
 	@override String get alwaysKeepSidebarOpen => 'Сүйістік мәзірді әрдайым ашық ұстау';
@@ -309,8 +292,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Әдепкі сапа';
 	@override String get cellularQualityTitle => 'Мобильді желідегі әдепкі сапа';
 	@override String get cellularQualitySameAsDefault => 'Әдепкі сапамен бірдей';
-	@override String get directPlayCoveredQuality => 'Кіші видеоларды түпнұсқа сапада ойнату';
-	@override String get directPlayCoveredQualityDescription => 'Сапа шегіне сәйкес келетін видеоларды транскодтаудың орнына тікелей ойнату';
 	@override String get musicQualityTitle => 'Музыка сапасы';
 	@override String get subtitleStyling => 'Субтитр баптаулары';
 	@override String get subtitleStylingDescription => 'Субтитрлердің сыртқы келбетін теңшеу';
@@ -537,10 +518,8 @@ class _Translations$search$kk extends Translations$search$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Фильмдер, сериалдар, музыка іздеу...';
 	@override String get tryDifferentTerm => 'Басқа іздеу сөзін байқап көріңіз';
 	@override String get searchYourMedia => 'Медиафайлдардан іздеу';
-	@override String get enterTitleActorOrKeyword => 'Атауын, актерді немесе кілт сөзді енгізіңіз';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$kk extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Сипаттамасы жоқ';
 	@override String get noProfilesAvailable => 'Профильдер жоқ';
 	@override String get contactAdminForProfiles => 'Профиль қосу үшін администраторға хабарласыңыз';
-	@override String get unableToDetermineLibrarySection => 'Кітапхана бөлімін анықтау мүмкін болмады';
 	@override String get logsCleared => 'Журналдар тазаланды';
 	@override String get logsCopied => 'Журналдар көшірілді';
 	@override String get noLogsAvailable => 'Журналдар жоқ';
-	@override String libraryScanning({required Object title}) => '"${title}" сканерленуде...';
-	@override String libraryScanStarted({required Object title}) => '"${title}" үшін сканерлеу басталды';
-	@override String libraryScanFailed({required Object error}) => 'Кітапхананы сканерлеу мүмкін болмады: ${error}';
 	@override String metadataRefreshing({required Object title}) => '"${title}" үшін метадеректер жаңартылуда...';
 	@override String metadataRefreshStarted({required Object title}) => '"${title}" үшін метадеректерді жаңарту басталды';
 	@override String metadataRefreshFailed({required Object error}) => 'Метадеректерді жаңарту мүмкін болмады: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$kk extends Translations$messages$en {
 	@override String get noVideoUrl => 'Бейне URL-і қолжетімді емес';
 	@override String get playbackNoMediaSources => 'Сервер ойнатуға болатын медиа көздерін қайтармады';
 	@override String get playbackDataNotPrepared => 'Ойнату деректері дайын болмай тұрып басталды';
-	@override String get streamSelectionUnavailable => 'Бұл көз үшін ағынды таңдау қолжетімді емес';
-	@override String get streamSelectionFailed => 'Таңдалған ағындарды қолдану мүмкін болмады';
 	@override String get trackSelectionNotRemembered => 'Бұл жол таңдауы тек ағымдағы ойнатуға қолданылады.';
 	@override String get serverUnavailableForProfile => 'Белсенді профиль үшін қолжетімді сервер жоқ';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String get active => 'Белсенді';
 	@override String get manage => 'Басқару';
 	@override String get delete => 'Өшіру';
-	@override String get signOut => 'Шығу';
-	@override String get signOutPlexTitle => 'Plex-тен шығу?';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName} мен барлық Plex Home пайдаланушылары өшірілсін бе? Кез келген уақытта қайта кіре аласыз.';
-	@override String get signedOutPlex => 'Plex-тен шықтыңыз.';
-	@override String get signOutFailed => 'Шығу мүмкін болмады.';
 	@override String get sectionTitle => 'Профильдер';
 	@override String get summarySingle => 'Басқарылатын пайдаланушыларды біріктіру үшін профильдер қосыңыз';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} профиль · белсенді: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '${displayName} мен оның қосылымдары өшіріледі. Серверлер қолжетімді күйінде қалады.';
 	@override String get profileNameLabel => 'Профиль атауы';
 	@override String get pinProtectionLabel => 'PIN қорғанысы';
-	@override String get pinManagedByPlex => 'PIN кодын Plex басқарады. plex.tv сайтында өңдеңіз.';
-	@override String get noPinSetEditOnPlex => 'PIN код орнатылмаған. Талап ету үшін plex.tv сайтында Home пайдаланушысын өңдеңіз.';
 	@override String get setPin => 'PIN орнату';
 	@override String get setPinTitle => 'PIN орнату';
 	@override String get confirmPinTitle => 'PIN кодын растау';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Профильді өшіру';
 	@override String get noConnectionsHint => 'Қосылымдар жоқ — бұл профильді пайдалану үшін қосылым қосыңыз.';
 	@override String get noConnections => 'Қосылымдар жоқ';
-	@override String get plexHomeAccount => 'Plex Home тіркелгісі';
-	@override String plexAccountChip({required Object account}) => 'Plex тіркелгісі: ${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account} арқылы ${user}';
 	@override String get connectionDefault => 'Әдепкі';
-	@override String connectionAs({required Object displayName}) => '${displayName} ретінде';
 	@override String get makeDefault => 'Әдепкі ету';
 	@override String get removeConnection => 'Өшіру';
 	@override String get profileRenamed => 'Профиль атауы өзгертілді.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String get borrowFailed => 'Қосылымды пайдалану мүмкін болмады.';
 	@override String get incorrectPin => 'Қате PIN код.';
 	@override String get incorrectPinTryAgain => 'Қате PIN код. Қайтадан байқап көріңіз.';
-	@override String get sourceProfileMissingParentAccount => 'Бастапқы профильде негізгі тіркелгі жоқ.';
-	@override String get failedToLoadHomeUsers => 'Plex Home пайдаланушыларын жүктеу мүмкін болмады.';
-	@override String get failedToVerifyPin => 'PIN кодын тексеру мүмкін болмады.';
 	@override String get newProfile => 'Жаңа профиль';
 	@override String get profileNameHint => 'мысалы, Қонақтар, Балалар';
 	@override String get pinProtectionOptional => 'PIN қорғанысы (қосымша)';
 	@override String get pinExplain => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.';
 	@override String get continueButton => 'Жалғастыру';
 	@override String get pinsDontMatch => 'PIN кодтар сәйкес келмейді';
-	@override String get tokenIdentityMismatch => 'Plex профилінің токені күтілмеген серверді анықтады';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$kk extends Translations$errors$en {
 	@override String get connectionFailed => 'Медиа серверіне қосылу мүмкін емес';
 	@override String unableToLoad({required Object context}) => '${context} жүктеу мүмкін болмады.';
 	@override String get noClientAvailable => 'Қолжетімді клиент жоқ';
-	@override String get pleaseEnterToken => 'Токенді енгізіңіз';
-	@override String get invalidToken => 'Жарамсыз токен';
-	@override String failedToVerifyToken({required Object error}) => 'Токенді тексеру мүмкін болмады: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '${displayName} профиліне ауысу мүмкін болмады';
 	@override String failedToDeleteProfile({required Object displayName}) => '${displayName} профилін өшіру мүмкін болмады';
 	@override String get failedToRate => 'Рейтингті жаңарту мүмкін болмады';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$kk extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Кітапханалар';
 	@override String get fallbackTitle => 'Кітапхана';
-	@override String get scanLibraryFiles => 'Файлдарды сканерлеу';
-	@override String get scanLibrary => 'Кітапхананы сканерлеу';
-	@override String get analyze => 'Талдау жасау';
-	@override String get analyzeLibrary => 'Кітапханаға талдау жасау';
 	@override String get refreshMetadata => 'Метадеректерді жаңарту';
-	@override String get emptyTrash => 'Себетті тазалау';
-	@override String emptyingTrash({required Object title}) => '"${title}" себеті тазалануда...';
-	@override String trashEmptied({required Object title}) => '"${title}" себеті тазаланды';
-	@override String failedToEmptyTrash({required Object error}) => 'Себетті тазалау мүмкін болмады: ${error}';
-	@override String analyzing({required Object title}) => '"${title}" талдануда...';
-	@override String analysisStarted({required Object title}) => '"${title}" үшін талдау басталды';
-	@override String failedToAnalyze({required Object error}) => 'Талдау жасау мүмкін болмады: ${error}';
 	@override String get noLibrariesFound => 'Кітапханалар табылмады';
 	@override String get allLibrariesHidden => 'Барлық кітапханалар жасырылған';
 	@override String hiddenLibrariesCount({required Object count}) => 'Жасырын кітапханалар (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$kk extends Translations$libraries$en {
 	@override String get resetFilters => 'Фильтрлерді қалпына келтіру';
 	@override String get all => 'Барлығы';
 	@override String get clearAll => 'Барлығын тазалау';
-	@override String scanLibraryConfirm({required Object title}) => '"${title}" кітапханасын сканерлегіңіз келе ме?';
-	@override String analyzeLibraryConfirm({required Object title}) => '"${title}" кітапханасына талдау жасағыңыз келе ме?';
 	@override String refreshMetadataConfirm({required Object title}) => '"${title}" метадеректерін жаңартасыз ба?';
-	@override String emptyTrashConfirm({required Object title}) => '"${title}" себетін тазалайсыз ба?';
 	@override String get manageLibraries => 'Кітапханаларды басқару';
 	@override String get sort => 'Сұрыптау';
 	@override String get sortBy => 'Сұрыптау реті';
 	@override String get filters => 'Фильтрлер';
 	@override String get confirmActionMessage => 'Осы әрекетті орындағыңыз келе ме?';
-	@override String get showLibrary => 'Кітапхананы көрсету';
-	@override String get hideLibrary => 'Кітапхананы жасыру';
 	@override String get libraryOptions => 'Кітапхана параметрлері';
 	@override String get content => 'кітапхана мазмұны';
 	@override String get selectLibrary => 'Кітапхананы таңдау';
@@ -1321,18 +1260,6 @@ class _Translations$about$kk extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Нұсқа ${version}';
 	@override String get appDescription => 'Flutter негізіндегі ыңғайлы Plex, Jellyfin және Emby клиенті';
 	@override String get viewLicensesDescription => 'Үшінші тарап кітапханаларының лицензияларын көру';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$kk extends Translations$serverSelection$en {
-	_Translations$serverSelection$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '${username} (${email}) үшін серверлер табылмады';
-	@override String failedToLoadServers({required Object error}) => 'Серверлерді жүктеу қатесі: ${error}';
-	@override String get noValidServers => 'Бұл тіркелгіде жарамды сервер табылмады';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$kk extends Translations$liveTv$en {
 	@override String get noPrograms => 'Бағдарлама ақпараты жоқ';
 	@override String get liveStreamFailed => 'Тікелей ағын қатесі';
 	@override String get unknownProgram => 'Белгісіз бағдарлама';
-	@override String get unknownHub => 'Белгісіз';
-	@override String get unknownError => 'Белгісіз қате';
 	@override String channelNumber({required Object number}) => '${number}-арна';
 	@override String get unknownChannel => 'Белгісіз арна';
 	@override String get live => 'ТІКЕЛЕЙ ЭФИР';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$kk extends Translations$liveTv$en {
 	@override String get daytime => 'Күндіз';
 	@override String get evening => 'Кешке';
 	@override String get lateNight => 'Түнде';
-	@override String get whatsOn => 'Қазір не болып жатыр?';
 	@override String get watchChannel => 'Арнаны көру';
 	@override String get favorites => 'Таңдаулылар';
 	@override String get reorderFavorites => 'Таңдаулыларды қайта реттеу';
@@ -1588,16 +1512,6 @@ class _Translations$collections$kk extends Translations$collections$en {
 	@override String get deleteFailed => 'Топтаманы өшіру мүмкін болмады';
 	@override String deleteFailedWithError({required Object error}) => 'Топтаманы өшіру қатесі: ${error}';
 	@override String get selectCollection => 'Топтаманы таңдау';
-	@override String get collectionName => 'Топтама атауы';
-	@override String get enterCollectionName => 'Топтама атауын енгізіңіз';
-	@override String get addedToCollection => 'Топтамаға қосылды';
-	@override String get errorAddingToCollection => 'Топтамаға қосу мүмкін болмады';
-	@override String get created => 'Топтама жасалды';
-	@override String get removeFromCollection => 'Топтамадан өшіру';
-	@override String removeFromCollectionConfirm({required Object title}) => '"${title}" осы топтамадан өшірілсін бе?';
-	@override String get removedFromCollection => 'Топтамадан өшірілді';
-	@override String get removeFromCollectionFailed => 'Топтамадан өшіру мүмкін болмады';
-	@override String removeFromCollectionError({required Object error}) => 'Өшіру қатесі: ${error}';
 	@override String get searchCollections => 'Топтамалардан іздеу...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String get title => 'Ойнату тізімдері';
 	@override String get playlist => 'Ойнату тізімі';
 	@override String get noPlaylists => 'Ойнату тізімдері табылмады';
-	@override String get create => 'Ойнату тізімін жасау';
-	@override String get playlistName => 'Ойнату тізімінің атауы';
-	@override String get enterPlaylistName => 'Тізім атауын енгізіңіз';
 	@override String get delete => 'Ойнату тізімін өшіру';
 	@override String get removeItem => 'Тізімнен өшіру';
 	@override String get smartPlaylist => 'Ақылды ойнату тізімі';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Бұл ойнату тізімі бос';
 	@override String get deleteConfirm => 'Ойнату тізімі өшірілсін бе?';
 	@override String deleteMessage({required Object name}) => '"${name}" өшірілсін бе?';
-	@override String get created => 'Ойнату тізімі жасалды';
 	@override String get deleted => 'Ойнату тізімі өшірілді';
-	@override String get itemAdded => 'Тізімге қосылды';
 	@override String get itemRemoved => 'Тізімнен өшірілді';
 	@override String get selectPlaylist => 'Тізімді таңдау';
 	@override String get searchPlaylists => 'Ойнату тізімдерінен іздеу...';
-	@override String get errorCreating => 'Тізімді жасау мүмкін болмады';
 	@override String get errorDeleting => 'Тізімді өшіру мүмкін болмады';
-	@override String get errorLoading => 'Тізімдерді жүктеу мүмкін болмады';
-	@override String get errorAdding => 'Тізімге қосу мүмкін болмады';
 	@override String get errorReordering => 'Қайта реттеу мүмкін болмады';
 	@override String get errorRemoving => 'Тізімнен өшіру мүмкін болмады';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$kk extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Метадеректерді өңдеу';
 	@override String get basicInfo => 'Негізгі ақпарат';
 	@override String get artwork => 'Суреттер/Постерлер';
-	@override String get advancedSettings => 'Кеңейтілген баптаулар';
 	@override String get title => 'Атауы';
 	@override String get sortTitle => 'Сұрыптау атауы';
 	@override String get originalTitle => 'Түпнұсқа атауы';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$kk extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Сурет опциясы ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Сурет опциясы ${index}, таңдалды';
 	@override String get notSet => 'Орнатылмаған';
-	@override String get libraryDefault => 'Кітапхана әдепкісі';
-	@override String get accountDefault => 'Тіркелгі әдепкісі';
-	@override String get seriesDefault => 'Сериал әдепкісі';
-	@override String get episodeSorting => 'Бөлімдерді сұрыптау';
-	@override String get oldestFirst => 'Басында ескілері';
-	@override String get newestFirst => 'Басында жаңалары';
-	@override String get keep => 'Сақтау';
-	@override String get allEpisodes => 'Барлық бөлімдер';
-	@override String latestEpisodes({required Object count}) => 'Соңғы ${count} бөлім';
-	@override String get latestEpisode => 'Соңғы бөлім';
-	@override String episodesAddedPastDays({required Object count}) => 'Соңғы ${count} күнде қосылған бөлімдер';
-	@override String get deleteAfterPlaying => 'Ойнатқаннан кейін өшіру';
-	@override String get never => 'Ешқашан';
-	@override String get afterADay => 'Бір күннен кейін';
-	@override String get afterAWeek => 'Бір аптадан кейін';
-	@override String get afterAMonth => 'Бір айдан кейін';
-	@override String get onNextRefresh => 'Келесі жаңартуда';
-	@override String get seasons => 'Маусымдар';
-	@override String get show => 'Көрсету';
-	@override String get hide => 'Жасыру';
-	@override String get episodeOrdering => 'Бөлімдер реті';
-	@override String get tmdbAiring => 'The Movie Database (Эфир)';
-	@override String get tvdbAiring => 'TheTVDB (Эфир)';
-	@override String get tvdbAbsolute => 'TheTVDB (Абсолютті)';
-	@override String get metadataLanguage => 'Метадеректер тілі';
-	@override String get useOriginalTitle => 'Түпнұсқа атауын пайдалану';
-	@override String get preferredAudioLanguage => 'Қалаулы аудио тілі';
-	@override String get preferredSubtitleLanguage => 'Қалаулы субтитр тілі';
-	@override String get subtitleMode => 'Автоматты субтитр таңдау режимі';
-	@override String get manuallySelected => 'Қолмен таңдалған';
-	@override String get shownWithForeignAudio => 'Шетелдік аудио кезінде көрсетіледі';
-	@override String get alwaysEnabled => 'Әрдайым қосулы';
 	@override String get tags => 'Тегтер';
 	@override String get addTag => 'Тег қосу';
 	@override String get genre => 'Жанр';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$kk extends Translations$metadataEdit$en {
 	@override String get writer => 'Сценарист';
 	@override String get producer => 'Продюсер';
 	@override String get country => 'Ел';
-	@override String get collection => 'Топтама';
 	@override String get label => 'Белгі';
 	@override String get quickTag => 'Жылдам тег...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$kk extends Translations$matchScreen$en {
-	_Translations$matchScreen$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Сәйкестендіру...';
-	@override String get fixMatch => 'Сәйкестікті түзету...';
-	@override String get unmatch => 'Сәйкестікті жою';
-	@override String get unmatchConfirm => 'Бұл сәйкестік жойылсын ба? Қайта сәйкестендірілгенше Plex оны сәйкестендірілмеген деп есептейді.';
-	@override String get unmatchSuccess => 'Сәйкестік жойылды';
-	@override String get unmatchFailed => 'Сәйкестікті жою мүмкін болмады';
-	@override String get matchApplied => 'Сәйкестік қолданылды';
-	@override String get matchFailed => 'Сәйкестікті қолдану мүмкін болмады';
-	@override String get titleHint => 'Атауы';
-	@override String get yearHint => 'Жыл';
-	@override String get search => 'Іздеу';
-	@override String get noMatchesFound => 'Сәйкестіктер табылмады';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$kk extends Translations$serverTasks$en {
-	_Translations$serverTasks$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Сервер тапсырмалары';
-	@override String get failedToLoad => 'Тапсырмаларды жүктеу мүмкін болмады';
-	@override String get noTasks => 'Орындалып жатқан тапсырмалар жоқ';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Серверге қосылу мүмкін болмады: ${error}';
 	@override String signInFailed({required Object error}) => 'Кіру қатесі: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Жылдам қосылу қатесі: ${error}';
-	@override String get addPlexTitle => 'Plex арқылы кіру';
-	@override String get pinExpired => 'PIN код мерзімі өтті.';
-	@override String failedToRegisterAccount({required Object error}) => 'Тіркелгіні тіркеу қатесі: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '${product} серверінің URL мекенжайын енгізіңіз';
 	@override String get addConnectionTitle => 'Қосылым қосу';
 	@override String addConnectionTitleScoped({required Object name}) => '${name} профиліне қосу';
-	@override String get signInWithPlexCard => 'Plex арқылы кіру';
-	@override String get signInWithPlexCardSubtitle => 'Осы құрылғыны авторизациялаңыз. Ортақ серверлер қосылады.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Plex тіркелгісін авторизациялаңыз. Home пайдаланушылары профильдерге айналады.';
 	@override String connectToMediaBrowserCard({required Object product}) => '${product} қосылу';
 	@override String get connectToMediaBrowserCardSubtitle => 'Сервер URL мекенжайын, пайдаланушы атын және құпия сөзді енгізіңіз.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '${product} серверіне кіріңіз. ${name} тіркелгісіне байланыстырылады.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$kk extends Translations$libraries$sortL
 	@override String get rating => 'Рейтинг';
 	@override String get communityRating => 'Қауымдастық рейтингі';
 	@override String get criticRating => 'Сыншылар рейтингі';
-	@override String get userRating => 'Пайдаланушы рейтингі';
 	@override String get datePlayed => 'Ойнатылған күні';
 	@override String get playCount => 'Ойнатылу саны';
 	@override String get productionYear => 'Шығарылған жылы';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$kk extends Translations$libraries$sortL
 	@override String get airTime => 'Эфир уақыты';
 	@override String get studio => 'Студия';
 	@override String get random => 'Кездейсоқ';
-	@override String get dateShared => 'Бөлісілген күні';
-	@override String get latestEpisodeAirDate => 'Соңғы бөлімнің шыққан күні';
 	@override String get lastEpisodeDateAdded => 'Соңғы қосылған бөлім күні';
 	@override String get dateDownloaded => 'Жүктелген күні';
 	@override String get size => 'Көлемі';
@@ -3025,14 +2855,6 @@ extension on TranslationsKk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Plex арқылы кіру',
-			'auth.showQRCode' => 'QR кодты көрсету',
-			'auth.authenticate' => 'Растау',
-			'auth.authenticationTimeout' => 'Растау уақыты өтті. Қайтадан байқап көріңіз.',
-			'auth.scanQRToSignIn' => 'Кіру үшін осы QR кодты сканерлеңіз',
-			'auth.waitingForAuth' => 'Растау күтілуде...\nБраузеріңізден кіріңіз.',
-			'auth.useBrowser' => 'Браузерді пайдалану',
-			'auth.or' => 'немесе',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} қосылу',
 			'auth.quickConnect' => 'Жылдам қосылу',
 			'auth.useQuickConnect' => 'Жылдам қосылуды пайдалану',
@@ -3041,7 +2863,6 @@ extension on TranslationsKk {
 			'auth.quickConnectCancel' => 'Бас тарту',
 			'auth.quickConnectExpired' => 'Жылдам қосылу мерзімі өтті. Қайтадан байқап көріңіз.',
 			'auth.localDataRecoveryRequired' => 'Plezy жергілікті кіру мәліметтерін қалпына келтіре алмады. Қайтадан кіріңіз.',
-			'auth.pinCheckRejected' => 'Plex PIN кодын тексеру қабылданбады',
 			'common.cancel' => 'Бас тарту',
 			'common.save' => 'Сақтау',
 			'common.close' => 'Жабу',
@@ -3059,7 +2880,6 @@ extension on TranslationsKk {
 			'common.delete' => 'Өшіру',
 			'common.edit' => 'Өңдеу',
 			'common.shuffle' => 'Араластыру',
-			'common.addTo' => 'Қосу...',
 			'common.createNew' => 'Жаңасын жасау',
 			'common.connect' => 'Қосылу',
 			'common.disconnect' => 'Ажырату',
@@ -3169,10 +2989,6 @@ extension on TranslationsKk {
 			'settings.episodeAction' => 'Бөлім әрекеті',
 			'settings.episodePlay' => 'Ойнату',
 			'settings.episodeDetails' => 'Толығырақ ашу',
-			'settings.useGlobalHubs' => 'Басты бет құрылымын пайдалану',
-			'settings.useGlobalHubsDescription' => 'Біріктірілген басты бет бөлімдерін көрсету.',
-			'settings.showServerNameOnHubs' => 'Бөлімдерде сервер атын көрсету',
-			'settings.showServerNameOnHubsDescription' => 'Бөлім тақырыптарында әрдайым сервер атын көрсету.',
 			'settings.groupLibrariesByServer' => 'Кітапханаларды сервер бойынша топтау',
 			'settings.groupLibrariesByServerDescription' => 'Мүйістік мәзірдегі кітапханаларды серверлер бойынша топтау.',
 			'settings.alwaysKeepSidebarOpen' => 'Сүйістік мәзірді әрдайым ашық ұстау',
@@ -3210,8 +3026,6 @@ extension on TranslationsKk {
 			'settings.defaultQualityTitle' => 'Әдепкі сапа',
 			'settings.cellularQualityTitle' => 'Мобильді желідегі әдепкі сапа',
 			'settings.cellularQualitySameAsDefault' => 'Әдепкі сапамен бірдей',
-			'settings.directPlayCoveredQuality' => 'Кіші видеоларды түпнұсқа сапада ойнату',
-			'settings.directPlayCoveredQualityDescription' => 'Сапа шегіне сәйкес келетін видеоларды транскодтаудың орнына тікелей ойнату',
 			'settings.musicQualityTitle' => 'Музыка сапасы',
 			'settings.subtitleStyling' => 'Субтитр баптаулары',
 			'settings.subtitleStylingDescription' => 'Субтитрлердің сыртқы келбетін теңшеу',
@@ -3429,10 +3243,8 @@ extension on TranslationsKk {
 			'settings.playerScopeLibrary' => 'Кітапхана бойынша',
 			'settings.playerScopeTitle' => 'Сериал немесе фильм бойынша',
 			'settings.exportDialogTitle' => 'Plezy параметрлерін экспорттау',
-			'search.hint' => 'Фильмдер, сериалдар, музыка іздеу...',
 			'search.tryDifferentTerm' => 'Басқа іздеу сөзін байқап көріңіз',
 			'search.searchYourMedia' => 'Медиафайлдардан іздеу',
-			'search.enterTitleActorOrKeyword' => 'Атауын, актерді немесе кілт сөзді енгізіңіз',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} үшін пернелер тіркесін орнату',
 			'hotkeys.clearShortcut' => 'Тіркесті тазалау',
 			'hotkeys.noShortcutSet' => 'Пернелер тіркесі орнатылмаған',
@@ -3536,8 +3348,6 @@ extension on TranslationsKk {
 			'fileInfo.externalDelivery' => 'Бөлек жеткізілуі мүмкін',
 			'fileInfo.sidecarPath' => 'Қосалқы файл жолы',
 			'fileInfo.sourceStream' => 'Көшірілген көзі',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Уақытша',
 			'fileInfo.timeBase' => 'Уақыт негізі',
 			'fileInfo.overallBitrate' => 'Жалпы биттік жылдамдық',
@@ -3556,6 +3366,8 @@ extension on TranslationsKk {
 			'fileInfo.optimizedForStreaming' => 'Ағынды беру үшін оңтайландырылған',
 			'fileInfo.has64bitOffsets' => '64-биттік ығысулар',
 			'fileInfo.protocol' => 'Протокол',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Медиа түрі',
 			'fileInfo.sourceKind' => 'Дереккөз түрі',
 			'fileInfo.optimizedVersion' => 'Оңтайландырылған нұсқа',
@@ -3777,13 +3589,9 @@ extension on TranslationsKk {
 			'messages.noDescriptionAvailable' => 'Сипаттамасы жоқ',
 			'messages.noProfilesAvailable' => 'Профильдер жоқ',
 			'messages.contactAdminForProfiles' => 'Профиль қосу үшін администраторға хабарласыңыз',
-			'messages.unableToDetermineLibrarySection' => 'Кітапхана бөлімін анықтау мүмкін болмады',
 			'messages.logsCleared' => 'Журналдар тазаланды',
 			'messages.logsCopied' => 'Журналдар көшірілді',
 			'messages.noLogsAvailable' => 'Журналдар жоқ',
-			'messages.libraryScanning' => ({required Object title}) => '"${title}" сканерленуде...',
-			'messages.libraryScanStarted' => ({required Object title}) => '"${title}" үшін сканерлеу басталды',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Кітапхананы сканерлеу мүмкін болмады: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '"${title}" үшін метадеректер жаңартылуда...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '"${title}" үшін метадеректерді жаңарту басталды',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Метадеректерді жаңарту мүмкін болмады: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsKk {
 			'messages.noVideoUrl' => 'Бейне URL-і қолжетімді емес',
 			'messages.playbackNoMediaSources' => 'Сервер ойнатуға болатын медиа көздерін қайтармады',
 			'messages.playbackDataNotPrepared' => 'Ойнату деректері дайын болмай тұрып басталды',
-			'messages.streamSelectionUnavailable' => 'Бұл көз үшін ағынды таңдау қолжетімді емес',
-			'messages.streamSelectionFailed' => 'Таңдалған ағындарды қолдану мүмкін болмады',
 			'messages.trackSelectionNotRemembered' => 'Бұл жол таңдауы тек ағымдағы ойнатуға қолданылады.',
 			'messages.serverUnavailableForProfile' => 'Белсенді профиль үшін қолжетімді сервер жоқ',
 			'subtitlingStyling.text' => 'Мәтін',
@@ -3867,11 +3673,6 @@ extension on TranslationsKk {
 			'profiles.active' => 'Белсенді',
 			'profiles.manage' => 'Басқару',
 			'profiles.delete' => 'Өшіру',
-			'profiles.signOut' => 'Шығу',
-			'profiles.signOutPlexTitle' => 'Plex-тен шығу?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName} мен барлық Plex Home пайдаланушылары өшірілсін бе? Кез келген уақытта қайта кіре аласыз.',
-			'profiles.signedOutPlex' => 'Plex-тен шықтыңыз.',
-			'profiles.signOutFailed' => 'Шығу мүмкін болмады.',
 			'profiles.sectionTitle' => 'Профильдер',
 			'profiles.summarySingle' => 'Басқарылатын пайдаланушыларды біріктіру үшін профильдер қосыңыз',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} профиль · белсенді: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsKk {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '${displayName} мен оның қосылымдары өшіріледі. Серверлер қолжетімді күйінде қалады.',
 			'profiles.profileNameLabel' => 'Профиль атауы',
 			'profiles.pinProtectionLabel' => 'PIN қорғанысы',
-			'profiles.pinManagedByPlex' => 'PIN кодын Plex басқарады. plex.tv сайтында өңдеңіз.',
-			'profiles.noPinSetEditOnPlex' => 'PIN код орнатылмаған. Талап ету үшін plex.tv сайтында Home пайдаланушысын өңдеңіз.',
 			'profiles.setPin' => 'PIN орнату',
 			'profiles.setPinTitle' => 'PIN орнату',
 			'profiles.confirmPinTitle' => 'PIN кодын растау',
@@ -3895,11 +3694,7 @@ extension on TranslationsKk {
 			'profiles.deleteProfileButton' => 'Профильді өшіру',
 			'profiles.noConnectionsHint' => 'Қосылымдар жоқ — бұл профильді пайдалану үшін қосылым қосыңыз.',
 			'profiles.noConnections' => 'Қосылымдар жоқ',
-			'profiles.plexHomeAccount' => 'Plex Home тіркелгісі',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex тіркелгісі: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} арқылы ${user}',
 			'profiles.connectionDefault' => 'Әдепкі',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} ретінде',
 			'profiles.makeDefault' => 'Әдепкі ету',
 			'profiles.removeConnection' => 'Өшіру',
 			'profiles.profileRenamed' => 'Профиль атауы өзгертілді.',
@@ -3913,16 +3708,12 @@ extension on TranslationsKk {
 			'profiles.borrowFailed' => 'Қосылымды пайдалану мүмкін болмады.',
 			'profiles.incorrectPin' => 'Қате PIN код.',
 			'profiles.incorrectPinTryAgain' => 'Қате PIN код. Қайтадан байқап көріңіз.',
-			'profiles.sourceProfileMissingParentAccount' => 'Бастапқы профильде негізгі тіркелгі жоқ.',
-			'profiles.failedToLoadHomeUsers' => 'Plex Home пайдаланушыларын жүктеу мүмкін болмады.',
-			'profiles.failedToVerifyPin' => 'PIN кодын тексеру мүмкін болмады.',
 			'profiles.newProfile' => 'Жаңа профиль',
 			'profiles.profileNameHint' => 'мысалы, Қонақтар, Балалар',
 			'profiles.pinProtectionOptional' => 'PIN қорғанысы (қосымша)',
 			'profiles.pinExplain' => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.',
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
-			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
 			'connections.sectionTitle' => 'Қосылымдар',
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
@@ -4020,9 +3811,6 @@ extension on TranslationsKk {
 			'errors.connectionFailed' => 'Медиа серверіне қосылу мүмкін емес',
 			'errors.unableToLoad' => ({required Object context}) => '${context} жүктеу мүмкін болмады.',
 			'errors.noClientAvailable' => 'Қолжетімді клиент жоқ',
-			'errors.pleaseEnterToken' => 'Токенді енгізіңіз',
-			'errors.invalidToken' => 'Жарамсыз токен',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Токенді тексеру мүмкін болмады: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '${displayName} профиліне ауысу мүмкін болмады',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} профилін өшіру мүмкін болмады',
 			'errors.failedToRate' => 'Рейтингті жаңарту мүмкін болмады',
@@ -4035,39 +3823,21 @@ extension on TranslationsKk {
 			'errors.reasonUnexpected' => 'күтпеген қате орын алды',
 			'libraries.title' => 'Кітапханалар',
 			'libraries.fallbackTitle' => 'Кітапхана',
-			'libraries.scanLibraryFiles' => 'Файлдарды сканерлеу',
-			'libraries.scanLibrary' => 'Кітапхананы сканерлеу',
-			'libraries.analyze' => 'Талдау жасау',
-			'libraries.analyzeLibrary' => 'Кітапханаға талдау жасау',
 			'libraries.refreshMetadata' => 'Метадеректерді жаңарту',
-			'libraries.emptyTrash' => 'Себетті тазалау',
-			'libraries.emptyingTrash' => ({required Object title}) => '"${title}" себеті тазалануда...',
-			'libraries.trashEmptied' => ({required Object title}) => '"${title}" себеті тазаланды',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Себетті тазалау мүмкін болмады: ${error}',
-			'libraries.analyzing' => ({required Object title}) => '"${title}" талдануда...',
-			'libraries.analysisStarted' => ({required Object title}) => '"${title}" үшін талдау басталды',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Талдау жасау мүмкін болмады: ${error}',
 			'libraries.noLibrariesFound' => 'Кітапханалар табылмады',
 			'libraries.allLibrariesHidden' => 'Барлық кітапханалар жасырылған',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Жасырын кітапханалар (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Бұл кітапхана бос',
 			'libraries.noItemsMatchFilters' => 'Фильтрлерге сәйкес элементтер табылмады',
 			'libraries.resetFilters' => 'Фильтрлерді қалпына келтіру',
 			'libraries.all' => 'Барлығы',
 			'libraries.clearAll' => 'Барлығын тазалау',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '"${title}" кітапханасын сканерлегіңіз келе ме?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '"${title}" кітапханасына талдау жасағыңыз келе ме?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '"${title}" метадеректерін жаңартасыз ба?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '"${title}" себетін тазалайсыз ба?',
 			'libraries.manageLibraries' => 'Кітапханаларды басқару',
 			'libraries.sort' => 'Сұрыптау',
 			'libraries.sortBy' => 'Сұрыптау реті',
 			'libraries.filters' => 'Фильтрлер',
 			'libraries.confirmActionMessage' => 'Осы әрекетті орындағыңыз келе ме?',
-			'libraries.showLibrary' => 'Кітапхананы көрсету',
-			'libraries.hideLibrary' => 'Кітапхананы жасыру',
 			'libraries.libraryOptions' => 'Кітапхана параметрлері',
 			'libraries.content' => 'кітапхана мазмұны',
 			'libraries.selectLibrary' => 'Кітапхананы таңдау',
@@ -4103,7 +3873,6 @@ extension on TranslationsKk {
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Қауымдастық рейтингі',
 			'libraries.sortLabels.criticRating' => 'Сыншылар рейтингі',
-			'libraries.sortLabels.userRating' => 'Пайдаланушы рейтингі',
 			'libraries.sortLabels.datePlayed' => 'Ойнатылған күні',
 			'libraries.sortLabels.playCount' => 'Ойнатылу саны',
 			'libraries.sortLabels.productionYear' => 'Шығарылған жылы',
@@ -4111,11 +3880,11 @@ extension on TranslationsKk {
 			'libraries.sortLabels.officialRating' => 'Ресми рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Премьера күні',
 			'libraries.sortLabels.startDate' => 'Басталған күні',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Эфир уақыты',
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Кездейсоқ',
-			'libraries.sortLabels.dateShared' => 'Бөлісілген күні',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Соңғы бөлімнің шыққан күні',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Соңғы қосылған бөлім күні',
 			'libraries.sortLabels.dateDownloaded' => 'Жүктелген күні',
 			'libraries.sortLabels.size' => 'Көлемі',
@@ -4125,9 +3894,6 @@ extension on TranslationsKk {
 			'about.versionLabel' => ({required Object version}) => 'Нұсқа ${version}',
 			'about.appDescription' => 'Flutter негізіндегі ыңғайлы Plex, Jellyfin және Emby клиенті',
 			'about.viewLicensesDescription' => 'Үшінші тарап кітапханаларының лицензияларын көру',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '${username} (${email}) үшін серверлер табылмады',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Серверлерді жүктеу қатесі: ${error}',
-			'serverSelection.noValidServers' => 'Бұл тіркелгіде жарамды сервер табылмады',
 			'hubDetail.title' => 'Атауы',
 			'hubDetail.releaseYear' => 'Шыққан жылы',
 			'hubDetail.dateAdded' => 'Қосылған күні',
@@ -4326,8 +4092,6 @@ extension on TranslationsKk {
 			'liveTv.noPrograms' => 'Бағдарлама ақпараты жоқ',
 			'liveTv.liveStreamFailed' => 'Тікелей ағын қатесі',
 			'liveTv.unknownProgram' => 'Белгісіз бағдарлама',
-			'liveTv.unknownHub' => 'Белгісіз',
-			'liveTv.unknownError' => 'Белгісіз қате',
 			'liveTv.channelNumber' => ({required Object number}) => '${number}-арна',
 			'liveTv.unknownChannel' => 'Белгісіз арна',
 			'liveTv.live' => 'ТІКЕЛЕЙ ЭФИР',
@@ -4346,7 +4110,6 @@ extension on TranslationsKk {
 			'liveTv.daytime' => 'Күндіз',
 			'liveTv.evening' => 'Кешке',
 			'liveTv.lateNight' => 'Түнде',
-			'liveTv.whatsOn' => 'Қазір не болып жатыр?',
 			'liveTv.watchChannel' => 'Арнаны көру',
 			'liveTv.favorites' => 'Таңдаулылар',
 			'liveTv.reorderFavorites' => 'Таңдаулыларды қайта реттеу',
@@ -4418,23 +4181,10 @@ extension on TranslationsKk {
 			'collections.deleteFailed' => 'Топтаманы өшіру мүмкін болмады',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Топтаманы өшіру қатесі: ${error}',
 			'collections.selectCollection' => 'Топтаманы таңдау',
-			'collections.collectionName' => 'Топтама атауы',
-			'collections.enterCollectionName' => 'Топтама атауын енгізіңіз',
-			'collections.addedToCollection' => 'Топтамаға қосылды',
-			'collections.errorAddingToCollection' => 'Топтамаға қосу мүмкін болмады',
-			'collections.created' => 'Топтама жасалды',
-			'collections.removeFromCollection' => 'Топтамадан өшіру',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '"${title}" осы топтамадан өшірілсін бе?',
-			'collections.removedFromCollection' => 'Топтамадан өшірілді',
-			'collections.removeFromCollectionFailed' => 'Топтамадан өшіру мүмкін болмады',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Өшіру қатесі: ${error}',
 			'collections.searchCollections' => 'Топтамалардан іздеу...',
 			'playlists.title' => 'Ойнату тізімдері',
 			'playlists.playlist' => 'Ойнату тізімі',
 			'playlists.noPlaylists' => 'Ойнату тізімдері табылмады',
-			'playlists.create' => 'Ойнату тізімін жасау',
-			'playlists.playlistName' => 'Ойнату тізімінің атауы',
-			'playlists.enterPlaylistName' => 'Тізім атауын енгізіңіз',
 			'playlists.delete' => 'Ойнату тізімін өшіру',
 			'playlists.removeItem' => 'Тізімнен өшіру',
 			'playlists.smartPlaylist' => 'Ақылды ойнату тізімі',
@@ -4443,16 +4193,11 @@ extension on TranslationsKk {
 			'playlists.emptyPlaylist' => 'Бұл ойнату тізімі бос',
 			'playlists.deleteConfirm' => 'Ойнату тізімі өшірілсін бе?',
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" өшірілсін бе?',
-			'playlists.created' => 'Ойнату тізімі жасалды',
 			'playlists.deleted' => 'Ойнату тізімі өшірілді',
-			'playlists.itemAdded' => 'Тізімге қосылды',
 			'playlists.itemRemoved' => 'Тізімнен өшірілді',
 			'playlists.selectPlaylist' => 'Тізімді таңдау',
 			'playlists.searchPlaylists' => 'Ойнату тізімдерінен іздеу...',
-			'playlists.errorCreating' => 'Тізімді жасау мүмкін болмады',
 			'playlists.errorDeleting' => 'Тізімді өшіру мүмкін болмады',
-			'playlists.errorLoading' => 'Тізімдерді жүктеу мүмкін болмады',
-			'playlists.errorAdding' => 'Тізімге қосу мүмкін болмады',
 			'playlists.errorReordering' => 'Қайта реттеу мүмкін болмады',
 			'playlists.errorRemoving' => 'Тізімнен өшіру мүмкін болмады',
 			'music.goToAlbum' => 'Альбомға өту',
@@ -4564,8 +4309,6 @@ extension on TranslationsKk {
 			'watchTogether.errors.sessionEnded' => 'Ұйымдастырушы сеансты аяқтады',
 			'watchTogether.errors.sessionUnavailable' => 'Бұл сеансты жалғастыру мүмкін емес. Жалғастыру үшін бөлмеге қосылыңыз немесе бөлме жасаңыз.',
 			'downloads.title' => 'Жүктеулер',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Басқару',
 			'downloads.tvShows' => 'TV Шоулар',
 			'downloads.movies' => 'Фильмдер',
@@ -4651,6 +4394,8 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ді шектеулі күту режиміне ауыстырды. Батарея пайдалануын "Шектеусіз" етіп қойыңыз.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Жүктеу хабарландырулары өшірілген, сондықтан жүктеу барысы мен басқару элементтері қолжетімсіз болуы мүмкін.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Хабарландырулар өшірілген. Android 13 және одан жаңа нұсқаларда ұзақ фондық жүктеулер үшін олар қажет.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Трафикті үнемдеу қосулы, бұл мобильді деректер арқылы фондық жүктеулерді бұғаттайды. Wi-Fi арқылы жүктеулер жұмыс істеуі тиіс.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy фонда тұрғанда жүктеулер бірнеше рет тоқтады. Plezy-дің батарея немесе фондық пайдалану баптауларын тексеріңіз.',
 			'downloads.backgroundWarning.openSettings' => 'Баптауларды ашу',
@@ -4852,7 +4597,6 @@ extension on TranslationsKk {
 			'metadataEdit.screenTitle' => 'Метадеректерді өңдеу',
 			'metadataEdit.basicInfo' => 'Негізгі ақпарат',
 			'metadataEdit.artwork' => 'Суреттер/Постерлер',
-			'metadataEdit.advancedSettings' => 'Кеңейтілген баптаулар',
 			'metadataEdit.title' => 'Атауы',
 			'metadataEdit.sortTitle' => 'Сұрыптау атауы',
 			'metadataEdit.originalTitle' => 'Түпнұсқа атауы',
@@ -4881,38 +4625,6 @@ extension on TranslationsKk {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Сурет опциясы ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Сурет опциясы ${index}, таңдалды',
 			'metadataEdit.notSet' => 'Орнатылмаған',
-			'metadataEdit.libraryDefault' => 'Кітапхана әдепкісі',
-			'metadataEdit.accountDefault' => 'Тіркелгі әдепкісі',
-			'metadataEdit.seriesDefault' => 'Сериал әдепкісі',
-			'metadataEdit.episodeSorting' => 'Бөлімдерді сұрыптау',
-			'metadataEdit.oldestFirst' => 'Басында ескілері',
-			'metadataEdit.newestFirst' => 'Басында жаңалары',
-			'metadataEdit.keep' => 'Сақтау',
-			'metadataEdit.allEpisodes' => 'Барлық бөлімдер',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => 'Соңғы ${count} бөлім',
-			'metadataEdit.latestEpisode' => 'Соңғы бөлім',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Соңғы ${count} күнде қосылған бөлімдер',
-			'metadataEdit.deleteAfterPlaying' => 'Ойнатқаннан кейін өшіру',
-			'metadataEdit.never' => 'Ешқашан',
-			'metadataEdit.afterADay' => 'Бір күннен кейін',
-			'metadataEdit.afterAWeek' => 'Бір аптадан кейін',
-			'metadataEdit.afterAMonth' => 'Бір айдан кейін',
-			'metadataEdit.onNextRefresh' => 'Келесі жаңартуда',
-			'metadataEdit.seasons' => 'Маусымдар',
-			'metadataEdit.show' => 'Көрсету',
-			'metadataEdit.hide' => 'Жасыру',
-			'metadataEdit.episodeOrdering' => 'Бөлімдер реті',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (Эфир)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (Эфир)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Абсолютті)',
-			'metadataEdit.metadataLanguage' => 'Метадеректер тілі',
-			'metadataEdit.useOriginalTitle' => 'Түпнұсқа атауын пайдалану',
-			'metadataEdit.preferredAudioLanguage' => 'Қалаулы аудио тілі',
-			'metadataEdit.preferredSubtitleLanguage' => 'Қалаулы субтитр тілі',
-			'metadataEdit.subtitleMode' => 'Автоматты субтитр таңдау режимі',
-			'metadataEdit.manuallySelected' => 'Қолмен таңдалған',
-			'metadataEdit.shownWithForeignAudio' => 'Шетелдік аудио кезінде көрсетіледі',
-			'metadataEdit.alwaysEnabled' => 'Әрдайым қосулы',
 			'metadataEdit.tags' => 'Тегтер',
 			'metadataEdit.addTag' => 'Тег қосу',
 			'metadataEdit.genre' => 'Жанр',
@@ -4920,24 +4632,8 @@ extension on TranslationsKk {
 			'metadataEdit.writer' => 'Сценарист',
 			'metadataEdit.producer' => 'Продюсер',
 			'metadataEdit.country' => 'Ел',
-			'metadataEdit.collection' => 'Топтама',
 			'metadataEdit.label' => 'Белгі',
 			'metadataEdit.quickTag' => 'Жылдам тег...',
-			'matchScreen.match' => 'Сәйкестендіру...',
-			'matchScreen.fixMatch' => 'Сәйкестікті түзету...',
-			'matchScreen.unmatch' => 'Сәйкестікті жою',
-			'matchScreen.unmatchConfirm' => 'Бұл сәйкестік жойылсын ба? Қайта сәйкестендірілгенше Plex оны сәйкестендірілмеген деп есептейді.',
-			'matchScreen.unmatchSuccess' => 'Сәйкестік жойылды',
-			'matchScreen.unmatchFailed' => 'Сәйкестікті жою мүмкін болмады',
-			'matchScreen.matchApplied' => 'Сәйкестік қолданылды',
-			'matchScreen.matchFailed' => 'Сәйкестікті қолдану мүмкін болмады',
-			'matchScreen.titleHint' => 'Атауы',
-			'matchScreen.yearHint' => 'Жыл',
-			'matchScreen.search' => 'Іздеу',
-			'matchScreen.noMatchesFound' => 'Сәйкестіктер табылмады',
-			'serverTasks.title' => 'Сервер тапсырмалары',
-			'serverTasks.failedToLoad' => 'Тапсырмаларды жүктеу мүмкін болмады',
-			'serverTasks.noTasks' => 'Орындалып жатқан тапсырмалар жоқ',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Қосылды',
 			'trakt.connectedAs' => ({required Object username}) => '@${username} ретінде қосылды',
@@ -5049,15 +4745,9 @@ extension on TranslationsKk {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Серверге қосылу мүмкін болмады: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Кіру қатесі: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Жылдам қосылу қатесі: ${error}',
-			'addServer.addPlexTitle' => 'Plex арқылы кіру',
-			'addServer.pinExpired' => 'PIN код мерзімі өтті.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Тіркелгіні тіркеу қатесі: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '${product} серверінің URL мекенжайын енгізіңіз',
 			'addServer.addConnectionTitle' => 'Қосылым қосу',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '${name} профиліне қосу',
-			'addServer.signInWithPlexCard' => 'Plex арқылы кіру',
-			'addServer.signInWithPlexCardSubtitle' => 'Осы құрылғыны авторизациялаңыз. Ортақ серверлер қосылады.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Plex тіркелгісін авторизациялаңыз. Home пайдаланушылары профильдерге айналады.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '${product} қосылу',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Сервер URL мекенжайын, пайдаланушы атын және құпия сөзді енгізіңіз.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '${product} серверіне кіріңіз. ${name} тіркелгісіне байланыстырылады.',
@@ -5078,8 +4768,6 @@ extension on TranslationsKk {
 			'addServer.noReachableServer' => ({required Object product}) => 'Қолжетімді ${product} сервері табылмады',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Бұл URL-дер әртүрлі ${product} серверлеріне бағыттайды',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Бұл URL ${product} серверіне сәйкес келмейді',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
 			'addServer.redirectInsecure' => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады',

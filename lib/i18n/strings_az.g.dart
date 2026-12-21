@@ -65,7 +65,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$az errors = _Translations$errors$az._(_root);
 	@override late final _Translations$libraries$az libraries = _Translations$libraries$az._(_root);
 	@override late final _Translations$about$az about = _Translations$about$az._(_root);
-	@override late final _Translations$serverSelection$az serverSelection = _Translations$serverSelection$az._(_root);
 	@override late final _Translations$hubDetail$az hubDetail = _Translations$hubDetail$az._(_root);
 	@override late final _Translations$logs$az logs = _Translations$logs$az._(_root);
 	@override late final _Translations$startup$az startup = _Translations$startup$az._(_root);
@@ -84,8 +83,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$az performanceOverlay = _Translations$performanceOverlay$az._(_root);
 	@override late final _Translations$externalPlayer$az externalPlayer = _Translations$externalPlayer$az._(_root);
 	@override late final _Translations$metadataEdit$az metadataEdit = _Translations$metadataEdit$az._(_root);
-	@override late final _Translations$matchScreen$az matchScreen = _Translations$matchScreen$az._(_root);
-	@override late final _Translations$serverTasks$az serverTasks = _Translations$serverTasks$az._(_root);
 	@override late final _Translations$trakt$az trakt = _Translations$trakt$az._(_root);
 	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$az extends Translations$auth$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Plex ilə daxil ol';
-	@override String get showQRCode => 'QR kodu göstər';
-	@override String get authenticate => 'Təsdiqlə';
-	@override String get authenticationTimeout => 'Təsdiqləmə vaxtı bitdi. Lütfən təzədən cəhd edin.';
-	@override String get scanQRToSignIn => 'Daxil olmaq üçün bu QR kodu skan edin';
-	@override String get waitingForAuth => 'Təsdiqləmə gözlənilir...\nSəyahətçinizdən (brauzer) daxil olun.';
-	@override String get useBrowser => 'Səyahətçini istifadə et';
-	@override String get or => 'və ya';
 	@override String connectToMediaBrowser({required Object product}) => '${product}-a qoşul';
 	@override String get quickConnect => 'Sürətli Qoşulma';
 	@override String get useQuickConnect => 'Sürətli Qoşulmanı istifadə et';
@@ -125,7 +114,6 @@ class _Translations$auth$az extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Ləğv et';
 	@override String get quickConnectExpired => 'Sürətli Qoşulmanın vaxtı bitdi. Təzədən cəhd edin.';
 	@override String get localDataRecoveryRequired => 'Plezy yerli daxil olma və gözləyən oxutma məlumatlarını təhlükəsiz bərpa edə bilmədi. Lütfən təzədən daxil olun.';
-	@override String get pinCheckRejected => 'Plex PIN yoxlaması rədd edildi';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$az extends Translations$common$en {
 	@override String get delete => 'Sil';
 	@override String get edit => 'Düzəliş et';
 	@override String get shuffle => 'Qarışdır';
-	@override String get addTo => 'Əlavə et...';
 	@override String get createNew => 'Yenisini yarat';
 	@override String get connect => 'Qoşul';
 	@override String get disconnect => 'Əlaqəni kəs';
@@ -268,10 +255,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get episodeAction => 'Seriya əməliyyatı';
 	@override String get episodePlay => 'Oynat';
 	@override String get episodeDetails => 'Ətraflı aç';
-	@override String get useGlobalHubs => 'Ana səhifə quruluşunu istifadə et';
-	@override String get useGlobalHubsDescription => 'Birləşdirilmiş ana səhifə bölmələrini göstər. Əks halda kitabxana tövsiyələrini istifadə edir.';
-	@override String get showServerNameOnHubs => 'Bölmələrdə server adını göstər';
-	@override String get showServerNameOnHubsDescription => 'Bölmə başlıqlarında həmişə server adlarını göstər.';
 	@override String get groupLibrariesByServer => 'Kitabxanaları serverə görə qrupla';
 	@override String get groupLibrariesByServerDescription => 'Yan menyu kitabxanalarını hər media serverinin altında qruplaşdır.';
 	@override String get alwaysKeepSidebarOpen => 'Yan menyunu həmişə açıq saxla';
@@ -309,8 +292,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Defolt keyfiyyət';
 	@override String get cellularQualityTitle => 'Mobil şəbəkədə defolt keyfiyyət';
 	@override String get cellularQualitySameAsDefault => 'Defolt keyfiyyətlə eyni';
-	@override String get directPlayCoveredQuality => 'Kiçik videoları orijinal keyfiyyətdə oynat';
-	@override String get directPlayCoveredQualityDescription => 'Keyfiyyət limitinə uyğun gələn videoları yenidən kodlaşdırmaq əvəzinə birbaşa oynat';
 	@override String get musicQualityTitle => 'Musiqi keyfiyyəti';
 	@override String get subtitleStyling => 'Altyazı tənzimləmələri';
 	@override String get subtitleStylingDescription => 'Altyazı görünüşünü özünüləşdirin';
@@ -537,10 +518,8 @@ class _Translations$search$az extends Translations$search$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Kino, serial, musiqi axtar...';
 	@override String get tryDifferentTerm => 'Fərqli axtarış sözü cəhd edin';
 	@override String get searchYourMedia => 'Mediyanızda axtarın';
-	@override String get enterTitleActorOrKeyword => 'Ad, aktyor və ya açar söz daxil edin';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$az extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Təsvir əlçatan deyil';
 	@override String get noProfilesAvailable => 'Profil yoxdur';
 	@override String get contactAdminForProfiles => 'Profil əlavə etmək üçün server inzibatçınızla əlaqə saxlayın';
-	@override String get unableToDetermineLibrarySection => 'Bu element üçün kitabxana bölməsi müəyyən edilə bilmədi';
 	@override String get logsCleared => 'Jurnallar təmizləndi';
 	@override String get logsCopied => 'Jurnallar buferə kopyalandı';
 	@override String get noLogsAvailable => 'Jurnal yoxdur';
-	@override String libraryScanning({required Object title}) => '"${title}" skan edilir...';
-	@override String libraryScanStarted({required Object title}) => '"${title}" üçün skan başladı';
-	@override String libraryScanFailed({required Object error}) => 'Kitabxana skan edilə bilmədi: ${error}';
 	@override String metadataRefreshing({required Object title}) => '"${title}" üçün meta-məlumatlar yenilənir...';
 	@override String metadataRefreshStarted({required Object title}) => '"${title}" üçün meta-məlumat yenilənməsi başladı';
 	@override String metadataRefreshFailed({required Object error}) => 'Meta-məlumatlar yenilənə bilmədi: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$az extends Translations$messages$en {
 	@override String get noVideoUrl => 'Video URL-i mövcud deyil';
 	@override String get playbackNoMediaSources => 'Server oynadıla bilən media mənbəyi qaytarmadı';
 	@override String get playbackDataNotPrepared => 'Məlumatları hazır olmadan oynatma başladıldı';
-	@override String get streamSelectionUnavailable => 'Bu mənbə üçün yayım seçimi mövcud deyil';
-	@override String get streamSelectionFailed => 'Seçilmiş yayımları tətbiq etmək olmadı';
 	@override String get trackSelectionNotRemembered => 'Bu trek seçimi yalnız cari oynatmaya tətbiq olunur.';
 	@override String get serverUnavailableForProfile => 'Aktiv profil üçün heç bir server mövcud deyil';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$az extends Translations$profiles$en {
 	@override String get active => 'Aktiv';
 	@override String get manage => 'İdarə et';
 	@override String get delete => 'Sil';
-	@override String get signOut => 'Çıxış et';
-	@override String get signOutPlexTitle => 'Plex-dən çıxılsın?';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName} və bütün Plex Home istifadəçiləri silinsin? İstənilən vaxt yenidən daxil ola bilərsiniz.';
-	@override String get signedOutPlex => 'Plex-dən çıxıldı.';
-	@override String get signOutFailed => 'Çıxış uğursuz oldu.';
 	@override String get sectionTitle => 'Profillər';
 	@override String get summarySingle => 'İdarə olunan istifadəçiləri və yerli kimlikləri qarışdırmaq üçün profillər əlavə edin';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} profil · aktiv: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$az extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '${displayName} və onun qoşulmaları silinəcək. Serverlər əlçatan qalır.';
 	@override String get profileNameLabel => 'Profil adı';
 	@override String get pinProtectionLabel => 'PIN mühafizəsi';
-	@override String get pinManagedByPlex => 'PIN Plex tərəfindən idarə olunur. plex.tv-də düzəliş edin.';
-	@override String get noPinSetEditOnPlex => 'PIN təyin edilməyib. Tələb etmək üçün plex.tv-də düzəliş edin.';
 	@override String get setPin => 'PIN təyin et';
 	@override String get setPinTitle => 'PIN təyin et';
 	@override String get confirmPinTitle => 'PIN-i təsdiqlə';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$az extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Profili sil';
 	@override String get noConnectionsHint => 'Qoşulma yoxdur — bu profili istifadə etmək üçün birini əlavə edin.';
 	@override String get noConnections => 'Qoşulma yoxdur';
-	@override String get plexHomeAccount => 'Plex Ev hesabı';
-	@override String plexAccountChip({required Object account}) => 'Plex hesabı: ${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account} hesabı vasitəsilə ${user}';
 	@override String get connectionDefault => 'Defolt';
-	@override String connectionAs({required Object displayName}) => '${displayName} olaraq';
 	@override String get makeDefault => 'Defolt et';
 	@override String get removeConnection => 'Sil';
 	@override String get profileRenamed => 'Profil adı dəyişdirildi.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$az extends Translations$profiles$en {
 	@override String get borrowFailed => 'Qoşulma istifadə edilə bilmədi.';
 	@override String get incorrectPin => 'Səhv PIN.';
 	@override String get incorrectPinTryAgain => 'Səhv PIN. Lütfən təzədən cəhd edin.';
-	@override String get sourceProfileMissingParentAccount => 'Mənbə profilin əsas hesabı yoxdur.';
-	@override String get failedToLoadHomeUsers => 'Plex Home istifadəçiləriniz yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.';
-	@override String get failedToVerifyPin => 'PIN təsdiqlənə bilmədi.';
 	@override String get newProfile => 'Yeni profil';
 	@override String get profileNameHint => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı';
 	@override String get pinProtectionOptional => 'PIN mühafizəsi (istəyə bağlı)';
 	@override String get pinExplain => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.';
 	@override String get continueButton => 'Davam et';
 	@override String get pinsDontMatch => 'PIN-lər uyğun gəlmir';
-	@override String get tokenIdentityMismatch => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$az extends Translations$errors$en {
 	@override String get connectionFailed => 'Media serverinə qoşulmaq olmur';
 	@override String unableToLoad({required Object context}) => '${context} yüklənə bilmədi. Lütfən təzədən cəhd edin.';
 	@override String get noClientAvailable => 'Əlçatan klient yoxdur';
-	@override String get pleaseEnterToken => 'Lütfən token daxil edin';
-	@override String get invalidToken => 'Yanlış token';
-	@override String failedToVerifyToken({required Object error}) => 'Token təsdiqlənə bilmədi: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '${displayName} profilinə keçilə bilmədi';
 	@override String failedToDeleteProfile({required Object displayName}) => '${displayName} profili silinə bilmədi';
 	@override String get failedToRate => 'Reytinq yenilənə bilmədi';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$az extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Kitabxanalar';
 	@override String get fallbackTitle => 'Kitabxana';
-	@override String get scanLibraryFiles => 'Kitabxana fayllarını skan et';
-	@override String get scanLibrary => 'Kitabxananı skan et';
-	@override String get analyze => 'Analiz et';
-	@override String get analyzeLibrary => 'Kitabxananı analiz et';
 	@override String get refreshMetadata => 'Meta-məlumatları yenilə';
-	@override String get emptyTrash => 'Zibil qutusunu təmizlə';
-	@override String emptyingTrash({required Object title}) => '"${title}" üçün zibil qutusu təmizlənir...';
-	@override String trashEmptied({required Object title}) => '"${title}" üçün zibil qutusu təmizləndi';
-	@override String failedToEmptyTrash({required Object error}) => 'Zibil qutusu təmizlənə bilmədi: ${error}';
-	@override String analyzing({required Object title}) => '"${title}" analiz edilir...';
-	@override String analysisStarted({required Object title}) => '"${title}" üçün analiz başladı';
-	@override String failedToAnalyze({required Object error}) => 'Kitabxana analiz edilə bilmədi: ${error}';
 	@override String get noLibrariesFound => 'Kitabxana tapılmadı';
 	@override String get allLibrariesHidden => 'Bütün kitabxanalar gizlədilib';
 	@override String hiddenLibrariesCount({required Object count}) => 'Gizli kitabxanalar (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$az extends Translations$libraries$en {
 	@override String get resetFilters => 'Filtrləri sıfırla';
 	@override String get all => 'Hamısı';
 	@override String get clearAll => 'Hamısını təmizlə';
-	@override String scanLibraryConfirm({required Object title}) => '"${title}" kitabxanasını skan etmək istədiyinizdən əminsiniz?';
-	@override String analyzeLibraryConfirm({required Object title}) => '"${title}" kitabxanasını analiz etmək istədiyinizdən əminsiniz?';
 	@override String refreshMetadataConfirm({required Object title}) => '"${title}" üçün meta-məlumatları yeniləmək istədiyinizdən əminsiniz?';
-	@override String emptyTrashConfirm({required Object title}) => '"${title}" üçün zibil qutusunu təmizləmək istədiyinizdən əminsiniz?';
 	@override String get manageLibraries => 'Kitabxanaları idarə et';
 	@override String get sort => 'Sırala';
 	@override String get sortBy => 'Sıralama meyarı';
 	@override String get filters => 'Filtrlər';
 	@override String get confirmActionMessage => 'Bu əməliyyatı yerinə yetirmək istədiyinizdən əminsiniz?';
-	@override String get showLibrary => 'Kitabxananı göstər';
-	@override String get hideLibrary => 'Kitabxananı gizlət';
 	@override String get libraryOptions => 'Kitabxana seçimləri';
 	@override String get content => 'kitabxana məzmunu';
 	@override String get selectLibrary => 'Kitabxana seç';
@@ -1321,18 +1260,6 @@ class _Translations$about$az extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Versiya ${version}';
 	@override String get appDescription => 'Flutter üçün gözəl bir Plex, Jellyfin və Emby klienti';
 	@override String get viewLicensesDescription => 'Üçüncü tərəf kitabxanalarının lisenziyalarına baxın';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$az extends Translations$serverSelection$en {
-	_Translations$serverSelection$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '${username} (${email}) üçün server tapılmadı';
-	@override String failedToLoadServers({required Object error}) => 'Serverlər yüklənə bilmədi: ${error}';
-	@override String get noValidServers => 'Bu hesabda istifadəyə yararlı server tapılmadı';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$az extends Translations$liveTv$en {
 	@override String get noPrograms => 'Proqram məlumatı yoxdur';
 	@override String get liveStreamFailed => 'Canlı yayım uğursuz oldu';
 	@override String get unknownProgram => 'Bilinməyən proqram';
-	@override String get unknownHub => 'Məlum deyil';
-	@override String get unknownError => 'Bilinməyən xəta';
 	@override String channelNumber({required Object number}) => 'Kanal ${number}';
 	@override String get unknownChannel => 'Bilinməyən kanal';
 	@override String get live => 'CANLI';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$az extends Translations$liveTv$en {
 	@override String get daytime => 'Gündüz';
 	@override String get evening => 'Axşam';
 	@override String get lateNight => 'Gecə vaxtı';
-	@override String get whatsOn => 'İndi nə var?';
 	@override String get watchChannel => 'Kanala bax';
 	@override String get favorites => 'Sevimlilər';
 	@override String get reorderFavorites => 'Sevimliləri yenidən sırala';
@@ -1588,16 +1512,6 @@ class _Translations$collections$az extends Translations$collections$en {
 	@override String get deleteFailed => 'Kolleksiya silinə bilmədi';
 	@override String deleteFailedWithError({required Object error}) => 'Kolleksiya silinə bilmədi: ${error}';
 	@override String get selectCollection => 'Kolleksiya seç';
-	@override String get collectionName => 'Kolleksiya adı';
-	@override String get enterCollectionName => 'Kolleksiya adını daxil edin';
-	@override String get addedToCollection => 'Kolleksiyaya əlavə edildi';
-	@override String get errorAddingToCollection => 'Kolleksiyaya əlavə edilə bilmədi';
-	@override String get created => 'Kolleksiya yaradıldı';
-	@override String get removeFromCollection => 'Kolleksiyadan sil';
-	@override String removeFromCollectionConfirm({required Object title}) => '"${title}" bu kolleksiyadan silinsin?';
-	@override String get removedFromCollection => 'Kolleksiyadan silindi';
-	@override String get removeFromCollectionFailed => 'Kolleksiyadan silinə bilmədi';
-	@override String removeFromCollectionError({required Object error}) => 'Kolleksiyadan silinərkən xəta: ${error}';
 	@override String get searchCollections => 'Kolleksiyalarda axtar...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String get title => 'Oynatma siyahıları';
 	@override String get playlist => 'Oynatma siyahısı';
 	@override String get noPlaylists => 'Oynatma siyahısı tapılmadı';
-	@override String get create => 'Oynatma siyahısı yarat';
-	@override String get playlistName => 'Oynatma siyahısı adı';
-	@override String get enterPlaylistName => 'Oynatma siyahısı adını daxil edin';
 	@override String get delete => 'Oynatma siyahısını sil';
 	@override String get removeItem => 'Oynatma siyahısından sil';
 	@override String get smartPlaylist => 'Ağıllı oynatma siyahısı';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Bu oynatma siyahısı boşdur';
 	@override String get deleteConfirm => 'Oynatma siyahısı silinsin?';
 	@override String deleteMessage({required Object name}) => '"${name}" siyahısını silmək istədiyinizdən əminsiniz?';
-	@override String get created => 'Oynatma siyahısı yaradıldı';
 	@override String get deleted => 'Oynatma siyahısı silindi';
-	@override String get itemAdded => 'Oynatma siyahısına əlavə edildi';
 	@override String get itemRemoved => 'Oynatma siyahısından silindi';
 	@override String get selectPlaylist => 'Oynatma siyahısı seç';
 	@override String get searchPlaylists => 'Oynatma siyahılarında axtar...';
-	@override String get errorCreating => 'Oynatma siyahısı yaradıla bilmədi';
 	@override String get errorDeleting => 'Oynatma siyahısı silinə bilmədi';
-	@override String get errorLoading => 'Oynatma siyahıları yüklənə bilmədi';
-	@override String get errorAdding => 'Oynatma siyahısına əlavə edilə bilmədi';
 	@override String get errorReordering => 'Element yenidən sıralana bilmədi';
 	@override String get errorRemoving => 'Oynatma siyahısından silinə bilmədi';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$az extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Meta-məlumatlara düzəliş et';
 	@override String get basicInfo => 'Əsas məlumatlar';
 	@override String get artwork => 'Şəkillər/Posterlər';
-	@override String get advancedSettings => 'Təkmilləşdirilmiş tənzimləmələr';
 	@override String get title => 'Başlıq';
 	@override String get sortTitle => 'Sıralama başlığı';
 	@override String get originalTitle => 'Orijinal başlıq';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$az extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Şəkil seçimi ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Şəkil seçimi ${index}, seçildi';
 	@override String get notSet => 'Təyin edilməyib';
-	@override String get libraryDefault => 'Kitabxana defoltu';
-	@override String get accountDefault => 'Hesab defoltu';
-	@override String get seriesDefault => 'Serial defoltu';
-	@override String get episodeSorting => 'Seriya sıralaması';
-	@override String get oldestFirst => 'Əvvəlcə ən köhnə';
-	@override String get newestFirst => 'Əvvəlcə ən yeni';
-	@override String get keep => 'Saxla';
-	@override String get allEpisodes => 'Bütün seriyalar';
-	@override String latestEpisodes({required Object count}) => 'Ən son ${count} seriya';
-	@override String get latestEpisode => 'Ən son seriya';
-	@override String episodesAddedPastDays({required Object count}) => 'Son ${count} gündə əlavə olunan seriyalar';
-	@override String get deleteAfterPlaying => 'Oynatdıqdan sonra seriyaları sil';
-	@override String get never => 'Heç vaxt';
-	@override String get afterADay => 'Bir gün sonra';
-	@override String get afterAWeek => 'Bir həftə sonra';
-	@override String get afterAMonth => 'Bir ay sonra';
-	@override String get onNextRefresh => 'Növbəti yenilənmədə';
-	@override String get seasons => 'Mövsümlər';
-	@override String get show => 'Göstər';
-	@override String get hide => 'Gizlət';
-	@override String get episodeOrdering => 'Seriya ardıcıllığı';
-	@override String get tmdbAiring => 'The Movie Database (Yayımlanma)';
-	@override String get tvdbAiring => 'TheTVDB (Yayımlanma)';
-	@override String get tvdbAbsolute => 'TheTVDB (Mütləq)';
-	@override String get metadataLanguage => 'Meta-məlumat dili';
-	@override String get useOriginalTitle => 'Orijinal başlığı istifadə et';
-	@override String get preferredAudioLanguage => 'Üstünlük verilən səs dili';
-	@override String get preferredSubtitleLanguage => 'Üstünlük verilən altyazı dili';
-	@override String get subtitleMode => 'Avtomatik altyazı seçim rejimi';
-	@override String get manuallySelected => 'Əl ilə seçilmiş';
-	@override String get shownWithForeignAudio => 'Xarici səs olduqda göstərilən';
-	@override String get alwaysEnabled => 'Həmişə aktivdir';
 	@override String get tags => 'Teqlər';
 	@override String get addTag => 'Teq əlavə et';
 	@override String get genre => 'Janr';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$az extends Translations$metadataEdit$en {
 	@override String get writer => 'Ssenarist';
 	@override String get producer => 'Prodüser';
 	@override String get country => 'Ölkə';
-	@override String get collection => 'Kolleksiya';
 	@override String get label => 'Etiket';
 	@override String get quickTag => 'Sürətli etiket...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$az extends Translations$matchScreen$en {
-	_Translations$matchScreen$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Uyğunlaşdır...';
-	@override String get fixMatch => 'Uyğunluğu düzəlt...';
-	@override String get unmatch => 'Uyğunluğu ləğv et';
-	@override String get unmatchConfirm => 'Bu uyğunluq təmizlənsin? Yenidən uyğunlaşdırılana qədər Plex onu uyğunlaşdırılmamış sayacaq.';
-	@override String get unmatchSuccess => 'Element uyğunluğu ləğv edildi';
-	@override String get unmatchFailed => 'Uyğunluq ləğv edilə bilmədi';
-	@override String get matchApplied => 'Uyğunluq tətbiq edildi';
-	@override String get matchFailed => 'Uyğunluq tətbiq edilə bilmədi';
-	@override String get titleHint => 'Ad';
-	@override String get yearHint => 'İl';
-	@override String get search => 'Axtar';
-	@override String get noMatchesFound => 'Uyğunluq tapılmadı';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$az extends Translations$serverTasks$en {
-	_Translations$serverTasks$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Server tapşırıqları';
-	@override String get failedToLoad => 'Tapşırıqlar yüklənə bilmədi';
-	@override String get noTasks => 'İcra olunan tapşırıq yoxdur';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Serverə çatmaq olmadı: ${error}';
 	@override String signInFailed({required Object error}) => 'Daxil olma uğursuz oldu: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Sürətli Qoşulma uğursuz oldu: ${error}';
-	@override String get addPlexTitle => 'Plex ilə daxil ol';
-	@override String get pinExpired => 'PIN-in vaxtı bitdi. Lütfən təzədən cəhd edin.';
-	@override String failedToRegisterAccount({required Object error}) => 'Hesab qeydiyyatı uğursuz oldu: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '${product} server URL-inizi daxil edin';
 	@override String get addConnectionTitle => 'Qoşulma əlavə et';
 	@override String addConnectionTitleScoped({required Object name}) => '${name} profilinə əlavə et';
-	@override String get signInWithPlexCard => 'Plex ilə daxil ol';
-	@override String get signInWithPlexCardSubtitle => 'Bu cihazı səlahiyyətləndirin. Paylaşılan serverlər əlavə olunur.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Plex hesabını səlahiyyətləndirin. Home istifadəçiləri profillərə çevrilir.';
 	@override String connectToMediaBrowserCard({required Object product}) => '${product}-a qoşul';
 	@override String get connectToMediaBrowserCardSubtitle => 'Server URL-inizi, istifadəçi adınızı və şifrənizi daxil edin.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '${product} serverinizə daxil olun. ${name} ilə əlaqələndirilir.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$az extends Translations$libraries$sortL
 	@override String get rating => 'Reytinq';
 	@override String get communityRating => 'İcma reytinqi';
 	@override String get criticRating => 'Tənqidçi reytinqi';
-	@override String get userRating => 'İstifadəçi reytinqi';
 	@override String get datePlayed => 'Oynadılma tarixi';
 	@override String get playCount => 'Oynadılma sayı';
 	@override String get productionYear => 'İstehsal ili';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$az extends Translations$libraries$sortL
 	@override String get airTime => 'Yayımlanma vaxtı';
 	@override String get studio => 'Studiya';
 	@override String get random => 'Təsadüfi';
-	@override String get dateShared => 'Paylaşılma tarixi';
-	@override String get latestEpisodeAirDate => 'Son seriya yayın tarixi';
 	@override String get lastEpisodeDateAdded => 'Əlavə olunan son seriya tarixi';
 	@override String get dateDownloaded => 'Yüklənmə tarixi';
 	@override String get size => 'Həcm';
@@ -3025,14 +2855,6 @@ extension on TranslationsAz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Plex ilə daxil ol',
-			'auth.showQRCode' => 'QR kodu göstər',
-			'auth.authenticate' => 'Təsdiqlə',
-			'auth.authenticationTimeout' => 'Təsdiqləmə vaxtı bitdi. Lütfən təzədən cəhd edin.',
-			'auth.scanQRToSignIn' => 'Daxil olmaq üçün bu QR kodu skan edin',
-			'auth.waitingForAuth' => 'Təsdiqləmə gözlənilir...\nSəyahətçinizdən (brauzer) daxil olun.',
-			'auth.useBrowser' => 'Səyahətçini istifadə et',
-			'auth.or' => 'və ya',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}-a qoşul',
 			'auth.quickConnect' => 'Sürətli Qoşulma',
 			'auth.useQuickConnect' => 'Sürətli Qoşulmanı istifadə et',
@@ -3041,7 +2863,6 @@ extension on TranslationsAz {
 			'auth.quickConnectCancel' => 'Ləğv et',
 			'auth.quickConnectExpired' => 'Sürətli Qoşulmanın vaxtı bitdi. Təzədən cəhd edin.',
 			'auth.localDataRecoveryRequired' => 'Plezy yerli daxil olma və gözləyən oxutma məlumatlarını təhlükəsiz bərpa edə bilmədi. Lütfən təzədən daxil olun.',
-			'auth.pinCheckRejected' => 'Plex PIN yoxlaması rədd edildi',
 			'common.cancel' => 'Ləğv et',
 			'common.save' => 'Yadda saxla',
 			'common.close' => 'Bağla',
@@ -3059,7 +2880,6 @@ extension on TranslationsAz {
 			'common.delete' => 'Sil',
 			'common.edit' => 'Düzəliş et',
 			'common.shuffle' => 'Qarışdır',
-			'common.addTo' => 'Əlavə et...',
 			'common.createNew' => 'Yenisini yarat',
 			'common.connect' => 'Qoşul',
 			'common.disconnect' => 'Əlaqəni kəs',
@@ -3169,10 +2989,6 @@ extension on TranslationsAz {
 			'settings.episodeAction' => 'Seriya əməliyyatı',
 			'settings.episodePlay' => 'Oynat',
 			'settings.episodeDetails' => 'Ətraflı aç',
-			'settings.useGlobalHubs' => 'Ana səhifə quruluşunu istifadə et',
-			'settings.useGlobalHubsDescription' => 'Birləşdirilmiş ana səhifə bölmələrini göstər. Əks halda kitabxana tövsiyələrini istifadə edir.',
-			'settings.showServerNameOnHubs' => 'Bölmələrdə server adını göstər',
-			'settings.showServerNameOnHubsDescription' => 'Bölmə başlıqlarında həmişə server adlarını göstər.',
 			'settings.groupLibrariesByServer' => 'Kitabxanaları serverə görə qrupla',
 			'settings.groupLibrariesByServerDescription' => 'Yan menyu kitabxanalarını hər media serverinin altında qruplaşdır.',
 			'settings.alwaysKeepSidebarOpen' => 'Yan menyunu həmişə açıq saxla',
@@ -3210,8 +3026,6 @@ extension on TranslationsAz {
 			'settings.defaultQualityTitle' => 'Defolt keyfiyyət',
 			'settings.cellularQualityTitle' => 'Mobil şəbəkədə defolt keyfiyyət',
 			'settings.cellularQualitySameAsDefault' => 'Defolt keyfiyyətlə eyni',
-			'settings.directPlayCoveredQuality' => 'Kiçik videoları orijinal keyfiyyətdə oynat',
-			'settings.directPlayCoveredQualityDescription' => 'Keyfiyyət limitinə uyğun gələn videoları yenidən kodlaşdırmaq əvəzinə birbaşa oynat',
 			'settings.musicQualityTitle' => 'Musiqi keyfiyyəti',
 			'settings.subtitleStyling' => 'Altyazı tənzimləmələri',
 			'settings.subtitleStylingDescription' => 'Altyazı görünüşünü özünüləşdirin',
@@ -3429,10 +3243,8 @@ extension on TranslationsAz {
 			'settings.playerScopeLibrary' => 'Kitabxana üzrə',
 			'settings.playerScopeTitle' => 'Serial və ya film üzrə',
 			'settings.exportDialogTitle' => 'Plezy tənzimləmələrini ixrac et',
-			'search.hint' => 'Kino, serial, musiqi axtar...',
 			'search.tryDifferentTerm' => 'Fərqli axtarış sözü cəhd edin',
 			'search.searchYourMedia' => 'Mediyanızda axtarın',
-			'search.enterTitleActorOrKeyword' => 'Ad, aktyor və ya açar söz daxil edin',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} üçün qısayol təyin et',
 			'hotkeys.clearShortcut' => 'Qısayolu təmizlə',
 			'hotkeys.noShortcutSet' => 'Qısayol təyin edilməyib',
@@ -3536,8 +3348,6 @@ extension on TranslationsAz {
 			'fileInfo.externalDelivery' => 'Ayrıca ötürülə bilər',
 			'fileInfo.sidecarPath' => 'Sidecar yolu',
 			'fileInfo.sourceStream' => 'Kopyalanan mənbə',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Müvəqqəti',
 			'fileInfo.timeBase' => 'Vaxt bazası',
 			'fileInfo.overallBitrate' => 'Ümumi bit sürəti',
@@ -3556,6 +3366,8 @@ extension on TranslationsAz {
 			'fileInfo.optimizedForStreaming' => 'Yayım üçün optimallaşdırılıb',
 			'fileInfo.has64bitOffsets' => '64-bit ofsetlər',
 			'fileInfo.protocol' => 'Protokol',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Media növü',
 			'fileInfo.sourceKind' => 'Mənbə növü',
 			'fileInfo.optimizedVersion' => 'Optimallaşdırılmış versiya',
@@ -3777,13 +3589,9 @@ extension on TranslationsAz {
 			'messages.noDescriptionAvailable' => 'Təsvir əlçatan deyil',
 			'messages.noProfilesAvailable' => 'Profil yoxdur',
 			'messages.contactAdminForProfiles' => 'Profil əlavə etmək üçün server inzibatçınızla əlaqə saxlayın',
-			'messages.unableToDetermineLibrarySection' => 'Bu element üçün kitabxana bölməsi müəyyən edilə bilmədi',
 			'messages.logsCleared' => 'Jurnallar təmizləndi',
 			'messages.logsCopied' => 'Jurnallar buferə kopyalandı',
 			'messages.noLogsAvailable' => 'Jurnal yoxdur',
-			'messages.libraryScanning' => ({required Object title}) => '"${title}" skan edilir...',
-			'messages.libraryScanStarted' => ({required Object title}) => '"${title}" üçün skan başladı',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Kitabxana skan edilə bilmədi: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '"${title}" üçün meta-məlumatlar yenilənir...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '"${title}" üçün meta-məlumat yenilənməsi başladı',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Meta-məlumatlar yenilənə bilmədi: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsAz {
 			'messages.noVideoUrl' => 'Video URL-i mövcud deyil',
 			'messages.playbackNoMediaSources' => 'Server oynadıla bilən media mənbəyi qaytarmadı',
 			'messages.playbackDataNotPrepared' => 'Məlumatları hazır olmadan oynatma başladıldı',
-			'messages.streamSelectionUnavailable' => 'Bu mənbə üçün yayım seçimi mövcud deyil',
-			'messages.streamSelectionFailed' => 'Seçilmiş yayımları tətbiq etmək olmadı',
 			'messages.trackSelectionNotRemembered' => 'Bu trek seçimi yalnız cari oynatmaya tətbiq olunur.',
 			'messages.serverUnavailableForProfile' => 'Aktiv profil üçün heç bir server mövcud deyil',
 			'subtitlingStyling.text' => 'Mətn',
@@ -3867,11 +3673,6 @@ extension on TranslationsAz {
 			'profiles.active' => 'Aktiv',
 			'profiles.manage' => 'İdarə et',
 			'profiles.delete' => 'Sil',
-			'profiles.signOut' => 'Çıxış et',
-			'profiles.signOutPlexTitle' => 'Plex-dən çıxılsın?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName} və bütün Plex Home istifadəçiləri silinsin? İstənilən vaxt yenidən daxil ola bilərsiniz.',
-			'profiles.signedOutPlex' => 'Plex-dən çıxıldı.',
-			'profiles.signOutFailed' => 'Çıxış uğursuz oldu.',
 			'profiles.sectionTitle' => 'Profillər',
 			'profiles.summarySingle' => 'İdarə olunan istifadəçiləri və yerli kimlikləri qarışdırmaq üçün profillər əlavə edin',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profil · aktiv: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsAz {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '${displayName} və onun qoşulmaları silinəcək. Serverlər əlçatan qalır.',
 			'profiles.profileNameLabel' => 'Profil adı',
 			'profiles.pinProtectionLabel' => 'PIN mühafizəsi',
-			'profiles.pinManagedByPlex' => 'PIN Plex tərəfindən idarə olunur. plex.tv-də düzəliş edin.',
-			'profiles.noPinSetEditOnPlex' => 'PIN təyin edilməyib. Tələb etmək üçün plex.tv-də düzəliş edin.',
 			'profiles.setPin' => 'PIN təyin et',
 			'profiles.setPinTitle' => 'PIN təyin et',
 			'profiles.confirmPinTitle' => 'PIN-i təsdiqlə',
@@ -3895,11 +3694,7 @@ extension on TranslationsAz {
 			'profiles.deleteProfileButton' => 'Profili sil',
 			'profiles.noConnectionsHint' => 'Qoşulma yoxdur — bu profili istifadə etmək üçün birini əlavə edin.',
 			'profiles.noConnections' => 'Qoşulma yoxdur',
-			'profiles.plexHomeAccount' => 'Plex Ev hesabı',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı vasitəsilə ${user}',
 			'profiles.connectionDefault' => 'Defolt',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olaraq',
 			'profiles.makeDefault' => 'Defolt et',
 			'profiles.removeConnection' => 'Sil',
 			'profiles.profileRenamed' => 'Profil adı dəyişdirildi.',
@@ -3913,16 +3708,12 @@ extension on TranslationsAz {
 			'profiles.borrowFailed' => 'Qoşulma istifadə edilə bilmədi.',
 			'profiles.incorrectPin' => 'Səhv PIN.',
 			'profiles.incorrectPinTryAgain' => 'Səhv PIN. Lütfən təzədən cəhd edin.',
-			'profiles.sourceProfileMissingParentAccount' => 'Mənbə profilin əsas hesabı yoxdur.',
-			'profiles.failedToLoadHomeUsers' => 'Plex Home istifadəçiləriniz yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.',
-			'profiles.failedToVerifyPin' => 'PIN təsdiqlənə bilmədi.',
 			'profiles.newProfile' => 'Yeni profil',
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinProtectionOptional' => 'PIN mühafizəsi (istəyə bağlı)',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
 			'profiles.continueButton' => 'Davam et',
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
-			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
 			'connections.sectionTitle' => 'Qoşulmalar',
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
@@ -4020,9 +3811,6 @@ extension on TranslationsAz {
 			'errors.connectionFailed' => 'Media serverinə qoşulmaq olmur',
 			'errors.unableToLoad' => ({required Object context}) => '${context} yüklənə bilmədi. Lütfən təzədən cəhd edin.',
 			'errors.noClientAvailable' => 'Əlçatan klient yoxdur',
-			'errors.pleaseEnterToken' => 'Lütfən token daxil edin',
-			'errors.invalidToken' => 'Yanlış token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Token təsdiqlənə bilmədi: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '${displayName} profilinə keçilə bilmədi',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profili silinə bilmədi',
 			'errors.failedToRate' => 'Reytinq yenilənə bilmədi',
@@ -4035,39 +3823,21 @@ extension on TranslationsAz {
 			'errors.reasonUnexpected' => 'gözlənilməz xəta baş verdi',
 			'libraries.title' => 'Kitabxanalar',
 			'libraries.fallbackTitle' => 'Kitabxana',
-			'libraries.scanLibraryFiles' => 'Kitabxana fayllarını skan et',
-			'libraries.scanLibrary' => 'Kitabxananı skan et',
-			'libraries.analyze' => 'Analiz et',
-			'libraries.analyzeLibrary' => 'Kitabxananı analiz et',
 			'libraries.refreshMetadata' => 'Meta-məlumatları yenilə',
-			'libraries.emptyTrash' => 'Zibil qutusunu təmizlə',
-			'libraries.emptyingTrash' => ({required Object title}) => '"${title}" üçün zibil qutusu təmizlənir...',
-			'libraries.trashEmptied' => ({required Object title}) => '"${title}" üçün zibil qutusu təmizləndi',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Zibil qutusu təmizlənə bilmədi: ${error}',
-			'libraries.analyzing' => ({required Object title}) => '"${title}" analiz edilir...',
-			'libraries.analysisStarted' => ({required Object title}) => '"${title}" üçün analiz başladı',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Kitabxana analiz edilə bilmədi: ${error}',
 			'libraries.noLibrariesFound' => 'Kitabxana tapılmadı',
 			'libraries.allLibrariesHidden' => 'Bütün kitabxanalar gizlədilib',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Gizli kitabxanalar (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Bu kitabxana boşdur',
 			'libraries.noItemsMatchFilters' => 'Filtrlərə uyğun element tapılmadı',
 			'libraries.resetFilters' => 'Filtrləri sıfırla',
 			'libraries.all' => 'Hamısı',
 			'libraries.clearAll' => 'Hamısını təmizlə',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '"${title}" kitabxanasını skan etmək istədiyinizdən əminsiniz?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '"${title}" kitabxanasını analiz etmək istədiyinizdən əminsiniz?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '"${title}" üçün meta-məlumatları yeniləmək istədiyinizdən əminsiniz?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '"${title}" üçün zibil qutusunu təmizləmək istədiyinizdən əminsiniz?',
 			'libraries.manageLibraries' => 'Kitabxanaları idarə et',
 			'libraries.sort' => 'Sırala',
 			'libraries.sortBy' => 'Sıralama meyarı',
 			'libraries.filters' => 'Filtrlər',
 			'libraries.confirmActionMessage' => 'Bu əməliyyatı yerinə yetirmək istədiyinizdən əminsiniz?',
-			'libraries.showLibrary' => 'Kitabxananı göstər',
-			'libraries.hideLibrary' => 'Kitabxananı gizlət',
 			'libraries.libraryOptions' => 'Kitabxana seçimləri',
 			'libraries.content' => 'kitabxana məzmunu',
 			'libraries.selectLibrary' => 'Kitabxana seç',
@@ -4103,7 +3873,6 @@ extension on TranslationsAz {
 			'libraries.sortLabels.rating' => 'Reytinq',
 			'libraries.sortLabels.communityRating' => 'İcma reytinqi',
 			'libraries.sortLabels.criticRating' => 'Tənqidçi reytinqi',
-			'libraries.sortLabels.userRating' => 'İstifadəçi reytinqi',
 			'libraries.sortLabels.datePlayed' => 'Oynadılma tarixi',
 			'libraries.sortLabels.playCount' => 'Oynadılma sayı',
 			'libraries.sortLabels.productionYear' => 'İstehsal ili',
@@ -4111,11 +3880,11 @@ extension on TranslationsAz {
 			'libraries.sortLabels.officialRating' => 'Rəsmi reytinq',
 			'libraries.sortLabels.premiereDate' => 'Premyera tarixi',
 			'libraries.sortLabels.startDate' => 'Başlanğıc tarixi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
 			'libraries.sortLabels.studio' => 'Studiya',
 			'libraries.sortLabels.random' => 'Təsadüfi',
-			'libraries.sortLabels.dateShared' => 'Paylaşılma tarixi',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Son seriya yayın tarixi',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Əlavə olunan son seriya tarixi',
 			'libraries.sortLabels.dateDownloaded' => 'Yüklənmə tarixi',
 			'libraries.sortLabels.size' => 'Həcm',
@@ -4125,9 +3894,6 @@ extension on TranslationsAz {
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter üçün gözəl bir Plex, Jellyfin və Emby klienti',
 			'about.viewLicensesDescription' => 'Üçüncü tərəf kitabxanalarının lisenziyalarına baxın',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '${username} (${email}) üçün server tapılmadı',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Serverlər yüklənə bilmədi: ${error}',
-			'serverSelection.noValidServers' => 'Bu hesabda istifadəyə yararlı server tapılmadı',
 			'hubDetail.title' => 'Başlıq',
 			'hubDetail.releaseYear' => 'Buraxılış ili',
 			'hubDetail.dateAdded' => 'Əlavə olunma tarixi',
@@ -4326,8 +4092,6 @@ extension on TranslationsAz {
 			'liveTv.noPrograms' => 'Proqram məlumatı yoxdur',
 			'liveTv.liveStreamFailed' => 'Canlı yayım uğursuz oldu',
 			'liveTv.unknownProgram' => 'Bilinməyən proqram',
-			'liveTv.unknownHub' => 'Məlum deyil',
-			'liveTv.unknownError' => 'Bilinməyən xəta',
 			'liveTv.channelNumber' => ({required Object number}) => 'Kanal ${number}',
 			'liveTv.unknownChannel' => 'Bilinməyən kanal',
 			'liveTv.live' => 'CANLI',
@@ -4346,7 +4110,6 @@ extension on TranslationsAz {
 			'liveTv.daytime' => 'Gündüz',
 			'liveTv.evening' => 'Axşam',
 			'liveTv.lateNight' => 'Gecə vaxtı',
-			'liveTv.whatsOn' => 'İndi nə var?',
 			'liveTv.watchChannel' => 'Kanala bax',
 			'liveTv.favorites' => 'Sevimlilər',
 			'liveTv.reorderFavorites' => 'Sevimliləri yenidən sırala',
@@ -4418,23 +4181,10 @@ extension on TranslationsAz {
 			'collections.deleteFailed' => 'Kolleksiya silinə bilmədi',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Kolleksiya silinə bilmədi: ${error}',
 			'collections.selectCollection' => 'Kolleksiya seç',
-			'collections.collectionName' => 'Kolleksiya adı',
-			'collections.enterCollectionName' => 'Kolleksiya adını daxil edin',
-			'collections.addedToCollection' => 'Kolleksiyaya əlavə edildi',
-			'collections.errorAddingToCollection' => 'Kolleksiyaya əlavə edilə bilmədi',
-			'collections.created' => 'Kolleksiya yaradıldı',
-			'collections.removeFromCollection' => 'Kolleksiyadan sil',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '"${title}" bu kolleksiyadan silinsin?',
-			'collections.removedFromCollection' => 'Kolleksiyadan silindi',
-			'collections.removeFromCollectionFailed' => 'Kolleksiyadan silinə bilmədi',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Kolleksiyadan silinərkən xəta: ${error}',
 			'collections.searchCollections' => 'Kolleksiyalarda axtar...',
 			'playlists.title' => 'Oynatma siyahıları',
 			'playlists.playlist' => 'Oynatma siyahısı',
 			'playlists.noPlaylists' => 'Oynatma siyahısı tapılmadı',
-			'playlists.create' => 'Oynatma siyahısı yarat',
-			'playlists.playlistName' => 'Oynatma siyahısı adı',
-			'playlists.enterPlaylistName' => 'Oynatma siyahısı adını daxil edin',
 			'playlists.delete' => 'Oynatma siyahısını sil',
 			'playlists.removeItem' => 'Oynatma siyahısından sil',
 			'playlists.smartPlaylist' => 'Ağıllı oynatma siyahısı',
@@ -4443,16 +4193,11 @@ extension on TranslationsAz {
 			'playlists.emptyPlaylist' => 'Bu oynatma siyahısı boşdur',
 			'playlists.deleteConfirm' => 'Oynatma siyahısı silinsin?',
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" siyahısını silmək istədiyinizdən əminsiniz?',
-			'playlists.created' => 'Oynatma siyahısı yaradıldı',
 			'playlists.deleted' => 'Oynatma siyahısı silindi',
-			'playlists.itemAdded' => 'Oynatma siyahısına əlavə edildi',
 			'playlists.itemRemoved' => 'Oynatma siyahısından silindi',
 			'playlists.selectPlaylist' => 'Oynatma siyahısı seç',
 			'playlists.searchPlaylists' => 'Oynatma siyahılarında axtar...',
-			'playlists.errorCreating' => 'Oynatma siyahısı yaradıla bilmədi',
 			'playlists.errorDeleting' => 'Oynatma siyahısı silinə bilmədi',
-			'playlists.errorLoading' => 'Oynatma siyahıları yüklənə bilmədi',
-			'playlists.errorAdding' => 'Oynatma siyahısına əlavə edilə bilmədi',
 			'playlists.errorReordering' => 'Element yenidən sıralana bilmədi',
 			'playlists.errorRemoving' => 'Oynatma siyahısından silinə bilmədi',
 			'music.goToAlbum' => 'Alboma keç',
@@ -4564,8 +4309,6 @@ extension on TranslationsAz {
 			'watchTogether.errors.sessionEnded' => 'Təşkilatçı seansı bitirdi',
 			'watchTogether.errors.sessionUnavailable' => 'Bu seansı davam etdirmək olmur. Davam etmək üçün otağa qoşulun və ya otaq yaradın.',
 			'downloads.title' => 'Yükləmələr',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'İdarə et',
 			'downloads.tvShows' => 'TV Şoular',
 			'downloads.movies' => 'Kinolar',
@@ -4651,6 +4394,8 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ni məhdud gözləmə rejiminə salıb. Batareya istifadəsini "Məhdudiyyətsiz" edin.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Yükləmə bildirişləri söndürülüb, ona görə gedişat və idarəetmələr əlçatan olmaya bilər.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Bildirişlər söndürülüb. Android 13 və daha yeni versiyalarda uzun arxa fon yükləmələri üçün onlar tələb olunur.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Data Saver aktivdir və bu, mobil internetdə arxa fon yükləmələrini bloklayır. Wi-Fi ilə yükləmələr işləməlidir.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arxa fonda olarkən yükləmələr dəfələrlə dayandı. Plezy-nin batareya və ya arxa fon istifadəsi tənzimləmələrini yoxlayın.',
 			'downloads.backgroundWarning.openSettings' => 'Tənzimləmələri aç',
@@ -4852,7 +4597,6 @@ extension on TranslationsAz {
 			'metadataEdit.screenTitle' => 'Meta-məlumatlara düzəliş et',
 			'metadataEdit.basicInfo' => 'Əsas məlumatlar',
 			'metadataEdit.artwork' => 'Şəkillər/Posterlər',
-			'metadataEdit.advancedSettings' => 'Təkmilləşdirilmiş tənzimləmələr',
 			'metadataEdit.title' => 'Başlıq',
 			'metadataEdit.sortTitle' => 'Sıralama başlığı',
 			'metadataEdit.originalTitle' => 'Orijinal başlıq',
@@ -4881,38 +4625,6 @@ extension on TranslationsAz {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Şəkil seçimi ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Şəkil seçimi ${index}, seçildi',
 			'metadataEdit.notSet' => 'Təyin edilməyib',
-			'metadataEdit.libraryDefault' => 'Kitabxana defoltu',
-			'metadataEdit.accountDefault' => 'Hesab defoltu',
-			'metadataEdit.seriesDefault' => 'Serial defoltu',
-			'metadataEdit.episodeSorting' => 'Seriya sıralaması',
-			'metadataEdit.oldestFirst' => 'Əvvəlcə ən köhnə',
-			'metadataEdit.newestFirst' => 'Əvvəlcə ən yeni',
-			'metadataEdit.keep' => 'Saxla',
-			'metadataEdit.allEpisodes' => 'Bütün seriyalar',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => 'Ən son ${count} seriya',
-			'metadataEdit.latestEpisode' => 'Ən son seriya',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Son ${count} gündə əlavə olunan seriyalar',
-			'metadataEdit.deleteAfterPlaying' => 'Oynatdıqdan sonra seriyaları sil',
-			'metadataEdit.never' => 'Heç vaxt',
-			'metadataEdit.afterADay' => 'Bir gün sonra',
-			'metadataEdit.afterAWeek' => 'Bir həftə sonra',
-			'metadataEdit.afterAMonth' => 'Bir ay sonra',
-			'metadataEdit.onNextRefresh' => 'Növbəti yenilənmədə',
-			'metadataEdit.seasons' => 'Mövsümlər',
-			'metadataEdit.show' => 'Göstər',
-			'metadataEdit.hide' => 'Gizlət',
-			'metadataEdit.episodeOrdering' => 'Seriya ardıcıllığı',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (Yayımlanma)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (Yayımlanma)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Mütləq)',
-			'metadataEdit.metadataLanguage' => 'Meta-məlumat dili',
-			'metadataEdit.useOriginalTitle' => 'Orijinal başlığı istifadə et',
-			'metadataEdit.preferredAudioLanguage' => 'Üstünlük verilən səs dili',
-			'metadataEdit.preferredSubtitleLanguage' => 'Üstünlük verilən altyazı dili',
-			'metadataEdit.subtitleMode' => 'Avtomatik altyazı seçim rejimi',
-			'metadataEdit.manuallySelected' => 'Əl ilə seçilmiş',
-			'metadataEdit.shownWithForeignAudio' => 'Xarici səs olduqda göstərilən',
-			'metadataEdit.alwaysEnabled' => 'Həmişə aktivdir',
 			'metadataEdit.tags' => 'Teqlər',
 			'metadataEdit.addTag' => 'Teq əlavə et',
 			'metadataEdit.genre' => 'Janr',
@@ -4920,24 +4632,8 @@ extension on TranslationsAz {
 			'metadataEdit.writer' => 'Ssenarist',
 			'metadataEdit.producer' => 'Prodüser',
 			'metadataEdit.country' => 'Ölkə',
-			'metadataEdit.collection' => 'Kolleksiya',
 			'metadataEdit.label' => 'Etiket',
 			'metadataEdit.quickTag' => 'Sürətli etiket...',
-			'matchScreen.match' => 'Uyğunlaşdır...',
-			'matchScreen.fixMatch' => 'Uyğunluğu düzəlt...',
-			'matchScreen.unmatch' => 'Uyğunluğu ləğv et',
-			'matchScreen.unmatchConfirm' => 'Bu uyğunluq təmizlənsin? Yenidən uyğunlaşdırılana qədər Plex onu uyğunlaşdırılmamış sayacaq.',
-			'matchScreen.unmatchSuccess' => 'Element uyğunluğu ləğv edildi',
-			'matchScreen.unmatchFailed' => 'Uyğunluq ləğv edilə bilmədi',
-			'matchScreen.matchApplied' => 'Uyğunluq tətbiq edildi',
-			'matchScreen.matchFailed' => 'Uyğunluq tətbiq edilə bilmədi',
-			'matchScreen.titleHint' => 'Ad',
-			'matchScreen.yearHint' => 'İl',
-			'matchScreen.search' => 'Axtar',
-			'matchScreen.noMatchesFound' => 'Uyğunluq tapılmadı',
-			'serverTasks.title' => 'Server tapşırıqları',
-			'serverTasks.failedToLoad' => 'Tapşırıqlar yüklənə bilmədi',
-			'serverTasks.noTasks' => 'İcra olunan tapşırıq yoxdur',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Qoşuldu',
 			'trakt.connectedAs' => ({required Object username}) => '@${username} olaraq qoşuldu',
@@ -5049,15 +4745,9 @@ extension on TranslationsAz {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Serverə çatmaq olmadı: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Daxil olma uğursuz oldu: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Sürətli Qoşulma uğursuz oldu: ${error}',
-			'addServer.addPlexTitle' => 'Plex ilə daxil ol',
-			'addServer.pinExpired' => 'PIN-in vaxtı bitdi. Lütfən təzədən cəhd edin.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Hesab qeydiyyatı uğursuz oldu: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '${product} server URL-inizi daxil edin',
 			'addServer.addConnectionTitle' => 'Qoşulma əlavə et',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '${name} profilinə əlavə et',
-			'addServer.signInWithPlexCard' => 'Plex ilə daxil ol',
-			'addServer.signInWithPlexCardSubtitle' => 'Bu cihazı səlahiyyətləndirin. Paylaşılan serverlər əlavə olunur.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Plex hesabını səlahiyyətləndirin. Home istifadəçiləri profillərə çevrilir.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '${product}-a qoşul',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Server URL-inizi, istifadəçi adınızı və şifrənizi daxil edin.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '${product} serverinizə daxil olun. ${name} ilə əlaqələndirilir.',
@@ -5078,8 +4768,6 @@ extension on TranslationsAz {
 			'addServer.noReachableServer' => ({required Object product}) => 'Əlçatan ${product} serveri tapılmadı',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Bu URL-lər fərqli ${product} serverlərinə aiddir',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Bu URL ${product} serverinə uyğun gəlmir',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Server dəstəklənməyən URL-ə yönləndirdi',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
 			'addServer.redirectInsecure' => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi',

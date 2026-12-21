@@ -65,7 +65,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$ko errors = _Translations$errors$ko._(_root);
 	@override late final _Translations$libraries$ko libraries = _Translations$libraries$ko._(_root);
 	@override late final _Translations$about$ko about = _Translations$about$ko._(_root);
-	@override late final _Translations$serverSelection$ko serverSelection = _Translations$serverSelection$ko._(_root);
 	@override late final _Translations$hubDetail$ko hubDetail = _Translations$hubDetail$ko._(_root);
 	@override late final _Translations$logs$ko logs = _Translations$logs$ko._(_root);
 	@override late final _Translations$startup$ko startup = _Translations$startup$ko._(_root);
@@ -84,8 +83,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ko performanceOverlay = _Translations$performanceOverlay$ko._(_root);
 	@override late final _Translations$externalPlayer$ko externalPlayer = _Translations$externalPlayer$ko._(_root);
 	@override late final _Translations$metadataEdit$ko metadataEdit = _Translations$metadataEdit$ko._(_root);
-	@override late final _Translations$matchScreen$ko matchScreen = _Translations$matchScreen$ko._(_root);
-	@override late final _Translations$serverTasks$ko serverTasks = _Translations$serverTasks$ko._(_root);
 	@override late final _Translations$trakt$ko trakt = _Translations$trakt$ko._(_root);
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$ko extends Translations$auth$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Plex 계정으로 로그인';
-	@override String get showQRCode => 'QR 코드 표시';
-	@override String get authenticate => '인증';
-	@override String get authenticationTimeout => '인증 시간이 초과되었습니다. 다시 시도해 주세요.';
-	@override String get scanQRToSignIn => '로그인하려면 이 QR 코드를 스캔하세요';
-	@override String get waitingForAuth => '인증 대기 중...\n브라우저에서 로그인하세요.';
-	@override String get useBrowser => '브라우저 사용';
-	@override String get or => '또는';
 	@override String connectToMediaBrowser({required Object product}) => '${product}에 연결';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Quick Connect 사용';
@@ -125,7 +114,6 @@ class _Translations$auth$ko extends Translations$auth$en {
 	@override String get quickConnectCancel => '취소';
 	@override String get quickConnectExpired => 'Quick Connect가 만료되었습니다. 다시 시도하세요.';
 	@override String get localDataRecoveryRequired => 'Plezy에서 로컬 로그인 정보와 대기 중인 재생 데이터를 안전하게 복구하지 못했습니다. 다시 로그인해 주세요.';
-	@override String get pinCheckRejected => 'Plex PIN 확인이 거부되었습니다';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$ko extends Translations$common$en {
 	@override String get delete => '삭제';
 	@override String get edit => '편집';
 	@override String get shuffle => '무작위 재생';
-	@override String get addTo => '추가하기...';
 	@override String get createNew => '새로 만들기';
 	@override String get connect => '연결';
 	@override String get disconnect => '연결 해제';
@@ -268,10 +255,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get episodeAction => '에피소드 동작';
 	@override String get episodePlay => '재생';
 	@override String get episodeDetails => '상세 정보 열기';
-	@override String get useGlobalHubs => '홈 레이아웃 사용';
-	@override String get useGlobalHubsDescription => '통합 홈 허브를 표시합니다. 끄면 라이브러리 추천을 사용합니다.';
-	@override String get showServerNameOnHubs => '허브에 서버 이름 표시';
-	@override String get showServerNameOnHubsDescription => '허브 제목에 항상 서버 이름을 표시합니다.';
 	@override String get groupLibrariesByServer => '서버별로 라이브러리 그룹화';
 	@override String get groupLibrariesByServerDescription => '사이드바 라이브러리를 미디어 서버별로 그룹화합니다.';
 	@override String get alwaysKeepSidebarOpen => '사이드바 항상 열어두기';
@@ -309,8 +292,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get defaultQualityTitle => '기본 화질';
 	@override String get cellularQualityTitle => '셀룰러에서 기본 화질';
 	@override String get cellularQualitySameAsDefault => '기본 화질과 동일';
-	@override String get directPlayCoveredQuality => '작은 동영상을 원본 화질로 재생';
-	@override String get directPlayCoveredQualityDescription => '화질 제한 내의 동영상은 트랜스코딩하지 않고 Direct Play합니다';
 	@override String get musicQualityTitle => '음악 음질';
 	@override String get subtitleStyling => '자막 스타일';
 	@override String get subtitleStylingDescription => '자막 모양을 사용자 지정합니다';
@@ -537,10 +518,8 @@ class _Translations$search$ko extends Translations$search$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '영화, 시리즈, 음악 등을 검색하세요...';
 	@override String get tryDifferentTerm => '다른 검색어를 시도해 보세요';
 	@override String get searchYourMedia => '미디어 검색';
-	@override String get enterTitleActorOrKeyword => '제목, 배우 또는 키워드를 입력하세요';
 }
 
 // Path: hotkeys
@@ -941,13 +920,9 @@ class _Translations$messages$ko extends Translations$messages$en {
 	@override String get noDescriptionAvailable => '설명이 없습니다';
 	@override String get noProfilesAvailable => '사용 가능한 프로필이 없습니다';
 	@override String get contactAdminForProfiles => '프로필을 추가하려면 서버 관리자에게 문의하세요';
-	@override String get unableToDetermineLibrarySection => '이 항목의 라이브러리 섹션을 확인할 수 없습니다';
 	@override String get logsCleared => '로그가 삭제되었습니다';
 	@override String get logsCopied => '로그가 클립보드에 복사되었습니다';
 	@override String get noLogsAvailable => '사용 가능한 로그가 없습니다';
-	@override String libraryScanning({required Object title}) => '"${title}"을(를) 스캔 중입니다...';
-	@override String libraryScanStarted({required Object title}) => '"${title}" 미디어 라이브러리 스캔 시작';
-	@override String libraryScanFailed({required Object error}) => '미디어 라이브러리 스캔 실패: ${error}';
 	@override String metadataRefreshing({required Object title}) => '"${title}" 메타데이터 새로고침 중...';
 	@override String metadataRefreshStarted({required Object title}) => '"${title}" 메타데이터 새로고침 시작됨';
 	@override String metadataRefreshFailed({required Object error}) => '메타데이터 새로고침 실패: ${error}';
@@ -976,8 +951,6 @@ class _Translations$messages$ko extends Translations$messages$en {
 	@override String get noVideoUrl => '사용 가능한 비디오 URL이 없습니다';
 	@override String get playbackNoMediaSources => '서버에서 재생 가능한 미디어 소스를 반환하지 않았습니다';
 	@override String get playbackDataNotPrepared => '재생 데이터가 준비되기 전에 재생이 시작되었습니다';
-	@override String get streamSelectionUnavailable => '이 소스에서는 스트림을 선택할 수 없습니다';
-	@override String get streamSelectionFailed => '선택한 스트림을 적용할 수 없습니다';
 	@override String get trackSelectionNotRemembered => '이 트랙 선택은 현재 재생에만 적용됩니다.';
 	@override String get serverUnavailableForProfile => '활성 프로필에 사용할 수 있는 서버가 없습니다';
 }
@@ -1067,11 +1040,6 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String get active => '활성';
 	@override String get manage => '관리';
 	@override String get delete => '삭제';
-	@override String get signOut => '로그아웃';
-	@override String get signOutPlexTitle => 'Plex에서 로그아웃하시겠습니까?';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName} 및 모든 Plex Home 사용자를 제거할까요? 언제든 다시 로그인할 수 있습니다.';
-	@override String get signedOutPlex => 'Plex에서 로그아웃되었습니다.';
-	@override String get signOutFailed => '로그아웃에 실패했습니다.';
 	@override String get sectionTitle => '프로필';
 	@override String get summarySingle => '관리되는 사용자와 로컬 ID를 혼합하려면 프로필을 추가하세요';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count}개 프로필 · 활성: ${activeName}';
@@ -1082,8 +1050,6 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '${displayName} 및 해당 연결을 제거합니다. 서버는 계속 사용할 수 있습니다.';
 	@override String get profileNameLabel => '프로필 이름';
 	@override String get pinProtectionLabel => 'PIN 보호';
-	@override String get pinManagedByPlex => 'PIN은 Plex에서 관리됩니다. plex.tv에서 편집하세요.';
-	@override String get noPinSetEditOnPlex => '설정된 PIN이 없습니다. 요구하려면 plex.tv에서 Home 사용자를 편집하세요.';
 	@override String get setPin => 'PIN 설정';
 	@override String get setPinTitle => 'PIN 설정';
 	@override String get confirmPinTitle => 'PIN 확인';
@@ -1095,11 +1061,7 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String get deleteProfileButton => '프로필 삭제';
 	@override String get noConnectionsHint => '연결이 없습니다 — 이 프로필을 사용하려면 하나 추가하세요.';
 	@override String get noConnections => '연결 없음';
-	@override String get plexHomeAccount => 'Plex Home 계정';
-	@override String plexAccountChip({required Object account}) => 'Plex 계정: ${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account} 계정의 ${user}';
 	@override String get connectionDefault => '기본값';
-	@override String connectionAs({required Object displayName}) => '${displayName}(으)로';
 	@override String get makeDefault => '기본값으로 설정';
 	@override String get removeConnection => '제거';
 	@override String get profileRenamed => '프로필 이름이 변경되었습니다.';
@@ -1113,16 +1075,12 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String get borrowFailed => '연결을 빌리지 못했습니다.';
 	@override String get incorrectPin => 'PIN이 올바르지 않습니다.';
 	@override String get incorrectPinTryAgain => 'PIN이 올바르지 않습니다. 다시 시도하세요.';
-	@override String get sourceProfileMissingParentAccount => '원본 프로필에 상위 계정이 없습니다.';
-	@override String get failedToLoadHomeUsers => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.';
-	@override String get failedToVerifyPin => 'PIN을 확인하지 못했습니다.';
 	@override String get newProfile => '새 프로필';
 	@override String get profileNameHint => '예: 손님, 어린이, 가족실';
 	@override String get pinProtectionOptional => 'PIN 보호 (선택 사항)';
 	@override String get pinExplain => '프로필 전환에는 4자리 PIN이 필요합니다.';
 	@override String get continueButton => '계속';
 	@override String get pinsDontMatch => 'PIN이 일치하지 않습니다';
-	@override String get tokenIdentityMismatch => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다';
 }
 
 // Path: connections
@@ -1235,9 +1193,6 @@ class _Translations$errors$ko extends Translations$errors$en {
 	@override String get connectionFailed => '미디어 서버에 연결할 수 없습니다';
 	@override String unableToLoad({required Object context}) => '${context}을(를) 불러올 수 없습니다. 다시 시도하세요.';
 	@override String get noClientAvailable => '사용 가능한 클라이언트가 없습니다';
-	@override String get pleaseEnterToken => '토큰을 입력해 주세요';
-	@override String get invalidToken => '토큰이 유효하지 않습니다';
-	@override String failedToVerifyToken({required Object error}) => '토큰을 확인할 수 없습니다: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '${displayName}으로 전환할 수 없습니다';
 	@override String failedToDeleteProfile({required Object displayName}) => '${displayName}을(를) 삭제할 수 없습니다';
 	@override String get failedToRate => '평점을 업데이트하지 못했습니다';
@@ -1259,18 +1214,7 @@ class _Translations$libraries$ko extends Translations$libraries$en {
 	// Translations
 	@override String get title => '미디어 라이브러리';
 	@override String get fallbackTitle => '라이브러리';
-	@override String get scanLibraryFiles => '미디어 라이브러리 파일 스캔';
-	@override String get scanLibrary => '미디어 라이브러리 스캔';
-	@override String get analyze => '분석';
-	@override String get analyzeLibrary => '미디어 라이브러리 분석';
 	@override String get refreshMetadata => '메타데이터 새로 고침';
-	@override String get emptyTrash => '휴지통 비우기';
-	@override String emptyingTrash({required Object title}) => '「${title}」의 휴지통을 비우고 있습니다...';
-	@override String trashEmptied({required Object title}) => '「${title}」의 휴지통을 비웠습니다';
-	@override String failedToEmptyTrash({required Object error}) => '휴지통 비우기 실패: ${error}';
-	@override String analyzing({required Object title}) => '"${title}" 분석 중...';
-	@override String analysisStarted({required Object title}) => '"${title}" 분석 시작됨';
-	@override String failedToAnalyze({required Object error}) => '미디어 라이브러리 분석 실패: ${error}';
 	@override String get noLibrariesFound => '미디어 라이브러리 없음';
 	@override String get allLibrariesHidden => '모든 라이브러리가 숨겨졌습니다';
 	@override String hiddenLibrariesCount({required Object count}) => '숨겨진 라이브러리 (${count})';
@@ -1279,17 +1223,12 @@ class _Translations$libraries$ko extends Translations$libraries$en {
 	@override String get resetFilters => '필터 초기화';
 	@override String get all => '전체';
 	@override String get clearAll => '모두 삭제';
-	@override String scanLibraryConfirm({required Object title}) => '「${title}」을(를) 스캔하시겠습니까?';
-	@override String analyzeLibraryConfirm({required Object title}) => '「${title}」을(를) 분석하시겠습니까?';
 	@override String refreshMetadataConfirm({required Object title}) => '「${title}」의 메타데이터를 새로고침하시겠습니까?';
-	@override String emptyTrashConfirm({required Object title}) => '${title}의 휴지통을 비우시겠습니까?';
 	@override String get manageLibraries => '미디어 라이브러리 관리';
 	@override String get sort => '정렬';
 	@override String get sortBy => '정렬 기준';
 	@override String get filters => '필터';
 	@override String get confirmActionMessage => '이 작업을 실행하시겠습니까?';
-	@override String get showLibrary => '미디어 라이브러리 표시';
-	@override String get hideLibrary => '미디어 라이브러리 숨기기';
 	@override String get libraryOptions => '미디어 라이브러리 옵션';
 	@override String get content => '미디어 라이브러리 콘텐츠';
 	@override String get selectLibrary => '미디어 라이브러리 선택';
@@ -1316,18 +1255,6 @@ class _Translations$about$ko extends Translations$about$en {
 	@override String versionLabel({required Object version}) => '버전 ${version}';
 	@override String get appDescription => 'Flutter로 만든 아름다운 Plex, Jellyfin 및 Emby 클라이언트';
 	@override String get viewLicensesDescription => '타사 라이브러리 라이선스 보기';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$ko extends Translations$serverSelection$en {
-	_Translations$serverSelection$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '${username} (${email})의 서버를 찾을 수 없습니다.';
-	@override String failedToLoadServers({required Object error}) => '서버를 로드할 수 없습니다: ${error}';
-	@override String get noValidServers => '이 계정에서 사용할 수 있는 서버를 찾지 못했습니다';
 }
 
 // Path: hubDetail
@@ -1486,8 +1413,6 @@ class _Translations$liveTv$ko extends Translations$liveTv$en {
 	@override String get noPrograms => '프로그램 데이터가 없습니다';
 	@override String get liveStreamFailed => '라이브 스트림 실패';
 	@override String get unknownProgram => '알 수 없는 프로그램';
-	@override String get unknownHub => '알 수 없음';
-	@override String get unknownError => '알 수 없는 오류';
 	@override String channelNumber({required Object number}) => '채널 ${number}';
 	@override String get unknownChannel => '알 수 없는 채널';
 	@override String get live => '실시간';
@@ -1506,7 +1431,6 @@ class _Translations$liveTv$ko extends Translations$liveTv$en {
 	@override String get daytime => '낮';
 	@override String get evening => '저녁';
 	@override String get lateNight => '심야 방송';
-	@override String get whatsOn => '지금 방송 중';
 	@override String get watchChannel => '채널 시청';
 	@override String get favorites => '즐겨찾기';
 	@override String get reorderFavorites => '즐겨찾기 순서 변경';
@@ -1580,16 +1504,6 @@ class _Translations$collections$ko extends Translations$collections$en {
 	@override String get deleteFailed => '컬렉션 삭제 실패';
 	@override String deleteFailedWithError({required Object error}) => '컬렉션 삭제 실패: ${error}';
 	@override String get selectCollection => '컬렉션 선택';
-	@override String get collectionName => '컬렉션 이름';
-	@override String get enterCollectionName => '컬렉션 이름 입력';
-	@override String get addedToCollection => '컬렉션에 추가됨';
-	@override String get errorAddingToCollection => '컬렉션에 추가 실패';
-	@override String get created => '컬렉션 생성됨';
-	@override String get removeFromCollection => '컬렉션에서 제거';
-	@override String removeFromCollectionConfirm({required Object title}) => '${title}을(를) 이 컬렉션에서 제거하시겠습니까?';
-	@override String get removedFromCollection => '컬렉션에서 제거됨';
-	@override String get removeFromCollectionFailed => '컬렉션에서 제거 실패';
-	@override String removeFromCollectionError({required Object error}) => '컬렉션에서 제거 중 오류 발생: ${error}';
 	@override String get searchCollections => '컬렉션 검색...';
 }
 
@@ -1603,9 +1517,6 @@ class _Translations$playlists$ko extends Translations$playlists$en {
 	@override String get title => '플레이리스트';
 	@override String get playlist => '재생 목록';
 	@override String get noPlaylists => '재생 목록을 찾을 수 없습니다';
-	@override String get create => '재생 목록 생성';
-	@override String get playlistName => '재생 목록 이름';
-	@override String get enterPlaylistName => '재생 목록 이름 입력';
 	@override String get delete => '재생 목록 삭제';
 	@override String get removeItem => '재생 목록에서 항목 제거';
 	@override String get smartPlaylist => '스마트 재생 목록';
@@ -1614,16 +1525,11 @@ class _Translations$playlists$ko extends Translations$playlists$en {
 	@override String get emptyPlaylist => '이 재생 목록은 비어 있습니다';
 	@override String get deleteConfirm => '재생 목록을 삭제하시겠습니까?';
 	@override String deleteMessage({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?';
-	@override String get created => '재생 목록이 생성되었습니다';
 	@override String get deleted => '재생 목록이 삭제되었습니다';
-	@override String get itemAdded => '재생 목록에 추가되었습니다';
 	@override String get itemRemoved => '재생 목록에서 제거됨';
 	@override String get selectPlaylist => '재생 목록 선택';
 	@override String get searchPlaylists => '재생 목록 검색...';
-	@override String get errorCreating => '재생 목록 생성 실패';
 	@override String get errorDeleting => '재생 목록 삭제 실패';
-	@override String get errorLoading => '재생 목록 로드 실패';
-	@override String get errorAdding => '재생 목록에 추가 실패';
 	@override String get errorReordering => '재생 목록 항목 재정렬 실패';
 	@override String get errorRemoving => '재생 목록에서 제거 실패';
 }
@@ -2015,7 +1921,6 @@ class _Translations$metadataEdit$ko extends Translations$metadataEdit$en {
 	@override String get screenTitle => '메타데이터 편집';
 	@override String get basicInfo => '기본 정보';
 	@override String get artwork => '아트워크';
-	@override String get advancedSettings => '고급 설정';
 	@override String get title => '제목';
 	@override String get sortTitle => '정렬 제목';
 	@override String get originalTitle => '원제';
@@ -2044,38 +1949,6 @@ class _Translations$metadataEdit$ko extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => '아트워크 옵션 ${index}';
 	@override String selectedArtworkOption({required Object index}) => '아트워크 옵션 ${index}, 선택됨';
 	@override String get notSet => '설정되지 않음';
-	@override String get libraryDefault => '라이브러리 기본값';
-	@override String get accountDefault => '계정 기본값';
-	@override String get seriesDefault => '시리즈 기본값';
-	@override String get episodeSorting => '에피소드 정렬';
-	@override String get oldestFirst => '오래된 순';
-	@override String get newestFirst => '최신 순';
-	@override String get keep => '유지';
-	@override String get allEpisodes => '모든 에피소드';
-	@override String latestEpisodes({required Object count}) => '최신 에피소드 ${count}개';
-	@override String get latestEpisode => '최신 에피소드';
-	@override String episodesAddedPastDays({required Object count}) => '최근 ${count}일 내 추가된 에피소드';
-	@override String get deleteAfterPlaying => '재생 후 에피소드 삭제';
-	@override String get never => '안 함';
-	@override String get afterADay => '하루 후';
-	@override String get afterAWeek => '일주일 후';
-	@override String get afterAMonth => '한 달 후';
-	@override String get onNextRefresh => '다음 새로고침 시';
-	@override String get seasons => '시즌';
-	@override String get show => '표시';
-	@override String get hide => '숨기기';
-	@override String get episodeOrdering => '에피소드 순서';
-	@override String get tmdbAiring => 'The Movie Database (방영순)';
-	@override String get tvdbAiring => 'TheTVDB (방영순)';
-	@override String get tvdbAbsolute => 'TheTVDB (절대순)';
-	@override String get metadataLanguage => '메타데이터 언어';
-	@override String get useOriginalTitle => '원제 사용';
-	@override String get preferredAudioLanguage => '선호 오디오 언어';
-	@override String get preferredSubtitleLanguage => '선호 자막 언어';
-	@override String get subtitleMode => '자막 자동 선택 모드';
-	@override String get manuallySelected => '수동 선택';
-	@override String get shownWithForeignAudio => '외국어 오디오 시 표시';
-	@override String get alwaysEnabled => '항상 활성화';
 	@override String get tags => '태그';
 	@override String get addTag => '태그 추가';
 	@override String get genre => '장르';
@@ -2083,42 +1956,8 @@ class _Translations$metadataEdit$ko extends Translations$metadataEdit$en {
 	@override String get writer => '작가';
 	@override String get producer => '프로듀서';
 	@override String get country => '국가';
-	@override String get collection => '컬렉션';
 	@override String get label => '라벨';
 	@override String get quickTag => '빠른 태그…';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$ko extends Translations$matchScreen$en {
-	_Translations$matchScreen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => '일치...';
-	@override String get fixMatch => '일치 수정...';
-	@override String get unmatch => '일치 해제';
-	@override String get unmatchConfirm => '이 매칭을 지울까요? 다시 매칭될 때까지 Plex에서는 미매칭으로 처리됩니다.';
-	@override String get unmatchSuccess => '일치 해제됨';
-	@override String get unmatchFailed => '일치 해제에 실패했습니다';
-	@override String get matchApplied => '일치 적용됨';
-	@override String get matchFailed => '일치 적용에 실패했습니다';
-	@override String get titleHint => '제목';
-	@override String get yearHint => '연도';
-	@override String get search => '검색';
-	@override String get noMatchesFound => '일치하는 항목이 없습니다';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$ko extends Translations$serverTasks$en {
-	_Translations$serverTasks$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '서버 작업';
-	@override String get failedToLoad => '작업을 불러올 수 없습니다';
-	@override String get noTasks => '실행 중인 작업 없음';
 }
 
 // Path: trakt
@@ -2243,15 +2082,9 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => '서버에 연결할 수 없습니다: ${error}';
 	@override String signInFailed({required Object error}) => '로그인 실패: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect 실패: ${error}';
-	@override String get addPlexTitle => 'Plex로 로그인';
-	@override String get pinExpired => '로그인 전에 PIN이 만료되었습니다. 다시 시도하세요.';
-	@override String failedToRegisterAccount({required Object error}) => '계정 등록 실패: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '${product} 서버 URL을 입력하세요';
 	@override String get addConnectionTitle => '연결 추가';
 	@override String addConnectionTitleScoped({required Object name}) => '${name}에 추가';
-	@override String get signInWithPlexCard => 'Plex로 로그인';
-	@override String get signInWithPlexCardSubtitle => '이 기기를 승인합니다. 공유 서버가 추가됩니다.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Plex 계정을 승인합니다. Home 사용자는 프로필이 됩니다.';
 	@override String connectToMediaBrowserCard({required Object product}) => '${product}에 연결';
 	@override String get connectToMediaBrowserCardSubtitle => '서버 URL, 사용자 이름, 비밀번호를 입력하세요.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '${product} 서버에 로그인하세요. ${name}에 연결됩니다.';
@@ -2514,7 +2347,6 @@ class _Translations$libraries$sortLabels$ko extends Translations$libraries$sortL
 	@override String get rating => '평점';
 	@override String get communityRating => '커뮤니티 평점';
 	@override String get criticRating => '평론가 평점';
-	@override String get userRating => '사용자 평점';
 	@override String get datePlayed => '재생일';
 	@override String get playCount => '재생 횟수';
 	@override String get productionYear => '제작 연도';
@@ -2525,8 +2357,6 @@ class _Translations$libraries$sortLabels$ko extends Translations$libraries$sortL
 	@override String get airTime => '방영 시간';
 	@override String get studio => '스튜디오';
 	@override String get random => '무작위';
-	@override String get dateShared => '공유된 날짜';
-	@override String get latestEpisodeAirDate => '최신 에피소드 방영일';
 	@override String get lastEpisodeDateAdded => '최신 에피소드 추가일';
 	@override String get dateDownloaded => '다운로드된 날짜';
 	@override String get size => '크기';
@@ -3014,14 +2844,6 @@ extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Plex 계정으로 로그인',
-			'auth.showQRCode' => 'QR 코드 표시',
-			'auth.authenticate' => '인증',
-			'auth.authenticationTimeout' => '인증 시간이 초과되었습니다. 다시 시도해 주세요.',
-			'auth.scanQRToSignIn' => '로그인하려면 이 QR 코드를 스캔하세요',
-			'auth.waitingForAuth' => '인증 대기 중...\n브라우저에서 로그인하세요.',
-			'auth.useBrowser' => '브라우저 사용',
-			'auth.or' => '또는',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}에 연결',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect 사용',
@@ -3030,7 +2852,6 @@ extension on TranslationsKo {
 			'auth.quickConnectCancel' => '취소',
 			'auth.quickConnectExpired' => 'Quick Connect가 만료되었습니다. 다시 시도하세요.',
 			'auth.localDataRecoveryRequired' => 'Plezy에서 로컬 로그인 정보와 대기 중인 재생 데이터를 안전하게 복구하지 못했습니다. 다시 로그인해 주세요.',
-			'auth.pinCheckRejected' => 'Plex PIN 확인이 거부되었습니다',
 			'common.cancel' => '취소',
 			'common.save' => '저장',
 			'common.close' => '닫기',
@@ -3048,7 +2869,6 @@ extension on TranslationsKo {
 			'common.delete' => '삭제',
 			'common.edit' => '편집',
 			'common.shuffle' => '무작위 재생',
-			'common.addTo' => '추가하기...',
 			'common.createNew' => '새로 만들기',
 			'common.connect' => '연결',
 			'common.disconnect' => '연결 해제',
@@ -3158,10 +2978,6 @@ extension on TranslationsKo {
 			'settings.episodeAction' => '에피소드 동작',
 			'settings.episodePlay' => '재생',
 			'settings.episodeDetails' => '상세 정보 열기',
-			'settings.useGlobalHubs' => '홈 레이아웃 사용',
-			'settings.useGlobalHubsDescription' => '통합 홈 허브를 표시합니다. 끄면 라이브러리 추천을 사용합니다.',
-			'settings.showServerNameOnHubs' => '허브에 서버 이름 표시',
-			'settings.showServerNameOnHubsDescription' => '허브 제목에 항상 서버 이름을 표시합니다.',
 			'settings.groupLibrariesByServer' => '서버별로 라이브러리 그룹화',
 			'settings.groupLibrariesByServerDescription' => '사이드바 라이브러리를 미디어 서버별로 그룹화합니다.',
 			'settings.alwaysKeepSidebarOpen' => '사이드바 항상 열어두기',
@@ -3199,8 +3015,6 @@ extension on TranslationsKo {
 			'settings.defaultQualityTitle' => '기본 화질',
 			'settings.cellularQualityTitle' => '셀룰러에서 기본 화질',
 			'settings.cellularQualitySameAsDefault' => '기본 화질과 동일',
-			'settings.directPlayCoveredQuality' => '작은 동영상을 원본 화질로 재생',
-			'settings.directPlayCoveredQualityDescription' => '화질 제한 내의 동영상은 트랜스코딩하지 않고 Direct Play합니다',
 			'settings.musicQualityTitle' => '음악 음질',
 			'settings.subtitleStyling' => '자막 스타일',
 			'settings.subtitleStylingDescription' => '자막 모양을 사용자 지정합니다',
@@ -3418,10 +3232,8 @@ extension on TranslationsKo {
 			'settings.playerScopeLibrary' => '라이브러리별',
 			'settings.playerScopeTitle' => '시리즈 또는 영화별',
 			'settings.exportDialogTitle' => 'Plezy 설정 내보내기',
-			'search.hint' => '영화, 시리즈, 음악 등을 검색하세요...',
 			'search.tryDifferentTerm' => '다른 검색어를 시도해 보세요',
 			'search.searchYourMedia' => '미디어 검색',
-			'search.enterTitleActorOrKeyword' => '제목, 배우 또는 키워드를 입력하세요',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}에 대한 단축키 설정',
 			'hotkeys.clearShortcut' => '단축키 삭제',
 			'hotkeys.noShortcutSet' => '설정된 단축키 없음',
@@ -3525,8 +3337,6 @@ extension on TranslationsKo {
 			'fileInfo.externalDelivery' => '별도 제공 가능',
 			'fileInfo.sidecarPath' => '사이드카 경로',
 			'fileInfo.sourceStream' => '복사 출처',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => '임시',
 			'fileInfo.timeBase' => '시간 기준',
 			'fileInfo.overallBitrate' => '전체 비트레이트',
@@ -3545,6 +3355,8 @@ extension on TranslationsKo {
 			'fileInfo.optimizedForStreaming' => '스트리밍 최적화',
 			'fileInfo.has64bitOffsets' => '64비트 오프셋',
 			'fileInfo.protocol' => '프로토콜',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => '미디어 유형',
 			'fileInfo.sourceKind' => '소스 종류',
 			'fileInfo.optimizedVersion' => '최적화 버전',
@@ -3766,13 +3578,9 @@ extension on TranslationsKo {
 			'messages.noDescriptionAvailable' => '설명이 없습니다',
 			'messages.noProfilesAvailable' => '사용 가능한 프로필이 없습니다',
 			'messages.contactAdminForProfiles' => '프로필을 추가하려면 서버 관리자에게 문의하세요',
-			'messages.unableToDetermineLibrarySection' => '이 항목의 라이브러리 섹션을 확인할 수 없습니다',
 			'messages.logsCleared' => '로그가 삭제되었습니다',
 			'messages.logsCopied' => '로그가 클립보드에 복사되었습니다',
 			'messages.noLogsAvailable' => '사용 가능한 로그가 없습니다',
-			'messages.libraryScanning' => ({required Object title}) => '"${title}"을(를) 스캔 중입니다...',
-			'messages.libraryScanStarted' => ({required Object title}) => '"${title}" 미디어 라이브러리 스캔 시작',
-			'messages.libraryScanFailed' => ({required Object error}) => '미디어 라이브러리 스캔 실패: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '"${title}" 메타데이터 새로고침 중...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '"${title}" 메타데이터 새로고침 시작됨',
 			'messages.metadataRefreshFailed' => ({required Object error}) => '메타데이터 새로고침 실패: ${error}',
@@ -3801,8 +3609,6 @@ extension on TranslationsKo {
 			'messages.noVideoUrl' => '사용 가능한 비디오 URL이 없습니다',
 			'messages.playbackNoMediaSources' => '서버에서 재생 가능한 미디어 소스를 반환하지 않았습니다',
 			'messages.playbackDataNotPrepared' => '재생 데이터가 준비되기 전에 재생이 시작되었습니다',
-			'messages.streamSelectionUnavailable' => '이 소스에서는 스트림을 선택할 수 없습니다',
-			'messages.streamSelectionFailed' => '선택한 스트림을 적용할 수 없습니다',
 			'messages.trackSelectionNotRemembered' => '이 트랙 선택은 현재 재생에만 적용됩니다.',
 			'messages.serverUnavailableForProfile' => '활성 프로필에 사용할 수 있는 서버가 없습니다',
 			'subtitlingStyling.text' => '텍스트',
@@ -3856,11 +3662,6 @@ extension on TranslationsKo {
 			'profiles.active' => '활성',
 			'profiles.manage' => '관리',
 			'profiles.delete' => '삭제',
-			'profiles.signOut' => '로그아웃',
-			'profiles.signOutPlexTitle' => 'Plex에서 로그아웃하시겠습니까?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName} 및 모든 Plex Home 사용자를 제거할까요? 언제든 다시 로그인할 수 있습니다.',
-			'profiles.signedOutPlex' => 'Plex에서 로그아웃되었습니다.',
-			'profiles.signOutFailed' => '로그아웃에 실패했습니다.',
 			'profiles.sectionTitle' => '프로필',
 			'profiles.summarySingle' => '관리되는 사용자와 로컬 ID를 혼합하려면 프로필을 추가하세요',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count}개 프로필 · 활성: ${activeName}',
@@ -3871,8 +3672,6 @@ extension on TranslationsKo {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '${displayName} 및 해당 연결을 제거합니다. 서버는 계속 사용할 수 있습니다.',
 			'profiles.profileNameLabel' => '프로필 이름',
 			'profiles.pinProtectionLabel' => 'PIN 보호',
-			'profiles.pinManagedByPlex' => 'PIN은 Plex에서 관리됩니다. plex.tv에서 편집하세요.',
-			'profiles.noPinSetEditOnPlex' => '설정된 PIN이 없습니다. 요구하려면 plex.tv에서 Home 사용자를 편집하세요.',
 			'profiles.setPin' => 'PIN 설정',
 			'profiles.setPinTitle' => 'PIN 설정',
 			'profiles.confirmPinTitle' => 'PIN 확인',
@@ -3884,11 +3683,7 @@ extension on TranslationsKo {
 			'profiles.deleteProfileButton' => '프로필 삭제',
 			'profiles.noConnectionsHint' => '연결이 없습니다 — 이 프로필을 사용하려면 하나 추가하세요.',
 			'profiles.noConnections' => '연결 없음',
-			'profiles.plexHomeAccount' => 'Plex Home 계정',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 계정: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
 			'profiles.connectionDefault' => '기본값',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			'profiles.makeDefault' => '기본값으로 설정',
 			'profiles.removeConnection' => '제거',
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
@@ -3902,16 +3697,12 @@ extension on TranslationsKo {
 			'profiles.borrowFailed' => '연결을 빌리지 못했습니다.',
 			'profiles.incorrectPin' => 'PIN이 올바르지 않습니다.',
 			'profiles.incorrectPinTryAgain' => 'PIN이 올바르지 않습니다. 다시 시도하세요.',
-			'profiles.sourceProfileMissingParentAccount' => '원본 프로필에 상위 계정이 없습니다.',
-			'profiles.failedToLoadHomeUsers' => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.',
-			'profiles.failedToVerifyPin' => 'PIN을 확인하지 못했습니다.',
 			'profiles.newProfile' => '새 프로필',
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
 			'profiles.pinProtectionOptional' => 'PIN 보호 (선택 사항)',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
-			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -4009,9 +3800,6 @@ extension on TranslationsKo {
 			'errors.connectionFailed' => '미디어 서버에 연결할 수 없습니다',
 			'errors.unableToLoad' => ({required Object context}) => '${context}을(를) 불러올 수 없습니다. 다시 시도하세요.',
 			'errors.noClientAvailable' => '사용 가능한 클라이언트가 없습니다',
-			'errors.pleaseEnterToken' => '토큰을 입력해 주세요',
-			'errors.invalidToken' => '토큰이 유효하지 않습니다',
-			'errors.failedToVerifyToken' => ({required Object error}) => '토큰을 확인할 수 없습니다: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '${displayName}으로 전환할 수 없습니다',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}을(를) 삭제할 수 없습니다',
 			'errors.failedToRate' => '평점을 업데이트하지 못했습니다',
@@ -4024,39 +3812,21 @@ extension on TranslationsKo {
 			'errors.reasonUnexpected' => '예기치 않은 오류가 발생했습니다',
 			'libraries.title' => '미디어 라이브러리',
 			'libraries.fallbackTitle' => '라이브러리',
-			'libraries.scanLibraryFiles' => '미디어 라이브러리 파일 스캔',
-			'libraries.scanLibrary' => '미디어 라이브러리 스캔',
-			'libraries.analyze' => '분석',
-			'libraries.analyzeLibrary' => '미디어 라이브러리 분석',
 			'libraries.refreshMetadata' => '메타데이터 새로 고침',
-			'libraries.emptyTrash' => '휴지통 비우기',
-			'libraries.emptyingTrash' => ({required Object title}) => '「${title}」의 휴지통을 비우고 있습니다...',
-			'libraries.trashEmptied' => ({required Object title}) => '「${title}」의 휴지통을 비웠습니다',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => '휴지통 비우기 실패: ${error}',
-			'libraries.analyzing' => ({required Object title}) => '"${title}" 분석 중...',
-			'libraries.analysisStarted' => ({required Object title}) => '"${title}" 분석 시작됨',
-			'libraries.failedToAnalyze' => ({required Object error}) => '미디어 라이브러리 분석 실패: ${error}',
 			'libraries.noLibrariesFound' => '미디어 라이브러리 없음',
 			'libraries.allLibrariesHidden' => '모든 라이브러리가 숨겨졌습니다',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '숨겨진 라이브러리 (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => '이 미디어 라이브러리는 비어 있습니다',
 			'libraries.noItemsMatchFilters' => '활성화된 필터와 일치하는 항목이 없습니다',
 			'libraries.resetFilters' => '필터 초기화',
 			'libraries.all' => '전체',
 			'libraries.clearAll' => '모두 삭제',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '「${title}」을(를) 스캔하시겠습니까?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '「${title}」을(를) 분석하시겠습니까?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '「${title}」의 메타데이터를 새로고침하시겠습니까?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '${title}의 휴지통을 비우시겠습니까?',
 			'libraries.manageLibraries' => '미디어 라이브러리 관리',
 			'libraries.sort' => '정렬',
 			'libraries.sortBy' => '정렬 기준',
 			'libraries.filters' => '필터',
 			'libraries.confirmActionMessage' => '이 작업을 실행하시겠습니까?',
-			'libraries.showLibrary' => '미디어 라이브러리 표시',
-			'libraries.hideLibrary' => '미디어 라이브러리 숨기기',
 			'libraries.libraryOptions' => '미디어 라이브러리 옵션',
 			'libraries.content' => '미디어 라이브러리 콘텐츠',
 			'libraries.selectLibrary' => '미디어 라이브러리 선택',
@@ -4092,7 +3862,6 @@ extension on TranslationsKo {
 			'libraries.sortLabels.rating' => '평점',
 			'libraries.sortLabels.communityRating' => '커뮤니티 평점',
 			'libraries.sortLabels.criticRating' => '평론가 평점',
-			'libraries.sortLabels.userRating' => '사용자 평점',
 			'libraries.sortLabels.datePlayed' => '재생일',
 			'libraries.sortLabels.playCount' => '재생 횟수',
 			'libraries.sortLabels.productionYear' => '제작 연도',
@@ -4100,11 +3869,11 @@ extension on TranslationsKo {
 			'libraries.sortLabels.officialRating' => '공식 등급',
 			'libraries.sortLabels.premiereDate' => '최초 공개일',
 			'libraries.sortLabels.startDate' => '시작일',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => '방영 시간',
 			'libraries.sortLabels.studio' => '스튜디오',
 			'libraries.sortLabels.random' => '무작위',
-			'libraries.sortLabels.dateShared' => '공유된 날짜',
-			'libraries.sortLabels.latestEpisodeAirDate' => '최신 에피소드 방영일',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '최신 에피소드 추가일',
 			'libraries.sortLabels.dateDownloaded' => '다운로드된 날짜',
 			'libraries.sortLabels.size' => '크기',
@@ -4114,9 +3883,6 @@ extension on TranslationsKo {
 			'about.versionLabel' => ({required Object version}) => '버전 ${version}',
 			'about.appDescription' => 'Flutter로 만든 아름다운 Plex, Jellyfin 및 Emby 클라이언트',
 			'about.viewLicensesDescription' => '타사 라이브러리 라이선스 보기',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '${username} (${email})의 서버를 찾을 수 없습니다.',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => '서버를 로드할 수 없습니다: ${error}',
-			'serverSelection.noValidServers' => '이 계정에서 사용할 수 있는 서버를 찾지 못했습니다',
 			'hubDetail.title' => '제목',
 			'hubDetail.releaseYear' => '출시 연도',
 			'hubDetail.dateAdded' => '추가 날짜',
@@ -4315,8 +4081,6 @@ extension on TranslationsKo {
 			'liveTv.noPrograms' => '프로그램 데이터가 없습니다',
 			'liveTv.liveStreamFailed' => '라이브 스트림 실패',
 			'liveTv.unknownProgram' => '알 수 없는 프로그램',
-			'liveTv.unknownHub' => '알 수 없음',
-			'liveTv.unknownError' => '알 수 없는 오류',
 			'liveTv.channelNumber' => ({required Object number}) => '채널 ${number}',
 			'liveTv.unknownChannel' => '알 수 없는 채널',
 			'liveTv.live' => '실시간',
@@ -4335,7 +4099,6 @@ extension on TranslationsKo {
 			'liveTv.daytime' => '낮',
 			'liveTv.evening' => '저녁',
 			'liveTv.lateNight' => '심야 방송',
-			'liveTv.whatsOn' => '지금 방송 중',
 			'liveTv.watchChannel' => '채널 시청',
 			'liveTv.favorites' => '즐겨찾기',
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
@@ -4407,23 +4170,10 @@ extension on TranslationsKo {
 			'collections.deleteFailed' => '컬렉션 삭제 실패',
 			'collections.deleteFailedWithError' => ({required Object error}) => '컬렉션 삭제 실패: ${error}',
 			'collections.selectCollection' => '컬렉션 선택',
-			'collections.collectionName' => '컬렉션 이름',
-			'collections.enterCollectionName' => '컬렉션 이름 입력',
-			'collections.addedToCollection' => '컬렉션에 추가됨',
-			'collections.errorAddingToCollection' => '컬렉션에 추가 실패',
-			'collections.created' => '컬렉션 생성됨',
-			'collections.removeFromCollection' => '컬렉션에서 제거',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '${title}을(를) 이 컬렉션에서 제거하시겠습니까?',
-			'collections.removedFromCollection' => '컬렉션에서 제거됨',
-			'collections.removeFromCollectionFailed' => '컬렉션에서 제거 실패',
-			'collections.removeFromCollectionError' => ({required Object error}) => '컬렉션에서 제거 중 오류 발생: ${error}',
 			'collections.searchCollections' => '컬렉션 검색...',
 			'playlists.title' => '플레이리스트',
 			'playlists.playlist' => '재생 목록',
 			'playlists.noPlaylists' => '재생 목록을 찾을 수 없습니다',
-			'playlists.create' => '재생 목록 생성',
-			'playlists.playlistName' => '재생 목록 이름',
-			'playlists.enterPlaylistName' => '재생 목록 이름 입력',
 			'playlists.delete' => '재생 목록 삭제',
 			'playlists.removeItem' => '재생 목록에서 항목 제거',
 			'playlists.smartPlaylist' => '스마트 재생 목록',
@@ -4432,16 +4182,11 @@ extension on TranslationsKo {
 			'playlists.emptyPlaylist' => '이 재생 목록은 비어 있습니다',
 			'playlists.deleteConfirm' => '재생 목록을 삭제하시겠습니까?',
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?',
-			'playlists.created' => '재생 목록이 생성되었습니다',
 			'playlists.deleted' => '재생 목록이 삭제되었습니다',
-			'playlists.itemAdded' => '재생 목록에 추가되었습니다',
 			'playlists.itemRemoved' => '재생 목록에서 제거됨',
 			'playlists.selectPlaylist' => '재생 목록 선택',
 			'playlists.searchPlaylists' => '재생 목록 검색...',
-			'playlists.errorCreating' => '재생 목록 생성 실패',
 			'playlists.errorDeleting' => '재생 목록 삭제 실패',
-			'playlists.errorLoading' => '재생 목록 로드 실패',
-			'playlists.errorAdding' => '재생 목록에 추가 실패',
 			'playlists.errorReordering' => '재생 목록 항목 재정렬 실패',
 			'playlists.errorRemoving' => '재생 목록에서 제거 실패',
 			'music.goToAlbum' => '앨범으로 이동',
@@ -4553,8 +4298,6 @@ extension on TranslationsKo {
 			'watchTogether.errors.sessionEnded' => '호스트가 세션을 종료했습니다',
 			'watchTogether.errors.sessionUnavailable' => '이 세션을 재개할 수 없습니다. 방에 참여하거나 만들어 계속하세요.',
 			'downloads.title' => '다운로드',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => '관리',
 			'downloads.tvShows' => 'TV 프로그램',
 			'downloads.movies' => '영화',
@@ -4640,6 +4383,8 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android가 Plezy를 제한된 대기 상태로 전환했습니다. 배터리 사용량을 "제한 없음"으로 설정하세요.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => '다운로드 알림이 꺼져 있어 진행 상황과 제어 기능을 사용하지 못할 수 있습니다.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '알림이 꺼져 있습니다. Android 13 이상에서는 장시간 백그라운드 다운로드에 알림이 필요합니다.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '데이터 절약 모드가 켜져 있어 모바일 데이터로 백그라운드 다운로드를 할 수 없습니다. Wi-Fi에서는 계속 다운로드할 수 있습니다.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy가 백그라운드에 있을 때 다운로드가 반복해서 중지되었습니다. Plezy의 배터리 또는 백그라운드 사용 설정을 확인하세요.',
 			'downloads.backgroundWarning.openSettings' => '설정 열기',
@@ -4841,7 +4586,6 @@ extension on TranslationsKo {
 			'metadataEdit.screenTitle' => '메타데이터 편집',
 			'metadataEdit.basicInfo' => '기본 정보',
 			'metadataEdit.artwork' => '아트워크',
-			'metadataEdit.advancedSettings' => '고급 설정',
 			'metadataEdit.title' => '제목',
 			'metadataEdit.sortTitle' => '정렬 제목',
 			'metadataEdit.originalTitle' => '원제',
@@ -4870,38 +4614,6 @@ extension on TranslationsKo {
 			'metadataEdit.artworkOption' => ({required Object index}) => '아트워크 옵션 ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => '아트워크 옵션 ${index}, 선택됨',
 			'metadataEdit.notSet' => '설정되지 않음',
-			'metadataEdit.libraryDefault' => '라이브러리 기본값',
-			'metadataEdit.accountDefault' => '계정 기본값',
-			'metadataEdit.seriesDefault' => '시리즈 기본값',
-			'metadataEdit.episodeSorting' => '에피소드 정렬',
-			'metadataEdit.oldestFirst' => '오래된 순',
-			'metadataEdit.newestFirst' => '최신 순',
-			'metadataEdit.keep' => '유지',
-			'metadataEdit.allEpisodes' => '모든 에피소드',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '최신 에피소드 ${count}개',
-			'metadataEdit.latestEpisode' => '최신 에피소드',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => '최근 ${count}일 내 추가된 에피소드',
-			'metadataEdit.deleteAfterPlaying' => '재생 후 에피소드 삭제',
-			'metadataEdit.never' => '안 함',
-			'metadataEdit.afterADay' => '하루 후',
-			'metadataEdit.afterAWeek' => '일주일 후',
-			'metadataEdit.afterAMonth' => '한 달 후',
-			'metadataEdit.onNextRefresh' => '다음 새로고침 시',
-			'metadataEdit.seasons' => '시즌',
-			'metadataEdit.show' => '표시',
-			'metadataEdit.hide' => '숨기기',
-			'metadataEdit.episodeOrdering' => '에피소드 순서',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (방영순)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (방영순)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (절대순)',
-			'metadataEdit.metadataLanguage' => '메타데이터 언어',
-			'metadataEdit.useOriginalTitle' => '원제 사용',
-			'metadataEdit.preferredAudioLanguage' => '선호 오디오 언어',
-			'metadataEdit.preferredSubtitleLanguage' => '선호 자막 언어',
-			'metadataEdit.subtitleMode' => '자막 자동 선택 모드',
-			'metadataEdit.manuallySelected' => '수동 선택',
-			'metadataEdit.shownWithForeignAudio' => '외국어 오디오 시 표시',
-			'metadataEdit.alwaysEnabled' => '항상 활성화',
 			'metadataEdit.tags' => '태그',
 			'metadataEdit.addTag' => '태그 추가',
 			'metadataEdit.genre' => '장르',
@@ -4909,24 +4621,8 @@ extension on TranslationsKo {
 			'metadataEdit.writer' => '작가',
 			'metadataEdit.producer' => '프로듀서',
 			'metadataEdit.country' => '국가',
-			'metadataEdit.collection' => '컬렉션',
 			'metadataEdit.label' => '라벨',
 			'metadataEdit.quickTag' => '빠른 태그…',
-			'matchScreen.match' => '일치...',
-			'matchScreen.fixMatch' => '일치 수정...',
-			'matchScreen.unmatch' => '일치 해제',
-			'matchScreen.unmatchConfirm' => '이 매칭을 지울까요? 다시 매칭될 때까지 Plex에서는 미매칭으로 처리됩니다.',
-			'matchScreen.unmatchSuccess' => '일치 해제됨',
-			'matchScreen.unmatchFailed' => '일치 해제에 실패했습니다',
-			'matchScreen.matchApplied' => '일치 적용됨',
-			'matchScreen.matchFailed' => '일치 적용에 실패했습니다',
-			'matchScreen.titleHint' => '제목',
-			'matchScreen.yearHint' => '연도',
-			'matchScreen.search' => '검색',
-			'matchScreen.noMatchesFound' => '일치하는 항목이 없습니다',
-			'serverTasks.title' => '서버 작업',
-			'serverTasks.failedToLoad' => '작업을 불러올 수 없습니다',
-			'serverTasks.noTasks' => '실행 중인 작업 없음',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => '연결됨',
 			'trakt.connectedAs' => ({required Object username}) => '@${username}(으)로 연결됨',
@@ -5038,15 +4734,9 @@ extension on TranslationsKo {
 			'addServer.couldNotReachServer' => ({required Object error}) => '서버에 연결할 수 없습니다: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => '로그인 실패: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect 실패: ${error}',
-			'addServer.addPlexTitle' => 'Plex로 로그인',
-			'addServer.pinExpired' => '로그인 전에 PIN이 만료되었습니다. 다시 시도하세요.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => '계정 등록 실패: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '${product} 서버 URL을 입력하세요',
 			'addServer.addConnectionTitle' => '연결 추가',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '${name}에 추가',
-			'addServer.signInWithPlexCard' => 'Plex로 로그인',
-			'addServer.signInWithPlexCardSubtitle' => '이 기기를 승인합니다. 공유 서버가 추가됩니다.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Plex 계정을 승인합니다. Home 사용자는 프로필이 됩니다.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '${product}에 연결',
 			'addServer.connectToMediaBrowserCardSubtitle' => '서버 URL, 사용자 이름, 비밀번호를 입력하세요.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '${product} 서버에 로그인하세요. ${name}에 연결됩니다.',
@@ -5067,8 +4757,6 @@ extension on TranslationsKo {
 			'addServer.noReachableServer' => ({required Object product}) => '연결 가능한 ${product} 서버를 찾을 수 없습니다',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => '이 URL들은 서로 다른 ${product} 서버를 가리킵니다',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => '이 URL은 ${product} 서버와 일치하지 않습니다',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => '서버가 지원되지 않는 URL로 리디렉션했습니다',
 			'addServer.redirectDifferentHost' => ({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',

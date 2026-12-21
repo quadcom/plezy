@@ -65,7 +65,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$bg errors = _Translations$errors$bg._(_root);
 	@override late final _Translations$libraries$bg libraries = _Translations$libraries$bg._(_root);
 	@override late final _Translations$about$bg about = _Translations$about$bg._(_root);
-	@override late final _Translations$serverSelection$bg serverSelection = _Translations$serverSelection$bg._(_root);
 	@override late final _Translations$hubDetail$bg hubDetail = _Translations$hubDetail$bg._(_root);
 	@override late final _Translations$logs$bg logs = _Translations$logs$bg._(_root);
 	@override late final _Translations$startup$bg startup = _Translations$startup$bg._(_root);
@@ -84,8 +83,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$bg performanceOverlay = _Translations$performanceOverlay$bg._(_root);
 	@override late final _Translations$externalPlayer$bg externalPlayer = _Translations$externalPlayer$bg._(_root);
 	@override late final _Translations$metadataEdit$bg metadataEdit = _Translations$metadataEdit$bg._(_root);
-	@override late final _Translations$matchScreen$bg matchScreen = _Translations$matchScreen$bg._(_root);
-	@override late final _Translations$serverTasks$bg serverTasks = _Translations$serverTasks$bg._(_root);
 	@override late final _Translations$trakt$bg trakt = _Translations$trakt$bg._(_root);
 	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
 	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$bg extends Translations$auth$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Вход с Plex';
-	@override String get showQRCode => 'Покажи QR код';
-	@override String get authenticate => 'Удостовери се';
-	@override String get authenticationTimeout => 'Времето за удостоверяване изтече. Моля, опитайте отново.';
-	@override String get scanQRToSignIn => 'Сканирайте този QR код, за да влезете';
-	@override String get waitingForAuth => 'Изчакване на удостоверяване...\nВлезте от браузъра си.';
-	@override String get useBrowser => 'Използвай браузър';
-	@override String get or => 'или';
 	@override String connectToMediaBrowser({required Object product}) => 'Свържи се с ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Използвай Quick Connect';
@@ -125,7 +114,6 @@ class _Translations$auth$bg extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Отказ';
 	@override String get quickConnectExpired => 'Quick Connect изтече. Опитайте отново.';
 	@override String get localDataRecoveryRequired => 'Plezy не успя безопасно да възстанови локалните данни за вход и несинхронизираните данни за възпроизвеждане. Моля, влезте отново.';
-	@override String get pinCheckRejected => 'Проверката на PIN кода на Plex беше отхвърлена';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$bg extends Translations$common$en {
 	@override String get delete => 'Изтрий';
 	@override String get edit => 'Редактирай';
 	@override String get shuffle => 'Разбъркай';
-	@override String get addTo => 'Добави към...';
 	@override String get createNew => 'Създай нов';
 	@override String get connect => 'Свържи';
 	@override String get disconnect => 'Прекъсни връзката';
@@ -268,10 +255,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get episodeAction => 'Действие за епизод';
 	@override String get episodePlay => 'Пусни';
 	@override String get episodeDetails => 'Отвори подробности';
-	@override String get useGlobalHubs => 'Използвай начално оформление';
-	@override String get useGlobalHubsDescription => 'Показвай обединени начални хъбове. В противен случай използвай препоръките на библиотеката.';
-	@override String get showServerNameOnHubs => 'Показвай името на сървъра в хъбовете';
-	@override String get showServerNameOnHubsDescription => 'Винаги показвай имената на сървърите в заглавията на хъбовете.';
 	@override String get groupLibrariesByServer => 'Групирай библиотеките по сървър';
 	@override String get groupLibrariesByServerDescription => 'Групирай библиотеките в страничната лента под всеки медиен сървър.';
 	@override String get alwaysKeepSidebarOpen => 'Винаги дръж страничната лента отворена';
@@ -309,8 +292,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Качество по подразбиране';
 	@override String get cellularQualityTitle => 'Качество по подразбиране при мобилни данни';
 	@override String get cellularQualitySameAsDefault => 'Същото като качеството по подразбиране';
-	@override String get directPlayCoveredQuality => 'Пускай по-малките видеа в оригинално качество';
-	@override String get directPlayCoveredQualityDescription => 'Възпроизвеждай директно видеата, които вече са в рамките на лимита за качество, вместо да ги транскодираш';
 	@override String get musicQualityTitle => 'Качество на музиката';
 	@override String get subtitleStyling => 'Стил на субтитрите';
 	@override String get subtitleStylingDescription => 'Настройване на вида на субтитрите';
@@ -537,10 +518,8 @@ class _Translations$search$bg extends Translations$search$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Търсене на филми, сериали, музика...';
 	@override String get tryDifferentTerm => 'Опитайте с различна дума за търсене';
 	@override String get searchYourMedia => 'Търсете в медийното си съдържание';
-	@override String get enterTitleActorOrKeyword => 'Въведете заглавие, актьор или ключова дума';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$bg extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Няма налично описание';
 	@override String get noProfilesAvailable => 'Няма налични профили';
 	@override String get contactAdminForProfiles => 'Свържете се с администратора на сървъра, за да добави профили';
-	@override String get unableToDetermineLibrarySection => 'Не може да се определи секцията на библиотеката за този елемент';
 	@override String get logsCleared => 'Логовете са изчистени';
 	@override String get logsCopied => 'Логовете са копирани в клипборда';
 	@override String get noLogsAvailable => 'Няма налични логове';
-	@override String libraryScanning({required Object title}) => 'Сканиране на "${title}"...';
-	@override String libraryScanStarted({required Object title}) => 'Сканирането на библиотеката е стартирано за "${title}"';
-	@override String libraryScanFailed({required Object error}) => 'Неуспешно сканиране на библиотеката: ${error}';
 	@override String metadataRefreshing({required Object title}) => 'Опресняване на метаданни за "${title}"...';
 	@override String metadataRefreshStarted({required Object title}) => 'Опресняването на метаданни е стартирано за "${title}"';
 	@override String metadataRefreshFailed({required Object error}) => 'Неуспешно опресняване на метаданни: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$bg extends Translations$messages$en {
 	@override String get noVideoUrl => 'Няма наличен URL за видеото';
 	@override String get playbackNoMediaSources => 'Сървърът не върна медийни източници, годни за възпроизвеждане';
 	@override String get playbackDataNotPrepared => 'Възпроизвеждането беше стартирано, преди данните за него да са готови';
-	@override String get streamSelectionUnavailable => 'Изборът на потоци не е наличен за този източник';
-	@override String get streamSelectionFailed => 'Избраните потоци не можаха да бъдат приложени';
 	@override String get trackSelectionNotRemembered => 'Този избор на пътечка важи само за текущото възпроизвеждане.';
 	@override String get serverUnavailableForProfile => 'Няма наличен сървър за активния профил';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String get active => 'Активен';
 	@override String get manage => 'Управление';
 	@override String get delete => 'Изтрий';
-	@override String get signOut => 'Изход';
-	@override String get signOutPlexTitle => 'Изход от Plex?';
-	@override String signOutPlexMessage({required Object displayName}) => 'Премахване на ${displayName} и всички Plex Home потребители? Можете да влезете отново по всяко време.';
-	@override String get signedOutPlex => 'Излязохте от Plex.';
-	@override String get signOutFailed => 'Изходът е неуспешен.';
 	@override String get sectionTitle => 'Профили';
 	@override String get summarySingle => 'Добавете профили, за да комбинирате управлявани потребители и локални идентичности';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} профила · активен: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => 'Премахване на ${displayName} и неговите връзки. Сървърите остават налични.';
 	@override String get profileNameLabel => 'Име на профила';
 	@override String get pinProtectionLabel => 'PIN защита';
-	@override String get pinManagedByPlex => 'PIN-ът се управлява от Plex. Редактирайте го в plex.tv.';
-	@override String get noPinSetEditOnPlex => 'Няма зададен PIN. За да изисквате PIN, редактирайте домашния потребител в plex.tv.';
 	@override String get setPin => 'Задай PIN';
 	@override String get setPinTitle => 'Задай PIN';
 	@override String get confirmPinTitle => 'Потвърди PIN';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Изтрий профил';
 	@override String get noConnectionsHint => 'Няма връзки — добавете такава, за да използвате този профил.';
 	@override String get noConnections => 'Няма връзки';
-	@override String get plexHomeAccount => 'Plex Home акаунт';
-	@override String plexAccountChip({required Object account}) => 'Plex акаунт: ${account}';
-	@override String plexAccountUserChip({required Object user, required Object account}) => '${user} през ${account}';
 	@override String get connectionDefault => 'По подразбиране';
-	@override String connectionAs({required Object displayName}) => 'като ${displayName}';
 	@override String get makeDefault => 'Направи по подразбиране';
 	@override String get removeConnection => 'Премахни';
 	@override String get profileRenamed => 'Профилът е преименуван.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String get borrowFailed => 'Неуспешно използване на връзка.';
 	@override String get incorrectPin => 'Неправилен PIN.';
 	@override String get incorrectPinTryAgain => 'Неправилен PIN. Опитайте отново.';
-	@override String get sourceProfileMissingParentAccount => 'Изходният профил няма родителски акаунт.';
-	@override String get failedToLoadHomeUsers => 'Потребителите на Plex Home не можаха да бъдат заредени. Проверете връзката си и опитайте отново.';
-	@override String get failedToVerifyPin => 'Неуспешна проверка на PIN.';
 	@override String get newProfile => 'Нов профил';
 	@override String get profileNameHint => 'напр. Гости, Деца, Семейна стая';
 	@override String get pinProtectionOptional => 'PIN защита (по желание)';
 	@override String get pinExplain => 'Изисква се 4-цифрен PIN за смяна на профили.';
 	@override String get continueButton => 'Продължи';
 	@override String get pinsDontMatch => 'PIN кодовете не съвпадат';
-	@override String get tokenIdentityMismatch => 'Токенът на профила в Plex съответства на неочакван сървър';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$bg extends Translations$errors$en {
 	@override String get connectionFailed => 'Не може да се осъществи връзка с медиен сървър';
 	@override String unableToLoad({required Object context}) => 'Не може да се зареди ${context}. Опитайте отново.';
 	@override String get noClientAvailable => 'Няма наличен клиент';
-	@override String get pleaseEnterToken => 'Моля, въведете токен';
-	@override String get invalidToken => 'Невалиден токен';
-	@override String failedToVerifyToken({required Object error}) => 'Неуспешна проверка на токена: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => 'Неуспешна смяна към ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => 'Неуспешно изтриване на ${displayName}';
 	@override String get failedToRate => 'Оценката не можа да бъде обновена';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$bg extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Библиотеки';
 	@override String get fallbackTitle => 'Библиотека';
-	@override String get scanLibraryFiles => 'Сканирай файловете на библиотеката';
-	@override String get scanLibrary => 'Сканирай библиотеката';
-	@override String get analyze => 'Анализирай';
-	@override String get analyzeLibrary => 'Анализирай библиотеката';
 	@override String get refreshMetadata => 'Опресни метаданни';
-	@override String get emptyTrash => 'Изпразни кошчето';
-	@override String emptyingTrash({required Object title}) => 'Изпразване на кошчето за "${title}"...';
-	@override String trashEmptied({required Object title}) => 'Кошчето е изпразнено за "${title}"';
-	@override String failedToEmptyTrash({required Object error}) => 'Неуспешно изпразване на кошчето: ${error}';
-	@override String analyzing({required Object title}) => 'Анализиране на "${title}"...';
-	@override String analysisStarted({required Object title}) => 'Анализът е стартиран за "${title}"';
-	@override String failedToAnalyze({required Object error}) => 'Неуспешен анализ на библиотеката: ${error}';
 	@override String get noLibrariesFound => 'Не са намерени библиотеки';
 	@override String get allLibrariesHidden => 'Всички библиотеки са скрити';
 	@override String hiddenLibrariesCount({required Object count}) => 'Скрити библиотеки (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$bg extends Translations$libraries$en {
 	@override String get resetFilters => 'Нулирай филтрите';
 	@override String get all => 'Всички';
 	@override String get clearAll => 'Изчисти всички';
-	@override String scanLibraryConfirm({required Object title}) => 'Сигурни ли сте, че искате да сканирате "${title}"?';
-	@override String analyzeLibraryConfirm({required Object title}) => 'Сигурни ли сте, че искате да анализирате "${title}"?';
 	@override String refreshMetadataConfirm({required Object title}) => 'Сигурни ли сте, че искате да опресните метаданните за "${title}"?';
-	@override String emptyTrashConfirm({required Object title}) => 'Сигурни ли сте, че искате да изпразните кошчето за "${title}"?';
 	@override String get manageLibraries => 'Управление на библиотеки';
 	@override String get sort => 'Сортиране';
 	@override String get sortBy => 'Сортирай по';
 	@override String get filters => 'Филтри';
 	@override String get confirmActionMessage => 'Сигурни ли сте, че искате да извършите това действие?';
-	@override String get showLibrary => 'Покажи библиотеката';
-	@override String get hideLibrary => 'Скрий библиотеката';
 	@override String get libraryOptions => 'Опции на библиотеката';
 	@override String get content => 'съдържание на библиотеката';
 	@override String get selectLibrary => 'Избери библиотека';
@@ -1321,18 +1260,6 @@ class _Translations$about$bg extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Версия ${version}';
 	@override String get appDescription => 'Красив клиент за Plex, Jellyfin и Emby, създаден с Flutter';
 	@override String get viewLicensesDescription => 'Виж лицензите на библиотеки на трети страни';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$bg extends Translations$serverSelection$en {
-	_Translations$serverSelection$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => 'Не са намерени сървъри за ${username} (${email})';
-	@override String failedToLoadServers({required Object error}) => 'Неуспешно зареждане на сървъри: ${error}';
-	@override String get noValidServers => 'Не бяха намерени използваеми сървъри в този акаунт';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$bg extends Translations$liveTv$en {
 	@override String get noPrograms => 'Няма налични програмни данни';
 	@override String get liveStreamFailed => 'Потокът на живо не можа да бъде пуснат';
 	@override String get unknownProgram => 'Неизвестна програма';
-	@override String get unknownHub => 'Неизвестно';
-	@override String get unknownError => 'Неизвестна грешка';
 	@override String channelNumber({required Object number}) => 'Канал ${number}';
 	@override String get unknownChannel => 'Неизвестен канал';
 	@override String get live => 'НА ЖИВО';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$bg extends Translations$liveTv$en {
 	@override String get daytime => 'През деня';
 	@override String get evening => 'Вечер';
 	@override String get lateNight => 'Късно вечер';
-	@override String get whatsOn => 'Какво дават';
 	@override String get watchChannel => 'Гледай канал';
 	@override String get favorites => 'Любими';
 	@override String get reorderFavorites => 'Пренареди любимите';
@@ -1588,16 +1512,6 @@ class _Translations$collections$bg extends Translations$collections$en {
 	@override String get deleteFailed => 'Неуспешно изтриване на колекция';
 	@override String deleteFailedWithError({required Object error}) => 'Неуспешно изтриване на колекция: ${error}';
 	@override String get selectCollection => 'Избери колекция';
-	@override String get collectionName => 'Име на колекция';
-	@override String get enterCollectionName => 'Въведете име на колекция';
-	@override String get addedToCollection => 'Добавено към колекция';
-	@override String get errorAddingToCollection => 'Неуспешно добавяне към колекция';
-	@override String get created => 'Колекцията е създадена';
-	@override String get removeFromCollection => 'Премахни от колекция';
-	@override String removeFromCollectionConfirm({required Object title}) => 'Да се премахне ли "${title}" от тази колекция?';
-	@override String get removedFromCollection => 'Премахнато от колекция';
-	@override String get removeFromCollectionFailed => 'Неуспешно премахване от колекция';
-	@override String removeFromCollectionError({required Object error}) => 'Грешка при премахване от колекция: ${error}';
 	@override String get searchCollections => 'Търсене на колекции...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$bg extends Translations$playlists$en {
 	@override String get title => 'Плейлисти';
 	@override String get playlist => 'Плейлист';
 	@override String get noPlaylists => 'Не са намерени плейлисти';
-	@override String get create => 'Създай плейлист';
-	@override String get playlistName => 'Име на плейлист';
-	@override String get enterPlaylistName => 'Въведете име на плейлист';
 	@override String get delete => 'Изтрий плейлист';
 	@override String get removeItem => 'Премахни от плейлист';
 	@override String get smartPlaylist => 'Умен плейлист';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$bg extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Този плейлист е празен';
 	@override String get deleteConfirm => 'Да се изтрие ли плейлистът?';
 	@override String deleteMessage({required Object name}) => 'Сигурни ли сте, че искате да изтриете "${name}"?';
-	@override String get created => 'Плейлистът е създаден';
 	@override String get deleted => 'Плейлистът е изтрит';
-	@override String get itemAdded => 'Добавено към плейлист';
 	@override String get itemRemoved => 'Премахнато от плейлист';
 	@override String get selectPlaylist => 'Избери плейлист';
 	@override String get searchPlaylists => 'Търсене в плейлисти...';
-	@override String get errorCreating => 'Неуспешно създаване на плейлист';
 	@override String get errorDeleting => 'Неуспешно изтриване на плейлист';
-	@override String get errorLoading => 'Неуспешно зареждане на плейлисти';
-	@override String get errorAdding => 'Неуспешно добавяне към плейлист';
 	@override String get errorReordering => 'Неуспешно пренареждане на елемент в плейлиста';
 	@override String get errorRemoving => 'Неуспешно премахване от плейлист';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$bg extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Редактиране на метаданни';
 	@override String get basicInfo => 'Основна информация';
 	@override String get artwork => 'Обложка';
-	@override String get advancedSettings => 'Разширени настройки';
 	@override String get title => 'Заглавие';
 	@override String get sortTitle => 'Заглавие за сортиране';
 	@override String get originalTitle => 'Оригинално заглавие';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$bg extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Вариант за обложка ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Вариант за обложка ${index}, избран';
 	@override String get notSet => 'Не е зададено';
-	@override String get libraryDefault => 'По подразбиране за библиотеката';
-	@override String get accountDefault => 'По подразбиране за акаунта';
-	@override String get seriesDefault => 'По подразбиране за сериала';
-	@override String get episodeSorting => 'Сортиране на епизоди';
-	@override String get oldestFirst => 'Най-старите първо';
-	@override String get newestFirst => 'Най-новите първо';
-	@override String get keep => 'Запазвай';
-	@override String get allEpisodes => 'Всички епизоди';
-	@override String latestEpisodes({required Object count}) => '${count} последни епизода';
-	@override String get latestEpisode => 'Последен епизод';
-	@override String episodesAddedPastDays({required Object count}) => 'Епизоди, добавени през последните ${count} дни';
-	@override String get deleteAfterPlaying => 'Изтрий епизодите след възпроизвеждане';
-	@override String get never => 'Никога';
-	@override String get afterADay => 'След един ден';
-	@override String get afterAWeek => 'След една седмица';
-	@override String get afterAMonth => 'След един месец';
-	@override String get onNextRefresh => 'При следващо опресняване';
-	@override String get seasons => 'Сезони';
-	@override String get show => 'Покажи';
-	@override String get hide => 'Скрий';
-	@override String get episodeOrdering => 'Подредба на епизодите';
-	@override String get tmdbAiring => 'The Movie Database (по излъчване)';
-	@override String get tvdbAiring => 'TheTVDB (по излъчване)';
-	@override String get tvdbAbsolute => 'TheTVDB (абсолютна подредба)';
-	@override String get metadataLanguage => 'Език на метаданните';
-	@override String get useOriginalTitle => 'Използвай оригиналното заглавие';
-	@override String get preferredAudioLanguage => 'Предпочитан аудио език';
-	@override String get preferredSubtitleLanguage => 'Предпочитан език за субтитри';
-	@override String get subtitleMode => 'Режим за автоматичен избор на субтитри';
-	@override String get manuallySelected => 'Ръчно избрани';
-	@override String get shownWithForeignAudio => 'Показване при чуждоезично аудио';
-	@override String get alwaysEnabled => 'Винаги включени';
 	@override String get tags => 'Тагове';
 	@override String get addTag => 'Добави таг';
 	@override String get genre => 'Жанр';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$bg extends Translations$metadataEdit$en {
 	@override String get writer => 'Сценарист';
 	@override String get producer => 'Продуцент';
 	@override String get country => 'Държава';
-	@override String get collection => 'Колекция';
 	@override String get label => 'Етикет';
 	@override String get quickTag => 'Бърз таг...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$bg extends Translations$matchScreen$en {
-	_Translations$matchScreen$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Съпостави...';
-	@override String get fixMatch => 'Поправи съвпадение...';
-	@override String get unmatch => 'Премахни съвпадение';
-	@override String get unmatchConfirm => 'Да се изчисти ли това съвпадение? Plex ще го третира като несъпоставено, докато не бъде съпоставено отново.';
-	@override String get unmatchSuccess => 'Съвпадението на елемента е премахнато';
-	@override String get unmatchFailed => 'Неуспешно премахване на съвпадението на елемента';
-	@override String get matchApplied => 'Съвпадението е приложено';
-	@override String get matchFailed => 'Неуспешно прилагане на съвпадение';
-	@override String get titleHint => 'Заглавие';
-	@override String get yearHint => 'Година';
-	@override String get search => 'Търсене';
-	@override String get noMatchesFound => 'Няма намерени съвпадения';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$bg extends Translations$serverTasks$en {
-	_Translations$serverTasks$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Задачи на сървъра';
-	@override String get failedToLoad => 'Неуспешно зареждане на задачи';
-	@override String get noTasks => 'Няма изпълняващи се задачи';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Сървърът не може да бъде достигнат: ${error}';
 	@override String signInFailed({required Object error}) => 'Входът е неуспешен: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect не бе успешно: ${error}';
-	@override String get addPlexTitle => 'Вход с Plex';
-	@override String get pinExpired => 'PIN-ът изтече преди вход. Моля, опитайте отново.';
-	@override String failedToRegisterAccount({required Object error}) => 'Неуспешна регистрация на акаунт: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => 'Въведете URL адреса на вашия ${product} сървър';
 	@override String get addConnectionTitle => 'Добави връзка';
 	@override String addConnectionTitleScoped({required Object name}) => 'Добави към ${name}';
-	@override String get signInWithPlexCard => 'Вход с Plex';
-	@override String get signInWithPlexCardSubtitle => 'Удостоверете това устройство. Споделените сървъри се добавят.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Удостоверете Plex акаунт. Домашните потребители стават профили.';
 	@override String connectToMediaBrowserCard({required Object product}) => 'Свържи се с ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => 'Въведете URL адреса на сървъра, потребителското име и паролата.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => 'Впишете се в своя ${product} сървър. Обвързва се с ${name}.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$bg extends Translations$libraries$sortL
 	@override String get rating => 'Рейтинг';
 	@override String get communityRating => 'Оценка от общността';
 	@override String get criticRating => 'Оценка от критиците';
-	@override String get userRating => 'Потребителска оценка';
 	@override String get datePlayed => 'Дата на възпроизвеждане';
 	@override String get playCount => 'Брой възпроизвеждания';
 	@override String get productionYear => 'Година на производство';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$bg extends Translations$libraries$sortL
 	@override String get airTime => 'Час на излъчване';
 	@override String get studio => 'Студио';
 	@override String get random => 'Случайно';
-	@override String get dateShared => 'Дата на споделяне';
-	@override String get latestEpisodeAirDate => 'Дата на излъчване на последния епизод';
 	@override String get lastEpisodeDateAdded => 'Дата на добавяне на последния епизод';
 	@override String get dateDownloaded => 'Дата на изтегляне';
 	@override String get size => 'Размер';
@@ -3025,14 +2855,6 @@ extension on TranslationsBg {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Вход с Plex',
-			'auth.showQRCode' => 'Покажи QR код',
-			'auth.authenticate' => 'Удостовери се',
-			'auth.authenticationTimeout' => 'Времето за удостоверяване изтече. Моля, опитайте отново.',
-			'auth.scanQRToSignIn' => 'Сканирайте този QR код, за да влезете',
-			'auth.waitingForAuth' => 'Изчакване на удостоверяване...\nВлезте от браузъра си.',
-			'auth.useBrowser' => 'Използвай браузър',
-			'auth.or' => 'или',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Свържи се с ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Използвай Quick Connect',
@@ -3041,7 +2863,6 @@ extension on TranslationsBg {
 			'auth.quickConnectCancel' => 'Отказ',
 			'auth.quickConnectExpired' => 'Quick Connect изтече. Опитайте отново.',
 			'auth.localDataRecoveryRequired' => 'Plezy не успя безопасно да възстанови локалните данни за вход и несинхронизираните данни за възпроизвеждане. Моля, влезте отново.',
-			'auth.pinCheckRejected' => 'Проверката на PIN кода на Plex беше отхвърлена',
 			'common.cancel' => 'Отказ',
 			'common.save' => 'Запази',
 			'common.close' => 'Затвори',
@@ -3059,7 +2880,6 @@ extension on TranslationsBg {
 			'common.delete' => 'Изтрий',
 			'common.edit' => 'Редактирай',
 			'common.shuffle' => 'Разбъркай',
-			'common.addTo' => 'Добави към...',
 			'common.createNew' => 'Създай нов',
 			'common.connect' => 'Свържи',
 			'common.disconnect' => 'Прекъсни връзката',
@@ -3169,10 +2989,6 @@ extension on TranslationsBg {
 			'settings.episodeAction' => 'Действие за епизод',
 			'settings.episodePlay' => 'Пусни',
 			'settings.episodeDetails' => 'Отвори подробности',
-			'settings.useGlobalHubs' => 'Използвай начално оформление',
-			'settings.useGlobalHubsDescription' => 'Показвай обединени начални хъбове. В противен случай използвай препоръките на библиотеката.',
-			'settings.showServerNameOnHubs' => 'Показвай името на сървъра в хъбовете',
-			'settings.showServerNameOnHubsDescription' => 'Винаги показвай имената на сървърите в заглавията на хъбовете.',
 			'settings.groupLibrariesByServer' => 'Групирай библиотеките по сървър',
 			'settings.groupLibrariesByServerDescription' => 'Групирай библиотеките в страничната лента под всеки медиен сървър.',
 			'settings.alwaysKeepSidebarOpen' => 'Винаги дръж страничната лента отворена',
@@ -3210,8 +3026,6 @@ extension on TranslationsBg {
 			'settings.defaultQualityTitle' => 'Качество по подразбиране',
 			'settings.cellularQualityTitle' => 'Качество по подразбиране при мобилни данни',
 			'settings.cellularQualitySameAsDefault' => 'Същото като качеството по подразбиране',
-			'settings.directPlayCoveredQuality' => 'Пускай по-малките видеа в оригинално качество',
-			'settings.directPlayCoveredQualityDescription' => 'Възпроизвеждай директно видеата, които вече са в рамките на лимита за качество, вместо да ги транскодираш',
 			'settings.musicQualityTitle' => 'Качество на музиката',
 			'settings.subtitleStyling' => 'Стил на субтитрите',
 			'settings.subtitleStylingDescription' => 'Настройване на вида на субтитрите',
@@ -3429,10 +3243,8 @@ extension on TranslationsBg {
 			'settings.playerScopeLibrary' => 'По библиотека',
 			'settings.playerScopeTitle' => 'По сериал или филм',
 			'settings.exportDialogTitle' => 'Експортиране на настройките на Plezy',
-			'search.hint' => 'Търсене на филми, сериали, музика...',
 			'search.tryDifferentTerm' => 'Опитайте с различна дума за търсене',
 			'search.searchYourMedia' => 'Търсете в медийното си съдържание',
-			'search.enterTitleActorOrKeyword' => 'Въведете заглавие, актьор или ключова дума',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Задай клавишна комбинация за ${actionName}',
 			'hotkeys.clearShortcut' => 'Изчисти клавишната комбинация',
 			'hotkeys.noShortcutSet' => 'Няма зададена клавишна комбинация',
@@ -3536,8 +3348,6 @@ extension on TranslationsBg {
 			'fileInfo.externalDelivery' => 'Може да се предоставя отделно',
 			'fileInfo.sidecarPath' => 'Път на сайдкар файла',
 			'fileInfo.sourceStream' => 'Копирано от',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Временен',
 			'fileInfo.timeBase' => 'Времева база',
 			'fileInfo.overallBitrate' => 'Общ битрейт',
@@ -3556,6 +3366,8 @@ extension on TranslationsBg {
 			'fileInfo.optimizedForStreaming' => 'Оптимизирано за стрийминг',
 			'fileInfo.has64bitOffsets' => '64-битови отмествания',
 			'fileInfo.protocol' => 'Протокол',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Тип медия',
 			'fileInfo.sourceKind' => 'Вид източник',
 			'fileInfo.optimizedVersion' => 'Оптимизирана версия',
@@ -3777,13 +3589,9 @@ extension on TranslationsBg {
 			'messages.noDescriptionAvailable' => 'Няма налично описание',
 			'messages.noProfilesAvailable' => 'Няма налични профили',
 			'messages.contactAdminForProfiles' => 'Свържете се с администратора на сървъра, за да добави профили',
-			'messages.unableToDetermineLibrarySection' => 'Не може да се определи секцията на библиотеката за този елемент',
 			'messages.logsCleared' => 'Логовете са изчистени',
 			'messages.logsCopied' => 'Логовете са копирани в клипборда',
 			'messages.noLogsAvailable' => 'Няма налични логове',
-			'messages.libraryScanning' => ({required Object title}) => 'Сканиране на "${title}"...',
-			'messages.libraryScanStarted' => ({required Object title}) => 'Сканирането на библиотеката е стартирано за "${title}"',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Неуспешно сканиране на библиотеката: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => 'Опресняване на метаданни за "${title}"...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => 'Опресняването на метаданни е стартирано за "${title}"',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Неуспешно опресняване на метаданни: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsBg {
 			'messages.noVideoUrl' => 'Няма наличен URL за видеото',
 			'messages.playbackNoMediaSources' => 'Сървърът не върна медийни източници, годни за възпроизвеждане',
 			'messages.playbackDataNotPrepared' => 'Възпроизвеждането беше стартирано, преди данните за него да са готови',
-			'messages.streamSelectionUnavailable' => 'Изборът на потоци не е наличен за този източник',
-			'messages.streamSelectionFailed' => 'Избраните потоци не можаха да бъдат приложени',
 			'messages.trackSelectionNotRemembered' => 'Този избор на пътечка важи само за текущото възпроизвеждане.',
 			'messages.serverUnavailableForProfile' => 'Няма наличен сървър за активния профил',
 			'subtitlingStyling.text' => 'Текст',
@@ -3867,11 +3673,6 @@ extension on TranslationsBg {
 			'profiles.active' => 'Активен',
 			'profiles.manage' => 'Управление',
 			'profiles.delete' => 'Изтрий',
-			'profiles.signOut' => 'Изход',
-			'profiles.signOutPlexTitle' => 'Изход от Plex?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => 'Премахване на ${displayName} и всички Plex Home потребители? Можете да влезете отново по всяко време.',
-			'profiles.signedOutPlex' => 'Излязохте от Plex.',
-			'profiles.signOutFailed' => 'Изходът е неуспешен.',
 			'profiles.sectionTitle' => 'Профили',
 			'profiles.summarySingle' => 'Добавете профили, за да комбинирате управлявани потребители и локални идентичности',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} профила · активен: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsBg {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => 'Премахване на ${displayName} и неговите връзки. Сървърите остават налични.',
 			'profiles.profileNameLabel' => 'Име на профила',
 			'profiles.pinProtectionLabel' => 'PIN защита',
-			'profiles.pinManagedByPlex' => 'PIN-ът се управлява от Plex. Редактирайте го в plex.tv.',
-			'profiles.noPinSetEditOnPlex' => 'Няма зададен PIN. За да изисквате PIN, редактирайте домашния потребител в plex.tv.',
 			'profiles.setPin' => 'Задай PIN',
 			'profiles.setPinTitle' => 'Задай PIN',
 			'profiles.confirmPinTitle' => 'Потвърди PIN',
@@ -3895,11 +3694,7 @@ extension on TranslationsBg {
 			'profiles.deleteProfileButton' => 'Изтрий профил',
 			'profiles.noConnectionsHint' => 'Няма връзки — добавете такава, за да използвате този профил.',
 			'profiles.noConnections' => 'Няма връзки',
-			'profiles.plexHomeAccount' => 'Plex Home акаунт',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex акаунт: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} през ${account}',
 			'profiles.connectionDefault' => 'По подразбиране',
-			'profiles.connectionAs' => ({required Object displayName}) => 'като ${displayName}',
 			'profiles.makeDefault' => 'Направи по подразбиране',
 			'profiles.removeConnection' => 'Премахни',
 			'profiles.profileRenamed' => 'Профилът е преименуван.',
@@ -3913,16 +3708,12 @@ extension on TranslationsBg {
 			'profiles.borrowFailed' => 'Неуспешно използване на връзка.',
 			'profiles.incorrectPin' => 'Неправилен PIN.',
 			'profiles.incorrectPinTryAgain' => 'Неправилен PIN. Опитайте отново.',
-			'profiles.sourceProfileMissingParentAccount' => 'Изходният профил няма родителски акаунт.',
-			'profiles.failedToLoadHomeUsers' => 'Потребителите на Plex Home не можаха да бъдат заредени. Проверете връзката си и опитайте отново.',
-			'profiles.failedToVerifyPin' => 'Неуспешна проверка на PIN.',
 			'profiles.newProfile' => 'Нов профил',
 			'profiles.profileNameHint' => 'напр. Гости, Деца, Семейна стая',
 			'profiles.pinProtectionOptional' => 'PIN защита (по желание)',
 			'profiles.pinExplain' => 'Изисква се 4-цифрен PIN за смяна на профили.',
 			'profiles.continueButton' => 'Продължи',
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
-			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
 			'connections.sectionTitle' => 'Връзки',
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
@@ -4020,9 +3811,6 @@ extension on TranslationsBg {
 			'errors.connectionFailed' => 'Не може да се осъществи връзка с медиен сървър',
 			'errors.unableToLoad' => ({required Object context}) => 'Не може да се зареди ${context}. Опитайте отново.',
 			'errors.noClientAvailable' => 'Няма наличен клиент',
-			'errors.pleaseEnterToken' => 'Моля, въведете токен',
-			'errors.invalidToken' => 'Невалиден токен',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Неуспешна проверка на токена: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Неуспешна смяна към ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Неуспешно изтриване на ${displayName}',
 			'errors.failedToRate' => 'Оценката не можа да бъде обновена',
@@ -4035,39 +3823,21 @@ extension on TranslationsBg {
 			'errors.reasonUnexpected' => 'възникна неочаквана грешка',
 			'libraries.title' => 'Библиотеки',
 			'libraries.fallbackTitle' => 'Библиотека',
-			'libraries.scanLibraryFiles' => 'Сканирай файловете на библиотеката',
-			'libraries.scanLibrary' => 'Сканирай библиотеката',
-			'libraries.analyze' => 'Анализирай',
-			'libraries.analyzeLibrary' => 'Анализирай библиотеката',
 			'libraries.refreshMetadata' => 'Опресни метаданни',
-			'libraries.emptyTrash' => 'Изпразни кошчето',
-			'libraries.emptyingTrash' => ({required Object title}) => 'Изпразване на кошчето за "${title}"...',
-			'libraries.trashEmptied' => ({required Object title}) => 'Кошчето е изпразнено за "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Неуспешно изпразване на кошчето: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Анализиране на "${title}"...',
-			'libraries.analysisStarted' => ({required Object title}) => 'Анализът е стартиран за "${title}"',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Неуспешен анализ на библиотеката: ${error}',
 			'libraries.noLibrariesFound' => 'Не са намерени библиотеки',
 			'libraries.allLibrariesHidden' => 'Всички библиотеки са скрити',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Скрити библиотеки (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Тази библиотека е празна',
 			'libraries.noItemsMatchFilters' => 'Няма елементи, съответстващи на активните филтри',
 			'libraries.resetFilters' => 'Нулирай филтрите',
 			'libraries.all' => 'Всички',
 			'libraries.clearAll' => 'Изчисти всички',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => 'Сигурни ли сте, че искате да сканирате "${title}"?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => 'Сигурни ли сте, че искате да анализирате "${title}"?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => 'Сигурни ли сте, че искате да опресните метаданните за "${title}"?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => 'Сигурни ли сте, че искате да изпразните кошчето за "${title}"?',
 			'libraries.manageLibraries' => 'Управление на библиотеки',
 			'libraries.sort' => 'Сортиране',
 			'libraries.sortBy' => 'Сортирай по',
 			'libraries.filters' => 'Филтри',
 			'libraries.confirmActionMessage' => 'Сигурни ли сте, че искате да извършите това действие?',
-			'libraries.showLibrary' => 'Покажи библиотеката',
-			'libraries.hideLibrary' => 'Скрий библиотеката',
 			'libraries.libraryOptions' => 'Опции на библиотеката',
 			'libraries.content' => 'съдържание на библиотеката',
 			'libraries.selectLibrary' => 'Избери библиотека',
@@ -4103,7 +3873,6 @@ extension on TranslationsBg {
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Оценка от общността',
 			'libraries.sortLabels.criticRating' => 'Оценка от критиците',
-			'libraries.sortLabels.userRating' => 'Потребителска оценка',
 			'libraries.sortLabels.datePlayed' => 'Дата на възпроизвеждане',
 			'libraries.sortLabels.playCount' => 'Брой възпроизвеждания',
 			'libraries.sortLabels.productionYear' => 'Година на производство',
@@ -4111,11 +3880,11 @@ extension on TranslationsBg {
 			'libraries.sortLabels.officialRating' => 'Официален рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Дата на премиера',
 			'libraries.sortLabels.startDate' => 'Начална дата',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Час на излъчване',
 			'libraries.sortLabels.studio' => 'Студио',
 			'libraries.sortLabels.random' => 'Случайно',
-			'libraries.sortLabels.dateShared' => 'Дата на споделяне',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Дата на излъчване на последния епизод',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата на добавяне на последния епизод',
 			'libraries.sortLabels.dateDownloaded' => 'Дата на изтегляне',
 			'libraries.sortLabels.size' => 'Размер',
@@ -4125,9 +3894,6 @@ extension on TranslationsBg {
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красив клиент за Plex, Jellyfin и Emby, създаден с Flutter',
 			'about.viewLicensesDescription' => 'Виж лицензите на библиотеки на трети страни',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Не са намерени сървъри за ${username} (${email})',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Неуспешно зареждане на сървъри: ${error}',
-			'serverSelection.noValidServers' => 'Не бяха намерени използваеми сървъри в този акаунт',
 			'hubDetail.title' => 'Заглавие',
 			'hubDetail.releaseYear' => 'Година на излизане',
 			'hubDetail.dateAdded' => 'Дата на добавяне',
@@ -4326,8 +4092,6 @@ extension on TranslationsBg {
 			'liveTv.noPrograms' => 'Няма налични програмни данни',
 			'liveTv.liveStreamFailed' => 'Потокът на живо не можа да бъде пуснат',
 			'liveTv.unknownProgram' => 'Неизвестна програма',
-			'liveTv.unknownHub' => 'Неизвестно',
-			'liveTv.unknownError' => 'Неизвестна грешка',
 			'liveTv.channelNumber' => ({required Object number}) => 'Канал ${number}',
 			'liveTv.unknownChannel' => 'Неизвестен канал',
 			'liveTv.live' => 'НА ЖИВО',
@@ -4346,7 +4110,6 @@ extension on TranslationsBg {
 			'liveTv.daytime' => 'През деня',
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Късно вечер',
-			'liveTv.whatsOn' => 'Какво дават',
 			'liveTv.watchChannel' => 'Гледай канал',
 			'liveTv.favorites' => 'Любими',
 			'liveTv.reorderFavorites' => 'Пренареди любимите',
@@ -4418,23 +4181,10 @@ extension on TranslationsBg {
 			'collections.deleteFailed' => 'Неуспешно изтриване на колекция',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Неуспешно изтриване на колекция: ${error}',
 			'collections.selectCollection' => 'Избери колекция',
-			'collections.collectionName' => 'Име на колекция',
-			'collections.enterCollectionName' => 'Въведете име на колекция',
-			'collections.addedToCollection' => 'Добавено към колекция',
-			'collections.errorAddingToCollection' => 'Неуспешно добавяне към колекция',
-			'collections.created' => 'Колекцията е създадена',
-			'collections.removeFromCollection' => 'Премахни от колекция',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Да се премахне ли "${title}" от тази колекция?',
-			'collections.removedFromCollection' => 'Премахнато от колекция',
-			'collections.removeFromCollectionFailed' => 'Неуспешно премахване от колекция',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Грешка при премахване от колекция: ${error}',
 			'collections.searchCollections' => 'Търсене на колекции...',
 			'playlists.title' => 'Плейлисти',
 			'playlists.playlist' => 'Плейлист',
 			'playlists.noPlaylists' => 'Не са намерени плейлисти',
-			'playlists.create' => 'Създай плейлист',
-			'playlists.playlistName' => 'Име на плейлист',
-			'playlists.enterPlaylistName' => 'Въведете име на плейлист',
 			'playlists.delete' => 'Изтрий плейлист',
 			'playlists.removeItem' => 'Премахни от плейлист',
 			'playlists.smartPlaylist' => 'Умен плейлист',
@@ -4443,16 +4193,11 @@ extension on TranslationsBg {
 			'playlists.emptyPlaylist' => 'Този плейлист е празен',
 			'playlists.deleteConfirm' => 'Да се изтрие ли плейлистът?',
 			'playlists.deleteMessage' => ({required Object name}) => 'Сигурни ли сте, че искате да изтриете "${name}"?',
-			'playlists.created' => 'Плейлистът е създаден',
 			'playlists.deleted' => 'Плейлистът е изтрит',
-			'playlists.itemAdded' => 'Добавено към плейлист',
 			'playlists.itemRemoved' => 'Премахнато от плейлист',
 			'playlists.selectPlaylist' => 'Избери плейлист',
 			'playlists.searchPlaylists' => 'Търсене в плейлисти...',
-			'playlists.errorCreating' => 'Неуспешно създаване на плейлист',
 			'playlists.errorDeleting' => 'Неуспешно изтриване на плейлист',
-			'playlists.errorLoading' => 'Неуспешно зареждане на плейлисти',
-			'playlists.errorAdding' => 'Неуспешно добавяне към плейлист',
 			'playlists.errorReordering' => 'Неуспешно пренареждане на елемент в плейлиста',
 			'playlists.errorRemoving' => 'Неуспешно премахване от плейлист',
 			'music.goToAlbum' => 'Към албума',
@@ -4564,8 +4309,6 @@ extension on TranslationsBg {
 			'watchTogether.errors.sessionEnded' => 'Организаторът прекрати сесията',
 			'watchTogether.errors.sessionUnavailable' => 'Тази сесия не може да бъде възобновена. Присъединете се към стая или създайте нова, за да продължите.',
 			'downloads.title' => 'Изтегляния',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Управление',
 			'downloads.tvShows' => 'ТВ сериали',
 			'downloads.movies' => 'Филми',
@@ -4651,6 +4394,8 @@ extension on TranslationsBg {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android е поставил Plezy в ограничено състояние на готовност. Задайте използването на батерията на „Без ограничения“.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Известията за изтегляния са изключени, затова напредъкът и контролите може да не са достъпни.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Известията са изключени. В Android 13 или по-нова версия те са необходими за продължителни изтегляния във фонов режим.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '„Икономия на данни“ е включена и блокира изтеглянията във фонов режим през мобилни данни. Изтеглянията би трябвало да продължат през Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Изтеглянията спираха многократно, докато Plezy беше във фонов режим. Проверете настройките за батерията или работата на Plezy във фонов режим.',
 			'downloads.backgroundWarning.openSettings' => 'Отвори настройките',
@@ -4852,7 +4597,6 @@ extension on TranslationsBg {
 			'metadataEdit.screenTitle' => 'Редактиране на метаданни',
 			'metadataEdit.basicInfo' => 'Основна информация',
 			'metadataEdit.artwork' => 'Обложка',
-			'metadataEdit.advancedSettings' => 'Разширени настройки',
 			'metadataEdit.title' => 'Заглавие',
 			'metadataEdit.sortTitle' => 'Заглавие за сортиране',
 			'metadataEdit.originalTitle' => 'Оригинално заглавие',
@@ -4881,38 +4625,6 @@ extension on TranslationsBg {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Вариант за обложка ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Вариант за обложка ${index}, избран',
 			'metadataEdit.notSet' => 'Не е зададено',
-			'metadataEdit.libraryDefault' => 'По подразбиране за библиотеката',
-			'metadataEdit.accountDefault' => 'По подразбиране за акаунта',
-			'metadataEdit.seriesDefault' => 'По подразбиране за сериала',
-			'metadataEdit.episodeSorting' => 'Сортиране на епизоди',
-			'metadataEdit.oldestFirst' => 'Най-старите първо',
-			'metadataEdit.newestFirst' => 'Най-новите първо',
-			'metadataEdit.keep' => 'Запазвай',
-			'metadataEdit.allEpisodes' => 'Всички епизоди',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} последни епизода',
-			'metadataEdit.latestEpisode' => 'Последен епизод',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Епизоди, добавени през последните ${count} дни',
-			'metadataEdit.deleteAfterPlaying' => 'Изтрий епизодите след възпроизвеждане',
-			'metadataEdit.never' => 'Никога',
-			'metadataEdit.afterADay' => 'След един ден',
-			'metadataEdit.afterAWeek' => 'След една седмица',
-			'metadataEdit.afterAMonth' => 'След един месец',
-			'metadataEdit.onNextRefresh' => 'При следващо опресняване',
-			'metadataEdit.seasons' => 'Сезони',
-			'metadataEdit.show' => 'Покажи',
-			'metadataEdit.hide' => 'Скрий',
-			'metadataEdit.episodeOrdering' => 'Подредба на епизодите',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (по излъчване)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (по излъчване)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (абсолютна подредба)',
-			'metadataEdit.metadataLanguage' => 'Език на метаданните',
-			'metadataEdit.useOriginalTitle' => 'Използвай оригиналното заглавие',
-			'metadataEdit.preferredAudioLanguage' => 'Предпочитан аудио език',
-			'metadataEdit.preferredSubtitleLanguage' => 'Предпочитан език за субтитри',
-			'metadataEdit.subtitleMode' => 'Режим за автоматичен избор на субтитри',
-			'metadataEdit.manuallySelected' => 'Ръчно избрани',
-			'metadataEdit.shownWithForeignAudio' => 'Показване при чуждоезично аудио',
-			'metadataEdit.alwaysEnabled' => 'Винаги включени',
 			'metadataEdit.tags' => 'Тагове',
 			'metadataEdit.addTag' => 'Добави таг',
 			'metadataEdit.genre' => 'Жанр',
@@ -4920,24 +4632,8 @@ extension on TranslationsBg {
 			'metadataEdit.writer' => 'Сценарист',
 			'metadataEdit.producer' => 'Продуцент',
 			'metadataEdit.country' => 'Държава',
-			'metadataEdit.collection' => 'Колекция',
 			'metadataEdit.label' => 'Етикет',
 			'metadataEdit.quickTag' => 'Бърз таг...',
-			'matchScreen.match' => 'Съпостави...',
-			'matchScreen.fixMatch' => 'Поправи съвпадение...',
-			'matchScreen.unmatch' => 'Премахни съвпадение',
-			'matchScreen.unmatchConfirm' => 'Да се изчисти ли това съвпадение? Plex ще го третира като несъпоставено, докато не бъде съпоставено отново.',
-			'matchScreen.unmatchSuccess' => 'Съвпадението на елемента е премахнато',
-			'matchScreen.unmatchFailed' => 'Неуспешно премахване на съвпадението на елемента',
-			'matchScreen.matchApplied' => 'Съвпадението е приложено',
-			'matchScreen.matchFailed' => 'Неуспешно прилагане на съвпадение',
-			'matchScreen.titleHint' => 'Заглавие',
-			'matchScreen.yearHint' => 'Година',
-			'matchScreen.search' => 'Търсене',
-			'matchScreen.noMatchesFound' => 'Няма намерени съвпадения',
-			'serverTasks.title' => 'Задачи на сървъра',
-			'serverTasks.failedToLoad' => 'Неуспешно зареждане на задачи',
-			'serverTasks.noTasks' => 'Няма изпълняващи се задачи',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Свързан',
 			'trakt.connectedAs' => ({required Object username}) => 'Свързан като @${username}',
@@ -5049,15 +4745,9 @@ extension on TranslationsBg {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Сървърът не може да бъде достигнат: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Входът е неуспешен: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect не бе успешно: ${error}',
-			'addServer.addPlexTitle' => 'Вход с Plex',
-			'addServer.pinExpired' => 'PIN-ът изтече преди вход. Моля, опитайте отново.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Неуспешна регистрация на акаунт: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Въведете URL адреса на вашия ${product} сървър',
 			'addServer.addConnectionTitle' => 'Добави връзка',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Добави към ${name}',
-			'addServer.signInWithPlexCard' => 'Вход с Plex',
-			'addServer.signInWithPlexCardSubtitle' => 'Удостоверете това устройство. Споделените сървъри се добавят.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Удостоверете Plex акаунт. Домашните потребители стават профили.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Свържи се с ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Въведете URL адреса на сървъра, потребителското име и паролата.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Впишете се в своя ${product} сървър. Обвързва се с ${name}.',
@@ -5078,8 +4768,6 @@ extension on TranslationsBg {
 			'addServer.noReachableServer' => ({required Object product}) => 'Не беше намерен достъпен сървър на ${product}',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Тези URL адреси сочат към различни сървъри на ${product}',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Този URL не съответства на сървъра на ${product}',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Сървърът пренасочи към неподдържан URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.',
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',

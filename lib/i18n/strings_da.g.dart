@@ -65,7 +65,6 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$da errors = _Translations$errors$da._(_root);
 	@override late final _Translations$libraries$da libraries = _Translations$libraries$da._(_root);
 	@override late final _Translations$about$da about = _Translations$about$da._(_root);
-	@override late final _Translations$serverSelection$da serverSelection = _Translations$serverSelection$da._(_root);
 	@override late final _Translations$hubDetail$da hubDetail = _Translations$hubDetail$da._(_root);
 	@override late final _Translations$logs$da logs = _Translations$logs$da._(_root);
 	@override late final _Translations$startup$da startup = _Translations$startup$da._(_root);
@@ -84,8 +83,6 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$da performanceOverlay = _Translations$performanceOverlay$da._(_root);
 	@override late final _Translations$externalPlayer$da externalPlayer = _Translations$externalPlayer$da._(_root);
 	@override late final _Translations$metadataEdit$da metadataEdit = _Translations$metadataEdit$da._(_root);
-	@override late final _Translations$matchScreen$da matchScreen = _Translations$matchScreen$da._(_root);
-	@override late final _Translations$serverTasks$da serverTasks = _Translations$serverTasks$da._(_root);
 	@override late final _Translations$trakt$da trakt = _Translations$trakt$da._(_root);
 	@override late final _Translations$seerr$da seerr = _Translations$seerr$da._(_root);
 	@override late final _Translations$services$da services = _Translations$services$da._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$da extends Translations$auth$en {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Log ind med Plex';
-	@override String get showQRCode => 'Vis QR-kode';
-	@override String get authenticate => 'Godkend';
-	@override String get authenticationTimeout => 'Godkendelsen tog for lang tid. Prøv igen.';
-	@override String get scanQRToSignIn => 'Scan denne QR-kode for at logge ind';
-	@override String get waitingForAuth => 'Venter på godkendelse...\nLog ind fra din browser.';
-	@override String get useBrowser => 'Brug browseren';
-	@override String get or => 'eller';
 	@override String connectToMediaBrowser({required Object product}) => 'Opret forbindelse til ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Brug Quick Connect';
@@ -125,7 +114,6 @@ class _Translations$auth$da extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Annuller';
 	@override String get quickConnectExpired => 'Quick Connect er udløbet. Prøv igen.';
 	@override String get localDataRecoveryRequired => 'Plezy kunne ikke gendanne lokale loginoplysninger og ventende afspilningsdata på en sikker måde. Log ind igen.';
-	@override String get pinCheckRejected => 'Plex PIN-kontrollen blev afvist';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$da extends Translations$common$en {
 	@override String get delete => 'Slet';
 	@override String get edit => 'Rediger';
 	@override String get shuffle => 'Bland';
-	@override String get addTo => 'Tilføj til...';
 	@override String get createNew => 'Opret ny';
 	@override String get connect => 'Forbind';
 	@override String get disconnect => 'Afbryd';
@@ -268,10 +255,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get episodeAction => 'Handling for afsnit';
 	@override String get episodePlay => 'Afspil';
 	@override String get episodeDetails => 'Åbn detaljer';
-	@override String get useGlobalHubs => 'Brug startlayout';
-	@override String get useGlobalHubsDescription => 'Vis samlet startsideindhold. Brug ellers biblioteksanbefalinger.';
-	@override String get showServerNameOnHubs => 'Vis servernavn på hubber';
-	@override String get showServerNameOnHubsDescription => 'Vis altid servernavne i titler på hubber.';
 	@override String get groupLibrariesByServer => 'Grupper biblioteker efter server';
 	@override String get groupLibrariesByServerDescription => 'Gruppér bibliotekerne i sidepanelet under hver medieserver.';
 	@override String get alwaysKeepSidebarOpen => 'Hold altid sidepanelet åbent';
@@ -309,8 +292,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standardkvalitet';
 	@override String get cellularQualityTitle => 'Standardkvalitet på mobildata';
 	@override String get cellularQualitySameAsDefault => 'Samme som standardkvalitet';
-	@override String get directPlayCoveredQuality => 'Afspil mindre videoer i original kvalitet';
-	@override String get directPlayCoveredQualityDescription => 'Afspil videoer, der allerede er inden for kvalitetsgrænsen, direkte i stedet for at transkode dem';
 	@override String get musicQualityTitle => 'Musikkvalitet';
 	@override String get subtitleStyling => 'Undertekststil';
 	@override String get subtitleStylingDescription => 'Tilpas underteksters udseende';
@@ -537,10 +518,8 @@ class _Translations$search$da extends Translations$search$en {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Søg film, serier, musik...';
 	@override String get tryDifferentTerm => 'Prøv en anden søgning';
 	@override String get searchYourMedia => 'Søg i dine medier';
-	@override String get enterTitleActorOrKeyword => 'Indtast titel, skuespiller eller nøgleord';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$da extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Ingen beskrivelse tilgængelig';
 	@override String get noProfilesAvailable => 'Ingen profiler tilgængelige';
 	@override String get contactAdminForProfiles => 'Kontakt din serveradministrator for at tilføje profiler';
-	@override String get unableToDetermineLibrarySection => 'Kunne ikke finde bibliotekssektionen for dette element';
 	@override String get logsCleared => 'Logfilerne blev ryddet';
 	@override String get logsCopied => 'Logfilerne blev kopieret til udklipsholderen';
 	@override String get noLogsAvailable => 'Ingen logfiler tilgængelige';
-	@override String libraryScanning({required Object title}) => 'Scanner "${title}"...';
-	@override String libraryScanStarted({required Object title}) => 'Biblioteksscanning startet for "${title}"';
-	@override String libraryScanFailed({required Object error}) => 'Kunne ikke scanne bibliotek: ${error}';
 	@override String metadataRefreshing({required Object title}) => 'Opdaterer metadata for "${title}"...';
 	@override String metadataRefreshStarted({required Object title}) => 'Metadataopdatering startet for "${title}"';
 	@override String metadataRefreshFailed({required Object error}) => 'Kunne ikke opdatere metadata: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$da extends Translations$messages$en {
 	@override String get noVideoUrl => 'Ingen video-URL er tilgængelig';
 	@override String get playbackNoMediaSources => 'Serveren returnerede ingen mediekilder, der kan afspilles';
 	@override String get playbackDataNotPrepared => 'Afspilningen blev startet, før dens data var klar';
-	@override String get streamSelectionUnavailable => 'Valg af stream er ikke tilgængeligt for denne kilde';
-	@override String get streamSelectionFailed => 'Kunne ikke anvende de valgte streams';
 	@override String get trackSelectionNotRemembered => 'Dette sporvalg gælder kun for den aktuelle afspilning.';
 	@override String get serverUnavailableForProfile => 'Ingen server er tilgængelig for den aktive profil';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$da extends Translations$profiles$en {
 	@override String get active => 'Aktiv';
 	@override String get manage => 'Administrer';
 	@override String get delete => 'Slet';
-	@override String get signOut => 'Log ud';
-	@override String get signOutPlexTitle => 'Log ud af Plex?';
-	@override String signOutPlexMessage({required Object displayName}) => 'Fjern ${displayName} og alle Plex Home-brugere? Du kan altid logge ind igen.';
-	@override String get signedOutPlex => 'Logget ud af Plex.';
-	@override String get signOutFailed => 'Kunne ikke logge ud.';
 	@override String get sectionTitle => 'Profiler';
 	@override String get summarySingle => 'Tilføj profiler for at kombinere administrerede brugere med lokale identiteter';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} profiler · aktiv: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$da extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => 'Fjern ${displayName} og forbindelserne. Servere forbliver tilgængelige.';
 	@override String get profileNameLabel => 'Profilnavn';
 	@override String get pinProtectionLabel => 'PIN-beskyttelse';
-	@override String get pinManagedByPlex => 'PIN administreres af Plex. Rediger på plex.tv.';
-	@override String get noPinSetEditOnPlex => 'Ingen PIN-kode angivet. Hvis der skal kræves en, skal du redigere Plex Home-brugeren på plex.tv.';
 	@override String get setPin => 'Angiv PIN';
 	@override String get setPinTitle => 'Angiv PIN';
 	@override String get confirmPinTitle => 'Bekræft PIN';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$da extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Slet profil';
 	@override String get noConnectionsHint => 'Ingen forbindelser — tilføj en for at bruge denne profil.';
 	@override String get noConnections => 'Ingen forbindelser';
-	@override String get plexHomeAccount => 'Plex Home-konto';
-	@override String plexAccountChip({required Object account}) => 'Plex-konto: ${account}';
-	@override String plexAccountUserChip({required Object user, required Object account}) => '${user} via ${account}';
 	@override String get connectionDefault => 'Standard';
-	@override String connectionAs({required Object displayName}) => 'som ${displayName}';
 	@override String get makeDefault => 'Gør til standard';
 	@override String get removeConnection => 'Fjern';
 	@override String get profileRenamed => 'Profil omdøbt.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$da extends Translations$profiles$en {
 	@override String get borrowFailed => 'Kunne ikke låne forbindelse.';
 	@override String get incorrectPin => 'Forkert PIN.';
 	@override String get incorrectPinTryAgain => 'Forkert PIN. Prøv igen.';
-	@override String get sourceProfileMissingParentAccount => 'Kildeprofilen mangler sin overordnede konto.';
-	@override String get failedToLoadHomeUsers => 'Kunne ikke indlæse dine Plex Home-brugere. Tjek din forbindelse, og prøv igen.';
-	@override String get failedToVerifyPin => 'Kunne ikke bekræfte PIN.';
 	@override String get newProfile => 'Ny profil';
 	@override String get profileNameHint => 'f.eks. Gæster, Børn, Familiens stue';
 	@override String get pinProtectionOptional => 'PIN-beskyttelse (valgfri)';
 	@override String get pinExplain => 'Der kræves en 4-cifret PIN-kode for at skifte profil.';
 	@override String get continueButton => 'Fortsæt';
 	@override String get pinsDontMatch => 'PIN-koderne matcher ikke';
-	@override String get tokenIdentityMismatch => 'Plex-profiltokenet blev knyttet til en uventet server';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$da extends Translations$errors$en {
 	@override String get connectionFailed => 'Kan ikke oprette forbindelse til medieserver';
 	@override String unableToLoad({required Object context}) => 'Kunne ikke indlæse ${context}. Prøv igen.';
 	@override String get noClientAvailable => 'Ingen klient tilgængelig';
-	@override String get pleaseEnterToken => 'Indtast et token';
-	@override String get invalidToken => 'Ugyldigt token';
-	@override String failedToVerifyToken({required Object error}) => 'Kunne ikke verificere token: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => 'Kunne ikke skifte til ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => 'Kunne ikke slette ${displayName}';
 	@override String get failedToRate => 'Kunne ikke opdatere bedømmelsen';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$da extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Biblioteker';
 	@override String get fallbackTitle => 'Bibliotek';
-	@override String get scanLibraryFiles => 'Scan biblioteksfiler';
-	@override String get scanLibrary => 'Scan bibliotek';
-	@override String get analyze => 'Analysér';
-	@override String get analyzeLibrary => 'Analysér bibliotek';
 	@override String get refreshMetadata => 'Opdater metadata';
-	@override String get emptyTrash => 'Tøm papirkurv';
-	@override String emptyingTrash({required Object title}) => 'Tømmer papirkurv for "${title}"...';
-	@override String trashEmptied({required Object title}) => 'Papirkurv tømt for "${title}"';
-	@override String failedToEmptyTrash({required Object error}) => 'Kunne ikke tømme papirkurv: ${error}';
-	@override String analyzing({required Object title}) => 'Analyserer "${title}"...';
-	@override String analysisStarted({required Object title}) => 'Analyse startet for "${title}"';
-	@override String failedToAnalyze({required Object error}) => 'Kunne ikke analysere bibliotek: ${error}';
 	@override String get noLibrariesFound => 'Ingen biblioteker fundet';
 	@override String get allLibrariesHidden => 'Alle biblioteker er skjult';
 	@override String hiddenLibrariesCount({required Object count}) => 'Skjulte biblioteker (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$da extends Translations$libraries$en {
 	@override String get resetFilters => 'Nulstil filtre';
 	@override String get all => 'Alle';
 	@override String get clearAll => 'Ryd alle';
-	@override String scanLibraryConfirm({required Object title}) => 'Er du sikker på, at du vil scanne "${title}"?';
-	@override String analyzeLibraryConfirm({required Object title}) => 'Er du sikker på, at du vil analysere "${title}"?';
 	@override String refreshMetadataConfirm({required Object title}) => 'Er du sikker på, at du vil opdatere metadata for "${title}"?';
-	@override String emptyTrashConfirm({required Object title}) => 'Er du sikker på, at du vil tømme papirkurven for "${title}"?';
 	@override String get manageLibraries => 'Administrer biblioteker';
 	@override String get sort => 'Sortér';
 	@override String get sortBy => 'Sortér efter';
 	@override String get filters => 'Filtre';
 	@override String get confirmActionMessage => 'Er du sikker på, at du vil udføre denne handling?';
-	@override String get showLibrary => 'Vis bibliotek';
-	@override String get hideLibrary => 'Skjul bibliotek';
 	@override String get libraryOptions => 'Biblioteksindstillinger';
 	@override String get content => 'biblioteksindhold';
 	@override String get selectLibrary => 'Vælg bibliotek';
@@ -1321,18 +1260,6 @@ class _Translations$about$da extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Version ${version}';
 	@override String get appDescription => 'En smuk Plex-, Jellyfin- og Emby-klient bygget med Flutter';
 	@override String get viewLicensesDescription => 'Se licenser for tredjepartsbiblioteker';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$da extends Translations$serverSelection$en {
-	_Translations$serverSelection$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => 'Ingen servere fundet for ${username} (${email})';
-	@override String failedToLoadServers({required Object error}) => 'Kunne ikke indlæse servere: ${error}';
-	@override String get noValidServers => 'Der blev ikke fundet nogen brugbare servere på denne konto';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$da extends Translations$liveTv$en {
 	@override String get noPrograms => 'Ingen programdata tilgængelige';
 	@override String get liveStreamFailed => 'Livestream mislykkedes';
 	@override String get unknownProgram => 'Ukendt program';
-	@override String get unknownHub => 'Ukendt';
-	@override String get unknownError => 'Ukendt fejl';
 	@override String channelNumber({required Object number}) => 'Kanal ${number}';
 	@override String get unknownChannel => 'Ukendt kanal';
 	@override String get live => 'LIVE';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$da extends Translations$liveTv$en {
 	@override String get daytime => 'Dagtid';
 	@override String get evening => 'Aften';
 	@override String get lateNight => 'Sen aften';
-	@override String get whatsOn => 'Hvad vises der?';
 	@override String get watchChannel => 'Se kanal';
 	@override String get favorites => 'Favoritter';
 	@override String get reorderFavorites => 'Omarranger favoritter';
@@ -1588,16 +1512,6 @@ class _Translations$collections$da extends Translations$collections$en {
 	@override String get deleteFailed => 'Kunne ikke slette samling';
 	@override String deleteFailedWithError({required Object error}) => 'Kunne ikke slette samling: ${error}';
 	@override String get selectCollection => 'Vælg samling';
-	@override String get collectionName => 'Samlingsnavn';
-	@override String get enterCollectionName => 'Indtast samlingsnavn';
-	@override String get addedToCollection => 'Tilføjet til samling';
-	@override String get errorAddingToCollection => 'Kunne ikke tilføje til samling';
-	@override String get created => 'Samling oprettet';
-	@override String get removeFromCollection => 'Fjern fra samling';
-	@override String removeFromCollectionConfirm({required Object title}) => 'Fjern "${title}" fra denne samling?';
-	@override String get removedFromCollection => 'Fjernet fra samling';
-	@override String get removeFromCollectionFailed => 'Kunne ikke fjerne fra samling';
-	@override String removeFromCollectionError({required Object error}) => 'Fejl ved fjernelse fra samling: ${error}';
 	@override String get searchCollections => 'Søg i samlinger...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$da extends Translations$playlists$en {
 	@override String get title => 'Playlister';
 	@override String get playlist => 'Playliste';
 	@override String get noPlaylists => 'Ingen playlister fundet';
-	@override String get create => 'Opret playliste';
-	@override String get playlistName => 'Playlistenavn';
-	@override String get enterPlaylistName => 'Indtast playlistenavn';
 	@override String get delete => 'Slet playliste';
 	@override String get removeItem => 'Fjern fra playliste';
 	@override String get smartPlaylist => 'Smart playliste';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$da extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Denne playliste er tom';
 	@override String get deleteConfirm => 'Slet playliste?';
 	@override String deleteMessage({required Object name}) => 'Er du sikker på, at du vil slette "${name}"?';
-	@override String get created => 'Playliste oprettet';
 	@override String get deleted => 'Playliste slettet';
-	@override String get itemAdded => 'Tilføjet til playliste';
 	@override String get itemRemoved => 'Fjernet fra playliste';
 	@override String get selectPlaylist => 'Vælg playliste';
 	@override String get searchPlaylists => 'Søg i playlister...';
-	@override String get errorCreating => 'Kunne ikke oprette playliste';
 	@override String get errorDeleting => 'Kunne ikke slette playliste';
-	@override String get errorLoading => 'Kunne ikke indlæse playlister';
-	@override String get errorAdding => 'Kunne ikke tilføje til playliste';
 	@override String get errorReordering => 'Kunne ikke ændre rækkefølge på playlisteelement';
 	@override String get errorRemoving => 'Kunne ikke fjerne fra playliste';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$da extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Rediger metadata';
 	@override String get basicInfo => 'Grundlæggende oplysninger';
 	@override String get artwork => 'Grafik';
-	@override String get advancedSettings => 'Avancerede indstillinger';
 	@override String get title => 'Titel';
 	@override String get sortTitle => 'Sorteringstitel';
 	@override String get originalTitle => 'Originaltitel';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$da extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Grafikvalg ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Grafikvalg ${index}, valgt';
 	@override String get notSet => 'Ikke indstillet';
-	@override String get libraryDefault => 'Biblioteksstandard';
-	@override String get accountDefault => 'Kontostandard';
-	@override String get seriesDefault => 'Seriestandard';
-	@override String get episodeSorting => 'Episodesortering';
-	@override String get oldestFirst => 'Ældste først';
-	@override String get newestFirst => 'Nyeste først';
-	@override String get keep => 'Behold';
-	@override String get allEpisodes => 'Alle episoder';
-	@override String latestEpisodes({required Object count}) => '${count} seneste episoder';
-	@override String get latestEpisode => 'Seneste episode';
-	@override String episodesAddedPastDays({required Object count}) => 'Episoder tilføjet de seneste ${count} dage';
-	@override String get deleteAfterPlaying => 'Slet episoder efter afspilning';
-	@override String get never => 'Aldrig';
-	@override String get afterADay => 'Efter en dag';
-	@override String get afterAWeek => 'Efter en uge';
-	@override String get afterAMonth => 'Efter en måned';
-	@override String get onNextRefresh => 'Ved næste opdatering';
-	@override String get seasons => 'Sæsoner';
-	@override String get show => 'Vis';
-	@override String get hide => 'Skjul';
-	@override String get episodeOrdering => 'Episoderækkefølge';
-	@override String get tmdbAiring => 'The Movie Database (udsendt)';
-	@override String get tvdbAiring => 'TheTVDB (udsendt)';
-	@override String get tvdbAbsolute => 'TheTVDB (Absolut)';
-	@override String get metadataLanguage => 'Metadatasprog';
-	@override String get useOriginalTitle => 'Brug originaltitel';
-	@override String get preferredAudioLanguage => 'Foretrukket lydsprog';
-	@override String get preferredSubtitleLanguage => 'Foretrukket undertekstsprog';
-	@override String get subtitleMode => 'Automatisk valg af undertekster';
-	@override String get manuallySelected => 'Manuelt valgt';
-	@override String get shownWithForeignAudio => 'Vis ved fremmedsproget lyd';
-	@override String get alwaysEnabled => 'Altid aktiveret';
 	@override String get tags => 'Tags';
 	@override String get addTag => 'Tilføj tag';
 	@override String get genre => 'Genre';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$da extends Translations$metadataEdit$en {
 	@override String get writer => 'Forfatter';
 	@override String get producer => 'Producer';
 	@override String get country => 'Land';
-	@override String get collection => 'Samling';
 	@override String get label => 'Etiket';
 	@override String get quickTag => 'Hurtigt tag...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$da extends Translations$matchScreen$en {
-	_Translations$matchScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Match...';
-	@override String get fixMatch => 'Ret match...';
-	@override String get unmatch => 'Fjern match';
-	@override String get unmatchConfirm => 'Ryd dette match? Plex behandler det som umatchet, indtil det matches igen.';
-	@override String get unmatchSuccess => 'Match fjernet';
-	@override String get unmatchFailed => 'Kunne ikke fjerne match';
-	@override String get matchApplied => 'Match anvendt';
-	@override String get matchFailed => 'Kunne ikke anvende match';
-	@override String get titleHint => 'Titel';
-	@override String get yearHint => 'År';
-	@override String get search => 'Søg';
-	@override String get noMatchesFound => 'Ingen match fundet';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$da extends Translations$serverTasks$en {
-	_Translations$serverTasks$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Serveropgaver';
-	@override String get failedToLoad => 'Kunne ikke indlæse opgaver';
-	@override String get noTasks => 'Ingen opgaver kører';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$da extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Kunne ikke nå serveren: ${error}';
 	@override String signInFailed({required Object error}) => 'Kunne ikke logge ind: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect mislykkedes: ${error}';
-	@override String get addPlexTitle => 'Log ind med Plex';
-	@override String get pinExpired => 'PIN-koden udløb før login. Prøv igen.';
-	@override String failedToRegisterAccount({required Object error}) => 'Kunne ikke registrere kontoen: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => 'Indtast din ${product}-server-URL';
 	@override String get addConnectionTitle => 'Tilføj forbindelse';
 	@override String addConnectionTitleScoped({required Object name}) => 'Tilføj til ${name}';
-	@override String get signInWithPlexCard => 'Log ind med Plex';
-	@override String get signInWithPlexCardSubtitle => 'Godkend denne enhed. Delte servere tilføjes.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Godkend en Plex-konto. Plex Home-brugere bliver til profiler.';
 	@override String connectToMediaBrowserCard({required Object product}) => 'Opret forbindelse til ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => 'Indtast din server-URL, brugernavn og adgangskode.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => 'Log ind på din ${product}-server. Tilknyttes til ${name}.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$da extends Translations$libraries$sortL
 	@override String get rating => 'Vurdering';
 	@override String get communityRating => 'Fællesskabsvurdering';
 	@override String get criticRating => 'Kritikerbedømmelse';
-	@override String get userRating => 'Brugerbedømmelse';
 	@override String get datePlayed => 'Afspilningsdato';
 	@override String get playCount => 'Antal afspilninger';
 	@override String get productionYear => 'Produktionsår';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$da extends Translations$libraries$sortL
 	@override String get airTime => 'Sendetid';
 	@override String get studio => 'Studie';
 	@override String get random => 'Tilfældig';
-	@override String get dateShared => 'Delt dato';
-	@override String get latestEpisodeAirDate => 'Seneste episodes premieredato';
 	@override String get lastEpisodeDateAdded => 'Dato for senest tilføjede episode';
 	@override String get dateDownloaded => 'Downloadet dato';
 	@override String get size => 'Størrelse';
@@ -3025,14 +2855,6 @@ extension on TranslationsDa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Log ind med Plex',
-			'auth.showQRCode' => 'Vis QR-kode',
-			'auth.authenticate' => 'Godkend',
-			'auth.authenticationTimeout' => 'Godkendelsen tog for lang tid. Prøv igen.',
-			'auth.scanQRToSignIn' => 'Scan denne QR-kode for at logge ind',
-			'auth.waitingForAuth' => 'Venter på godkendelse...\nLog ind fra din browser.',
-			'auth.useBrowser' => 'Brug browseren',
-			'auth.or' => 'eller',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Opret forbindelse til ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Brug Quick Connect',
@@ -3041,7 +2863,6 @@ extension on TranslationsDa {
 			'auth.quickConnectCancel' => 'Annuller',
 			'auth.quickConnectExpired' => 'Quick Connect er udløbet. Prøv igen.',
 			'auth.localDataRecoveryRequired' => 'Plezy kunne ikke gendanne lokale loginoplysninger og ventende afspilningsdata på en sikker måde. Log ind igen.',
-			'auth.pinCheckRejected' => 'Plex PIN-kontrollen blev afvist',
 			'common.cancel' => 'Annuller',
 			'common.save' => 'Gem',
 			'common.close' => 'Luk',
@@ -3059,7 +2880,6 @@ extension on TranslationsDa {
 			'common.delete' => 'Slet',
 			'common.edit' => 'Rediger',
 			'common.shuffle' => 'Bland',
-			'common.addTo' => 'Tilføj til...',
 			'common.createNew' => 'Opret ny',
 			'common.connect' => 'Forbind',
 			'common.disconnect' => 'Afbryd',
@@ -3169,10 +2989,6 @@ extension on TranslationsDa {
 			'settings.episodeAction' => 'Handling for afsnit',
 			'settings.episodePlay' => 'Afspil',
 			'settings.episodeDetails' => 'Åbn detaljer',
-			'settings.useGlobalHubs' => 'Brug startlayout',
-			'settings.useGlobalHubsDescription' => 'Vis samlet startsideindhold. Brug ellers biblioteksanbefalinger.',
-			'settings.showServerNameOnHubs' => 'Vis servernavn på hubber',
-			'settings.showServerNameOnHubsDescription' => 'Vis altid servernavne i titler på hubber.',
 			'settings.groupLibrariesByServer' => 'Grupper biblioteker efter server',
 			'settings.groupLibrariesByServerDescription' => 'Gruppér bibliotekerne i sidepanelet under hver medieserver.',
 			'settings.alwaysKeepSidebarOpen' => 'Hold altid sidepanelet åbent',
@@ -3210,8 +3026,6 @@ extension on TranslationsDa {
 			'settings.defaultQualityTitle' => 'Standardkvalitet',
 			'settings.cellularQualityTitle' => 'Standardkvalitet på mobildata',
 			'settings.cellularQualitySameAsDefault' => 'Samme som standardkvalitet',
-			'settings.directPlayCoveredQuality' => 'Afspil mindre videoer i original kvalitet',
-			'settings.directPlayCoveredQualityDescription' => 'Afspil videoer, der allerede er inden for kvalitetsgrænsen, direkte i stedet for at transkode dem',
 			'settings.musicQualityTitle' => 'Musikkvalitet',
 			'settings.subtitleStyling' => 'Undertekststil',
 			'settings.subtitleStylingDescription' => 'Tilpas underteksters udseende',
@@ -3429,10 +3243,8 @@ extension on TranslationsDa {
 			'settings.playerScopeLibrary' => 'Pr. bibliotek',
 			'settings.playerScopeTitle' => 'Pr. serie eller film',
 			'settings.exportDialogTitle' => 'Eksportér Plezy-indstillinger',
-			'search.hint' => 'Søg film, serier, musik...',
 			'search.tryDifferentTerm' => 'Prøv en anden søgning',
 			'search.searchYourMedia' => 'Søg i dine medier',
-			'search.enterTitleActorOrKeyword' => 'Indtast titel, skuespiller eller nøgleord',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Indstil genvej for ${actionName}',
 			'hotkeys.clearShortcut' => 'Ryd genvej',
 			'hotkeys.noShortcutSet' => 'Ingen genvej angivet',
@@ -3536,8 +3348,6 @@ extension on TranslationsDa {
 			'fileInfo.externalDelivery' => 'Kan leveres separat',
 			'fileInfo.sidecarPath' => 'Sidecar-sti',
 			'fileInfo.sourceStream' => 'Kopieret fra',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Midlertidig',
 			'fileInfo.timeBase' => 'Tidsbase',
 			'fileInfo.overallBitrate' => 'Samlet bitrate',
@@ -3556,6 +3366,8 @@ extension on TranslationsDa {
 			'fileInfo.optimizedForStreaming' => 'Optimeret til streaming',
 			'fileInfo.has64bitOffsets' => '64-bit-forskydninger',
 			'fileInfo.protocol' => 'Protokol',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Medietype',
 			'fileInfo.sourceKind' => 'Kildetype',
 			'fileInfo.optimizedVersion' => 'Optimeret version',
@@ -3777,13 +3589,9 @@ extension on TranslationsDa {
 			'messages.noDescriptionAvailable' => 'Ingen beskrivelse tilgængelig',
 			'messages.noProfilesAvailable' => 'Ingen profiler tilgængelige',
 			'messages.contactAdminForProfiles' => 'Kontakt din serveradministrator for at tilføje profiler',
-			'messages.unableToDetermineLibrarySection' => 'Kunne ikke finde bibliotekssektionen for dette element',
 			'messages.logsCleared' => 'Logfilerne blev ryddet',
 			'messages.logsCopied' => 'Logfilerne blev kopieret til udklipsholderen',
 			'messages.noLogsAvailable' => 'Ingen logfiler tilgængelige',
-			'messages.libraryScanning' => ({required Object title}) => 'Scanner "${title}"...',
-			'messages.libraryScanStarted' => ({required Object title}) => 'Biblioteksscanning startet for "${title}"',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Kunne ikke scanne bibliotek: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => 'Opdaterer metadata for "${title}"...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => 'Metadataopdatering startet for "${title}"',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Kunne ikke opdatere metadata: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsDa {
 			'messages.noVideoUrl' => 'Ingen video-URL er tilgængelig',
 			'messages.playbackNoMediaSources' => 'Serveren returnerede ingen mediekilder, der kan afspilles',
 			'messages.playbackDataNotPrepared' => 'Afspilningen blev startet, før dens data var klar',
-			'messages.streamSelectionUnavailable' => 'Valg af stream er ikke tilgængeligt for denne kilde',
-			'messages.streamSelectionFailed' => 'Kunne ikke anvende de valgte streams',
 			'messages.trackSelectionNotRemembered' => 'Dette sporvalg gælder kun for den aktuelle afspilning.',
 			'messages.serverUnavailableForProfile' => 'Ingen server er tilgængelig for den aktive profil',
 			'subtitlingStyling.text' => 'Tekst',
@@ -3867,11 +3673,6 @@ extension on TranslationsDa {
 			'profiles.active' => 'Aktiv',
 			'profiles.manage' => 'Administrer',
 			'profiles.delete' => 'Slet',
-			'profiles.signOut' => 'Log ud',
-			'profiles.signOutPlexTitle' => 'Log ud af Plex?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => 'Fjern ${displayName} og alle Plex Home-brugere? Du kan altid logge ind igen.',
-			'profiles.signedOutPlex' => 'Logget ud af Plex.',
-			'profiles.signOutFailed' => 'Kunne ikke logge ud.',
 			'profiles.sectionTitle' => 'Profiler',
 			'profiles.summarySingle' => 'Tilføj profiler for at kombinere administrerede brugere med lokale identiteter',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profiler · aktiv: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsDa {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => 'Fjern ${displayName} og forbindelserne. Servere forbliver tilgængelige.',
 			'profiles.profileNameLabel' => 'Profilnavn',
 			'profiles.pinProtectionLabel' => 'PIN-beskyttelse',
-			'profiles.pinManagedByPlex' => 'PIN administreres af Plex. Rediger på plex.tv.',
-			'profiles.noPinSetEditOnPlex' => 'Ingen PIN-kode angivet. Hvis der skal kræves en, skal du redigere Plex Home-brugeren på plex.tv.',
 			'profiles.setPin' => 'Angiv PIN',
 			'profiles.setPinTitle' => 'Angiv PIN',
 			'profiles.confirmPinTitle' => 'Bekræft PIN',
@@ -3895,11 +3694,7 @@ extension on TranslationsDa {
 			'profiles.deleteProfileButton' => 'Slet profil',
 			'profiles.noConnectionsHint' => 'Ingen forbindelser — tilføj en for at bruge denne profil.',
 			'profiles.noConnections' => 'Ingen forbindelser',
-			'profiles.plexHomeAccount' => 'Plex Home-konto',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gør til standard',
 			'profiles.removeConnection' => 'Fjern',
 			'profiles.profileRenamed' => 'Profil omdøbt.',
@@ -3913,16 +3708,12 @@ extension on TranslationsDa {
 			'profiles.borrowFailed' => 'Kunne ikke låne forbindelse.',
 			'profiles.incorrectPin' => 'Forkert PIN.',
 			'profiles.incorrectPinTryAgain' => 'Forkert PIN. Prøv igen.',
-			'profiles.sourceProfileMissingParentAccount' => 'Kildeprofilen mangler sin overordnede konto.',
-			'profiles.failedToLoadHomeUsers' => 'Kunne ikke indlæse dine Plex Home-brugere. Tjek din forbindelse, og prøv igen.',
-			'profiles.failedToVerifyPin' => 'Kunne ikke bekræfte PIN.',
 			'profiles.newProfile' => 'Ny profil',
 			'profiles.profileNameHint' => 'f.eks. Gæster, Børn, Familiens stue',
 			'profiles.pinProtectionOptional' => 'PIN-beskyttelse (valgfri)',
 			'profiles.pinExplain' => 'Der kræves en 4-cifret PIN-kode for at skifte profil.',
 			'profiles.continueButton' => 'Fortsæt',
 			'profiles.pinsDontMatch' => 'PIN-koderne matcher ikke',
-			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet blev knyttet til en uventet server',
 			'connections.sectionTitle' => 'Forbindelser',
 			'connections.addConnection' => 'Tilføj forbindelse',
 			'connections.addConnectionSubtitleNoProfile' => 'Log ind med Plex eller forbind til en Jellyfin- eller Emby-server',
@@ -4020,9 +3811,6 @@ extension on TranslationsDa {
 			'errors.connectionFailed' => 'Kan ikke oprette forbindelse til medieserver',
 			'errors.unableToLoad' => ({required Object context}) => 'Kunne ikke indlæse ${context}. Prøv igen.',
 			'errors.noClientAvailable' => 'Ingen klient tilgængelig',
-			'errors.pleaseEnterToken' => 'Indtast et token',
-			'errors.invalidToken' => 'Ugyldigt token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Kunne ikke verificere token: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Kunne ikke skifte til ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kunne ikke slette ${displayName}',
 			'errors.failedToRate' => 'Kunne ikke opdatere bedømmelsen',
@@ -4035,39 +3823,21 @@ extension on TranslationsDa {
 			'errors.reasonUnexpected' => 'der opstod en uventet fejl',
 			'libraries.title' => 'Biblioteker',
 			'libraries.fallbackTitle' => 'Bibliotek',
-			'libraries.scanLibraryFiles' => 'Scan biblioteksfiler',
-			'libraries.scanLibrary' => 'Scan bibliotek',
-			'libraries.analyze' => 'Analysér',
-			'libraries.analyzeLibrary' => 'Analysér bibliotek',
 			'libraries.refreshMetadata' => 'Opdater metadata',
-			'libraries.emptyTrash' => 'Tøm papirkurv',
-			'libraries.emptyingTrash' => ({required Object title}) => 'Tømmer papirkurv for "${title}"...',
-			'libraries.trashEmptied' => ({required Object title}) => 'Papirkurv tømt for "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kunne ikke tømme papirkurv: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Analyserer "${title}"...',
-			'libraries.analysisStarted' => ({required Object title}) => 'Analyse startet for "${title}"',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Kunne ikke analysere bibliotek: ${error}',
 			'libraries.noLibrariesFound' => 'Ingen biblioteker fundet',
 			'libraries.allLibrariesHidden' => 'Alle biblioteker er skjult',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Skjulte biblioteker (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Dette bibliotek er tomt',
 			'libraries.noItemsMatchFilters' => 'Ingen elementer matcher de aktive filtre',
 			'libraries.resetFilters' => 'Nulstil filtre',
 			'libraries.all' => 'Alle',
 			'libraries.clearAll' => 'Ryd alle',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => 'Er du sikker på, at du vil scanne "${title}"?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => 'Er du sikker på, at du vil analysere "${title}"?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => 'Er du sikker på, at du vil opdatere metadata for "${title}"?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => 'Er du sikker på, at du vil tømme papirkurven for "${title}"?',
 			'libraries.manageLibraries' => 'Administrer biblioteker',
 			'libraries.sort' => 'Sortér',
 			'libraries.sortBy' => 'Sortér efter',
 			'libraries.filters' => 'Filtre',
 			'libraries.confirmActionMessage' => 'Er du sikker på, at du vil udføre denne handling?',
-			'libraries.showLibrary' => 'Vis bibliotek',
-			'libraries.hideLibrary' => 'Skjul bibliotek',
 			'libraries.libraryOptions' => 'Biblioteksindstillinger',
 			'libraries.content' => 'biblioteksindhold',
 			'libraries.selectLibrary' => 'Vælg bibliotek',
@@ -4103,7 +3873,6 @@ extension on TranslationsDa {
 			'libraries.sortLabels.rating' => 'Vurdering',
 			'libraries.sortLabels.communityRating' => 'Fællesskabsvurdering',
 			'libraries.sortLabels.criticRating' => 'Kritikerbedømmelse',
-			'libraries.sortLabels.userRating' => 'Brugerbedømmelse',
 			'libraries.sortLabels.datePlayed' => 'Afspilningsdato',
 			'libraries.sortLabels.playCount' => 'Antal afspilninger',
 			'libraries.sortLabels.productionYear' => 'Produktionsår',
@@ -4111,11 +3880,11 @@ extension on TranslationsDa {
 			'libraries.sortLabels.officialRating' => 'Officiel vurdering',
 			'libraries.sortLabels.premiereDate' => 'Premieredato',
 			'libraries.sortLabels.startDate' => 'Startdato',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Sendetid',
 			'libraries.sortLabels.studio' => 'Studie',
 			'libraries.sortLabels.random' => 'Tilfældig',
-			'libraries.sortLabels.dateShared' => 'Delt dato',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Seneste episodes premieredato',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Dato for senest tilføjede episode',
 			'libraries.sortLabels.dateDownloaded' => 'Downloadet dato',
 			'libraries.sortLabels.size' => 'Størrelse',
@@ -4125,9 +3894,6 @@ extension on TranslationsDa {
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
 			'about.appDescription' => 'En smuk Plex-, Jellyfin- og Emby-klient bygget med Flutter',
 			'about.viewLicensesDescription' => 'Se licenser for tredjepartsbiblioteker',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Ingen servere fundet for ${username} (${email})',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Kunne ikke indlæse servere: ${error}',
-			'serverSelection.noValidServers' => 'Der blev ikke fundet nogen brugbare servere på denne konto',
 			'hubDetail.title' => 'Titel',
 			'hubDetail.releaseYear' => 'Udgivelsesår',
 			'hubDetail.dateAdded' => 'Tilføjelsesdato',
@@ -4326,8 +4092,6 @@ extension on TranslationsDa {
 			'liveTv.noPrograms' => 'Ingen programdata tilgængelige',
 			'liveTv.liveStreamFailed' => 'Livestream mislykkedes',
 			'liveTv.unknownProgram' => 'Ukendt program',
-			'liveTv.unknownHub' => 'Ukendt',
-			'liveTv.unknownError' => 'Ukendt fejl',
 			'liveTv.channelNumber' => ({required Object number}) => 'Kanal ${number}',
 			'liveTv.unknownChannel' => 'Ukendt kanal',
 			'liveTv.live' => 'LIVE',
@@ -4346,7 +4110,6 @@ extension on TranslationsDa {
 			'liveTv.daytime' => 'Dagtid',
 			'liveTv.evening' => 'Aften',
 			'liveTv.lateNight' => 'Sen aften',
-			'liveTv.whatsOn' => 'Hvad vises der?',
 			'liveTv.watchChannel' => 'Se kanal',
 			'liveTv.favorites' => 'Favoritter',
 			'liveTv.reorderFavorites' => 'Omarranger favoritter',
@@ -4418,23 +4181,10 @@ extension on TranslationsDa {
 			'collections.deleteFailed' => 'Kunne ikke slette samling',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Kunne ikke slette samling: ${error}',
 			'collections.selectCollection' => 'Vælg samling',
-			'collections.collectionName' => 'Samlingsnavn',
-			'collections.enterCollectionName' => 'Indtast samlingsnavn',
-			'collections.addedToCollection' => 'Tilføjet til samling',
-			'collections.errorAddingToCollection' => 'Kunne ikke tilføje til samling',
-			'collections.created' => 'Samling oprettet',
-			'collections.removeFromCollection' => 'Fjern fra samling',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Fjern "${title}" fra denne samling?',
-			'collections.removedFromCollection' => 'Fjernet fra samling',
-			'collections.removeFromCollectionFailed' => 'Kunne ikke fjerne fra samling',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Fejl ved fjernelse fra samling: ${error}',
 			'collections.searchCollections' => 'Søg i samlinger...',
 			'playlists.title' => 'Playlister',
 			'playlists.playlist' => 'Playliste',
 			'playlists.noPlaylists' => 'Ingen playlister fundet',
-			'playlists.create' => 'Opret playliste',
-			'playlists.playlistName' => 'Playlistenavn',
-			'playlists.enterPlaylistName' => 'Indtast playlistenavn',
 			'playlists.delete' => 'Slet playliste',
 			'playlists.removeItem' => 'Fjern fra playliste',
 			'playlists.smartPlaylist' => 'Smart playliste',
@@ -4443,16 +4193,11 @@ extension on TranslationsDa {
 			'playlists.emptyPlaylist' => 'Denne playliste er tom',
 			'playlists.deleteConfirm' => 'Slet playliste?',
 			'playlists.deleteMessage' => ({required Object name}) => 'Er du sikker på, at du vil slette "${name}"?',
-			'playlists.created' => 'Playliste oprettet',
 			'playlists.deleted' => 'Playliste slettet',
-			'playlists.itemAdded' => 'Tilføjet til playliste',
 			'playlists.itemRemoved' => 'Fjernet fra playliste',
 			'playlists.selectPlaylist' => 'Vælg playliste',
 			'playlists.searchPlaylists' => 'Søg i playlister...',
-			'playlists.errorCreating' => 'Kunne ikke oprette playliste',
 			'playlists.errorDeleting' => 'Kunne ikke slette playliste',
-			'playlists.errorLoading' => 'Kunne ikke indlæse playlister',
-			'playlists.errorAdding' => 'Kunne ikke tilføje til playliste',
 			'playlists.errorReordering' => 'Kunne ikke ændre rækkefølge på playlisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra playliste',
 			'music.goToAlbum' => 'Gå til album',
@@ -4564,8 +4309,6 @@ extension on TranslationsDa {
 			'watchTogether.errors.sessionEnded' => 'Værten afsluttede sessionen',
 			'watchTogether.errors.sessionUnavailable' => 'Kan ikke genoptage denne session. Deltag i eller opret et rum for at fortsætte.',
 			'downloads.title' => 'Downloads',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Administrer',
 			'downloads.tvShows' => 'TV-serier',
 			'downloads.movies' => 'Film',
@@ -4651,6 +4394,8 @@ extension on TranslationsDa {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android har sat Plezy i begrænset standbytilstand. Indstil batteriforbruget til "Ubegrænset".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Notifikationer om downloads er slået fra, så status og betjeningsknapper muligvis ikke er tilgængelige.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Notifikationer er slået fra. På Android 13 eller nyere er de nødvendige ved lange downloads i baggrunden.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Datasparefunktionen er slået til, hvilket blokerer downloads i baggrunden via mobildata. Downloads bør stadig køre på Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads stoppede gentagne gange, mens Plezy var i baggrunden. Tjek Plezys indstillinger for batteriforbrug eller baggrundsaktivitet.',
 			'downloads.backgroundWarning.openSettings' => 'Åbn indstillinger',
@@ -4852,7 +4597,6 @@ extension on TranslationsDa {
 			'metadataEdit.screenTitle' => 'Rediger metadata',
 			'metadataEdit.basicInfo' => 'Grundlæggende oplysninger',
 			'metadataEdit.artwork' => 'Grafik',
-			'metadataEdit.advancedSettings' => 'Avancerede indstillinger',
 			'metadataEdit.title' => 'Titel',
 			'metadataEdit.sortTitle' => 'Sorteringstitel',
 			'metadataEdit.originalTitle' => 'Originaltitel',
@@ -4881,38 +4625,6 @@ extension on TranslationsDa {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Grafikvalg ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Grafikvalg ${index}, valgt',
 			'metadataEdit.notSet' => 'Ikke indstillet',
-			'metadataEdit.libraryDefault' => 'Biblioteksstandard',
-			'metadataEdit.accountDefault' => 'Kontostandard',
-			'metadataEdit.seriesDefault' => 'Seriestandard',
-			'metadataEdit.episodeSorting' => 'Episodesortering',
-			'metadataEdit.oldestFirst' => 'Ældste først',
-			'metadataEdit.newestFirst' => 'Nyeste først',
-			'metadataEdit.keep' => 'Behold',
-			'metadataEdit.allEpisodes' => 'Alle episoder',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} seneste episoder',
-			'metadataEdit.latestEpisode' => 'Seneste episode',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Episoder tilføjet de seneste ${count} dage',
-			'metadataEdit.deleteAfterPlaying' => 'Slet episoder efter afspilning',
-			'metadataEdit.never' => 'Aldrig',
-			'metadataEdit.afterADay' => 'Efter en dag',
-			'metadataEdit.afterAWeek' => 'Efter en uge',
-			'metadataEdit.afterAMonth' => 'Efter en måned',
-			'metadataEdit.onNextRefresh' => 'Ved næste opdatering',
-			'metadataEdit.seasons' => 'Sæsoner',
-			'metadataEdit.show' => 'Vis',
-			'metadataEdit.hide' => 'Skjul',
-			'metadataEdit.episodeOrdering' => 'Episoderækkefølge',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (udsendt)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (udsendt)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Absolut)',
-			'metadataEdit.metadataLanguage' => 'Metadatasprog',
-			'metadataEdit.useOriginalTitle' => 'Brug originaltitel',
-			'metadataEdit.preferredAudioLanguage' => 'Foretrukket lydsprog',
-			'metadataEdit.preferredSubtitleLanguage' => 'Foretrukket undertekstsprog',
-			'metadataEdit.subtitleMode' => 'Automatisk valg af undertekster',
-			'metadataEdit.manuallySelected' => 'Manuelt valgt',
-			'metadataEdit.shownWithForeignAudio' => 'Vis ved fremmedsproget lyd',
-			'metadataEdit.alwaysEnabled' => 'Altid aktiveret',
 			'metadataEdit.tags' => 'Tags',
 			'metadataEdit.addTag' => 'Tilføj tag',
 			'metadataEdit.genre' => 'Genre',
@@ -4920,24 +4632,8 @@ extension on TranslationsDa {
 			'metadataEdit.writer' => 'Forfatter',
 			'metadataEdit.producer' => 'Producer',
 			'metadataEdit.country' => 'Land',
-			'metadataEdit.collection' => 'Samling',
 			'metadataEdit.label' => 'Etiket',
 			'metadataEdit.quickTag' => 'Hurtigt tag...',
-			'matchScreen.match' => 'Match...',
-			'matchScreen.fixMatch' => 'Ret match...',
-			'matchScreen.unmatch' => 'Fjern match',
-			'matchScreen.unmatchConfirm' => 'Ryd dette match? Plex behandler det som umatchet, indtil det matches igen.',
-			'matchScreen.unmatchSuccess' => 'Match fjernet',
-			'matchScreen.unmatchFailed' => 'Kunne ikke fjerne match',
-			'matchScreen.matchApplied' => 'Match anvendt',
-			'matchScreen.matchFailed' => 'Kunne ikke anvende match',
-			'matchScreen.titleHint' => 'Titel',
-			'matchScreen.yearHint' => 'År',
-			'matchScreen.search' => 'Søg',
-			'matchScreen.noMatchesFound' => 'Ingen match fundet',
-			'serverTasks.title' => 'Serveropgaver',
-			'serverTasks.failedToLoad' => 'Kunne ikke indlæse opgaver',
-			'serverTasks.noTasks' => 'Ingen opgaver kører',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Forbundet',
 			'trakt.connectedAs' => ({required Object username}) => 'Forbundet som @${username}',
@@ -5049,15 +4745,9 @@ extension on TranslationsDa {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Kunne ikke nå serveren: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Kunne ikke logge ind: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect mislykkedes: ${error}',
-			'addServer.addPlexTitle' => 'Log ind med Plex',
-			'addServer.pinExpired' => 'PIN-koden udløb før login. Prøv igen.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Kunne ikke registrere kontoen: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Indtast din ${product}-server-URL',
 			'addServer.addConnectionTitle' => 'Tilføj forbindelse',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Tilføj til ${name}',
-			'addServer.signInWithPlexCard' => 'Log ind med Plex',
-			'addServer.signInWithPlexCardSubtitle' => 'Godkend denne enhed. Delte servere tilføjes.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Godkend en Plex-konto. Plex Home-brugere bliver til profiler.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Opret forbindelse til ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Indtast din server-URL, brugernavn og adgangskode.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Log ind på din ${product}-server. Tilknyttes til ${name}.',
@@ -5078,8 +4768,6 @@ extension on TranslationsDa {
 			'addServer.noReachableServer' => ({required Object product}) => 'Der blev ikke fundet nogen ${product}-server, som kunne nås',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Disse URL\'er peger på forskellige ${product}-servere',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Denne URL stemmer ikke overens med ${product}-serveren',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Serveren videresendte til en URL, der ikke understøttes',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.',
 			'addServer.redirectInsecure' => 'Serveren videresendte fra HTTPS til en usikker URL',

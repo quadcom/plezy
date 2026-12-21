@@ -65,7 +65,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$ru errors = _Translations$errors$ru._(_root);
 	@override late final _Translations$libraries$ru libraries = _Translations$libraries$ru._(_root);
 	@override late final _Translations$about$ru about = _Translations$about$ru._(_root);
-	@override late final _Translations$serverSelection$ru serverSelection = _Translations$serverSelection$ru._(_root);
 	@override late final _Translations$hubDetail$ru hubDetail = _Translations$hubDetail$ru._(_root);
 	@override late final _Translations$logs$ru logs = _Translations$logs$ru._(_root);
 	@override late final _Translations$startup$ru startup = _Translations$startup$ru._(_root);
@@ -84,8 +83,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ru performanceOverlay = _Translations$performanceOverlay$ru._(_root);
 	@override late final _Translations$externalPlayer$ru externalPlayer = _Translations$externalPlayer$ru._(_root);
 	@override late final _Translations$metadataEdit$ru metadataEdit = _Translations$metadataEdit$ru._(_root);
-	@override late final _Translations$matchScreen$ru matchScreen = _Translations$matchScreen$ru._(_root);
-	@override late final _Translations$serverTasks$ru serverTasks = _Translations$serverTasks$ru._(_root);
 	@override late final _Translations$trakt$ru trakt = _Translations$trakt$ru._(_root);
 	@override late final _Translations$seerr$ru seerr = _Translations$seerr$ru._(_root);
 	@override late final _Translations$services$ru services = _Translations$services$ru._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$ru extends Translations$auth$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Войти через Plex';
-	@override String get showQRCode => 'Показать QR-код';
-	@override String get authenticate => 'Войти';
-	@override String get authenticationTimeout => 'Время аутентификации истекло. Попробуйте снова.';
-	@override String get scanQRToSignIn => 'Отсканируйте QR-код для входа';
-	@override String get waitingForAuth => 'Ожидание аутентификации...\nВыполните вход в браузере.';
-	@override String get useBrowser => 'Использовать браузер';
-	@override String get or => 'или';
 	@override String connectToMediaBrowser({required Object product}) => 'Подключиться к ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Использовать Quick Connect';
@@ -125,7 +114,6 @@ class _Translations$auth$ru extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Отмена';
 	@override String get quickConnectExpired => 'Срок действия Quick Connect истёк. Попробуйте снова.';
 	@override String get localDataRecoveryRequired => 'Plezy не удалось безопасно восстановить данные локального входа и несинхронизированные данные о воспроизведении. Войдите снова.';
-	@override String get pinCheckRejected => 'Проверка PIN-кода Plex была отклонена';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$ru extends Translations$common$en {
 	@override String get delete => 'Удалить';
 	@override String get edit => 'Редактировать';
 	@override String get shuffle => 'Перемешать';
-	@override String get addTo => 'Добавить в...';
 	@override String get createNew => 'Создать новый';
 	@override String get connect => 'Подключить';
 	@override String get disconnect => 'Отключить';
@@ -268,10 +255,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get episodeAction => 'Действие для эпизодов';
 	@override String get episodePlay => 'Воспроизвести';
 	@override String get episodeDetails => 'Открыть сведения';
-	@override String get useGlobalHubs => 'Использовать макет главной';
-	@override String get useGlobalHubsDescription => 'Показывать единые разделы главной. Иначе использовать рекомендации библиотек.';
-	@override String get showServerNameOnHubs => 'Показывать имя сервера в хабах';
-	@override String get showServerNameOnHubsDescription => 'Всегда показывать имена серверов в заголовках разделов.';
 	@override String get groupLibrariesByServer => 'Группировать библиотеки по серверам';
 	@override String get groupLibrariesByServerDescription => 'Группировать библиотеки боковой панели по медиасерверам.';
 	@override String get alwaysKeepSidebarOpen => 'Всегда держать боковую панель открытой';
@@ -309,8 +292,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Качество по умолчанию';
 	@override String get cellularQualityTitle => 'Качество по умолчанию в мобильной сети';
 	@override String get cellularQualitySameAsDefault => 'Как качество по умолчанию';
-	@override String get directPlayCoveredQuality => 'Воспроизводить меньшие видео в исходном качестве';
-	@override String get directPlayCoveredQualityDescription => 'Воспроизводить напрямую видео, уже укладывающиеся в ограничение качества, вместо их транскодирования';
 	@override String get musicQualityTitle => 'Качество музыки';
 	@override String get subtitleStyling => 'Стиль субтитров';
 	@override String get subtitleStylingDescription => 'Настроить внешний вид субтитров';
@@ -537,10 +518,8 @@ class _Translations$search$ru extends Translations$search$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Поиск фильмов, сериалов, музыки...';
 	@override String get tryDifferentTerm => 'Попробуйте другой запрос';
 	@override String get searchYourMedia => 'Поиск в вашей медиатеке';
-	@override String get enterTitleActorOrKeyword => 'Введите название, актёра или ключевое слово';
 }
 
 // Path: hotkeys
@@ -953,13 +932,9 @@ class _Translations$messages$ru extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Описание недоступно';
 	@override String get noProfilesAvailable => 'Профили недоступны';
 	@override String get contactAdminForProfiles => 'Обратитесь к администратору сервера для добавления профилей';
-	@override String get unableToDetermineLibrarySection => 'Не удаётся определить раздел библиотеки для этого элемента';
 	@override String get logsCleared => 'Логи очищены';
 	@override String get logsCopied => 'Логи скопированы в буфер обмена';
 	@override String get noLogsAvailable => 'Логи отсутствуют';
-	@override String libraryScanning({required Object title}) => 'Сканирование "${title}"...';
-	@override String libraryScanStarted({required Object title}) => 'Сканирование библиотеки начато для "${title}"';
-	@override String libraryScanFailed({required Object error}) => 'Не удалось отсканировать библиотеку: ${error}';
 	@override String metadataRefreshing({required Object title}) => 'Обновление метаданных "${title}"...';
 	@override String metadataRefreshStarted({required Object title}) => 'Обновление метаданных начато для "${title}"';
 	@override String metadataRefreshFailed({required Object error}) => 'Не удалось обновить метаданные: ${error}';
@@ -988,8 +963,6 @@ class _Translations$messages$ru extends Translations$messages$en {
 	@override String get noVideoUrl => 'URL видео недоступен';
 	@override String get playbackNoMediaSources => 'Сервер не вернул пригодных для воспроизведения медиаисточников';
 	@override String get playbackDataNotPrepared => 'Воспроизведение началось до того, как данные были готовы';
-	@override String get streamSelectionUnavailable => 'Выбор потоков недоступен для этого источника';
-	@override String get streamSelectionFailed => 'Не удалось применить выбранные потоки';
 	@override String get trackSelectionNotRemembered => 'Этот выбор дорожки действует только для текущего воспроизведения.';
 	@override String get serverUnavailableForProfile => 'Для активного профиля нет доступных серверов';
 }
@@ -1079,11 +1052,6 @@ class _Translations$profiles$ru extends Translations$profiles$en {
 	@override String get active => 'Активный';
 	@override String get manage => 'Управление';
 	@override String get delete => 'Удалить';
-	@override String get signOut => 'Выйти';
-	@override String get signOutPlexTitle => 'Выйти из Plex?';
-	@override String signOutPlexMessage({required Object displayName}) => 'Удалить ${displayName} и всех пользователей Plex Home? Вы сможете войти снова в любое время.';
-	@override String get signedOutPlex => 'Вы вышли из Plex.';
-	@override String get signOutFailed => 'Не удалось выйти.';
 	@override String get sectionTitle => 'Профили';
 	@override String get summarySingle => 'Добавляйте профили, чтобы сочетать управляемых пользователей и локальные профили';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} профилей · активный: ${activeName}';
@@ -1094,8 +1062,6 @@ class _Translations$profiles$ru extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => 'Удалить ${displayName} и его подключения. Серверы останутся доступны.';
 	@override String get profileNameLabel => 'Имя профиля';
 	@override String get pinProtectionLabel => 'Защита PIN-кодом';
-	@override String get pinManagedByPlex => 'PIN управляется Plex. Редактируйте на plex.tv.';
-	@override String get noPinSetEditOnPlex => 'PIN не установлен. Чтобы требовать его, отредактируйте пользователя Home на plex.tv.';
 	@override String get setPin => 'Установить PIN';
 	@override String get setPinTitle => 'Установить PIN';
 	@override String get confirmPinTitle => 'Подтвердить PIN';
@@ -1107,11 +1073,7 @@ class _Translations$profiles$ru extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Удалить профиль';
 	@override String get noConnectionsHint => 'Нет соединений — добавьте одно, чтобы использовать этот профиль.';
 	@override String get noConnections => 'Нет соединений';
-	@override String get plexHomeAccount => 'Аккаунт Plex Home';
-	@override String plexAccountChip({required Object account}) => 'Аккаунт Plex: ${account}';
-	@override String plexAccountUserChip({required Object user, required Object account}) => '${user} через ${account}';
 	@override String get connectionDefault => 'По умолчанию';
-	@override String connectionAs({required Object displayName}) => 'как ${displayName}';
 	@override String get makeDefault => 'Сделать по умолчанию';
 	@override String get removeConnection => 'Удалить';
 	@override String get profileRenamed => 'Профиль переименован.';
@@ -1125,16 +1087,12 @@ class _Translations$profiles$ru extends Translations$profiles$en {
 	@override String get borrowFailed => 'Не удалось добавить подключение.';
 	@override String get incorrectPin => 'Неверный PIN.';
 	@override String get incorrectPinTryAgain => 'Неверный PIN. Попробуйте ещё раз.';
-	@override String get sourceProfileMissingParentAccount => 'У исходного профиля отсутствует родительская учётная запись.';
-	@override String get failedToLoadHomeUsers => 'Не удалось загрузить пользователей Plex Home. Проверьте подключение и попробуйте ещё раз.';
-	@override String get failedToVerifyPin => 'Не удалось проверить PIN.';
 	@override String get newProfile => 'Новый профиль';
 	@override String get profileNameHint => 'например, Гости, Дети, Семейная комната';
 	@override String get pinProtectionOptional => 'Защита PIN-кодом (необязательно)';
 	@override String get pinExplain => 'Для переключения профилей нужен 4-значный PIN.';
 	@override String get continueButton => 'Продолжить';
 	@override String get pinsDontMatch => 'PIN-коды не совпадают';
-	@override String get tokenIdentityMismatch => 'Токен профиля Plex указал на неожиданный сервер';
 }
 
 // Path: connections
@@ -1250,9 +1208,6 @@ class _Translations$errors$ru extends Translations$errors$en {
 	@override String get connectionFailed => 'Не удалось подключиться к медиасерверу';
 	@override String unableToLoad({required Object context}) => 'Не удалось загрузить ${context}. Повторите попытку.';
 	@override String get noClientAvailable => 'Клиент недоступен';
-	@override String get pleaseEnterToken => 'Введите токен';
-	@override String get invalidToken => 'Недействительный токен';
-	@override String failedToVerifyToken({required Object error}) => 'Не удалось проверить токен: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => 'Не удалось переключиться на ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => 'Не удалось удалить ${displayName}';
 	@override String get failedToRate => 'Не удалось обновить оценку';
@@ -1274,18 +1229,7 @@ class _Translations$libraries$ru extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Библиотеки';
 	@override String get fallbackTitle => 'Библиотека';
-	@override String get scanLibraryFiles => 'Сканировать файлы библиотеки';
-	@override String get scanLibrary => 'Сканировать библиотеку';
-	@override String get analyze => 'Анализировать';
-	@override String get analyzeLibrary => 'Анализировать библиотеку';
 	@override String get refreshMetadata => 'Обновить метаданные';
-	@override String get emptyTrash => 'Очистить корзину';
-	@override String emptyingTrash({required Object title}) => 'Очистка корзины для "${title}"...';
-	@override String trashEmptied({required Object title}) => 'Корзина очищена для "${title}"';
-	@override String failedToEmptyTrash({required Object error}) => 'Не удалось очистить корзину: ${error}';
-	@override String analyzing({required Object title}) => 'Анализ "${title}"...';
-	@override String analysisStarted({required Object title}) => 'Анализ начат для "${title}"';
-	@override String failedToAnalyze({required Object error}) => 'Не удалось проанализировать библиотеку: ${error}';
 	@override String get noLibrariesFound => 'Библиотеки не найдены';
 	@override String get allLibrariesHidden => 'Все библиотеки скрыты';
 	@override String hiddenLibrariesCount({required Object count}) => 'Скрытые библиотеки (${count})';
@@ -1294,17 +1238,12 @@ class _Translations$libraries$ru extends Translations$libraries$en {
 	@override String get resetFilters => 'Сбросить фильтры';
 	@override String get all => 'Все';
 	@override String get clearAll => 'Очистить все';
-	@override String scanLibraryConfirm({required Object title}) => 'Вы уверены, что хотите сканировать "${title}"?';
-	@override String analyzeLibraryConfirm({required Object title}) => 'Вы уверены, что хотите проанализировать "${title}"?';
 	@override String refreshMetadataConfirm({required Object title}) => 'Вы уверены, что хотите обновить метаданные для "${title}"?';
-	@override String emptyTrashConfirm({required Object title}) => 'Вы уверены, что хотите очистить корзину для "${title}"?';
 	@override String get manageLibraries => 'Управление библиотеками';
 	@override String get sort => 'Сортировка';
 	@override String get sortBy => 'Сортировать по';
 	@override String get filters => 'Фильтры';
 	@override String get confirmActionMessage => 'Вы уверены, что хотите выполнить это действие?';
-	@override String get showLibrary => 'Показать библиотеку';
-	@override String get hideLibrary => 'Скрыть библиотеку';
 	@override String get libraryOptions => 'Параметры библиотеки';
 	@override String get content => 'содержимое библиотеки';
 	@override String get selectLibrary => 'Выбрать библиотеку';
@@ -1331,18 +1270,6 @@ class _Translations$about$ru extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Версия ${version}';
 	@override String get appDescription => 'Красивый клиент Plex, Jellyfin и Emby на Flutter';
 	@override String get viewLicensesDescription => 'Просмотр лицензий сторонних библиотек';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$ru extends Translations$serverSelection$en {
-	_Translations$serverSelection$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => 'Серверы не найдены для ${username} (${email})';
-	@override String failedToLoadServers({required Object error}) => 'Не удалось загрузить серверы: ${error}';
-	@override String get noValidServers => 'В этой учётной записи не найдено пригодных серверов';
 }
 
 // Path: hubDetail
@@ -1510,8 +1437,6 @@ class _Translations$liveTv$ru extends Translations$liveTv$en {
 	@override String get noPrograms => 'Нет данных о программах';
 	@override String get liveStreamFailed => 'Не удалось запустить прямой эфир';
 	@override String get unknownProgram => 'Неизвестная программа';
-	@override String get unknownHub => 'Неизвестно';
-	@override String get unknownError => 'Неизвестная ошибка';
 	@override String channelNumber({required Object number}) => 'Канал ${number}';
 	@override String get unknownChannel => 'Неизвестный канал';
 	@override String get live => 'ЭФИР';
@@ -1530,7 +1455,6 @@ class _Translations$liveTv$ru extends Translations$liveTv$en {
 	@override String get daytime => 'День';
 	@override String get evening => 'Вечер';
 	@override String get lateNight => 'Поздний вечер';
-	@override String get whatsOn => 'Что идёт';
 	@override String get watchChannel => 'Смотреть канал';
 	@override String get favorites => 'Избранное';
 	@override String get reorderFavorites => 'Изменить порядок избранного';
@@ -1604,16 +1528,6 @@ class _Translations$collections$ru extends Translations$collections$en {
 	@override String get deleteFailed => 'Не удалось удалить коллекцию';
 	@override String deleteFailedWithError({required Object error}) => 'Не удалось удалить коллекцию: ${error}';
 	@override String get selectCollection => 'Выбрать коллекцию';
-	@override String get collectionName => 'Название коллекции';
-	@override String get enterCollectionName => 'Введите название коллекции';
-	@override String get addedToCollection => 'Добавлено в коллекцию';
-	@override String get errorAddingToCollection => 'Не удалось добавить в коллекцию';
-	@override String get created => 'Коллекция создана';
-	@override String get removeFromCollection => 'Удалить из коллекции';
-	@override String removeFromCollectionConfirm({required Object title}) => 'Удалить "${title}" из этой коллекции?';
-	@override String get removedFromCollection => 'Удалено из коллекции';
-	@override String get removeFromCollectionFailed => 'Не удалось удалить из коллекции';
-	@override String removeFromCollectionError({required Object error}) => 'Ошибка удаления из коллекции: ${error}';
 	@override String get searchCollections => 'Поиск коллекций...';
 }
 
@@ -1627,9 +1541,6 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String get title => 'Плейлисты';
 	@override String get playlist => 'Плейлист';
 	@override String get noPlaylists => 'Плейлисты не найдены';
-	@override String get create => 'Создать плейлист';
-	@override String get playlistName => 'Название плейлиста';
-	@override String get enterPlaylistName => 'Введите название плейлиста';
 	@override String get delete => 'Удалить плейлист';
 	@override String get removeItem => 'Удалить из плейлиста';
 	@override String get smartPlaylist => 'Умный плейлист';
@@ -1638,16 +1549,11 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Этот плейлист пуст';
 	@override String get deleteConfirm => 'Удалить плейлист?';
 	@override String deleteMessage({required Object name}) => 'Вы уверены, что хотите удалить "${name}"?';
-	@override String get created => 'Плейлист создан';
 	@override String get deleted => 'Плейлист удалён';
-	@override String get itemAdded => 'Добавлено в плейлист';
 	@override String get itemRemoved => 'Удалено из плейлиста';
 	@override String get selectPlaylist => 'Выбрать плейлист';
 	@override String get searchPlaylists => 'Поиск плейлистов...';
-	@override String get errorCreating => 'Не удалось создать плейлист';
 	@override String get errorDeleting => 'Не удалось удалить плейлист';
-	@override String get errorLoading => 'Не удалось загрузить плейлисты';
-	@override String get errorAdding => 'Не удалось добавить в плейлист';
 	@override String get errorReordering => 'Не удалось переупорядочить элемент плейлиста';
 	@override String get errorRemoving => 'Не удалось удалить из плейлиста';
 }
@@ -2042,7 +1948,6 @@ class _Translations$metadataEdit$ru extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Редактировать метаданные';
 	@override String get basicInfo => 'Основная информация';
 	@override String get artwork => 'Обложка';
-	@override String get advancedSettings => 'Дополнительные настройки';
 	@override String get title => 'Название';
 	@override String get sortTitle => 'Название для сортировки';
 	@override String get originalTitle => 'Оригинальное название';
@@ -2071,38 +1976,6 @@ class _Translations$metadataEdit$ru extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Вариант обложки ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Вариант обложки ${index}, выбран';
 	@override String get notSet => 'Не задано';
-	@override String get libraryDefault => 'По умолчанию библиотеки';
-	@override String get accountDefault => 'По умолчанию аккаунта';
-	@override String get seriesDefault => 'По умолчанию сериала';
-	@override String get episodeSorting => 'Сортировка эпизодов';
-	@override String get oldestFirst => 'Сначала старые';
-	@override String get newestFirst => 'Сначала новые';
-	@override String get keep => 'Сохранять';
-	@override String get allEpisodes => 'Все эпизоды';
-	@override String latestEpisodes({required Object count}) => '${count} последних эпизодов';
-	@override String get latestEpisode => 'Последний эпизод';
-	@override String episodesAddedPastDays({required Object count}) => 'Эпизоды, добавленные за последние ${count} дней';
-	@override String get deleteAfterPlaying => 'Удалять эпизоды после просмотра';
-	@override String get never => 'Никогда';
-	@override String get afterADay => 'Через день';
-	@override String get afterAWeek => 'Через неделю';
-	@override String get afterAMonth => 'Через месяц';
-	@override String get onNextRefresh => 'При следующем обновлении';
-	@override String get seasons => 'Сезоны';
-	@override String get show => 'Показать';
-	@override String get hide => 'Скрыть';
-	@override String get episodeOrdering => 'Порядок эпизодов';
-	@override String get tmdbAiring => 'The Movie Database (по дате выхода)';
-	@override String get tvdbAiring => 'TheTVDB (по дате выхода)';
-	@override String get tvdbAbsolute => 'TheTVDB (абсолютный порядок)';
-	@override String get metadataLanguage => 'Язык метаданных';
-	@override String get useOriginalTitle => 'Использовать оригинальное название';
-	@override String get preferredAudioLanguage => 'Предпочитаемый язык аудио';
-	@override String get preferredSubtitleLanguage => 'Предпочитаемый язык субтитров';
-	@override String get subtitleMode => 'Автовыбор субтитров';
-	@override String get manuallySelected => 'Выбор вручную';
-	@override String get shownWithForeignAudio => 'Показывать при иноязычном аудио';
-	@override String get alwaysEnabled => 'Всегда включены';
 	@override String get tags => 'Теги';
 	@override String get addTag => 'Добавить тег';
 	@override String get genre => 'Жанр';
@@ -2110,42 +1983,8 @@ class _Translations$metadataEdit$ru extends Translations$metadataEdit$en {
 	@override String get writer => 'Сценарист';
 	@override String get producer => 'Продюсер';
 	@override String get country => 'Страна';
-	@override String get collection => 'Коллекция';
 	@override String get label => 'Метка';
 	@override String get quickTag => 'Быстрый тег...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$ru extends Translations$matchScreen$en {
-	_Translations$matchScreen$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Сопоставить...';
-	@override String get fixMatch => 'Исправить сопоставление...';
-	@override String get unmatch => 'Сбросить сопоставление';
-	@override String get unmatchConfirm => 'Очистить это совпадение? Plex будет считать его несопоставленным до повторного сопоставления.';
-	@override String get unmatchSuccess => 'Сопоставление сброшено';
-	@override String get unmatchFailed => 'Не удалось сбросить сопоставление';
-	@override String get matchApplied => 'Сопоставление применено';
-	@override String get matchFailed => 'Не удалось применить сопоставление';
-	@override String get titleHint => 'Название';
-	@override String get yearHint => 'Год';
-	@override String get search => 'Поиск';
-	@override String get noMatchesFound => 'Совпадений не найдено';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$ru extends Translations$serverTasks$en {
-	_Translations$serverTasks$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Задачи сервера';
-	@override String get failedToLoad => 'Не удалось загрузить задачи';
-	@override String get noTasks => 'Нет выполняемых задач';
 }
 
 // Path: trakt
@@ -2270,15 +2109,9 @@ class _Translations$addServer$ru extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Не удалось связаться с сервером: ${error}';
 	@override String signInFailed({required Object error}) => 'Не удалось войти: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect не удался: ${error}';
-	@override String get addPlexTitle => 'Войти через Plex';
-	@override String get pinExpired => 'Срок действия PIN истёк до входа. Попробуйте снова.';
-	@override String failedToRegisterAccount({required Object error}) => 'Не удалось зарегистрировать учётную запись: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => 'Введите URL вашего сервера ${product}';
 	@override String get addConnectionTitle => 'Добавить подключение';
 	@override String addConnectionTitleScoped({required Object name}) => 'Добавить в ${name}';
-	@override String get signInWithPlexCard => 'Войти через Plex';
-	@override String get signInWithPlexCardSubtitle => 'Авторизуйте это устройство. Общие серверы будут добавлены.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Авторизуйте аккаунт Plex. Пользователи Home станут профилями.';
 	@override String connectToMediaBrowserCard({required Object product}) => 'Подключиться к ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => 'Введите URL сервера, имя пользователя и пароль.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => 'Войдите на свой сервер ${product}. Будет привязано к ${name}.';
@@ -2541,7 +2374,6 @@ class _Translations$libraries$sortLabels$ru extends Translations$libraries$sortL
 	@override String get rating => 'Рейтинг';
 	@override String get communityRating => 'Оценка сообщества';
 	@override String get criticRating => 'Оценка критиков';
-	@override String get userRating => 'Пользовательская оценка';
 	@override String get datePlayed => 'Дата просмотра';
 	@override String get playCount => 'Количество просмотров';
 	@override String get productionYear => 'Год производства';
@@ -2552,8 +2384,6 @@ class _Translations$libraries$sortLabels$ru extends Translations$libraries$sortL
 	@override String get airTime => 'Время эфира';
 	@override String get studio => 'Студия';
 	@override String get random => 'Случайно';
-	@override String get dateShared => 'Дата открытия доступа';
-	@override String get latestEpisodeAirDate => 'Дата выхода последнего эпизода';
 	@override String get lastEpisodeDateAdded => 'Дата добавления последнего эпизода';
 	@override String get dateDownloaded => 'Дата загрузки';
 	@override String get size => 'Размер';
@@ -3047,14 +2877,6 @@ extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Войти через Plex',
-			'auth.showQRCode' => 'Показать QR-код',
-			'auth.authenticate' => 'Войти',
-			'auth.authenticationTimeout' => 'Время аутентификации истекло. Попробуйте снова.',
-			'auth.scanQRToSignIn' => 'Отсканируйте QR-код для входа',
-			'auth.waitingForAuth' => 'Ожидание аутентификации...\nВыполните вход в браузере.',
-			'auth.useBrowser' => 'Использовать браузер',
-			'auth.or' => 'или',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Подключиться к ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Использовать Quick Connect',
@@ -3063,7 +2885,6 @@ extension on TranslationsRu {
 			'auth.quickConnectCancel' => 'Отмена',
 			'auth.quickConnectExpired' => 'Срок действия Quick Connect истёк. Попробуйте снова.',
 			'auth.localDataRecoveryRequired' => 'Plezy не удалось безопасно восстановить данные локального входа и несинхронизированные данные о воспроизведении. Войдите снова.',
-			'auth.pinCheckRejected' => 'Проверка PIN-кода Plex была отклонена',
 			'common.cancel' => 'Отмена',
 			'common.save' => 'Сохранить',
 			'common.close' => 'Закрыть',
@@ -3081,7 +2902,6 @@ extension on TranslationsRu {
 			'common.delete' => 'Удалить',
 			'common.edit' => 'Редактировать',
 			'common.shuffle' => 'Перемешать',
-			'common.addTo' => 'Добавить в...',
 			'common.createNew' => 'Создать новый',
 			'common.connect' => 'Подключить',
 			'common.disconnect' => 'Отключить',
@@ -3191,10 +3011,6 @@ extension on TranslationsRu {
 			'settings.episodeAction' => 'Действие для эпизодов',
 			'settings.episodePlay' => 'Воспроизвести',
 			'settings.episodeDetails' => 'Открыть сведения',
-			'settings.useGlobalHubs' => 'Использовать макет главной',
-			'settings.useGlobalHubsDescription' => 'Показывать единые разделы главной. Иначе использовать рекомендации библиотек.',
-			'settings.showServerNameOnHubs' => 'Показывать имя сервера в хабах',
-			'settings.showServerNameOnHubsDescription' => 'Всегда показывать имена серверов в заголовках разделов.',
 			'settings.groupLibrariesByServer' => 'Группировать библиотеки по серверам',
 			'settings.groupLibrariesByServerDescription' => 'Группировать библиотеки боковой панели по медиасерверам.',
 			'settings.alwaysKeepSidebarOpen' => 'Всегда держать боковую панель открытой',
@@ -3232,8 +3048,6 @@ extension on TranslationsRu {
 			'settings.defaultQualityTitle' => 'Качество по умолчанию',
 			'settings.cellularQualityTitle' => 'Качество по умолчанию в мобильной сети',
 			'settings.cellularQualitySameAsDefault' => 'Как качество по умолчанию',
-			'settings.directPlayCoveredQuality' => 'Воспроизводить меньшие видео в исходном качестве',
-			'settings.directPlayCoveredQualityDescription' => 'Воспроизводить напрямую видео, уже укладывающиеся в ограничение качества, вместо их транскодирования',
 			'settings.musicQualityTitle' => 'Качество музыки',
 			'settings.subtitleStyling' => 'Стиль субтитров',
 			'settings.subtitleStylingDescription' => 'Настроить внешний вид субтитров',
@@ -3451,10 +3265,8 @@ extension on TranslationsRu {
 			'settings.playerScopeLibrary' => 'Для библиотеки',
 			'settings.playerScopeTitle' => 'Для сериала или фильма',
 			'settings.exportDialogTitle' => 'Экспорт настроек Plezy',
-			'search.hint' => 'Поиск фильмов, сериалов, музыки...',
 			'search.tryDifferentTerm' => 'Попробуйте другой запрос',
 			'search.searchYourMedia' => 'Поиск в вашей медиатеке',
-			'search.enterTitleActorOrKeyword' => 'Введите название, актёра или ключевое слово',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Назначить клавишу для ${actionName}',
 			'hotkeys.clearShortcut' => 'Очистить клавишу',
 			'hotkeys.noShortcutSet' => 'Сочетание не задано',
@@ -3558,8 +3370,6 @@ extension on TranslationsRu {
 			'fileInfo.externalDelivery' => 'Может передаваться отдельно',
 			'fileInfo.sidecarPath' => 'Путь к файлу-спутнику',
 			'fileInfo.sourceStream' => 'Скопировано из',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Временный',
 			'fileInfo.timeBase' => 'Временная база',
 			'fileInfo.overallBitrate' => 'Общий битрейт',
@@ -3578,6 +3388,8 @@ extension on TranslationsRu {
 			'fileInfo.optimizedForStreaming' => 'Оптимизировано для потоковой передачи',
 			'fileInfo.has64bitOffsets' => '64-битные смещения',
 			'fileInfo.protocol' => 'Протокол',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Тип медиа',
 			'fileInfo.sourceKind' => 'Тип источника',
 			'fileInfo.optimizedVersion' => 'Оптимизированная версия',
@@ -3799,13 +3611,9 @@ extension on TranslationsRu {
 			'messages.noDescriptionAvailable' => 'Описание недоступно',
 			'messages.noProfilesAvailable' => 'Профили недоступны',
 			'messages.contactAdminForProfiles' => 'Обратитесь к администратору сервера для добавления профилей',
-			'messages.unableToDetermineLibrarySection' => 'Не удаётся определить раздел библиотеки для этого элемента',
 			'messages.logsCleared' => 'Логи очищены',
 			'messages.logsCopied' => 'Логи скопированы в буфер обмена',
 			'messages.noLogsAvailable' => 'Логи отсутствуют',
-			'messages.libraryScanning' => ({required Object title}) => 'Сканирование "${title}"...',
-			'messages.libraryScanStarted' => ({required Object title}) => 'Сканирование библиотеки начато для "${title}"',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Не удалось отсканировать библиотеку: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => 'Обновление метаданных "${title}"...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => 'Обновление метаданных начато для "${title}"',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Не удалось обновить метаданные: ${error}',
@@ -3834,8 +3642,6 @@ extension on TranslationsRu {
 			'messages.noVideoUrl' => 'URL видео недоступен',
 			'messages.playbackNoMediaSources' => 'Сервер не вернул пригодных для воспроизведения медиаисточников',
 			'messages.playbackDataNotPrepared' => 'Воспроизведение началось до того, как данные были готовы',
-			'messages.streamSelectionUnavailable' => 'Выбор потоков недоступен для этого источника',
-			'messages.streamSelectionFailed' => 'Не удалось применить выбранные потоки',
 			'messages.trackSelectionNotRemembered' => 'Этот выбор дорожки действует только для текущего воспроизведения.',
 			'messages.serverUnavailableForProfile' => 'Для активного профиля нет доступных серверов',
 			'subtitlingStyling.text' => 'Текст',
@@ -3889,11 +3695,6 @@ extension on TranslationsRu {
 			'profiles.active' => 'Активный',
 			'profiles.manage' => 'Управление',
 			'profiles.delete' => 'Удалить',
-			'profiles.signOut' => 'Выйти',
-			'profiles.signOutPlexTitle' => 'Выйти из Plex?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => 'Удалить ${displayName} и всех пользователей Plex Home? Вы сможете войти снова в любое время.',
-			'profiles.signedOutPlex' => 'Вы вышли из Plex.',
-			'profiles.signOutFailed' => 'Не удалось выйти.',
 			'profiles.sectionTitle' => 'Профили',
 			'profiles.summarySingle' => 'Добавляйте профили, чтобы сочетать управляемых пользователей и локальные профили',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} профилей · активный: ${activeName}',
@@ -3904,8 +3705,6 @@ extension on TranslationsRu {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => 'Удалить ${displayName} и его подключения. Серверы останутся доступны.',
 			'profiles.profileNameLabel' => 'Имя профиля',
 			'profiles.pinProtectionLabel' => 'Защита PIN-кодом',
-			'profiles.pinManagedByPlex' => 'PIN управляется Plex. Редактируйте на plex.tv.',
-			'profiles.noPinSetEditOnPlex' => 'PIN не установлен. Чтобы требовать его, отредактируйте пользователя Home на plex.tv.',
 			'profiles.setPin' => 'Установить PIN',
 			'profiles.setPinTitle' => 'Установить PIN',
 			'profiles.confirmPinTitle' => 'Подтвердить PIN',
@@ -3917,11 +3716,7 @@ extension on TranslationsRu {
 			'profiles.deleteProfileButton' => 'Удалить профиль',
 			'profiles.noConnectionsHint' => 'Нет соединений — добавьте одно, чтобы использовать этот профиль.',
 			'profiles.noConnections' => 'Нет соединений',
-			'profiles.plexHomeAccount' => 'Аккаунт Plex Home',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Аккаунт Plex: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
 			'profiles.connectionDefault' => 'По умолчанию',
-			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			'profiles.makeDefault' => 'Сделать по умолчанию',
 			'profiles.removeConnection' => 'Удалить',
 			'profiles.profileRenamed' => 'Профиль переименован.',
@@ -3935,16 +3730,12 @@ extension on TranslationsRu {
 			'profiles.borrowFailed' => 'Не удалось добавить подключение.',
 			'profiles.incorrectPin' => 'Неверный PIN.',
 			'profiles.incorrectPinTryAgain' => 'Неверный PIN. Попробуйте ещё раз.',
-			'profiles.sourceProfileMissingParentAccount' => 'У исходного профиля отсутствует родительская учётная запись.',
-			'profiles.failedToLoadHomeUsers' => 'Не удалось загрузить пользователей Plex Home. Проверьте подключение и попробуйте ещё раз.',
-			'profiles.failedToVerifyPin' => 'Не удалось проверить PIN.',
 			'profiles.newProfile' => 'Новый профиль',
 			'profiles.profileNameHint' => 'например, Гости, Дети, Семейная комната',
 			'profiles.pinProtectionOptional' => 'Защита PIN-кодом (необязательно)',
 			'profiles.pinExplain' => 'Для переключения профилей нужен 4-значный PIN.',
 			'profiles.continueButton' => 'Продолжить',
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
-			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
 			'connections.sectionTitle' => 'Подключения',
 			'connections.addConnection' => 'Добавить подключение',
 			'connections.addConnectionSubtitleNoProfile' => 'Войдите через Plex или подключите сервер Jellyfin или Emby',
@@ -4042,9 +3833,6 @@ extension on TranslationsRu {
 			'errors.connectionFailed' => 'Не удалось подключиться к медиасерверу',
 			'errors.unableToLoad' => ({required Object context}) => 'Не удалось загрузить ${context}. Повторите попытку.',
 			'errors.noClientAvailable' => 'Клиент недоступен',
-			'errors.pleaseEnterToken' => 'Введите токен',
-			'errors.invalidToken' => 'Недействительный токен',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Не удалось проверить токен: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Не удалось переключиться на ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Не удалось удалить ${displayName}',
 			'errors.failedToRate' => 'Не удалось обновить оценку',
@@ -4057,39 +3845,21 @@ extension on TranslationsRu {
 			'errors.reasonUnexpected' => 'произошла непредвиденная ошибка',
 			'libraries.title' => 'Библиотеки',
 			'libraries.fallbackTitle' => 'Библиотека',
-			'libraries.scanLibraryFiles' => 'Сканировать файлы библиотеки',
-			'libraries.scanLibrary' => 'Сканировать библиотеку',
-			'libraries.analyze' => 'Анализировать',
-			'libraries.analyzeLibrary' => 'Анализировать библиотеку',
 			'libraries.refreshMetadata' => 'Обновить метаданные',
-			'libraries.emptyTrash' => 'Очистить корзину',
-			'libraries.emptyingTrash' => ({required Object title}) => 'Очистка корзины для "${title}"...',
-			'libraries.trashEmptied' => ({required Object title}) => 'Корзина очищена для "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Не удалось очистить корзину: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Анализ "${title}"...',
-			'libraries.analysisStarted' => ({required Object title}) => 'Анализ начат для "${title}"',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Не удалось проанализировать библиотеку: ${error}',
 			'libraries.noLibrariesFound' => 'Библиотеки не найдены',
 			'libraries.allLibrariesHidden' => 'Все библиотеки скрыты',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Скрытые библиотеки (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Эта библиотека пуста',
 			'libraries.noItemsMatchFilters' => 'Нет элементов, соответствующих активным фильтрам',
 			'libraries.resetFilters' => 'Сбросить фильтры',
 			'libraries.all' => 'Все',
 			'libraries.clearAll' => 'Очистить все',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => 'Вы уверены, что хотите сканировать "${title}"?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => 'Вы уверены, что хотите проанализировать "${title}"?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => 'Вы уверены, что хотите обновить метаданные для "${title}"?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => 'Вы уверены, что хотите очистить корзину для "${title}"?',
 			'libraries.manageLibraries' => 'Управление библиотеками',
 			'libraries.sort' => 'Сортировка',
 			'libraries.sortBy' => 'Сортировать по',
 			'libraries.filters' => 'Фильтры',
 			'libraries.confirmActionMessage' => 'Вы уверены, что хотите выполнить это действие?',
-			'libraries.showLibrary' => 'Показать библиотеку',
-			'libraries.hideLibrary' => 'Скрыть библиотеку',
 			'libraries.libraryOptions' => 'Параметры библиотеки',
 			'libraries.content' => 'содержимое библиотеки',
 			'libraries.selectLibrary' => 'Выбрать библиотеку',
@@ -4125,7 +3895,6 @@ extension on TranslationsRu {
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Оценка сообщества',
 			'libraries.sortLabels.criticRating' => 'Оценка критиков',
-			'libraries.sortLabels.userRating' => 'Пользовательская оценка',
 			'libraries.sortLabels.datePlayed' => 'Дата просмотра',
 			'libraries.sortLabels.playCount' => 'Количество просмотров',
 			'libraries.sortLabels.productionYear' => 'Год производства',
@@ -4133,11 +3902,11 @@ extension on TranslationsRu {
 			'libraries.sortLabels.officialRating' => 'Официальный рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Дата премьеры',
 			'libraries.sortLabels.startDate' => 'Дата начала',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Время эфира',
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Случайно',
-			'libraries.sortLabels.dateShared' => 'Дата открытия доступа',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Дата выхода последнего эпизода',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата добавления последнего эпизода',
 			'libraries.sortLabels.dateDownloaded' => 'Дата загрузки',
 			'libraries.sortLabels.size' => 'Размер',
@@ -4147,9 +3916,6 @@ extension on TranslationsRu {
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красивый клиент Plex, Jellyfin и Emby на Flutter',
 			'about.viewLicensesDescription' => 'Просмотр лицензий сторонних библиотек',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Серверы не найдены для ${username} (${email})',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Не удалось загрузить серверы: ${error}',
-			'serverSelection.noValidServers' => 'В этой учётной записи не найдено пригодных серверов',
 			'hubDetail.title' => 'Название',
 			'hubDetail.releaseYear' => 'Год выпуска',
 			'hubDetail.dateAdded' => 'Дата добавления',
@@ -4348,8 +4114,6 @@ extension on TranslationsRu {
 			'liveTv.noPrograms' => 'Нет данных о программах',
 			'liveTv.liveStreamFailed' => 'Не удалось запустить прямой эфир',
 			'liveTv.unknownProgram' => 'Неизвестная программа',
-			'liveTv.unknownHub' => 'Неизвестно',
-			'liveTv.unknownError' => 'Неизвестная ошибка',
 			'liveTv.channelNumber' => ({required Object number}) => 'Канал ${number}',
 			'liveTv.unknownChannel' => 'Неизвестный канал',
 			'liveTv.live' => 'ЭФИР',
@@ -4368,7 +4132,6 @@ extension on TranslationsRu {
 			'liveTv.daytime' => 'День',
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Поздний вечер',
-			'liveTv.whatsOn' => 'Что идёт',
 			'liveTv.watchChannel' => 'Смотреть канал',
 			'liveTv.favorites' => 'Избранное',
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
@@ -4440,23 +4203,10 @@ extension on TranslationsRu {
 			'collections.deleteFailed' => 'Не удалось удалить коллекцию',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Не удалось удалить коллекцию: ${error}',
 			'collections.selectCollection' => 'Выбрать коллекцию',
-			'collections.collectionName' => 'Название коллекции',
-			'collections.enterCollectionName' => 'Введите название коллекции',
-			'collections.addedToCollection' => 'Добавлено в коллекцию',
-			'collections.errorAddingToCollection' => 'Не удалось добавить в коллекцию',
-			'collections.created' => 'Коллекция создана',
-			'collections.removeFromCollection' => 'Удалить из коллекции',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Удалить "${title}" из этой коллекции?',
-			'collections.removedFromCollection' => 'Удалено из коллекции',
-			'collections.removeFromCollectionFailed' => 'Не удалось удалить из коллекции',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Ошибка удаления из коллекции: ${error}',
 			'collections.searchCollections' => 'Поиск коллекций...',
 			'playlists.title' => 'Плейлисты',
 			'playlists.playlist' => 'Плейлист',
 			'playlists.noPlaylists' => 'Плейлисты не найдены',
-			'playlists.create' => 'Создать плейлист',
-			'playlists.playlistName' => 'Название плейлиста',
-			'playlists.enterPlaylistName' => 'Введите название плейлиста',
 			'playlists.delete' => 'Удалить плейлист',
 			'playlists.removeItem' => 'Удалить из плейлиста',
 			'playlists.smartPlaylist' => 'Умный плейлист',
@@ -4465,16 +4215,11 @@ extension on TranslationsRu {
 			'playlists.emptyPlaylist' => 'Этот плейлист пуст',
 			'playlists.deleteConfirm' => 'Удалить плейлист?',
 			'playlists.deleteMessage' => ({required Object name}) => 'Вы уверены, что хотите удалить "${name}"?',
-			'playlists.created' => 'Плейлист создан',
 			'playlists.deleted' => 'Плейлист удалён',
-			'playlists.itemAdded' => 'Добавлено в плейлист',
 			'playlists.itemRemoved' => 'Удалено из плейлиста',
 			'playlists.selectPlaylist' => 'Выбрать плейлист',
 			'playlists.searchPlaylists' => 'Поиск плейлистов...',
-			'playlists.errorCreating' => 'Не удалось создать плейлист',
 			'playlists.errorDeleting' => 'Не удалось удалить плейлист',
-			'playlists.errorLoading' => 'Не удалось загрузить плейлисты',
-			'playlists.errorAdding' => 'Не удалось добавить в плейлист',
 			'playlists.errorReordering' => 'Не удалось переупорядочить элемент плейлиста',
 			'playlists.errorRemoving' => 'Не удалось удалить из плейлиста',
 			'music.goToAlbum' => 'Перейти к альбому',
@@ -4586,8 +4331,6 @@ extension on TranslationsRu {
 			'watchTogether.errors.sessionEnded' => 'Организатор завершил сессию',
 			'watchTogether.errors.sessionUnavailable' => 'Не удалось возобновить эту сессию. Присоединитесь к комнате или создайте её, чтобы продолжить.',
 			'downloads.title' => 'Загрузки',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Управление',
 			'downloads.tvShows' => 'Сериалы',
 			'downloads.movies' => 'Фильмы',
@@ -4673,6 +4416,8 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android перевёл Plezy в режим ожидания с ограничениями. Для расхода заряда батареи выберите «Без ограничений».',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Уведомления о загрузках отключены, поэтому ход загрузок и элементы управления могут быть недоступны.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Уведомления отключены. В Android 13 и более новых версиях они необходимы для длительных фоновых загрузок.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Экономия трафика включена, поэтому фоновые загрузки через мобильную сеть заблокированы. Загрузки по Wi-Fi должны работать.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Загрузки неоднократно останавливались, пока Plezy работал в фоне. Проверьте настройки расхода заряда батареи или фоновой работы для Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Открыть настройки',
@@ -4874,7 +4619,6 @@ extension on TranslationsRu {
 			'metadataEdit.screenTitle' => 'Редактировать метаданные',
 			'metadataEdit.basicInfo' => 'Основная информация',
 			'metadataEdit.artwork' => 'Обложка',
-			'metadataEdit.advancedSettings' => 'Дополнительные настройки',
 			'metadataEdit.title' => 'Название',
 			'metadataEdit.sortTitle' => 'Название для сортировки',
 			'metadataEdit.originalTitle' => 'Оригинальное название',
@@ -4903,38 +4647,6 @@ extension on TranslationsRu {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Вариант обложки ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Вариант обложки ${index}, выбран',
 			'metadataEdit.notSet' => 'Не задано',
-			'metadataEdit.libraryDefault' => 'По умолчанию библиотеки',
-			'metadataEdit.accountDefault' => 'По умолчанию аккаунта',
-			'metadataEdit.seriesDefault' => 'По умолчанию сериала',
-			'metadataEdit.episodeSorting' => 'Сортировка эпизодов',
-			'metadataEdit.oldestFirst' => 'Сначала старые',
-			'metadataEdit.newestFirst' => 'Сначала новые',
-			'metadataEdit.keep' => 'Сохранять',
-			'metadataEdit.allEpisodes' => 'Все эпизоды',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} последних эпизодов',
-			'metadataEdit.latestEpisode' => 'Последний эпизод',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Эпизоды, добавленные за последние ${count} дней',
-			'metadataEdit.deleteAfterPlaying' => 'Удалять эпизоды после просмотра',
-			'metadataEdit.never' => 'Никогда',
-			'metadataEdit.afterADay' => 'Через день',
-			'metadataEdit.afterAWeek' => 'Через неделю',
-			'metadataEdit.afterAMonth' => 'Через месяц',
-			'metadataEdit.onNextRefresh' => 'При следующем обновлении',
-			'metadataEdit.seasons' => 'Сезоны',
-			'metadataEdit.show' => 'Показать',
-			'metadataEdit.hide' => 'Скрыть',
-			'metadataEdit.episodeOrdering' => 'Порядок эпизодов',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (по дате выхода)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (по дате выхода)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (абсолютный порядок)',
-			'metadataEdit.metadataLanguage' => 'Язык метаданных',
-			'metadataEdit.useOriginalTitle' => 'Использовать оригинальное название',
-			'metadataEdit.preferredAudioLanguage' => 'Предпочитаемый язык аудио',
-			'metadataEdit.preferredSubtitleLanguage' => 'Предпочитаемый язык субтитров',
-			'metadataEdit.subtitleMode' => 'Автовыбор субтитров',
-			'metadataEdit.manuallySelected' => 'Выбор вручную',
-			'metadataEdit.shownWithForeignAudio' => 'Показывать при иноязычном аудио',
-			'metadataEdit.alwaysEnabled' => 'Всегда включены',
 			'metadataEdit.tags' => 'Теги',
 			'metadataEdit.addTag' => 'Добавить тег',
 			'metadataEdit.genre' => 'Жанр',
@@ -4942,24 +4654,8 @@ extension on TranslationsRu {
 			'metadataEdit.writer' => 'Сценарист',
 			'metadataEdit.producer' => 'Продюсер',
 			'metadataEdit.country' => 'Страна',
-			'metadataEdit.collection' => 'Коллекция',
 			'metadataEdit.label' => 'Метка',
 			'metadataEdit.quickTag' => 'Быстрый тег...',
-			'matchScreen.match' => 'Сопоставить...',
-			'matchScreen.fixMatch' => 'Исправить сопоставление...',
-			'matchScreen.unmatch' => 'Сбросить сопоставление',
-			'matchScreen.unmatchConfirm' => 'Очистить это совпадение? Plex будет считать его несопоставленным до повторного сопоставления.',
-			'matchScreen.unmatchSuccess' => 'Сопоставление сброшено',
-			'matchScreen.unmatchFailed' => 'Не удалось сбросить сопоставление',
-			'matchScreen.matchApplied' => 'Сопоставление применено',
-			'matchScreen.matchFailed' => 'Не удалось применить сопоставление',
-			'matchScreen.titleHint' => 'Название',
-			'matchScreen.yearHint' => 'Год',
-			'matchScreen.search' => 'Поиск',
-			'matchScreen.noMatchesFound' => 'Совпадений не найдено',
-			'serverTasks.title' => 'Задачи сервера',
-			'serverTasks.failedToLoad' => 'Не удалось загрузить задачи',
-			'serverTasks.noTasks' => 'Нет выполняемых задач',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Подключено',
 			'trakt.connectedAs' => ({required Object username}) => 'Подключено как @${username}',
@@ -5071,15 +4767,9 @@ extension on TranslationsRu {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Не удалось связаться с сервером: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Не удалось войти: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect не удался: ${error}',
-			'addServer.addPlexTitle' => 'Войти через Plex',
-			'addServer.pinExpired' => 'Срок действия PIN истёк до входа. Попробуйте снова.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Не удалось зарегистрировать учётную запись: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Введите URL вашего сервера ${product}',
 			'addServer.addConnectionTitle' => 'Добавить подключение',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Добавить в ${name}',
-			'addServer.signInWithPlexCard' => 'Войти через Plex',
-			'addServer.signInWithPlexCardSubtitle' => 'Авторизуйте это устройство. Общие серверы будут добавлены.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Авторизуйте аккаунт Plex. Пользователи Home станут профилями.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Подключиться к ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Введите URL сервера, имя пользователя и пароль.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Войдите на свой сервер ${product}. Будет привязано к ${name}.',
@@ -5100,8 +4790,6 @@ extension on TranslationsRu {
 			'addServer.noReachableServer' => ({required Object product}) => 'Не найдено ни одного доступного сервера ${product}',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Эти URL указывают на разные серверы ${product}',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Этот URL не соответствует серверу ${product}',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Сервер перенаправил на неподдерживаемый URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер перенаправил на другой хост. Введите конечный URL ${product} напрямую.',
 			'addServer.redirectInsecure' => 'Сервер перенаправил с HTTPS на небезопасный URL',

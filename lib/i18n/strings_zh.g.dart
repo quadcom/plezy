@@ -65,7 +65,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$errors$zh errors = Translations$errors$zh.internal(_root);
 	@override late final Translations$libraries$zh libraries = Translations$libraries$zh.internal(_root);
 	@override late final Translations$about$zh about = Translations$about$zh.internal(_root);
-	@override late final Translations$serverSelection$zh serverSelection = Translations$serverSelection$zh.internal(_root);
 	@override late final Translations$hubDetail$zh hubDetail = Translations$hubDetail$zh.internal(_root);
 	@override late final Translations$logs$zh logs = Translations$logs$zh.internal(_root);
 	@override late final Translations$startup$zh startup = Translations$startup$zh.internal(_root);
@@ -84,8 +83,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$performanceOverlay$zh performanceOverlay = Translations$performanceOverlay$zh.internal(_root);
 	@override late final Translations$externalPlayer$zh externalPlayer = Translations$externalPlayer$zh.internal(_root);
 	@override late final Translations$metadataEdit$zh metadataEdit = Translations$metadataEdit$zh.internal(_root);
-	@override late final Translations$matchScreen$zh matchScreen = Translations$matchScreen$zh.internal(_root);
-	@override late final Translations$serverTasks$zh serverTasks = Translations$serverTasks$zh.internal(_root);
 	@override late final Translations$trakt$zh trakt = Translations$trakt$zh.internal(_root);
 	@override late final Translations$seerr$zh seerr = Translations$seerr$zh.internal(_root);
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
@@ -109,14 +106,6 @@ class Translations$auth$zh extends Translations$auth$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => '使用 Plex 登录';
-	@override String get showQRCode => '显示二维码';
-	@override String get authenticate => '验证';
-	@override String get authenticationTimeout => '验证超时。请重试。';
-	@override String get scanQRToSignIn => '扫描二维码登录';
-	@override String get waitingForAuth => '正在等待身份验证…\n请在浏览器中登录。';
-	@override String get useBrowser => '使用浏览器';
-	@override String get or => '或';
 	@override String connectToMediaBrowser({required Object product}) => '连接到 ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => '使用 Quick Connect';
@@ -125,7 +114,6 @@ class Translations$auth$zh extends Translations$auth$en {
 	@override String get quickConnectCancel => '取消';
 	@override String get quickConnectExpired => 'Quick Connect 已过期。请重试。';
 	@override String get localDataRecoveryRequired => 'Plezy 无法安全恢复本地登录状态和待处理的播放数据。请重新登录。';
-	@override String get pinCheckRejected => 'Plex PIN 检查被拒绝';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class Translations$common$zh extends Translations$common$en {
 	@override String get delete => '删除';
 	@override String get edit => '编辑';
 	@override String get shuffle => '随机播放';
-	@override String get addTo => '添加到…';
 	@override String get createNew => '新建';
 	@override String get connect => '连接';
 	@override String get disconnect => '断开连接';
@@ -268,10 +255,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get episodeAction => '剧集操作';
 	@override String get episodePlay => '播放';
 	@override String get episodeDetails => '打开详情';
-	@override String get useGlobalHubs => '使用主页布局';
-	@override String get useGlobalHubsDescription => '显示统一主页内容；否则使用各媒体库的推荐内容。';
-	@override String get showServerNameOnHubs => '在推荐栏显示服务器名称';
-	@override String get showServerNameOnHubsDescription => '始终在推荐栏标题中显示服务器名称。';
 	@override String get groupLibrariesByServer => '按服务器分组媒体库';
 	@override String get groupLibrariesByServerDescription => '在侧边栏中按媒体服务器分组媒体库。';
 	@override String get alwaysKeepSidebarOpen => '始终保持侧边栏展开';
@@ -309,8 +292,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get defaultQualityTitle => '默认画质';
 	@override String get cellularQualityTitle => '移动网络默认画质';
 	@override String get cellularQualitySameAsDefault => '与默认画质相同';
-	@override String get directPlayCoveredQuality => '以原始画质播放较小视频';
-	@override String get directPlayCoveredQualityDescription => '已在画质限制内的视频直接播放，而非转码';
 	@override String get musicQualityTitle => '音乐音质';
 	@override String get subtitleStyling => '字幕样式';
 	@override String get subtitleStylingDescription => '调整字幕外观';
@@ -537,10 +518,8 @@ class Translations$search$zh extends Translations$search$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '搜索电影、剧集、音乐…';
 	@override String get tryDifferentTerm => '尝试不同的搜索词';
 	@override String get searchYourMedia => '搜索媒体';
-	@override String get enterTitleActorOrKeyword => '输入标题、演员或关键词';
 }
 
 // Path: hotkeys
@@ -941,13 +920,9 @@ class Translations$messages$zh extends Translations$messages$en {
 	@override String get noDescriptionAvailable => '暂无描述';
 	@override String get noProfilesAvailable => '没有可用的用户资料';
 	@override String get contactAdminForProfiles => '请联系服务器管理员添加用户资料';
-	@override String get unableToDetermineLibrarySection => '无法确定此项目所属的媒体库';
 	@override String get logsCleared => '日志已清除';
 	@override String get logsCopied => '日志已复制到剪贴板';
 	@override String get noLogsAvailable => '没有可用日志';
-	@override String libraryScanning({required Object title}) => '正在扫描“${title}”…';
-	@override String libraryScanStarted({required Object title}) => '已开始扫描“${title}”媒体库';
-	@override String libraryScanFailed({required Object error}) => '无法扫描媒体库：${error}';
 	@override String metadataRefreshing({required Object title}) => '正在刷新“${title}”的元数据…';
 	@override String metadataRefreshStarted({required Object title}) => '已开始刷新“${title}”的元数据';
 	@override String metadataRefreshFailed({required Object error}) => '无法刷新元数据：${error}';
@@ -976,8 +951,6 @@ class Translations$messages$zh extends Translations$messages$en {
 	@override String get noVideoUrl => '没有可用的视频 URL';
 	@override String get playbackNoMediaSources => '服务器未返回可播放的媒体源';
 	@override String get playbackDataNotPrepared => '播放数据尚未准备就绪时便开始了播放';
-	@override String get streamSelectionUnavailable => '此媒体源不支持选择视频流';
-	@override String get streamSelectionFailed => '无法应用所选视频流';
 	@override String get trackSelectionNotRemembered => '此轨道选择仅对当前播放生效。';
 	@override String get serverUnavailableForProfile => '没有可供当前用户资料使用的服务器';
 }
@@ -1067,11 +1040,6 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String get active => '当前使用';
 	@override String get manage => '管理';
 	@override String get delete => '删除';
-	@override String get signOut => '退出登录';
-	@override String get signOutPlexTitle => '退出 Plex 登录？';
-	@override String signOutPlexMessage({required Object displayName}) => '要移除 ${displayName} 和所有 Plex Home 用户吗？可随时重新登录。';
-	@override String get signedOutPlex => '已退出 Plex 登录。';
-	@override String get signOutFailed => '退出登录失败。';
 	@override String get sectionTitle => '用户资料';
 	@override String get summarySingle => '添加用户资料，以便同时使用受管理用户和本地用户身份';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} 个用户资料 · 当前：${activeName}';
@@ -1082,8 +1050,6 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '移除 ${displayName} 及其连接。服务器仍可供其他用户资料使用。';
 	@override String get profileNameLabel => '用户资料名称';
 	@override String get pinProtectionLabel => 'PIN 保护';
-	@override String get pinManagedByPlex => 'PIN 由 Plex 管理。在 plex.tv 上编辑。';
-	@override String get noPinSetEditOnPlex => '未设置 PIN。如需设置，请在 plex.tv 上编辑 Plex Home 用户。';
 	@override String get setPin => '设置 PIN';
 	@override String get setPinTitle => '设置 PIN';
 	@override String get confirmPinTitle => '确认 PIN';
@@ -1095,11 +1061,7 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String get deleteProfileButton => '删除用户资料';
 	@override String get noConnectionsHint => '没有连接 — 请添加连接以使用此用户资料。';
 	@override String get noConnections => '没有连接';
-	@override String get plexHomeAccount => 'Plex Home 账户';
-	@override String plexAccountChip({required Object account}) => 'Plex 账户：${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account} 账户下的 ${user}';
 	@override String get connectionDefault => '默认';
-	@override String connectionAs({required Object displayName}) => '以 ${displayName} 身份';
 	@override String get makeDefault => '设为默认';
 	@override String get removeConnection => '移除';
 	@override String get profileRenamed => '用户资料已重命名。';
@@ -1113,16 +1075,12 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String get borrowFailed => '无法添加连接。';
 	@override String get incorrectPin => 'PIN 不正确。';
 	@override String get incorrectPinTryAgain => 'PIN 不正确。请重试。';
-	@override String get sourceProfileMissingParentAccount => '源用户资料缺少关联的主账户。';
-	@override String get failedToLoadHomeUsers => '无法加载您的 Plex Home 用户。请检查网络连接后重试。';
-	@override String get failedToVerifyPin => '无法验证 PIN。';
 	@override String get newProfile => '新建用户资料';
 	@override String get profileNameHint => '例如：访客、儿童、客厅';
 	@override String get pinProtectionOptional => 'PIN 保护（可选）';
 	@override String get pinExplain => '切换用户资料时需要输入 4 位 PIN。';
 	@override String get continueButton => '继续';
 	@override String get pinsDontMatch => 'PIN 不匹配';
-	@override String get tokenIdentityMismatch => 'Plex 用户资料令牌解析到了非预期服务器';
 }
 
 // Path: connections
@@ -1235,9 +1193,6 @@ class Translations$errors$zh extends Translations$errors$en {
 	@override String get connectionFailed => '无法连接到媒体服务器';
 	@override String unableToLoad({required Object context}) => '无法加载${context}。请重试。';
 	@override String get noClientAvailable => '没有可用客户端';
-	@override String get pleaseEnterToken => '请输入一个令牌';
-	@override String get invalidToken => '令牌无效';
-	@override String failedToVerifyToken({required Object error}) => '无法验证令牌：${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '无法切换到 ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => '无法删除 ${displayName}';
 	@override String get failedToRate => '无法更新评分';
@@ -1259,18 +1214,7 @@ class Translations$libraries$zh extends Translations$libraries$en {
 	// Translations
 	@override String get title => '媒体库';
 	@override String get fallbackTitle => '媒体库';
-	@override String get scanLibraryFiles => '扫描媒体库文件';
-	@override String get scanLibrary => '扫描媒体库';
-	@override String get analyze => '分析';
-	@override String get analyzeLibrary => '分析媒体库';
 	@override String get refreshMetadata => '刷新元数据';
-	@override String get emptyTrash => '清空回收站';
-	@override String emptyingTrash({required Object title}) => '正在清空“${title}”的回收站…';
-	@override String trashEmptied({required Object title}) => '已清空“${title}”的回收站';
-	@override String failedToEmptyTrash({required Object error}) => '无法清空回收站：${error}';
-	@override String analyzing({required Object title}) => '正在分析“${title}”…';
-	@override String analysisStarted({required Object title}) => '已开始分析“${title}”';
-	@override String failedToAnalyze({required Object error}) => '无法分析媒体库：${error}';
 	@override String get noLibrariesFound => '未找到媒体库';
 	@override String get allLibrariesHidden => '所有媒体库已隐藏';
 	@override String hiddenLibrariesCount({required Object count}) => '已隐藏的媒体库 (${count})';
@@ -1279,17 +1223,12 @@ class Translations$libraries$zh extends Translations$libraries$en {
 	@override String get resetFilters => '重置筛选条件';
 	@override String get all => '全部';
 	@override String get clearAll => '全部清除';
-	@override String scanLibraryConfirm({required Object title}) => '确定要扫描“${title}”吗？';
-	@override String analyzeLibraryConfirm({required Object title}) => '确定要分析“${title}”吗？';
 	@override String refreshMetadataConfirm({required Object title}) => '确定要刷新“${title}”的元数据吗？';
-	@override String emptyTrashConfirm({required Object title}) => '确定要清空“${title}”的回收站吗？';
 	@override String get manageLibraries => '管理媒体库';
 	@override String get sort => '排序';
 	@override String get sortBy => '排序依据';
 	@override String get filters => '筛选';
 	@override String get confirmActionMessage => '确定要执行此操作吗？';
-	@override String get showLibrary => '显示媒体库';
-	@override String get hideLibrary => '隐藏媒体库';
 	@override String get libraryOptions => '媒体库选项';
 	@override String get content => '媒体库内容';
 	@override String get selectLibrary => '选择媒体库';
@@ -1316,18 +1255,6 @@ class Translations$about$zh extends Translations$about$en {
 	@override String versionLabel({required Object version}) => '版本 ${version}';
 	@override String get appDescription => '一款精美的 Flutter Plex、Jellyfin 和 Emby 客户端';
 	@override String get viewLicensesDescription => '查看第三方库的许可证';
-}
-
-// Path: serverSelection
-class Translations$serverSelection$zh extends Translations$serverSelection$en {
-	Translations$serverSelection$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '未找到 ${username}（${email}）的服务器';
-	@override String failedToLoadServers({required Object error}) => '无法加载服务器：${error}';
-	@override String get noValidServers => '此账号下未找到可用的服务器';
 }
 
 // Path: hubDetail
@@ -1486,8 +1413,6 @@ class Translations$liveTv$zh extends Translations$liveTv$en {
 	@override String get noPrograms => '没有可用的节目数据';
 	@override String get liveStreamFailed => '直播流失败';
 	@override String get unknownProgram => '未知节目';
-	@override String get unknownHub => '未知';
-	@override String get unknownError => '未知错误';
 	@override String channelNumber({required Object number}) => '频道 ${number}';
 	@override String get unknownChannel => '未知频道';
 	@override String get live => '直播';
@@ -1506,7 +1431,6 @@ class Translations$liveTv$zh extends Translations$liveTv$en {
 	@override String get daytime => '白天';
 	@override String get evening => '晚上';
 	@override String get lateNight => '深夜';
-	@override String get whatsOn => '正在播出';
 	@override String get watchChannel => '观看频道';
 	@override String get favorites => '收藏';
 	@override String get reorderFavorites => '重新排序收藏';
@@ -1580,16 +1504,6 @@ class Translations$collections$zh extends Translations$collections$en {
 	@override String get deleteFailed => '删除合集失败';
 	@override String deleteFailedWithError({required Object error}) => '删除合集失败：${error}';
 	@override String get selectCollection => '选择合集';
-	@override String get collectionName => '合集名称';
-	@override String get enterCollectionName => '输入合集名称';
-	@override String get addedToCollection => '已添加到合集';
-	@override String get errorAddingToCollection => '添加到合集失败';
-	@override String get created => '已创建合集';
-	@override String get removeFromCollection => '从合集移除';
-	@override String removeFromCollectionConfirm({required Object title}) => '将“${title}”从此合集移除？';
-	@override String get removedFromCollection => '已从合集移除';
-	@override String get removeFromCollectionFailed => '从合集移除失败';
-	@override String removeFromCollectionError({required Object error}) => '从合集移除时出错：${error}';
 	@override String get searchCollections => '搜索合集…';
 }
 
@@ -1603,9 +1517,6 @@ class Translations$playlists$zh extends Translations$playlists$en {
 	@override String get title => '播放列表';
 	@override String get playlist => '播放列表';
 	@override String get noPlaylists => '未找到播放列表';
-	@override String get create => '创建播放列表';
-	@override String get playlistName => '播放列表名称';
-	@override String get enterPlaylistName => '输入播放列表名称';
 	@override String get delete => '删除播放列表';
 	@override String get removeItem => '从播放列表中移除';
 	@override String get smartPlaylist => '智能播放列表';
@@ -1614,16 +1525,11 @@ class Translations$playlists$zh extends Translations$playlists$en {
 	@override String get emptyPlaylist => '此播放列表为空';
 	@override String get deleteConfirm => '删除播放列表？';
 	@override String deleteMessage({required Object name}) => '确定要删除“${name}”吗？';
-	@override String get created => '播放列表已创建';
 	@override String get deleted => '播放列表已删除';
-	@override String get itemAdded => '已添加到播放列表';
 	@override String get itemRemoved => '已从播放列表中移除';
 	@override String get selectPlaylist => '选择播放列表';
 	@override String get searchPlaylists => '搜索播放列表…';
-	@override String get errorCreating => '创建播放列表失败';
 	@override String get errorDeleting => '删除播放列表失败';
-	@override String get errorLoading => '加载播放列表失败';
-	@override String get errorAdding => '添加到播放列表失败';
 	@override String get errorReordering => '重新排序播放列表项目失败';
 	@override String get errorRemoving => '从播放列表中移除失败';
 }
@@ -2015,7 +1921,6 @@ class Translations$metadataEdit$zh extends Translations$metadataEdit$en {
 	@override String get screenTitle => '编辑元数据';
 	@override String get basicInfo => '基本信息';
 	@override String get artwork => '封面图片';
-	@override String get advancedSettings => '高级设置';
 	@override String get title => '标题';
 	@override String get sortTitle => '排序标题';
 	@override String get originalTitle => '原始标题';
@@ -2044,38 +1949,6 @@ class Translations$metadataEdit$zh extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => '封面图片选项 ${index}';
 	@override String selectedArtworkOption({required Object index}) => '封面图片选项 ${index}，已选择';
 	@override String get notSet => '未设置';
-	@override String get libraryDefault => '媒体库默认';
-	@override String get accountDefault => '账户默认';
-	@override String get seriesDefault => '剧集默认';
-	@override String get episodeSorting => '剧集排序';
-	@override String get oldestFirst => '最旧优先';
-	@override String get newestFirst => '最新优先';
-	@override String get keep => '保留';
-	@override String get allEpisodes => '所有剧集';
-	@override String latestEpisodes({required Object count}) => '最新 ${count} 集';
-	@override String get latestEpisode => '最新一集';
-	@override String episodesAddedPastDays({required Object count}) => '过去 ${count} 天内添加的剧集';
-	@override String get deleteAfterPlaying => '播放后删除剧集';
-	@override String get never => '从不';
-	@override String get afterADay => '一天后';
-	@override String get afterAWeek => '一周后';
-	@override String get afterAMonth => '一个月后';
-	@override String get onNextRefresh => '下次刷新时';
-	@override String get seasons => '季';
-	@override String get show => '显示';
-	@override String get hide => '隐藏';
-	@override String get episodeOrdering => '剧集排列顺序';
-	@override String get tmdbAiring => 'The Movie Database（播出顺序）';
-	@override String get tvdbAiring => 'TheTVDB（播出顺序）';
-	@override String get tvdbAbsolute => 'TheTVDB（绝对顺序）';
-	@override String get metadataLanguage => '元数据语言';
-	@override String get useOriginalTitle => '使用原始标题';
-	@override String get preferredAudioLanguage => '首选音频语言';
-	@override String get preferredSubtitleLanguage => '首选字幕语言';
-	@override String get subtitleMode => '自动选择字幕模式';
-	@override String get manuallySelected => '手动选择';
-	@override String get shownWithForeignAudio => '外语音频时显示';
-	@override String get alwaysEnabled => '始终启用';
 	@override String get tags => '标签';
 	@override String get addTag => '添加标签';
 	@override String get genre => '类型';
@@ -2083,42 +1956,8 @@ class Translations$metadataEdit$zh extends Translations$metadataEdit$en {
 	@override String get writer => '编剧';
 	@override String get producer => '制片人';
 	@override String get country => '国家';
-	@override String get collection => '合集';
 	@override String get label => '标记';
 	@override String get quickTag => '快速标签…';
-}
-
-// Path: matchScreen
-class Translations$matchScreen$zh extends Translations$matchScreen$en {
-	Translations$matchScreen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => '匹配…';
-	@override String get fixMatch => '修正匹配…';
-	@override String get unmatch => '取消匹配';
-	@override String get unmatchConfirm => '清除此匹配？在重新匹配前，Plex 会将其视为未匹配。';
-	@override String get unmatchSuccess => '已取消匹配';
-	@override String get unmatchFailed => '无法取消匹配';
-	@override String get matchApplied => '匹配已应用';
-	@override String get matchFailed => '应用匹配失败';
-	@override String get titleHint => '标题';
-	@override String get yearHint => '年份';
-	@override String get search => '搜索';
-	@override String get noMatchesFound => '未找到匹配项';
-}
-
-// Path: serverTasks
-class Translations$serverTasks$zh extends Translations$serverTasks$en {
-	Translations$serverTasks$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '服务器任务';
-	@override String get failedToLoad => '加载任务失败';
-	@override String get noTasks => '没有正在运行的任务';
 }
 
 // Path: trakt
@@ -2243,15 +2082,9 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => '无法连接到服务器：${error}';
 	@override String signInFailed({required Object error}) => '登录失败：${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect 失败：${error}';
-	@override String get addPlexTitle => '使用 Plex 登录';
-	@override String get pinExpired => 'PIN 在登录前已过期。请重试。';
-	@override String failedToRegisterAccount({required Object error}) => '注册账户失败：${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '请输入你的 ${product} 服务器 URL';
 	@override String get addConnectionTitle => '添加连接';
 	@override String addConnectionTitleScoped({required Object name}) => '添加到 ${name}';
-	@override String get signInWithPlexCard => '使用 Plex 登录';
-	@override String get signInWithPlexCardSubtitle => '授权此设备。共享服务器会被添加。';
-	@override String get signInWithPlexCardSubtitleScoped => '授权一个 Plex 账户。Plex Home 用户将成为 Plezy 用户资料。';
 	@override String connectToMediaBrowserCard({required Object product}) => '连接到 ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => '输入你的服务器 URL、用户名和密码。';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '登录你的 ${product} 服务器。将绑定到 ${name}。';
@@ -2514,7 +2347,6 @@ class Translations$libraries$sortLabels$zh extends Translations$libraries$sortLa
 	@override String get rating => '评分';
 	@override String get communityRating => '社区评分';
 	@override String get criticRating => '影评人评分';
-	@override String get userRating => '用户评分';
 	@override String get datePlayed => '播放日期';
 	@override String get playCount => '播放次数';
 	@override String get productionYear => '制作年份';
@@ -2525,8 +2357,6 @@ class Translations$libraries$sortLabels$zh extends Translations$libraries$sortLa
 	@override String get airTime => '播出时间';
 	@override String get studio => '制片公司';
 	@override String get random => '随机';
-	@override String get dateShared => '共享日期';
-	@override String get latestEpisodeAirDate => '最新一集播出日期';
 	@override String get lastEpisodeDateAdded => '最新一集添加日期';
 	@override String get dateDownloaded => '下载日期';
 	@override String get size => '大小';
@@ -3014,14 +2844,6 @@ extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => '使用 Plex 登录',
-			'auth.showQRCode' => '显示二维码',
-			'auth.authenticate' => '验证',
-			'auth.authenticationTimeout' => '验证超时。请重试。',
-			'auth.scanQRToSignIn' => '扫描二维码登录',
-			'auth.waitingForAuth' => '正在等待身份验证…\n请在浏览器中登录。',
-			'auth.useBrowser' => '使用浏览器',
-			'auth.or' => '或',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '连接到 ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => '使用 Quick Connect',
@@ -3030,7 +2852,6 @@ extension on TranslationsZh {
 			'auth.quickConnectCancel' => '取消',
 			'auth.quickConnectExpired' => 'Quick Connect 已过期。请重试。',
 			'auth.localDataRecoveryRequired' => 'Plezy 无法安全恢复本地登录状态和待处理的播放数据。请重新登录。',
-			'auth.pinCheckRejected' => 'Plex PIN 检查被拒绝',
 			'common.cancel' => '取消',
 			'common.save' => '保存',
 			'common.close' => '关闭',
@@ -3048,7 +2869,6 @@ extension on TranslationsZh {
 			'common.delete' => '删除',
 			'common.edit' => '编辑',
 			'common.shuffle' => '随机播放',
-			'common.addTo' => '添加到…',
 			'common.createNew' => '新建',
 			'common.connect' => '连接',
 			'common.disconnect' => '断开连接',
@@ -3158,10 +2978,6 @@ extension on TranslationsZh {
 			'settings.episodeAction' => '剧集操作',
 			'settings.episodePlay' => '播放',
 			'settings.episodeDetails' => '打开详情',
-			'settings.useGlobalHubs' => '使用主页布局',
-			'settings.useGlobalHubsDescription' => '显示统一主页内容；否则使用各媒体库的推荐内容。',
-			'settings.showServerNameOnHubs' => '在推荐栏显示服务器名称',
-			'settings.showServerNameOnHubsDescription' => '始终在推荐栏标题中显示服务器名称。',
 			'settings.groupLibrariesByServer' => '按服务器分组媒体库',
 			'settings.groupLibrariesByServerDescription' => '在侧边栏中按媒体服务器分组媒体库。',
 			'settings.alwaysKeepSidebarOpen' => '始终保持侧边栏展开',
@@ -3199,8 +3015,6 @@ extension on TranslationsZh {
 			'settings.defaultQualityTitle' => '默认画质',
 			'settings.cellularQualityTitle' => '移动网络默认画质',
 			'settings.cellularQualitySameAsDefault' => '与默认画质相同',
-			'settings.directPlayCoveredQuality' => '以原始画质播放较小视频',
-			'settings.directPlayCoveredQualityDescription' => '已在画质限制内的视频直接播放，而非转码',
 			'settings.musicQualityTitle' => '音乐音质',
 			'settings.subtitleStyling' => '字幕样式',
 			'settings.subtitleStylingDescription' => '调整字幕外观',
@@ -3418,10 +3232,8 @@ extension on TranslationsZh {
 			'settings.playerScopeLibrary' => '按媒体库',
 			'settings.playerScopeTitle' => '按剧集或电影',
 			'settings.exportDialogTitle' => '导出 Plezy 设置',
-			'search.hint' => '搜索电影、剧集、音乐…',
 			'search.tryDifferentTerm' => '尝试不同的搜索词',
 			'search.searchYourMedia' => '搜索媒体',
-			'search.enterTitleActorOrKeyword' => '输入标题、演员或关键词',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '为 ${actionName} 设置快捷键',
 			'hotkeys.clearShortcut' => '清除快捷键',
 			'hotkeys.noShortcutSet' => '未设置快捷键',
@@ -3525,8 +3337,6 @@ extension on TranslationsZh {
 			'fileInfo.externalDelivery' => '可单独提供',
 			'fileInfo.sidecarPath' => '外挂文件路径',
 			'fileInfo.sourceStream' => '复制来源',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => '临时',
 			'fileInfo.timeBase' => '时间基准',
 			'fileInfo.overallBitrate' => '总比特率',
@@ -3545,6 +3355,8 @@ extension on TranslationsZh {
 			'fileInfo.optimizedForStreaming' => '已针对流式传输优化',
 			'fileInfo.has64bitOffsets' => '64 位偏移量',
 			'fileInfo.protocol' => '协议',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => '媒体类型',
 			'fileInfo.sourceKind' => '来源类型',
 			'fileInfo.optimizedVersion' => '优化版本',
@@ -3766,13 +3578,9 @@ extension on TranslationsZh {
 			'messages.noDescriptionAvailable' => '暂无描述',
 			'messages.noProfilesAvailable' => '没有可用的用户资料',
 			'messages.contactAdminForProfiles' => '请联系服务器管理员添加用户资料',
-			'messages.unableToDetermineLibrarySection' => '无法确定此项目所属的媒体库',
 			'messages.logsCleared' => '日志已清除',
 			'messages.logsCopied' => '日志已复制到剪贴板',
 			'messages.noLogsAvailable' => '没有可用日志',
-			'messages.libraryScanning' => ({required Object title}) => '正在扫描“${title}”…',
-			'messages.libraryScanStarted' => ({required Object title}) => '已开始扫描“${title}”媒体库',
-			'messages.libraryScanFailed' => ({required Object error}) => '无法扫描媒体库：${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '正在刷新“${title}”的元数据…',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '已开始刷新“${title}”的元数据',
 			'messages.metadataRefreshFailed' => ({required Object error}) => '无法刷新元数据：${error}',
@@ -3801,8 +3609,6 @@ extension on TranslationsZh {
 			'messages.noVideoUrl' => '没有可用的视频 URL',
 			'messages.playbackNoMediaSources' => '服务器未返回可播放的媒体源',
 			'messages.playbackDataNotPrepared' => '播放数据尚未准备就绪时便开始了播放',
-			'messages.streamSelectionUnavailable' => '此媒体源不支持选择视频流',
-			'messages.streamSelectionFailed' => '无法应用所选视频流',
 			'messages.trackSelectionNotRemembered' => '此轨道选择仅对当前播放生效。',
 			'messages.serverUnavailableForProfile' => '没有可供当前用户资料使用的服务器',
 			'subtitlingStyling.text' => '文本',
@@ -3856,11 +3662,6 @@ extension on TranslationsZh {
 			'profiles.active' => '当前使用',
 			'profiles.manage' => '管理',
 			'profiles.delete' => '删除',
-			'profiles.signOut' => '退出登录',
-			'profiles.signOutPlexTitle' => '退出 Plex 登录？',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '要移除 ${displayName} 和所有 Plex Home 用户吗？可随时重新登录。',
-			'profiles.signedOutPlex' => '已退出 Plex 登录。',
-			'profiles.signOutFailed' => '退出登录失败。',
 			'profiles.sectionTitle' => '用户资料',
 			'profiles.summarySingle' => '添加用户资料，以便同时使用受管理用户和本地用户身份',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} 个用户资料 · 当前：${activeName}',
@@ -3871,8 +3672,6 @@ extension on TranslationsZh {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '移除 ${displayName} 及其连接。服务器仍可供其他用户资料使用。',
 			'profiles.profileNameLabel' => '用户资料名称',
 			'profiles.pinProtectionLabel' => 'PIN 保护',
-			'profiles.pinManagedByPlex' => 'PIN 由 Plex 管理。在 plex.tv 上编辑。',
-			'profiles.noPinSetEditOnPlex' => '未设置 PIN。如需设置，请在 plex.tv 上编辑 Plex Home 用户。',
 			'profiles.setPin' => '设置 PIN',
 			'profiles.setPinTitle' => '设置 PIN',
 			'profiles.confirmPinTitle' => '确认 PIN',
@@ -3884,11 +3683,7 @@ extension on TranslationsZh {
 			'profiles.deleteProfileButton' => '删除用户资料',
 			'profiles.noConnectionsHint' => '没有连接 — 请添加连接以使用此用户资料。',
 			'profiles.noConnections' => '没有连接',
-			'profiles.plexHomeAccount' => 'Plex Home 账户',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 账户：${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 账户下的 ${user}',
 			'profiles.connectionDefault' => '默认',
-			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身份',
 			'profiles.makeDefault' => '设为默认',
 			'profiles.removeConnection' => '移除',
 			'profiles.profileRenamed' => '用户资料已重命名。',
@@ -3902,16 +3697,12 @@ extension on TranslationsZh {
 			'profiles.borrowFailed' => '无法添加连接。',
 			'profiles.incorrectPin' => 'PIN 不正确。',
 			'profiles.incorrectPinTryAgain' => 'PIN 不正确。请重试。',
-			'profiles.sourceProfileMissingParentAccount' => '源用户资料缺少关联的主账户。',
-			'profiles.failedToLoadHomeUsers' => '无法加载您的 Plex Home 用户。请检查网络连接后重试。',
-			'profiles.failedToVerifyPin' => '无法验证 PIN。',
 			'profiles.newProfile' => '新建用户资料',
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
 			'profiles.pinProtectionOptional' => 'PIN 保护（可选）',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
-			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
 			'connections.sectionTitle' => '连接',
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
@@ -4009,9 +3800,6 @@ extension on TranslationsZh {
 			'errors.connectionFailed' => '无法连接到媒体服务器',
 			'errors.unableToLoad' => ({required Object context}) => '无法加载${context}。请重试。',
 			'errors.noClientAvailable' => '没有可用客户端',
-			'errors.pleaseEnterToken' => '请输入一个令牌',
-			'errors.invalidToken' => '令牌无效',
-			'errors.failedToVerifyToken' => ({required Object error}) => '无法验证令牌：${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '无法切换到 ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '无法删除 ${displayName}',
 			'errors.failedToRate' => '无法更新评分',
@@ -4024,39 +3812,21 @@ extension on TranslationsZh {
 			'errors.reasonUnexpected' => '发生了意外错误',
 			'libraries.title' => '媒体库',
 			'libraries.fallbackTitle' => '媒体库',
-			'libraries.scanLibraryFiles' => '扫描媒体库文件',
-			'libraries.scanLibrary' => '扫描媒体库',
-			'libraries.analyze' => '分析',
-			'libraries.analyzeLibrary' => '分析媒体库',
 			'libraries.refreshMetadata' => '刷新元数据',
-			'libraries.emptyTrash' => '清空回收站',
-			'libraries.emptyingTrash' => ({required Object title}) => '正在清空“${title}”的回收站…',
-			'libraries.trashEmptied' => ({required Object title}) => '已清空“${title}”的回收站',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => '无法清空回收站：${error}',
-			'libraries.analyzing' => ({required Object title}) => '正在分析“${title}”…',
-			'libraries.analysisStarted' => ({required Object title}) => '已开始分析“${title}”',
-			'libraries.failedToAnalyze' => ({required Object error}) => '无法分析媒体库：${error}',
 			'libraries.noLibrariesFound' => '未找到媒体库',
 			'libraries.allLibrariesHidden' => '所有媒体库已隐藏',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '已隐藏的媒体库 (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => '此媒体库为空',
 			'libraries.noItemsMatchFilters' => '没有项目符合当前筛选条件',
 			'libraries.resetFilters' => '重置筛选条件',
 			'libraries.all' => '全部',
 			'libraries.clearAll' => '全部清除',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '确定要扫描“${title}”吗？',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '确定要分析“${title}”吗？',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '确定要刷新“${title}”的元数据吗？',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '确定要清空“${title}”的回收站吗？',
 			'libraries.manageLibraries' => '管理媒体库',
 			'libraries.sort' => '排序',
 			'libraries.sortBy' => '排序依据',
 			'libraries.filters' => '筛选',
 			'libraries.confirmActionMessage' => '确定要执行此操作吗？',
-			'libraries.showLibrary' => '显示媒体库',
-			'libraries.hideLibrary' => '隐藏媒体库',
 			'libraries.libraryOptions' => '媒体库选项',
 			'libraries.content' => '媒体库内容',
 			'libraries.selectLibrary' => '选择媒体库',
@@ -4092,7 +3862,6 @@ extension on TranslationsZh {
 			'libraries.sortLabels.rating' => '评分',
 			'libraries.sortLabels.communityRating' => '社区评分',
 			'libraries.sortLabels.criticRating' => '影评人评分',
-			'libraries.sortLabels.userRating' => '用户评分',
 			'libraries.sortLabels.datePlayed' => '播放日期',
 			'libraries.sortLabels.playCount' => '播放次数',
 			'libraries.sortLabels.productionYear' => '制作年份',
@@ -4100,11 +3869,11 @@ extension on TranslationsZh {
 			'libraries.sortLabels.officialRating' => '官方分级',
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '开始日期',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => '播出时间',
 			'libraries.sortLabels.studio' => '制片公司',
 			'libraries.sortLabels.random' => '随机',
-			'libraries.sortLabels.dateShared' => '共享日期',
-			'libraries.sortLabels.latestEpisodeAirDate' => '最新一集播出日期',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新一集添加日期',
 			'libraries.sortLabels.dateDownloaded' => '下载日期',
 			'libraries.sortLabels.size' => '大小',
@@ -4114,9 +3883,6 @@ extension on TranslationsZh {
 			'about.versionLabel' => ({required Object version}) => '版本 ${version}',
 			'about.appDescription' => '一款精美的 Flutter Plex、Jellyfin 和 Emby 客户端',
 			'about.viewLicensesDescription' => '查看第三方库的许可证',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '未找到 ${username}（${email}）的服务器',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => '无法加载服务器：${error}',
-			'serverSelection.noValidServers' => '此账号下未找到可用的服务器',
 			'hubDetail.title' => '标题',
 			'hubDetail.releaseYear' => '发行年份',
 			'hubDetail.dateAdded' => '添加日期',
@@ -4315,8 +4081,6 @@ extension on TranslationsZh {
 			'liveTv.noPrograms' => '没有可用的节目数据',
 			'liveTv.liveStreamFailed' => '直播流失败',
 			'liveTv.unknownProgram' => '未知节目',
-			'liveTv.unknownHub' => '未知',
-			'liveTv.unknownError' => '未知错误',
 			'liveTv.channelNumber' => ({required Object number}) => '频道 ${number}',
 			'liveTv.unknownChannel' => '未知频道',
 			'liveTv.live' => '直播',
@@ -4335,7 +4099,6 @@ extension on TranslationsZh {
 			'liveTv.daytime' => '白天',
 			'liveTv.evening' => '晚上',
 			'liveTv.lateNight' => '深夜',
-			'liveTv.whatsOn' => '正在播出',
 			'liveTv.watchChannel' => '观看频道',
 			'liveTv.favorites' => '收藏',
 			'liveTv.reorderFavorites' => '重新排序收藏',
@@ -4407,23 +4170,10 @@ extension on TranslationsZh {
 			'collections.deleteFailed' => '删除合集失败',
 			'collections.deleteFailedWithError' => ({required Object error}) => '删除合集失败：${error}',
 			'collections.selectCollection' => '选择合集',
-			'collections.collectionName' => '合集名称',
-			'collections.enterCollectionName' => '输入合集名称',
-			'collections.addedToCollection' => '已添加到合集',
-			'collections.errorAddingToCollection' => '添加到合集失败',
-			'collections.created' => '已创建合集',
-			'collections.removeFromCollection' => '从合集移除',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '将“${title}”从此合集移除？',
-			'collections.removedFromCollection' => '已从合集移除',
-			'collections.removeFromCollectionFailed' => '从合集移除失败',
-			'collections.removeFromCollectionError' => ({required Object error}) => '从合集移除时出错：${error}',
 			'collections.searchCollections' => '搜索合集…',
 			'playlists.title' => '播放列表',
 			'playlists.playlist' => '播放列表',
 			'playlists.noPlaylists' => '未找到播放列表',
-			'playlists.create' => '创建播放列表',
-			'playlists.playlistName' => '播放列表名称',
-			'playlists.enterPlaylistName' => '输入播放列表名称',
 			'playlists.delete' => '删除播放列表',
 			'playlists.removeItem' => '从播放列表中移除',
 			'playlists.smartPlaylist' => '智能播放列表',
@@ -4432,16 +4182,11 @@ extension on TranslationsZh {
 			'playlists.emptyPlaylist' => '此播放列表为空',
 			'playlists.deleteConfirm' => '删除播放列表？',
 			'playlists.deleteMessage' => ({required Object name}) => '确定要删除“${name}”吗？',
-			'playlists.created' => '播放列表已创建',
 			'playlists.deleted' => '播放列表已删除',
-			'playlists.itemAdded' => '已添加到播放列表',
 			'playlists.itemRemoved' => '已从播放列表中移除',
 			'playlists.selectPlaylist' => '选择播放列表',
 			'playlists.searchPlaylists' => '搜索播放列表…',
-			'playlists.errorCreating' => '创建播放列表失败',
 			'playlists.errorDeleting' => '删除播放列表失败',
-			'playlists.errorLoading' => '加载播放列表失败',
-			'playlists.errorAdding' => '添加到播放列表失败',
 			'playlists.errorReordering' => '重新排序播放列表项目失败',
 			'playlists.errorRemoving' => '从播放列表中移除失败',
 			'music.goToAlbum' => '前往专辑',
@@ -4553,8 +4298,6 @@ extension on TranslationsZh {
 			'watchTogether.errors.sessionEnded' => '主持人已结束会话',
 			'watchTogether.errors.sessionUnavailable' => '无法恢复此会话。请加入或创建房间以继续。',
 			'downloads.title' => '下载',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => '电视剧',
 			'downloads.movies' => '电影',
@@ -4640,6 +4383,8 @@ extension on TranslationsZh {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android 已将 Plezy 置于受限待机状态。请将其电池用量设为“不受限制”。',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => '下载通知已关闭，因此可能无法查看进度或进行控制。',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '通知已关闭。在 Android 13 或更高版本中，长时间后台下载需要开启通知。',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '流量节省程序已开启，会阻止使用移动数据进行后台下载。使用 Wi-Fi 时下载应仍可进行。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy 在后台时，下载曾多次停止。请检查 Plezy 的电池用量或后台使用设置。',
 			'downloads.backgroundWarning.openSettings' => '打开设置',
@@ -4841,7 +4586,6 @@ extension on TranslationsZh {
 			'metadataEdit.screenTitle' => '编辑元数据',
 			'metadataEdit.basicInfo' => '基本信息',
 			'metadataEdit.artwork' => '封面图片',
-			'metadataEdit.advancedSettings' => '高级设置',
 			'metadataEdit.title' => '标题',
 			'metadataEdit.sortTitle' => '排序标题',
 			'metadataEdit.originalTitle' => '原始标题',
@@ -4870,38 +4614,6 @@ extension on TranslationsZh {
 			'metadataEdit.artworkOption' => ({required Object index}) => '封面图片选项 ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => '封面图片选项 ${index}，已选择',
 			'metadataEdit.notSet' => '未设置',
-			'metadataEdit.libraryDefault' => '媒体库默认',
-			'metadataEdit.accountDefault' => '账户默认',
-			'metadataEdit.seriesDefault' => '剧集默认',
-			'metadataEdit.episodeSorting' => '剧集排序',
-			'metadataEdit.oldestFirst' => '最旧优先',
-			'metadataEdit.newestFirst' => '最新优先',
-			'metadataEdit.keep' => '保留',
-			'metadataEdit.allEpisodes' => '所有剧集',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '最新 ${count} 集',
-			'metadataEdit.latestEpisode' => '最新一集',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => '过去 ${count} 天内添加的剧集',
-			'metadataEdit.deleteAfterPlaying' => '播放后删除剧集',
-			'metadataEdit.never' => '从不',
-			'metadataEdit.afterADay' => '一天后',
-			'metadataEdit.afterAWeek' => '一周后',
-			'metadataEdit.afterAMonth' => '一个月后',
-			'metadataEdit.onNextRefresh' => '下次刷新时',
-			'metadataEdit.seasons' => '季',
-			'metadataEdit.show' => '显示',
-			'metadataEdit.hide' => '隐藏',
-			'metadataEdit.episodeOrdering' => '剧集排列顺序',
-			'metadataEdit.tmdbAiring' => 'The Movie Database（播出顺序）',
-			'metadataEdit.tvdbAiring' => 'TheTVDB（播出顺序）',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB（绝对顺序）',
-			'metadataEdit.metadataLanguage' => '元数据语言',
-			'metadataEdit.useOriginalTitle' => '使用原始标题',
-			'metadataEdit.preferredAudioLanguage' => '首选音频语言',
-			'metadataEdit.preferredSubtitleLanguage' => '首选字幕语言',
-			'metadataEdit.subtitleMode' => '自动选择字幕模式',
-			'metadataEdit.manuallySelected' => '手动选择',
-			'metadataEdit.shownWithForeignAudio' => '外语音频时显示',
-			'metadataEdit.alwaysEnabled' => '始终启用',
 			'metadataEdit.tags' => '标签',
 			'metadataEdit.addTag' => '添加标签',
 			'metadataEdit.genre' => '类型',
@@ -4909,24 +4621,8 @@ extension on TranslationsZh {
 			'metadataEdit.writer' => '编剧',
 			'metadataEdit.producer' => '制片人',
 			'metadataEdit.country' => '国家',
-			'metadataEdit.collection' => '合集',
 			'metadataEdit.label' => '标记',
 			'metadataEdit.quickTag' => '快速标签…',
-			'matchScreen.match' => '匹配…',
-			'matchScreen.fixMatch' => '修正匹配…',
-			'matchScreen.unmatch' => '取消匹配',
-			'matchScreen.unmatchConfirm' => '清除此匹配？在重新匹配前，Plex 会将其视为未匹配。',
-			'matchScreen.unmatchSuccess' => '已取消匹配',
-			'matchScreen.unmatchFailed' => '无法取消匹配',
-			'matchScreen.matchApplied' => '匹配已应用',
-			'matchScreen.matchFailed' => '应用匹配失败',
-			'matchScreen.titleHint' => '标题',
-			'matchScreen.yearHint' => '年份',
-			'matchScreen.search' => '搜索',
-			'matchScreen.noMatchesFound' => '未找到匹配项',
-			'serverTasks.title' => '服务器任务',
-			'serverTasks.failedToLoad' => '加载任务失败',
-			'serverTasks.noTasks' => '没有正在运行的任务',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => '已连接',
 			'trakt.connectedAs' => ({required Object username}) => '已以 @${username} 身份连接',
@@ -5038,15 +4734,9 @@ extension on TranslationsZh {
 			'addServer.couldNotReachServer' => ({required Object error}) => '无法连接到服务器：${error}',
 			'addServer.signInFailed' => ({required Object error}) => '登录失败：${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect 失败：${error}',
-			'addServer.addPlexTitle' => '使用 Plex 登录',
-			'addServer.pinExpired' => 'PIN 在登录前已过期。请重试。',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => '注册账户失败：${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '请输入你的 ${product} 服务器 URL',
 			'addServer.addConnectionTitle' => '添加连接',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '添加到 ${name}',
-			'addServer.signInWithPlexCard' => '使用 Plex 登录',
-			'addServer.signInWithPlexCardSubtitle' => '授权此设备。共享服务器会被添加。',
-			'addServer.signInWithPlexCardSubtitleScoped' => '授权一个 Plex 账户。Plex Home 用户将成为 Plezy 用户资料。',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '连接到 ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => '输入你的服务器 URL、用户名和密码。',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '登录你的 ${product} 服务器。将绑定到 ${name}。',
@@ -5067,8 +4757,6 @@ extension on TranslationsZh {
 			'addServer.noReachableServer' => ({required Object product}) => '未找到可连接的 ${product} 服务器',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => '这些 URL 指向不同的 ${product} 服务器',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => '此 URL 与 ${product} 服务器不匹配',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => '服务器重定向到了不受支持的 URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。',
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',

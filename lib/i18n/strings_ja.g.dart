@@ -65,7 +65,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$ja errors = _Translations$errors$ja._(_root);
 	@override late final _Translations$libraries$ja libraries = _Translations$libraries$ja._(_root);
 	@override late final _Translations$about$ja about = _Translations$about$ja._(_root);
-	@override late final _Translations$serverSelection$ja serverSelection = _Translations$serverSelection$ja._(_root);
 	@override late final _Translations$hubDetail$ja hubDetail = _Translations$hubDetail$ja._(_root);
 	@override late final _Translations$logs$ja logs = _Translations$logs$ja._(_root);
 	@override late final _Translations$startup$ja startup = _Translations$startup$ja._(_root);
@@ -84,8 +83,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ja performanceOverlay = _Translations$performanceOverlay$ja._(_root);
 	@override late final _Translations$externalPlayer$ja externalPlayer = _Translations$externalPlayer$ja._(_root);
 	@override late final _Translations$metadataEdit$ja metadataEdit = _Translations$metadataEdit$ja._(_root);
-	@override late final _Translations$matchScreen$ja matchScreen = _Translations$matchScreen$ja._(_root);
-	@override late final _Translations$serverTasks$ja serverTasks = _Translations$serverTasks$ja._(_root);
 	@override late final _Translations$trakt$ja trakt = _Translations$trakt$ja._(_root);
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$ja extends Translations$auth$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Plexでサインイン';
-	@override String get showQRCode => 'QRコードを表示';
-	@override String get authenticate => '認証';
-	@override String get authenticationTimeout => '認証がタイムアウトしました。もう一度お試しください。';
-	@override String get scanQRToSignIn => 'このQRコードをスキャンしてサインイン';
-	@override String get waitingForAuth => '認証を待っています…\nブラウザでサインインしてください。';
-	@override String get useBrowser => 'ブラウザを使用';
-	@override String get or => 'または';
 	@override String connectToMediaBrowser({required Object product}) => '${product}に接続';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Quick Connect を使う';
@@ -125,7 +114,6 @@ class _Translations$auth$ja extends Translations$auth$en {
 	@override String get quickConnectCancel => 'キャンセル';
 	@override String get quickConnectExpired => 'Quick Connectの有効期限が切れました。もう一度お試しください。';
 	@override String get localDataRecoveryRequired => 'ローカルのサインイン情報と保留中の再生データを安全に復元できませんでした。もう一度サインインしてください。';
-	@override String get pinCheckRejected => 'Plex PINの確認が拒否されました';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$ja extends Translations$common$en {
 	@override String get delete => '削除';
 	@override String get edit => '編集';
 	@override String get shuffle => 'シャッフル';
-	@override String get addTo => '追加先…';
 	@override String get createNew => '新規作成';
 	@override String get connect => '接続';
 	@override String get disconnect => '切断';
@@ -268,10 +255,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get episodeAction => 'エピソードの操作';
 	@override String get episodePlay => '再生';
 	@override String get episodeDetails => '詳細を開く';
-	@override String get useGlobalHubs => 'ホームレイアウトを使用';
-	@override String get useGlobalHubsDescription => '統合ホームハブを表示します。オフの場合はライブラリのおすすめを使用します。';
-	@override String get showServerNameOnHubs => 'ハブにサーバー名を表示';
-	@override String get showServerNameOnHubsDescription => 'ハブのタイトルに常にサーバー名を表示します。';
 	@override String get groupLibrariesByServer => 'サーバーごとにライブラリをグループ化';
 	@override String get groupLibrariesByServerDescription => 'サイドバーのライブラリをメディアサーバーごとにまとめます。';
 	@override String get alwaysKeepSidebarOpen => 'サイドバーを常に開いておく';
@@ -309,8 +292,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'デフォルト画質';
 	@override String get cellularQualityTitle => 'モバイルデータ通信時のデフォルト画質';
 	@override String get cellularQualitySameAsDefault => 'デフォルト画質と同じ';
-	@override String get directPlayCoveredQuality => '小さい動画をオリジナル画質で再生';
-	@override String get directPlayCoveredQualityDescription => '画質制限内の動画はトランスコードせずにダイレクト再生します';
 	@override String get musicQualityTitle => '音楽の音質';
 	@override String get subtitleStyling => '字幕スタイル';
 	@override String get subtitleStylingDescription => '字幕の外観をカスタマイズ';
@@ -537,10 +518,8 @@ class _Translations$search$ja extends Translations$search$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '映画、番組、音楽を検索…';
 	@override String get tryDifferentTerm => '別の検索語をお試しください';
 	@override String get searchYourMedia => 'メディアを検索';
-	@override String get enterTitleActorOrKeyword => 'タイトル、俳優、またはキーワードを入力';
 }
 
 // Path: hotkeys
@@ -941,13 +920,9 @@ class _Translations$messages$ja extends Translations$messages$en {
 	@override String get noDescriptionAvailable => '説明はありません';
 	@override String get noProfilesAvailable => '利用可能なプロフィールがありません';
 	@override String get contactAdminForProfiles => 'プロフィールを追加するには、サーバー管理者に連絡してください';
-	@override String get unableToDetermineLibrarySection => 'このアイテムのライブラリセクションを判別できません';
 	@override String get logsCleared => 'ログをクリアしました';
 	@override String get logsCopied => 'ログをクリップボードにコピーしました';
 	@override String get noLogsAvailable => 'ログがありません';
-	@override String libraryScanning({required Object title}) => '「${title}」をスキャン中…';
-	@override String libraryScanStarted({required Object title}) => '"${title}"のライブラリスキャンを開始しました';
-	@override String libraryScanFailed({required Object error}) => 'ライブラリのスキャンに失敗しました: ${error}';
 	@override String metadataRefreshing({required Object title}) => '「${title}」のメタデータを更新中…';
 	@override String metadataRefreshStarted({required Object title}) => '"${title}"のメタデータ更新を開始しました';
 	@override String metadataRefreshFailed({required Object error}) => 'メタデータの更新に失敗しました: ${error}';
@@ -976,8 +951,6 @@ class _Translations$messages$ja extends Translations$messages$en {
 	@override String get noVideoUrl => '利用可能な動画URLがありません';
 	@override String get playbackNoMediaSources => 'サーバーから再生可能なメディアソースが返されませんでした';
 	@override String get playbackDataNotPrepared => '再生データの準備が完了する前に再生が開始されました';
-	@override String get streamSelectionUnavailable => 'このソースではストリームを選択できません';
-	@override String get streamSelectionFailed => '選択したストリームを適用できませんでした';
 	@override String get trackSelectionNotRemembered => 'このトラック選択は現在の再生にのみ適用されます。';
 	@override String get serverUnavailableForProfile => '現在のプロフィールで利用可能なサーバーがありません';
 }
@@ -1067,11 +1040,6 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String get active => 'アクティブ';
 	@override String get manage => '管理';
 	@override String get delete => '削除';
-	@override String get signOut => 'サインアウト';
-	@override String get signOutPlexTitle => 'Plexからサインアウトしますか？';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName}とすべてのPlex Homeユーザーを削除しますか？いつでも再度サインインできます。';
-	@override String get signedOutPlex => 'Plexからサインアウトしました。';
-	@override String get signOutFailed => 'サインアウトに失敗しました。';
 	@override String get sectionTitle => 'プロフィール';
 	@override String get summarySingle => 'プロフィールを追加すると、管理対象ユーザーとローカルユーザーを併用できます';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count}個のプロフィール · 使用中: ${activeName}';
@@ -1082,8 +1050,6 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '${displayName}とその接続を削除します。サーバーは引き続き利用できます。';
 	@override String get profileNameLabel => 'プロフィール名';
 	@override String get pinProtectionLabel => 'PIN保護';
-	@override String get pinManagedByPlex => 'PINはPlexで管理されています。plex.tvで編集してください。';
-	@override String get noPinSetEditOnPlex => 'PINが設定されていません。PINを必須にするには、plex.tvでHomeユーザーを編集してください。';
 	@override String get setPin => 'PINを設定';
 	@override String get setPinTitle => 'PINを設定';
 	@override String get confirmPinTitle => 'PINを確認';
@@ -1095,11 +1061,7 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'プロフィールを削除';
 	@override String get noConnectionsHint => '接続がありません — このプロフィールを使うには接続を追加してください。';
 	@override String get noConnections => '接続がありません';
-	@override String get plexHomeAccount => 'Plex Homeアカウント';
-	@override String plexAccountChip({required Object account}) => 'Plexアカウント: ${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account}経由の${user}';
 	@override String get connectionDefault => 'デフォルト';
-	@override String connectionAs({required Object displayName}) => '${displayName}として';
 	@override String get makeDefault => 'デフォルトに設定';
 	@override String get removeConnection => '削除';
 	@override String get profileRenamed => 'プロフィール名を変更しました。';
@@ -1113,16 +1075,12 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String get borrowFailed => '接続を追加できませんでした。';
 	@override String get incorrectPin => 'PINが正しくありません。';
 	@override String get incorrectPinTryAgain => 'PINが正しくありません。もう一度お試しください。';
-	@override String get sourceProfileMissingParentAccount => '元のプロフィールに親アカウントがありません。';
-	@override String get failedToLoadHomeUsers => 'Plex Homeユーザーを読み込めませんでした。接続を確認して、もう一度お試しください。';
-	@override String get failedToVerifyPin => 'PINを確認できませんでした。';
 	@override String get newProfile => '新しいプロフィール';
 	@override String get profileNameHint => '例：ゲスト、キッズ、ファミリールーム';
 	@override String get pinProtectionOptional => 'PIN保護（オプション）';
 	@override String get pinExplain => 'プロフィール切り替えには4桁のPINが必要です。';
 	@override String get continueButton => '続ける';
 	@override String get pinsDontMatch => 'PINが一致しません';
-	@override String get tokenIdentityMismatch => 'Plexプロフィールのトークンから予期しないサーバーが特定されました';
 }
 
 // Path: connections
@@ -1235,9 +1193,6 @@ class _Translations$errors$ja extends Translations$errors$en {
 	@override String get connectionFailed => 'メディアサーバーに接続できません';
 	@override String unableToLoad({required Object context}) => '${context}を読み込めませんでした。もう一度お試しください。';
 	@override String get noClientAvailable => 'クライアントが利用できません';
-	@override String get pleaseEnterToken => 'トークンを入力してください';
-	@override String get invalidToken => '無効なトークン';
-	@override String failedToVerifyToken({required Object error}) => 'トークンの検証に失敗しました: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '${displayName}への切替に失敗しました';
 	@override String failedToDeleteProfile({required Object displayName}) => '${displayName}の削除に失敗しました';
 	@override String get failedToRate => '評価を更新できませんでした';
@@ -1259,18 +1214,7 @@ class _Translations$libraries$ja extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'ライブラリ';
 	@override String get fallbackTitle => 'ライブラリ';
-	@override String get scanLibraryFiles => 'ライブラリファイルをスキャン';
-	@override String get scanLibrary => 'ライブラリをスキャン';
-	@override String get analyze => '解析';
-	@override String get analyzeLibrary => 'ライブラリを解析';
 	@override String get refreshMetadata => 'メタデータを更新';
-	@override String get emptyTrash => 'ゴミ箱を空にする';
-	@override String emptyingTrash({required Object title}) => '「${title}」のゴミ箱を空にしています…';
-	@override String trashEmptied({required Object title}) => '「${title}」のゴミ箱を空にしました';
-	@override String failedToEmptyTrash({required Object error}) => 'ゴミ箱を空にできませんでした: ${error}';
-	@override String analyzing({required Object title}) => '「${title}」を解析中…';
-	@override String analysisStarted({required Object title}) => '「${title}」の解析を開始しました';
-	@override String failedToAnalyze({required Object error}) => 'ライブラリの解析に失敗しました: ${error}';
 	@override String get noLibrariesFound => 'ライブラリが見つかりません';
 	@override String get allLibrariesHidden => 'すべてのライブラリが非表示です';
 	@override String hiddenLibrariesCount({required Object count}) => '非表示のライブラリ (${count})';
@@ -1279,17 +1223,12 @@ class _Translations$libraries$ja extends Translations$libraries$en {
 	@override String get resetFilters => 'フィルターをリセット';
 	@override String get all => 'すべて';
 	@override String get clearAll => 'すべてクリア';
-	@override String scanLibraryConfirm({required Object title}) => '"${title}"をスキャンしてもよろしいですか？';
-	@override String analyzeLibraryConfirm({required Object title}) => '"${title}"を解析してもよろしいですか？';
 	@override String refreshMetadataConfirm({required Object title}) => '"${title}"のメタデータを更新してもよろしいですか？';
-	@override String emptyTrashConfirm({required Object title}) => '"${title}"のゴミ箱を空にしてもよろしいですか？';
 	@override String get manageLibraries => 'ライブラリを管理';
 	@override String get sort => '並べ替え';
 	@override String get sortBy => '並べ替え順';
 	@override String get filters => 'フィルター';
 	@override String get confirmActionMessage => 'この操作を実行してもよろしいですか？';
-	@override String get showLibrary => 'ライブラリを表示';
-	@override String get hideLibrary => 'ライブラリを非表示';
 	@override String get libraryOptions => 'ライブラリオプション';
 	@override String get content => 'ライブラリコンテンツ';
 	@override String get selectLibrary => 'ライブラリを選択';
@@ -1316,18 +1255,6 @@ class _Translations$about$ja extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'バージョン ${version}';
 	@override String get appDescription => 'Flutter製の美しいPlex・Jellyfin・Embyクライアント';
 	@override String get viewLicensesDescription => 'サードパーティライブラリのライセンスを表示';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$ja extends Translations$serverSelection$en {
-	_Translations$serverSelection$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '${username} (${email})のサーバーが見つかりません';
-	@override String failedToLoadServers({required Object error}) => 'サーバーの読み込みに失敗しました: ${error}';
-	@override String get noValidServers => 'このアカウントで利用可能なサーバーが見つかりませんでした';
 }
 
 // Path: hubDetail
@@ -1486,8 +1413,6 @@ class _Translations$liveTv$ja extends Translations$liveTv$en {
 	@override String get noPrograms => '番組データがありません';
 	@override String get liveStreamFailed => 'ライブストリームに失敗しました';
 	@override String get unknownProgram => '不明な番組';
-	@override String get unknownHub => '不明';
-	@override String get unknownError => '不明なエラー';
 	@override String channelNumber({required Object number}) => 'チャンネル ${number}';
 	@override String get unknownChannel => '不明なチャンネル';
 	@override String get live => 'ライブ';
@@ -1506,7 +1431,6 @@ class _Translations$liveTv$ja extends Translations$liveTv$en {
 	@override String get daytime => '日中';
 	@override String get evening => '夕方';
 	@override String get lateNight => '夜更け';
-	@override String get whatsOn => '放送中';
 	@override String get watchChannel => 'チャンネルを視聴';
 	@override String get favorites => 'お気に入り';
 	@override String get reorderFavorites => 'お気に入りを並べ替え';
@@ -1580,16 +1504,6 @@ class _Translations$collections$ja extends Translations$collections$en {
 	@override String get deleteFailed => 'コレクションの削除に失敗しました';
 	@override String deleteFailedWithError({required Object error}) => 'コレクションの削除に失敗しました: ${error}';
 	@override String get selectCollection => 'コレクションを選択';
-	@override String get collectionName => 'コレクション名';
-	@override String get enterCollectionName => 'コレクション名を入力';
-	@override String get addedToCollection => 'コレクションに追加しました';
-	@override String get errorAddingToCollection => 'コレクションへの追加に失敗しました';
-	@override String get created => 'コレクションを作成しました';
-	@override String get removeFromCollection => 'コレクションから削除';
-	@override String removeFromCollectionConfirm({required Object title}) => '「${title}」をこのコレクションから削除しますか？';
-	@override String get removedFromCollection => 'コレクションから削除しました';
-	@override String get removeFromCollectionFailed => 'コレクションからの削除に失敗しました';
-	@override String removeFromCollectionError({required Object error}) => 'コレクションからの削除エラー: ${error}';
 	@override String get searchCollections => 'コレクションを検索…';
 }
 
@@ -1603,9 +1517,6 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String get title => 'プレイリスト';
 	@override String get playlist => 'プレイリスト';
 	@override String get noPlaylists => 'プレイリストが見つかりません';
-	@override String get create => 'プレイリストを作成';
-	@override String get playlistName => 'プレイリスト名';
-	@override String get enterPlaylistName => 'プレイリスト名を入力';
 	@override String get delete => 'プレイリストを削除';
 	@override String get removeItem => 'プレイリストから削除';
 	@override String get smartPlaylist => 'スマートプレイリスト';
@@ -1614,16 +1525,11 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'このプレイリストは空です';
 	@override String get deleteConfirm => 'プレイリストを削除しますか？';
 	@override String deleteMessage({required Object name}) => '「${name}」を削除しますか？';
-	@override String get created => 'プレイリストを作成しました';
 	@override String get deleted => 'プレイリストを削除しました';
-	@override String get itemAdded => 'プレイリストに追加しました';
 	@override String get itemRemoved => 'プレイリストから削除しました';
 	@override String get selectPlaylist => 'プレイリストを選択';
 	@override String get searchPlaylists => 'プレイリストを検索…';
-	@override String get errorCreating => 'プレイリストの作成に失敗しました';
 	@override String get errorDeleting => 'プレイリストの削除に失敗しました';
-	@override String get errorLoading => 'プレイリストの読み込みに失敗しました';
-	@override String get errorAdding => 'プレイリストへの追加に失敗しました';
 	@override String get errorReordering => 'プレイリストアイテムの並べ替えに失敗しました';
 	@override String get errorRemoving => 'プレイリストからの削除に失敗しました';
 }
@@ -2015,7 +1921,6 @@ class _Translations$metadataEdit$ja extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'メタデータを編集';
 	@override String get basicInfo => '基本情報';
 	@override String get artwork => 'アートワーク';
-	@override String get advancedSettings => '詳細設定';
 	@override String get title => 'タイトル';
 	@override String get sortTitle => 'ソートタイトル';
 	@override String get originalTitle => '原題';
@@ -2044,38 +1949,6 @@ class _Translations$metadataEdit$ja extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'アートワークの選択肢 ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'アートワークの選択肢 ${index}、選択済み';
 	@override String get notSet => '未設定';
-	@override String get libraryDefault => 'ライブラリのデフォルト';
-	@override String get accountDefault => 'アカウントのデフォルト';
-	@override String get seriesDefault => 'シリーズのデフォルト';
-	@override String get episodeSorting => 'エピソードの並べ替え';
-	@override String get oldestFirst => '古い順';
-	@override String get newestFirst => '新しい順';
-	@override String get keep => '保持';
-	@override String get allEpisodes => 'すべてのエピソード';
-	@override String latestEpisodes({required Object count}) => '最新の${count}話';
-	@override String get latestEpisode => '最新エピソード';
-	@override String episodesAddedPastDays({required Object count}) => '過去${count}日間に追加されたエピソード';
-	@override String get deleteAfterPlaying => '再生後にエピソードを削除';
-	@override String get never => 'しない';
-	@override String get afterADay => '1日後';
-	@override String get afterAWeek => '1週間後';
-	@override String get afterAMonth => '1か月後';
-	@override String get onNextRefresh => '次回更新時';
-	@override String get seasons => 'シーズン';
-	@override String get show => '表示';
-	@override String get hide => '非表示';
-	@override String get episodeOrdering => 'エピソードの順序';
-	@override String get tmdbAiring => 'The Movie Database（放送順）';
-	@override String get tvdbAiring => 'TheTVDB（放送順）';
-	@override String get tvdbAbsolute => 'TheTVDB（絶対順）';
-	@override String get metadataLanguage => 'メタデータの言語';
-	@override String get useOriginalTitle => '原題を使用';
-	@override String get preferredAudioLanguage => '優先音声言語';
-	@override String get preferredSubtitleLanguage => '優先字幕言語';
-	@override String get subtitleMode => '字幕自動選択モード';
-	@override String get manuallySelected => '手動選択';
-	@override String get shownWithForeignAudio => '外国語音声時に表示';
-	@override String get alwaysEnabled => '常に有効';
 	@override String get tags => 'タグ';
 	@override String get addTag => 'タグを追加';
 	@override String get genre => 'ジャンル';
@@ -2083,42 +1956,8 @@ class _Translations$metadataEdit$ja extends Translations$metadataEdit$en {
 	@override String get writer => '脚本';
 	@override String get producer => 'プロデューサー';
 	@override String get country => '国';
-	@override String get collection => 'コレクション';
 	@override String get label => 'ラベル';
 	@override String get quickTag => 'クイックタグ…';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$ja extends Translations$matchScreen$en {
-	_Translations$matchScreen$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => '照合…';
-	@override String get fixMatch => '照合を修正…';
-	@override String get unmatch => '照合を解除';
-	@override String get unmatchConfirm => 'この照合を解除しますか？再照合するまで、Plexでは未照合として扱われます。';
-	@override String get unmatchSuccess => '照合を解除しました';
-	@override String get unmatchFailed => '照合を解除できませんでした';
-	@override String get matchApplied => '照合結果を適用しました';
-	@override String get matchFailed => '照合結果を適用できませんでした';
-	@override String get titleHint => 'タイトル';
-	@override String get yearHint => '年';
-	@override String get search => '検索';
-	@override String get noMatchesFound => '一致する項目がありません';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$ja extends Translations$serverTasks$en {
-	_Translations$serverTasks$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'サーバータスク';
-	@override String get failedToLoad => 'タスクの読み込みに失敗しました';
-	@override String get noTasks => '実行中のタスクはありません';
 }
 
 // Path: trakt
@@ -2243,15 +2082,9 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'サーバーに接続できませんでした: ${error}';
 	@override String signInFailed({required Object error}) => 'サインインに失敗しました: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connectに失敗しました: ${error}';
-	@override String get addPlexTitle => 'Plexでサインイン';
-	@override String get pinExpired => 'サインイン前にPINの有効期限が切れました。もう一度お試しください。';
-	@override String failedToRegisterAccount({required Object error}) => 'アカウントの登録に失敗しました: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '${product}サーバーのURLを入力してください';
 	@override String get addConnectionTitle => '接続を追加';
 	@override String addConnectionTitleScoped({required Object name}) => '${name}に追加';
-	@override String get signInWithPlexCard => 'Plexでサインイン';
-	@override String get signInWithPlexCardSubtitle => 'このデバイスを承認します。共有サーバーが追加されます。';
-	@override String get signInWithPlexCardSubtitleScoped => 'Plexアカウントを承認します。Homeユーザーはプロフィールになります。';
 	@override String connectToMediaBrowserCard({required Object product}) => '${product}に接続';
 	@override String get connectToMediaBrowserCardSubtitle => 'サーバーのURL、ユーザー名、パスワードを入力してください。';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '${product}サーバーにサインインします。「${name}」に紐付けられます。';
@@ -2514,7 +2347,6 @@ class _Translations$libraries$sortLabels$ja extends Translations$libraries$sortL
 	@override String get rating => '評価';
 	@override String get communityRating => 'コミュニティ評価';
 	@override String get criticRating => '批評家評価';
-	@override String get userRating => 'ユーザー評価';
 	@override String get datePlayed => '再生日';
 	@override String get playCount => '再生回数';
 	@override String get productionYear => '製作年';
@@ -2525,8 +2357,6 @@ class _Translations$libraries$sortLabels$ja extends Translations$libraries$sortL
 	@override String get airTime => '放送時刻';
 	@override String get studio => 'スタジオ';
 	@override String get random => 'ランダム';
-	@override String get dateShared => '共有日';
-	@override String get latestEpisodeAirDate => '最新エピソード放送日';
 	@override String get lastEpisodeDateAdded => '最新エピソード追加日';
 	@override String get dateDownloaded => 'ダウンロード日';
 	@override String get size => 'サイズ';
@@ -3014,14 +2844,6 @@ extension on TranslationsJa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Plexでサインイン',
-			'auth.showQRCode' => 'QRコードを表示',
-			'auth.authenticate' => '認証',
-			'auth.authenticationTimeout' => '認証がタイムアウトしました。もう一度お試しください。',
-			'auth.scanQRToSignIn' => 'このQRコードをスキャンしてサインイン',
-			'auth.waitingForAuth' => '認証を待っています…\nブラウザでサインインしてください。',
-			'auth.useBrowser' => 'ブラウザを使用',
-			'auth.or' => 'または',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}に接続',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect を使う',
@@ -3030,7 +2852,6 @@ extension on TranslationsJa {
 			'auth.quickConnectCancel' => 'キャンセル',
 			'auth.quickConnectExpired' => 'Quick Connectの有効期限が切れました。もう一度お試しください。',
 			'auth.localDataRecoveryRequired' => 'ローカルのサインイン情報と保留中の再生データを安全に復元できませんでした。もう一度サインインしてください。',
-			'auth.pinCheckRejected' => 'Plex PINの確認が拒否されました',
 			'common.cancel' => 'キャンセル',
 			'common.save' => '保存',
 			'common.close' => '閉じる',
@@ -3048,7 +2869,6 @@ extension on TranslationsJa {
 			'common.delete' => '削除',
 			'common.edit' => '編集',
 			'common.shuffle' => 'シャッフル',
-			'common.addTo' => '追加先…',
 			'common.createNew' => '新規作成',
 			'common.connect' => '接続',
 			'common.disconnect' => '切断',
@@ -3158,10 +2978,6 @@ extension on TranslationsJa {
 			'settings.episodeAction' => 'エピソードの操作',
 			'settings.episodePlay' => '再生',
 			'settings.episodeDetails' => '詳細を開く',
-			'settings.useGlobalHubs' => 'ホームレイアウトを使用',
-			'settings.useGlobalHubsDescription' => '統合ホームハブを表示します。オフの場合はライブラリのおすすめを使用します。',
-			'settings.showServerNameOnHubs' => 'ハブにサーバー名を表示',
-			'settings.showServerNameOnHubsDescription' => 'ハブのタイトルに常にサーバー名を表示します。',
 			'settings.groupLibrariesByServer' => 'サーバーごとにライブラリをグループ化',
 			'settings.groupLibrariesByServerDescription' => 'サイドバーのライブラリをメディアサーバーごとにまとめます。',
 			'settings.alwaysKeepSidebarOpen' => 'サイドバーを常に開いておく',
@@ -3199,8 +3015,6 @@ extension on TranslationsJa {
 			'settings.defaultQualityTitle' => 'デフォルト画質',
 			'settings.cellularQualityTitle' => 'モバイルデータ通信時のデフォルト画質',
 			'settings.cellularQualitySameAsDefault' => 'デフォルト画質と同じ',
-			'settings.directPlayCoveredQuality' => '小さい動画をオリジナル画質で再生',
-			'settings.directPlayCoveredQualityDescription' => '画質制限内の動画はトランスコードせずにダイレクト再生します',
 			'settings.musicQualityTitle' => '音楽の音質',
 			'settings.subtitleStyling' => '字幕スタイル',
 			'settings.subtitleStylingDescription' => '字幕の外観をカスタマイズ',
@@ -3418,10 +3232,8 @@ extension on TranslationsJa {
 			'settings.playerScopeLibrary' => 'ライブラリごと',
 			'settings.playerScopeTitle' => '作品ごと',
 			'settings.exportDialogTitle' => 'Plezyの設定をエクスポート',
-			'search.hint' => '映画、番組、音楽を検索…',
 			'search.tryDifferentTerm' => '別の検索語をお試しください',
 			'search.searchYourMedia' => 'メディアを検索',
-			'search.enterTitleActorOrKeyword' => 'タイトル、俳優、またはキーワードを入力',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}のショートカットを設定',
 			'hotkeys.clearShortcut' => 'ショートカットをクリア',
 			'hotkeys.noShortcutSet' => 'ショートカット未設定',
@@ -3525,8 +3337,6 @@ extension on TranslationsJa {
 			'fileInfo.externalDelivery' => '個別に配信可能',
 			'fileInfo.sidecarPath' => 'サイドカーパス',
 			'fileInfo.sourceStream' => 'コピー元',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => '一時的',
 			'fileInfo.timeBase' => 'タイムベース',
 			'fileInfo.overallBitrate' => '全体ビットレート',
@@ -3545,6 +3355,8 @@ extension on TranslationsJa {
 			'fileInfo.optimizedForStreaming' => 'ストリーミング最適化',
 			'fileInfo.has64bitOffsets' => '64ビットオフセット',
 			'fileInfo.protocol' => 'プロトコル',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'メディアタイプ',
 			'fileInfo.sourceKind' => 'ソース種別',
 			'fileInfo.optimizedVersion' => '最適化バージョン',
@@ -3766,13 +3578,9 @@ extension on TranslationsJa {
 			'messages.noDescriptionAvailable' => '説明はありません',
 			'messages.noProfilesAvailable' => '利用可能なプロフィールがありません',
 			'messages.contactAdminForProfiles' => 'プロフィールを追加するには、サーバー管理者に連絡してください',
-			'messages.unableToDetermineLibrarySection' => 'このアイテムのライブラリセクションを判別できません',
 			'messages.logsCleared' => 'ログをクリアしました',
 			'messages.logsCopied' => 'ログをクリップボードにコピーしました',
 			'messages.noLogsAvailable' => 'ログがありません',
-			'messages.libraryScanning' => ({required Object title}) => '「${title}」をスキャン中…',
-			'messages.libraryScanStarted' => ({required Object title}) => '"${title}"のライブラリスキャンを開始しました',
-			'messages.libraryScanFailed' => ({required Object error}) => 'ライブラリのスキャンに失敗しました: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '「${title}」のメタデータを更新中…',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '"${title}"のメタデータ更新を開始しました',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'メタデータの更新に失敗しました: ${error}',
@@ -3801,8 +3609,6 @@ extension on TranslationsJa {
 			'messages.noVideoUrl' => '利用可能な動画URLがありません',
 			'messages.playbackNoMediaSources' => 'サーバーから再生可能なメディアソースが返されませんでした',
 			'messages.playbackDataNotPrepared' => '再生データの準備が完了する前に再生が開始されました',
-			'messages.streamSelectionUnavailable' => 'このソースではストリームを選択できません',
-			'messages.streamSelectionFailed' => '選択したストリームを適用できませんでした',
 			'messages.trackSelectionNotRemembered' => 'このトラック選択は現在の再生にのみ適用されます。',
 			'messages.serverUnavailableForProfile' => '現在のプロフィールで利用可能なサーバーがありません',
 			'subtitlingStyling.text' => 'テキスト',
@@ -3856,11 +3662,6 @@ extension on TranslationsJa {
 			'profiles.active' => 'アクティブ',
 			'profiles.manage' => '管理',
 			'profiles.delete' => '削除',
-			'profiles.signOut' => 'サインアウト',
-			'profiles.signOutPlexTitle' => 'Plexからサインアウトしますか？',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName}とすべてのPlex Homeユーザーを削除しますか？いつでも再度サインインできます。',
-			'profiles.signedOutPlex' => 'Plexからサインアウトしました。',
-			'profiles.signOutFailed' => 'サインアウトに失敗しました。',
 			'profiles.sectionTitle' => 'プロフィール',
 			'profiles.summarySingle' => 'プロフィールを追加すると、管理対象ユーザーとローカルユーザーを併用できます',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count}個のプロフィール · 使用中: ${activeName}',
@@ -3871,8 +3672,6 @@ extension on TranslationsJa {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '${displayName}とその接続を削除します。サーバーは引き続き利用できます。',
 			'profiles.profileNameLabel' => 'プロフィール名',
 			'profiles.pinProtectionLabel' => 'PIN保護',
-			'profiles.pinManagedByPlex' => 'PINはPlexで管理されています。plex.tvで編集してください。',
-			'profiles.noPinSetEditOnPlex' => 'PINが設定されていません。PINを必須にするには、plex.tvでHomeユーザーを編集してください。',
 			'profiles.setPin' => 'PINを設定',
 			'profiles.setPinTitle' => 'PINを設定',
 			'profiles.confirmPinTitle' => 'PINを確認',
@@ -3884,11 +3683,7 @@ extension on TranslationsJa {
 			'profiles.deleteProfileButton' => 'プロフィールを削除',
 			'profiles.noConnectionsHint' => '接続がありません — このプロフィールを使うには接続を追加してください。',
 			'profiles.noConnections' => '接続がありません',
-			'profiles.plexHomeAccount' => 'Plex Homeアカウント',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plexアカウント: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
 			'profiles.connectionDefault' => 'デフォルト',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			'profiles.makeDefault' => 'デフォルトに設定',
 			'profiles.removeConnection' => '削除',
 			'profiles.profileRenamed' => 'プロフィール名を変更しました。',
@@ -3902,16 +3697,12 @@ extension on TranslationsJa {
 			'profiles.borrowFailed' => '接続を追加できませんでした。',
 			'profiles.incorrectPin' => 'PINが正しくありません。',
 			'profiles.incorrectPinTryAgain' => 'PINが正しくありません。もう一度お試しください。',
-			'profiles.sourceProfileMissingParentAccount' => '元のプロフィールに親アカウントがありません。',
-			'profiles.failedToLoadHomeUsers' => 'Plex Homeユーザーを読み込めませんでした。接続を確認して、もう一度お試しください。',
-			'profiles.failedToVerifyPin' => 'PINを確認できませんでした。',
 			'profiles.newProfile' => '新しいプロフィール',
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
 			'profiles.pinProtectionOptional' => 'PIN保護（オプション）',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
-			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -4009,9 +3800,6 @@ extension on TranslationsJa {
 			'errors.connectionFailed' => 'メディアサーバーに接続できません',
 			'errors.unableToLoad' => ({required Object context}) => '${context}を読み込めませんでした。もう一度お試しください。',
 			'errors.noClientAvailable' => 'クライアントが利用できません',
-			'errors.pleaseEnterToken' => 'トークンを入力してください',
-			'errors.invalidToken' => '無効なトークン',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'トークンの検証に失敗しました: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '${displayName}への切替に失敗しました',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}の削除に失敗しました',
 			'errors.failedToRate' => '評価を更新できませんでした',
@@ -4024,39 +3812,21 @@ extension on TranslationsJa {
 			'errors.reasonUnexpected' => '予期しないエラーが発生しました',
 			'libraries.title' => 'ライブラリ',
 			'libraries.fallbackTitle' => 'ライブラリ',
-			'libraries.scanLibraryFiles' => 'ライブラリファイルをスキャン',
-			'libraries.scanLibrary' => 'ライブラリをスキャン',
-			'libraries.analyze' => '解析',
-			'libraries.analyzeLibrary' => 'ライブラリを解析',
 			'libraries.refreshMetadata' => 'メタデータを更新',
-			'libraries.emptyTrash' => 'ゴミ箱を空にする',
-			'libraries.emptyingTrash' => ({required Object title}) => '「${title}」のゴミ箱を空にしています…',
-			'libraries.trashEmptied' => ({required Object title}) => '「${title}」のゴミ箱を空にしました',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'ゴミ箱を空にできませんでした: ${error}',
-			'libraries.analyzing' => ({required Object title}) => '「${title}」を解析中…',
-			'libraries.analysisStarted' => ({required Object title}) => '「${title}」の解析を開始しました',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'ライブラリの解析に失敗しました: ${error}',
 			'libraries.noLibrariesFound' => 'ライブラリが見つかりません',
 			'libraries.allLibrariesHidden' => 'すべてのライブラリが非表示です',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '非表示のライブラリ (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'このライブラリは空です',
 			'libraries.noItemsMatchFilters' => '有効なフィルターに一致する項目はありません',
 			'libraries.resetFilters' => 'フィルターをリセット',
 			'libraries.all' => 'すべて',
 			'libraries.clearAll' => 'すべてクリア',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '"${title}"をスキャンしてもよろしいですか？',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '"${title}"を解析してもよろしいですか？',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '"${title}"のメタデータを更新してもよろしいですか？',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '"${title}"のゴミ箱を空にしてもよろしいですか？',
 			'libraries.manageLibraries' => 'ライブラリを管理',
 			'libraries.sort' => '並べ替え',
 			'libraries.sortBy' => '並べ替え順',
 			'libraries.filters' => 'フィルター',
 			'libraries.confirmActionMessage' => 'この操作を実行してもよろしいですか？',
-			'libraries.showLibrary' => 'ライブラリを表示',
-			'libraries.hideLibrary' => 'ライブラリを非表示',
 			'libraries.libraryOptions' => 'ライブラリオプション',
 			'libraries.content' => 'ライブラリコンテンツ',
 			'libraries.selectLibrary' => 'ライブラリを選択',
@@ -4092,7 +3862,6 @@ extension on TranslationsJa {
 			'libraries.sortLabels.rating' => '評価',
 			'libraries.sortLabels.communityRating' => 'コミュニティ評価',
 			'libraries.sortLabels.criticRating' => '批評家評価',
-			'libraries.sortLabels.userRating' => 'ユーザー評価',
 			'libraries.sortLabels.datePlayed' => '再生日',
 			'libraries.sortLabels.playCount' => '再生回数',
 			'libraries.sortLabels.productionYear' => '製作年',
@@ -4100,11 +3869,11 @@ extension on TranslationsJa {
 			'libraries.sortLabels.officialRating' => '公式レーティング',
 			'libraries.sortLabels.premiereDate' => '初公開日',
 			'libraries.sortLabels.startDate' => '開始日',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => '放送時刻',
 			'libraries.sortLabels.studio' => 'スタジオ',
 			'libraries.sortLabels.random' => 'ランダム',
-			'libraries.sortLabels.dateShared' => '共有日',
-			'libraries.sortLabels.latestEpisodeAirDate' => '最新エピソード放送日',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新エピソード追加日',
 			'libraries.sortLabels.dateDownloaded' => 'ダウンロード日',
 			'libraries.sortLabels.size' => 'サイズ',
@@ -4114,9 +3883,6 @@ extension on TranslationsJa {
 			'about.versionLabel' => ({required Object version}) => 'バージョン ${version}',
 			'about.appDescription' => 'Flutter製の美しいPlex・Jellyfin・Embyクライアント',
 			'about.viewLicensesDescription' => 'サードパーティライブラリのライセンスを表示',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '${username} (${email})のサーバーが見つかりません',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'サーバーの読み込みに失敗しました: ${error}',
-			'serverSelection.noValidServers' => 'このアカウントで利用可能なサーバーが見つかりませんでした',
 			'hubDetail.title' => 'タイトル',
 			'hubDetail.releaseYear' => '公開年',
 			'hubDetail.dateAdded' => '追加日',
@@ -4315,8 +4081,6 @@ extension on TranslationsJa {
 			'liveTv.noPrograms' => '番組データがありません',
 			'liveTv.liveStreamFailed' => 'ライブストリームに失敗しました',
 			'liveTv.unknownProgram' => '不明な番組',
-			'liveTv.unknownHub' => '不明',
-			'liveTv.unknownError' => '不明なエラー',
 			'liveTv.channelNumber' => ({required Object number}) => 'チャンネル ${number}',
 			'liveTv.unknownChannel' => '不明なチャンネル',
 			'liveTv.live' => 'ライブ',
@@ -4335,7 +4099,6 @@ extension on TranslationsJa {
 			'liveTv.daytime' => '日中',
 			'liveTv.evening' => '夕方',
 			'liveTv.lateNight' => '夜更け',
-			'liveTv.whatsOn' => '放送中',
 			'liveTv.watchChannel' => 'チャンネルを視聴',
 			'liveTv.favorites' => 'お気に入り',
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
@@ -4407,23 +4170,10 @@ extension on TranslationsJa {
 			'collections.deleteFailed' => 'コレクションの削除に失敗しました',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'コレクションの削除に失敗しました: ${error}',
 			'collections.selectCollection' => 'コレクションを選択',
-			'collections.collectionName' => 'コレクション名',
-			'collections.enterCollectionName' => 'コレクション名を入力',
-			'collections.addedToCollection' => 'コレクションに追加しました',
-			'collections.errorAddingToCollection' => 'コレクションへの追加に失敗しました',
-			'collections.created' => 'コレクションを作成しました',
-			'collections.removeFromCollection' => 'コレクションから削除',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '「${title}」をこのコレクションから削除しますか？',
-			'collections.removedFromCollection' => 'コレクションから削除しました',
-			'collections.removeFromCollectionFailed' => 'コレクションからの削除に失敗しました',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'コレクションからの削除エラー: ${error}',
 			'collections.searchCollections' => 'コレクションを検索…',
 			'playlists.title' => 'プレイリスト',
 			'playlists.playlist' => 'プレイリスト',
 			'playlists.noPlaylists' => 'プレイリストが見つかりません',
-			'playlists.create' => 'プレイリストを作成',
-			'playlists.playlistName' => 'プレイリスト名',
-			'playlists.enterPlaylistName' => 'プレイリスト名を入力',
 			'playlists.delete' => 'プレイリストを削除',
 			'playlists.removeItem' => 'プレイリストから削除',
 			'playlists.smartPlaylist' => 'スマートプレイリスト',
@@ -4432,16 +4182,11 @@ extension on TranslationsJa {
 			'playlists.emptyPlaylist' => 'このプレイリストは空です',
 			'playlists.deleteConfirm' => 'プレイリストを削除しますか？',
 			'playlists.deleteMessage' => ({required Object name}) => '「${name}」を削除しますか？',
-			'playlists.created' => 'プレイリストを作成しました',
 			'playlists.deleted' => 'プレイリストを削除しました',
-			'playlists.itemAdded' => 'プレイリストに追加しました',
 			'playlists.itemRemoved' => 'プレイリストから削除しました',
 			'playlists.selectPlaylist' => 'プレイリストを選択',
 			'playlists.searchPlaylists' => 'プレイリストを検索…',
-			'playlists.errorCreating' => 'プレイリストの作成に失敗しました',
 			'playlists.errorDeleting' => 'プレイリストの削除に失敗しました',
-			'playlists.errorLoading' => 'プレイリストの読み込みに失敗しました',
-			'playlists.errorAdding' => 'プレイリストへの追加に失敗しました',
 			'playlists.errorReordering' => 'プレイリストアイテムの並べ替えに失敗しました',
 			'playlists.errorRemoving' => 'プレイリストからの削除に失敗しました',
 			'music.goToAlbum' => 'アルバムへ移動',
@@ -4553,8 +4298,6 @@ extension on TranslationsJa {
 			'watchTogether.errors.sessionEnded' => 'ホストがセッションを終了しました',
 			'watchTogether.errors.sessionUnavailable' => 'このセッションを再開できません。ルームに参加するか作成して続行してください。',
 			'downloads.title' => 'ダウンロード',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => 'テレビ番組',
 			'downloads.movies' => '映画',
@@ -4640,6 +4383,8 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Androidにより、Plezyが制限付きのスタンバイ状態に設定されています。バッテリー使用量を「制限なし」に設定してください。',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'ダウンロード通知がオフのため、進行状況や操作ボタンを利用できない場合があります。',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '通知がオフです。Android 13以降では、長時間のバックグラウンドダウンロードに通知が必要です。',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'データセーバーがオンのため、モバイルデータ通信ではバックグラウンドダウンロードがブロックされます。Wi-Fiでは引き続きダウンロードできるはずです。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezyがバックグラウンドで動作中に、ダウンロードが繰り返し停止しました。Plezyのバッテリー使用量またはバックグラウンド使用の設定を確認してください。',
 			'downloads.backgroundWarning.openSettings' => '設定を開く',
@@ -4841,7 +4586,6 @@ extension on TranslationsJa {
 			'metadataEdit.screenTitle' => 'メタデータを編集',
 			'metadataEdit.basicInfo' => '基本情報',
 			'metadataEdit.artwork' => 'アートワーク',
-			'metadataEdit.advancedSettings' => '詳細設定',
 			'metadataEdit.title' => 'タイトル',
 			'metadataEdit.sortTitle' => 'ソートタイトル',
 			'metadataEdit.originalTitle' => '原題',
@@ -4870,38 +4614,6 @@ extension on TranslationsJa {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'アートワークの選択肢 ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'アートワークの選択肢 ${index}、選択済み',
 			'metadataEdit.notSet' => '未設定',
-			'metadataEdit.libraryDefault' => 'ライブラリのデフォルト',
-			'metadataEdit.accountDefault' => 'アカウントのデフォルト',
-			'metadataEdit.seriesDefault' => 'シリーズのデフォルト',
-			'metadataEdit.episodeSorting' => 'エピソードの並べ替え',
-			'metadataEdit.oldestFirst' => '古い順',
-			'metadataEdit.newestFirst' => '新しい順',
-			'metadataEdit.keep' => '保持',
-			'metadataEdit.allEpisodes' => 'すべてのエピソード',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '最新の${count}話',
-			'metadataEdit.latestEpisode' => '最新エピソード',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => '過去${count}日間に追加されたエピソード',
-			'metadataEdit.deleteAfterPlaying' => '再生後にエピソードを削除',
-			'metadataEdit.never' => 'しない',
-			'metadataEdit.afterADay' => '1日後',
-			'metadataEdit.afterAWeek' => '1週間後',
-			'metadataEdit.afterAMonth' => '1か月後',
-			'metadataEdit.onNextRefresh' => '次回更新時',
-			'metadataEdit.seasons' => 'シーズン',
-			'metadataEdit.show' => '表示',
-			'metadataEdit.hide' => '非表示',
-			'metadataEdit.episodeOrdering' => 'エピソードの順序',
-			'metadataEdit.tmdbAiring' => 'The Movie Database（放送順）',
-			'metadataEdit.tvdbAiring' => 'TheTVDB（放送順）',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB（絶対順）',
-			'metadataEdit.metadataLanguage' => 'メタデータの言語',
-			'metadataEdit.useOriginalTitle' => '原題を使用',
-			'metadataEdit.preferredAudioLanguage' => '優先音声言語',
-			'metadataEdit.preferredSubtitleLanguage' => '優先字幕言語',
-			'metadataEdit.subtitleMode' => '字幕自動選択モード',
-			'metadataEdit.manuallySelected' => '手動選択',
-			'metadataEdit.shownWithForeignAudio' => '外国語音声時に表示',
-			'metadataEdit.alwaysEnabled' => '常に有効',
 			'metadataEdit.tags' => 'タグ',
 			'metadataEdit.addTag' => 'タグを追加',
 			'metadataEdit.genre' => 'ジャンル',
@@ -4909,24 +4621,8 @@ extension on TranslationsJa {
 			'metadataEdit.writer' => '脚本',
 			'metadataEdit.producer' => 'プロデューサー',
 			'metadataEdit.country' => '国',
-			'metadataEdit.collection' => 'コレクション',
 			'metadataEdit.label' => 'ラベル',
 			'metadataEdit.quickTag' => 'クイックタグ…',
-			'matchScreen.match' => '照合…',
-			'matchScreen.fixMatch' => '照合を修正…',
-			'matchScreen.unmatch' => '照合を解除',
-			'matchScreen.unmatchConfirm' => 'この照合を解除しますか？再照合するまで、Plexでは未照合として扱われます。',
-			'matchScreen.unmatchSuccess' => '照合を解除しました',
-			'matchScreen.unmatchFailed' => '照合を解除できませんでした',
-			'matchScreen.matchApplied' => '照合結果を適用しました',
-			'matchScreen.matchFailed' => '照合結果を適用できませんでした',
-			'matchScreen.titleHint' => 'タイトル',
-			'matchScreen.yearHint' => '年',
-			'matchScreen.search' => '検索',
-			'matchScreen.noMatchesFound' => '一致する項目がありません',
-			'serverTasks.title' => 'サーバータスク',
-			'serverTasks.failedToLoad' => 'タスクの読み込みに失敗しました',
-			'serverTasks.noTasks' => '実行中のタスクはありません',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => '接続済み',
 			'trakt.connectedAs' => ({required Object username}) => '@${username}として接続済み',
@@ -5038,15 +4734,9 @@ extension on TranslationsJa {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'サーバーに接続できませんでした: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'サインインに失敗しました: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connectに失敗しました: ${error}',
-			'addServer.addPlexTitle' => 'Plexでサインイン',
-			'addServer.pinExpired' => 'サインイン前にPINの有効期限が切れました。もう一度お試しください。',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'アカウントの登録に失敗しました: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '${product}サーバーのURLを入力してください',
 			'addServer.addConnectionTitle' => '接続を追加',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '${name}に追加',
-			'addServer.signInWithPlexCard' => 'Plexでサインイン',
-			'addServer.signInWithPlexCardSubtitle' => 'このデバイスを承認します。共有サーバーが追加されます。',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Plexアカウントを承認します。Homeユーザーはプロフィールになります。',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '${product}に接続',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'サーバーのURL、ユーザー名、パスワードを入力してください。',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '${product}サーバーにサインインします。「${name}」に紐付けられます。',
@@ -5067,8 +4757,6 @@ extension on TranslationsJa {
 			'addServer.noReachableServer' => ({required Object product}) => '接続可能な${product}サーバーが見つかりませんでした',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'これらのURLは異なる${product}サーバーを指しています',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'このURLは${product}サーバーと一致しません',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'サーバーからサポートされていないURLにリダイレクトされました',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',

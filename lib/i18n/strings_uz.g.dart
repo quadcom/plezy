@@ -65,7 +65,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$uz errors = _Translations$errors$uz._(_root);
 	@override late final _Translations$libraries$uz libraries = _Translations$libraries$uz._(_root);
 	@override late final _Translations$about$uz about = _Translations$about$uz._(_root);
-	@override late final _Translations$serverSelection$uz serverSelection = _Translations$serverSelection$uz._(_root);
 	@override late final _Translations$hubDetail$uz hubDetail = _Translations$hubDetail$uz._(_root);
 	@override late final _Translations$logs$uz logs = _Translations$logs$uz._(_root);
 	@override late final _Translations$startup$uz startup = _Translations$startup$uz._(_root);
@@ -84,8 +83,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$uz performanceOverlay = _Translations$performanceOverlay$uz._(_root);
 	@override late final _Translations$externalPlayer$uz externalPlayer = _Translations$externalPlayer$uz._(_root);
 	@override late final _Translations$metadataEdit$uz metadataEdit = _Translations$metadataEdit$uz._(_root);
-	@override late final _Translations$matchScreen$uz matchScreen = _Translations$matchScreen$uz._(_root);
-	@override late final _Translations$serverTasks$uz serverTasks = _Translations$serverTasks$uz._(_root);
 	@override late final _Translations$trakt$uz trakt = _Translations$trakt$uz._(_root);
 	@override late final _Translations$seerr$uz seerr = _Translations$seerr$uz._(_root);
 	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$uz extends Translations$auth$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Plex orqali kirish';
-	@override String get showQRCode => 'QR kodni koʻrsatish';
-	@override String get authenticate => 'Tasdiqlash';
-	@override String get authenticationTimeout => 'Tasdiqlash vaqti tugadi. Iltimos, qaytadan urinib koʻring.';
-	@override String get scanQRToSignIn => 'Kirish uchun ushbu QR kodni skanerlang';
-	@override String get waitingForAuth => 'Tasdiqlanish kutilmoqda...\nBrauzeringizdan kiring.';
-	@override String get useBrowser => 'Brauzerdan foydalanish';
-	@override String get or => 'yoki';
 	@override String connectToMediaBrowser({required Object product}) => '${product}ga ulanish';
 	@override String get quickConnect => 'Tezkor ulanish';
 	@override String get useQuickConnect => 'Tezkor ulanishdan foydalanish';
@@ -125,7 +114,6 @@ class _Translations$auth$uz extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Bekor qilish';
 	@override String get quickConnectExpired => 'Tezkor ulanish vaqti tugadi. Qaytadan urinib koʻring.';
 	@override String get localDataRecoveryRequired => 'Plezy mahalliy kirish maʼlumotlarini tiklay olmadi. Iltimos, qaytadan kiring.';
-	@override String get pinCheckRejected => 'Plex PIN tekshiruvi rad etildi';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$uz extends Translations$common$en {
 	@override String get delete => 'Oʻchirish';
 	@override String get edit => 'Tahrirlash';
 	@override String get shuffle => 'Aralashtirish';
-	@override String get addTo => 'Qoʻshish...';
 	@override String get createNew => 'Yangi yaratish';
 	@override String get connect => 'Ulanish';
 	@override String get disconnect => 'Uzilish';
@@ -268,10 +255,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get episodeAction => 'Qism harakati';
 	@override String get episodePlay => 'Ijro etish';
 	@override String get episodeDetails => 'Tafsilotlarni ochish';
-	@override String get useGlobalHubs => 'Bosh sahifa tuzilishidan foydalanish';
-	@override String get useGlobalHubsDescription => 'Birlashtirilgan bosh sahifa boʻlimlarini koʻrsatish.';
-	@override String get showServerNameOnHubs => 'Boʻlimlarda server nomini koʻrsatish';
-	@override String get showServerNameOnHubsDescription => 'Boʻlim sarlavhalarida har doim server nomini koʻrsatish.';
 	@override String get groupLibrariesByServer => 'Kutubxonalarni server boʻyicha guruhlash';
 	@override String get groupLibrariesByServerDescription => 'Yon menyudagi kutubxonalarni serverlar boʻyicha guruhlash.';
 	@override String get alwaysKeepSidebarOpen => 'Yon menyuni har doim ochiq saqlash';
@@ -309,8 +292,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standart sifat';
 	@override String get cellularQualityTitle => 'Mobil tarmoqda standart sifat';
 	@override String get cellularQualitySameAsDefault => 'Standart sifat bilan bir xil';
-	@override String get directPlayCoveredQuality => 'Kichik videolarni asl sifatda ijro etish';
-	@override String get directPlayCoveredQualityDescription => 'Sifat chegarasiga kiruvchi videolarni qayta kodlash oʻrniga toʻgʻridan-toʻgʻri ijro etish';
 	@override String get musicQualityTitle => 'Musiqa sifati';
 	@override String get subtitleStyling => 'Subtitr sozlamalari';
 	@override String get subtitleStylingDescription => 'Subtitrlar koʻrinishini moslashtiring';
@@ -537,10 +518,8 @@ class _Translations$search$uz extends Translations$search$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Filmlar, seriallar, musiqa qidirish...';
 	@override String get tryDifferentTerm => 'Boshqa qidiruv soʻzini kiriting';
 	@override String get searchYourMedia => 'Medialaringizdan qidiring';
-	@override String get enterTitleActorOrKeyword => 'Nomini, aktyorni yoki kalit soʻzni kiriting';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$uz extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Tavsif mavjud emas';
 	@override String get noProfilesAvailable => 'Profillar yoʻq';
 	@override String get contactAdminForProfiles => 'Profil qoʻshish uchun administratorga murojaat qiling';
-	@override String get unableToDetermineLibrarySection => 'Kutubxona boʻlimini aniqlab boʻlmadi';
 	@override String get logsCleared => 'Jurnallar tozalandi';
 	@override String get logsCopied => 'Jurnallar nusxalandi';
 	@override String get noLogsAvailable => 'Jurnallar yoʻq';
-	@override String libraryScanning({required Object title}) => '"${title}" skanerlanmoqda...';
-	@override String libraryScanStarted({required Object title}) => '"${title}" uchun skanerlash boshlandi';
-	@override String libraryScanFailed({required Object error}) => 'Kutubxonani skanerlab boʻlmadi: ${error}';
 	@override String metadataRefreshing({required Object title}) => '"${title}" uchun metamaʼlumotlar yangilanmoqda...';
 	@override String metadataRefreshStarted({required Object title}) => '"${title}" uchun metamaʼlumotlarni yangilash boshlandi';
 	@override String metadataRefreshFailed({required Object error}) => 'Metamaʼlumotlarni yangilab boʻlmadi: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$uz extends Translations$messages$en {
 	@override String get noVideoUrl => 'Video URL mavjud emas';
 	@override String get playbackNoMediaSources => 'Server ijro etiladigan media manbalarini qaytarmadi';
 	@override String get playbackDataNotPrepared => 'Ijro maʼlumotlari tayyor boʻlishidan oldin boshlandi';
-	@override String get streamSelectionUnavailable => 'Bu manba uchun oqim tanlash imkoni yoʻq';
-	@override String get streamSelectionFailed => 'Tanlangan oqimlarni qoʻllab boʻlmadi';
 	@override String get trackSelectionNotRemembered => 'Bu trek tanlovi faqat joriy ijroga qoʻllanadi.';
 	@override String get serverUnavailableForProfile => 'Faol profil uchun hech qanday server mavjud emas';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String get active => 'Faol';
 	@override String get manage => 'Boshqarish';
 	@override String get delete => 'Oʻchirish';
-	@override String get signOut => 'Chiqish';
-	@override String get signOutPlexTitle => 'Plex-dan chiqilsinmi?';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName} va barcha Plex Home foydalanuvchilari oʻchirilsinmi? Istalgan vaqtda qayta kirishingiz mumkin.';
-	@override String get signedOutPlex => 'Plex-dan chiqdingiz.';
-	@override String get signOutFailed => 'Chiqish amalga oshmadi.';
 	@override String get sectionTitle => 'Profillar';
 	@override String get summarySingle => 'Boshqariladigan foydalanuvchilarni birlashtirish uchun profillar qoʻshing';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} profil · faol: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => '${displayName} va uning ulanishlari oʻchiriladi. Serverlar mavjud boʻlib qoladi.';
 	@override String get profileNameLabel => 'Profil nomi';
 	@override String get pinProtectionLabel => 'PIN himoyasi';
-	@override String get pinManagedByPlex => 'PIN kodni Plex boshqaradi. plex.tv saytida tahrirlang.';
-	@override String get noPinSetEditOnPlex => 'PIN kod oʻrnatilmagan. Talab qilish uchun plex.tv saytida Home foydalanuvchisini tahrirlang.';
 	@override String get setPin => 'PIN oʻrnatish';
 	@override String get setPinTitle => 'PIN oʻrnatish';
 	@override String get confirmPinTitle => 'PIN kodni tasdiqlash';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Profilni oʻchirish';
 	@override String get noConnectionsHint => 'Ulanishlar yoʻq — ushbu profildan foydalanish uchun ulanish qoʻshing.';
 	@override String get noConnections => 'Ulanishlar yoʻq';
-	@override String get plexHomeAccount => 'Plex Home hisobi';
-	@override String plexAccountChip({required Object account}) => 'Plex hisobi: ${account}';
-	@override String plexAccountUserChip({required Object account, required Object user}) => '${account} hisobi orqali ${user}';
 	@override String get connectionDefault => 'Standart';
-	@override String connectionAs({required Object displayName}) => '${displayName} sifatida';
 	@override String get makeDefault => 'Standart qilish';
 	@override String get removeConnection => 'Oʻchirish';
 	@override String get profileRenamed => 'Profil nomi oʻzgartirildi.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String get borrowFailed => 'Ulanishdan foydalanib boʻlmadi.';
 	@override String get incorrectPin => 'Notoʻgʻri PIN kod.';
 	@override String get incorrectPinTryAgain => 'Notoʻgʻri PIN kod. Qaytadan urinib koʻring.';
-	@override String get sourceProfileMissingParentAccount => 'Manba profilda asosiy hisob yoʻq.';
-	@override String get failedToLoadHomeUsers => 'Plex Home foydalanuvchilarini yuklab boʻlmadi.';
-	@override String get failedToVerifyPin => 'PIN kodni tekshirib boʻlmadi.';
 	@override String get newProfile => 'Yangi profil';
 	@override String get profileNameHint => 'masalan, Mehmonlar, Bolalar';
 	@override String get pinProtectionOptional => 'PIN himoyasi (ixtiyoriy)';
 	@override String get pinExplain => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.';
 	@override String get continueButton => 'Davom ettirish';
 	@override String get pinsDontMatch => 'PIN kodlar mos kelmadi';
-	@override String get tokenIdentityMismatch => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$uz extends Translations$errors$en {
 	@override String get connectionFailed => 'Media serveriga ulanib boʻlmadi';
 	@override String unableToLoad({required Object context}) => '${context} yuklab boʻlmadi.';
 	@override String get noClientAvailable => 'Mavjud mijoz yoʻq';
-	@override String get pleaseEnterToken => 'Tokenni kiriting';
-	@override String get invalidToken => 'Notoʻgʻri token';
-	@override String failedToVerifyToken({required Object error}) => 'Tokenni tekshirib boʻlmadi: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => '${displayName} profiliga oʻtib boʻlmadi';
 	@override String failedToDeleteProfile({required Object displayName}) => '${displayName} profilini oʻchirib boʻlmadi';
 	@override String get failedToRate => 'Reytingni yangilab boʻlmadi';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$uz extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Kutubxonalar';
 	@override String get fallbackTitle => 'Kutubxona';
-	@override String get scanLibraryFiles => 'Fayllarni skanerlash';
-	@override String get scanLibrary => 'Kutubxonani skanerlash';
-	@override String get analyze => 'Tahlil qilish';
-	@override String get analyzeLibrary => 'Kutubxonani tahlil qilish';
 	@override String get refreshMetadata => 'Metamaʼlumotlarni yangilash';
-	@override String get emptyTrash => 'Savatni tozalash';
-	@override String emptyingTrash({required Object title}) => '"${title}" savati tozalanmoqda...';
-	@override String trashEmptied({required Object title}) => '"${title}" savati tozalandi';
-	@override String failedToEmptyTrash({required Object error}) => 'Savatni tozalab boʻlmadi: ${error}';
-	@override String analyzing({required Object title}) => '"${title}" tahlil qilinmoqda...';
-	@override String analysisStarted({required Object title}) => '"${title}" uchun tahlil boshlandi';
-	@override String failedToAnalyze({required Object error}) => 'Tahlil qilib boʻlmadi: ${error}';
 	@override String get noLibrariesFound => 'Kutubxonalar topilmadi';
 	@override String get allLibrariesHidden => 'Barcha kutubxonalar yashirilgan';
 	@override String hiddenLibrariesCount({required Object count}) => 'Yashirin kutubxonalar (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$uz extends Translations$libraries$en {
 	@override String get resetFilters => 'Filtrlarni qayta oʻrnatish';
 	@override String get all => 'Barchasi';
 	@override String get clearAll => 'Barchasini tozalash';
-	@override String scanLibraryConfirm({required Object title}) => '"${title}" kutubxonasini skanerlamoqchimisiz?';
-	@override String analyzeLibraryConfirm({required Object title}) => '"${title}" kutubxonasini tahlil qilmoqchimisiz?';
 	@override String refreshMetadataConfirm({required Object title}) => '"${title}" metamaʼlumotlarini yangilaysizmi?';
-	@override String emptyTrashConfirm({required Object title}) => '"${title}" savatini tozalaysizmi?';
 	@override String get manageLibraries => 'Kutubxonalarni boshqarish';
 	@override String get sort => 'Saralash';
 	@override String get sortBy => 'Saralash mezonlari';
 	@override String get filters => 'Filtrlar';
 	@override String get confirmActionMessage => 'Ushbu harakatni bajarmoqchimisiz?';
-	@override String get showLibrary => 'Kutubxonani koʻrsatish';
-	@override String get hideLibrary => 'Kutubxonani yashirish';
 	@override String get libraryOptions => 'Kutubxona parametrlari';
 	@override String get content => 'kutubxona tarkibi';
 	@override String get selectLibrary => 'Kutubxonani tanlash';
@@ -1321,18 +1260,6 @@ class _Translations$about$uz extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Versiya ${version}';
 	@override String get appDescription => 'Flutter asosidagi qulay Plex, Jellyfin va Emby mijozi';
 	@override String get viewLicensesDescription => 'Uchinchi tomon kutubxonalarining litsenziyalarini koʻrish';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$uz extends Translations$serverSelection$en {
-	_Translations$serverSelection$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => '${username} (${email}) uchun serverlar topilmadi';
-	@override String failedToLoadServers({required Object error}) => 'Serverlarni yuklashda xatolik: ${error}';
-	@override String get noValidServers => 'Bu hisobda foydalanish mumkin boʻlgan server topilmadi';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$uz extends Translations$liveTv$en {
 	@override String get noPrograms => 'Dastur haqida maʼlumot yoʻq';
 	@override String get liveStreamFailed => 'Jonli oqim xatoligi';
 	@override String get unknownProgram => 'Nomaʼlum dastur';
-	@override String get unknownHub => 'Nomaʼlum';
-	@override String get unknownError => 'Nomaʼlum xatolik';
 	@override String channelNumber({required Object number}) => '${number}-kanal';
 	@override String get unknownChannel => 'Nomaʼlum kanal';
 	@override String get live => 'JONLI EFIR';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$uz extends Translations$liveTv$en {
 	@override String get daytime => 'Kunduzi';
 	@override String get evening => 'Kechqurun';
 	@override String get lateNight => 'Tunda';
-	@override String get whatsOn => 'Hozir nima efirda?';
 	@override String get watchChannel => 'Kanalni tomosha qilish';
 	@override String get favorites => 'Tanlanganlar';
 	@override String get reorderFavorites => 'Tanlanganlarni tartiblash';
@@ -1588,16 +1512,6 @@ class _Translations$collections$uz extends Translations$collections$en {
 	@override String get deleteFailed => 'Toʻplamni oʻchirib boʻlmadi';
 	@override String deleteFailedWithError({required Object error}) => 'Toʻplamni oʻchirish xatoligi: ${error}';
 	@override String get selectCollection => 'Toʻplamni tanlash';
-	@override String get collectionName => 'Toʻplam nomi';
-	@override String get enterCollectionName => 'Toʻplam nomini kiriting';
-	@override String get addedToCollection => 'Toʻplamga qoʻshildi';
-	@override String get errorAddingToCollection => 'Toʻplamga qoʻshib boʻlmadi';
-	@override String get created => 'Toʻplam yaratildi';
-	@override String get removeFromCollection => 'Toʻplamdan oʻchirish';
-	@override String removeFromCollectionConfirm({required Object title}) => '"${title}" ushbu toʻplamdan oʻchirilsinmi?';
-	@override String get removedFromCollection => 'Toʻplamdan oʻchirildi';
-	@override String get removeFromCollectionFailed => 'Toʻplamdan oʻchirib boʻlmadi';
-	@override String removeFromCollectionError({required Object error}) => 'Oʻchirish xatoligi: ${error}';
 	@override String get searchCollections => 'Toʻplamlardan qidirish...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$uz extends Translations$playlists$en {
 	@override String get title => 'Ijro roʻyxatlari';
 	@override String get playlist => 'Ijro roʻyxati';
 	@override String get noPlaylists => 'Ijro roʻyxatlari topilmadi';
-	@override String get create => 'Ijro roʻyxatini yaratish';
-	@override String get playlistName => 'Ijro roʻyxati nomi';
-	@override String get enterPlaylistName => 'Roʻyxat nomini kiriting';
 	@override String get delete => 'Ijro roʻyxatini oʻchirish';
 	@override String get removeItem => 'Roʻyxatdan oʻchirish';
 	@override String get smartPlaylist => 'Aqlli ijro roʻyxati';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$uz extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Ushbu roʻyxat boʻsh';
 	@override String get deleteConfirm => 'Ijro roʻyxati oʻchirilsinmi?';
 	@override String deleteMessage({required Object name}) => '"${name}" oʻchirilsinmi?';
-	@override String get created => 'Ijro roʻyxati yaratildi';
 	@override String get deleted => 'Ijro roʻyxati oʻchirildi';
-	@override String get itemAdded => 'Roʻyxatga qoʻshildi';
 	@override String get itemRemoved => 'Roʻyxatdan oʻchirildi';
 	@override String get selectPlaylist => 'Roʻyxatni tanlash';
 	@override String get searchPlaylists => 'Ijro roʻyxatlaridan qidirish...';
-	@override String get errorCreating => 'Roʻyxatni yaratib boʻlmadi';
 	@override String get errorDeleting => 'Roʻyxatni oʻchirib boʻlmadi';
-	@override String get errorLoading => 'Roʻyxatlarni yuklab boʻlmadi';
-	@override String get errorAdding => 'Roʻyxatga qoʻshib boʻlmadi';
 	@override String get errorReordering => 'Qayta tartiblab boʻlmadi';
 	@override String get errorRemoving => 'Roʻyxatdan oʻchirib boʻlmadi';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$uz extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Metamaʼlumotlarni tahrirlash';
 	@override String get basicInfo => 'Asosiy maʼlumotlar';
 	@override String get artwork => 'Rasmlar/Posterlar';
-	@override String get advancedSettings => 'Kengaytirilgan sozlamalar';
 	@override String get title => 'Nomi';
 	@override String get sortTitle => 'Saralash nomi';
 	@override String get originalTitle => 'Asl nomi';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$uz extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Rasm opsiyasi ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Rasm opsiyasi ${index}, tanlandi';
 	@override String get notSet => 'Oʻrnatilmagan';
-	@override String get libraryDefault => 'Kutubxona standarti';
-	@override String get accountDefault => 'Hisob standarti';
-	@override String get seriesDefault => 'Serial standarti';
-	@override String get episodeSorting => 'Qismlarni saralash';
-	@override String get oldestFirst => 'Avval eskilar';
-	@override String get newestFirst => 'Avval yangilar';
-	@override String get keep => 'Saqlash';
-	@override String get allEpisodes => 'Barcha qismlar';
-	@override String latestEpisodes({required Object count}) => 'Soʻnggi ${count} qism';
-	@override String get latestEpisode => 'Soʻnggi qism';
-	@override String episodesAddedPastDays({required Object count}) => 'Soʻnggi ${count} kunda qoʻshilgan qismlar';
-	@override String get deleteAfterPlaying => 'Ijro etgandan keyin oʻchirish';
-	@override String get never => 'Hech qachon';
-	@override String get afterADay => 'Bir kundan keyin';
-	@override String get afterAWeek => 'Bir haftadan keyin';
-	@override String get afterAMonth => 'Bir oydan keyin';
-	@override String get onNextRefresh => 'Keyingi yangilanishda';
-	@override String get seasons => 'Mavsumlar';
-	@override String get show => 'Koʻrsatish';
-	@override String get hide => 'Yashirish';
-	@override String get episodeOrdering => 'Qismlar tartibi';
-	@override String get tmdbAiring => 'The Movie Database (Efir)';
-	@override String get tvdbAiring => 'TheTVDB (Efir)';
-	@override String get tvdbAbsolute => 'TheTVDB (Absolyut)';
-	@override String get metadataLanguage => 'Metamaʼlumotlar tili';
-	@override String get useOriginalTitle => 'Asl nomidan foydalanish';
-	@override String get preferredAudioLanguage => 'Afzal koʻrilgan audio tili';
-	@override String get preferredSubtitleLanguage => 'Afzal koʻrilgan subtitr tili';
-	@override String get subtitleMode => 'Avtomatik subtitr tanlash rejimi';
-	@override String get manuallySelected => 'Qoʻlda tanlangan';
-	@override String get shownWithForeignAudio => 'Chet el audiosi bilan koʻrsatiladi';
-	@override String get alwaysEnabled => 'Har doim yoqilgan';
 	@override String get tags => 'Teglar';
 	@override String get addTag => 'Teg qoʻshish';
 	@override String get genre => 'Janr';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$uz extends Translations$metadataEdit$en {
 	@override String get writer => 'Ssenarist';
 	@override String get producer => 'Prodyuser';
 	@override String get country => 'Mamlakat';
-	@override String get collection => 'Toʻplam';
 	@override String get label => 'Yorliq';
 	@override String get quickTag => 'Tezkor teg...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$uz extends Translations$matchScreen$en {
-	_Translations$matchScreen$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Moslashtirish...';
-	@override String get fixMatch => 'Moslikni tuzatish...';
-	@override String get unmatch => 'Moslikni oʻchirish';
-	@override String get unmatchConfirm => 'Ushbu moslik oʻchirilsinmi? Qayta moslashtirilgunga qadar Plex uni moslashtirilmagan deb hisoblaydi.';
-	@override String get unmatchSuccess => 'Moslik oʻchirildi';
-	@override String get unmatchFailed => 'Moslikni oʻchirib boʻlmadi';
-	@override String get matchApplied => 'Moslik qoʻllanildi';
-	@override String get matchFailed => 'Moslikni qoʻllab boʻlmadi';
-	@override String get titleHint => 'Nomi';
-	@override String get yearHint => 'Yil';
-	@override String get search => 'Qidiruv';
-	@override String get noMatchesFound => 'Mosliklar topilmadi';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$uz extends Translations$serverTasks$en {
-	_Translations$serverTasks$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Server vazifalari';
-	@override String get failedToLoad => 'Vazifalarni yuklab boʻlmadi';
-	@override String get noTasks => 'Bajarilayotgan vazifalar yoʻq';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Serverga ulanib boʻlmadi: ${error}';
 	@override String signInFailed({required Object error}) => 'Kirish xatoligi: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Tezkor ulanish xatoligi: ${error}';
-	@override String get addPlexTitle => 'Plex orqali kirish';
-	@override String get pinExpired => 'PIN kod vaqti tugadi.';
-	@override String failedToRegisterAccount({required Object error}) => 'Hisobni roʻyxatdan oʻtkazishda xatolik: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => '${product} server URL-ini kiriting';
 	@override String get addConnectionTitle => 'Ulanish qoʻshish';
 	@override String addConnectionTitleScoped({required Object name}) => '${name} profiliga qoʻshish';
-	@override String get signInWithPlexCard => 'Plex orqali kirish';
-	@override String get signInWithPlexCardSubtitle => 'Ushbu qurilmani avtorizatsiya qiling. Ulashilgan serverlar qoʻshiladi.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Plex hisobini avtorizatsiya qiling. Home foydalanuvchilari profillarga aylanadi.';
 	@override String connectToMediaBrowserCard({required Object product}) => '${product}ga ulanish';
 	@override String get connectToMediaBrowserCardSubtitle => 'Server URL-ini, foydalanuvchi nomini va parolni kiriting.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => '${product} serveringizga kiring. ${name} profiliga bogʻlanadi.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$uz extends Translations$libraries$sortL
 	@override String get rating => 'Reyting';
 	@override String get communityRating => 'Hamjamiyat reytingi';
 	@override String get criticRating => 'Muntaqidlar reytingi';
-	@override String get userRating => 'Foydalanuvchi reytingi';
 	@override String get datePlayed => 'Ijro etilgan sanasi';
 	@override String get playCount => 'Ijrolar soni';
 	@override String get productionYear => 'Ishlab chiqarilgan yili';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$uz extends Translations$libraries$sortL
 	@override String get airTime => 'Efir vaqti';
 	@override String get studio => 'Studiya';
 	@override String get random => 'Tasodifiy';
-	@override String get dateShared => 'Ulashilgan sanasi';
-	@override String get latestEpisodeAirDate => 'Soʻnggi qism chiqqan sana';
 	@override String get lastEpisodeDateAdded => 'Soʻnggi qoʻshilgan qism sanasi';
 	@override String get dateDownloaded => 'Yuklab olingan sanasi';
 	@override String get size => 'Hajmi';
@@ -3025,14 +2855,6 @@ extension on TranslationsUz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Plex orqali kirish',
-			'auth.showQRCode' => 'QR kodni koʻrsatish',
-			'auth.authenticate' => 'Tasdiqlash',
-			'auth.authenticationTimeout' => 'Tasdiqlash vaqti tugadi. Iltimos, qaytadan urinib koʻring.',
-			'auth.scanQRToSignIn' => 'Kirish uchun ushbu QR kodni skanerlang',
-			'auth.waitingForAuth' => 'Tasdiqlanish kutilmoqda...\nBrauzeringizdan kiring.',
-			'auth.useBrowser' => 'Brauzerdan foydalanish',
-			'auth.or' => 'yoki',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}ga ulanish',
 			'auth.quickConnect' => 'Tezkor ulanish',
 			'auth.useQuickConnect' => 'Tezkor ulanishdan foydalanish',
@@ -3041,7 +2863,6 @@ extension on TranslationsUz {
 			'auth.quickConnectCancel' => 'Bekor qilish',
 			'auth.quickConnectExpired' => 'Tezkor ulanish vaqti tugadi. Qaytadan urinib koʻring.',
 			'auth.localDataRecoveryRequired' => 'Plezy mahalliy kirish maʼlumotlarini tiklay olmadi. Iltimos, qaytadan kiring.',
-			'auth.pinCheckRejected' => 'Plex PIN tekshiruvi rad etildi',
 			'common.cancel' => 'Bekor qilish',
 			'common.save' => 'Saqlash',
 			'common.close' => 'Yopish',
@@ -3059,7 +2880,6 @@ extension on TranslationsUz {
 			'common.delete' => 'Oʻchirish',
 			'common.edit' => 'Tahrirlash',
 			'common.shuffle' => 'Aralashtirish',
-			'common.addTo' => 'Qoʻshish...',
 			'common.createNew' => 'Yangi yaratish',
 			'common.connect' => 'Ulanish',
 			'common.disconnect' => 'Uzilish',
@@ -3169,10 +2989,6 @@ extension on TranslationsUz {
 			'settings.episodeAction' => 'Qism harakati',
 			'settings.episodePlay' => 'Ijro etish',
 			'settings.episodeDetails' => 'Tafsilotlarni ochish',
-			'settings.useGlobalHubs' => 'Bosh sahifa tuzilishidan foydalanish',
-			'settings.useGlobalHubsDescription' => 'Birlashtirilgan bosh sahifa boʻlimlarini koʻrsatish.',
-			'settings.showServerNameOnHubs' => 'Boʻlimlarda server nomini koʻrsatish',
-			'settings.showServerNameOnHubsDescription' => 'Boʻlim sarlavhalarida har doim server nomini koʻrsatish.',
 			'settings.groupLibrariesByServer' => 'Kutubxonalarni server boʻyicha guruhlash',
 			'settings.groupLibrariesByServerDescription' => 'Yon menyudagi kutubxonalarni serverlar boʻyicha guruhlash.',
 			'settings.alwaysKeepSidebarOpen' => 'Yon menyuni har doim ochiq saqlash',
@@ -3210,8 +3026,6 @@ extension on TranslationsUz {
 			'settings.defaultQualityTitle' => 'Standart sifat',
 			'settings.cellularQualityTitle' => 'Mobil tarmoqda standart sifat',
 			'settings.cellularQualitySameAsDefault' => 'Standart sifat bilan bir xil',
-			'settings.directPlayCoveredQuality' => 'Kichik videolarni asl sifatda ijro etish',
-			'settings.directPlayCoveredQualityDescription' => 'Sifat chegarasiga kiruvchi videolarni qayta kodlash oʻrniga toʻgʻridan-toʻgʻri ijro etish',
 			'settings.musicQualityTitle' => 'Musiqa sifati',
 			'settings.subtitleStyling' => 'Subtitr sozlamalari',
 			'settings.subtitleStylingDescription' => 'Subtitrlar koʻrinishini moslashtiring',
@@ -3429,10 +3243,8 @@ extension on TranslationsUz {
 			'settings.playerScopeLibrary' => 'Kutubxona boʻyicha',
 			'settings.playerScopeTitle' => 'Serial yoki film boʻyicha',
 			'settings.exportDialogTitle' => 'Plezy sozlamalarini eksport qilish',
-			'search.hint' => 'Filmlar, seriallar, musiqa qidirish...',
 			'search.tryDifferentTerm' => 'Boshqa qidiruv soʻzini kiriting',
 			'search.searchYourMedia' => 'Medialaringizdan qidiring',
-			'search.enterTitleActorOrKeyword' => 'Nomini, aktyorni yoki kalit soʻzni kiriting',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} uchun tugmalar birlashmasini oʻrnatish',
 			'hotkeys.clearShortcut' => 'Birlashmani tozalash',
 			'hotkeys.noShortcutSet' => 'Tugmalar birlashmasi oʻrnatilmagan',
@@ -3536,8 +3348,6 @@ extension on TranslationsUz {
 			'fileInfo.externalDelivery' => 'Alohida uzatilishi mumkin',
 			'fileInfo.sidecarPath' => 'Yordamchi fayl yoʻli',
 			'fileInfo.sourceStream' => 'Nusxa olingan manba',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Vaqtinchalik',
 			'fileInfo.timeBase' => 'Vaqt bazasi',
 			'fileInfo.overallBitrate' => 'Umumiy bitreyt',
@@ -3556,6 +3366,8 @@ extension on TranslationsUz {
 			'fileInfo.optimizedForStreaming' => 'Oqimli uzatish uchun optimallashtirilgan',
 			'fileInfo.has64bitOffsets' => '64-bitli siljishlar',
 			'fileInfo.protocol' => 'Protokol',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Media turi',
 			'fileInfo.sourceKind' => 'Manba turi',
 			'fileInfo.optimizedVersion' => 'Optimallashtirilgan versiya',
@@ -3777,13 +3589,9 @@ extension on TranslationsUz {
 			'messages.noDescriptionAvailable' => 'Tavsif mavjud emas',
 			'messages.noProfilesAvailable' => 'Profillar yoʻq',
 			'messages.contactAdminForProfiles' => 'Profil qoʻshish uchun administratorga murojaat qiling',
-			'messages.unableToDetermineLibrarySection' => 'Kutubxona boʻlimini aniqlab boʻlmadi',
 			'messages.logsCleared' => 'Jurnallar tozalandi',
 			'messages.logsCopied' => 'Jurnallar nusxalandi',
 			'messages.noLogsAvailable' => 'Jurnallar yoʻq',
-			'messages.libraryScanning' => ({required Object title}) => '"${title}" skanerlanmoqda...',
-			'messages.libraryScanStarted' => ({required Object title}) => '"${title}" uchun skanerlash boshlandi',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Kutubxonani skanerlab boʻlmadi: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => '"${title}" uchun metamaʼlumotlar yangilanmoqda...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => '"${title}" uchun metamaʼlumotlarni yangilash boshlandi',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Metamaʼlumotlarni yangilab boʻlmadi: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsUz {
 			'messages.noVideoUrl' => 'Video URL mavjud emas',
 			'messages.playbackNoMediaSources' => 'Server ijro etiladigan media manbalarini qaytarmadi',
 			'messages.playbackDataNotPrepared' => 'Ijro maʼlumotlari tayyor boʻlishidan oldin boshlandi',
-			'messages.streamSelectionUnavailable' => 'Bu manba uchun oqim tanlash imkoni yoʻq',
-			'messages.streamSelectionFailed' => 'Tanlangan oqimlarni qoʻllab boʻlmadi',
 			'messages.trackSelectionNotRemembered' => 'Bu trek tanlovi faqat joriy ijroga qoʻllanadi.',
 			'messages.serverUnavailableForProfile' => 'Faol profil uchun hech qanday server mavjud emas',
 			'subtitlingStyling.text' => 'Matn',
@@ -3867,11 +3673,6 @@ extension on TranslationsUz {
 			'profiles.active' => 'Faol',
 			'profiles.manage' => 'Boshqarish',
 			'profiles.delete' => 'Oʻchirish',
-			'profiles.signOut' => 'Chiqish',
-			'profiles.signOutPlexTitle' => 'Plex-dan chiqilsinmi?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName} va barcha Plex Home foydalanuvchilari oʻchirilsinmi? Istalgan vaqtda qayta kirishingiz mumkin.',
-			'profiles.signedOutPlex' => 'Plex-dan chiqdingiz.',
-			'profiles.signOutFailed' => 'Chiqish amalga oshmadi.',
 			'profiles.sectionTitle' => 'Profillar',
 			'profiles.summarySingle' => 'Boshqariladigan foydalanuvchilarni birlashtirish uchun profillar qoʻshing',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profil · faol: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsUz {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => '${displayName} va uning ulanishlari oʻchiriladi. Serverlar mavjud boʻlib qoladi.',
 			'profiles.profileNameLabel' => 'Profil nomi',
 			'profiles.pinProtectionLabel' => 'PIN himoyasi',
-			'profiles.pinManagedByPlex' => 'PIN kodni Plex boshqaradi. plex.tv saytida tahrirlang.',
-			'profiles.noPinSetEditOnPlex' => 'PIN kod oʻrnatilmagan. Talab qilish uchun plex.tv saytida Home foydalanuvchisini tahrirlang.',
 			'profiles.setPin' => 'PIN oʻrnatish',
 			'profiles.setPinTitle' => 'PIN oʻrnatish',
 			'profiles.confirmPinTitle' => 'PIN kodni tasdiqlash',
@@ -3895,11 +3694,7 @@ extension on TranslationsUz {
 			'profiles.deleteProfileButton' => 'Profilni oʻchirish',
 			'profiles.noConnectionsHint' => 'Ulanishlar yoʻq — ushbu profildan foydalanish uchun ulanish qoʻshing.',
 			'profiles.noConnections' => 'Ulanishlar yoʻq',
-			'profiles.plexHomeAccount' => 'Plex Home hisobi',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hisobi: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
 			'profiles.connectionDefault' => 'Standart',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			'profiles.makeDefault' => 'Standart qilish',
 			'profiles.removeConnection' => 'Oʻchirish',
 			'profiles.profileRenamed' => 'Profil nomi oʻzgartirildi.',
@@ -3913,16 +3708,12 @@ extension on TranslationsUz {
 			'profiles.borrowFailed' => 'Ulanishdan foydalanib boʻlmadi.',
 			'profiles.incorrectPin' => 'Notoʻgʻri PIN kod.',
 			'profiles.incorrectPinTryAgain' => 'Notoʻgʻri PIN kod. Qaytadan urinib koʻring.',
-			'profiles.sourceProfileMissingParentAccount' => 'Manba profilda asosiy hisob yoʻq.',
-			'profiles.failedToLoadHomeUsers' => 'Plex Home foydalanuvchilarini yuklab boʻlmadi.',
-			'profiles.failedToVerifyPin' => 'PIN kodni tekshirib boʻlmadi.',
 			'profiles.newProfile' => 'Yangi profil',
 			'profiles.profileNameHint' => 'masalan, Mehmonlar, Bolalar',
 			'profiles.pinProtectionOptional' => 'PIN himoyasi (ixtiyoriy)',
 			'profiles.pinExplain' => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.',
 			'profiles.continueButton' => 'Davom ettirish',
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
-			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
 			'connections.sectionTitle' => 'Ulanishlar',
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
@@ -4020,9 +3811,6 @@ extension on TranslationsUz {
 			'errors.connectionFailed' => 'Media serveriga ulanib boʻlmadi',
 			'errors.unableToLoad' => ({required Object context}) => '${context} yuklab boʻlmadi.',
 			'errors.noClientAvailable' => 'Mavjud mijoz yoʻq',
-			'errors.pleaseEnterToken' => 'Tokenni kiriting',
-			'errors.invalidToken' => 'Notoʻgʻri token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Tokenni tekshirib boʻlmadi: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => '${displayName} profiliga oʻtib boʻlmadi',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profilini oʻchirib boʻlmadi',
 			'errors.failedToRate' => 'Reytingni yangilab boʻlmadi',
@@ -4035,39 +3823,21 @@ extension on TranslationsUz {
 			'errors.reasonUnexpected' => 'kutilmagan xatolik yuz berdi',
 			'libraries.title' => 'Kutubxonalar',
 			'libraries.fallbackTitle' => 'Kutubxona',
-			'libraries.scanLibraryFiles' => 'Fayllarni skanerlash',
-			'libraries.scanLibrary' => 'Kutubxonani skanerlash',
-			'libraries.analyze' => 'Tahlil qilish',
-			'libraries.analyzeLibrary' => 'Kutubxonani tahlil qilish',
 			'libraries.refreshMetadata' => 'Metamaʼlumotlarni yangilash',
-			'libraries.emptyTrash' => 'Savatni tozalash',
-			'libraries.emptyingTrash' => ({required Object title}) => '"${title}" savati tozalanmoqda...',
-			'libraries.trashEmptied' => ({required Object title}) => '"${title}" savati tozalandi',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Savatni tozalab boʻlmadi: ${error}',
-			'libraries.analyzing' => ({required Object title}) => '"${title}" tahlil qilinmoqda...',
-			'libraries.analysisStarted' => ({required Object title}) => '"${title}" uchun tahlil boshlandi',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Tahlil qilib boʻlmadi: ${error}',
 			'libraries.noLibrariesFound' => 'Kutubxonalar topilmadi',
 			'libraries.allLibrariesHidden' => 'Barcha kutubxonalar yashirilgan',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Yashirin kutubxonalar (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Ushbu kutubxona boʻsh',
 			'libraries.noItemsMatchFilters' => 'Filtrlarga mos keladigan elementlar topilmadi',
 			'libraries.resetFilters' => 'Filtrlarni qayta oʻrnatish',
 			'libraries.all' => 'Barchasi',
 			'libraries.clearAll' => 'Barchasini tozalash',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => '"${title}" kutubxonasini skanerlamoqchimisiz?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => '"${title}" kutubxonasini tahlil qilmoqchimisiz?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => '"${title}" metamaʼlumotlarini yangilaysizmi?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => '"${title}" savatini tozalaysizmi?',
 			'libraries.manageLibraries' => 'Kutubxonalarni boshqarish',
 			'libraries.sort' => 'Saralash',
 			'libraries.sortBy' => 'Saralash mezonlari',
 			'libraries.filters' => 'Filtrlar',
 			'libraries.confirmActionMessage' => 'Ushbu harakatni bajarmoqchimisiz?',
-			'libraries.showLibrary' => 'Kutubxonani koʻrsatish',
-			'libraries.hideLibrary' => 'Kutubxonani yashirish',
 			'libraries.libraryOptions' => 'Kutubxona parametrlari',
 			'libraries.content' => 'kutubxona tarkibi',
 			'libraries.selectLibrary' => 'Kutubxonani tanlash',
@@ -4103,7 +3873,6 @@ extension on TranslationsUz {
 			'libraries.sortLabels.rating' => 'Reyting',
 			'libraries.sortLabels.communityRating' => 'Hamjamiyat reytingi',
 			'libraries.sortLabels.criticRating' => 'Muntaqidlar reytingi',
-			'libraries.sortLabels.userRating' => 'Foydalanuvchi reytingi',
 			'libraries.sortLabels.datePlayed' => 'Ijro etilgan sanasi',
 			'libraries.sortLabels.playCount' => 'Ijrolar soni',
 			'libraries.sortLabels.productionYear' => 'Ishlab chiqarilgan yili',
@@ -4111,11 +3880,11 @@ extension on TranslationsUz {
 			'libraries.sortLabels.officialRating' => 'Rasmiy reyting',
 			'libraries.sortLabels.premiereDate' => 'Premyera sanasi',
 			'libraries.sortLabels.startDate' => 'Boshlangan sanasi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Efir vaqti',
 			'libraries.sortLabels.studio' => 'Studiya',
 			'libraries.sortLabels.random' => 'Tasodifiy',
-			'libraries.sortLabels.dateShared' => 'Ulashilgan sanasi',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Soʻnggi qism chiqqan sana',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Soʻnggi qoʻshilgan qism sanasi',
 			'libraries.sortLabels.dateDownloaded' => 'Yuklab olingan sanasi',
 			'libraries.sortLabels.size' => 'Hajmi',
@@ -4125,9 +3894,6 @@ extension on TranslationsUz {
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter asosidagi qulay Plex, Jellyfin va Emby mijozi',
 			'about.viewLicensesDescription' => 'Uchinchi tomon kutubxonalarining litsenziyalarini koʻrish',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => '${username} (${email}) uchun serverlar topilmadi',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Serverlarni yuklashda xatolik: ${error}',
-			'serverSelection.noValidServers' => 'Bu hisobda foydalanish mumkin boʻlgan server topilmadi',
 			'hubDetail.title' => 'Nomi',
 			'hubDetail.releaseYear' => 'Chiqqan yili',
 			'hubDetail.dateAdded' => 'Qoʻshilgan sanasi',
@@ -4326,8 +4092,6 @@ extension on TranslationsUz {
 			'liveTv.noPrograms' => 'Dastur haqida maʼlumot yoʻq',
 			'liveTv.liveStreamFailed' => 'Jonli oqim xatoligi',
 			'liveTv.unknownProgram' => 'Nomaʼlum dastur',
-			'liveTv.unknownHub' => 'Nomaʼlum',
-			'liveTv.unknownError' => 'Nomaʼlum xatolik',
 			'liveTv.channelNumber' => ({required Object number}) => '${number}-kanal',
 			'liveTv.unknownChannel' => 'Nomaʼlum kanal',
 			'liveTv.live' => 'JONLI EFIR',
@@ -4346,7 +4110,6 @@ extension on TranslationsUz {
 			'liveTv.daytime' => 'Kunduzi',
 			'liveTv.evening' => 'Kechqurun',
 			'liveTv.lateNight' => 'Tunda',
-			'liveTv.whatsOn' => 'Hozir nima efirda?',
 			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
 			'liveTv.favorites' => 'Tanlanganlar',
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
@@ -4418,23 +4181,10 @@ extension on TranslationsUz {
 			'collections.deleteFailed' => 'Toʻplamni oʻchirib boʻlmadi',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Toʻplamni oʻchirish xatoligi: ${error}',
 			'collections.selectCollection' => 'Toʻplamni tanlash',
-			'collections.collectionName' => 'Toʻplam nomi',
-			'collections.enterCollectionName' => 'Toʻplam nomini kiriting',
-			'collections.addedToCollection' => 'Toʻplamga qoʻshildi',
-			'collections.errorAddingToCollection' => 'Toʻplamga qoʻshib boʻlmadi',
-			'collections.created' => 'Toʻplam yaratildi',
-			'collections.removeFromCollection' => 'Toʻplamdan oʻchirish',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '"${title}" ushbu toʻplamdan oʻchirilsinmi?',
-			'collections.removedFromCollection' => 'Toʻplamdan oʻchirildi',
-			'collections.removeFromCollectionFailed' => 'Toʻplamdan oʻchirib boʻlmadi',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Oʻchirish xatoligi: ${error}',
 			'collections.searchCollections' => 'Toʻplamlardan qidirish...',
 			'playlists.title' => 'Ijro roʻyxatlari',
 			'playlists.playlist' => 'Ijro roʻyxati',
 			'playlists.noPlaylists' => 'Ijro roʻyxatlari topilmadi',
-			'playlists.create' => 'Ijro roʻyxatini yaratish',
-			'playlists.playlistName' => 'Ijro roʻyxati nomi',
-			'playlists.enterPlaylistName' => 'Roʻyxat nomini kiriting',
 			'playlists.delete' => 'Ijro roʻyxatini oʻchirish',
 			'playlists.removeItem' => 'Roʻyxatdan oʻchirish',
 			'playlists.smartPlaylist' => 'Aqlli ijro roʻyxati',
@@ -4443,16 +4193,11 @@ extension on TranslationsUz {
 			'playlists.emptyPlaylist' => 'Ushbu roʻyxat boʻsh',
 			'playlists.deleteConfirm' => 'Ijro roʻyxati oʻchirilsinmi?',
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" oʻchirilsinmi?',
-			'playlists.created' => 'Ijro roʻyxati yaratildi',
 			'playlists.deleted' => 'Ijro roʻyxati oʻchirildi',
-			'playlists.itemAdded' => 'Roʻyxatga qoʻshildi',
 			'playlists.itemRemoved' => 'Roʻyxatdan oʻchirildi',
 			'playlists.selectPlaylist' => 'Roʻyxatni tanlash',
 			'playlists.searchPlaylists' => 'Ijro roʻyxatlaridan qidirish...',
-			'playlists.errorCreating' => 'Roʻyxatni yaratib boʻlmadi',
 			'playlists.errorDeleting' => 'Roʻyxatni oʻchirib boʻlmadi',
-			'playlists.errorLoading' => 'Roʻyxatlarni yuklab boʻlmadi',
-			'playlists.errorAdding' => 'Roʻyxatga qoʻshib boʻlmadi',
 			'playlists.errorReordering' => 'Qayta tartiblab boʻlmadi',
 			'playlists.errorRemoving' => 'Roʻyxatdan oʻchirib boʻlmadi',
 			'music.goToAlbum' => 'Albomga oʻtish',
@@ -4564,8 +4309,6 @@ extension on TranslationsUz {
 			'watchTogether.errors.sessionEnded' => 'Tashkilotchi seansni tugatdi',
 			'watchTogether.errors.sessionUnavailable' => 'Bu seansni davom ettirib boʻlmaydi. Davom etish uchun xonaga qoʻshiling yoki xona yarating.',
 			'downloads.title' => 'Yuklamalar',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Boshqarish',
 			'downloads.tvShows' => 'TV Shoular',
 			'downloads.movies' => 'Filmlar',
@@ -4651,6 +4394,8 @@ extension on TranslationsUz {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ni cheklangan kutish holatiga oʻtkazdi. Batareya foydalanishini "Cheklanmagan" qilib belgilang.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Yuklash bildirishnomalari oʻchirilgan, shuning uchun jarayon koʻrsatkichi va boshqaruv elementlari mavjud boʻlmasligi mumkin.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Bildirishnomalar oʻchirilgan. Android 13 va undan yangi versiyalarda uzoq davom etadigan fondagi yuklamalar uchun ular talab qilinadi.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Trafik tejash yoqilgan, bu mobil internetda fondagi yuklamalarni bloklaydi. Wi-Fi orqali yuklamalar ishlashi kerak.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy fonda boʻlganida yuklamalar bir necha marta toʻxtadi. Plezy-ning batareya yoki fondagi foydalanish sozlamalarini tekshiring.',
 			'downloads.backgroundWarning.openSettings' => 'Sozlamalarni ochish',
@@ -4852,7 +4597,6 @@ extension on TranslationsUz {
 			'metadataEdit.screenTitle' => 'Metamaʼlumotlarni tahrirlash',
 			'metadataEdit.basicInfo' => 'Asosiy maʼlumotlar',
 			'metadataEdit.artwork' => 'Rasmlar/Posterlar',
-			'metadataEdit.advancedSettings' => 'Kengaytirilgan sozlamalar',
 			'metadataEdit.title' => 'Nomi',
 			'metadataEdit.sortTitle' => 'Saralash nomi',
 			'metadataEdit.originalTitle' => 'Asl nomi',
@@ -4881,38 +4625,6 @@ extension on TranslationsUz {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Rasm opsiyasi ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Rasm opsiyasi ${index}, tanlandi',
 			'metadataEdit.notSet' => 'Oʻrnatilmagan',
-			'metadataEdit.libraryDefault' => 'Kutubxona standarti',
-			'metadataEdit.accountDefault' => 'Hisob standarti',
-			'metadataEdit.seriesDefault' => 'Serial standarti',
-			'metadataEdit.episodeSorting' => 'Qismlarni saralash',
-			'metadataEdit.oldestFirst' => 'Avval eskilar',
-			'metadataEdit.newestFirst' => 'Avval yangilar',
-			'metadataEdit.keep' => 'Saqlash',
-			'metadataEdit.allEpisodes' => 'Barcha qismlar',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => 'Soʻnggi ${count} qism',
-			'metadataEdit.latestEpisode' => 'Soʻnggi qism',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Soʻnggi ${count} kunda qoʻshilgan qismlar',
-			'metadataEdit.deleteAfterPlaying' => 'Ijro etgandan keyin oʻchirish',
-			'metadataEdit.never' => 'Hech qachon',
-			'metadataEdit.afterADay' => 'Bir kundan keyin',
-			'metadataEdit.afterAWeek' => 'Bir haftadan keyin',
-			'metadataEdit.afterAMonth' => 'Bir oydan keyin',
-			'metadataEdit.onNextRefresh' => 'Keyingi yangilanishda',
-			'metadataEdit.seasons' => 'Mavsumlar',
-			'metadataEdit.show' => 'Koʻrsatish',
-			'metadataEdit.hide' => 'Yashirish',
-			'metadataEdit.episodeOrdering' => 'Qismlar tartibi',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (Efir)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (Efir)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Absolyut)',
-			'metadataEdit.metadataLanguage' => 'Metamaʼlumotlar tili',
-			'metadataEdit.useOriginalTitle' => 'Asl nomidan foydalanish',
-			'metadataEdit.preferredAudioLanguage' => 'Afzal koʻrilgan audio tili',
-			'metadataEdit.preferredSubtitleLanguage' => 'Afzal koʻrilgan subtitr tili',
-			'metadataEdit.subtitleMode' => 'Avtomatik subtitr tanlash rejimi',
-			'metadataEdit.manuallySelected' => 'Qoʻlda tanlangan',
-			'metadataEdit.shownWithForeignAudio' => 'Chet el audiosi bilan koʻrsatiladi',
-			'metadataEdit.alwaysEnabled' => 'Har doim yoqilgan',
 			'metadataEdit.tags' => 'Teglar',
 			'metadataEdit.addTag' => 'Teg qoʻshish',
 			'metadataEdit.genre' => 'Janr',
@@ -4920,24 +4632,8 @@ extension on TranslationsUz {
 			'metadataEdit.writer' => 'Ssenarist',
 			'metadataEdit.producer' => 'Prodyuser',
 			'metadataEdit.country' => 'Mamlakat',
-			'metadataEdit.collection' => 'Toʻplam',
 			'metadataEdit.label' => 'Yorliq',
 			'metadataEdit.quickTag' => 'Tezkor teg...',
-			'matchScreen.match' => 'Moslashtirish...',
-			'matchScreen.fixMatch' => 'Moslikni tuzatish...',
-			'matchScreen.unmatch' => 'Moslikni oʻchirish',
-			'matchScreen.unmatchConfirm' => 'Ushbu moslik oʻchirilsinmi? Qayta moslashtirilgunga qadar Plex uni moslashtirilmagan deb hisoblaydi.',
-			'matchScreen.unmatchSuccess' => 'Moslik oʻchirildi',
-			'matchScreen.unmatchFailed' => 'Moslikni oʻchirib boʻlmadi',
-			'matchScreen.matchApplied' => 'Moslik qoʻllanildi',
-			'matchScreen.matchFailed' => 'Moslikni qoʻllab boʻlmadi',
-			'matchScreen.titleHint' => 'Nomi',
-			'matchScreen.yearHint' => 'Yil',
-			'matchScreen.search' => 'Qidiruv',
-			'matchScreen.noMatchesFound' => 'Mosliklar topilmadi',
-			'serverTasks.title' => 'Server vazifalari',
-			'serverTasks.failedToLoad' => 'Vazifalarni yuklab boʻlmadi',
-			'serverTasks.noTasks' => 'Bajarilayotgan vazifalar yoʻq',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Ulandi',
 			'trakt.connectedAs' => ({required Object username}) => '@${username} sifatida ulandi',
@@ -5049,15 +4745,9 @@ extension on TranslationsUz {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Serverga ulanib boʻlmadi: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Kirish xatoligi: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Tezkor ulanish xatoligi: ${error}',
-			'addServer.addPlexTitle' => 'Plex orqali kirish',
-			'addServer.pinExpired' => 'PIN kod vaqti tugadi.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Hisobni roʻyxatdan oʻtkazishda xatolik: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => '${product} server URL-ini kiriting',
 			'addServer.addConnectionTitle' => 'Ulanish qoʻshish',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => '${name} profiliga qoʻshish',
-			'addServer.signInWithPlexCard' => 'Plex orqali kirish',
-			'addServer.signInWithPlexCardSubtitle' => 'Ushbu qurilmani avtorizatsiya qiling. Ulashilgan serverlar qoʻshiladi.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Plex hisobini avtorizatsiya qiling. Home foydalanuvchilari profillarga aylanadi.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => '${product}ga ulanish',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Server URL-ini, foydalanuvchi nomini va parolni kiriting.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => '${product} serveringizga kiring. ${name} profiliga bogʻlanadi.',
@@ -5078,8 +4768,6 @@ extension on TranslationsUz {
 			'addServer.noReachableServer' => ({required Object product}) => 'Ulanish mumkin boʻlgan ${product} serveri topilmadi',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Bu URL-lar turli ${product} serverlariga olib boradi',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Bu URL ${product} serveriga mos kelmaydi',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
 			'addServer.redirectInsecure' => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi',

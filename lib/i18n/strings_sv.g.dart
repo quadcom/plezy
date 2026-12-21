@@ -65,7 +65,6 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$sv errors = _Translations$errors$sv._(_root);
 	@override late final _Translations$libraries$sv libraries = _Translations$libraries$sv._(_root);
 	@override late final _Translations$about$sv about = _Translations$about$sv._(_root);
-	@override late final _Translations$serverSelection$sv serverSelection = _Translations$serverSelection$sv._(_root);
 	@override late final _Translations$hubDetail$sv hubDetail = _Translations$hubDetail$sv._(_root);
 	@override late final _Translations$logs$sv logs = _Translations$logs$sv._(_root);
 	@override late final _Translations$startup$sv startup = _Translations$startup$sv._(_root);
@@ -84,8 +83,6 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$sv performanceOverlay = _Translations$performanceOverlay$sv._(_root);
 	@override late final _Translations$externalPlayer$sv externalPlayer = _Translations$externalPlayer$sv._(_root);
 	@override late final _Translations$metadataEdit$sv metadataEdit = _Translations$metadataEdit$sv._(_root);
-	@override late final _Translations$matchScreen$sv matchScreen = _Translations$matchScreen$sv._(_root);
-	@override late final _Translations$serverTasks$sv serverTasks = _Translations$serverTasks$sv._(_root);
 	@override late final _Translations$trakt$sv trakt = _Translations$trakt$sv._(_root);
 	@override late final _Translations$seerr$sv seerr = _Translations$seerr$sv._(_root);
 	@override late final _Translations$services$sv services = _Translations$services$sv._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$sv extends Translations$auth$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Logga in med Plex';
-	@override String get showQRCode => 'Visa QR-kod';
-	@override String get authenticate => 'Verifiera';
-	@override String get authenticationTimeout => 'Autentiseringen tog för lång tid. Försök igen.';
-	@override String get scanQRToSignIn => 'Skanna QR-koden för att logga in';
-	@override String get waitingForAuth => 'Väntar på autentisering...\nLogga in från din webbläsare.';
-	@override String get useBrowser => 'Använd webbläsare';
-	@override String get or => 'eller';
 	@override String connectToMediaBrowser({required Object product}) => 'Anslut till ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Använd Quick Connect';
@@ -125,7 +114,6 @@ class _Translations$auth$sv extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Avbryt';
 	@override String get quickConnectExpired => 'Quick Connect har gått ut. Försök igen.';
 	@override String get localDataRecoveryRequired => 'Plezy kunde inte återställa lokala inloggningsuppgifter och väntande uppspelningsdata på ett säkert sätt. Logga in igen.';
-	@override String get pinCheckRejected => 'Plex PIN-kontrollen avvisades';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$sv extends Translations$common$en {
 	@override String get delete => 'Ta bort';
 	@override String get edit => 'Redigera';
 	@override String get shuffle => 'Blanda';
-	@override String get addTo => 'Lägg till i...';
 	@override String get createNew => 'Skapa ny';
 	@override String get connect => 'Anslut';
 	@override String get disconnect => 'Koppla från';
@@ -268,10 +255,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get episodeAction => 'Åtgärd för avsnitt';
 	@override String get episodePlay => 'Spela';
 	@override String get episodeDetails => 'Öppna detaljer';
-	@override String get useGlobalHubs => 'Använd startsidans layout';
-	@override String get useGlobalHubsDescription => 'Visa en gemensam layout på startsidan. Annars används bibliotekens rekommendationer.';
-	@override String get showServerNameOnHubs => 'Visa servernamn i innehållssektioner';
-	@override String get showServerNameOnHubsDescription => 'Visa alltid servernamnet i innehållssektionernas rubriker.';
 	@override String get groupLibrariesByServer => 'Gruppera bibliotek efter server';
 	@override String get groupLibrariesByServerDescription => 'Gruppera biblioteken i sidofältet under respektive medieserver.';
 	@override String get alwaysKeepSidebarOpen => 'Håll alltid sidofältet öppet';
@@ -309,8 +292,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standardkvalitet';
 	@override String get cellularQualityTitle => 'Standardkvalitet på mobildata';
 	@override String get cellularQualitySameAsDefault => 'Samma som standardkvalitet';
-	@override String get directPlayCoveredQuality => 'Spela mindre videor i originalkvalitet';
-	@override String get directPlayCoveredQualityDescription => 'Direktspela videor som redan ligger inom kvalitetsgränsen i stället för att transkoda dem';
 	@override String get musicQualityTitle => 'Musikkvalitet';
 	@override String get subtitleStyling => 'Utseende för undertexter';
 	@override String get subtitleStylingDescription => 'Anpassa undertexternas utseende';
@@ -537,10 +518,8 @@ class _Translations$search$sv extends Translations$search$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Sök filmer, serier, musik...';
 	@override String get tryDifferentTerm => 'Prova en annan sökterm';
 	@override String get searchYourMedia => 'Sök i dina media';
-	@override String get enterTitleActorOrKeyword => 'Ange en titel, skådespelare eller nyckelord';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$sv extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Ingen beskrivning tillgänglig';
 	@override String get noProfilesAvailable => 'Inga profiler tillgängliga';
 	@override String get contactAdminForProfiles => 'Kontakta din serveradministratör för att lägga till profiler';
-	@override String get unableToDetermineLibrarySection => 'Kan inte avgöra biblioteksavdelningen för detta objekt';
 	@override String get logsCleared => 'Loggar rensade';
 	@override String get logsCopied => 'Loggar kopierade till urklipp';
 	@override String get noLogsAvailable => 'Inga loggar tillgängliga';
-	@override String libraryScanning({required Object title}) => 'Skannar "${title}"...';
-	@override String libraryScanStarted({required Object title}) => 'Biblioteksskanningen har startat för "${title}"';
-	@override String libraryScanFailed({required Object error}) => 'Det gick inte att skanna biblioteket: ${error}';
 	@override String metadataRefreshing({required Object title}) => 'Uppdaterar metadata för "${title}"...';
 	@override String metadataRefreshStarted({required Object title}) => 'Metadatauppdateringen har startat för "${title}"';
 	@override String metadataRefreshFailed({required Object error}) => 'Det gick inte att uppdatera metadata: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$sv extends Translations$messages$en {
 	@override String get noVideoUrl => 'Ingen video-URL är tillgänglig';
 	@override String get playbackNoMediaSources => 'Servern returnerade inga spelbara mediekällor';
 	@override String get playbackDataNotPrepared => 'Uppspelningen startades innan uppspelningsinformationen var klar';
-	@override String get streamSelectionUnavailable => 'Val av ström är inte tillgängligt för den här källan';
-	@override String get streamSelectionFailed => 'Kunde inte tillämpa de valda strömmarna';
 	@override String get trackSelectionNotRemembered => 'Det här spårvalet gäller bara den aktuella uppspelningen.';
 	@override String get serverUnavailableForProfile => 'Ingen server är tillgänglig för den aktiva profilen';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$sv extends Translations$profiles$en {
 	@override String get active => 'Aktiv';
 	@override String get manage => 'Hantera';
 	@override String get delete => 'Ta bort';
-	@override String get signOut => 'Logga ut';
-	@override String get signOutPlexTitle => 'Logga ut från Plex?';
-	@override String signOutPlexMessage({required Object displayName}) => 'Ta bort ${displayName} och alla Plex Home-användare? Du kan logga in igen när som helst.';
-	@override String get signedOutPlex => 'Utloggad från Plex.';
-	@override String get signOutFailed => 'Utloggningen misslyckades.';
 	@override String get sectionTitle => 'Profiler';
 	@override String get summarySingle => 'Lägg till profiler för att kombinera hanterade användare och lokala identiteter';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} profiler · aktiv: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$sv extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => 'Ta bort ${displayName} och profilens anslutningar. Servrarna förblir tillgängliga.';
 	@override String get profileNameLabel => 'Profilnamn';
 	@override String get pinProtectionLabel => 'PIN-skydd';
-	@override String get pinManagedByPlex => 'PIN hanteras av Plex. Redigera på plex.tv.';
-	@override String get noPinSetEditOnPlex => 'Ingen PIN angiven. För att kräva en, redigera Home-användaren på plex.tv.';
 	@override String get setPin => 'Ange PIN';
 	@override String get setPinTitle => 'Ange PIN';
 	@override String get confirmPinTitle => 'Bekräfta PIN';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$sv extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Ta bort profil';
 	@override String get noConnectionsHint => 'Inga anslutningar — lägg till en för att använda den här profilen.';
 	@override String get noConnections => 'Inga anslutningar';
-	@override String get plexHomeAccount => 'Plex Home-konto';
-	@override String plexAccountChip({required Object account}) => 'Plex-konto: ${account}';
-	@override String plexAccountUserChip({required Object user, required Object account}) => '${user} via ${account}';
 	@override String get connectionDefault => 'Standard';
-	@override String connectionAs({required Object displayName}) => 'som ${displayName}';
 	@override String get makeDefault => 'Gör till standard';
 	@override String get removeConnection => 'Ta bort';
 	@override String get profileRenamed => 'Profilen har bytt namn.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$sv extends Translations$profiles$en {
 	@override String get borrowFailed => 'Kunde inte låna anslutningen.';
 	@override String get incorrectPin => 'Fel PIN.';
 	@override String get incorrectPinTryAgain => 'Fel PIN. Försök igen.';
-	@override String get sourceProfileMissingParentAccount => 'Källprofilen saknar sitt överordnade konto.';
-	@override String get failedToLoadHomeUsers => 'Kunde inte läsa in dina Plex Home-användare. Kontrollera anslutningen och försök igen.';
-	@override String get failedToVerifyPin => 'Kunde inte verifiera PIN.';
 	@override String get newProfile => 'Ny profil';
 	@override String get profileNameHint => 't.ex. Gäster, Barn eller Familjerum';
 	@override String get pinProtectionOptional => 'PIN-skydd (valfritt)';
 	@override String get pinExplain => 'En fyrsiffrig PIN-kod krävs för att byta profil.';
 	@override String get continueButton => 'Fortsätt';
 	@override String get pinsDontMatch => 'PIN-koderna stämmer inte överens';
-	@override String get tokenIdentityMismatch => 'Plex-profiltoken kopplades till en oväntad server';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$sv extends Translations$errors$en {
 	@override String get connectionFailed => 'Det gick inte att ansluta till medieservern';
 	@override String unableToLoad({required Object context}) => 'Det gick inte att läsa in ${context}. Försök igen.';
 	@override String get noClientAvailable => 'Ingen klient är tillgänglig';
-	@override String get pleaseEnterToken => 'Ange en token';
-	@override String get invalidToken => 'Ogiltig token';
-	@override String failedToVerifyToken({required Object error}) => 'Det gick inte att verifiera token: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => 'Det gick inte att byta till ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => 'Det gick inte att ta bort ${displayName}';
 	@override String get failedToRate => 'Det gick inte att uppdatera betyget';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$sv extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Bibliotek';
 	@override String get fallbackTitle => 'Bibliotek';
-	@override String get scanLibraryFiles => 'Skanna biblioteksfiler';
-	@override String get scanLibrary => 'Skanna bibliotek';
-	@override String get analyze => 'Analysera';
-	@override String get analyzeLibrary => 'Analysera bibliotek';
 	@override String get refreshMetadata => 'Uppdatera metadata';
-	@override String get emptyTrash => 'Töm papperskorg';
-	@override String emptyingTrash({required Object title}) => 'Tömmer papperskorgen för "${title}"...';
-	@override String trashEmptied({required Object title}) => 'Papperskorgen har tömts för "${title}"';
-	@override String failedToEmptyTrash({required Object error}) => 'Det gick inte att tömma papperskorgen: ${error}';
-	@override String analyzing({required Object title}) => 'Analyserar "${title}"...';
-	@override String analysisStarted({required Object title}) => 'Analysen har startat för "${title}"';
-	@override String failedToAnalyze({required Object error}) => 'Det gick inte att analysera biblioteket: ${error}';
 	@override String get noLibrariesFound => 'Inga bibliotek hittades';
 	@override String get allLibrariesHidden => 'Alla bibliotek är dolda';
 	@override String hiddenLibrariesCount({required Object count}) => 'Dolda bibliotek (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$sv extends Translations$libraries$en {
 	@override String get resetFilters => 'Återställ filter';
 	@override String get all => 'Alla';
 	@override String get clearAll => 'Rensa alla';
-	@override String scanLibraryConfirm({required Object title}) => 'Är du säker på att du vill skanna "${title}"?';
-	@override String analyzeLibraryConfirm({required Object title}) => 'Är du säker på att du vill analysera "${title}"?';
 	@override String refreshMetadataConfirm({required Object title}) => 'Är du säker på att du vill uppdatera metadata för "${title}"?';
-	@override String emptyTrashConfirm({required Object title}) => 'Är du säker på att du vill tömma papperskorgen för "${title}"?';
 	@override String get manageLibraries => 'Hantera bibliotek';
 	@override String get sort => 'Sortera';
 	@override String get sortBy => 'Sortera efter';
 	@override String get filters => 'Filter';
 	@override String get confirmActionMessage => 'Är du säker på att du vill utföra denna åtgärd?';
-	@override String get showLibrary => 'Visa bibliotek';
-	@override String get hideLibrary => 'Dölj bibliotek';
 	@override String get libraryOptions => 'Biblioteksalternativ';
 	@override String get content => 'bibliotekets innehåll';
 	@override String get selectLibrary => 'Välj bibliotek';
@@ -1321,18 +1260,6 @@ class _Translations$about$sv extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Version ${version}';
 	@override String get appDescription => 'En vacker Plex-, Jellyfin- och Emby-klient för Flutter';
 	@override String get viewLicensesDescription => 'Visa licenser för tredjepartsbibliotek';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$sv extends Translations$serverSelection$en {
-	_Translations$serverSelection$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => 'Inga servrar hittades för ${username} (${email})';
-	@override String failedToLoadServers({required Object error}) => 'Det gick inte att läsa in servrar: ${error}';
-	@override String get noValidServers => 'Inga användbara servrar hittades på det här kontot';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$sv extends Translations$liveTv$en {
 	@override String get noPrograms => 'Ingen programinformation är tillgänglig';
 	@override String get liveStreamFailed => 'Liveströmmen kunde inte startas';
 	@override String get unknownProgram => 'Okänt program';
-	@override String get unknownHub => 'Okänt';
-	@override String get unknownError => 'Okänt fel';
 	@override String channelNumber({required Object number}) => 'Kanal ${number}';
 	@override String get unknownChannel => 'Okänd kanal';
 	@override String get live => 'LIVE';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$sv extends Translations$liveTv$en {
 	@override String get daytime => 'Dagtid';
 	@override String get evening => 'Kväll';
 	@override String get lateNight => 'Sen kväll';
-	@override String get whatsOn => 'På TV nu';
 	@override String get watchChannel => 'Titta på kanal';
 	@override String get favorites => 'Favoriter';
 	@override String get reorderFavorites => 'Ordna om favoriter';
@@ -1588,16 +1512,6 @@ class _Translations$collections$sv extends Translations$collections$en {
 	@override String get deleteFailed => 'Det gick inte att ta bort samlingen';
 	@override String deleteFailedWithError({required Object error}) => 'Det gick inte att ta bort samlingen: ${error}';
 	@override String get selectCollection => 'Välj samling';
-	@override String get collectionName => 'Samlingsnamn';
-	@override String get enterCollectionName => 'Ange samlingsnamn';
-	@override String get addedToCollection => 'Objektet har lagts till i samlingen';
-	@override String get errorAddingToCollection => 'Det gick inte att lägga till objektet i samlingen';
-	@override String get created => 'Samlingen har skapats';
-	@override String get removeFromCollection => 'Ta bort från samlingen';
-	@override String removeFromCollectionConfirm({required Object title}) => 'Ta bort "${title}" från den här samlingen?';
-	@override String get removedFromCollection => 'Objektet har tagits bort från samlingen';
-	@override String get removeFromCollectionFailed => 'Det gick inte att ta bort objektet från samlingen';
-	@override String removeFromCollectionError({required Object error}) => 'Fel när objektet skulle tas bort från samlingen: ${error}';
 	@override String get searchCollections => 'Sök samlingar...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$sv extends Translations$playlists$en {
 	@override String get title => 'Spellistor';
 	@override String get playlist => 'Spellista';
 	@override String get noPlaylists => 'Inga spellistor hittades';
-	@override String get create => 'Skapa spellista';
-	@override String get playlistName => 'Spellistans namn';
-	@override String get enterPlaylistName => 'Ange spellistans namn';
 	@override String get delete => 'Ta bort spellista';
 	@override String get removeItem => 'Ta bort från spellista';
 	@override String get smartPlaylist => 'Smart spellista';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$sv extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Denna spellista är tom';
 	@override String get deleteConfirm => 'Ta bort spellista?';
 	@override String deleteMessage({required Object name}) => 'Är du säker på att du vill ta bort "${name}"?';
-	@override String get created => 'Spellistan har skapats';
 	@override String get deleted => 'Spellistan har tagits bort';
-	@override String get itemAdded => 'Objektet har lagts till i spellistan';
 	@override String get itemRemoved => 'Objektet har tagits bort från spellistan';
 	@override String get selectPlaylist => 'Välj spellista';
 	@override String get searchPlaylists => 'Sök i spellistor...';
-	@override String get errorCreating => 'Det gick inte att skapa spellistan';
 	@override String get errorDeleting => 'Det gick inte att ta bort spellistan';
-	@override String get errorLoading => 'Det gick inte att läsa in spellistor';
-	@override String get errorAdding => 'Det gick inte att lägga till objektet i spellistan';
 	@override String get errorReordering => 'Det gick inte att flytta objektet i spellistan';
 	@override String get errorRemoving => 'Det gick inte att ta bort objektet från spellistan';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$sv extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Redigera metadata';
 	@override String get basicInfo => 'Grundläggande information';
 	@override String get artwork => 'Bildmaterial';
-	@override String get advancedSettings => 'Avancerade inställningar';
 	@override String get title => 'Titel';
 	@override String get sortTitle => 'Sorteringstitel';
 	@override String get originalTitle => 'Originaltitel';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$sv extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Bildalternativ ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Bildalternativ ${index}, valt';
 	@override String get notSet => 'Inte angiven';
-	@override String get libraryDefault => 'Biblioteksstandard';
-	@override String get accountDefault => 'Kontostandard';
-	@override String get seriesDefault => 'Seriestandard';
-	@override String get episodeSorting => 'Avsnittsortering';
-	@override String get oldestFirst => 'Äldst först';
-	@override String get newestFirst => 'Nyast först';
-	@override String get keep => 'Behåll';
-	@override String get allEpisodes => 'Alla avsnitt';
-	@override String latestEpisodes({required Object count}) => '${count} senaste avsnitten';
-	@override String get latestEpisode => 'Senaste avsnittet';
-	@override String episodesAddedPastDays({required Object count}) => 'Avsnitt tillagda de senaste ${count} dagarna';
-	@override String get deleteAfterPlaying => 'Ta bort avsnitt efter uppspelning';
-	@override String get never => 'Aldrig';
-	@override String get afterADay => 'Efter en dag';
-	@override String get afterAWeek => 'Efter en vecka';
-	@override String get afterAMonth => 'Efter en månad';
-	@override String get onNextRefresh => 'Vid nästa uppdatering';
-	@override String get seasons => 'Säsonger';
-	@override String get show => 'Visa';
-	@override String get hide => 'Dölj';
-	@override String get episodeOrdering => 'Avsnittsordning';
-	@override String get tmdbAiring => 'The Movie Database (Sändning)';
-	@override String get tvdbAiring => 'TheTVDB (Sändning)';
-	@override String get tvdbAbsolute => 'TheTVDB (Absolut)';
-	@override String get metadataLanguage => 'Metadataspråk';
-	@override String get useOriginalTitle => 'Använd originaltitel';
-	@override String get preferredAudioLanguage => 'Föredraget ljudspråk';
-	@override String get preferredSubtitleLanguage => 'Föredraget undertextspråk';
-	@override String get subtitleMode => 'Läge för automatiskt undertextval';
-	@override String get manuallySelected => 'Manuellt vald';
-	@override String get shownWithForeignAudio => 'Visas med ljud på främmande språk';
-	@override String get alwaysEnabled => 'Alltid aktiverad';
 	@override String get tags => 'Taggar';
 	@override String get addTag => 'Lägg till tagg';
 	@override String get genre => 'Genre';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$sv extends Translations$metadataEdit$en {
 	@override String get writer => 'Manusförfattare';
 	@override String get producer => 'Producent';
 	@override String get country => 'Land';
-	@override String get collection => 'Samling';
 	@override String get label => 'Etikett';
 	@override String get quickTag => 'Snabbtagg...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$sv extends Translations$matchScreen$en {
-	_Translations$matchScreen$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Matcha...';
-	@override String get fixMatch => 'Rätta matchning...';
-	@override String get unmatch => 'Ta bort matchning';
-	@override String get unmatchConfirm => 'Rensa denna matchning? Plex behandlar den som omatchad tills den matchas igen.';
-	@override String get unmatchSuccess => 'Matchning borttagen';
-	@override String get unmatchFailed => 'Det gick inte att ta bort matchningen';
-	@override String get matchApplied => 'Matchning tillämpad';
-	@override String get matchFailed => 'Det gick inte att tillämpa matchningen';
-	@override String get titleHint => 'Titel';
-	@override String get yearHint => 'År';
-	@override String get search => 'Sök';
-	@override String get noMatchesFound => 'Inga matchningar hittades';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$sv extends Translations$serverTasks$en {
-	_Translations$serverTasks$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Serveruppgifter';
-	@override String get failedToLoad => 'Kunde inte ladda uppgifter';
-	@override String get noTasks => 'Inga pågående uppgifter';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$sv extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Kunde inte nå servern: ${error}';
 	@override String signInFailed({required Object error}) => 'Det gick inte att logga in: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect misslyckades: ${error}';
-	@override String get addPlexTitle => 'Logga in med Plex';
-	@override String get pinExpired => 'PIN-koden gick ut innan inloggning. Försök igen.';
-	@override String failedToRegisterAccount({required Object error}) => 'Kunde inte registrera kontot: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => 'Ange din ${product}-server-URL';
 	@override String get addConnectionTitle => 'Lägg till anslutning';
 	@override String addConnectionTitleScoped({required Object name}) => 'Lägg till i ${name}';
-	@override String get signInWithPlexCard => 'Logga in med Plex';
-	@override String get signInWithPlexCardSubtitle => 'Auktorisera den här enheten. Delade servrar läggs till.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Auktorisera ett Plex-konto. Home-användare blir profiler.';
 	@override String connectToMediaBrowserCard({required Object product}) => 'Anslut till ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => 'Ange din server-URL, användarnamn och lösenord.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => 'Logga in på din ${product}-server. Knyts till ${name}.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$sv extends Translations$libraries$sortL
 	@override String get rating => 'Betyg';
 	@override String get communityRating => 'Användarbetyg';
 	@override String get criticRating => 'Kritikerbetyg';
-	@override String get userRating => 'Användarbetyg';
 	@override String get datePlayed => 'Speldatum';
 	@override String get playCount => 'Antal spelningar';
 	@override String get productionYear => 'Produktionsår';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$sv extends Translations$libraries$sortL
 	@override String get airTime => 'Sändningstid';
 	@override String get studio => 'Studio';
 	@override String get random => 'Slumpmässigt';
-	@override String get dateShared => 'Delningsdatum';
-	@override String get latestEpisodeAirDate => 'Senaste avsnittets sändningsdatum';
 	@override String get lastEpisodeDateAdded => 'Datum då senaste avsnittet lades till';
 	@override String get dateDownloaded => 'Nedladdningsdatum';
 	@override String get size => 'Storlek';
@@ -3025,14 +2855,6 @@ extension on TranslationsSv {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Logga in med Plex',
-			'auth.showQRCode' => 'Visa QR-kod',
-			'auth.authenticate' => 'Verifiera',
-			'auth.authenticationTimeout' => 'Autentiseringen tog för lång tid. Försök igen.',
-			'auth.scanQRToSignIn' => 'Skanna QR-koden för att logga in',
-			'auth.waitingForAuth' => 'Väntar på autentisering...\nLogga in från din webbläsare.',
-			'auth.useBrowser' => 'Använd webbläsare',
-			'auth.or' => 'eller',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Anslut till ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Använd Quick Connect',
@@ -3041,7 +2863,6 @@ extension on TranslationsSv {
 			'auth.quickConnectCancel' => 'Avbryt',
 			'auth.quickConnectExpired' => 'Quick Connect har gått ut. Försök igen.',
 			'auth.localDataRecoveryRequired' => 'Plezy kunde inte återställa lokala inloggningsuppgifter och väntande uppspelningsdata på ett säkert sätt. Logga in igen.',
-			'auth.pinCheckRejected' => 'Plex PIN-kontrollen avvisades',
 			'common.cancel' => 'Avbryt',
 			'common.save' => 'Spara',
 			'common.close' => 'Stäng',
@@ -3059,7 +2880,6 @@ extension on TranslationsSv {
 			'common.delete' => 'Ta bort',
 			'common.edit' => 'Redigera',
 			'common.shuffle' => 'Blanda',
-			'common.addTo' => 'Lägg till i...',
 			'common.createNew' => 'Skapa ny',
 			'common.connect' => 'Anslut',
 			'common.disconnect' => 'Koppla från',
@@ -3169,10 +2989,6 @@ extension on TranslationsSv {
 			'settings.episodeAction' => 'Åtgärd för avsnitt',
 			'settings.episodePlay' => 'Spela',
 			'settings.episodeDetails' => 'Öppna detaljer',
-			'settings.useGlobalHubs' => 'Använd startsidans layout',
-			'settings.useGlobalHubsDescription' => 'Visa en gemensam layout på startsidan. Annars används bibliotekens rekommendationer.',
-			'settings.showServerNameOnHubs' => 'Visa servernamn i innehållssektioner',
-			'settings.showServerNameOnHubsDescription' => 'Visa alltid servernamnet i innehållssektionernas rubriker.',
 			'settings.groupLibrariesByServer' => 'Gruppera bibliotek efter server',
 			'settings.groupLibrariesByServerDescription' => 'Gruppera biblioteken i sidofältet under respektive medieserver.',
 			'settings.alwaysKeepSidebarOpen' => 'Håll alltid sidofältet öppet',
@@ -3210,8 +3026,6 @@ extension on TranslationsSv {
 			'settings.defaultQualityTitle' => 'Standardkvalitet',
 			'settings.cellularQualityTitle' => 'Standardkvalitet på mobildata',
 			'settings.cellularQualitySameAsDefault' => 'Samma som standardkvalitet',
-			'settings.directPlayCoveredQuality' => 'Spela mindre videor i originalkvalitet',
-			'settings.directPlayCoveredQualityDescription' => 'Direktspela videor som redan ligger inom kvalitetsgränsen i stället för att transkoda dem',
 			'settings.musicQualityTitle' => 'Musikkvalitet',
 			'settings.subtitleStyling' => 'Utseende för undertexter',
 			'settings.subtitleStylingDescription' => 'Anpassa undertexternas utseende',
@@ -3429,10 +3243,8 @@ extension on TranslationsSv {
 			'settings.playerScopeLibrary' => 'Per bibliotek',
 			'settings.playerScopeTitle' => 'Per serie eller film',
 			'settings.exportDialogTitle' => 'Exportera Plezy-inställningar',
-			'search.hint' => 'Sök filmer, serier, musik...',
 			'search.tryDifferentTerm' => 'Prova en annan sökterm',
 			'search.searchYourMedia' => 'Sök i dina media',
-			'search.enterTitleActorOrKeyword' => 'Ange en titel, skådespelare eller nyckelord',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Sätt genväg för ${actionName}',
 			'hotkeys.clearShortcut' => 'Rensa genväg',
 			'hotkeys.noShortcutSet' => 'Ingen genväg angiven',
@@ -3536,8 +3348,6 @@ extension on TranslationsSv {
 			'fileInfo.externalDelivery' => 'Kan levereras separat',
 			'fileInfo.sidecarPath' => 'Sidecar-sökväg',
 			'fileInfo.sourceStream' => 'Kopierad från',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Tillfällig',
 			'fileInfo.timeBase' => 'Tidsbas',
 			'fileInfo.overallBitrate' => 'Total bithastighet',
@@ -3556,6 +3366,8 @@ extension on TranslationsSv {
 			'fileInfo.optimizedForStreaming' => 'Optimerad för streaming',
 			'fileInfo.has64bitOffsets' => '64-bitars offsetvärden',
 			'fileInfo.protocol' => 'Protokoll',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Mediatyp',
 			'fileInfo.sourceKind' => 'Källtyp',
 			'fileInfo.optimizedVersion' => 'Optimerad version',
@@ -3777,13 +3589,9 @@ extension on TranslationsSv {
 			'messages.noDescriptionAvailable' => 'Ingen beskrivning tillgänglig',
 			'messages.noProfilesAvailable' => 'Inga profiler tillgängliga',
 			'messages.contactAdminForProfiles' => 'Kontakta din serveradministratör för att lägga till profiler',
-			'messages.unableToDetermineLibrarySection' => 'Kan inte avgöra biblioteksavdelningen för detta objekt',
 			'messages.logsCleared' => 'Loggar rensade',
 			'messages.logsCopied' => 'Loggar kopierade till urklipp',
 			'messages.noLogsAvailable' => 'Inga loggar tillgängliga',
-			'messages.libraryScanning' => ({required Object title}) => 'Skannar "${title}"...',
-			'messages.libraryScanStarted' => ({required Object title}) => 'Biblioteksskanningen har startat för "${title}"',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Det gick inte att skanna biblioteket: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => 'Uppdaterar metadata för "${title}"...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => 'Metadatauppdateringen har startat för "${title}"',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Det gick inte att uppdatera metadata: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsSv {
 			'messages.noVideoUrl' => 'Ingen video-URL är tillgänglig',
 			'messages.playbackNoMediaSources' => 'Servern returnerade inga spelbara mediekällor',
 			'messages.playbackDataNotPrepared' => 'Uppspelningen startades innan uppspelningsinformationen var klar',
-			'messages.streamSelectionUnavailable' => 'Val av ström är inte tillgängligt för den här källan',
-			'messages.streamSelectionFailed' => 'Kunde inte tillämpa de valda strömmarna',
 			'messages.trackSelectionNotRemembered' => 'Det här spårvalet gäller bara den aktuella uppspelningen.',
 			'messages.serverUnavailableForProfile' => 'Ingen server är tillgänglig för den aktiva profilen',
 			'subtitlingStyling.text' => 'Text',
@@ -3867,11 +3673,6 @@ extension on TranslationsSv {
 			'profiles.active' => 'Aktiv',
 			'profiles.manage' => 'Hantera',
 			'profiles.delete' => 'Ta bort',
-			'profiles.signOut' => 'Logga ut',
-			'profiles.signOutPlexTitle' => 'Logga ut från Plex?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => 'Ta bort ${displayName} och alla Plex Home-användare? Du kan logga in igen när som helst.',
-			'profiles.signedOutPlex' => 'Utloggad från Plex.',
-			'profiles.signOutFailed' => 'Utloggningen misslyckades.',
 			'profiles.sectionTitle' => 'Profiler',
 			'profiles.summarySingle' => 'Lägg till profiler för att kombinera hanterade användare och lokala identiteter',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profiler · aktiv: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsSv {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => 'Ta bort ${displayName} och profilens anslutningar. Servrarna förblir tillgängliga.',
 			'profiles.profileNameLabel' => 'Profilnamn',
 			'profiles.pinProtectionLabel' => 'PIN-skydd',
-			'profiles.pinManagedByPlex' => 'PIN hanteras av Plex. Redigera på plex.tv.',
-			'profiles.noPinSetEditOnPlex' => 'Ingen PIN angiven. För att kräva en, redigera Home-användaren på plex.tv.',
 			'profiles.setPin' => 'Ange PIN',
 			'profiles.setPinTitle' => 'Ange PIN',
 			'profiles.confirmPinTitle' => 'Bekräfta PIN',
@@ -3895,11 +3694,7 @@ extension on TranslationsSv {
 			'profiles.deleteProfileButton' => 'Ta bort profil',
 			'profiles.noConnectionsHint' => 'Inga anslutningar — lägg till en för att använda den här profilen.',
 			'profiles.noConnections' => 'Inga anslutningar',
-			'profiles.plexHomeAccount' => 'Plex Home-konto',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gör till standard',
 			'profiles.removeConnection' => 'Ta bort',
 			'profiles.profileRenamed' => 'Profilen har bytt namn.',
@@ -3913,16 +3708,12 @@ extension on TranslationsSv {
 			'profiles.borrowFailed' => 'Kunde inte låna anslutningen.',
 			'profiles.incorrectPin' => 'Fel PIN.',
 			'profiles.incorrectPinTryAgain' => 'Fel PIN. Försök igen.',
-			'profiles.sourceProfileMissingParentAccount' => 'Källprofilen saknar sitt överordnade konto.',
-			'profiles.failedToLoadHomeUsers' => 'Kunde inte läsa in dina Plex Home-användare. Kontrollera anslutningen och försök igen.',
-			'profiles.failedToVerifyPin' => 'Kunde inte verifiera PIN.',
 			'profiles.newProfile' => 'Ny profil',
 			'profiles.profileNameHint' => 't.ex. Gäster, Barn eller Familjerum',
 			'profiles.pinProtectionOptional' => 'PIN-skydd (valfritt)',
 			'profiles.pinExplain' => 'En fyrsiffrig PIN-kod krävs för att byta profil.',
 			'profiles.continueButton' => 'Fortsätt',
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
-			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -4020,9 +3811,6 @@ extension on TranslationsSv {
 			'errors.connectionFailed' => 'Det gick inte att ansluta till medieservern',
 			'errors.unableToLoad' => ({required Object context}) => 'Det gick inte att läsa in ${context}. Försök igen.',
 			'errors.noClientAvailable' => 'Ingen klient är tillgänglig',
-			'errors.pleaseEnterToken' => 'Ange en token',
-			'errors.invalidToken' => 'Ogiltig token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Det gick inte att verifiera token: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Det gick inte att byta till ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Det gick inte att ta bort ${displayName}',
 			'errors.failedToRate' => 'Det gick inte att uppdatera betyget',
@@ -4035,39 +3823,21 @@ extension on TranslationsSv {
 			'errors.reasonUnexpected' => 'ett oväntat fel uppstod',
 			'libraries.title' => 'Bibliotek',
 			'libraries.fallbackTitle' => 'Bibliotek',
-			'libraries.scanLibraryFiles' => 'Skanna biblioteksfiler',
-			'libraries.scanLibrary' => 'Skanna bibliotek',
-			'libraries.analyze' => 'Analysera',
-			'libraries.analyzeLibrary' => 'Analysera bibliotek',
 			'libraries.refreshMetadata' => 'Uppdatera metadata',
-			'libraries.emptyTrash' => 'Töm papperskorg',
-			'libraries.emptyingTrash' => ({required Object title}) => 'Tömmer papperskorgen för "${title}"...',
-			'libraries.trashEmptied' => ({required Object title}) => 'Papperskorgen har tömts för "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Det gick inte att tömma papperskorgen: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Analyserar "${title}"...',
-			'libraries.analysisStarted' => ({required Object title}) => 'Analysen har startat för "${title}"',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Det gick inte att analysera biblioteket: ${error}',
 			'libraries.noLibrariesFound' => 'Inga bibliotek hittades',
 			'libraries.allLibrariesHidden' => 'Alla bibliotek är dolda',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Dolda bibliotek (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Detta bibliotek är tomt',
 			'libraries.noItemsMatchFilters' => 'Inga objekt matchar de aktiva filtren',
 			'libraries.resetFilters' => 'Återställ filter',
 			'libraries.all' => 'Alla',
 			'libraries.clearAll' => 'Rensa alla',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => 'Är du säker på att du vill skanna "${title}"?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => 'Är du säker på att du vill analysera "${title}"?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => 'Är du säker på att du vill uppdatera metadata för "${title}"?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => 'Är du säker på att du vill tömma papperskorgen för "${title}"?',
 			'libraries.manageLibraries' => 'Hantera bibliotek',
 			'libraries.sort' => 'Sortera',
 			'libraries.sortBy' => 'Sortera efter',
 			'libraries.filters' => 'Filter',
 			'libraries.confirmActionMessage' => 'Är du säker på att du vill utföra denna åtgärd?',
-			'libraries.showLibrary' => 'Visa bibliotek',
-			'libraries.hideLibrary' => 'Dölj bibliotek',
 			'libraries.libraryOptions' => 'Biblioteksalternativ',
 			'libraries.content' => 'bibliotekets innehåll',
 			'libraries.selectLibrary' => 'Välj bibliotek',
@@ -4103,7 +3873,6 @@ extension on TranslationsSv {
 			'libraries.sortLabels.rating' => 'Betyg',
 			'libraries.sortLabels.communityRating' => 'Användarbetyg',
 			'libraries.sortLabels.criticRating' => 'Kritikerbetyg',
-			'libraries.sortLabels.userRating' => 'Användarbetyg',
 			'libraries.sortLabels.datePlayed' => 'Speldatum',
 			'libraries.sortLabels.playCount' => 'Antal spelningar',
 			'libraries.sortLabels.productionYear' => 'Produktionsår',
@@ -4111,11 +3880,11 @@ extension on TranslationsSv {
 			'libraries.sortLabels.officialRating' => 'Officiell klassificering',
 			'libraries.sortLabels.premiereDate' => 'Premiärdatum',
 			'libraries.sortLabels.startDate' => 'Startdatum',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Sändningstid',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Slumpmässigt',
-			'libraries.sortLabels.dateShared' => 'Delningsdatum',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Senaste avsnittets sändningsdatum',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum då senaste avsnittet lades till',
 			'libraries.sortLabels.dateDownloaded' => 'Nedladdningsdatum',
 			'libraries.sortLabels.size' => 'Storlek',
@@ -4125,9 +3894,6 @@ extension on TranslationsSv {
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
 			'about.appDescription' => 'En vacker Plex-, Jellyfin- och Emby-klient för Flutter',
 			'about.viewLicensesDescription' => 'Visa licenser för tredjepartsbibliotek',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Inga servrar hittades för ${username} (${email})',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Det gick inte att läsa in servrar: ${error}',
-			'serverSelection.noValidServers' => 'Inga användbara servrar hittades på det här kontot',
 			'hubDetail.title' => 'Titel',
 			'hubDetail.releaseYear' => 'Utgivningsår',
 			'hubDetail.dateAdded' => 'Tilläggsdatum',
@@ -4326,8 +4092,6 @@ extension on TranslationsSv {
 			'liveTv.noPrograms' => 'Ingen programinformation är tillgänglig',
 			'liveTv.liveStreamFailed' => 'Liveströmmen kunde inte startas',
 			'liveTv.unknownProgram' => 'Okänt program',
-			'liveTv.unknownHub' => 'Okänt',
-			'liveTv.unknownError' => 'Okänt fel',
 			'liveTv.channelNumber' => ({required Object number}) => 'Kanal ${number}',
 			'liveTv.unknownChannel' => 'Okänd kanal',
 			'liveTv.live' => 'LIVE',
@@ -4346,7 +4110,6 @@ extension on TranslationsSv {
 			'liveTv.daytime' => 'Dagtid',
 			'liveTv.evening' => 'Kväll',
 			'liveTv.lateNight' => 'Sen kväll',
-			'liveTv.whatsOn' => 'På TV nu',
 			'liveTv.watchChannel' => 'Titta på kanal',
 			'liveTv.favorites' => 'Favoriter',
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
@@ -4418,23 +4181,10 @@ extension on TranslationsSv {
 			'collections.deleteFailed' => 'Det gick inte att ta bort samlingen',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Det gick inte att ta bort samlingen: ${error}',
 			'collections.selectCollection' => 'Välj samling',
-			'collections.collectionName' => 'Samlingsnamn',
-			'collections.enterCollectionName' => 'Ange samlingsnamn',
-			'collections.addedToCollection' => 'Objektet har lagts till i samlingen',
-			'collections.errorAddingToCollection' => 'Det gick inte att lägga till objektet i samlingen',
-			'collections.created' => 'Samlingen har skapats',
-			'collections.removeFromCollection' => 'Ta bort från samlingen',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Ta bort "${title}" från den här samlingen?',
-			'collections.removedFromCollection' => 'Objektet har tagits bort från samlingen',
-			'collections.removeFromCollectionFailed' => 'Det gick inte att ta bort objektet från samlingen',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Fel när objektet skulle tas bort från samlingen: ${error}',
 			'collections.searchCollections' => 'Sök samlingar...',
 			'playlists.title' => 'Spellistor',
 			'playlists.playlist' => 'Spellista',
 			'playlists.noPlaylists' => 'Inga spellistor hittades',
-			'playlists.create' => 'Skapa spellista',
-			'playlists.playlistName' => 'Spellistans namn',
-			'playlists.enterPlaylistName' => 'Ange spellistans namn',
 			'playlists.delete' => 'Ta bort spellista',
 			'playlists.removeItem' => 'Ta bort från spellista',
 			'playlists.smartPlaylist' => 'Smart spellista',
@@ -4443,16 +4193,11 @@ extension on TranslationsSv {
 			'playlists.emptyPlaylist' => 'Denna spellista är tom',
 			'playlists.deleteConfirm' => 'Ta bort spellista?',
 			'playlists.deleteMessage' => ({required Object name}) => 'Är du säker på att du vill ta bort "${name}"?',
-			'playlists.created' => 'Spellistan har skapats',
 			'playlists.deleted' => 'Spellistan har tagits bort',
-			'playlists.itemAdded' => 'Objektet har lagts till i spellistan',
 			'playlists.itemRemoved' => 'Objektet har tagits bort från spellistan',
 			'playlists.selectPlaylist' => 'Välj spellista',
 			'playlists.searchPlaylists' => 'Sök i spellistor...',
-			'playlists.errorCreating' => 'Det gick inte att skapa spellistan',
 			'playlists.errorDeleting' => 'Det gick inte att ta bort spellistan',
-			'playlists.errorLoading' => 'Det gick inte att läsa in spellistor',
-			'playlists.errorAdding' => 'Det gick inte att lägga till objektet i spellistan',
 			'playlists.errorReordering' => 'Det gick inte att flytta objektet i spellistan',
 			'playlists.errorRemoving' => 'Det gick inte att ta bort objektet från spellistan',
 			'music.goToAlbum' => 'Gå till album',
@@ -4564,8 +4309,6 @@ extension on TranslationsSv {
 			'watchTogether.errors.sessionEnded' => 'Värden avslutade sessionen',
 			'watchTogether.errors.sessionUnavailable' => 'Det går inte att återuppta sessionen. Gå med i eller skapa ett rum för att fortsätta.',
 			'downloads.title' => 'Nedladdningar',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Hantera',
 			'downloads.tvShows' => 'TV-serier',
 			'downloads.movies' => 'Filmer',
@@ -4651,6 +4394,8 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android har satt Plezy i ett begränsat vänteläge. Ställ in batterianvändningen på "Obegränsad".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Aviseringar om nedladdningar är avstängda, så förlopp och kontroller kanske inte är tillgängliga.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Aviseringar är avstängda. På Android 13 eller senare krävs de för långa bakgrundsnedladdningar.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing är aktiverad, vilket blockerar bakgrundsnedladdningar via mobildata. Nedladdningar bör fortfarande fungera via Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Nedladdningar stoppades upprepade gånger när Plezy kördes i bakgrunden. Kontrollera Plezys inställningar för batteri- eller bakgrundsanvändning.',
 			'downloads.backgroundWarning.openSettings' => 'Öppna inställningar',
@@ -4852,7 +4597,6 @@ extension on TranslationsSv {
 			'metadataEdit.screenTitle' => 'Redigera metadata',
 			'metadataEdit.basicInfo' => 'Grundläggande information',
 			'metadataEdit.artwork' => 'Bildmaterial',
-			'metadataEdit.advancedSettings' => 'Avancerade inställningar',
 			'metadataEdit.title' => 'Titel',
 			'metadataEdit.sortTitle' => 'Sorteringstitel',
 			'metadataEdit.originalTitle' => 'Originaltitel',
@@ -4881,38 +4625,6 @@ extension on TranslationsSv {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Bildalternativ ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Bildalternativ ${index}, valt',
 			'metadataEdit.notSet' => 'Inte angiven',
-			'metadataEdit.libraryDefault' => 'Biblioteksstandard',
-			'metadataEdit.accountDefault' => 'Kontostandard',
-			'metadataEdit.seriesDefault' => 'Seriestandard',
-			'metadataEdit.episodeSorting' => 'Avsnittsortering',
-			'metadataEdit.oldestFirst' => 'Äldst först',
-			'metadataEdit.newestFirst' => 'Nyast först',
-			'metadataEdit.keep' => 'Behåll',
-			'metadataEdit.allEpisodes' => 'Alla avsnitt',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} senaste avsnitten',
-			'metadataEdit.latestEpisode' => 'Senaste avsnittet',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Avsnitt tillagda de senaste ${count} dagarna',
-			'metadataEdit.deleteAfterPlaying' => 'Ta bort avsnitt efter uppspelning',
-			'metadataEdit.never' => 'Aldrig',
-			'metadataEdit.afterADay' => 'Efter en dag',
-			'metadataEdit.afterAWeek' => 'Efter en vecka',
-			'metadataEdit.afterAMonth' => 'Efter en månad',
-			'metadataEdit.onNextRefresh' => 'Vid nästa uppdatering',
-			'metadataEdit.seasons' => 'Säsonger',
-			'metadataEdit.show' => 'Visa',
-			'metadataEdit.hide' => 'Dölj',
-			'metadataEdit.episodeOrdering' => 'Avsnittsordning',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (Sändning)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (Sändning)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Absolut)',
-			'metadataEdit.metadataLanguage' => 'Metadataspråk',
-			'metadataEdit.useOriginalTitle' => 'Använd originaltitel',
-			'metadataEdit.preferredAudioLanguage' => 'Föredraget ljudspråk',
-			'metadataEdit.preferredSubtitleLanguage' => 'Föredraget undertextspråk',
-			'metadataEdit.subtitleMode' => 'Läge för automatiskt undertextval',
-			'metadataEdit.manuallySelected' => 'Manuellt vald',
-			'metadataEdit.shownWithForeignAudio' => 'Visas med ljud på främmande språk',
-			'metadataEdit.alwaysEnabled' => 'Alltid aktiverad',
 			'metadataEdit.tags' => 'Taggar',
 			'metadataEdit.addTag' => 'Lägg till tagg',
 			'metadataEdit.genre' => 'Genre',
@@ -4920,24 +4632,8 @@ extension on TranslationsSv {
 			'metadataEdit.writer' => 'Manusförfattare',
 			'metadataEdit.producer' => 'Producent',
 			'metadataEdit.country' => 'Land',
-			'metadataEdit.collection' => 'Samling',
 			'metadataEdit.label' => 'Etikett',
 			'metadataEdit.quickTag' => 'Snabbtagg...',
-			'matchScreen.match' => 'Matcha...',
-			'matchScreen.fixMatch' => 'Rätta matchning...',
-			'matchScreen.unmatch' => 'Ta bort matchning',
-			'matchScreen.unmatchConfirm' => 'Rensa denna matchning? Plex behandlar den som omatchad tills den matchas igen.',
-			'matchScreen.unmatchSuccess' => 'Matchning borttagen',
-			'matchScreen.unmatchFailed' => 'Det gick inte att ta bort matchningen',
-			'matchScreen.matchApplied' => 'Matchning tillämpad',
-			'matchScreen.matchFailed' => 'Det gick inte att tillämpa matchningen',
-			'matchScreen.titleHint' => 'Titel',
-			'matchScreen.yearHint' => 'År',
-			'matchScreen.search' => 'Sök',
-			'matchScreen.noMatchesFound' => 'Inga matchningar hittades',
-			'serverTasks.title' => 'Serveruppgifter',
-			'serverTasks.failedToLoad' => 'Kunde inte ladda uppgifter',
-			'serverTasks.noTasks' => 'Inga pågående uppgifter',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Ansluten',
 			'trakt.connectedAs' => ({required Object username}) => 'Ansluten som @${username}',
@@ -5049,15 +4745,9 @@ extension on TranslationsSv {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Kunde inte nå servern: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Det gick inte att logga in: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect misslyckades: ${error}',
-			'addServer.addPlexTitle' => 'Logga in med Plex',
-			'addServer.pinExpired' => 'PIN-koden gick ut innan inloggning. Försök igen.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Kunde inte registrera kontot: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Ange din ${product}-server-URL',
 			'addServer.addConnectionTitle' => 'Lägg till anslutning',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Lägg till i ${name}',
-			'addServer.signInWithPlexCard' => 'Logga in med Plex',
-			'addServer.signInWithPlexCardSubtitle' => 'Auktorisera den här enheten. Delade servrar läggs till.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Auktorisera ett Plex-konto. Home-användare blir profiler.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Anslut till ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Ange din server-URL, användarnamn och lösenord.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Logga in på din ${product}-server. Knyts till ${name}.',
@@ -5078,8 +4768,6 @@ extension on TranslationsSv {
 			'addServer.noReachableServer' => ({required Object product}) => 'Ingen nåbar ${product}-server hittades',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'De här URL:erna pekar på olika servrar för ${product}',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Den här URL:en stämmer inte överens med ${product}-servern',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'Servern omdirigerade till en URL som inte stöds',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.',
 			'addServer.redirectInsecure' => 'Servern omdirigerade från HTTPS till en osäker URL',

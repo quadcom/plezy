@@ -64,7 +64,6 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsOneWidget);
-    expect(find.text(t.auth.signInWithPlex), findsNothing);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'PlezyFin')), findsOneWidget);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsNothing);
   });
@@ -74,7 +73,6 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsNothing);
-    expect(find.text(t.auth.signInWithPlex), findsNothing);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'PlezyFin')), findsOneWidget);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsNothing);
   });

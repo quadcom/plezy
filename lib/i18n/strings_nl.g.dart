@@ -65,7 +65,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$errors$nl errors = _Translations$errors$nl._(_root);
 	@override late final _Translations$libraries$nl libraries = _Translations$libraries$nl._(_root);
 	@override late final _Translations$about$nl about = _Translations$about$nl._(_root);
-	@override late final _Translations$serverSelection$nl serverSelection = _Translations$serverSelection$nl._(_root);
 	@override late final _Translations$hubDetail$nl hubDetail = _Translations$hubDetail$nl._(_root);
 	@override late final _Translations$logs$nl logs = _Translations$logs$nl._(_root);
 	@override late final _Translations$startup$nl startup = _Translations$startup$nl._(_root);
@@ -84,8 +83,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$nl performanceOverlay = _Translations$performanceOverlay$nl._(_root);
 	@override late final _Translations$externalPlayer$nl externalPlayer = _Translations$externalPlayer$nl._(_root);
 	@override late final _Translations$metadataEdit$nl metadataEdit = _Translations$metadataEdit$nl._(_root);
-	@override late final _Translations$matchScreen$nl matchScreen = _Translations$matchScreen$nl._(_root);
-	@override late final _Translations$serverTasks$nl serverTasks = _Translations$serverTasks$nl._(_root);
 	@override late final _Translations$trakt$nl trakt = _Translations$trakt$nl._(_root);
 	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
@@ -109,14 +106,6 @@ class _Translations$auth$nl extends Translations$auth$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get signInWithPlex => 'Inloggen met Plex';
-	@override String get showQRCode => 'Toon QR-code';
-	@override String get authenticate => 'Authenticeren';
-	@override String get authenticationTimeout => 'Authenticatie verlopen. Probeer opnieuw.';
-	@override String get scanQRToSignIn => 'Scan deze QR-code om in te loggen';
-	@override String get waitingForAuth => 'Wachten op authenticatie...\nMeld je aan via je browser.';
-	@override String get useBrowser => 'Gebruik browser';
-	@override String get or => 'of';
 	@override String connectToMediaBrowser({required Object product}) => 'Verbinding maken met ${product}';
 	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Quick Connect gebruiken';
@@ -125,7 +114,6 @@ class _Translations$auth$nl extends Translations$auth$en {
 	@override String get quickConnectCancel => 'Annuleren';
 	@override String get quickConnectExpired => 'Quick Connect is verlopen. Probeer opnieuw.';
 	@override String get localDataRecoveryRequired => 'Plezy kon lokale aanmeldings- en openstaande afspeelgegevens niet veilig herstellen. Meld je opnieuw aan.';
-	@override String get pinCheckRejected => 'De controle van de Plex-pincode is geweigerd';
 }
 
 // Path: common
@@ -152,7 +140,6 @@ class _Translations$common$nl extends Translations$common$en {
 	@override String get delete => 'Verwijderen';
 	@override String get edit => 'Bewerken';
 	@override String get shuffle => 'Willekeurig';
-	@override String get addTo => 'Toevoegen aan...';
 	@override String get createNew => 'Nieuw aanmaken';
 	@override String get connect => 'Verbinden';
 	@override String get disconnect => 'Verbinding verbreken';
@@ -268,10 +255,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get episodeAction => 'Afleveringsactie';
 	@override String get episodePlay => 'Afspelen';
 	@override String get episodeDetails => 'Details openen';
-	@override String get useGlobalHubs => 'Startlayout gebruiken';
-	@override String get useGlobalHubsDescription => 'Toon gecombineerde hubs op het startscherm. Gebruik anders bibliotheekaanbevelingen.';
-	@override String get showServerNameOnHubs => 'Servernaam tonen bij hubs';
-	@override String get showServerNameOnHubsDescription => 'Toon servernamen altijd in hubtitels.';
 	@override String get groupLibrariesByServer => 'Bibliotheken groeperen per server';
 	@override String get groupLibrariesByServerDescription => 'Groepeer zijbalkbibliotheken onder elke mediaserver.';
 	@override String get alwaysKeepSidebarOpen => 'Zijbalk altijd open houden';
@@ -309,8 +292,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standaardkwaliteit';
 	@override String get cellularQualityTitle => 'Standaardkwaliteit bij mobiele data';
 	@override String get cellularQualitySameAsDefault => 'Zelfde als standaardkwaliteit';
-	@override String get directPlayCoveredQuality => 'Kleinere video\'s op originele kwaliteit afspelen';
-	@override String get directPlayCoveredQualityDescription => 'Speel video\'s die al binnen de kwaliteitslimiet vallen direct af in plaats van ze te transcoderen';
 	@override String get musicQualityTitle => 'Muziekkwaliteit';
 	@override String get subtitleStyling => 'Ondertitelopmaak';
 	@override String get subtitleStylingDescription => 'Pas de weergave van ondertitels aan';
@@ -537,10 +518,8 @@ class _Translations$search$nl extends Translations$search$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Zoek films, series, muziek...';
 	@override String get tryDifferentTerm => 'Probeer een andere zoekterm';
 	@override String get searchYourMedia => 'Zoek in je media';
-	@override String get enterTitleActorOrKeyword => 'Voer een titel, acteur of trefwoord in';
 }
 
 // Path: hotkeys
@@ -945,13 +924,9 @@ class _Translations$messages$nl extends Translations$messages$en {
 	@override String get noDescriptionAvailable => 'Geen beschrijving beschikbaar';
 	@override String get noProfilesAvailable => 'Geen profielen beschikbaar';
 	@override String get contactAdminForProfiles => 'Neem contact op met je serverbeheerder om profielen toe te voegen';
-	@override String get unableToDetermineLibrarySection => 'Kan bibliotheeksectie voor dit item niet bepalen';
 	@override String get logsCleared => 'Logbestanden gewist';
 	@override String get logsCopied => 'Logbestanden naar het klembord gekopieerd';
 	@override String get noLogsAvailable => 'Geen logbestanden beschikbaar';
-	@override String libraryScanning({required Object title}) => '"${title}" scannen...';
-	@override String libraryScanStarted({required Object title}) => 'Bibliotheekscan gestart voor "${title}"';
-	@override String libraryScanFailed({required Object error}) => 'Bibliotheek scannen mislukt: ${error}';
 	@override String metadataRefreshing({required Object title}) => 'Metadata voor "${title}" vernieuwen...';
 	@override String metadataRefreshStarted({required Object title}) => 'Vernieuwen van metadata gestart voor "${title}"';
 	@override String metadataRefreshFailed({required Object error}) => 'Metadata vernieuwen mislukt: ${error}';
@@ -980,8 +955,6 @@ class _Translations$messages$nl extends Translations$messages$en {
 	@override String get noVideoUrl => 'Geen video-URL beschikbaar';
 	@override String get playbackNoMediaSources => 'De server heeft geen afspeelbare mediabronnen geretourneerd';
 	@override String get playbackDataNotPrepared => 'Het afspelen is gestart voordat de gegevens gereed waren';
-	@override String get streamSelectionUnavailable => 'Streamselectie is niet beschikbaar voor deze bron';
-	@override String get streamSelectionFailed => 'Kon de geselecteerde streams niet toepassen';
 	@override String get trackSelectionNotRemembered => 'Deze trackkeuze geldt alleen voor het huidige afspelen.';
 	@override String get serverUnavailableForProfile => 'Er is geen server beschikbaar voor het actieve profiel';
 }
@@ -1071,11 +1044,6 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String get active => 'Actief';
 	@override String get manage => 'Beheren';
 	@override String get delete => 'Verwijderen';
-	@override String get signOut => 'Afmelden';
-	@override String get signOutPlexTitle => 'Afmelden bij Plex?';
-	@override String signOutPlexMessage({required Object displayName}) => '${displayName} en alle Plex Home-gebruikers verwijderen? Je kunt altijd opnieuw inloggen.';
-	@override String get signedOutPlex => 'Afgemeld bij Plex.';
-	@override String get signOutFailed => 'Afmelden mislukt.';
 	@override String get sectionTitle => 'Profielen';
 	@override String get summarySingle => 'Voeg profielen toe om beheerde gebruikers en lokale identiteiten te combineren';
 	@override String summaryMultipleWithActive({required Object count, required Object activeName}) => '${count} profielen · actief: ${activeName}';
@@ -1086,8 +1054,6 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String deleteProfileMessage({required Object displayName}) => 'Verwijder ${displayName} en de verbindingen. Servers blijven beschikbaar.';
 	@override String get profileNameLabel => 'Profielnaam';
 	@override String get pinProtectionLabel => 'Pincodebeveiliging';
-	@override String get pinManagedByPlex => 'De pincode wordt beheerd door Plex. Pas deze aan op plex.tv.';
-	@override String get noPinSetEditOnPlex => 'Geen pincode ingesteld. Bewerk de Plex Home-gebruiker op plex.tv om er een te vereisen.';
 	@override String get setPin => 'Pincode instellen';
 	@override String get setPinTitle => 'Pincode instellen';
 	@override String get confirmPinTitle => 'Pincode bevestigen';
@@ -1099,11 +1065,7 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String get deleteProfileButton => 'Profiel verwijderen';
 	@override String get noConnectionsHint => 'Geen verbindingen — voeg er één toe om dit profiel te gebruiken.';
 	@override String get noConnections => 'Geen verbindingen';
-	@override String get plexHomeAccount => 'Plex Home-account';
-	@override String plexAccountChip({required Object account}) => 'Plex-account: ${account}';
-	@override String plexAccountUserChip({required Object user, required Object account}) => '${user} via ${account}';
 	@override String get connectionDefault => 'Standaard';
-	@override String connectionAs({required Object displayName}) => 'als ${displayName}';
 	@override String get makeDefault => 'Als standaard instellen';
 	@override String get removeConnection => 'Verwijderen';
 	@override String get profileRenamed => 'Profiel hernoemd.';
@@ -1117,16 +1079,12 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String get borrowFailed => 'Kan verbinding niet lenen.';
 	@override String get incorrectPin => 'Onjuiste pincode.';
 	@override String get incorrectPinTryAgain => 'Onjuiste pincode. Probeer het opnieuw.';
-	@override String get sourceProfileMissingParentAccount => 'Het bovenliggende account van het bronprofiel ontbreekt.';
-	@override String get failedToLoadHomeUsers => 'Je Plex Home-gebruikers konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
-	@override String get failedToVerifyPin => 'De pincode kon niet worden geverifieerd.';
 	@override String get newProfile => 'Nieuw profiel';
 	@override String get profileNameHint => 'bijv. Gasten, Kinderen, Woonkamer';
 	@override String get pinProtectionOptional => 'Pincodebeveiliging (optioneel)';
 	@override String get pinExplain => 'Een viercijferige pincode is vereist om van profiel te wisselen.';
 	@override String get continueButton => 'Doorgaan';
 	@override String get pinsDontMatch => 'De pincodes komen niet overeen';
-	@override String get tokenIdentityMismatch => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen';
 }
 
 // Path: connections
@@ -1240,9 +1198,6 @@ class _Translations$errors$nl extends Translations$errors$en {
 	@override String get connectionFailed => 'Kan geen verbinding maken met mediaserver';
 	@override String unableToLoad({required Object context}) => 'Kan ${context} niet laden. Probeer het opnieuw.';
 	@override String get noClientAvailable => 'Geen client beschikbaar';
-	@override String get pleaseEnterToken => 'Voer een token in';
-	@override String get invalidToken => 'Ongeldig token';
-	@override String failedToVerifyToken({required Object error}) => 'Kon token niet verifiëren: ${error}';
 	@override String failedToSwitchProfile({required Object displayName}) => 'Kon niet wisselen naar ${displayName}';
 	@override String failedToDeleteProfile({required Object displayName}) => 'Kon ${displayName} niet verwijderen';
 	@override String get failedToRate => 'Beoordeling kon niet worden bijgewerkt';
@@ -1264,18 +1219,7 @@ class _Translations$libraries$nl extends Translations$libraries$en {
 	// Translations
 	@override String get title => 'Bibliotheken';
 	@override String get fallbackTitle => 'Bibliotheek';
-	@override String get scanLibraryFiles => 'Bibliotheekbestanden scannen';
-	@override String get scanLibrary => 'Bibliotheek scannen';
-	@override String get analyze => 'Analyseren';
-	@override String get analyzeLibrary => 'Bibliotheek analyseren';
 	@override String get refreshMetadata => 'Metadata vernieuwen';
-	@override String get emptyTrash => 'Prullenbak legen';
-	@override String emptyingTrash({required Object title}) => 'Prullenbak legen voor "${title}"...';
-	@override String trashEmptied({required Object title}) => 'Prullenbak geleegd voor "${title}"';
-	@override String failedToEmptyTrash({required Object error}) => 'Kon prullenbak niet legen: ${error}';
-	@override String analyzing({required Object title}) => 'Analyseren "${title}"...';
-	@override String analysisStarted({required Object title}) => 'Analyse gestart voor "${title}"';
-	@override String failedToAnalyze({required Object error}) => 'Kon bibliotheek niet analyseren: ${error}';
 	@override String get noLibrariesFound => 'Geen bibliotheken gevonden';
 	@override String get allLibrariesHidden => 'Alle bibliotheken zijn verborgen';
 	@override String hiddenLibrariesCount({required Object count}) => 'Verborgen bibliotheken (${count})';
@@ -1284,17 +1228,12 @@ class _Translations$libraries$nl extends Translations$libraries$en {
 	@override String get resetFilters => 'Filters opnieuw instellen';
 	@override String get all => 'Alles';
 	@override String get clearAll => 'Alles wissen';
-	@override String scanLibraryConfirm({required Object title}) => 'Weet je zeker dat je "${title}" wilt scannen?';
-	@override String analyzeLibraryConfirm({required Object title}) => 'Weet je zeker dat je "${title}" wilt analyseren?';
 	@override String refreshMetadataConfirm({required Object title}) => 'Weet je zeker dat je metadata wilt vernieuwen voor "${title}"?';
-	@override String emptyTrashConfirm({required Object title}) => 'Weet je zeker dat je de prullenbak wilt legen voor "${title}"?';
 	@override String get manageLibraries => 'Bibliotheken beheren';
 	@override String get sort => 'Sorteren';
 	@override String get sortBy => 'Sorteer op';
 	@override String get filters => 'Filters';
 	@override String get confirmActionMessage => 'Weet je zeker dat je deze actie wilt uitvoeren?';
-	@override String get showLibrary => 'Bibliotheek tonen';
-	@override String get hideLibrary => 'Bibliotheek verbergen';
 	@override String get libraryOptions => 'Bibliotheekopties';
 	@override String get content => 'bibliotheekinhoud';
 	@override String get selectLibrary => 'Bibliotheek kiezen';
@@ -1321,18 +1260,6 @@ class _Translations$about$nl extends Translations$about$en {
 	@override String versionLabel({required Object version}) => 'Versie ${version}';
 	@override String get appDescription => 'Een mooie Plex-, Jellyfin- en Emby-client voor Flutter';
 	@override String get viewLicensesDescription => 'Licenties van bibliotheken van derden bekijken';
-}
-
-// Path: serverSelection
-class _Translations$serverSelection$nl extends Translations$serverSelection$en {
-	_Translations$serverSelection$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String noServersFoundForAccount({required Object username, required Object email}) => 'Geen servers gevonden voor ${username} (${email})';
-	@override String failedToLoadServers({required Object error}) => 'Kon servers niet laden: ${error}';
-	@override String get noValidServers => 'Er zijn geen bruikbare servers gevonden voor dit account';
 }
 
 // Path: hubDetail
@@ -1494,8 +1421,6 @@ class _Translations$liveTv$nl extends Translations$liveTv$en {
 	@override String get noPrograms => 'Geen programmagegevens beschikbaar';
 	@override String get liveStreamFailed => 'Livestream mislukt';
 	@override String get unknownProgram => 'Onbekend programma';
-	@override String get unknownHub => 'Onbekend';
-	@override String get unknownError => 'Onbekende fout';
 	@override String channelNumber({required Object number}) => 'Kanaal ${number}';
 	@override String get unknownChannel => 'Onbekend kanaal';
 	@override String get live => 'LIVE';
@@ -1514,7 +1439,6 @@ class _Translations$liveTv$nl extends Translations$liveTv$en {
 	@override String get daytime => 'Overdag';
 	@override String get evening => 'Avond';
 	@override String get lateNight => 'Late avond';
-	@override String get whatsOn => 'Nu op tv';
 	@override String get watchChannel => 'Kanaal bekijken';
 	@override String get favorites => 'Favorieten';
 	@override String get reorderFavorites => 'Favorieten herordenen';
@@ -1588,16 +1512,6 @@ class _Translations$collections$nl extends Translations$collections$en {
 	@override String get deleteFailed => 'Collectie verwijderen mislukt';
 	@override String deleteFailedWithError({required Object error}) => 'Collectie verwijderen mislukt: ${error}';
 	@override String get selectCollection => 'Collectie selecteren';
-	@override String get collectionName => 'Collectienaam';
-	@override String get enterCollectionName => 'Voer een collectienaam in';
-	@override String get addedToCollection => 'Toegevoegd aan collectie';
-	@override String get errorAddingToCollection => 'Fout bij toevoegen aan collectie';
-	@override String get created => 'Collectie gemaakt';
-	@override String get removeFromCollection => 'Verwijderen uit collectie';
-	@override String removeFromCollectionConfirm({required Object title}) => '"${title}" uit deze collectie verwijderen?';
-	@override String get removedFromCollection => 'Uit collectie verwijderd';
-	@override String get removeFromCollectionFailed => 'Verwijderen uit collectie mislukt';
-	@override String removeFromCollectionError({required Object error}) => 'Fout bij verwijderen uit collectie: ${error}';
 	@override String get searchCollections => 'Collecties zoeken...';
 }
 
@@ -1611,9 +1525,6 @@ class _Translations$playlists$nl extends Translations$playlists$en {
 	@override String get title => 'Afspeellijsten';
 	@override String get playlist => 'Afspeellijst';
 	@override String get noPlaylists => 'Geen afspeellijsten gevonden';
-	@override String get create => 'Afspeellijst maken';
-	@override String get playlistName => 'Naam van de afspeellijst';
-	@override String get enterPlaylistName => 'Voer een naam voor de afspeellijst in';
 	@override String get delete => 'Afspeellijst verwijderen';
 	@override String get removeItem => 'Verwijderen uit afspeellijst';
 	@override String get smartPlaylist => 'Slimme afspeellijst';
@@ -1622,16 +1533,11 @@ class _Translations$playlists$nl extends Translations$playlists$en {
 	@override String get emptyPlaylist => 'Deze afspeellijst is leeg';
 	@override String get deleteConfirm => 'Afspeellijst verwijderen?';
 	@override String deleteMessage({required Object name}) => 'Weet je zeker dat je "${name}" wilt verwijderen?';
-	@override String get created => 'Afspeellijst gemaakt';
 	@override String get deleted => 'Afspeellijst verwijderd';
-	@override String get itemAdded => 'Toegevoegd aan afspeellijst';
 	@override String get itemRemoved => 'Verwijderd uit afspeellijst';
 	@override String get selectPlaylist => 'Afspeellijst selecteren';
 	@override String get searchPlaylists => 'Afspeellijsten zoeken...';
-	@override String get errorCreating => 'Afspeellijst maken mislukt';
 	@override String get errorDeleting => 'Afspeellijst verwijderen mislukt';
-	@override String get errorLoading => 'Afspeellijsten laden mislukt';
-	@override String get errorAdding => 'Toevoegen aan afspeellijst mislukt';
 	@override String get errorReordering => 'Afspeellijstitem herschikken mislukt';
 	@override String get errorRemoving => 'Verwijderen uit afspeellijst mislukt';
 }
@@ -2024,7 +1930,6 @@ class _Translations$metadataEdit$nl extends Translations$metadataEdit$en {
 	@override String get screenTitle => 'Metadata bewerken';
 	@override String get basicInfo => 'Basisinformatie';
 	@override String get artwork => 'Illustraties';
-	@override String get advancedSettings => 'Geavanceerde instellingen';
 	@override String get title => 'Titel';
 	@override String get sortTitle => 'Sorteertitel';
 	@override String get originalTitle => 'Oorspronkelijke titel';
@@ -2053,38 +1958,6 @@ class _Translations$metadataEdit$nl extends Translations$metadataEdit$en {
 	@override String artworkOption({required Object index}) => 'Illustratie ${index}';
 	@override String selectedArtworkOption({required Object index}) => 'Illustratie ${index}, geselecteerd';
 	@override String get notSet => 'Niet ingesteld';
-	@override String get libraryDefault => 'Standaard van de bibliotheek';
-	@override String get accountDefault => 'Standaard van het account';
-	@override String get seriesDefault => 'Standaard van de serie';
-	@override String get episodeSorting => 'Afleveringen sorteren';
-	@override String get oldestFirst => 'Oudste eerst';
-	@override String get newestFirst => 'Nieuwste eerst';
-	@override String get keep => 'Bewaren';
-	@override String get allEpisodes => 'Alle afleveringen';
-	@override String latestEpisodes({required Object count}) => '${count} nieuwste afleveringen';
-	@override String get latestEpisode => 'Nieuwste aflevering';
-	@override String episodesAddedPastDays({required Object count}) => 'Afleveringen toegevoegd in de afgelopen ${count} dagen';
-	@override String get deleteAfterPlaying => 'Afleveringen verwijderen na afspelen';
-	@override String get never => 'Nooit';
-	@override String get afterADay => 'Na een dag';
-	@override String get afterAWeek => 'Na een week';
-	@override String get afterAMonth => 'Na een maand';
-	@override String get onNextRefresh => 'Bij volgende verversing';
-	@override String get seasons => 'Seizoenen';
-	@override String get show => 'Tonen';
-	@override String get hide => 'Verbergen';
-	@override String get episodeOrdering => 'Afleveringsvolgorde';
-	@override String get tmdbAiring => 'The Movie Database (Uitgezonden)';
-	@override String get tvdbAiring => 'TheTVDB (Uitgezonden)';
-	@override String get tvdbAbsolute => 'TheTVDB (Absoluut)';
-	@override String get metadataLanguage => 'Metadatataal';
-	@override String get useOriginalTitle => 'Oorspronkelijke titel gebruiken';
-	@override String get preferredAudioLanguage => 'Voorkeurstaal voor audio';
-	@override String get preferredSubtitleLanguage => 'Voorkeurstaal voor ondertitels';
-	@override String get subtitleMode => 'Automatische ondertitelselectie';
-	@override String get manuallySelected => 'Handmatig geselecteerd';
-	@override String get shownWithForeignAudio => 'Weergeven bij anderstalig geluid';
-	@override String get alwaysEnabled => 'Altijd ingeschakeld';
 	@override String get tags => 'Tags';
 	@override String get addTag => 'Tag toevoegen';
 	@override String get genre => 'Genre';
@@ -2092,42 +1965,8 @@ class _Translations$metadataEdit$nl extends Translations$metadataEdit$en {
 	@override String get writer => 'Schrijver';
 	@override String get producer => 'Producent';
 	@override String get country => 'Land';
-	@override String get collection => 'Collectie';
 	@override String get label => 'Label';
 	@override String get quickTag => 'Snel taggen...';
-}
-
-// Path: matchScreen
-class _Translations$matchScreen$nl extends Translations$matchScreen$en {
-	_Translations$matchScreen$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get match => 'Koppelen...';
-	@override String get fixMatch => 'Koppeling herstellen...';
-	@override String get unmatch => 'Ontkoppelen';
-	@override String get unmatchConfirm => 'Deze koppeling wissen? Plex behandelt het item als niet-gekoppeld totdat het opnieuw wordt gekoppeld.';
-	@override String get unmatchSuccess => 'Item ontkoppeld';
-	@override String get unmatchFailed => 'Kon item niet ontkoppelen';
-	@override String get matchApplied => 'Koppeling toegepast';
-	@override String get matchFailed => 'Koppeling kon niet worden toegepast';
-	@override String get titleHint => 'Titel';
-	@override String get yearHint => 'Jaar';
-	@override String get search => 'Zoeken';
-	@override String get noMatchesFound => 'Geen overeenkomsten gevonden';
-}
-
-// Path: serverTasks
-class _Translations$serverTasks$nl extends Translations$serverTasks$en {
-	_Translations$serverTasks$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Servertaken';
-	@override String get failedToLoad => 'Taken konden niet worden geladen';
-	@override String get noTasks => 'Geen actieve taken';
 }
 
 // Path: trakt
@@ -2252,15 +2091,9 @@ class _Translations$addServer$nl extends Translations$addServer$en {
 	@override String couldNotReachServer({required Object error}) => 'Kon de server niet bereiken: ${error}';
 	@override String signInFailed({required Object error}) => 'Inloggen mislukt: ${error}';
 	@override String quickConnectFailed({required Object error}) => 'Quick Connect mislukt: ${error}';
-	@override String get addPlexTitle => 'Inloggen met Plex';
-	@override String get pinExpired => 'De pincode verliep voordat je kon inloggen. Probeer het opnieuw.';
-	@override String failedToRegisterAccount({required Object error}) => 'Account registreren mislukt: ${error}';
 	@override String enterMediaBrowserUrlError({required Object product}) => 'Voer de URL van je ${product}-server in';
 	@override String get addConnectionTitle => 'Verbinding toevoegen';
 	@override String addConnectionTitleScoped({required Object name}) => 'Toevoegen aan ${name}';
-	@override String get signInWithPlexCard => 'Inloggen met Plex';
-	@override String get signInWithPlexCardSubtitle => 'Autoriseer dit apparaat. Gedeelde servers worden toegevoegd.';
-	@override String get signInWithPlexCardSubtitleScoped => 'Autoriseer een Plex-account. Home-gebruikers worden profielen.';
 	@override String connectToMediaBrowserCard({required Object product}) => 'Verbinding maken met ${product}';
 	@override String get connectToMediaBrowserCardSubtitle => 'Voer je server-URL, gebruikersnaam en wachtwoord in.';
 	@override String connectToMediaBrowserCardSubtitleScoped({required Object product, required Object name}) => 'Meld je aan bij je ${product}-server. Wordt gekoppeld aan ${name}.';
@@ -2523,7 +2356,6 @@ class _Translations$libraries$sortLabels$nl extends Translations$libraries$sortL
 	@override String get rating => 'Beoordeling';
 	@override String get communityRating => 'Beoordeling door community';
 	@override String get criticRating => 'Beoordeling door critici';
-	@override String get userRating => 'Gebruikersbeoordeling';
 	@override String get datePlayed => 'Afspeeldatum';
 	@override String get playCount => 'Aantal afspelingen';
 	@override String get productionYear => 'Productiejaar';
@@ -2534,8 +2366,6 @@ class _Translations$libraries$sortLabels$nl extends Translations$libraries$sortL
 	@override String get airTime => 'Uitzendtijd';
 	@override String get studio => 'Studio';
 	@override String get random => 'Willekeurig';
-	@override String get dateShared => 'Gedeeld op';
-	@override String get latestEpisodeAirDate => 'Laatste afleveringsuitzending';
 	@override String get lastEpisodeDateAdded => 'Datum laatst toegevoegde aflevering';
 	@override String get dateDownloaded => 'Gedownload op';
 	@override String get size => 'Grootte';
@@ -3025,14 +2855,6 @@ extension on TranslationsNl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
-			'auth.signInWithPlex' => 'Inloggen met Plex',
-			'auth.showQRCode' => 'Toon QR-code',
-			'auth.authenticate' => 'Authenticeren',
-			'auth.authenticationTimeout' => 'Authenticatie verlopen. Probeer opnieuw.',
-			'auth.scanQRToSignIn' => 'Scan deze QR-code om in te loggen',
-			'auth.waitingForAuth' => 'Wachten op authenticatie...\nMeld je aan via je browser.',
-			'auth.useBrowser' => 'Gebruik browser',
-			'auth.or' => 'of',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Verbinding maken met ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect gebruiken',
@@ -3041,7 +2863,6 @@ extension on TranslationsNl {
 			'auth.quickConnectCancel' => 'Annuleren',
 			'auth.quickConnectExpired' => 'Quick Connect is verlopen. Probeer opnieuw.',
 			'auth.localDataRecoveryRequired' => 'Plezy kon lokale aanmeldings- en openstaande afspeelgegevens niet veilig herstellen. Meld je opnieuw aan.',
-			'auth.pinCheckRejected' => 'De controle van de Plex-pincode is geweigerd',
 			'common.cancel' => 'Annuleren',
 			'common.save' => 'Opslaan',
 			'common.close' => 'Sluiten',
@@ -3059,7 +2880,6 @@ extension on TranslationsNl {
 			'common.delete' => 'Verwijderen',
 			'common.edit' => 'Bewerken',
 			'common.shuffle' => 'Willekeurig',
-			'common.addTo' => 'Toevoegen aan...',
 			'common.createNew' => 'Nieuw aanmaken',
 			'common.connect' => 'Verbinden',
 			'common.disconnect' => 'Verbinding verbreken',
@@ -3169,10 +2989,6 @@ extension on TranslationsNl {
 			'settings.episodeAction' => 'Afleveringsactie',
 			'settings.episodePlay' => 'Afspelen',
 			'settings.episodeDetails' => 'Details openen',
-			'settings.useGlobalHubs' => 'Startlayout gebruiken',
-			'settings.useGlobalHubsDescription' => 'Toon gecombineerde hubs op het startscherm. Gebruik anders bibliotheekaanbevelingen.',
-			'settings.showServerNameOnHubs' => 'Servernaam tonen bij hubs',
-			'settings.showServerNameOnHubsDescription' => 'Toon servernamen altijd in hubtitels.',
 			'settings.groupLibrariesByServer' => 'Bibliotheken groeperen per server',
 			'settings.groupLibrariesByServerDescription' => 'Groepeer zijbalkbibliotheken onder elke mediaserver.',
 			'settings.alwaysKeepSidebarOpen' => 'Zijbalk altijd open houden',
@@ -3210,8 +3026,6 @@ extension on TranslationsNl {
 			'settings.defaultQualityTitle' => 'Standaardkwaliteit',
 			'settings.cellularQualityTitle' => 'Standaardkwaliteit bij mobiele data',
 			'settings.cellularQualitySameAsDefault' => 'Zelfde als standaardkwaliteit',
-			'settings.directPlayCoveredQuality' => 'Kleinere video\'s op originele kwaliteit afspelen',
-			'settings.directPlayCoveredQualityDescription' => 'Speel video\'s die al binnen de kwaliteitslimiet vallen direct af in plaats van ze te transcoderen',
 			'settings.musicQualityTitle' => 'Muziekkwaliteit',
 			'settings.subtitleStyling' => 'Ondertitelopmaak',
 			'settings.subtitleStylingDescription' => 'Pas de weergave van ondertitels aan',
@@ -3429,10 +3243,8 @@ extension on TranslationsNl {
 			'settings.playerScopeLibrary' => 'Per bibliotheek',
 			'settings.playerScopeTitle' => 'Per serie of film',
 			'settings.exportDialogTitle' => 'Plezy-instellingen exporteren',
-			'search.hint' => 'Zoek films, series, muziek...',
 			'search.tryDifferentTerm' => 'Probeer een andere zoekterm',
 			'search.searchYourMedia' => 'Zoek in je media',
-			'search.enterTitleActorOrKeyword' => 'Voer een titel, acteur of trefwoord in',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Stel sneltoets in voor ${actionName}',
 			'hotkeys.clearShortcut' => 'Wis sneltoets',
 			'hotkeys.noShortcutSet' => 'Geen sneltoets ingesteld',
@@ -3536,8 +3348,6 @@ extension on TranslationsNl {
 			'fileInfo.externalDelivery' => 'Kan afzonderlijk worden geleverd',
 			'fileInfo.sidecarPath' => 'Sidecar-pad',
 			'fileInfo.sourceStream' => 'Gekopieerd van',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.temporary' => 'Tijdelijk',
 			'fileInfo.timeBase' => 'Tijdbasis',
 			'fileInfo.overallBitrate' => 'Totale bitrate',
@@ -3556,6 +3366,8 @@ extension on TranslationsNl {
 			'fileInfo.optimizedForStreaming' => 'Geoptimaliseerd voor streaming',
 			'fileInfo.has64bitOffsets' => '64-bits offsets',
 			'fileInfo.protocol' => 'Protocol',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.mediaType' => 'Mediatype',
 			'fileInfo.sourceKind' => 'Soort bron',
 			'fileInfo.optimizedVersion' => 'Geoptimaliseerde versie',
@@ -3777,13 +3589,9 @@ extension on TranslationsNl {
 			'messages.noDescriptionAvailable' => 'Geen beschrijving beschikbaar',
 			'messages.noProfilesAvailable' => 'Geen profielen beschikbaar',
 			'messages.contactAdminForProfiles' => 'Neem contact op met je serverbeheerder om profielen toe te voegen',
-			'messages.unableToDetermineLibrarySection' => 'Kan bibliotheeksectie voor dit item niet bepalen',
 			'messages.logsCleared' => 'Logbestanden gewist',
 			'messages.logsCopied' => 'Logbestanden naar het klembord gekopieerd',
 			'messages.noLogsAvailable' => 'Geen logbestanden beschikbaar',
-			'messages.libraryScanning' => ({required Object title}) => '"${title}" scannen...',
-			'messages.libraryScanStarted' => ({required Object title}) => 'Bibliotheekscan gestart voor "${title}"',
-			'messages.libraryScanFailed' => ({required Object error}) => 'Bibliotheek scannen mislukt: ${error}',
 			'messages.metadataRefreshing' => ({required Object title}) => 'Metadata voor "${title}" vernieuwen...',
 			'messages.metadataRefreshStarted' => ({required Object title}) => 'Vernieuwen van metadata gestart voor "${title}"',
 			'messages.metadataRefreshFailed' => ({required Object error}) => 'Metadata vernieuwen mislukt: ${error}',
@@ -3812,8 +3620,6 @@ extension on TranslationsNl {
 			'messages.noVideoUrl' => 'Geen video-URL beschikbaar',
 			'messages.playbackNoMediaSources' => 'De server heeft geen afspeelbare mediabronnen geretourneerd',
 			'messages.playbackDataNotPrepared' => 'Het afspelen is gestart voordat de gegevens gereed waren',
-			'messages.streamSelectionUnavailable' => 'Streamselectie is niet beschikbaar voor deze bron',
-			'messages.streamSelectionFailed' => 'Kon de geselecteerde streams niet toepassen',
 			'messages.trackSelectionNotRemembered' => 'Deze trackkeuze geldt alleen voor het huidige afspelen.',
 			'messages.serverUnavailableForProfile' => 'Er is geen server beschikbaar voor het actieve profiel',
 			'subtitlingStyling.text' => 'Tekst',
@@ -3867,11 +3673,6 @@ extension on TranslationsNl {
 			'profiles.active' => 'Actief',
 			'profiles.manage' => 'Beheren',
 			'profiles.delete' => 'Verwijderen',
-			'profiles.signOut' => 'Afmelden',
-			'profiles.signOutPlexTitle' => 'Afmelden bij Plex?',
-			'profiles.signOutPlexMessage' => ({required Object displayName}) => '${displayName} en alle Plex Home-gebruikers verwijderen? Je kunt altijd opnieuw inloggen.',
-			'profiles.signedOutPlex' => 'Afgemeld bij Plex.',
-			'profiles.signOutFailed' => 'Afmelden mislukt.',
 			'profiles.sectionTitle' => 'Profielen',
 			'profiles.summarySingle' => 'Voeg profielen toe om beheerde gebruikers en lokale identiteiten te combineren',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profielen · actief: ${activeName}',
@@ -3882,8 +3683,6 @@ extension on TranslationsNl {
 			'profiles.deleteProfileMessage' => ({required Object displayName}) => 'Verwijder ${displayName} en de verbindingen. Servers blijven beschikbaar.',
 			'profiles.profileNameLabel' => 'Profielnaam',
 			'profiles.pinProtectionLabel' => 'Pincodebeveiliging',
-			'profiles.pinManagedByPlex' => 'De pincode wordt beheerd door Plex. Pas deze aan op plex.tv.',
-			'profiles.noPinSetEditOnPlex' => 'Geen pincode ingesteld. Bewerk de Plex Home-gebruiker op plex.tv om er een te vereisen.',
 			'profiles.setPin' => 'Pincode instellen',
 			'profiles.setPinTitle' => 'Pincode instellen',
 			'profiles.confirmPinTitle' => 'Pincode bevestigen',
@@ -3895,11 +3694,7 @@ extension on TranslationsNl {
 			'profiles.deleteProfileButton' => 'Profiel verwijderen',
 			'profiles.noConnectionsHint' => 'Geen verbindingen — voeg er één toe om dit profiel te gebruiken.',
 			'profiles.noConnections' => 'Geen verbindingen',
-			'profiles.plexHomeAccount' => 'Plex Home-account',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-account: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standaard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als standaard instellen',
 			'profiles.removeConnection' => 'Verwijderen',
 			'profiles.profileRenamed' => 'Profiel hernoemd.',
@@ -3913,16 +3708,12 @@ extension on TranslationsNl {
 			'profiles.borrowFailed' => 'Kan verbinding niet lenen.',
 			'profiles.incorrectPin' => 'Onjuiste pincode.',
 			'profiles.incorrectPinTryAgain' => 'Onjuiste pincode. Probeer het opnieuw.',
-			'profiles.sourceProfileMissingParentAccount' => 'Het bovenliggende account van het bronprofiel ontbreekt.',
-			'profiles.failedToLoadHomeUsers' => 'Je Plex Home-gebruikers konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
-			'profiles.failedToVerifyPin' => 'De pincode kon niet worden geverifieerd.',
 			'profiles.newProfile' => 'Nieuw profiel',
 			'profiles.profileNameHint' => 'bijv. Gasten, Kinderen, Woonkamer',
 			'profiles.pinProtectionOptional' => 'Pincodebeveiliging (optioneel)',
 			'profiles.pinExplain' => 'Een viercijferige pincode is vereist om van profiel te wisselen.',
 			'profiles.continueButton' => 'Doorgaan',
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
-			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
 			'connections.sectionTitle' => 'Verbindingen',
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
@@ -4020,9 +3811,6 @@ extension on TranslationsNl {
 			'errors.connectionFailed' => 'Kan geen verbinding maken met mediaserver',
 			'errors.unableToLoad' => ({required Object context}) => 'Kan ${context} niet laden. Probeer het opnieuw.',
 			'errors.noClientAvailable' => 'Geen client beschikbaar',
-			'errors.pleaseEnterToken' => 'Voer een token in',
-			'errors.invalidToken' => 'Ongeldig token',
-			'errors.failedToVerifyToken' => ({required Object error}) => 'Kon token niet verifiëren: ${error}',
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Kon niet wisselen naar ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kon ${displayName} niet verwijderen',
 			'errors.failedToRate' => 'Beoordeling kon niet worden bijgewerkt',
@@ -4035,39 +3823,21 @@ extension on TranslationsNl {
 			'errors.reasonUnexpected' => 'er is een onverwachte fout opgetreden',
 			'libraries.title' => 'Bibliotheken',
 			'libraries.fallbackTitle' => 'Bibliotheek',
-			'libraries.scanLibraryFiles' => 'Bibliotheekbestanden scannen',
-			'libraries.scanLibrary' => 'Bibliotheek scannen',
-			'libraries.analyze' => 'Analyseren',
-			'libraries.analyzeLibrary' => 'Bibliotheek analyseren',
 			'libraries.refreshMetadata' => 'Metadata vernieuwen',
-			'libraries.emptyTrash' => 'Prullenbak legen',
-			'libraries.emptyingTrash' => ({required Object title}) => 'Prullenbak legen voor "${title}"...',
-			'libraries.trashEmptied' => ({required Object title}) => 'Prullenbak geleegd voor "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kon prullenbak niet legen: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Analyseren "${title}"...',
-			'libraries.analysisStarted' => ({required Object title}) => 'Analyse gestart voor "${title}"',
-			'libraries.failedToAnalyze' => ({required Object error}) => 'Kon bibliotheek niet analyseren: ${error}',
 			'libraries.noLibrariesFound' => 'Geen bibliotheken gevonden',
 			'libraries.allLibrariesHidden' => 'Alle bibliotheken zijn verborgen',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Verborgen bibliotheken (${count})',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.thisLibraryIsEmpty' => 'Deze bibliotheek is leeg',
 			'libraries.noItemsMatchFilters' => 'Geen items komen overeen met de actieve filters',
 			'libraries.resetFilters' => 'Filters opnieuw instellen',
 			'libraries.all' => 'Alles',
 			'libraries.clearAll' => 'Alles wissen',
-			'libraries.scanLibraryConfirm' => ({required Object title}) => 'Weet je zeker dat je "${title}" wilt scannen?',
-			'libraries.analyzeLibraryConfirm' => ({required Object title}) => 'Weet je zeker dat je "${title}" wilt analyseren?',
 			'libraries.refreshMetadataConfirm' => ({required Object title}) => 'Weet je zeker dat je metadata wilt vernieuwen voor "${title}"?',
-			'libraries.emptyTrashConfirm' => ({required Object title}) => 'Weet je zeker dat je de prullenbak wilt legen voor "${title}"?',
 			'libraries.manageLibraries' => 'Bibliotheken beheren',
 			'libraries.sort' => 'Sorteren',
 			'libraries.sortBy' => 'Sorteer op',
 			'libraries.filters' => 'Filters',
 			'libraries.confirmActionMessage' => 'Weet je zeker dat je deze actie wilt uitvoeren?',
-			'libraries.showLibrary' => 'Bibliotheek tonen',
-			'libraries.hideLibrary' => 'Bibliotheek verbergen',
 			'libraries.libraryOptions' => 'Bibliotheekopties',
 			'libraries.content' => 'bibliotheekinhoud',
 			'libraries.selectLibrary' => 'Bibliotheek kiezen',
@@ -4103,7 +3873,6 @@ extension on TranslationsNl {
 			'libraries.sortLabels.rating' => 'Beoordeling',
 			'libraries.sortLabels.communityRating' => 'Beoordeling door community',
 			'libraries.sortLabels.criticRating' => 'Beoordeling door critici',
-			'libraries.sortLabels.userRating' => 'Gebruikersbeoordeling',
 			'libraries.sortLabels.datePlayed' => 'Afspeeldatum',
 			'libraries.sortLabels.playCount' => 'Aantal afspelingen',
 			'libraries.sortLabels.productionYear' => 'Productiejaar',
@@ -4111,11 +3880,11 @@ extension on TranslationsNl {
 			'libraries.sortLabels.officialRating' => 'Officiële beoordeling',
 			'libraries.sortLabels.premiereDate' => 'Premièredatum',
 			'libraries.sortLabels.startDate' => 'Begindatum',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.airTime' => 'Uitzendtijd',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Willekeurig',
-			'libraries.sortLabels.dateShared' => 'Gedeeld op',
-			'libraries.sortLabels.latestEpisodeAirDate' => 'Laatste afleveringsuitzending',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum laatst toegevoegde aflevering',
 			'libraries.sortLabels.dateDownloaded' => 'Gedownload op',
 			'libraries.sortLabels.size' => 'Grootte',
@@ -4125,9 +3894,6 @@ extension on TranslationsNl {
 			'about.versionLabel' => ({required Object version}) => 'Versie ${version}',
 			'about.appDescription' => 'Een mooie Plex-, Jellyfin- en Emby-client voor Flutter',
 			'about.viewLicensesDescription' => 'Licenties van bibliotheken van derden bekijken',
-			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Geen servers gevonden voor ${username} (${email})',
-			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Kon servers niet laden: ${error}',
-			'serverSelection.noValidServers' => 'Er zijn geen bruikbare servers gevonden voor dit account',
 			'hubDetail.title' => 'Titel',
 			'hubDetail.releaseYear' => 'Uitgavejaar',
 			'hubDetail.dateAdded' => 'Datum toegevoegd',
@@ -4326,8 +4092,6 @@ extension on TranslationsNl {
 			'liveTv.noPrograms' => 'Geen programmagegevens beschikbaar',
 			'liveTv.liveStreamFailed' => 'Livestream mislukt',
 			'liveTv.unknownProgram' => 'Onbekend programma',
-			'liveTv.unknownHub' => 'Onbekend',
-			'liveTv.unknownError' => 'Onbekende fout',
 			'liveTv.channelNumber' => ({required Object number}) => 'Kanaal ${number}',
 			'liveTv.unknownChannel' => 'Onbekend kanaal',
 			'liveTv.live' => 'LIVE',
@@ -4346,7 +4110,6 @@ extension on TranslationsNl {
 			'liveTv.daytime' => 'Overdag',
 			'liveTv.evening' => 'Avond',
 			'liveTv.lateNight' => 'Late avond',
-			'liveTv.whatsOn' => 'Nu op tv',
 			'liveTv.watchChannel' => 'Kanaal bekijken',
 			'liveTv.favorites' => 'Favorieten',
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
@@ -4418,23 +4181,10 @@ extension on TranslationsNl {
 			'collections.deleteFailed' => 'Collectie verwijderen mislukt',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Collectie verwijderen mislukt: ${error}',
 			'collections.selectCollection' => 'Collectie selecteren',
-			'collections.collectionName' => 'Collectienaam',
-			'collections.enterCollectionName' => 'Voer een collectienaam in',
-			'collections.addedToCollection' => 'Toegevoegd aan collectie',
-			'collections.errorAddingToCollection' => 'Fout bij toevoegen aan collectie',
-			'collections.created' => 'Collectie gemaakt',
-			'collections.removeFromCollection' => 'Verwijderen uit collectie',
-			'collections.removeFromCollectionConfirm' => ({required Object title}) => '"${title}" uit deze collectie verwijderen?',
-			'collections.removedFromCollection' => 'Uit collectie verwijderd',
-			'collections.removeFromCollectionFailed' => 'Verwijderen uit collectie mislukt',
-			'collections.removeFromCollectionError' => ({required Object error}) => 'Fout bij verwijderen uit collectie: ${error}',
 			'collections.searchCollections' => 'Collecties zoeken...',
 			'playlists.title' => 'Afspeellijsten',
 			'playlists.playlist' => 'Afspeellijst',
 			'playlists.noPlaylists' => 'Geen afspeellijsten gevonden',
-			'playlists.create' => 'Afspeellijst maken',
-			'playlists.playlistName' => 'Naam van de afspeellijst',
-			'playlists.enterPlaylistName' => 'Voer een naam voor de afspeellijst in',
 			'playlists.delete' => 'Afspeellijst verwijderen',
 			'playlists.removeItem' => 'Verwijderen uit afspeellijst',
 			'playlists.smartPlaylist' => 'Slimme afspeellijst',
@@ -4443,16 +4193,11 @@ extension on TranslationsNl {
 			'playlists.emptyPlaylist' => 'Deze afspeellijst is leeg',
 			'playlists.deleteConfirm' => 'Afspeellijst verwijderen?',
 			'playlists.deleteMessage' => ({required Object name}) => 'Weet je zeker dat je "${name}" wilt verwijderen?',
-			'playlists.created' => 'Afspeellijst gemaakt',
 			'playlists.deleted' => 'Afspeellijst verwijderd',
-			'playlists.itemAdded' => 'Toegevoegd aan afspeellijst',
 			'playlists.itemRemoved' => 'Verwijderd uit afspeellijst',
 			'playlists.selectPlaylist' => 'Afspeellijst selecteren',
 			'playlists.searchPlaylists' => 'Afspeellijsten zoeken...',
-			'playlists.errorCreating' => 'Afspeellijst maken mislukt',
 			'playlists.errorDeleting' => 'Afspeellijst verwijderen mislukt',
-			'playlists.errorLoading' => 'Afspeellijsten laden mislukt',
-			'playlists.errorAdding' => 'Toevoegen aan afspeellijst mislukt',
 			'playlists.errorReordering' => 'Afspeellijstitem herschikken mislukt',
 			'playlists.errorRemoving' => 'Verwijderen uit afspeellijst mislukt',
 			'music.goToAlbum' => 'Ga naar album',
@@ -4564,8 +4309,6 @@ extension on TranslationsNl {
 			'watchTogether.errors.sessionEnded' => 'De host heeft de sessie beëindigd',
 			'watchTogether.errors.sessionUnavailable' => 'Kan deze sessie niet hervatten. Neem deel aan of maak een kamer om door te gaan.',
 			'downloads.title' => 'Downloads',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.manage' => 'Beheren',
 			'downloads.tvShows' => 'Series',
 			'downloads.movies' => 'Films',
@@ -4651,6 +4394,8 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android heeft Plezy in een beperkte stand-bymodus geplaatst. Stel het batterijgebruik in op "Onbeperkt".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Downloadmeldingen zijn uitgeschakeld, waardoor voortgang en bediening mogelijk niet beschikbaar zijn.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Meldingen zijn uitgeschakeld. Op Android 13 of nieuwer zijn ze vereist voor langdurige downloads op de achtergrond.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing is ingeschakeld en blokkeert downloads op de achtergrond via mobiele data. Via Wi-Fi zouden downloads nog wel moeten werken.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads zijn herhaaldelijk gestopt terwijl Plezy op de achtergrond draaide. Controleer de instellingen voor het batterij- of achtergrondgebruik van Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Instellingen openen',
@@ -4852,7 +4597,6 @@ extension on TranslationsNl {
 			'metadataEdit.screenTitle' => 'Metadata bewerken',
 			'metadataEdit.basicInfo' => 'Basisinformatie',
 			'metadataEdit.artwork' => 'Illustraties',
-			'metadataEdit.advancedSettings' => 'Geavanceerde instellingen',
 			'metadataEdit.title' => 'Titel',
 			'metadataEdit.sortTitle' => 'Sorteertitel',
 			'metadataEdit.originalTitle' => 'Oorspronkelijke titel',
@@ -4881,38 +4625,6 @@ extension on TranslationsNl {
 			'metadataEdit.artworkOption' => ({required Object index}) => 'Illustratie ${index}',
 			'metadataEdit.selectedArtworkOption' => ({required Object index}) => 'Illustratie ${index}, geselecteerd',
 			'metadataEdit.notSet' => 'Niet ingesteld',
-			'metadataEdit.libraryDefault' => 'Standaard van de bibliotheek',
-			'metadataEdit.accountDefault' => 'Standaard van het account',
-			'metadataEdit.seriesDefault' => 'Standaard van de serie',
-			'metadataEdit.episodeSorting' => 'Afleveringen sorteren',
-			'metadataEdit.oldestFirst' => 'Oudste eerst',
-			'metadataEdit.newestFirst' => 'Nieuwste eerst',
-			'metadataEdit.keep' => 'Bewaren',
-			'metadataEdit.allEpisodes' => 'Alle afleveringen',
-			'metadataEdit.latestEpisodes' => ({required Object count}) => '${count} nieuwste afleveringen',
-			'metadataEdit.latestEpisode' => 'Nieuwste aflevering',
-			'metadataEdit.episodesAddedPastDays' => ({required Object count}) => 'Afleveringen toegevoegd in de afgelopen ${count} dagen',
-			'metadataEdit.deleteAfterPlaying' => 'Afleveringen verwijderen na afspelen',
-			'metadataEdit.never' => 'Nooit',
-			'metadataEdit.afterADay' => 'Na een dag',
-			'metadataEdit.afterAWeek' => 'Na een week',
-			'metadataEdit.afterAMonth' => 'Na een maand',
-			'metadataEdit.onNextRefresh' => 'Bij volgende verversing',
-			'metadataEdit.seasons' => 'Seizoenen',
-			'metadataEdit.show' => 'Tonen',
-			'metadataEdit.hide' => 'Verbergen',
-			'metadataEdit.episodeOrdering' => 'Afleveringsvolgorde',
-			'metadataEdit.tmdbAiring' => 'The Movie Database (Uitgezonden)',
-			'metadataEdit.tvdbAiring' => 'TheTVDB (Uitgezonden)',
-			'metadataEdit.tvdbAbsolute' => 'TheTVDB (Absoluut)',
-			'metadataEdit.metadataLanguage' => 'Metadatataal',
-			'metadataEdit.useOriginalTitle' => 'Oorspronkelijke titel gebruiken',
-			'metadataEdit.preferredAudioLanguage' => 'Voorkeurstaal voor audio',
-			'metadataEdit.preferredSubtitleLanguage' => 'Voorkeurstaal voor ondertitels',
-			'metadataEdit.subtitleMode' => 'Automatische ondertitelselectie',
-			'metadataEdit.manuallySelected' => 'Handmatig geselecteerd',
-			'metadataEdit.shownWithForeignAudio' => 'Weergeven bij anderstalig geluid',
-			'metadataEdit.alwaysEnabled' => 'Altijd ingeschakeld',
 			'metadataEdit.tags' => 'Tags',
 			'metadataEdit.addTag' => 'Tag toevoegen',
 			'metadataEdit.genre' => 'Genre',
@@ -4920,24 +4632,8 @@ extension on TranslationsNl {
 			'metadataEdit.writer' => 'Schrijver',
 			'metadataEdit.producer' => 'Producent',
 			'metadataEdit.country' => 'Land',
-			'metadataEdit.collection' => 'Collectie',
 			'metadataEdit.label' => 'Label',
 			'metadataEdit.quickTag' => 'Snel taggen...',
-			'matchScreen.match' => 'Koppelen...',
-			'matchScreen.fixMatch' => 'Koppeling herstellen...',
-			'matchScreen.unmatch' => 'Ontkoppelen',
-			'matchScreen.unmatchConfirm' => 'Deze koppeling wissen? Plex behandelt het item als niet-gekoppeld totdat het opnieuw wordt gekoppeld.',
-			'matchScreen.unmatchSuccess' => 'Item ontkoppeld',
-			'matchScreen.unmatchFailed' => 'Kon item niet ontkoppelen',
-			'matchScreen.matchApplied' => 'Koppeling toegepast',
-			'matchScreen.matchFailed' => 'Koppeling kon niet worden toegepast',
-			'matchScreen.titleHint' => 'Titel',
-			'matchScreen.yearHint' => 'Jaar',
-			'matchScreen.search' => 'Zoeken',
-			'matchScreen.noMatchesFound' => 'Geen overeenkomsten gevonden',
-			'serverTasks.title' => 'Servertaken',
-			'serverTasks.failedToLoad' => 'Taken konden niet worden geladen',
-			'serverTasks.noTasks' => 'Geen actieve taken',
 			'trakt.title' => 'Trakt',
 			'trakt.connected' => 'Verbonden',
 			'trakt.connectedAs' => ({required Object username}) => 'Verbonden als @${username}',
@@ -5049,15 +4745,9 @@ extension on TranslationsNl {
 			'addServer.couldNotReachServer' => ({required Object error}) => 'Kon de server niet bereiken: ${error}',
 			'addServer.signInFailed' => ({required Object error}) => 'Inloggen mislukt: ${error}',
 			'addServer.quickConnectFailed' => ({required Object error}) => 'Quick Connect mislukt: ${error}',
-			'addServer.addPlexTitle' => 'Inloggen met Plex',
-			'addServer.pinExpired' => 'De pincode verliep voordat je kon inloggen. Probeer het opnieuw.',
-			'addServer.failedToRegisterAccount' => ({required Object error}) => 'Account registreren mislukt: ${error}',
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Voer de URL van je ${product}-server in',
 			'addServer.addConnectionTitle' => 'Verbinding toevoegen',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Toevoegen aan ${name}',
-			'addServer.signInWithPlexCard' => 'Inloggen met Plex',
-			'addServer.signInWithPlexCardSubtitle' => 'Autoriseer dit apparaat. Gedeelde servers worden toegevoegd.',
-			'addServer.signInWithPlexCardSubtitleScoped' => 'Autoriseer een Plex-account. Home-gebruikers worden profielen.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Verbinding maken met ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Voer je server-URL, gebruikersnaam en wachtwoord in.',
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Meld je aan bij je ${product}-server. Wordt gekoppeld aan ${name}.',
@@ -5078,8 +4768,6 @@ extension on TranslationsNl {
 			'addServer.noReachableServer' => ({required Object product}) => 'Er is geen bereikbare ${product}-server gevonden',
 			'addServer.urlsPointToDifferentServers' => ({required Object product}) => 'Deze URL\'s verwijzen naar verschillende ${product}-servers',
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'Deze URL komt niet overeen met de ${product}-server',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectUnsupported' => 'De server heeft doorgestuurd naar een niet-ondersteunde URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
 			'addServer.redirectInsecure' => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL',
