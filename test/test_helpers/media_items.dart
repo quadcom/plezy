@@ -7,11 +7,11 @@ import 'package:plezy/media/media_version.dart';
 /// Canonical backend-neutral [MediaItem] fixture.
 ///
 /// Tests should override only fields relevant to the behavior under test. The
-/// defaults deliberately form a valid Plex movie without inventing hierarchy,
+/// defaults deliberately form a valid PlezyFin (Jellyfin) movie without inventing hierarchy,
 /// watch-state, or library metadata that could influence derived getters.
 MediaItem testMediaItem({
   String id = 'item-1',
-  MediaBackend backend = MediaBackend.plex,
+  MediaBackend backend = MediaBackend.jellyfin,
   MediaKind kind = MediaKind.movie,
   String? guid,
   String? title,
