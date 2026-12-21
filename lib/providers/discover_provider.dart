@@ -648,9 +648,6 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       if (isDisposed) return;
       _lastSeenHiddenKeys = Set.of(_hiddenLibraries.homeHiddenLibraryKeys);
 
-      final settings = await SettingsService.getInstance();
-      if (isDisposed) return;
-      final useGlobalHubs = settings.read(SettingsService.useGlobalHubs);
       final aggregation = _multiServer.aggregationService;
 
       // On-deck and hubs fetch in parallel; on-deck is published as soon as
@@ -666,7 +663,6 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       );
       final hubsFuture = aggregation.getHubsFromAllServers(
         hiddenLibraryKeys: _hiddenLibraries.homeHiddenLibraryKeys,
-        useGlobalHubs: useGlobalHubs,
         includePlaybackHubs: false,
         rowSorts: _lastSeenRowSorts = _hiddenLibraries.libraryRowSorts,
       );
@@ -836,9 +832,6 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       await _hiddenLibraries.ensureInitialized();
       if (isDisposed) return;
 
-      final settings = await SettingsService.getInstance();
-      if (isDisposed) return;
-      final useGlobalHubs = settings.read(SettingsService.useGlobalHubs);
       final aggregation = _multiServer.aggregationService;
 
       final observation = _beginObservation();
@@ -853,7 +846,6 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
           ? Future<HubAggregationResult?>.value()
           : aggregation.getHubsFromAllServers(
               hiddenLibraryKeys: _hiddenLibraries.homeHiddenLibraryKeys,
-              useGlobalHubs: useGlobalHubs,
               includePlaybackHubs: false,
               serverIds: hubIds,
               rowSorts: _hiddenLibraries.libraryRowSorts,

@@ -548,8 +548,6 @@ class SettingsService extends BaseSharedPreferencesService {
   static const showHeroSection = BoolPref('show_hero_section', defaultValue: true);
   static const tvFullCardLayout = BoolPref('tv_full_card_layout', defaultValue: false);
   static const focusGlow = BoolPref('focus_glow', defaultValue: true);
-  static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
-  static const showServerNameOnHubs = BoolPref('show_server_name_on_hubs');
   static const groupLibrariesByServer = BoolPref('group_libraries_by_server', defaultValue: true);
   static const sleepTimerDuration = IntPref('sleep_timer_duration', defaultValue: 30);
   static const audioSyncOffset = IntPref('audio_sync_offset');
@@ -697,13 +695,6 @@ class SettingsService extends BaseSharedPreferencesService {
     values: TranscodeQualityPreset.values,
   );
 
-  /// Serve a source that already fits under the selected quality preset by
-  /// direct playing the file instead of transcoding it (#2152). Off restores
-  /// the pre-#2152 behavior — any non-original preset always transcodes — for
-  /// users who deliberately request a server encode to sidestep a decoder
-  /// limitation (#2193). Plex-only by design: MediaBrowser servers make the
-  /// equivalent direct-play-vs-transcode call server-side.
-  static const directPlayCoveredQuality = BoolPref('direct_play_covered_quality', defaultValue: true);
   static const musicQualityPreset = EnumPref<AudioQualityPreset>(
     'music_quality_preset',
     values: AudioQualityPreset.values,
@@ -1425,7 +1416,6 @@ class SettingsService extends BaseSharedPreferencesService {
     gestureVolumeSwipe,
     gesturePinchToZoom,
     rememberBrightnessLevel,
-    directPlayCoveredQuality,
     deinterlace,
     playerAlwaysOnTop,
     specialsOrdering,
@@ -1489,8 +1479,6 @@ class SettingsService extends BaseSharedPreferencesService {
     rewindOnResume,
     tvFullCardLayout,
     focusGlow,
-    useGlobalHubs,
-    showServerNameOnHubs,
     groupLibrariesByServer,
     rotationLocked,
     subAssOverride,

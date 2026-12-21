@@ -326,7 +326,6 @@ class AgentSettingsCommands {
     'default_quality_preset',
     'cellular_quality_preset',
     'music_quality_preset',
-    'direct_play_covered_quality',
     'audio_passthrough',
     'audio_normalization',
     'audio_downmix',
@@ -407,7 +406,6 @@ class AgentSettingsCommands {
       'application': _application(pref.key),
       if (pref == SettingsService.crashReporting)
         'note': 'Controls event submission; reporting must also be compiled into this build.',
-      if (pref == SettingsService.directPlayCoveredQuality) 'note': 'Only Plex uses this startup quality decision.',
       if (pref == SettingsService.customRelayUrl || pref == SettingsService.mpvConfigText)
         'valueRequiresExplicitGet': true,
     };
