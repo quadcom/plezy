@@ -22,10 +22,6 @@ class ServerCapabilities {
   /// Server can transcode video.
   final bool videoTranscoding;
 
-  /// Server provides curated recommendation hubs (Plex Discover). Jellyfin
-  /// returns synthesized hubs but with sparser categorisation.
-  final bool richHubs;
-
   /// Numeric ratings (Plex 0–10 via [Item.userRating]). Jellyfin has no
   /// numeric user rating, so star sliders should be hidden.
   final bool numericUserRating;
@@ -81,7 +77,6 @@ class ServerCapabilities {
     this.liveTv = false,
     this.liveTvDvr = false,
     this.videoTranscoding = true,
-    this.richHubs = false,
     this.numericUserRating = false,
     this.userFavorites = false,
     this.continueWatchingRemoval = false,
@@ -93,23 +88,6 @@ class ServerCapabilities {
     this.libraryChangeEvents = false,
     this.searchFacets = false,
   });
-
-  /// Defaults for a fully-featured Plex server.
-  static const ServerCapabilities plex = ServerCapabilities(
-    liveTv: true,
-    liveTvDvr: true,
-    videoTranscoding: true,
-    richHubs: true,
-    numericUserRating: true,
-    userFavorites: false,
-    continueWatchingRemoval: true,
-    externalSubtitleSearch: true,
-    richMetadataEdit: true,
-    scrubThumbnails: true,
-    folderGrouping: true,
-    instantMix: true,
-    libraryChangeEvents: true,
-  );
 
   /// Defaults for a Jellyfin server.
   ///
@@ -124,7 +102,6 @@ class ServerCapabilities {
     liveTv: true,
     liveTvDvr: true,
     videoTranscoding: true,
-    richHubs: false,
     numericUserRating: false,
     userFavorites: true,
     externalSubtitleSearch: false,
@@ -154,7 +131,6 @@ class ServerCapabilities {
     liveTv: true,
     liveTvDvr: true,
     videoTranscoding: true,
-    richHubs: false,
     numericUserRating: false,
     userFavorites: true,
     continueWatchingRemoval: true,
@@ -166,16 +142,14 @@ class ServerCapabilities {
     libraryChangeEvents: true,
   );
 
-  /// Every flag here is fixed per backend *kind* except [videoTranscoding],
-  /// which Plex probes per server (`PlexClient.capabilities`) — so that is the
-  /// only override this type needs. Widen the parameter list if another flag
+  /// Every flag here is fixed per backend *kind*; [videoTranscoding] is the
+  /// only override this type offers. Widen the parameter list if another flag
   /// ever becomes a runtime probe.
   ServerCapabilities copyWith({bool? videoTranscoding}) {
     return ServerCapabilities(
       liveTv: liveTv,
       liveTvDvr: liveTvDvr,
       videoTranscoding: videoTranscoding ?? this.videoTranscoding,
-      richHubs: richHubs,
       numericUserRating: numericUserRating,
       userFavorites: userFavorites,
       continueWatchingRemoval: continueWatchingRemoval,

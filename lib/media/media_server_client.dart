@@ -363,8 +363,9 @@ abstract class MediaServerClient {
   /// internally; the neutral name matches the Continue Watching UI surface.
   Future<List<MediaItem>> fetchContinueWatching({int? count = 20});
 
-  /// Curated home-screen hubs across all libraries (Plex Discover; Jellyfin
-  /// synthesizes `Latest` plus optional `Resume` + `NextUp`).
+  /// Home-screen hubs across all libraries, synthesized from `Latest` plus
+  /// optional `Resume` + `NextUp`. Home builds its rows per library
+  /// ([fetchLibraryHubs]), so nothing in the app calls this today.
   ///
   /// [diagnostics], when supplied, receives every leg this call degraded to
   /// empty, so the caller can tell an empty home from a failed one (#1829).

@@ -2240,26 +2240,14 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
 
   /// Wire per-server status updates from [MultiServerManager] into the
   /// splash list so the user sees check/cross marks land as the binder
-  /// brings each client online. [MultiServerManager.connectProgressStream]
-  /// fires as each individual server settles; [MultiServerManager.statusStream]
-  /// emits once per connect pass and back-fills anything the progress stream
-  /// missed (e.g. servers torn down by the binder's visibility sweep).
+  /// brings each client online. [MultiServerManager.statusStream] emits once
+  /// per connect pass.
   /// Best-effort: stops listening when the state goes away.
   StreamSubscription<Map<String, bool>>? _statusSub;
-  StreamSubscription<({String serverId, bool online})>? _connectProgressSub;
 
   void _bindServerStatusListener() {
     _statusSub?.cancel();
-    _connectProgressSub?.cancel();
     final manager = _serverManagerFromContext();
-    _connectProgressSub = manager.connectProgressStream.listen((progress) {
-      if (!mounted) return;
-      final existing = _serverStatus[progress.serverId];
-      if (existing == null) return;
-      setState(() {
-        _serverStatus[progress.serverId] = (existing.$1, progress.online);
-      });
-    });
     _statusSub = manager.statusStream.listen((status) {
       if (!mounted) return;
       setState(() {
@@ -2278,7 +2266,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
   @override
   void dispose() {
     _statusSub?.cancel();
-    _connectProgressSub?.cancel();
     super.dispose();
   }
 

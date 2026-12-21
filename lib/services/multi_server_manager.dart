@@ -60,15 +60,6 @@ class MultiServerManager {
     _statusController.add(Map.from(_serverStatus));
   }
 
-  /// Per-server connect progress during a bind. Unlike [statusStream] — whose
-  /// first emission means "the binder's first connect pass finished" and which
-  /// triggers libraries/live-tv work per emission — this fires as each
-  /// individual server lands so the startup splash can flip its checkmarks
-  /// incrementally without disturbing those contracts.
-  final _connectProgressController = StreamController<({String serverId, bool online})>.broadcast();
-
-  Stream<({String serverId, bool online})> get connectProgressStream => _connectProgressController.stream;
-
   /// Servers whose authentication has failed (token rejected). A re-auth flow
   /// should be offered for these — they will remain "offline" until the user
   /// signs in again. Cleared once a probe succeeds.
@@ -869,7 +860,6 @@ class MultiServerManager {
   /// offline UI and dismantling screens mid-shutdown.
   Future<void> shutdown({Duration drainTimeout = const Duration(seconds: 5)}) async {
     if (!_statusController.isClosed) unawaited(_statusController.close());
-    if (!_connectProgressController.isClosed) unawaited(_connectProgressController.close());
     await disconnectAllGracefully(drainTimeout: drainTimeout);
   }
 
@@ -877,9 +867,6 @@ class MultiServerManager {
     disconnectAll();
     if (!_statusController.isClosed) {
       _statusController.close();
-    }
-    if (!_connectProgressController.isClosed) {
-      _connectProgressController.close();
     }
   }
 }

@@ -520,12 +520,7 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
     final activeScopeId = resolveActiveClientScopeId(serverId: serverId, cacheServerId: client?.cacheServerId);
     if (activeScopeId != null) return activeScopeId;
     final download = await _database.getDownloadedMedia(buildGlobalKey(ServerId(serverId), itemId));
-    final downloadedScope = resolveActiveClientScopeId(serverId: serverId, cacheServerId: download?.clientScopeId);
-    final profileId = _activeProfileId;
-    if (downloadedScope != null && isPlexProfileScopeId(downloadedScope) && profileId != null && profileId.isNotEmpty) {
-      return buildPlexProfileScopeId(serverId: serverId, profileId: profileId);
-    }
-    return downloadedScope;
+    return resolveActiveClientScopeId(serverId: serverId, cacheServerId: download?.clientScopeId);
   }
 
   Future<({MediaServerClient client, String? clientScopeId})?> _clientForAction(OfflineWatchProgressItem action) async {

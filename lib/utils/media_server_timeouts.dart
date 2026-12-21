@@ -70,14 +70,6 @@ class MediaServerTimeouts {
   /// connection, not the user's wait — see [tune].
   static const tuneTransport = Duration(minutes: 3);
 
-  static const plexTvConnect = Duration(seconds: 15);
-
-  static const plexTvReceive = Duration(seconds: 10);
-
-  /// Authenticated health probe timeout. Health sweeps await every server, so
-  /// a stale Plex endpoint must not hold the whole sweep for [receive].
-  static const plexProbe = Duration(seconds: 8);
-
   /// Probe + token-validate timeout — Jellyfin servers respond fast on
   /// `/System/Info/Public` and `/Users/Me`.
   static const jellyfinProbe = Duration(seconds: 8);

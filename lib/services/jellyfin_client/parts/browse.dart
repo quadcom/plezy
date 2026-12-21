@@ -1922,8 +1922,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     HubFetchDiagnostics? diagnostics,
   }) async {
     // Jellyfin doesn't expose a single "hubs" endpoint, so we synthesise the
-    // home rows from Latest plus optional playback rows. The richer Plex Discover surface
-    // is intentionally left untranslated — see ServerCapabilities.richHubs.
+    // home rows from Latest plus optional playback rows.
     return _playbackHubSet(
       idPrefix: 'home',
       limit: limit,

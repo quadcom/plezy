@@ -192,7 +192,7 @@ void main() {
     });
 
     test('other servers keep their capability', () {
-      expect(subtitleSearchOffered(_CapabilityClient(ServerCapabilities.plex)), isTrue);
+      expect(subtitleSearchOffered(_CapabilityClient(const ServerCapabilities(externalSubtitleSearch: true))), isTrue);
       expect(subtitleSearchOffered(_CapabilityClient(ServerCapabilities.jellyfin)), isFalse);
       expect(subtitleSearchOffered(null), isFalse);
     });

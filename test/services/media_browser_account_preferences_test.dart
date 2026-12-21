@@ -349,7 +349,6 @@ void main() {
     test('the Search in ticks are Jellyfin-only and never a UserConfiguration field', () async {
       expect(AccountPreferencesCapabilities.jellyfin.supports(AccountPreferenceKey.searchScope), isTrue);
       expect(AccountPreferencesCapabilities.emby.supports(AccountPreferenceKey.searchScope), isFalse);
-      expect(AccountPreferencesCapabilities.plex.supports(AccountPreferenceKey.searchScope), isFalse);
       expect(
         () => AccountPreferencesPatch.of(AccountPreferenceKey.searchScope, 'titles'),
         throwsArgumentError,

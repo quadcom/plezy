@@ -27,9 +27,8 @@ import '../test_helpers/http_fixtures.dart';
 
 void main() {
   group('Search facets (local/plans/search-actors.md)', () {
-    test('Jellyfin offers search facets; Plex and Emby do not', () {
+    test('Jellyfin offers search facets; Emby does not', () {
       expect(ServerCapabilities.jellyfin.searchFacets, isTrue);
-      expect(ServerCapabilities.plex.searchFacets, isFalse);
       expect(ServerCapabilities.emby.searchFacets, isFalse);
     });
 

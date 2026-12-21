@@ -488,11 +488,12 @@ class DataAggregationService {
     return value.toLowerCase();
   }
 
-  /// Fetch recommendation hubs from all servers as neutral [MediaHub]s.
-  /// When useGlobalHubs is true (default), rich-hub backends use their true
-  /// home page hubs (Plex's promoted/global hub endpoint).
-  /// Backends without rich home hubs fall back to per-library hubs so one
-  /// capped "Latest" response cannot hide whole library types.
+  /// Fetch recommendation hubs from all servers as neutral [MediaHub]s,
+  /// built from per-library hubs so one capped "Latest" response cannot hide
+  /// whole library types. When [useGlobalHubs] is true (default), the library
+  /// list is prefetched once per server and a server whose prefetch failed or
+  /// was cancelled contributes no rows; when false, each server lists its own
+  /// libraries.
   /// [serverIds] restricts the fan-out (including the library prefetch) to
   /// those servers. Returns the ids of servers whose hub fetch succeeded so
   /// callers do not cache transient per-server failures as loaded.
@@ -516,17 +517,14 @@ class DataAggregationService {
       );
     }
 
-    // Home layout needs the library list for every client: fallback backends
-    // build all their rows from per-library hubs, and rich-hub backends
-    // (Plex) need it to detect visible music libraries, whose hubs the
-    // global-hub endpoint excludes. One `fetchLibraries` per server, served
-    // from the per-backend API cache when warm.
+    // Home layout needs the library list for every client: each backend
+    // builds all its rows from per-library hubs. One `fetchLibraries` per
+    // server, served from the per-backend API cache when warm.
     final libraryFetch = useGlobalHubs ? await getMediaLibrariesFromAllServers(serverIds: serverIds) : null;
     final libraries = libraryFetch == null ? null : _groupLibrariesByServer(libraryFetch.libraries);
     final legSucceededServerIds = <String>{};
     final legFailedServerIds = <String>{if (libraryFetch != null) ...libraryFetch.failedServerIds};
     final legCancelledServerIds = <String>{if (libraryFetch != null) ...libraryFetch.cancelledServerIds};
-    final globalDiagnosticsByServer = <String, HubFetchDiagnostics>{};
     final observedRows = <ObservedRow>[];
 
     final fetched = await _fanOut<MediaHub>(
@@ -534,83 +532,28 @@ class DataAggregationService {
       failureMessage: (serverId) => 'Failed to fetch hubs from server $serverId',
       fetch: (serverId, client) async {
         final serverLibraries = libraries?[serverId];
-        final shouldUseGlobalHubs = useGlobalHubs && client.capabilities.richHubs;
         final prefetchDegraded = legFailedServerIds.contains(serverId) || legCancelledServerIds.contains(serverId);
-        final hubItemLimit = limit ?? defaultHubPreviewLimit;
-        List<MediaHub> hubs;
-        if (shouldUseGlobalHubs) {
-          // Both legs are independent, so start them before awaiting either.
-          // Spreading `...await a, ...await b` into one list literal evaluates
-          // them in order, which serialised the music rows behind the global
-          // hub round trip.
-          final globalDiagnostics = HubFetchDiagnostics();
-          globalDiagnosticsByServer[serverId] = globalDiagnostics;
-          final globalFuture = client.fetchGlobalHubs(
-            limit: hubItemLimit,
-            includePlaybackHubs: includePlaybackHubs,
-            diagnostics: globalDiagnostics,
-          );
-          // Plex's promoted/global hub endpoint never includes music
-          // libraries — append their per-library hubs so music rows
-          // reach home. A failed prefetch cannot establish that there
-          // are no visible music libraries, so it is not a successful no-op.
-          final musicFuture = prefetchDegraded
-              ? null
-              : _fetchLibraryHubsForClient(
-                  client,
-                  limit: hubItemLimit,
-                  hiddenLibraryKeys: hiddenLibraryKeys,
-                  includePlaybackHubs: includePlaybackHubs,
-                  libraries: serverLibraries ?? const [],
-                  kinds: const {MediaKind.artist},
-                );
-          Object? globalError;
-          StackTrace? globalStackTrace;
-          List<MediaHub> globalHubs = const [];
-          try {
-            globalHubs = await globalFuture;
-          } catch (error, stackTrace) {
-            globalDiagnostics.recordFailure(error);
-            globalError = error;
-            globalStackTrace = stackTrace;
-          }
-          final music = musicFuture == null ? null : await musicFuture;
-          if (globalHubs.isNotEmpty || (!globalDiagnostics.failed && !globalDiagnostics.cancelled)) {
-            legSucceededServerIds.add(serverId);
-          }
-          if (music != null) {
-            // The music append is optional: it must not vouch for the server
-            // when the global leg failed or was cancelled (Plex records that
-            // in diagnostics and returns [] instead of throwing), or a lone
-            // music row would replace every cached movie/TV home row.
-            if (music.succeeded && !globalDiagnostics.failed && !globalDiagnostics.cancelled) {
-              legSucceededServerIds.add(serverId);
-            }
-            if (music.failed) legFailedServerIds.add(serverId);
-            if (music.cancelled) legCancelledServerIds.add(serverId);
-          }
-          if (globalError != null) Error.throwWithStackTrace(globalError, globalStackTrace!);
-          hubs = [...globalHubs, if (music != null) ...music.hubs];
-        } else {
-          // A fallback backend cannot run a hub leg without the libraries its
-          // prefetch failed to discover.
-          if (useGlobalHubs && prefetchDegraded) return const <MediaHub>[];
-          final libraryHubs = await _fetchLibraryHubsForClient(
-            client,
-            limit: hubItemLimit,
-            hiddenLibraryKeys: hiddenLibraryKeys,
-            includePlaybackHubs: includePlaybackHubs,
-            libraries: useGlobalHubs ? serverLibraries : null,
-            rowSorts: rowSorts,
-          );
-          if (libraryHubs.succeeded || (!libraryHubs.failed && !libraryHubs.cancelled)) {
-            legSucceededServerIds.add(serverId);
-          }
-          if (libraryHubs.failed) legFailedServerIds.add(serverId);
-          if (libraryHubs.cancelled) legCancelledServerIds.add(serverId);
-          hubs = libraryHubs.hubs;
+        // A server cannot run a hub leg without the libraries its prefetch
+        // failed to discover.
+        if (useGlobalHubs && prefetchDegraded) return const <MediaHub>[];
+        final libraryHubs = await _fetchLibraryHubsForClient(
+          client,
+          limit: limit ?? defaultHubPreviewLimit,
+          hiddenLibraryKeys: hiddenLibraryKeys,
+          includePlaybackHubs: includePlaybackHubs,
+          libraries: useGlobalHubs ? serverLibraries : null,
+          rowSorts: rowSorts,
+        );
+        if (libraryHubs.succeeded || (!libraryHubs.failed && !libraryHubs.cancelled)) {
+          legSucceededServerIds.add(serverId);
         }
-        final processed = _postProcessHubs(hubs, serverId: ServerId(serverId), hiddenLibraryKeys: hiddenLibraryKeys);
+        if (libraryHubs.failed) legFailedServerIds.add(serverId);
+        if (libraryHubs.cancelled) legCancelledServerIds.add(serverId);
+        final processed = _postProcessHubs(
+          libraryHubs.hubs,
+          serverId: ServerId(serverId),
+          hiddenLibraryKeys: hiddenLibraryKeys,
+        );
         final scope = client.cacheServerId;
         observedRows.addAll([
           for (final hub in processed)
@@ -619,11 +562,6 @@ class DataAggregationService {
         return processed;
       },
     );
-
-    for (final entry in globalDiagnosticsByServer.entries) {
-      if (entry.value.failed) legFailedServerIds.add(entry.key);
-      if (entry.value.cancelled) legCancelledServerIds.add(entry.key);
-    }
 
     final all = fetched.items;
     final hubs = limit != null && limit < all.length ? all.sublist(0, limit) : all;
@@ -637,28 +575,27 @@ class DataAggregationService {
     );
   }
 
+  /// Library kinds that get home rows.
+  static const _homeLibraryKinds = {MediaKind.movie, MediaKind.show, MediaKind.clip, MediaKind.artist};
+
   /// Per-library hub fetch for a single client. Filters to visible libraries
-  /// of [kinds] (movie/show/clip/artist by default — clip covers Jellyfin
-  /// musicvideos/homevideos, #1476; artist brings music rows to home) and
-  /// concatenates the results. The rich-hub music append passes
-  /// `{MediaKind.artist}` to fetch only what the global endpoint misses.
+  /// of [_homeLibraryKinds] (clip covers Jellyfin musicvideos/homevideos,
+  /// #1476; artist brings music rows to home) and concatenates the results.
   ///
-  /// `succeeded` stays false when no library leg was attempted. This prevents
-  /// the optional rich-hub music append from masking a failed global leg; the
-  /// fallback caller separately recognizes a clean zero-library result as an
-  /// authoritative no-op.
+  /// `succeeded` stays false when no library leg was attempted; the caller
+  /// separately recognizes a clean zero-library result as an authoritative
+  /// no-op.
   Future<({List<MediaHub> hubs, bool succeeded, bool failed, bool cancelled})> _fetchLibraryHubsForClient(
     MediaServerClient client, {
     required int limit,
     Set<String>? hiddenLibraryKeys,
     required bool includePlaybackHubs,
     List<MediaLibrary>? libraries,
-    Set<MediaKind> kinds = const {MediaKind.movie, MediaKind.show, MediaKind.clip, MediaKind.artist},
     Map<String, HomeRowSort> rowSorts = const {},
   }) async {
     final libs = libraries ?? await client.fetchLibraries();
     final visible = libs.where((l) {
-      if (!kinds.contains(l.kind)) return false;
+      if (!_homeLibraryKinds.contains(l.kind)) return false;
       // A caller with its own list decides: a library hidden on its server
       // (folded in PlezyFin) can still have a home row (Adrian, 2026-10-10).
       if (l.hidden && hiddenLibraryKeys == null) return false;
@@ -889,8 +826,7 @@ class DataAggregationService {
     final fetched = await _fanOut<MediaItem>(
       clients,
       failureMessage: (serverId) => 'External-id lookup failed on $serverId',
-      fetch: (_, client) =>
-          client.findByExternalIds(ids, kind: kind, titles: titles, year: year, season: season),
+      fetch: (_, client) => client.findByExternalIds(ids, kind: kind, titles: titles, year: year, season: season),
     );
     unqueriedServerIds.addAll(fetched.unqueriedServerIds);
     return (

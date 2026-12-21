@@ -661,7 +661,7 @@ class DownloadManagerService {
 
   /// Returns the cache namespace visible to [activeProfileId] for [serverId].
   ///
-  /// MediaBrowser backends prefer the persisted profile-to-user binding so a
+  /// The persisted profile-to-user binding is preferred so a
   /// cold launch and a profile switch cannot inherit the physical download
   /// row's creator scope. A live scope is used only when no persisted binding
   /// exists.
@@ -669,15 +669,12 @@ class DownloadManagerService {
     if (activeProfileId == null || activeProfileId.isEmpty) return null;
     final backend = await _backendForServer(serverId);
     if (backend == null) return null;
-    return _profileScopeIdForBackend(backend, serverId, activeProfileId);
+    return _profileScopeIdForServer(serverId, activeProfileId);
   }
 
-  Future<String?> _profileScopeIdForBackend(MediaBackend backend, ServerId serverId, String activeProfileId) async {
-    if (backend.usesMediaBrowserApi) {
-      final persisted = await JellyfinCacheResolver(_database).findProfileScopeId(serverId, activeProfileId);
-      return persisted ?? activeClientScopeIdForServer(serverId);
-    }
-    return buildPlexProfileScopeId(serverId: serverId, profileId: activeProfileId);
+  Future<String?> _profileScopeIdForServer(ServerId serverId, String activeProfileId) async {
+    final persisted = await JellyfinCacheResolver(_database).findProfileScopeId(serverId, activeProfileId);
+    return persisted ?? activeClientScopeIdForServer(serverId);
   }
 
   /// Resolves the backend and the profile-visible cache namespace once per
@@ -692,10 +689,7 @@ class DownloadManagerService {
       final serverId = ServerId(rawServerId);
       final backend = await _backendForServer(serverId);
       if (backend == null) continue;
-      scopes[rawServerId] = (
-        backend: backend,
-        scopeId: await _profileScopeIdForBackend(backend, serverId, activeProfileId),
-      );
+      scopes[rawServerId] = (backend: backend, scopeId: await _profileScopeIdForServer(serverId, activeProfileId));
     }
     return scopes;
   }
