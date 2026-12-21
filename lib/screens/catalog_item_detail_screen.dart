@@ -332,13 +332,11 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         _related = detail.related;
         _relationEntries = relationEntries;
       });
-      // The row form of a Plex Discover item carries only its rating key;
-      // the detail body brings the external ids (#1715). Ask again with the
-      // full set whenever enrichment added id forms — not just when the bare
-      // lookup came back empty: the exact `plex://` guid finds only copies in
-      // libraries on the modern agent, while a legacy-agent sibling is
-      // reachable solely through the imdb/tmdb forms (#1754). Likewise when
-      // it added title candidates (Trakt aliases and translations, #2098): a
+      // A row form can carry fewer ids than the detail body (#1715). Ask again
+      // with the full set whenever enrichment added id forms — not just when
+      // the bare lookup came back empty, since a sibling copy may be reachable
+      // only through the added forms (#1754). Likewise when it added title
+      // candidates (Trakt aliases and translations, #2098): a
       // copy filed under a romaji or localized title is reachable only
       // through that title. The result merges, so a re-ask can only add
       // copies.

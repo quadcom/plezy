@@ -1575,8 +1575,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
 
   /// Jellyfin removed `anyProviderIdEquals` (silently ignored on 10.11.10, so
   /// it returns the unfiltered page), leaving a title search verified against
-  /// each candidate's inline `ProviderIds`. [plexGuid] is a Plex-only hint and
-  /// has no meaning in Jellyfin's provider-id model, so it is ignored.
+  /// each candidate's inline `ProviderIds`.
   ///
   /// Every title runs concurrently and every id-verified candidate of every
   /// title is returned: one movie can sit in both a 4K library and an HD
@@ -1597,7 +1596,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     required MediaKind kind,
     List<String> titles = const [],
     int? year,
-    String? plexGuid,
     ExternalSeasonRef? season,
   }) async {
     final itemType = switch (kind) {
