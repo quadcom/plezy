@@ -34,10 +34,6 @@ import 'profile_name_field.dart';
 
 /// Manage one [Profile] — rename, change PIN, list/add/remove
 /// connections, set the default connection.
-///
-/// Plex Home profiles can't be renamed (Plex owns the display name); their
-/// PIN lives on Plex too — both fields are read-only here. They can still
-/// pick up additional connections via the borrow flow.
 class ProfileDetailScreen extends StatefulWidget {
   final Profile profile;
 
@@ -163,8 +159,8 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
 
     await withEndedProfileSession(scope, endedOwner, () async {
       // Release downloads only for servers the profile actually loses — the
-      // same server can stay reachable through another connection (a second
-      // Plex account sharing the server, another Jellyfin user).
+      // same server can stay reachable through another connection (another
+      // Jellyfin user on the same server).
       final retainedServerIds = await _retainedServerIds(
         excludingConnectionId: conn.id,
         profileConnections: scope.profileConnections,
@@ -188,11 +184,9 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
   }
 
   /// Server ids the profile keeps after removing [excludingConnectionId]:
-  /// its other join rows plus, for Plex Home profiles, the implicit parent
-  /// account. Raw ids, matching the download keys this is differenced
-  /// against; `_serverIdsForProfile` in profile_connection_cleanup.dart is
-  /// ServerId-typed and ignores the parent, so the two are not the same
-  /// projection.
+  /// those of its other join rows. Raw ids, matching the download keys this
+  /// is differenced against (`_serverIdsForProfile` in
+  /// profile_connection_cleanup.dart is ServerId-typed).
   Future<Set<String>> _retainedServerIds({
     required String excludingConnectionId,
     required ProfileConnectionRegistry profileConnections,

@@ -196,8 +196,8 @@ class VideoPlayerActiveRouteGuard {
 final _inFlightLaunches = <VideoPlayerLaunchIdentity>{};
 
 /// Series (keyed by grandparent) or standalone-item key under
-/// [SettingsService.mediaVersionPreferences], scoped by server — raw Plex
-/// rating keys are small integers that can collide across servers.
+/// [SettingsService.mediaVersionPreferences], scoped by server — item ids are
+/// only unique per server.
 String _mediaVersionPreferenceKey(MediaItem metadata) {
   final serverId = serverIdOrNull(metadata.serverId);
   final id = metadata.grandparentId ?? metadata.id;
@@ -268,7 +268,7 @@ typedef ResolvedMediaVersionPreference = ({int index, String? sourceId, String? 
 
 /// Resolve the saved preference for [metadata] against its version list.
 ///
-/// When [MediaItem.mediaVersions] is populated (Plex hub/detail fetches) the
+/// When [MediaItem.mediaVersions] is populated (detail fetches) the
 /// index is verified and the matched version's real id is returned. When it
 /// isn't (Jellyfin resume rows omit `MediaSources`), the stored index and
 /// signature pass through with a null sourceId — an unverified id from a
@@ -343,8 +343,8 @@ Future<bool?> navigateToVideoPlayer(
   final sourceRoute = ModalRoute.of(context);
   final downloadProvider = context.read<DownloadProvider>();
   final launchMusic = launchObserver == null ? null : context.read<MusicPlaybackService>();
-  // Use the manager-routed lookup so Jellyfin items don't trip the
-  // Plex-only client. The player branches on the returned type internally.
+  // Use the manager-routed lookup so each item gets its own server's client.
+  // The player branches on the returned type internally.
   final manager = context.read<MultiServerProvider>().serverManager;
   final offlineWatchService = context.read<OfflineWatchSyncService>();
   final serverId = serverIdOrNull(metadata.serverId);

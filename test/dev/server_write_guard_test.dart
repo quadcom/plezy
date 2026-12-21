@@ -32,7 +32,6 @@ void main() {
       expect(v('POST', '/Sessions/Playing/Progress'), ServerWriteVerdict.pretend);
       expect(v('POST', '/Sessions/Playing/Stopped'), ServerWriteVerdict.pretend);
       expect(v('POST', '/jellyfin/Sessions/Playing/Progress'), ServerWriteVerdict.pretend);
-      expect(v('POST', '/:/timeline'), ServerWriteVerdict.pretend);
     });
 
     test('what playback needs still passes', () {
@@ -40,9 +39,6 @@ void main() {
       expect(v('POST', '/LiveStreams/Close'), ServerWriteVerdict.allow);
       expect(v('DELETE', '/Videos/ActiveEncodings'), ServerWriteVerdict.allow);
       expect(v('POST', '/Sessions/Playing/Ping'), ServerWriteVerdict.allow);
-      expect(v('POST', '/playQueues'), ServerWriteVerdict.allow);
-      expect(v('POST', '/livetv/dvrs/1/channels/5/tune'), ServerWriteVerdict.allow);
-      expect(v('GET', '/:/timeline'), ServerWriteVerdict.allow, reason: 'Plex live TV heartbeat keeps the tuner');
     });
 
     test('watches, favourites, preferences and edits are refused', () {
@@ -54,15 +50,6 @@ void main() {
       expect(v('POST', '/Playlists'), ServerWriteVerdict.refuse);
       expect(v('DELETE', '/Items/abc'), ServerWriteVerdict.refuse);
       expect(v('POST', '/PlezyFin/OldSchool/Reminders'), ServerWriteVerdict.refuse);
-      expect(v('PUT', '/:/rate'), ServerWriteVerdict.refuse);
-    });
-
-    test('Plex writes sent as GET are refused', () {
-      expect(v('GET', '/:/scrobble'), ServerWriteVerdict.refuse);
-      expect(v('GET', '/:/unscrobble'), ServerWriteVerdict.refuse);
-      expect(v('GET', '/library/sections/3/refresh'), ServerWriteVerdict.refuse);
-      expect(v('GET', '/library/sections/3/analyze'), ServerWriteVerdict.refuse);
-      expect(v('GET', '/library/sections/3/all'), ServerWriteVerdict.allow);
     });
   });
 

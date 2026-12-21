@@ -70,7 +70,7 @@ class CompanionRemoteBinding {
   final String? Function() _serverId;
   final String Function() _itemId;
 
-  /// The DeviceId this player gives its media server (Jellyfin/Emby), so a
+  /// The DeviceId this player gives its media server (Jellyfin), so a
   /// remote can find this device's own entry in the server's `/Sessions`.
   final String? Function()? _sessionDeviceId;
 

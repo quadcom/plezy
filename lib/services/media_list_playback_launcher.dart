@@ -19,9 +19,7 @@ import 'settings_service.dart';
 import '../widgets/dialog_action_button.dart';
 import '../utils/error_message_utils.dart';
 
-/// Result type for play queue launches. Same shape as the previous
-/// [PlexPlayQueueLauncher] result so existing call sites can keep their
-/// pattern matching unchanged.
+/// Result type for play queue launches.
 sealed class PlayQueueResult {
   const PlayQueueResult();
 }
@@ -45,8 +43,7 @@ class PlayQueueError extends PlayQueueResult {
 
 /// Backend-neutral playback launcher for collections and playlists.
 ///
-/// Plex uses server-side `/playQueues` (one round trip, server tracks
-/// queue state). MediaBrowser servers have no equivalent — the concrete
+/// MediaBrowser servers have no server-side play queue — the concrete
 /// [JellyfinSequentialLauncher] builds an in-memory queue from playable
 /// descendants or playlist items. [MediaListPlaybackLauncher.forItem] picks
 /// the implementation by inspecting the item's backend.
@@ -56,8 +53,7 @@ abstract class MediaListPlaybackLauncher {
   ///
   /// [startItem] (optional) starts playback at that item rather than the head
   /// of the queue — used by the playlist detail screen's "tap an item to
-  /// start here" interaction. Plex passes it as `key` to `/playQueues`;
-  /// MediaBrowser rotates the locally-built queue. Ignored when [shuffle] is
+  /// start here" interaction. MediaBrowser rotates the locally-built queue. Ignored when [shuffle] is
   /// true.
   Future<PlayQueueResult> launchFromCollectionOrPlaylist({
     required Object item,
@@ -66,18 +62,14 @@ abstract class MediaListPlaybackLauncher {
     bool showLoadingIndicator = true,
   });
 
-  /// Launch shuffled playback for a show or season. Plex builds a server-side
-  /// `/playQueues` with `shuffle=1`; MediaBrowser fetches the full episode
+  /// Launch shuffled playback for a show or season. MediaBrowser fetches the full episode
   /// list via `fetchClientSideEpisodeQueue`, shuffles locally, and publishes
   /// through `setPlaybackFromLocalQueue` (same path as the sequential queue
   /// from `EpisodeNavigationService`).
   Future<PlayQueueResult> launchShuffledShow({required MediaItem metadata, bool showLoadingIndicator = true});
 
-  /// Launch playback from a folder row of the library tree. Everything each
-  /// backend needs is stamped onto [folder]: Plex builds a server-side
-  /// `/playQueues` from [MediaItem.backendFolderKey] (returning a
-  /// [PlayQueueError] when the row carries none), while MediaBrowser fetches
-  /// the folder's playable descendants and publishes a local queue.
+  /// Launch playback from a folder row of the library tree. MediaBrowser
+  /// fetches the folder's playable descendants and publishes a local queue.
   Future<PlayQueueResult> launchFromFolder({
     required MediaItem folder,
     required bool shuffle,

@@ -100,8 +100,8 @@ class FolderTreeViewState extends State<FolderTreeView> {
   }
 
   /// Folders/items returned by the backend's folder API and mapped to neutral
-  /// [MediaItem]s. Plex folder URLs survive in [MediaItem.raw]['key'];
-  /// MediaBrowser folders use the item id as their recursive parent id.
+  /// [MediaItem]s. Jellyfin folders use the item id as their recursive
+  /// parent id.
   List<MediaItem> _rootFolders = [];
   final Map<String, List<MediaItem>> _childrenCache = {};
   final Set<String> _expandedFolders = {};
@@ -115,7 +115,7 @@ class FolderTreeViewState extends State<FolderTreeView> {
   int _loadEpoch = 0;
 
   /// Stable expand/cache key for an expandable row: the backend folder key
-  /// where one exists (Plex `/folder` rows), the item id otherwise.
+  /// where one exists, the item id otherwise.
   String? _folderIdentity(MediaItem item) {
     if (!_isExpandable(item)) return null;
     return item.backendFolderKey ?? item.id;
@@ -572,7 +572,7 @@ class FolderTreeViewState extends State<FolderTreeView> {
 
     final flattened = <({MediaItem item, int depth, String path, MediaItem? parent})>[];
     _flattenTreeItems(_rootFolders, 0, '', null, flattened);
-    // Path alone isn't unique enough as identity (the same Plex item can
+    // Path alone isn't unique enough as identity (the same item can
     // appear under two folders), so combine it with the item id.
     final keys = [for (final entry in flattened) '${entry.path}:${entry.item.id}'];
 

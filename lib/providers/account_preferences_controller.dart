@@ -29,13 +29,6 @@ import '../utils/app_logger.dart';
 /// must not be torn out from under an in-flight request by a profile switch —
 /// instead the switch clears the cache here, so one user's preferences can
 /// never answer for another.
-///
-/// Plex preferences are read with the *active Home user's token* (minted via
-/// `/home/users/{uuid}/switch` and stored on the profile's
-/// [ProfileConnection] row). Falling back to the account-owner's token would
-/// silently return the *owner's* settings — wrong defaults for kid profiles,
-/// parental restrictions, etc. — so an unminted token yields no preferences
-/// until the binder writes it.
 class AccountPreferencesController extends ChangeNotifier with DisposableChangeNotifierMixin {
   AccountPreferencesController() {
     repository = AccountPreferencesRepository(sourceFor: _sourceFor);
@@ -379,8 +372,8 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
   }
 
   /// Build a transport for [ref], or null when the account is currently
-  /// unreachable. Resolved per call: a Plex Home token is minted lazily by the
-  /// binder and a MediaBrowser client only exists once its server is online.
+  /// unreachable. Resolved per call: a Jellyfin client only exists once its
+  /// server is online.
   Future<AccountPreferencesSource?> _sourceFor(AccountRef ref) async {
     final generation = _generation;
     AccountPreferenceAccount? selected;

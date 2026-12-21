@@ -23,8 +23,9 @@ enum FilterEditorKind {
   text,
 }
 
-/// Unit a numeric field is stored in, as Plex declares it in the field's
-/// `subType`. The editor asks for the unit a person would type and scales.
+/// Unit a numeric field is stored in. The editor asks for the unit a person
+/// would type and scales. Jellyfin declares no units, so its filters use
+/// [none].
 enum MediaFilterUnit {
   /// Stored as typed.
   none(1, null),
@@ -44,9 +45,8 @@ enum MediaFilterUnit {
   final String? suffix;
 }
 
-/// Field types a backend can declare. Plex publishes these in
-/// `/library/sections/{id}/all?includeMeta=1` (`Meta.FieldType`); the legacy
-/// `/filters` listing only distinguishes `string`, `integer` and `boolean`.
+/// Field types a backend can declare. Jellyfin's filters use `boolean`,
+/// `integer` (year) and `tag`.
 abstract final class MediaFilterType {
   static const boolean = 'boolean';
   static const integer = 'integer';
@@ -64,9 +64,8 @@ abstract final class MediaFilterField {
   static const contentRating = 'contentRating';
   static const tag = 'tag';
 
-  /// Plex-only: substring match over the item's full file path. Undocumented
-  /// but supported on movie and episode queries; it errors on show queries,
-  /// so the Plex client only offers it for those two kinds.
+  /// Substring match over the item's full file path. No Jellyfin filter
+  /// offers it.
   static const file = 'file';
 }
 
@@ -74,8 +73,7 @@ abstract final class MediaFilterField {
 /// backend can actually evaluate for it.
 @JsonSerializable()
 class MediaFilter {
-  /// Wire field name. Plex may qualify it by type (`show.genre`) when the
-  /// field belongs to a type other than the one being browsed.
+  /// Wire field name.
   @JsonKey(defaultValue: '')
   final String filter;
 
@@ -99,8 +97,8 @@ class MediaFilter {
   final MediaFilterUnit unit;
 
   /// Comparisons this backend supports for this field. Excluded from JSON:
-  /// the legacy Plex `/filters` rows carry no operator vocabulary, so those
-  /// fall back to [defaultOperatorsFor].
+  /// rows read back from JSON carry no operator vocabulary, so those fall
+  /// back to [defaultOperatorsFor].
   @JsonKey(includeFromJson: false, includeToJson: false)
   final List<LibraryFilterOperator> operators;
 
@@ -137,8 +135,8 @@ class MediaFilter {
   }
 
   /// Comparisons assumed when the backend declares a field type but no
-  /// operator list. Deliberately conservative: only the comparisons every
-  /// supported Plex version evaluates for that type.
+  /// operator list. Deliberately conservative: only the basic comparisons for
+  /// that type.
   static List<LibraryFilterOperator> defaultOperatorsFor(String filterType) {
     return switch (filterType) {
       MediaFilterType.boolean => const [LibraryFilterOperator.is_, LibraryFilterOperator.isNot],
@@ -148,7 +146,7 @@ class MediaFilter {
         LibraryFilterOperator.atLeast,
         LibraryFilterOperator.atMost,
       ],
-      // PMS publishes only the two bounds for a date.
+      // A date only takes the two bounds.
       MediaFilterType.date => const [LibraryFilterOperator.atLeast, LibraryFilterOperator.atMost],
       _ => const [LibraryFilterOperator.is_, LibraryFilterOperator.isNot],
     };
@@ -170,12 +168,11 @@ class MediaFilterValue {
   Map<String, dynamic> toJson() => _$MediaFilterValueToJson(this);
 }
 
-/// Canonical filter identity carried by Plex query/path keys or plain backend ids.
+/// Canonical filter identity carried by query/path keys or plain backend ids.
 ///
-/// Plex hands some value ids out already percent-encoded (`audioLayout` lists
-/// `5%2E1`, `contentRating` lists `16%2B`). They are decoded here so the id
-/// kept in a clause is the literal value: encoding it a second time on the
-/// wire selects nothing (`audioLayout=5%252E1` → 0 rows, `5.1` → 17).
+/// Value ids that arrive already percent-encoded (`5%2E1`, `16%2B`) are
+/// decoded here so the id kept in a clause is the literal value: encoding it
+/// a second time on the wire selects nothing.
 String libraryFilterValueId(String key, String filterName) {
   if (key.contains('?')) {
     final queryString = key.substring(key.indexOf('?') + 1);

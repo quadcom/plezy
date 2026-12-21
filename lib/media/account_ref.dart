@@ -7,10 +7,9 @@ import 'media_backend.dart';
 /// `clientScopeId`, which names a scoped client on one server. The account is
 /// the unit of storage, so it is the unit of identity here: one account per
 /// [JellyfinConnection], i.e. per `{serverMachineId}/{userId}` — the same
-/// string as the connection id. Two users on one server are two accounts; the
-/// same user on Jellyfin and Emby are two accounts.
+/// string as the connection id. Two users on one server are two accounts.
 class AccountRef {
-  /// A Jellyfin or Emby account: [connectionId] is the `JellyfinConnection.id`
+  /// A Jellyfin account: [connectionId] is the `JellyfinConnection.id`
   /// compound `{serverMachineId}/{userId}`.
   const AccountRef.mediaBrowser({required this.backend, required this.connectionId});
 

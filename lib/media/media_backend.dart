@@ -38,7 +38,7 @@ enum MediaBackend {
     }
   }
 
-  /// True for backends served by the MediaBrowser HTTP API — every backend
-  /// now that Plex is gone.
+  /// True for backends served by the MediaBrowser HTTP API — Jellyfin, the
+  /// only backend.
   bool get usesMediaBrowserApi => true;
 }

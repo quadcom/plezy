@@ -20,15 +20,14 @@ import 'playlist_items_loader.dart';
 /// Backend-neutral launcher for MediaBrowser collections, playlists, and
 /// folders.
 ///
-/// Jellyfin and Emby have no server-side queue resource — the client fetches
+/// Jellyfin has no server-side queue resource — the client fetches
 /// children (collection) or playlist items, applies shuffle locally, and hands
 /// the flat list to [PlaybackStateProvider] via
 /// [PlaybackStateProvider.setPlaybackFromLocalQueue], which the player already
 /// consumes (mirrors the path [EpisodeNavigationService] uses for episode
 /// windows).
 ///
-/// The persisted `jellyfin:` queue-id prefix predates Emby support and covers
-/// both dialects. It must remain stable so existing saved queues keep working.
+/// The persisted `jellyfin:` queue-id prefix must remain stable so existing saved queues keep working.
 class JellyfinSequentialLauncher extends MediaListPlaybackLauncher {
   final BuildContext context;
 

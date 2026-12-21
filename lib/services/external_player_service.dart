@@ -57,9 +57,9 @@ class _ExternalPlayerLaunchResult {
 class ExternalPlayerService {
   /// Launch an external player with either a pre-resolved [videoUrl] (e.g.
   /// a local file path for downloaded content) or by asking [client] to
-  /// resolve the streaming URL for [metadata]. Each backend implements
-  /// `resolveExternalPlaybackUrl` for the right shape (Plex part URL,
-  /// Jellyfin `/Videos/{id}/stream.{container}?Static=true`).
+  /// resolve the streaming URL for [metadata] via
+  /// `resolveExternalPlaybackUrl` (Jellyfin
+  /// `/Videos/{id}/stream.{container}?Static=true`).
   static Future<bool> launch({
     required BuildContext context,
     MediaItem? metadata,
@@ -231,7 +231,7 @@ class ExternalPlayerService {
       duration: duration.inMilliseconds,
       watchedThreshold: client.watchedThreshold,
       // MediaBrowser persists stopped progress only for a session opened by
-      // Started; Plex persists every timeline report independently.
+      // Started.
       serverAcknowledged: !metadata.backend.usesMediaBrowserApi || startedSucceeded,
     );
 
@@ -244,7 +244,7 @@ class ExternalPlayerService {
         // reportPlaybackStopped above marks the item played on backends that
         // support it (Jellyfin); markWatchedFromPlaybackStop then only emits the
         // local watch event there to avoid double-scrobbling via the Trakt
-        // plugin (#1287). Plex still issues the explicit server call.
+        // plugin (#1287).
         await client.markWatchedFromPlaybackStop(metadata);
         if (!current()) return;
         unawaited(TrackerCoordinator.instance.markWatched(metadata, client));

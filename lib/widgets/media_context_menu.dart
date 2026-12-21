@@ -183,8 +183,8 @@ class MediaContextMenu extends StatefulWidget {
   final VoidCallback? onListRefresh;
 
   /// Plays the item's trailer. When non-null a "Play trailer" item is added to
-  /// the menu. Only the detail screen passes this (it resolves the trailer from
-  /// Plex extras), so the item never appears on card/browse context menus. This
+  /// the menu. Only the detail screen passes this (it resolves the trailer
+  /// itself), so the item never appears on card/browse context menus. This
   /// keeps the trailer reachable even when the detail row hides its trailer
   /// button to fit a small screen.
   final VoidCallback? onPlayTrailer;
@@ -279,7 +279,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
 
   /// Ask the server whether the signed-in user may delete [item] right now.
   ///
-  /// Returns `null` when the backend exposes no per-item permission (Plex),
+  /// Returns `null` when the backend exposes no per-item permission,
   /// which leaves the account-level gate in charge, and `false` for every
   /// unknown on a backend that does expose one — offline, server down, request
   /// failed or timed out. The probe blocks the menu opening, so it is bounded
@@ -403,7 +403,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final canEditMetadata = isAdmin && supportsMetadataEdit(mediaClient, mediaKind);
 
     // Watchlist (movies and shows), backed by the connected catalog sources
-    // (Trakt, Plex, MAL, ...). Whether THIS item resolves in a source needs
+    // (Trakt, MAL, ...). Whether THIS item resolves in a source needs
     // its external ids, which load lazily: the entry defaults to "Add" — an
     // idempotent no-op when the item turns out to be listed already — and
     // only offers "Remove" once cached candidates prove membership, so a
@@ -592,12 +592,10 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final isMovieOrEpisode = mediaKind == MediaKind.movie || mediaKind == MediaKind.episode;
     // Play Version (for episodes and movies). Hidden when there's
     // nothing to choose: a single source on a backend that can't
-    // transcode (Jellyfin v1, or Plex installs without a working
-    // transcoder) would just bounce straight to playback with default
-    // settings, which is what the regular Play action already does.
-    // Both backends inline their version list in browse responses
-    // (`Media[]` for Plex, `MediaSources` for Jellyfin), so the count
-    // is known up front. Also hidden while the item's server is
+    // transcode (Jellyfin v1) would just bounce straight to playback with
+    // default settings, which is what the regular Play action already does.
+    // Jellyfin inlines its version list (`MediaSources`) in browse
+    // responses, so the count is known up front. Also hidden while the item's server is
     // unreachable: at most one version exists locally and plain Play
     // already targets it, so the picker would be a no-op detour
     // offering versions that can't play (issue #1440).
@@ -606,10 +604,9 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (isMovieOrEpisode && (hasVersionChoice || menu.canTranscode) && menu.itemServerOnline)
         _MenuAction(value: 'play_version', icon: Symbols.video_file_rounded, label: t.mediaMenu.playVersion),
       // File Info — every file-backed leaf kind (movies, episodes, tracks,
-      // clips). Backend-neutral: both PlexClient and JellyfinClient implement
-      // [MediaServerClient.getFileInfo], reading codec/stream metadata from
-      // `Media`/`MediaSources` respectively. Container kinds are excluded by
-      // [MediaKind.hasFileInfo] because neither backend attaches media sources
+      // clips). [MediaServerClient.getFileInfo] reads codec/stream metadata
+      // from `MediaSources`. Container kinds are excluded by
+      // [MediaKind.hasFileInfo] because the server attaches no media sources
       // to them — a show/season/album/artist entry would only ever produce the
       // "not available" snackbar. Hidden when the item has no backend marker
       // so we don't fan out to an arbitrary client.
@@ -650,9 +647,8 @@ class MediaContextMenuState extends State<MediaContextMenu> {
           label: menu.watchlistRemoveOffered ? t.explore.removeFromWatchlist : t.explore.addToWatchlist,
         ),
       // Delete media item (for episodes, movies, shows, and seasons). Routed
-      // through `MediaServerClient.deleteMediaItem`, which every backend
-      // implements (DELETE /library/metadata/{id} for Plex and
-      // DELETE /Items/{id} for MediaBrowser servers); the kind and permission checks were
+      // through `MediaServerClient.deleteMediaItem` (DELETE /Items/{id}); the
+      // kind and permission checks were
       // resolved together in [_resolveMenuContext].
       //
       // The label names the kind. One shared "Delete from server" string for
@@ -1129,8 +1125,8 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (metadataEditStringListEquals(result, original)) return;
       draft.setValue('label', result);
 
-      // Re-show the spinner for the write: Plex saves can be several
-      // sequential PUTs and MediaBrowser re-posts the whole DTO, so the card
+      // Re-show the spinner for the write: Jellyfin re-posts the whole DTO,
+      // so the card
       // must not be interactive (and re-launchable) mid-save.
       if (context.mounted) {
         loadingDialog.show(
@@ -1219,10 +1215,8 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     }
   }
 
-  /// Handle shuffle play using play queues — dispatches via the
-  /// neutral [MediaListPlaybackLauncher] so Jellyfin items get routed to
-  /// `JellyfinSequentialLauncher` instead of falling through to the
-  /// Plex-only `/playQueues` flow.
+  /// Handle shuffle play — dispatches via [MediaListPlaybackLauncher], which
+  /// builds the shuffled queue client-side.
   Future<void> _handleShufflePlayWithQueue(BuildContext context) async {
     final mediaItem = _mediaItem;
     if (mediaItem == null) return;
@@ -1257,9 +1251,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
 
   /// Launch playback for collection or playlist.
   ///
-  /// Dispatches to the right launcher implementation based on the item's
-  /// backend — Plex uses server-side `/playQueues`, Jellyfin builds an
-  /// in-memory queue locally.
+  /// The launcher builds an in-memory queue locally.
   Future<void> _launchCollectionOrPlaylist(BuildContext context, {required bool shuffle}) async {
     final playlist = _playlist;
     if (playlist != null && playlist.playlistType == 'audio') {

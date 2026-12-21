@@ -7,7 +7,7 @@ import 'jellyfin_display_metadata.dart';
 import 'jellyfin_mappers.dart';
 
 /// Translate a Jellyfin `MediaSource` JSON object into [MediaSourceInfo] so the
-/// existing Plex-shaped track picker can render readable labels and the
+/// track picker can render readable labels and the
 /// auto-track-selection has a `selected` flag to honour. Exposed as a
 /// top-level function for unit testing the field mapping without spinning
 /// up a [PlaybackInitializationService] or a [JellyfinClient].
@@ -29,9 +29,8 @@ MediaSourceInfo jellyfinMediaSourceToMediaSourceInfo(
 }) {
   final rawStreams = source['MediaStreams'];
   final parsedStreams = walkStreams(rawStreams is List ? rawStreams : null, const JellyfinFileInfoStreamReader());
-  // partId stays null for Jellyfin because Plex's `/library/parts/{id}`
-  // select-stream endpoint has no Jellyfin equivalent. Jellyfin track
-  // persistence is driven by `/Sessions/Playing/Progress` stream indexes.
+  // partId stays null: Jellyfin has no per-part select-stream endpoint.
+  // Track choices persist through `/Sessions/Playing/Progress` stream indexes.
   const int? partId = null;
   final defaultAudioStreamIndex = flexibleInt(source['DefaultAudioStreamIndex']);
   final defaultSubtitleStreamIndex = flexibleInt(source['DefaultSubtitleStreamIndex']);
@@ -51,15 +50,6 @@ MediaSourceInfo jellyfinMediaSourceToMediaSourceInfo(
 
   final mediaSourceId = source['Id'] as String?;
   final trickplayByWidth = _parseTrickplayManifest(trickplay, mediaSourceId);
-  // Picture aspect from the video stream's dimensions — the same source
-  // `jellyfinDisplayCriteriaFromStream` reads. Scrub previews derive aspect
-  // from the trickplay tile manifest instead.
-  final videoStream = parsedStreams.videoStream;
-  final videoWidth = flexibleInt(videoStream?['Width']);
-  final videoHeight = flexibleInt(videoStream?['Height']);
-  final videoAspectRatio = videoWidth != null && videoHeight != null && videoHeight > 0
-      ? videoWidth / videoHeight
-      : null;
 
   return MediaSourceInfo(
     videoUrl: '',
@@ -73,7 +63,6 @@ MediaSourceInfo jellyfinMediaSourceToMediaSourceInfo(
     defaultAudioStreamIndex: defaultAudioStreamIndex,
     defaultSubtitleStreamIndex: defaultSubtitleStreamIndex,
     trickplayByWidth: trickplayByWidth,
-    videoAspectRatio: videoAspectRatio,
   );
 }
 
@@ -100,7 +89,7 @@ List<MediaSubtitleTrack> _withDefaultSubtitleSelection(List<MediaSubtitleTrack> 
 
 /// Parse Jellyfin chapters from the raw `BaseItemDto` payload into neutral
 /// playback extras. Native Jellyfin media segments are passed in separately;
-/// chapter title fallback uses the same intro/credits patterns as Plex.
+/// chapter titles fall back to the intro/credits title patterns.
 PlaybackExtras jellyfinPlaybackExtrasFromRaw(
   dynamic raw,
   String itemId, {

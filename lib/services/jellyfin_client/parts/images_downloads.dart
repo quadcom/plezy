@@ -3,7 +3,7 @@ part of '../../jellyfin_client.dart';
 mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
   /// [cover] is accepted for interface parity and ignored: `maxWidth`/
   /// `maxHeight` already scale the long axis to fit inside the box, so
-  /// Jellyfin never overshoots the way Plex's `minSize=1` transcode does.
+  /// Jellyfin never overshoots the box.
   @override
   String thumbnailUrl(String? path, {int? width, int? height, bool cover = true}) {
     if (path == null || path.isEmpty) return '';
@@ -19,8 +19,8 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
     return uri.replace(queryParameters: params).toString();
   }
 
-  /// Jellyfin doesn't expose an external-URL proxy endpoint comparable to
-  /// Plex's `/photo/:/transcode?url=...`. External URLs pass through.
+  /// Jellyfin doesn't expose an external-URL image proxy endpoint. External
+  /// URLs pass through.
   @override
   String externalImageUrl(String url, {int? width, int? height, bool cover = true}) => url;
 

@@ -199,7 +199,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   }) async {
     // A shuffled queue opts out of resume when the user asked for it (#2303):
     // every item opens at 0:00, including episodes reached through
-    // auto-advance and Plex server-side window refetches. Explicit requests
+    // auto-advance. Explicit requests
     // still win, so the flag is only read when no request is in play.
     final shuffleFromBeginning =
         requested == null &&
@@ -1140,9 +1140,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
 
     if (beforeTrackSetup != null && !await beforeTrackSetup()) return false;
 
-    // Track manager: owns track selection and Plex immediate stream writes.
-    // Jellyfin persists selected stream indexes through playback progress
-    // reports instead.
+    // Track manager: owns track selection. Jellyfin persists selected stream
+    // indexes through playback progress reports.
     final trackManager = _buildTrackManager(
       forPlayer: currentPlayer,
       metadata: metadata,

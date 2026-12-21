@@ -18,10 +18,10 @@ class AccountPreferenceTarget {
 
   final AccountRef ref;
 
-  /// Primary row label: server name (MediaBrowser) or account label (Plex).
+  /// Primary row label: the server name.
   final String label;
 
-  /// Secondary row label: user · URL (MediaBrowser) or Home user (Plex).
+  /// Secondary row label: user · URL.
   final String? subtitle;
 
   /// Whether the profile designated this connection as its picker default.

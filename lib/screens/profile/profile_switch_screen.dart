@@ -28,12 +28,11 @@ import 'pin_entry_dialog.dart';
 import 'profile_teardown.dart';
 import 'profile_detail_screen.dart';
 
-/// Flat picker showing every [Profile] in the system — Plex Home users
-/// auto-surfaced from connected accounts, plus user-created locals.
+/// Flat picker showing every [Profile] in the system (all user-created
+/// local profiles).
 ///
 /// Each tile shows avatar, name, an Active badge for the current profile,
-/// and one backend chip per connection bound to the profile (parent Plex
-/// account + any borrowed connections for Plex Home users).
+/// and one backend chip per connection bound to the profile.
 class ProfileSwitchScreen extends StatefulWidget {
   final bool requireSelection;
 
@@ -238,9 +237,8 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
                   chips: _chipsFor(profile, activeProvider),
                   onTap: () => _switchTo(profile),
                   onLongPress: hasMenu ? () => _openProfileMenu(profile) : null,
-                  // Manage available for any profile — adding/removing
-                  // borrowed connections is supported on plex_home too. Delete
-                  // stays local-only (Plex Home users are owned by Plex).
+                  // Manage and Delete are available for any profile (all are
+                  // local).
                   onManage: onManage,
                   onDelete: onDelete,
                   menuFocusNode: menuFocusNode,
@@ -264,8 +262,7 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
   /// Gate Manage/Delete on a non-active, PIN-protected local profile behind
   /// its PIN: without this the picker menu bypasses the lock entirely
   /// ([ProfileDetailScreen] exposes rename, PIN removal, and connection
-  /// edits). The active profile already proved its PIN at switch time, and
-  /// Plex Home profiles keep their server-side PIN flow. Loops on wrong
+  /// edits). The active profile already proved its PIN at switch time. Loops on wrong
   /// entries with the same shake-on-error pattern as activation — see
   /// [showPinEntryDialog].
   Future<bool> _verifyPinForProfileAction(Profile profile) async {

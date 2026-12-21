@@ -206,8 +206,8 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
   }
 
   /// Negotiate a stream URL + session identity for [channelKey].
-  /// Jellyfin-only: Plex live URLs are only valid after a tune, so the shared
-  /// entry point is [startPlayback].
+  /// Jellyfin-only, not part of the shared interface: the shared entry point
+  /// is [startPlayback].
   ///
   /// The server yields one of two real outcomes — HTTP direct *stream* is
   /// hard-disabled server-side, so `SupportsDirectStream` never comes back

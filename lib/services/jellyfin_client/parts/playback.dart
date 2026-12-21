@@ -621,7 +621,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   /// Returns `null` when the item doesn't exist or has no `MediaSources`.
   /// [sourceId] wins when present because Jellyfin plugins may reorder merged
   /// `MediaSources` between requests. [sourceIndex] is clamped to the valid
-  /// range as a fallback to mirror Plex's `parseVideoPlaybackDataFromJson`.
+  /// range as a fallback.
   @override
   Future<JellyfinPlaybackBundle?> fetchPlaybackBundle(
     String itemId, {
@@ -849,8 +849,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
           'CodecProfiles': const <Map<String, Object?>>[],
           // fMP4 segments instead of MPEG-TS (#2131): ts cannot carry AV1,
           // so a server with an AV1 hardware encoder could never pick it.
-          // Every mpv backend already consumes fMP4 HLS — the Plex VOD
-          // target has shipped it since issue #1859.
+          // mpv already consumes fMP4 HLS (#1859).
           'TranscodingProfiles': <Map<String, Object?>>[
             {
               'Type': 'Video',
@@ -1031,7 +1030,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
 
   /// Tell the server the user has started playing [itemId].
   ///
-  /// [duration] is accepted for interface symmetry with Plex but ignored —
+  /// [duration] is accepted for interface symmetry but ignored —
   /// Jellyfin's `/Sessions/Playing` body has no slot for it. Stream indexes
   /// are still sent so the active session reflects the chosen tracks.
   @override
@@ -1091,7 +1090,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   );
 
   /// End-of-playback signal. Final position becomes the resume bookmark.
-  /// [duration] is accepted for interface symmetry with Plex but ignored.
+  /// [duration] is accepted for interface symmetry but ignored.
   ///
   /// The stream indexes ride this call too, not just the progress pings: a
   /// pick made inside the last progress interval would otherwise never reach

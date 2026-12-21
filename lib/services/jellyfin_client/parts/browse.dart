@@ -108,7 +108,7 @@ const _nextUpDateCutoffDays = 365;
 String _nextUpDateCutoff() =>
     DateTime.now().toUtc().subtract(const Duration(days: _nextUpDateCutoffDays)).toIso8601String();
 
-/// Existing episode-row requests can show Plex-style quality labels when the
+/// Existing episode-row requests can show quality labels when the
 /// response includes `MediaSources`. Keep this off broad library/search/latest
 /// queries because it is the heaviest item field Jellyfin returns.
 const _baseEpisodeRowFields = '$_baseBrowseFields,MediaSources';
@@ -307,8 +307,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// tabs refresh (main_screen `_primeOnlineServices` awaits `loadLibraries()`),
   /// so this is already warm by the time the user can type, and every later
   /// load replaces it — search can never be working from a staler library list
-  /// than the one on screen. Dies with the client, like Plex's
-  /// `_providerLibraries`.
+  /// than the one on screen. Dies with the client.
   List<MediaLibrary>? _loadedLibraryViews;
 
   /// In-flight `/Views` request, shared by concurrent callers.
@@ -317,8 +316,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// `DataAggregationService.getHubsFromAllServers` both ask for libraries at
   /// the same time, and the hub fan-out sits *serially* behind its copy. Two
   /// identical uncached round trips is a full RTT of pure cold-start latency on
-  /// a remote server (#1784). Plex has never paid it — its library list comes
-  /// from the `/media/providers` response cached at client creation.
+  /// a remote server (#1784).
   ///
   /// Single-flight only: once the request settles the next caller re-fetches,
   /// so a library added server-side still shows up on the next refresh.
@@ -372,7 +370,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     ];
     // Jellyfin surfaces collection (BoxSet) and playlist roots as
     // top-level views. We expose those as per-library tabs instead of
-    // standalone library entries — matches the Plex shape and avoids
+    // standalone library entries, which avoids
     // duplicating the same data in two navigation slots.
     return items
         .where((view) {
@@ -418,7 +416,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     // `/Items?IncludeItemTypes=MusicArtist`: the /Items query only returns
     // folder-derived artists under their folder names, missing tag-only
     // per-track artists entirely (and folder names can differ from the tag
-    // names shown everywhere else). AlbumArtists matches Plex's "album
+    // names shown everywhere else). AlbumArtists gives the "album
     // artists" library semantic. The branch lives here rather than in the
     // translator because the translator's contract is query *parameters*
     // only — the endpoint choice is client routing, like the seasons vs
@@ -450,8 +448,8 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
 
   /// Jellyfin's `/Items/Filters` returns Genres / OfficialRatings / Tags /
   /// Years in one call. The unwatched/unplayed boolean remains synthetic
-  /// because Jellyfin exposes it as an `/Items` query filter. Keys are translated to Plex's filter
-  /// naming so a selection round-trips through the neutral clause model
+  /// because Jellyfin exposes it as an `/Items` query filter. Keys are translated to the app's
+  /// neutral filter naming so a selection round-trips through the clause model
   /// unchanged; the synthesised `MediaFilter.key` keeps the historic
   /// `jellyfin:` prefix so existing cached preferences remain valid.
   @override
@@ -655,7 +653,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     return sorts;
   }
 
-  /// Jellyfin internalisation of the Plex-style filter map → [LibraryQuery]
+  /// Jellyfin internalisation of the neutral filter map → [LibraryQuery]
   /// translation. Routes through [_fetchLibraryContent] so the
   /// [JellyfinLibraryQueryTranslator] handles the actual `/Items` query.
   ///
@@ -681,7 +679,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// Queue a metadata refresh for the library. Jellyfin treats a library
   /// view as an item, so we POST to `/Items/{id}/Refresh`. `FullRefresh`
   /// re-pulls metadata from configured providers; `replaceAllMetadata=false`
-  /// preserves user edits — same UX as Plex's `refresh?force=1`.
+  /// preserves user edits.
   @override
   Future<void> refreshLibraryMetadata(String libraryId) async {
     final response = await _http.post(
@@ -696,11 +694,11 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     throwIfHttpError(response);
   }
 
-  /// Jellyfin has no single-round-trip equivalent of Plex's
-  /// `?includeOnDeck=1`. We approximate it for shows by chaining a second
+  /// Jellyfin has no single round trip for an item plus its "on deck"
+  /// episode. We approximate it for shows by chaining a second
   /// request to `/Shows/NextUp` filtered by `seriesId`. NextUp's defaults
-  /// (`enableResumable=true`, `disableFirstEpisode=false`) match Plex
-  /// OnDeck semantics: returns the resume episode when one exists, or S1E1
+  /// (`enableResumable=true`, `disableFirstEpisode=false`) give
+  /// on-deck semantics: returns the resume episode when one exists, or S1E1
   /// when the user hasn't started. Movies and other kinds short-circuit.
   ///
   /// The detail payload carries no library field of any kind, so the owning
@@ -1407,8 +1405,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     const concurrency = 3;
     // Legs can overlap: `/Artists` resolves parentId to an *ancestor* filter,
     // so an artist with tracks in two visible music libraries comes back from
-    // both. Ranking does not deduplicate, so the first hit wins here — the
-    // same merge the Plex search does across its supplemental legs.
+    // both. Ranking does not deduplicate, so the first hit wins here.
     final deduplicated = <String, MediaItem>{};
     for (var start = 0; start < visible.length; start += concurrency) {
       abort?.throwIfAborted();
@@ -2719,8 +2716,8 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// GET [path], optionally under a hub-surface transport policy ([retry]):
   /// one whole-request deadline, retries only on immediate connection errors,
   /// and **no endpoint failover** — a slow hub row must not move the whole
-  /// client off an otherwise working endpoint (same policy as Plex's three hub
-  /// fetches; see [retryTransientMediaServerCall] / [FailoverHttpClient]).
+  /// client off an otherwise working endpoint (see
+  /// [retryTransientMediaServerCall] / [FailoverHttpClient]).
   ///
   /// [timeout] and [allowEndpointFailover] configure the un-retried path only; a
   /// [retry] policy carries its own deadline and always disables failover.

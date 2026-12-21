@@ -42,7 +42,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
     if (!mounted || currentPlayer == null) return PlaybackSourceChangeOutcome.unavailable;
     // Live streams have no version/quality/audio catalog to switch; the only
     // source change a live session supports is its server-side subtitle
-    // delivery (Plex burn-on-request, issue #1983).
+    // delivery (burn-on-request, issue #1983).
     final isLiveSubtitleSwitch =
         widget.isLive &&
         newSubtitleChoice != null &&
@@ -531,7 +531,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
         if (!isCurrentReload()) return MediaReloadOutcome.superseded;
 
         // Local resume lookup can overlap the old stop, but source resolution
-        // below must not: Plex can use that stop to terminate any new
+        // below must not: the server can use that stop to terminate any new
         // transcode sharing this playback session identifier.
         final stoppedProgressFuture = _sendStoppedProgressOnce();
 

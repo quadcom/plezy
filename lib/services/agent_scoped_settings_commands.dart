@@ -915,7 +915,7 @@ class AgentScopedSettingsCommands {
           'string',
           'backendOwned',
           () => {'value': profile.displayName},
-          'Plex owns this profile name.',
+          'The server owns this profile name.',
         ),
       _valueEntry(
         guard,

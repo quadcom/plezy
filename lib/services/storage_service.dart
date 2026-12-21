@@ -153,9 +153,8 @@ class StorageService extends BaseSharedPreferencesService {
   }
 
   /// Return the persisted device identifier, generating and saving a UUID on
-  /// first call. Used by Plex's `X-Plex-Client-Identifier` header so plex.tv
-  /// sees the same device across launches; not Plex-specific in itself —
-  /// Jellyfin's `DeviceId` header reuses the same value too.
+  /// first call. Jellyfin's `DeviceId` header uses it so the server sees the
+  /// same device across launches.
   Future<String> getOrCreateClientIdentifier() async {
     final existing = readNullableString(_keyClientId);
     if (existing != null && existing.isNotEmpty) return existing;
@@ -466,9 +465,8 @@ class StorageService extends BaseSharedPreferencesService {
   }
 
   // `lastUsedAt` for ordering and future filtering of profiles by recency
-  // (currently surfaced via `Profile.lastUsedAt`). Stored separately so it
-  // works for both DB-backed local profiles and virtual Plex Home profiles
-  // (which don't have a Profile row to update).
+  // (currently surfaced via `Profile.lastUsedAt`). Stored separately from
+  // the Profile row.
   Future<void> markProfileUsed(String profileId, DateTime at) async {
     await prefs.setInt('$_prefixProfileLastUsed$profileId', at.millisecondsSinceEpoch);
   }
@@ -486,10 +484,9 @@ class StorageService extends BaseSharedPreferencesService {
     await prefs.remove('$_prefixProfileLastUsed$profileId');
   }
 
-  /// Remove every user-scoped pref under [profileId]'s scope. For Plex Home
-  /// profiles the scope is the home-user uuid, which is shared by any borrow
-  /// of the same home user — only call when that user's access is being torn
-  /// down entirely (profile delete / account sign-out).
+  /// Remove every user-scoped pref under [profileId]'s scope. Only call when
+  /// that profile's access is being torn down entirely (profile delete /
+  /// account sign-out).
   Future<void> clearUserScopedPreferencesForProfile(String profileId) async {
     await _clearKeysWithPrefix(_userPrefixForProfileId(profileId));
   }

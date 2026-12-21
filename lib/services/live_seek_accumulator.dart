@@ -12,7 +12,8 @@ typedef LiveSeekBy = int Function(int deltaSeconds);
 /// Coalesces rapid relative live-TV skips into a single transcode re-open.
 ///
 /// Live time-shift seeks don't use `player.seek()` — each one re-opens a fresh
-/// Plex transcode session at an epoch offset. This accumulates a stable
+/// transcode session at an epoch offset. (No current backend can time-shift:
+/// Jellyfin's `canTimeShift` is false.) This accumulates a stable
 /// in-memory target ([pendingEpoch]) so every press adds onto the previous
 /// target rather than re-reading player state while a source replacement is
 /// in flight, then debounces the actual re-open so a whole burst collapses

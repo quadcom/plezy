@@ -340,7 +340,7 @@ Future<void> runInitialProfilePrompt({
     // a dead end. Mirror the boot guard — prune orphans and route to auth
     // when nothing selectable remains.
     if (activeProfile.active == null && activeProfile.profiles.isEmpty) {
-      // Offline, "unresolvable" may just be an unreachable plex.tv — don't
+      // Offline, "unresolvable" may just be an unreachable server — don't
       // kick the user to auth over it.
       if (!isOfflineMode && await hasConnections() && isMounted()) {
         appLogger.w('MainScreen: connections exist but no profiles resolved — settling session');
@@ -350,7 +350,7 @@ Future<void> runInitialProfilePrompt({
     }
 
     // Always prompt when there's no active profile but profiles exist
-    // (fresh sign-in with multiple Plex Home users): otherwise the binder
+    // (several profiles and none picked yet): otherwise the binder
     // has no profile to bind, and the user lands on an empty screen with
     // no way back to the picker.
     final hasNoActive = activeProfile.active == null && activeProfile.profiles.isNotEmpty;
@@ -420,7 +420,7 @@ class _MainScreenState extends State<MainScreen>
 
   /// Startup routed here explicitly offline. Keep the offline shell until a
   /// visible server actually connects; provider warmup can be optimistic when
-  /// failed Plex servers have no live client yet.
+  /// failed servers have no live client yet.
   bool _offlineUntilConnected = false;
 
   /// Prevents double-pushing the profile selection screen
@@ -492,11 +492,11 @@ class _MainScreenState extends State<MainScreen>
   /// fresh resume for rows the queue drain skipped while it was away.
   final Set<String> _resumeCoveredServerIds = {};
 
-  /// Listener that fires when [ActiveProfileBinder] settles (Plex *and*
-  /// Jellyfin both bound). Drives the once-per-launch priming of
+  /// Listener that fires when [ActiveProfileBinder] settles (every
+  /// connection bound). Drives the once-per-launch priming of
   /// LibrariesProvider + watch sync + tab fullRefresh — wiring this off
-  /// the first online-server emission instead would prime before
-  /// Jellyfin gets added, leaving its libraries out of the navbar.
+  /// the first online-server emission instead would prime before every
+  /// connection is added, leaving some libraries out of the navbar.
   VoidCallback? _bindingSettleListener;
   bool _startupServicesPrimed = false;
   Timer? _startupSettleTimeout;
@@ -637,8 +637,8 @@ class _MainScreenState extends State<MainScreen>
   /// [SetupScreen] path used to do all this before navigating to
   /// MainScreen; with the binder taking over for the connect, we hook
   /// into [ActiveProfileProvider.isBinding] (for the once-only priming,
-  /// which must wait for *all* connections — Plex *and* Jellyfin — to
-  /// land so the navbar shows libraries from both backends) and
+  /// which must wait for *all* connections to land so the navbar shows
+  /// libraries from every server) and
   /// [MultiServerManager.statusStream] (for download resume, which
   /// re-fires whenever a server comes online that the last resume didn't
   /// cover, so rows skipped while their server was offline get drained).
@@ -651,9 +651,9 @@ class _MainScreenState extends State<MainScreen>
     void primeServicesOnBindingSettle({bool fromTimeout = false}) {
       if (_startupServicesPrimed || !mounted) return;
       // Wait for the binder to finish — `_rebind` only flips `isBinding`
-      // false after both `_bindPlexHome` AND `_bindJoinRows` (where
-      // Jellyfin gets added) complete. Priming on the first Plex status
-      // emit instead would load libraries before Jellyfin is registered.
+      // false after `_bindJoinRows` (where the connections get added)
+      // completes. Priming on the first server status emit instead would
+      // load libraries before every connection is registered.
       //
       // The `fromTimeout` escape hatch lets the [_startupSettleTimeout]
       // bypass this gate if the binder has somehow not flipped the flag
@@ -679,13 +679,13 @@ class _MainScreenState extends State<MainScreen>
       // Wait for any online client before firing the resume — the download
       // pipeline is backend-neutral (resumeQueuedDownloads accepts a
       // MediaServerClient and per-item resolution picks up the right
-      // backend), so a Jellyfin-only setup can resume too.
+      // server).
       final onlineClients = manager.onlineClients;
       _resumeQueuedDownloadsForServers(onlineClients.keys.toSet(), onlineClients.values.firstOrNull);
     }
 
-    // Listen for binding-settle so the once-only priming runs after both
-    // Plex and Jellyfin are wired up.
+    // Listen for binding-settle so the once-only priming runs after every
+    // connection is wired up.
     _bindingSettleListener = () => primeServicesOnBindingSettle();
     activeProfile.addListener(_bindingSettleListener!);
 

@@ -45,9 +45,8 @@ class MediaControlsManager {
   /// Update media metadata displayed in OS media controls
   ///
   /// This includes title, artist, artwork, and duration. Backend-neutral —
-  /// the [MediaServerClient.thumbnailUrl] adapter handles per-backend URL
-  /// shape (Plex's `/photo/:/transcode` proxy vs. Jellyfin's
-  /// self-authenticated image URL).
+  /// the [MediaServerClient.thumbnailUrl] adapter handles the URL shape
+  /// (Jellyfin's self-authenticated image URL).
   Future<void> updateMetadata({required MediaItem metadata, MediaServerClient? client, Duration? duration}) async {
     if (_updatesSuspended) return;
 

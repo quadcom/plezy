@@ -21,10 +21,9 @@ sealed class LibrarySort with _$LibrarySort {
 
 /// Comparison carried by a [LibraryFilter].
 ///
-/// [wireSuffix] is Plex's own operator spelling minus its trailing `=`, which
-/// doubles as the query-string separator: `year>>=2015` is the key `year>>`
-/// with the value `2015`. Percent-encoding the suffix is fine (Plex decodes
-/// query keys); the separator itself must stay literal.
+/// [wireSuffix] is the operator's query-string spelling minus its trailing
+/// `=`, which doubles as the separator: `year>>=2015` is the key `year>>`
+/// with the value `2015`. The Jellyfin translator does not read it.
 ///
 /// [id] is the persisted form; never rename it.
 enum LibraryFilterOperator {
@@ -71,7 +70,7 @@ enum LibraryFilterOperator {
 
 /// A single filter clause: one field, one comparison, one or more values.
 ///
-/// Values inside a clause are OR-ed (Plex `genre=1,2`, Jellyfin `Genres=a|b`).
+/// Values inside a clause are OR-ed (Jellyfin `Genres=a|b`).
 /// Separate clauses AND, including two clauses on the same field — that is how
 /// a range (`year>>=2000` plus `year<<=2010`) and an intersection
 /// (`genre=1&genre=2`) are expressed.
@@ -110,8 +109,7 @@ sealed class LibraryFilter with _$LibraryFilter {
 }
 
 /// Backend-neutral library content query. Each backend's adapter translates
-/// these into its own query DSL (Plex `/library/sections/{id}/all?type=...`
-/// or Jellyfin `/Items?ParentId=...&Filters=...`).
+/// these into its own query DSL (Jellyfin `/Items?ParentId=...&Filters=...`).
 @freezed
 sealed class LibraryQuery with _$LibraryQuery {
   const factory LibraryQuery({

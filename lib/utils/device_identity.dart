@@ -9,15 +9,14 @@ import 'platform_detector.dart';
 
 /// What this install should call itself when talking to media servers and
 /// companion peers: a real platform name, the hardware model, and the
-/// user-facing device name (Plex dashboards show it as the "Player";
-/// Jellyfin as the "Device").
+/// user-facing device name (Jellyfin shows it as the "Device").
 class DeviceIdentity {
   /// 'Android' | 'iOS' | 'tvOS' | 'macOS' | 'Windows' | 'Linux', falling back
   /// to [Platform.operatingSystem] when detection fails.
   final String platform;
 
-  /// Hardware model for `X-Plex-Device`, e.g. 'AFTKM' (Fire TV), 'iPhone',
-  /// 'Apple TV'. Null when unresolvable.
+  /// Hardware model, e.g. 'AFTKM' (Fire TV), 'iPhone', 'Apple TV'. The
+  /// Jellyfin device name falls back to it. Null when unresolvable.
   final String? deviceModel;
 
   /// Friendly, usually user-assigned name (Settings > About > Device name on

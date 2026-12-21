@@ -2,19 +2,17 @@ import 'app_logger.dart';
 import 'media_server_http_client.dart';
 import '../exceptions/media_server_exceptions.dart';
 
-/// [MediaServerHttpClient] with endpoint failover, shared by both backends
-/// (the single implementation of what used to be `PlexClient._getWithFailover`
-/// and `_JellyfinFailoverHttpClient`).
+/// [MediaServerHttpClient] with endpoint failover, used by the Jellyfin
+/// client.
 ///
 /// Semantics — decided once, here ([retryTransientMediaServerCall]'s doc
 /// cross-references this):
 ///
 /// - **Failover is for GETs and explicitly replay-safe POSTs.** Mutations
-///   (POST/PUT/DELETE) fail fast by default on both backends: replaying a
-///   mutation against a second endpoint when the first was flaky-but-alive
-///   risks double-application. A POST whose replay is harmless may opt in
-///   with `allowEndpointFailover: true` (Plex play-queue creation does — an
-///   orphaned duplicate queue on the server is inert).
+///   (POST/PUT/DELETE) fail fast by default: replaying a mutation against a
+///   second endpoint when the first was flaky-but-alive risks
+///   double-application. A POST whose replay is harmless may opt in
+///   with `allowEndpointFailover: true`.
 /// - **Trigger:** a transient transport failure
 ///   ([MediaServerHttpException.isTransient]) or a 5xx — whether thrown or
 ///   returned as a response. 4xx answers never trigger failover. A
@@ -58,8 +56,8 @@ class FailoverHttpClient extends MediaServerHttpClient {
     this.validateCandidate,
   }) : _endpointManager = prioritizedEndpoints.isNotEmpty ? EndpointFailoverManager(prioritizedEndpoints) : null;
 
-  /// Backend name for log lines ('Plex' / 'Jellyfin') — keeps failover logs
-  /// greppable per backend now that the implementation is shared.
+  /// Backend name for log lines (e.g. 'Jellyfin') — keeps failover logs
+  /// greppable per backend.
   final String logLabel;
   final EndpointFailoverManager? _endpointManager;
 

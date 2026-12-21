@@ -19,9 +19,8 @@ class RatingInfo {
 /// The brand badge for an attributed source key.
 ///
 /// Rotten Tomatoes picks fresh/rotten and upright/spilled by the 60% threshold
-/// the tomatometer itself uses — the same state Plex encodes in
-/// `image.rating.ripe` / `.rotten` and Jellyfin's own web client applies to
-/// `CriticRating`.
+/// the tomatometer itself uses — the same state Jellyfin's own web client
+/// applies to `CriticRating`.
 ///
 /// Returns null for keys with no brand badge (`critic`, `audience`, `simkl`,
 /// `mal`, `anilist`, `trakt`); those stay labelled with their source name.
@@ -47,8 +46,8 @@ String? ratingSourceLabel(String source) => switch (source) {
   'imdb' => t.common.ratingSource.imdb,
   'tmdb' => t.common.ratingSource.tmdb,
   'rottenTomatoes' => t.common.ratingSource.rottenTomatoes,
-  // Plex splits Rotten Tomatoes into its two panels, so both the provenance
-  // and the critic/audience distinction survive.
+  // Rotten Tomatoes split into its two panels, so both the provenance and
+  // the critic/audience distinction survive.
   'rottenTomatoesCritic' => t.common.ratingSource.rottenTomatoesCritic,
   'rottenTomatoesAudience' => t.common.ratingSource.rottenTomatoesAudience,
   'simkl' => t.common.ratingSource.simkl,

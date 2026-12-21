@@ -123,14 +123,14 @@ class TrackControlsState {
   final MediaItem? metadata;
   final SubtitleDownloadedCallback? onSubtitleDownloaded;
 
-  /// Whether subtitle search is reachable for this server: the Plex server
-  /// proxies OpenSubtitles; a PlezyFin server offers it when its
+  /// Whether subtitle search is reachable for this server: a PlezyFin server
+  /// offers it when its
   /// `PlezyFin/Subtitles/Status` says Enabled and Allowed. The track sheet
   /// hides the "Search subtitles" tile when this is false.
   final bool subtitleSearchSupported;
 
   /// The version playing (Jellyfin `MediaSourceId`), so a PlezyFin search
-  /// matches that file. Null on Plex.
+  /// matches that file.
   final String? mediaSourceId;
 
   /// Old School's "Match source" (local/plans/old-school-match-source.md):
@@ -218,7 +218,7 @@ class TrackControlsState {
   /// Transcoded subtitle choices must be negotiated with the server and
   /// therefore replace the native rendition track list. A live session's
   /// server-side tracks work the same way — the stream is rebuilt with the
-  /// chosen track burned in (Plex live DVB subtitles, issue #1983) — while a
+  /// chosen track burned in (live DVB subtitles, issue #1983) — while a
   /// live stream that exposes none keeps the native list (in-band CEA
   /// captions, issue #1590).
   bool get canUseSourceSubtitles =>
@@ -250,7 +250,7 @@ class TrackControlsState {
       : const <MediaSubtitleTrack>[];
 
   /// External subtitle search needs both a searchable media item and a server
-  /// that can run the search (Plex's OpenSubtitles proxy, PlezyFin's Bazarr).
+  /// that can run the search (PlezyFin's Bazarr).
   bool get canSearchSubtitles =>
       ratingKey.isNotEmpty && serverId != null && serverId!.isNotEmpty && subtitleSearchSupported;
 

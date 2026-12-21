@@ -184,8 +184,7 @@ class DownloadStorageService {
 
   /// Get artwork file path from a server-side thumb path (synchronous, requires initialization).
   /// Works for any backend — the thumb path is hashed alongside the serverId,
-  /// so Plex `/library/metadata/.../thumb` and Jellyfin
-  /// `/Items/.../Images/Primary` paths both round-trip cleanly.
+  /// so Jellyfin `/Items/.../Images/Primary` paths round-trip cleanly.
   /// Returns path to cached artwork file using hash of the thumb URL, or null if not initialized.
   /// Example: artwork/a1b2c3d4e5f6.jpg
   String? getArtworkPathSync(ServerId serverId, String thumbPath) {

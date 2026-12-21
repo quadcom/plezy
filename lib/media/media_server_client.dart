@@ -32,13 +32,12 @@ import 'server_capabilities.dart';
 /// Default number of items requested for horizontal hub previews.
 const int defaultHubPreviewLimit = 20;
 
-/// Backend-neutral client for a single media server (Plex or Jellyfin).
+/// Client for a single media server (a PlezyFin/Jellyfin server).
 ///
-/// Each implementation wraps the per-backend HTTP layer and exposes the same
-/// operations the rest of the app needs to browse libraries, mark watch
-/// state, and render items. Concrete classes ([PlexClient], `JellyfinClient`)
-/// own the per-backend networking — providers and UI consume them only
-/// through this interface.
+/// The implementation wraps the HTTP layer and exposes the operations the
+/// rest of the app needs to browse libraries, mark watch state, and render
+/// items. `JellyfinClient` owns the networking — providers and UI consume it
+/// only through this interface.
 ///
 /// ## Naming
 ///
@@ -86,10 +85,6 @@ abstract interface class GracefullyCloseable {
 /// each leg it degraded. A sink rather than a widened return type keeps every
 /// existing caller untouched, and lets a response carry *partial* rows
 /// alongside a failure — which throwing cannot.
-///
-/// Deliberately not recorded: legs whose degradation is intentional rather
-/// than a fault, i.e. Emby's series-reconstruction deadline and its
-/// per-series probes.
 class HubFetchDiagnostics {
   var _failed = false;
   var _cancelled = false;
@@ -137,8 +132,8 @@ abstract class MediaServerClient {
   /// distinctly from a generic network failure.
   Future<HealthStatus> checkHealth();
 
-  /// Server-reported unique identifier (Plex `machineIdentifier`,
-  /// Jellyfin `Id`). Returns `null` if the probe fails.
+  /// Server-reported unique identifier (Jellyfin `Id` from
+  /// `/System/Info/Public`). Returns `null` if the probe fails.
   Future<String?> getMachineIdentifier();
 
   /// When `true`, the client serves cached responses only and never hits the
@@ -170,31 +165,27 @@ abstract class MediaServerClient {
     AbortController? abort,
   });
 
-  /// Filter categories for [libraryId] plus any values the backend serves
-  /// up-front. Plex returns categories without values (the FiltersBottomSheet
-  /// fetches values lazily per category); Jellyfin returns both in a single
-  /// `/Items/Filters` call and Emby reassembles the same payload from its
-  /// per-facet routes, pre-populating [LibraryFilterResult.cachedValues].
+  /// Filter categories for [libraryId] plus any values the server serves
+  /// up-front. Jellyfin returns both in a single `/Items/Filters` call,
+  /// pre-populating [LibraryFilterResult.cachedValues].
   /// [libraryKind] lets backends use media-appropriate labels for synthetic
   /// filters. Backends that have no filter listing return
   /// [LibraryFilterResult.empty].
   ///
   /// A transient failure (timeout, connection) degrades to the synthetic
   /// filters with a partial or empty value set; every other failure (auth,
-  /// 5xx, cancellation) throws, on Jellyfin and Emby alike.
+  /// 5xx, cancellation) throws.
   Future<LibraryFilterResult> fetchLibraryFiltersWithValues(String libraryId, {MediaKind? libraryKind});
 
-  /// Backend-aware sort options for [libraryId]. Plex hits
-  /// `/library/sections/{id}/sorts`; Jellyfin returns a hardcoded list
-  /// (the API has no equivalent endpoint). Returns [] when the server
-  /// has no opinion. [libraryType] disambiguates Plex's per-type sort
-  /// lists (movie vs show).
+  /// Sort options for [libraryId]. Jellyfin returns a hardcoded list (the
+  /// API has no sort-listing endpoint). Returns [] when the server has no
+  /// opinion. [libraryType] `show` adds the show-only sorts (such as last
+  /// episode added).
   Future<List<MediaSort>> fetchSortOptions(String libraryId, {String? libraryType});
 
   /// Queue a metadata refresh for [libraryId]. The id is the backend-native
-  /// library identifier (Plex section id / Jellyfin view item id, both
-  /// surfaced via [MediaLibrary.key]). Plex hits
-  /// `/library/sections/{id}/refresh?force=1`; Jellyfin posts to
+  /// library identifier (the Jellyfin view item id, surfaced via
+  /// [MediaLibrary.key]). Jellyfin posts to
   /// `/Items/{id}/Refresh` with `metadataRefreshMode=FullRefresh` (the
   /// library view is itself a Jellyfin item, and refresh recurses into its
   /// children).
@@ -212,10 +203,9 @@ abstract class MediaServerClient {
   /// online HTTP 404 returns both nullable fields as `null`, while every other
   /// HTTP status throws.
   ///
-  /// Plex bundles both via `/library/metadata/{id}?includeOnDeck=1`. Jellyfin
-  /// has no equivalent endpoint and chains further round trips — library
-  /// attribution via `/Items/{id}/Ancestors`, on-deck for shows — that the
-  /// detail screen does not need in order to paint.
+  /// Jellyfin has no single endpoint for both and chains further round trips
+  /// — library attribution via `/Items/{id}/Ancestors`, on-deck for shows —
+  /// that the detail screen does not need in order to paint.
   ///
   /// [onItemReady] exists for exactly that case: implementations invoke it as
   /// soon as the item is known, *if* that is strictly before the full lookup
@@ -232,10 +222,8 @@ abstract class MediaServerClient {
   Future<List<MediaItem>> fetchChildren(String parentId);
 
   /// Top-level rows of a library in folder-browsing mode. Directory rows come
-  /// back as [MediaKind.folder] (Plex additionally stamps
-  /// [MediaItem.backendFolderKey]). [onPage] surfaces accumulated items after
-  /// each intermediate page on backends that paginate (Jellyfin); single-shot
-  /// backends (Plex) never call it. [withFileDetails] asks for each file's
+  /// back as [MediaKind.folder]. [onPage] surfaces accumulated items after
+  /// each intermediate page. [withFileDetails] asks for each file's
   /// size, resolution, codec and date added where the backend leaves them out
   /// of a plain listing (the home-video folder grid,
   /// local/plans/home-video-grid.md).
@@ -278,18 +266,12 @@ abstract class MediaServerClient {
   /// show this returns every episode across every season; for a season the
   /// same episodes as [fetchChildren]; on Jellyfin a collection/playlist
   /// expands to its Movies + Episodes (Series containers are skipped).
-  /// Used by playback launch (Jellyfin only — Plex routes containers
-  /// through `/playQueues`) and by bulk download/sync (both backends) so
-  /// neither has to walk show → seasons → episodes itself, and neither
-  /// inherits a per-page Limit cap.
+  /// Used by playback launch and by bulk download/sync so neither has to
+  /// walk show → seasons → episodes itself, and neither inherits a per-page
+  /// Limit cap.
   ///
-  /// Plex hits `/library/metadata/{id}/grandchildren` (the only endpoint
-  /// the server will one-shot for both show and season, and the
-  /// recommended path for `skipChildren=true` mini-series); Jellyfin hits
+  /// Jellyfin hits
   /// `/Items?ParentId={id}&Recursive=true&IncludeItemTypes=Movie,Episode`.
-  /// Plex's choice means a *collection* ratingKey is not currently
-  /// supported (no Plex consumer needs that today); add a kind-specific
-  /// branch if/when one does.
   Future<List<MediaItem>> fetchPlayableDescendants(String parentId);
 
   /// All episodes of a series across every season in playback order. Used
@@ -299,29 +281,22 @@ abstract class MediaServerClient {
   /// an empty list means the series itself was empty.
   Future<List<MediaItem>?> fetchClientSideEpisodeQueue(String seriesId);
 
-  /// Albums credited to [artist], newest first. Plex filters album rows in
-  /// the artist's music section so release formats omitted from
-  /// `/library/metadata/{id}/children` remain visible. Jellyfin links albums
+  /// Albums credited to [artist], newest first. Jellyfin links albums
   /// to artists via tags and queries
   /// `/Items?AlbumArtistIds={id}&IncludeItemTypes=MusicAlbum`.
   Future<List<MediaItem>> fetchArtistAlbums(MediaItem artist);
 
   /// The artist's discography split into release-format sections (albums,
-  /// singles & EPs, live, compilations), in display order. Plex follows the
-  /// album listing with one batched by-id metadata request for the
-  /// `Format`/`Subformat` tags (listing rows never carry them) and classifies
-  /// each album; if the tag fetch fails it degrades to a single flat
-  /// `albums` group.
+  /// singles & EPs, live, compilations), in display order.
   ///
-  /// Jellyfin/Emby `BaseItemDto`s carry no single/EP/live/compilation
-  /// taxonomy, so the MediaBrowser family always returns exactly one
+  /// Jellyfin `BaseItemDto`s carry no single/EP/live/compilation
+  /// taxonomy, so Jellyfin always returns exactly one
   /// `albums` group. No [ServerCapabilities] flag gates this: support is
   /// encoded in the result shape (one group = no wire taxonomy) and no UI
   /// affordance would consult a flag, so a flag would be dead weight.
   Future<List<ArtistDiscographyGroup>> fetchArtistDiscography(MediaItem artist);
 
-  /// Tracks of album [albumId] in disc/track order. Plex:
-  /// `/library/metadata/{id}/children`; Jellyfin:
+  /// Tracks of album [albumId] in disc/track order. Jellyfin:
   /// `/Items?AlbumIds={id}&IncludeItemTypes=Audio&SortBy=ParentIndexNumber,IndexNumber`
   /// (AlbumIds rather than ParentId so tag-based albums whose files share one
   /// physical folder still resolve).
@@ -329,16 +304,13 @@ abstract class MediaServerClient {
 
   /// Server-built "instant mix" / radio track list seeded from [itemId]
   /// (track, album, artist, or playlist). Jellyfin:
-  /// `/Items/{id}/InstantMix`; Plex: a station play queue
-  /// (`POST /playQueues?type=audio&uri=...station...`), consumed here as a
-  /// plain track list — music playback is queue-managed client-side on both
-  /// backends. Gated by [ServerCapabilities.instantMix].
+  /// `/Items/{id}/InstantMix`, consumed here as a plain track list — music
+  /// playback is queue-managed client-side. Gated by
+  /// [ServerCapabilities.instantMix].
   Future<List<MediaItem>> fetchInstantMix(String itemId, {int limit = 100});
 
   /// Lyrics for [track], or `null` when the server has none. Jellyfin:
-  /// `/Audio/{id}/Lyrics` (per-line tick offsets when synced); Plex: a
-  /// sidecar-lyrics track stream (`streamType 4`) fetched from
-  /// `/library/streams/{id}` and parsed from LRC. Synced-ness is per
+  /// `/Audio/{id}/Lyrics` (per-line tick offsets when synced). Synced-ness is per
   /// [Lyrics.synced]; per-track absence is the runtime gate.
   Future<Lyrics?> fetchLyrics(MediaItem track);
 
@@ -359,8 +331,8 @@ abstract class MediaServerClient {
     Set<String> excludedLibraryIds = const {},
   });
 
-  /// Items the user has started but not finished. Plex calls this "On Deck"
-  /// internally; the neutral name matches the Continue Watching UI surface.
+  /// Items the user has started but not finished; the name matches the
+  /// Continue Watching UI surface.
   Future<List<MediaItem>> fetchContinueWatching({int? count = 20});
 
   /// Home-screen hubs across all libraries, synthesized from `Latest` plus
@@ -394,12 +366,9 @@ abstract class MediaServerClient {
     HomeRowSort recentSort = HomeRowSort.added,
   });
 
-  /// Recommendations for [id]. Plex returns every row of
-  /// `/hubs/metadata/{id}/related` — collections, similar titles, and
-  /// "more from" director/actor — and its hub transport degrades any failure
-  /// to `[]` (logged) so a dead row never takes the screen down. Jellyfin/Emby
-  /// return exactly one "More like this" row from `/Items/{id}/Similar`, or
-  /// `[]` when it is empty, and request failures throw.
+  /// Recommendations for [id]. Jellyfin returns exactly one "More like this"
+  /// row from `/Items/{id}/Similar`, or `[]` when it is empty, and request
+  /// failures throw.
   Future<List<MediaHub>> fetchRelatedHubs(String id, {int count = 10});
 
   /// Playable extras attached to [id] (trailers, featurettes, deleted scenes,
@@ -425,8 +394,7 @@ abstract class MediaServerClient {
   Future<List<SearchFacetMatch>> searchFacet(SearchScopeKind kind, String query, {AbortController? abort});
 
   /// Page through items in [hubId] when the hub previewed only the first N
-  /// items (`MediaHub.more == true`). Plex hits `/hubs/{key}` (the same
-  /// id used in [fetchGlobalHubs]); Jellyfin re-runs the synthesised query
+  /// items (`MediaHub.more == true`). Jellyfin re-runs the synthesised query
   /// (Latest / Resume / NextUp) without the preview limit.
   Future<List<MediaItem>> fetchMoreHubItems(String hubId, {int? limit});
 
@@ -442,8 +410,7 @@ abstract class MediaServerClient {
   ///
   /// Postcondition: once this completes the backend must no longer treat
   /// [item] as resumable, so it cannot come back from [fetchContinueWatching].
-  /// Plex gets this for free (PMS filters watched items out of its on-deck
-  /// hub). MediaBrowser derives Continue Watching membership purely from
+  /// Jellyfin derives Continue Watching membership purely from
   /// `UserData.PlaybackPositionTicks > 0`, so its implementation must ensure
   /// the resume position is cleared rather than assume the played flag did it
   /// (#1812).
@@ -488,8 +455,7 @@ abstract class MediaServerClient {
   /// Create a new playlist seeded with [items]. Returns the created playlist
   /// when it can be recovered from an accepted response, or `null` when that
   /// response contains no usable created playlist. Request failures throw.
-  /// Plex builds a metadata URI from the item ids; Jellyfin posts
-  /// `Ids=<comma-joined>`.
+  /// Jellyfin posts `Ids=<comma-joined>`.
   Future<MediaPlaylist?> createPlaylist({required String title, required List<MediaItem> items});
 
   /// Append [items] to an existing playlist. Returns `true` on success.
@@ -503,8 +469,8 @@ abstract class MediaServerClient {
   ///
   /// [newIndex]  - 0-based target position after the move
   /// [afterItem] - the item that should sit immediately before [item] after
-  ///   the move, or null when [newIndex] == 0. Plex uses this to derive its
-  ///   `?after=` query param; Jellyfin ignores it (it takes an absolute index).
+  ///   the move, or null when [newIndex] == 0. Jellyfin ignores it (it takes
+  ///   an absolute index).
   ///
   /// Returns `false` (without throwing) if [item] is from the wrong backend
   /// or is missing its per-playlist id — callers should surface a snackbar.
@@ -519,8 +485,7 @@ abstract class MediaServerClient {
   /// the same caveats about backend tagging and the per-playlist id.
   Future<bool> removeFromPlaylist({required String playlistId, required MediaItem item});
 
-  /// Page through collections in [libraryId]. Plex hits
-  /// `/library/sections/{id}/collections`; Jellyfin/Emby keep BoxSets in one
+  /// Page through collections in [libraryId]. Jellyfin keeps BoxSets in one
   /// server-wide root, so this lists every collection regardless of
   /// [libraryId]. Each result carries `kind == MediaKind.collection`. Used by
   /// the library Collections tab so large servers can render incrementally
@@ -532,10 +497,9 @@ abstract class MediaServerClient {
     AbortController? abort,
   });
 
-  /// Page through items in [collectionId]. Plex paginates server-side via
-  /// `/library/collections/{id}/children`; Jellyfin uses `/Items` with
+  /// Page through items in [collectionId]. Jellyfin uses `/Items` with
   /// `ParentId`, `StartIndex`, and `Limit`. Callers can rely on
-  /// [LibraryPage.totalCount] either way.
+  /// [LibraryPage.totalCount].
   Future<LibraryPage<MediaItem>> fetchCollectionPage(
     String collectionId, {
     int? start,
@@ -548,8 +512,7 @@ abstract class MediaServerClient {
   /// Create a new collection in [libraryId] seeded with [items]. Returns the
   /// created collection id when it can be recovered from an accepted response,
   /// or `null` when that response contains no usable id. Request failures
-  /// throw. [itemKind] is only used by Plex (it disambiguates the section type
-  /// — movie/show/season/episode); Jellyfin ignores it.
+  /// throw. [itemKind] is ignored by Jellyfin.
   Future<String?> createCollection({
     required String libraryId,
     required String title,
@@ -564,16 +527,15 @@ abstract class MediaServerClient {
   Future<bool> removeFromCollection({required String collectionId, required MediaItem item});
 
   /// Delete a collection from the server. The collection is passed as a
-  /// [MediaItem] (kind == [MediaKind.collection]) so the implementation can
-  /// read [MediaItem.libraryId] for backends that need it (Plex).
+  /// [MediaItem] (kind == [MediaKind.collection]); Jellyfin deletes it by id.
   Future<bool> deleteCollection(MediaItem collection);
 
   /// Permanently delete [item] from the library.
   Future<bool> deleteMediaItem(MediaItem item);
 
   /// File info (codec / resolution / bitrate / file path) for [item].
-  /// Plex round-trips `/library/metadata/{id}` for the full set; Jellyfin
-  /// reads inline `MediaSources` for the subset it has. Returns `null` if
+  /// Jellyfin reads inline `MediaSources` (fetching the full item when a
+  /// lightweight row left them out). Returns `null` if
   /// the server has no info to show.
   Future<MediaFileInfo?> getFileInfo(MediaItem item);
 
@@ -582,8 +544,8 @@ abstract class MediaServerClient {
   /// inputs.
   ///
   /// When [width]/[height] are provided, the implementation should request
-  /// a server-side resize: Plex builds a `/photo/:/transcode` URL; Jellyfin
-  /// appends `MaxWidth`/`MaxHeight` to the image endpoint.
+  /// a server-side resize: Jellyfin appends `MaxWidth`/`MaxHeight` to the
+  /// image endpoint.
   ///
   /// [cover] picks how the requested box is interpreted. The default sizes the
   /// image to *cover* the box — every pixel of a poster/backdrop slot is
@@ -592,32 +554,27 @@ abstract class MediaServerClient {
   /// decoded and thrown away: a 4313×1035 logo asked for at 1200×360 comes back
   /// 1500×360 covering versus 1200×288 fitting, for ~20-30% more bytes and no
   /// extra rendered detail. Neither mode crops, distorts, or upscales past the
-  /// source: Plex requests are built with `upscale=0` so oversized requests
-  /// return native resolution, and Jellyfin's `MaxWidth`/`MaxHeight` never
-  /// enlarge.
+  /// source: Jellyfin's `MaxWidth`/`MaxHeight` never enlarge.
   String thumbnailUrl(String? path, {int? width, int? height, bool cover = true});
 
-  /// Proxy an absolute external image URL through the server's transcoder
-  /// (Plex `/photo/:/transcode?url=...`). Backends without a proxy endpoint
-  /// (Jellyfin) should return the URL unchanged. Used for EPG provider art
-  /// and other off-server images that benefit from re-encoding.
+  /// Proxy an absolute external image URL through the server's image
+  /// transcoder, for EPG provider art and other off-server images. Jellyfin
+  /// has no proxy endpoint and returns the URL unchanged.
   ///
   /// [cover] carries the same meaning as in [thumbnailUrl].
   String externalImageUrl(String url, {int? width, int? height, bool cover = true});
 
   /// Headers that must be attached when the player fetches a direct-play
-  /// URL from this server. Plex requires `X-Plex-Token` (and identity
-  /// headers); Jellyfin embeds its `api_key` in the query string and
-  /// returns an empty map. Player code should pass these through to the
+  /// URL from this server. Jellyfin embeds its `api_key` in the query string
+  /// and returns an empty map. Player code should pass these through to the
   /// engine alongside the URL.
   Map<String, String> get streamHeaders;
 
-  /// External IDs (IMDb / TMDB / TVDB) for [itemId]. Plex hits
-  /// `/library/metadata/{id}?includeGuids=1`; Jellyfin reads the inline
-  /// `ProviderIds` map. Returns an empty [ExternalIds] only when the server
-  /// has no external mapping for the item, including a 404 for an item that
-  /// is gone. Auth, server, transport and cancellation failures throw from
-  /// both backends, so a caller that wants "unknown" and "unmatched" to look
+  /// External IDs (IMDb / TMDB / TVDB) for [itemId]. Jellyfin reads the
+  /// inline `ProviderIds` map. Returns an empty [ExternalIds] only when the
+  /// server has no external mapping for the item, including a 404 for an item
+  /// that is gone. Auth, server, transport and cancellation failures throw,
+  /// so a caller that wants "unknown" and "unmatched" to look
   /// the same has to catch.
   Future<ExternalIds> fetchExternalIds(String itemId);
 
@@ -657,7 +614,7 @@ abstract class MediaServerClient {
   /// on a guess.
   ///
   /// Returns null when this backend cannot execute the supplied query (for
-  /// example, Jellyfin/Emby need external ids and a title). Unsupported kinds
+  /// example, Jellyfin needs external ids and a title). Unsupported kinds
   /// also return null. An empty list means a supported lookup completed and
   /// found no match. Failures and cancellation throw rather than supplying
   /// negative membership evidence. Used to match external catalog items
@@ -670,9 +627,9 @@ abstract class MediaServerClient {
     ExternalSeasonRef? season,
   });
 
-  /// Chapters and intro/credits markers for [itemId]. Plex returns both in one
-  /// round trip; Jellyfin combines item-level chapters with best-effort native
-  /// media segments. Implementations may cache.
+  /// Chapters and intro/credits markers for [itemId]. Jellyfin combines
+  /// item-level chapters with best-effort native media segments.
+  /// Implementations may cache.
   Future<PlaybackExtras> fetchPlaybackExtras(
     String itemId, {
     String? introPattern,
@@ -707,19 +664,16 @@ abstract class MediaServerClient {
     String? preferredVersionSignature,
   });
 
-  /// Build a scrub preview source for [item] using [mediaSource]. Plex
-  /// downloads + parses BIF bytes; Jellyfin assembles a sprite-sheet
-  /// reader from the trickplay manifest. Returns `null` when scrub
-  /// previews aren't available for this item — either because the
-  /// backend doesn't advertise the capability, or the per-item inputs
-  /// are missing (Plex needs `partId`, Jellyfin needs a non-empty
-  /// `trickplayByWidth` map).
+  /// Build a scrub preview source for [item] using [mediaSource]. Jellyfin
+  /// assembles a sprite-sheet reader from the trickplay manifest. Returns
+  /// `null` when scrub previews aren't available for this item — either
+  /// because the server doesn't advertise the capability, or the item has no
+  /// `trickplayByWidth` entries.
   Future<ScrubPreviewSource?> createScrubPreviewSource({required MediaItem item, required MediaSourceInfo mediaSource});
 
   /// Watched threshold (0.0–1.0). An item is considered "watched" when
-  /// `position / duration` crosses this value. Plex reads it from the
-  /// server's `LibraryVideoPlayedThreshold` pref; Jellyfin doesn't expose
-  /// one and returns a fixed 0.9.
+  /// `position / duration` crosses this value. Jellyfin doesn't expose one
+  /// and returns a fixed 0.9.
   double get watchedThreshold;
 
   /// Whether a playback-stopped report past [watchedThreshold] already marks
@@ -728,23 +682,19 @@ abstract class MediaServerClient {
   /// and the extra `/UserPlayedItems` toggle double-scrobbles through
   /// integrations that watch both the played-state change and the
   /// playback-stop — e.g. Jellyfin's Trakt plugin fires once on `TogglePlayed`
-  /// and again on `PlayedToCompletion` (#1287). Plex returns false: its
-  /// timeline stop doesn't reliably mark watched without an active play
-  /// session, so the explicit call is still required.
+  /// and again on `PlayedToCompletion` (#1287). Jellyfin returns true.
   bool get marksWatchedOnPlaybackStopped;
 
-  /// First playback signal for [itemId]. Plex sends a `/:/timeline?state=playing`
-  /// heartbeat; Jellyfin opens a `/Sessions/Playing` session row. Subsequent
-  /// ticks must call [reportPlaybackProgress] (Jellyfin distinguishes session
-  /// open from progress; Plex treats them identically).
+  /// First playback signal for [itemId]. Jellyfin opens a `/Sessions/Playing`
+  /// session row. Subsequent ticks must call [reportPlaybackProgress]
+  /// (Jellyfin distinguishes session open from progress).
   ///
-  /// [duration] is the media's total length — passed through to Plex's
-  /// timeline param so the server can use it. Jellyfin ignores [duration] but
+  /// [duration] is the media's total length. Jellyfin ignores [duration] but
   /// uses [mediaSourceId], [liveStreamId], and stream indexes for active-session
   /// state. Jellyfin needs [liveStreamId] to close an auto-opened live source.
   ///
   /// [isOldSchool] labels a play started from the Old School guide on all three
-  /// calls; PlezyFin then saves nothing for it (PLAN_PFN_93). Plex ignores it.
+  /// calls; PlezyFin then saves nothing for it (PLAN_PFN_93).
   Future<void> reportPlaybackStarted({
     required String itemId,
     required Duration position,
@@ -775,14 +725,13 @@ abstract class MediaServerClient {
     bool isOldSchool = false,
   });
 
-  /// End-of-session signal. Plex sends `state=stopped`; Jellyfin closes
-  /// the session row. [report] carries semantic metadata such as offline
-  /// replay timing without leaking backend-specific wire parameter names.
+  /// End-of-session signal. Jellyfin closes the session row. [report] carries
+  /// semantic metadata such as offline replay timing without leaking
+  /// backend-specific wire parameter names.
   ///
-  /// The stream indexes are the engine's final selection. MediaBrowser
-  /// backends persist remembered audio/subtitle choices from them, so a pick
-  /// made in the last progress interval before exit still survives; Plex
-  /// persists per part through its own selection call and ignores them.
+  /// The stream indexes are the engine's final selection. Jellyfin persists
+  /// remembered audio/subtitle choices from them, so a pick made in the last
+  /// progress interval before exit still survives.
   Future<void> reportPlaybackStopped({
     required String itemId,
     required Duration position,
@@ -797,9 +746,8 @@ abstract class MediaServerClient {
   });
 
   /// Resolve the video URL, media info, and external subtitle list for
-  /// playback. Backends own the per-backend particulars: Plex runs the
-  /// transcode-decision flow for non-original quality; Jellyfin negotiates
-  /// both original and non-original playback through PlaybackInfo. Typed
+  /// playback. Jellyfin negotiates both original and non-original playback
+  /// through PlaybackInfo. Typed
   /// request, cancellation, and malformed-payload failures propagate. Only an
   /// applicable successful decision may select a direct-play fallback.
   /// Unusable successful playback metadata throws [PlaybackException].
@@ -823,7 +771,7 @@ abstract class MediaServerClient {
   /// A successful applicable response may contain no URL. The primary lookup
   /// (item metadata, media source, direct-stream URL) throws on request,
   /// cancellation, and malformed-payload failures. The external-subtitle
-  /// enrichment leg is best-effort: when Jellyfin/Emby's PlaybackInfo fails
+  /// enrichment leg is best-effort: when Jellyfin's PlaybackInfo fails
   /// (other than by auth rejection or cancellation, which still throw) or is
   /// malformed, the result carries the static-stream URL alone with
   /// [DownloadResolution.externalSubtitlesResolved] false, which the download
@@ -841,8 +789,7 @@ abstract class MediaServerClient {
   });
 
   /// Return [item] with `libraryId`/`libraryTitle` populated when the backend
-  /// can resolve them. Plex items already carry librarySectionID/Title and are
-  /// returned unchanged; Jellyfin/Emby look the owning CollectionFolder up via
+  /// can resolve them. Jellyfin looks the owning CollectionFolder up via
   /// `/Items/{id}/Ancestors`. Used by the download pipeline to stamp library
   /// identity onto the durable row. May throw — callers treat failure as
   /// "unstamped" and must not let it block their work.
@@ -855,8 +802,7 @@ abstract class MediaServerClient {
   List<DownloadArtworkSpec> resolveDownloadArtwork(MediaItem item);
 
   /// Resolve a fully-qualified URL the OS-level external player (VLC, Infuse,
-  /// MX Player, etc.) can fetch directly. Plex builds this from the chosen
-  /// media version's part path; Jellyfin returns its
+  /// MX Player, etc.) can fetch directly. Jellyfin returns its
   /// `/Videos/{id}/stream.{container}` endpoint with `Static=true` so
   /// transcoding is bypassed and the player gets a container extension hint
   /// (required for disc images such as ISO). Returns null only when a
@@ -890,8 +836,8 @@ extension MediaServerClientScope on MediaServerClient {
 
   /// Mark [item] watched because playback crossed [watchedThreshold], for paths
   /// where the backend cannot mark it from the playback reports themselves:
-  /// queued offline replay, external players, Plex same-file siblings, and
-  /// in-player sessions whose crossing the backend never observed.
+  /// queued offline replay, external players, and in-player sessions whose
+  /// crossing the backend never observed.
   ///
   /// Backends that mark played from the stop report
   /// ([marksWatchedOnPlaybackStopped]) skip the server call — issuing
@@ -921,13 +867,10 @@ extension MediaServerClientScope on MediaServerClient {
   ///
   /// Used when a live playback-reporting session has already given the backend
   /// everything it needs to mark the item itself — a report below
-  /// [watchedThreshold] followed by one at or above it. Both backends act on
-  /// that crossing: Jellyfin through `/Sessions/Playing/Stopped`
-  /// (`MaxResumePct`), Plex through `/:/timeline` past
-  /// `LibraryVideoPlayedThreshold`. Adding an explicit [markWatched] on top
-  /// records the same watch twice — a second Trakt-plugin scrobble on Jellyfin
-  /// (#1287), a second Play History row and an inflated `viewCount` on Plex
-  /// (#1740).
+  /// [watchedThreshold] followed by one at or above it. Jellyfin acts on that
+  /// crossing through `/Sessions/Playing/Stopped` (`MaxResumePct`). Adding an
+  /// explicit [markWatched] on top records the same watch twice — a second
+  /// Trakt-plugin scrobble (#1287).
   ///
   /// The event remains unacknowledged because reporting success proves only
   /// receipt, not that the server classified the item as played. The caller
@@ -944,8 +887,8 @@ extension MediaServerClientScope on MediaServerClient {
 
 extension MediaServerClientLiveTv on MediaServerClient {
   /// Optional recording/admin adapter, gated by the backend capability flag.
-  /// Call sites use this rather than assuming every Live TV backend supports
-  /// Plex's DVR surface.
+  /// Call sites use this rather than assuming every Live TV server supports
+  /// recording.
   LiveTvDvrSupport? get liveTvDvr => capabilities.liveTvDvr ? liveTv.dvr : null;
 }
 
@@ -983,9 +926,8 @@ abstract interface class UpcomingSeasonsClient {
 /// `EnableContentDeletion` grant, the per-library
 /// `EnableContentDeletionFromFolders` grant, and item state (virtual/missing
 /// files, in-progress recordings) into one server-computed boolean — none of
-/// which a client can reproduce. Plex exposes no per-item delete permission,
-/// so it deliberately does not implement this and callers keep using their
-/// account-level owner/admin gate for it.
+/// which a client can reproduce. Clients that don't implement this fall back
+/// to their account-level owner/admin gate.
 abstract interface class MediaDeletionPermissionClient {
   /// `true`/`false` as reported by the server for [item], or `null` when the
   /// server did not answer (item not visible to this user, unexpected shape).
@@ -1003,14 +945,12 @@ abstract interface class MediaDeletionPermissionClient {
 /// negligible.
 const Duration playbackMetadataCacheFreshness = Duration(minutes: 5);
 
-/// Cache-aware fetch helpers shared by both backends so the offline-first /
-/// network-then-cache pattern lives in one place.
+/// Cache-aware fetch helpers so the offline-first / network-then-cache
+/// pattern lives in one place.
 ///
-/// Originally a Plex-only inline helper; lifted into a mixin so [JellyfinClient]
-/// can stop reimplementing it (and gets the missing "fall back to cache on
-/// non-network errors" branch). Mixed onto concrete [MediaServerClient]
-/// implementations — both clients use `implements MediaServerClient` so a
-/// shared base class isn't an option, but a `mixin on MediaServerClient` is.
+/// Mixed onto concrete [MediaServerClient] implementations — clients use
+/// `implements MediaServerClient` so a shared base class isn't an option, but
+/// a `mixin on MediaServerClient` is.
 mixin MediaServerCacheMixin implements MediaServerClient {
   /// Fetch with cache fallback: offline → cached only; online → try network,
   /// cache the result, then fall back to cached data on an accepted error.

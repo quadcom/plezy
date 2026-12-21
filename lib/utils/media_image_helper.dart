@@ -26,20 +26,17 @@ enum ImageType {
 
 /// Backend-neutral image URL helper.
 ///
-/// Builds optimally-sized image URLs that go through the right server-side
-/// transcode path:
-/// - **Plex**: `/photo/:/transcode?width=W&height=H&url=...&X-Plex-Token=...`
-///   constructed by [MediaServerClient.thumbnailUrl] (PlexClient impl).
-/// - **Jellyfin**: `/Items/{id}/Images/{type}?MaxWidth=W&MaxHeight=H&api_key=...`
-///   constructed by [MediaServerClient.thumbnailUrl] (JellyfinClient impl).
+/// Builds optimally-sized image URLs that go through the server's image
+/// endpoint: `/Items/{id}/Images/{type}?MaxWidth=W&MaxHeight=H&api_key=...`,
+/// constructed by [MediaServerClient.thumbnailUrl] (JellyfinClient impl).
 ///
 /// Self-contained absolute URLs (Jellyfin items pre-absolutized at the
 /// model layer) get sized via query-param append so they pick up the same
-/// DPR scaling and cache-bucket rounding as Plex.
+/// DPR scaling and cache-bucket rounding.
 ///
 /// External URLs (EPG provider images, etc.) that the local server doesn't
-/// host get proxied through Plex's photo transcoder when a Plex client is
-/// available; otherwise they pass through unchanged.
+/// host go through [MediaServerClient.externalImageUrl]; Jellyfin has no
+/// image proxy, so they pass through unchanged.
 class MediaImageHelper {
   static const int _widthRoundingFactor = 40;
   static const int _heightRoundingFactor = 60;
@@ -64,7 +61,7 @@ class MediaImageHelper {
   /// the worst case: the kernel degenerates into a two-tap blend of
   /// neighbouring texels. A 7% size mismatch therefore costs far more than 7%
   /// of the detail, and an exact 1∶1 fetch is no better, because the phase
-  /// still shifts it. RMSE against an ideal area-average of a 1000×1500 Plex
+  /// still shifts it. RMSE against an ideal area-average of a 1000×1500
   /// poster in a 186×279 slot, averaged over sub-pixel phases (lower is
   /// sharper, each ratio under its best filter):
   ///
@@ -225,9 +222,10 @@ class MediaImageHelper {
 
   /// Whether [type] fills its slot ([BoxFit.cover]) or sits inside it
   /// ([BoxFit.contain]), which is what [MediaServerClient.thumbnailUrl]'s
-  /// `cover` flag selects. Logos are the contain case: asking Plex to cover
-  /// their slot overshoots the long axis by 20-30% in bytes, and the decode
-  /// bounds throw those pixels away again.
+  /// `cover` flag selects. Logos are the contain case: covering their slot
+  /// overshoots the long axis by 20-30% in bytes, and the decode bounds throw
+  /// those pixels away again. The Jellyfin client ignores the flag: its
+  /// `maxWidth`/`maxHeight` always fit inside the box.
   static bool _coversSlot(ImageType type) => switch (type) {
     ImageType.logo || ImageType.heroLogo => false,
     ImageType.art || ImageType.thumb || ImageType.poster || ImageType.avatar || ImageType.square => true,
@@ -273,9 +271,8 @@ class MediaImageHelper {
         return uri.replace(queryParameters: params).toString();
       }
 
-      // EPG / external URL — proxy through the server's transcoder. Plex
-      // implements [externalImageUrl] via `/photo/:/transcode?url=...`;
-      // backends without a comparable endpoint return the URL unchanged.
+      // EPG / external URL — hand it to the client's `externalImageUrl`.
+      // Jellyfin has no image proxy endpoint and returns the URL unchanged.
       if (client == null) return basePath;
       final (width, height) = calculateOptimalDimensions(
         maxWidth: maxWidth,
@@ -287,8 +284,8 @@ class MediaImageHelper {
     }
 
     // Relative path — let the client build the sized URL using its native
-    // size-hint params (`/photo/:/transcode` for Plex, `MaxWidth/MaxHeight`
-    // for Jellyfin). The interface guarantees both honour width/height.
+    // size-hint params (`MaxWidth/MaxHeight` for Jellyfin). The interface
+    // guarantees it honours width/height.
     if (client == null) {
       // Offline + relative path: the cached entry already exists under the
       // URL originally fetched, so returning '' matches pre-refactor behaviour.

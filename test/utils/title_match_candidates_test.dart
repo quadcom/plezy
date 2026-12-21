@@ -72,7 +72,7 @@ void main() {
       expect(candidates, ['You and I Are Polar Opposites Season 2', 'You and I Are Polar Opposites']);
     });
     test('normalizes typographic punctuation both backends miss on', () {
-      // Verified live: Plex and Jellyfin both return 0 for the curly form.
+      // Verified live: Jellyfin returns 0 for the curly form.
       expect(titleMatchCandidates(['Frieren: Beyond Journey\u2019s End']), ["Frieren: Beyond Journey's End"]);
       expect(titleMatchCandidates(['Kaguya-sama \u2013 Love is War']), ['Kaguya-sama - Love is War']);
     });

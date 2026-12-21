@@ -5,26 +5,24 @@ import 'media_stream.dart';
 
 part 'media_part.g.dart';
 
-/// One physical file part of a [MediaVersion]. A movie typically has a single
-/// part; some Plex multi-part files (CD1/CD2) and DVD/BluRay rips can have
-/// several. Jellyfin items always map to a single part per media source.
+/// One physical file part of a [MediaVersion]. Jellyfin items always map to a
+/// single part per media source.
 @JsonSerializable(includeIfNull: false)
 class MediaPart {
   /// Backend-opaque part identifier.
   @JsonKey(fromJson: stringOrEmpty)
   final String id;
 
-  /// Backend-specific path used to construct a direct stream URL — e.g. Plex's
-  /// `/library/parts/123/file.mkv` or Jellyfin's `/Videos/{id}/stream`. The
-  /// per-backend client is responsible for prefixing the base URL and
-  /// appending auth.
+  /// Backend-specific path used to construct a direct stream URL — e.g.
+  /// Jellyfin's `/Videos/{id}/stream`. The client is responsible for
+  /// prefixing the base URL and appending auth.
   final String? streamPath;
 
   /// The server-side file path backing this part. The identity signal for
-  /// "same underlying file": Plex represents a multi-episode file
+  /// "same underlying file": a server may represent a multi-episode file
   /// (`S02E24-E25.mkv`) as distinct episodes whose parts have *different*
-  /// part ids but the same [file] (#1500). May be absent (e.g. Plex hides
-  /// paths from restricted users), in which case same-file detection
+  /// part ids but the same [file] (#1500). May be absent (e.g. a server may
+  /// hide paths from restricted users), in which case same-file detection
   /// degrades gracefully.
   final String? file;
 
@@ -54,7 +52,7 @@ class MediaPart {
 
   Map<String, dynamic> toJson() => _$MediaPartToJson(this);
 
-  /// Defaults to true when fields are absent. Plex sets these only when the
-  /// metadata request includes `checkFiles=1`.
+  /// Defaults to true when fields are absent. Jellyfin never sets
+  /// [accessible] or [exists], so its parts always count as playable.
   bool get isPlayable => accessible != false && exists != false;
 }

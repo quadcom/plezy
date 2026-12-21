@@ -30,8 +30,7 @@ import 'iptv_layout.dart';
 import 'iptv_number_entry.dart';
 
 /// The PlezyFin client that serves IPTV library [library], or null when it
-/// cannot be opened here (not PlezyFin 3 or later, another server, or a
-/// Plex profile).
+/// cannot be opened here (not PlezyFin 3 or later, or another server).
 JellyfinClient? iptvClientFor(BuildContext context, MediaLibrary library) {
   if (!library.isIptv) return null;
   final client = context.read<HiddenLibrariesProvider>().iptvClient;

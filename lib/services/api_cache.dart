@@ -12,20 +12,18 @@ import '../utils/isolate_helper.dart';
 ///
 /// Stores raw JSON keyed by `serverId:endpoint` in the shared `ApiCache`
 /// Drift table. `serverId` values are globally unique across connected
-/// backends, so Plex and MediaBrowser entries never collide despite sharing
-/// the same table.
+/// servers, so entries from different servers never collide.
 ///
-/// Plex- and MediaBrowser-specific helpers (item-id pinning, metadata parsing)
-/// live on subclasses [PlexApiCache] / [JellyfinApiCache], which also
+/// MediaBrowser-specific helpers (item-id pinning, metadata parsing)
+/// live on the subclass [JellyfinApiCache], which also
 /// implement the abstract [getMetadata] / [pinForOffline] / [deleteForItem]
 /// methods so callers can dispatch via [forBackend] instead of switching on
 /// the backend type at every call site.
 class ApiCacheSingleton<T extends ApiCache> {
   ApiCacheSingleton(this.backends, this.typeName);
 
-  /// Every backend this cache answers for. Jellyfin and Emby share one
-  /// instance: their DTO shapes are identical and cache rows are keyed by the
-  /// compound `machineId/userId` scope, so there is nothing to isolate.
+  /// Every backend this cache answers for. Cache rows are keyed by the
+  /// compound `machineId/userId` scope, so servers never collide.
   final Set<MediaBackend> backends;
   final String typeName;
   T? _instance;
@@ -81,8 +79,7 @@ abstract class ApiCache {
     }
   }
 
-  /// Pick the cache for [backend]. A missing backend uses the Jellyfin cache
-  /// (Jellyfin and Emby share one instance).
+  /// Pick the cache for [backend]. A missing backend uses the Jellyfin cache.
   static ApiCache forBackend(MediaBackend? backend) {
     final picked = _byBackend[backend ?? MediaBackend.jellyfin] ?? _byBackend[MediaBackend.jellyfin];
     if (picked == null) {
@@ -183,7 +180,7 @@ abstract class ApiCache {
   /// Pull pinned rows for [serverId] and extract the first capture group of
   /// [keyPattern] from each `cacheKey`. Returns the unique set of captured
   /// ids — backend subclasses use this to enumerate their pinned items
-  /// (Plex ratingKeys, MediaBrowser item ids).
+  /// (MediaBrowser item ids).
   Future<Set<String>> extractPinnedIds(ServerId serverId, RegExp keyPattern) async {
     final rows = await (_db.select(
       _db.apiCache,
@@ -229,7 +226,7 @@ abstract class ApiCache {
   /// [itemId] so reloads (`getMetadata` / `getAllPinnedMetadata`) reflect the
   /// state without having to refetch from the server. No-op when the row
   /// isn't cached. Backend subclasses know which JSON fields to mutate
-  /// (Plex `viewCount`, MediaBrowser `UserData.PlayCount` / `Played`).
+  /// (MediaBrowser `UserData.PlayCount` / `Played`).
   ///
   /// Optional positional progress fields ([viewOffsetMs], [lastViewedAt],
   /// [viewedLeafCount]) let the offline-watch-sync service mirror richer
@@ -240,11 +237,8 @@ abstract class ApiCache {
   ///
   /// **Drift discipline:** the inputs are backend-neutral but the JSON
   /// shape + units are not. Adding a new watch-state input here means
-  /// updating *both* concrete impls ([PlexApiCache.applyWatchState],
-  /// [JellyfinApiCache.applyWatchState]) — Plex stores epoch-seconds and
-  /// flat fields, while Jellyfin and Emby store ISO-8601 + ticks under `UserData`.
-  /// The mutations are too short (~3 lines per backend) for a shared
-  /// adapter to be a net win, so they live duplicated by design.
+  /// updating the concrete impl ([JellyfinApiCache.applyWatchState]), which
+  /// stores ISO-8601 + ticks under `UserData`.
   Future<void> applyWatchState({
     required ServerId serverId,
     required String itemId,

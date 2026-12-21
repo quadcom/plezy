@@ -466,7 +466,7 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     return [for (final row in ranked) row.item];
   }
 
-  /// The library a Plex section row comes from: the one it was split for, or
+  /// The library a hub row comes from: the one it was split for, or
   /// the one all its items share. Null for a server-wide row.
   static String? _rowLibraryId(MediaHub hub) {
     final split = hub.libraryId;
@@ -1211,9 +1211,8 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     // server item in place, so it must not evict anything here.
     if (event.isDownloadOnly) return;
 
-    // Scoped to the emitting server: backend-native ids (Plex rating keys are
-    // small sequential integers) routinely collide across servers, and push
-    // removals made this an automated event (#1646).
+    // Scoped to the emitting server: item ids are only unique per server, and
+    // push removals made this an automated event (#1646).
     bool affected(MediaItem item) =>
         item.serverId == event.serverId.value &&
         (item.id == event.itemId || item.parentId == event.itemId || item.grandparentId == event.itemId);

@@ -63,8 +63,7 @@ abstract class LibraryEventSocket implements LibraryEventChannel {
   final ServerId serverId;
   final LibraryEventChannelFactory _channelFactory;
 
-  /// Minimum interval between emitted events — a leading-edge throttle
-  /// modeled on Plex Web's `repopulateWithThrottle` (5 s per section): the
+  /// Minimum interval between emitted events — a leading-edge throttle: the
   /// first change after a quiet period emits immediately, and changes inside
   /// the window coalesce into exactly one trailing event at the window's
   /// end. The trailing timer is never reset by new changes, so a sustained
@@ -179,8 +178,8 @@ abstract class LibraryEventSocket implements LibraryEventChannel {
   }
 
   /// Merge a change into the pending event and emit under the [debounce]
-  /// min-interval throttle. Library scans emit floods (156 frames measured
-  /// for one Plex scan); at most one event per window is the contract.
+  /// min-interval throttle. Library scans emit floods of frames; at most one
+  /// event per window is the contract.
   ///
   /// Empty [libraryIds] means the frame could not say which libraries
   /// changed, so the flushed event targets the whole server regardless of

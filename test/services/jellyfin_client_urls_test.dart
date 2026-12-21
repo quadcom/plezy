@@ -2769,7 +2769,7 @@ void main() {
       expect(videoTranscode['Type'], 'Video');
       // fMP4 segments: MPEG-TS cannot carry AV1, so a server with an AV1
       // encoder could never pick it (issue #2131). mpv consumes fMP4 HLS on
-      // every platform — the Plex VOD target already ships it.
+      // every platform.
       expect(videoTranscode['Container'], 'mp4');
       expect(videoTranscode['Protocol'], 'hls');
       // Order-sensitive: the first listed codec wins when the server picks an
@@ -5177,7 +5177,7 @@ void main() {
       // Jellyfin's `/Users/{userId}/Views` returns the user's collection
       // (BoxSet) and playlist roots as top-level "library" views. Surfacing
       // them in the library list duplicates content that's already exposed as
-      // tabs on each real library, matching the Plex shape.
+      // tabs on each real library.
       final mock = MockClient((req) async {
         if (req.url.path == '/Users/user-1/Views') {
           return http.Response(

@@ -194,7 +194,7 @@ class PlaybackProgressTracker {
   /// [initialPosition] and [initialDuration] override the live player state
   /// for that initial report only. Music binds a new tracker the instant a
   /// gapless advance is announced, when `player.state.position`/`duration`
-  /// still hold the *outgoing* track's values — reporting those told Plex the
+  /// still hold the *outgoing* track's values — reporting those told the server the
   /// new track was already at ~100%, which recorded a play (and a Last.fm
   /// scrobble) at track start on top of the real one (#1849). Callers that
   /// know where the item truly starts pass it here; timer ticks always read

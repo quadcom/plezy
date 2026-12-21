@@ -61,11 +61,12 @@ class PlaybackInitializationOptions {
   /// sidecar-capable backends keep subtitle delivery independent.
   final SubtitlePreference? preferredSubtitleTrack;
 
-  /// Plex transcode `X-Plex-Session-Identifier`. Required for Plex transcode.
+  /// Playback session identifier. Passed to the stream-header builder, which
+  /// does not use it for Jellyfin streams.
   final String? sessionIdentifier;
 
-  /// Plex transcode `playSessionId`. Same as [sessionIdentifier] — required
-  /// for Plex transcode.
+  /// Transcode session id. Same value as [sessionIdentifier]; not read by the
+  /// Jellyfin playback path.
   final String? transcodeSessionId;
 
   const PlaybackInitializationOptions({
@@ -209,8 +210,8 @@ class PlaybackException implements Exception {
 /// Maps a transport-level failure raised while initializing playback onto a
 /// display-safe [PlaybackException].
 ///
-/// Backend-neutral on purpose: Plex and Jellyfin both throw the same
-/// [MediaServerException] hierarchy, so both clients classify identically.
+/// Backend-neutral on purpose: clients throw the shared
+/// [MediaServerException] hierarchy.
 PlaybackException classifyPlaybackFailure(Object error) {
   if (error is MediaServerAuthException ||
       error is MediaServerHttpException && (error.statusCode == 401 || error.statusCode == 403)) {

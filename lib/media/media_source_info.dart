@@ -10,9 +10,7 @@ class MediaSourceInfo {
   final int? partId;
   final MediaDisplayCriteria? displayCriteria;
 
-  /// Backend-opaque source id for the selected version. Plex uses the
-  /// authoritative `MediaVersion.id`; Jellyfin uses the selected
-  /// `MediaSources` id.
+  /// The selected version's Jellyfin `MediaSources` id.
   final String? mediaSourceId;
 
   /// Effective version/part positions after backend selection and fallback.
@@ -25,12 +23,8 @@ class MediaSourceInfo {
   final int? defaultSubtitleStreamIndex;
 
   /// Jellyfin trickplay manifest for the selected source, keyed by tile
-  /// width. Null when the server didn't run trickplay extraction. Plex stays
-  /// null here and uses [partId] + the BIF service instead.
+  /// width. Null when the server didn't run trickplay extraction.
   final Map<int, TrickplayInfo>? trickplayByWidth;
-
-  /// Display aspect ratio of the video stream (width / height).
-  final double? videoAspectRatio;
 
   MediaSourceInfo({
     required this.videoUrl,
@@ -45,7 +39,6 @@ class MediaSourceInfo {
     this.defaultAudioStreamIndex,
     this.defaultSubtitleStreamIndex,
     this.trickplayByWidth,
-    this.videoAspectRatio,
   });
 
   /// Field-preserving rebuild. Track lists are the only members that the
@@ -65,7 +58,6 @@ class MediaSourceInfo {
       defaultAudioStreamIndex: defaultAudioStreamIndex,
       defaultSubtitleStreamIndex: defaultSubtitleStreamIndex,
       trickplayByWidth: trickplayByWidth,
-      videoAspectRatio: videoAspectRatio,
     );
   }
 }
@@ -401,7 +393,7 @@ class PlaybackExtras {
 
   /// Longest chapter that may become a chapter-derived intro marker.
   ///
-  /// Detected intros (Plex, Intro Skipper) fall well inside two minutes; a
+  /// Detected intros (Intro Skipper) fall well inside two minutes; a
   /// movie's first chapter titled "Opening Credits" or "Introduction" runs
   /// five to ten minutes of actual picture, and skipping it skips the film
   /// (#2235). Applies only to markers minted here from chapter titles, never

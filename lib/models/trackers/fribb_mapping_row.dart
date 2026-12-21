@@ -56,7 +56,7 @@ class FribbMappingRow {
   final int? anilistId;
 
   /// Fribb's `imdb_id` is an array of IMDb GUIDs (movie collections / multi-part
-  /// can carry several); a Plex item matches if its single IMDb id is any one.
+  /// can carry several); a library item matches if its single IMDb id is any one.
   @JsonKey(name: 'imdb_id', fromJson: flexibleStringList)
   final List<String>? imdbIds;
   @JsonKey(name: 'mal_id', fromJson: flexibleInt)
@@ -65,13 +65,13 @@ class FribbMappingRow {
   final int? simklId;
 
   /// Fribb's `themoviedb_id` is `{"tv": id}` or `{"movie": [ids]}`. Flattened to
-  /// a list so a Plex item matches if its single TMDB id is any one.
+  /// a list so a library item matches if its single TMDB id is any one.
   @JsonKey(name: 'themoviedb_id', fromJson: _flattenTmdbIds)
   final List<int>? tmdbIds;
   @JsonKey(name: 'tvdb_id', fromJson: flexibleInt)
   final int? tvdbId;
 
-  /// Plex season number this mapping corresponds to. A single show-level
+  /// Season number this mapping corresponds to. A single show-level
   /// external ID can resolve to multiple rows for split-cour anime; the
   /// resolver picks by matching the episode's `parentIndex` against these.
   @JsonKey(readValue: _readTvdbSeason, fromJson: flexibleInt)

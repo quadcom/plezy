@@ -35,10 +35,8 @@ class MediaVersion {
   @JsonKey(fromJson: _partsFromJson, toJson: _partsToJson)
   final List<MediaPart> parts;
 
-  /// Human-readable name for this version (e.g. "Director's Cut").
-  /// Plex doesn't surface a name on `Media` entries, so this is null on the
-  /// Plex path and set from `MediaSource.Name` on the Jellyfin path when the
-  /// names differ across sources.
+  /// Human-readable name for this version (e.g. "Director's Cut"). Set from
+  /// Jellyfin's `MediaSource.Name` when the names differ across sources.
   final String? name;
 
   const MediaVersion({
@@ -57,15 +55,15 @@ class MediaVersion {
 
   Map<String, dynamic> toJson() => _$MediaVersionToJson(this);
 
-  /// Defaults to true when file-access fields are absent. Plex only populates
-  /// them when metadata is fetched with `checkFiles=1`.
+  /// Defaults to true when file-access fields are absent, which they always
+  /// are on Jellyfin parts.
   bool get isPlayable => parts.isEmpty || parts.any((part) => part.isPlayable);
 
   /// Approximate vertical resolution, for ordering versions best-first.
   ///
-  /// Plex reports either a numeric height (`"1080"`) or a named tier
-  /// (`"sd"`, `"4k"`) and usually both; Jellyfin reports [height] directly.
-  /// Null when the backend gave neither.
+  /// Jellyfin reports [height] directly; otherwise the [videoResolution]
+  /// label is read, numeric (`"1080"`) or named (`"sd"`, `"4k"`). Null when
+  /// the backend gave neither.
   int? get resolutionHeight {
     final reported = height;
     if (reported != null && reported > 0) return reported;

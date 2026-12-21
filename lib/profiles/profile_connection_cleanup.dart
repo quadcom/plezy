@@ -74,8 +74,8 @@ class ProfileConnectionCleanup {
     return (route: PostRemovalRoute.staySignedIn, profiles: merged);
   }
 
-  /// The Jellyfin-era method name is retained for existing callers;
-  /// [JellyfinConnection] represents both Jellyfin and Emby.
+  /// Removes every [JellyfinConnection] that no profile references, and
+  /// returns how many were removed.
   Future<int> pruneUnreferencedJellyfinConnections() async {
     final all = await connections.list();
     final referencedConnectionIds = (await profileConnections.listAll()).map((row) => row.connectionId).toSet();
@@ -128,10 +128,9 @@ class ProfileConnectionCleanup {
     }
   }
 
-  /// Server ids reachable through this profile's join rows. Narrower than
-  /// `ActiveProfileBinder._expectedServerIdsForProfile`: an implicit Plex Home
-  /// parent is not counted here, so folding the two together would change which
-  /// per-profile prefs survive an unlink.
+  /// Server ids reachable through this profile's join rows. Kept apart from
+  /// `ActiveProfileBinder._expectedServerIdsForProfile`, which keeps growing
+  /// with bind results and is compared against raw string ids.
   Future<Set<ServerId>> _serverIdsForProfile(String profileId) async {
     final rows = await profileConnections.listForProfile(profileId);
     if (rows.isEmpty) return const {};

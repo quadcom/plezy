@@ -26,16 +26,7 @@ class CatalogItemIds {
   final int? tmdb;
   final int? tvdb;
 
-  const CatalogItemIds({
-    this.trakt,
-    this.slug,
-    this.mal,
-    this.anilist,
-    this.simkl,
-    this.imdb,
-    this.tmdb,
-    this.tvdb,
-  });
+  const CatalogItemIds({this.trakt, this.slug, this.mal, this.anilist, this.simkl, this.imdb, this.tmdb, this.tvdb});
 
   factory CatalogItemIds.fromExternal(ExternalIds ids) =>
       CatalogItemIds(imdb: ids.imdb, tmdb: ids.tmdb, tvdb: ids.tvdb);
@@ -201,7 +192,8 @@ class CatalogItem {
   /// Transparent title treatment (Trakt `images.logo`), for spotlight art.
   final String? logoUrl;
 
-  /// Wide banner art (Plex `banner`), distinct from the 16:9 backdrop.
+  /// Wide banner art, distinct from the 16:9 backdrop. No current catalog
+  /// source sets it; only older cached rows may carry one.
   final String? bannerUrl;
 
   /// Dominant cover colour as `#rrggbb` (AniList `coverImage.color`), for
@@ -288,7 +280,8 @@ class CatalogItem {
   /// social recommendation, so this is a list of people, not a count.
   final List<CatalogRecommender>? recommenders;
 
-  /// Age-appropriateness prose beyond [certification] (Plex Common Sense).
+  /// Age-appropriateness prose beyond [certification]. No current catalog
+  /// source sets it; only older cached rows may carry one.
   final String? contentAdvisory;
 
   /// Production budget and box-office revenue in USD.

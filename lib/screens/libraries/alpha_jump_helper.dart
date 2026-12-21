@@ -4,13 +4,12 @@ import '../../media/library_first_character.dart';
 /// Letter-index mapping logic used by [AlphaJumpBar] (desktop/tablet/TV).
 ///
 /// Builds a dynamic letter list and cumulative index map from [LibraryFirstCharacter]
-/// data returned by the server's first-character endpoint. Only letters that
-/// have items are included, supporting non-Latin scripts (Korean, Japanese,
-/// Cyrillic, etc.).
+/// data. Only letters that have items are included, supporting non-Latin
+/// scripts (Korean, Japanese, Cyrillic, etc.).
 ///
-/// Plex's `/firstCharacter` endpoint returns characters in Unicode codepoint
-/// order, which doesn't match the content endpoint's ICU locale-aware sort.
-/// We re-sort using ICU collation so cumulative indices are correct.
+/// Characters in Unicode codepoint order don't match the content endpoint's
+/// ICU locale-aware sort, so we re-sort using ICU collation to keep the
+/// cumulative indices correct.
 class AlphaJumpHelper {
   /// Dynamic letter list derived from the API's firstCharacter data,
   /// re-sorted to match ICU collation order.

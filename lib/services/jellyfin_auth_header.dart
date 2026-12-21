@@ -1,9 +1,9 @@
 import '../utils/device_identity.dart';
 
-/// Builds the `MediaBrowser` Authorization header value understood by both
-/// Jellyfin and Emby. Every field value is percent-encoded, and the server
+/// Builds the `MediaBrowser` Authorization header value Jellyfin
+/// understands. Every field value is percent-encoded, and the server
 /// reverses that encoding while parsing the header. The same value is used at
-/// auth time and on every authenticated request so either dialect sees a
+/// auth time and on every authenticated request so the server sees a
 /// consistent client identity.
 ///
 /// Encoding is what keeps the header sendable at all. A device name like
@@ -45,8 +45,8 @@ String buildJellyfinAuthHeader({
 }
 
 /// The `Client` name for the same header, with the platform appended the way
-/// the first-party apps do (`Jellyfin Android TV`, `Swiftfin tvOS`). Neither
-/// Jellyfin nor Emby exposes a platform field on a session, so dashboards and
+/// the first-party apps do (`Jellyfin Android TV`, `Swiftfin tvOS`). Jellyfin
+/// exposes no platform field on a session, so dashboards and
 /// session trackers derive the platform from this string by keyword; a bare
 /// `Plezy` on every platform makes every install look alike.
 String jellyfinClientName(DeviceIdentity identity) {

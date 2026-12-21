@@ -15,47 +15,44 @@ class ServerCapabilities {
 
   /// Backend has a recording/DVR API wired in this app. Channel listing is
   /// gated by [liveTv]; this flag enables the additional recordings/scheduling
-  /// UI. Plex serves `/media/subscriptions`; Jellyfin adapts
-  /// `/LiveTv/Timers` + `/LiveTv/SeriesTimers`.
+  /// UI. Jellyfin adapts `/LiveTv/Timers` + `/LiveTv/SeriesTimers`.
   final bool liveTvDvr;
 
   /// Server can transcode video.
   final bool videoTranscoding;
 
-  /// Numeric ratings (Plex 0–10 via [Item.userRating]). Jellyfin has no
-  /// numeric user rating, so star sliders should be hidden.
+  /// Numeric 0–10 user ratings. Jellyfin has no numeric user rating, so star
+  /// sliders should be hidden.
   final bool numericUserRating;
 
   /// Per-user favorite flag ("heart") on media items. Jellyfin exposes it via
-  /// `/UserFavoriteItems/{itemId}?userId=...`; Plex has no equivalent.
+  /// `/UserFavoriteItems/{itemId}?userId=...`.
   final bool userFavorites;
 
   /// Hide an item from Continue Watching without changing watch state or
-  /// playback progress. Plex exposes this directly; Jellyfin does not.
+  /// playback progress. Jellyfin does not support this.
   final bool continueWatchingRemoval;
 
   /// Server exposes metadata edit endpoints. Hides edit affordances when false.
   final bool richMetadataEdit;
 
   /// Server can supply thumbnails for the player's seek-bar scrub preview.
-  /// Plex serves them as a `.bif` asset; Jellyfin uses `/Trickplay` sprite
-  /// sheets. Both backends are wired through [ScrubPreviewSource]; the flag
-  /// gates whether the player attempts the load at all.
+  /// Jellyfin uses `/Trickplay` sprite sheets, wired through
+  /// [ScrubPreviewSource]; the flag gates whether the player attempts the
+  /// load at all.
   final bool scrubThumbnails;
 
-  /// Library section exposes a folder hierarchy. Plex uses
-  /// `/library/sections/{id}/folders`; Jellyfin uses direct-child
+  /// Library section exposes a folder hierarchy. Jellyfin uses direct-child
   /// `/Items?ParentId=...&Recursive=false` queries.
   final bool folderGrouping;
 
   /// Server can build an "instant mix" / radio track list from a seed item.
-  /// Jellyfin: `/Items/{id}/InstantMix`; Plex: station play queues
-  /// (`POST /playQueues?type=audio&uri=...station...`).
+  /// Jellyfin: `/Items/{id}/InstantMix`.
   final bool instantMix;
 
   /// Server pushes library-content change notifications over a websocket the
-  /// app can subscribe to (#1646). Plex: `/:/websockets/notifications`
-  /// timeline entries; Jellyfin: `LibraryChanged` on the session socket.
+  /// app can subscribe to (#1646). Jellyfin: `LibraryChanged` on the session
+  /// socket.
   /// Whether a *specific* server's socket is reachable (reverse proxies may
   /// not upgrade) is a runtime concern handled by [LibraryEventService]'s
   /// silent degradation.

@@ -1,8 +1,7 @@
 /// Backend-neutral download resolution types.
 ///
 /// Returned by [MediaServerClient] download-resolution methods so the
-/// [DownloadManagerService] doesn't need to know whether it's talking to
-/// Plex or Jellyfin.
+/// [DownloadManagerService] doesn't need to know the server's wire format.
 library;
 
 import 'download_conversion.dart';
@@ -11,7 +10,7 @@ import 'download_conversion.dart';
 /// alongside the video file.
 ///
 /// `id` is a backend-stable integer used in the on-disk filename
-/// (Plex stream id, Jellyfin stream index).
+/// (the Jellyfin stream index).
 class DownloadSubtitleSpec {
   final int id;
   final String url;
@@ -33,10 +32,9 @@ class DownloadSubtitleSpec {
 }
 
 /// Spec for a single artwork file. `localKey` is the deterministic key the
-/// storage service hashes to compute the on-disk filename — Plex passes the
-/// backend-relative path so cache deduplication works across items that
-/// reference the same blob; Jellyfin passes the absolute URL since artwork
-/// URLs are already unique per item after stripping auth query parameters.
+/// storage service hashes to compute the on-disk filename — Jellyfin passes
+/// the absolute URL since artwork URLs are already unique per item after
+/// stripping auth query parameters.
 class DownloadArtworkSpec {
   final String localKey;
   final String url;

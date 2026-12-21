@@ -14,7 +14,8 @@ Object? _readGrabMetadata(Map json, String key) => json['Metadata'] ?? json['Vid
 
 LiveTvProgram? _programFromMetadata(Object? raw) => parseFlexibleJsonObject(raw, LiveTvProgram.fromJson);
 
-/// A scheduled or active Plex DVR grab operation.
+/// A scheduled or active DVR recording ("grab"). The Jellyfin client builds
+/// these from its `TimerInfoDto`s.
 @JsonSerializable(createToJson: false)
 class MediaGrabOperation {
   @JsonKey(fromJson: flexibleInt)

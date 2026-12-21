@@ -103,9 +103,8 @@ Map<String, int> _searchKindCounts(Iterable<MediaItem> items) {
 /// Drop items belonging to a hidden library.
 ///
 /// Items the backend could not attribute to a library ([MediaItem.libraryGlobalKey]
-/// is null) are kept: Plex search and `/library/shared/all` return shared and
-/// external rows that have no local section, and those are not something the
-/// user hid.
+/// is null) are kept: rows with no known library are not something the user
+/// hid.
 List<MediaItem> _withoutHiddenLibraries(List<MediaItem> items, Set<String>? hiddenLibraryKeys) {
   if (hiddenLibraryKeys == null || hiddenLibraryKeys.isEmpty) return items;
   return items.where((item) {
@@ -675,7 +674,7 @@ class DataAggregationService {
     return filtered;
   }
 
-  /// Search across all online servers (Plex + Jellyfin). Per-server outcomes
+  /// Search across all online servers. Per-server outcomes
   /// distinguish authoritative empty results from failed or cancelled legs.
   ///
   /// [hiddenLibraryKeys] excludes results the user has hidden, matching every

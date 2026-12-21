@@ -35,9 +35,8 @@ typedef _OfflineWatchReplayResult = ({
 });
 
 /// Service for managing offline watch progress and syncing it back to the
-/// owning server. Backend-neutral over [MediaServerClient] — Plex actions
-/// hit `/:/scrobble` and `/:/timeline`, while MediaBrowser actions use their
-/// dialect's played-item route and `/Sessions/Playing*` through the same queue.
+/// owning server through [MediaServerClient]: MediaBrowser actions use the
+/// played-item route and `/Sessions/Playing*`.
 ///
 /// Handles:
 /// - Queuing progress updates when offline
@@ -72,8 +71,7 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
       // wire-protocol behaviour.
       return client.watchedThreshold;
     }
-    // No client bound (offline) or Plex prefs not loaded yet — use the
-    // mirror written on the last successful prefs fetch.
+    // No client bound (offline) — use the cached per-server value, or 90%.
     final cached = SettingsService.instanceOrNull?.read(SettingsService.watchedThresholdPref(serverId)) ?? 90;
     return cached / 100.0;
   }
@@ -107,8 +105,6 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
   /// queues nothing, so without this the older progress row survives and
   /// [syncPendingItems] later rewrites the resume position the mark cleared —
   /// on MediaBrowser that pins the item to Continue Watching for good (#1812).
-  /// Plex is unaffected in practice (PMS discards a replay whose `updated`
-  /// timestamp is stale) but the queue entry is meaningless there too.
   ///
   /// Progress recorded *after* the mark is a genuine rewatch: it is queued
   /// later, so it is never touched here.
@@ -258,7 +254,7 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
 
   /// Called when servers connect on app startup.
   ///
-  /// Triggers the initial sync now that PlexClients are available.
+  /// Triggers the initial sync now that server clients are available.
   /// Only runs once per app session.
   void onServersConnected() {
     if (isDisposed) return;
@@ -613,7 +609,7 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
   ///
   /// Uses the neutral [MediaServerClient] surface so Jellyfin's
   /// `/UserPlayedItems/{id}` and `/Sessions/Playing*` endpoints receive
-  /// the same queued state Plex's `/:/scrobble` and `/:/timeline` do.
+  /// the queued state.
   Future<_OfflineWatchReplayResult> _syncAction(
     MediaServerClient client,
     OfflineWatchProgressItem action, {
@@ -673,10 +669,9 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
               await client.reportPlaybackStarted(itemId: action.ratingKey, position: position, duration: duration);
               startedSucceeded = true;
             } catch (e) {
-              // Plex sometimes 5xxs the start when nothing follows; there the
-              // stop call is the one that persists the resume position, so
-              // continue. On MediaBrowser the stop will be dropped, so the
-              // action must stay queued for a later attempt.
+              // Still send the stop below. On MediaBrowser the stop will be
+              // dropped without an open session, so the action must stay
+              // queued for a later attempt.
               appLogger.d('Offline progress: started call failed (continuing)', error: e);
             }
           }
@@ -693,7 +688,7 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
 
         if (action.shouldMarkWatched) {
           // MediaBrowser persists the played state from the stopped report.
-          // Plex still needs the explicit transport call, but replay must not
+          // Other clients need the explicit call, but replay must not
           // emit another semantic event for an action already emitted offline.
           if (!client.marksWatchedOnPlaybackStopped) {
             await client.markWatched(item);

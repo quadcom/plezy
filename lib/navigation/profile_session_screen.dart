@@ -101,9 +101,8 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
   }
 
   /// The keyed remount below recreates every session-scoped provider on a
-  /// profile switch, but [ApiCache] is app-global and its Plex rows are
-  /// keyed by server only — one home user's cached responses would serve
-  /// the next user's session. Clear the volatile rows at the seam itself;
+  /// profile switch, but [ApiCache] is app-global, so one profile's cached
+  /// responses could otherwise serve the next profile's session. Clear the volatile rows at the seam itself;
   /// doing it from inside MainScreen can't work, the remount unmounts it
   /// before any settle-await completes.
   void _onSessionProfileChanged(String? activeId) {

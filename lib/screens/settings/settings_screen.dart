@@ -381,8 +381,8 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
       children: [
         // Connections are managed per-profile (via the Profiles section
         // and each profile's detail screen). The shortcut here just opens
-        // the picker scoped to the active profile so users can add a Plex
-        // account, Jellyfin server, or borrow from another profile.
+        // the picker scoped to the active profile so users can add a
+        // PlezyFin server or borrow from another profile.
         SettingNavigationTile(
           icon: Symbols.add_link_rounded,
           title: t.connections.addConnection,
@@ -417,9 +417,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   Widget _buildProfilesTile(BuildContext context) {
-    // ActiveProfileProvider already merges local rows with virtual Plex
-    // Home profiles — counting only the local DB rows made every Plex Home
-    // household read as a single profile here. `context.select` keeps
+    // Count from ActiveProfileProvider's profile list. `context.select` keeps
     // rebuilds scoped to actual count/name changes (a StreamBuilder here
     // was also re-created on every settings rebuild).
     final count = context.select<ActiveProfileProvider, int>((p) => p.profiles.length);

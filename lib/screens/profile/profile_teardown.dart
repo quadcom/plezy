@@ -108,9 +108,8 @@ Future<bool> settleSessionAfterRemoval(
       }
     }
   } else {
-    // Auto-activation must not bypass PIN gates ([activate] rejects local
-    // PIN profiles without a pin; protected Plex Home profiles would PIN
-    // prompt at bind time) — skip protected profiles instead.
+    // Auto-activation must not bypass PIN gates ([activate] rejects PIN
+    // profiles without a pin) — skip protected profiles instead.
     Profile? next;
     for (final profile in result.profiles) {
       if (!profile.isPinProtected) {

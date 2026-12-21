@@ -219,8 +219,8 @@ extension _PlayerVideoControlsTrackMethods on _PlayerVideoControlsState {
       ratingKey: widget.metadata.id,
       mediaTitle: widget.metadata.title,
       onSubtitleDownloaded: _onSubtitleDownloaded,
-      // Plex proxies OpenSubtitles via its server-side plugin; a PlezyFin
-      // server searches Bazarr when its status route allows this user. The
+      // A PlezyFin server searches Bazarr when its status route allows this
+      // user. The
       // check uses the registered client for this metadata's serverId.
       subtitleSearchSupported: _subtitleSearchSupported(),
       mediaSourceId: _playingMediaSourceId(),
@@ -232,8 +232,8 @@ extension _PlayerVideoControlsTrackMethods on _PlayerVideoControlsState {
     );
   }
 
-  /// True when the active server supports external subtitle search: Plex by
-  /// capability, a PlezyFin server when `PlezyFin/Subtitles/Status` says
+  /// True when the active server supports external subtitle search: a
+  /// PlezyFin server when `PlezyFin/Subtitles/Status` says
   /// Enabled and Allowed (local/plans/subtitle-search-plezyfin.md). That
   /// status is read once per connection and kept by the client; until it
   /// answers the row stays hidden, and the answer rebuilds the controls.

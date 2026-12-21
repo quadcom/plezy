@@ -29,12 +29,13 @@ class SubscriptionTemplate {
   factory SubscriptionTemplate.fromJson(Map<String, dynamic> json) => _$SubscriptionTemplateFromJson(json);
 }
 
-/// A Plex recording/download rule (`MediaSubscription`).
+/// A recording rule (`MediaSubscription`). The Jellyfin client builds these
+/// from its series timers.
 @JsonSerializable(createToJson: false)
 class MediaSubscription {
-  /// Rule-type vocabulary carried in [type]. Plex puts its metadata-type ints
-  /// on the wire and the recordings UI keys series/episode presentation and
-  /// sort order off them, so the MediaBrowser adapter emits the same codes.
+  /// Rule-type vocabulary carried in [type]: metadata-type ints the
+  /// recordings UI keys series/episode presentation and sort order off. The
+  /// Jellyfin adapter emits these codes.
   static const int typeSeries = 2;
   static const int typeEpisode = 4;
 
@@ -148,7 +149,8 @@ class SubscriptionSetting {
       (type == null || type == 'bool' || type == 'int' || type == 'string' || type == 'text');
 
   /// Enum values are domain IDs, even when a server labels the field `int`.
-  /// Plex includes empty-string IDs for "Any" in otherwise numeric options.
+  /// Options may include an empty-string ID for "Any" in an otherwise
+  /// numeric field.
   String get domainType => type == 'bool'
       ? 'boolean'
       : options.isNotEmpty

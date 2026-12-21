@@ -8,8 +8,8 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import 'filter_operator_row.dart';
 
-/// Free-text page for a field with no enumerable values: Plex's `title`,
-/// `studio`, and the file-path field.
+/// Free-text page for a field with no enumerable values, such as a title,
+/// studio or file-path field.
 ///
 /// The match mode is a radio list rather than a segmented control: four
 /// modes do not fit a phone-width trailing slot, and each row is a plain

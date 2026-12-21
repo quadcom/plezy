@@ -34,8 +34,8 @@ class ServerWriteBlockedException implements Exception {
 /// only the switch file `plezy-debug-on` does it, not "Save Log to File";
 /// local/plans/dev-tools.md). Reads and playback still work.
 ///
-/// Checked by the media server HTTP clients (Jellyfin and Plex), the offline
-/// watch sync, the trackers and the plex.tv account writes.
+/// Checked by the media server HTTP client, the offline watch sync and the
+/// trackers.
 class ServerWriteGuard {
   ServerWriteGuard._();
 
@@ -62,28 +62,16 @@ class ServerWriteGuard {
     '/users/authenticatebyname',
     '/users/authenticatewithquickconnect',
     '/quickconnect/',
-    '/playqueues', // Plex: a play queue is needed to start playback
-    '/tune', // Plex live TV: tunes a channel
-    '/library/parts/', // Plex: stream pick for subtitle burn-in (track memory is off in developer mode)
-    '/transcode/', // Plex transcoder session calls
   ];
-
-  /// Plex sends these writes as GET.
-  static final _plexGetWrites = RegExp(
-    r'(/:/scrobble|/:/unscrobble|/:/rate|/library/sections/[^/]+/(refresh|analyze))$',
-    caseSensitive: false,
-  );
 
   /// Reports a player sends by itself; pretending they worked keeps every
   /// retry queue empty.
-  static final _reports = RegExp(r'(/sessions/playing(/progress|/stopped)?$|/:/timeline$)', caseSensitive: false);
+  static final _reports = RegExp(r'/sessions/playing(/progress|/stopped)?$', caseSensitive: false);
 
   static ServerWriteVerdict verdict(String method, Uri uri) {
     final m = method.toUpperCase();
     final path = uri.path.toLowerCase();
-    if (m == 'GET' || m == 'HEAD' || m == 'OPTIONS') {
-      return _plexGetWrites.hasMatch(path) ? ServerWriteVerdict.refuse : ServerWriteVerdict.allow;
-    }
+    if (m == 'GET' || m == 'HEAD' || m == 'OPTIONS') return ServerWriteVerdict.allow;
     if (_reports.hasMatch(path)) return ServerWriteVerdict.pretend;
     for (final allowed in _allowedWrites) {
       if (path.contains(allowed)) return ServerWriteVerdict.allow;

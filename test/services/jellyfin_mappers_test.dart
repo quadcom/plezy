@@ -390,7 +390,7 @@ void main() {
 
     test('series leafCount uses RecursiveItemCount over ChildCount', () {
       // Realistic Jellyfin shape for a Series: ChildCount = season count,
-      // RecursiveItemCount = total episode count. Plex `leafCount` semantics
+      // RecursiveItemCount = total episode count. `leafCount` semantics
       // are leaves (episodes), so we must prefer the recursive total or the
       // unwatched badge ends up showing seasons instead of episodes.
       final json = {
@@ -462,7 +462,7 @@ void main() {
       expect(v.videoResolution, '1080');
       expect(v.videoCodec, 'h264');
       // Jellyfin's `Bitrate` (8 Mbps in bps) is converted to kbps to match
-      // MediaVersion.bitrate's contract (and Plex's encoding).
+      // MediaVersion.bitrate's contract.
       expect(v.bitrate, 8000);
       expect(v.container, 'mkv');
 

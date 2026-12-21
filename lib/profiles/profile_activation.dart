@@ -147,7 +147,7 @@ Future<bool> switchProfileFromUi(BuildContext context, Profile profile) async {
 
   if (binder.lastBindFailureConnectivityOnly && context.mounted) {
     // The bind failed purely for connectivity — identity was already verified
-    // before activation (local PIN hash or the Plex /switch round-trip). When
+    // before activation (local PIN hash). When
     // the profile owns downloads, keep it active instead of rolling back: the
     // rollback profile's scope does not own them, so they would vanish from
     // the Downloads UI while the files sit on disk. OfflineModeProvider drives
@@ -212,10 +212,6 @@ Future<bool> switchProfileFromUi(BuildContext context, Profile profile) async {
 /// Verify [pin] against [profile]'s stored PIN hash *without* activating it.
 /// Used by the borrow flow: we need to confirm the user knows the source
 /// profile's PIN before letting them copy a connection out of it.
-///
-/// Plex Home profiles can't be verified locally — their PIN lives on Plex's
-/// servers. Callers should fall through to a real `/home/users/.../switch`
-/// call instead.
 bool verifyProfilePin(Profile profile, String pin) {
   if (!profile.isLocal) return false;
   final hash = profile.pinHash;

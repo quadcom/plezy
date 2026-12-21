@@ -663,8 +663,8 @@ class Translations$settings$en {
 	/// en: 'Remember audio and subtitle choices per title'
 	String get rememberTrackSelectionsDescription => 'Remember audio and subtitle choices per title';
 
-	/// en: 'Plex saves each choice on the server per file; Jellyfin also turns on the account's Remember selections; Emby is not supported'
-	String get rememberTrackSelectionsBackendRule => 'Plex saves each choice on the server per file; Jellyfin also turns on the account\'s Remember selections; Emby is not supported';
+	/// en: 'PlezyFin saves each choice on the server and also turns on the account's Remember selections'
+	String get rememberTrackSelectionsBackendRule => 'PlezyFin saves each choice on the server and also turns on the account\'s Remember selections';
 
 	/// en: 'Use server's per-episode track selections'
 	String get followServerTrackSelections => 'Use server\'s per-episode track selections';
@@ -900,8 +900,8 @@ class Translations$settings$en {
 	/// en: 'Force Fallback Markers'
 	String get forceSkipMarkerFallback => 'Force Fallback Markers';
 
-	/// en: 'Use chapter title patterns even when Plex has markers'
-	String get forceSkipMarkerFallbackDescription => 'Use chapter title patterns even when Plex has markers';
+	/// en: 'Use chapter title patterns even when PlezyFin has markers'
+	String get forceSkipMarkerFallbackDescription => 'Use chapter title patterns even when PlezyFin has markers';
 
 	/// en: 'Auto Skip Delay'
 	String get autoSkipDelay => 'Auto Skip Delay';
@@ -1254,8 +1254,8 @@ class Translations$settings$en {
 	/// en: 'Show Explore Tab'
 	String get showExploreTab => 'Show Explore Tab';
 
-	/// en: 'Display the Explore tab with content from Plex Discover and connected trackers'
-	String get showExploreTabDescription => 'Display the Explore tab with content from Plex Discover and connected trackers';
+	/// en: 'Display the Explore tab with content from Seerr and connected trackers'
+	String get showExploreTabDescription => 'Display the Explore tab with content from Seerr and connected trackers';
 
 	/// en: 'Enable Downloads'
 	String get enableDownloads => 'Enable Downloads';
@@ -2990,8 +2990,8 @@ class Translations$profiles$en {
 	/// en: 'Nothing to borrow yet.'
 	String get borrowEmpty => 'Nothing to borrow yet.';
 
-	/// en: 'Connect Plex, PlezyFin, or Emby to another profile first.'
-	String get borrowEmptySubtitle => 'Connect Plex, PlezyFin, or Emby to another profile first.';
+	/// en: 'Connect PlezyFin to another profile first.'
+	String get borrowEmptySubtitle => 'Connect PlezyFin to another profile first.';
 
 	/// en: 'Available connections could not be loaded. Try again.'
 	String get borrowLoadFailed => 'Available connections could not be loaded. Try again.';
@@ -3044,11 +3044,11 @@ class Translations$connections$en {
 	/// en: 'Add connection'
 	String get addConnection => 'Add connection';
 
-	/// en: 'Sign in with Plex or connect a PlezyFin or Emby server'
-	String get addConnectionSubtitleNoProfile => 'Sign in with Plex or connect a PlezyFin or Emby server';
+	/// en: 'Connect a PlezyFin server'
+	String get addConnectionSubtitleNoProfile => 'Connect a PlezyFin server';
 
-	/// en: 'Add to ${displayName}: Plex, PlezyFin, Emby, or another profile connection'
-	String addConnectionSubtitleScoped({required Object displayName}) => 'Add to ${displayName}: Plex, PlezyFin, Emby, or another profile connection';
+	/// en: 'Add to ${displayName}: PlezyFin or another profile connection'
+	String addConnectionSubtitleScoped({required Object displayName}) => 'Add to ${displayName}: PlezyFin or another profile connection';
 
 	/// en: 'Session expired for ${name}'
 	String sessionExpiredOne({required Object name}) => 'Session expired for ${name}';
@@ -3092,8 +3092,8 @@ class Translations$accountPreferences$en {
 	/// en: 'No accounts to configure'
 	String get noAccounts => 'No accounts to configure';
 
-	/// en: 'Sign in to Plex, or connect a PlezyFin or Emby server, and the preferences stored on that account show up here.'
-	String get noAccountsHint => 'Sign in to Plex, or connect a PlezyFin or Emby server, and the preferences stored on that account show up here.';
+	/// en: 'Connect a PlezyFin server, and the preferences stored on that account show up here.'
+	String get noAccountsHint => 'Connect a PlezyFin server, and the preferences stored on that account show up here.';
 
 	/// en: 'Can't reach this account'
 	String get unavailable => 'Can\'t reach this account';
@@ -3468,8 +3468,8 @@ class Translations$about$en {
 	/// en: 'Version ${version}'
 	String versionLabel({required Object version}) => 'Version ${version}';
 
-	/// en: 'A beautiful Plex, Jellyfin, and Emby client for Flutter'
-	String get appDescription => 'A beautiful Plex, Jellyfin, and Emby client for Flutter';
+	/// en: 'A beautiful PlezyFin client for Flutter'
+	String get appDescription => 'A beautiful PlezyFin client for Flutter';
 
 	/// en: 'View licenses of third-party libraries'
 	String get viewLicensesDescription => 'View licenses of third-party libraries';
@@ -7470,8 +7470,8 @@ class Translations$companionRemote$pairing$en {
 
 	// Translations
 
-	/// en: 'Plezy devices with the same Plex account appear here'
-	String get discoveryDescription => 'Plezy devices with the same Plex account appear here';
+	/// en: 'Plezy devices with the same PlezyFin account appear here'
+	String get discoveryDescription => 'Plezy devices with the same PlezyFin account appear here';
 
 	/// en: '192.168.1.100:48632'
 	String get hostAddressHint => '192.168.1.100:48632';
@@ -7494,8 +7494,8 @@ class Translations$companionRemote$pairing$en {
 	/// en: 'Manual Connection'
 	String get manualConnection => 'Manual Connection';
 
-	/// en: 'Couldn't start secure connection. Sign in to Plex first.'
-	String get cryptoInitFailed => 'Couldn\'t start secure connection. Sign in to Plex first.';
+	/// en: 'Couldn't start secure connection. Sign in to PlezyFin first.'
+	String get cryptoInitFailed => 'Couldn\'t start secure connection. Sign in to PlezyFin first.';
 
 	/// en: 'Please enter host address'
 	String get validationHostRequired => 'Please enter host address';
@@ -7509,8 +7509,8 @@ class Translations$companionRemote$pairing$en {
 	/// en: 'Device not found. Make sure Plezy is running on the host.'
 	String get sessionNotFound => 'Device not found. Make sure Plezy is running on the host.';
 
-	/// en: 'Authentication failed. Both devices need the same Plex account.'
-	String get authFailed => 'Authentication failed. Both devices need the same Plex account.';
+	/// en: 'Authentication failed. Both devices need the same PlezyFin account.'
+	String get authFailed => 'Authentication failed. Both devices need the same PlezyFin account.';
 
 	/// en: 'Failed to connect: ${error}'
 	String failedToConnect({required Object error}) => 'Failed to connect: ${error}';
@@ -8002,7 +8002,7 @@ extension on Translations {
 			'settings.minutesUnit' => ({required Object minutes}) => '${minutes} minutes',
 			'settings.rememberTrackSelections' => 'Remember track selections per show/movie',
 			'settings.rememberTrackSelectionsDescription' => 'Remember audio and subtitle choices per title',
-			'settings.rememberTrackSelectionsBackendRule' => 'Plex saves each choice on the server per file; Jellyfin also turns on the account\'s Remember selections; Emby is not supported',
+			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin saves each choice on the server and also turns on the account\'s Remember selections',
 			'settings.followServerTrackSelections' => 'Use server\'s per-episode track selections',
 			'settings.followServerTrackSelectionsDescription' => 'On episode change, apply the audio and subtitles selected on the server instead of carrying over the current choice',
 			'settings.resumeMusicOnLaunch' => 'Remember music session',
@@ -8081,7 +8081,7 @@ extension on Translations {
 			'settings.skipMarkerModeButton' => 'Show button',
 			'settings.skipMarkerModeAuto' => 'Automatic',
 			'settings.forceSkipMarkerFallback' => 'Force Fallback Markers',
-			'settings.forceSkipMarkerFallbackDescription' => 'Use chapter title patterns even when Plex has markers',
+			'settings.forceSkipMarkerFallbackDescription' => 'Use chapter title patterns even when PlezyFin has markers',
 			'settings.autoSkipDelay' => 'Auto Skip Delay',
 			'settings.autoSkipDelayDescription' => ({required Object seconds}) => 'Wait ${seconds} seconds before auto-skipping',
 			'settings.introPattern' => 'Intro Marker Pattern',
@@ -8199,7 +8199,7 @@ extension on Translations {
 			'settings.showNavBarLabelsDescription' => 'Display text labels under navigation bar icons',
 			'settings.startupSection' => 'Startup Section',
 			'settings.showExploreTab' => 'Show Explore Tab',
-			'settings.showExploreTabDescription' => 'Display the Explore tab with content from Plex Discover and connected trackers',
+			'settings.showExploreTabDescription' => 'Display the Explore tab with content from Seerr and connected trackers',
 			'settings.enableDownloads' => 'Enable Downloads',
 			'settings.enableDownloadsDescription' => 'Show the Downloads tab and download buttons. Turning this off hides them; files already downloaded stay on the device',
 			'settings.liveTvDefaultFavorites' => 'Default to Favorite Channels',
@@ -8800,7 +8800,7 @@ extension on Translations {
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
-			'profiles.borrowEmptySubtitle' => 'Connect Plex, PlezyFin, or Emby to another profile first.',
+			'profiles.borrowEmptySubtitle' => 'Connect PlezyFin to another profile first.',
 			'profiles.borrowLoadFailed' => 'Available connections could not be loaded. Try again.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'From ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Connection borrowed.',
@@ -8815,8 +8815,8 @@ extension on Translations {
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'connections.sectionTitle' => 'Connections',
 			'connections.addConnection' => 'Add connection',
-			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a PlezyFin or Emby server',
-			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: Plex, PlezyFin, Emby, or another profile connection',
+			'connections.addConnectionSubtitleNoProfile' => 'Connect a PlezyFin server',
+			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: PlezyFin or another profile connection',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expired for ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Session expired for ${count} servers',
 			'connections.signInAgain' => 'Sign in again',
@@ -8828,7 +8828,7 @@ extension on Translations {
 			'accountPreferences.pickAccount' => 'Every account stores its own preferences. Pick the one to edit.',
 			'accountPreferences.storedOnAccount' => 'These options are saved on the account itself, so every app signed in to it uses them — including Plezy on your other devices.',
 			'accountPreferences.noAccounts' => 'No accounts to configure',
-			'accountPreferences.noAccountsHint' => 'Sign in to Plex, or connect a PlezyFin or Emby server, and the preferences stored on that account show up here.',
+			'accountPreferences.noAccountsHint' => 'Connect a PlezyFin server, and the preferences stored on that account show up here.',
 			'accountPreferences.unavailable' => 'Can\'t reach this account',
 			'accountPreferences.loadFailed' => 'Couldn\'t load these preferences',
 			'accountPreferences.noPreference' => 'No preference',
@@ -9044,7 +9044,7 @@ extension on Translations {
 			'about.title' => 'About',
 			'about.openSourceLicenses' => 'Open Source Licenses',
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
-			'about.appDescription' => 'A beautiful Plex, Jellyfin, and Emby client for Flutter',
+			'about.appDescription' => 'A beautiful PlezyFin client for Flutter',
 			'about.viewLicensesDescription' => 'View licenses of third-party libraries',
 			'hubDetail.title' => 'Title',
 			'hubDetail.releaseYear' => 'Release Year',
@@ -9606,7 +9606,7 @@ extension on Translations {
 			'companionRemote.session.stopServer' => 'Stop Server',
 			'companionRemote.session.minimize' => 'Minimize',
 			'companionRemote.session.manualAddressHint' => 'Manual connection address:',
-			'companionRemote.pairing.discoveryDescription' => 'Plezy devices with the same Plex account appear here',
+			'companionRemote.pairing.discoveryDescription' => 'Plezy devices with the same PlezyFin account appear here',
 			'companionRemote.pairing.hostAddressHint' => '192.168.1.100:48632',
 			'companionRemote.pairing.connecting' => 'Connecting...',
 			'companionRemote.pairing.searchingForDevices' => 'Looking for devices...',
@@ -9614,12 +9614,12 @@ extension on Translations {
 			'companionRemote.pairing.noDevicesHint' => 'Open Plezy on desktop and use the same Wi-Fi',
 			'companionRemote.pairing.availableDevices' => 'Available Devices',
 			'companionRemote.pairing.manualConnection' => 'Manual Connection',
-			'companionRemote.pairing.cryptoInitFailed' => 'Couldn\'t start secure connection. Sign in to Plex first.',
+			'companionRemote.pairing.cryptoInitFailed' => 'Couldn\'t start secure connection. Sign in to PlezyFin first.',
 			'companionRemote.pairing.validationHostRequired' => 'Please enter host address',
 			'companionRemote.pairing.validationHostFormat' => 'Format must be IP:port (e.g., 192.168.1.100:48632)',
 			'companionRemote.pairing.connectionTimedOut' => 'Connection timed out. Use the same network on both devices.',
 			'companionRemote.pairing.sessionNotFound' => 'Device not found. Make sure Plezy is running on the host.',
-			'companionRemote.pairing.authFailed' => 'Authentication failed. Both devices need the same Plex account.',
+			'companionRemote.pairing.authFailed' => 'Authentication failed. Both devices need the same PlezyFin account.',
 			'companionRemote.pairing.failedToConnect' => ({required Object error}) => 'Failed to connect: ${error}',
 			'companionRemote.remote.disconnectConfirm' => 'Do you want to disconnect from the remote session?',
 			'companionRemote.remote.reconnecting' => 'Reconnecting...',

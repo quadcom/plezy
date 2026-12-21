@@ -40,8 +40,7 @@ final _languageOptions = <DialogOption<String>>[
 /// One account's server-stored preferences.
 ///
 /// Nothing on this screen is a device setting. Every row reads and writes the
-/// account's own record — Jellyfin/Emby `UserConfiguration`, plex.tv
-/// `/api/v2/user/profile` — so a change here follows the account into every
+/// account's own record — Jellyfin `UserConfiguration` — so a change here follows the account into every
 /// Plezy install and into the server's own apps.
 ///
 /// The audio and subtitle rows in particular are *applied by the server* when
@@ -192,7 +191,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     final preferences = _preferences;
     if (preferences == null) return LoadingIndicatorBox.sliver;
 
-    // Capabilities are a pure function of the backend, so the rows a Plex
+    // Capabilities are a pure function of the backend, so the rows an
     // account can never store are absent rather than disabled.
     final capabilities = _repository.capabilitiesFor(widget.target.ref);
     final audio = _audioRows(capabilities, preferences);

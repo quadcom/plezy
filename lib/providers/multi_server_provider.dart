@@ -22,8 +22,8 @@ class LiveTvServerInfo {
   LiveTvServerInfo({required this.serverId, required this.dvrKey, this.lineup, this.dvrs = const []});
 }
 
-/// Provider for multi-server Plex connections
-/// Manages multiple PlexClient instances and provides data aggregation
+/// Provider for multi-server connections.
+/// Manages the per-server clients and provides data aggregation.
 class MultiServerProvider extends ChangeNotifier with DisposableChangeNotifierMixin {
   final MultiServerManager _serverManager;
   final DataAggregationService _aggregationService;
@@ -242,11 +242,11 @@ class MultiServerProvider extends ChangeNotifier with DisposableChangeNotifierMi
     // notifyListeners() will be called automatically via status stream
   }
 
-  /// Check all online servers for DVR/Live TV availability. Plex servers
-  /// expose `/livetv/dvrs` (one entry per configured DVR with its own
-  /// lineup); MediaBrowser servers expose `/LiveTv/Channels` with a single
-  /// flat channel list per server (synthesized into one [LiveTvServerInfo]
-  /// whose backend-derived `dvrKey` keeps the UI's per-DVR identity stable).
+  /// Check all online servers for DVR/Live TV availability. Jellyfin servers
+  /// expose `/LiveTv/Channels` with a single flat channel list per server
+  /// (synthesized into one [LiveTvServerInfo] whose backend-derived `dvrKey`
+  /// keeps the UI's per-DVR identity stable). A client that reports DVRs gets
+  /// one entry per DVR; the Jellyfin client reports none.
   Future<void> checkLiveTvAvailability() async {
     if (isDisposed) return;
     final generation = ++_liveTvCheckGeneration;
@@ -260,7 +260,7 @@ class MultiServerProvider extends ChangeNotifier with DisposableChangeNotifierMi
         final dvr = genericClient.liveTvDvr;
         final dvrs = dvr == null ? const <LiveTvDvr>[] : await dvr.fetchDvrs();
         if (dvrs.isNotEmpty) {
-          // Plex: one entry per DVR with its own lineup.
+          // One entry per DVR with its own lineup.
           for (final dvr in dvrs) {
             newLiveTvServers.add(LiveTvServerInfo(serverId: serverId, dvrKey: dvr.key, lineup: dvr.lineup, dvrs: dvrs));
           }

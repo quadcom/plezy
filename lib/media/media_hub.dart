@@ -3,10 +3,10 @@ import 'home_layout.dart';
 import 'media_item.dart';
 import 'media_kind.dart';
 
-/// A named, ordered list of items grouped on the home screen (Plex `Hub`,
-/// or a synthesized Jellyfin "Latest"/"Resume"/"NextUp" row).
+/// A named, ordered list of items grouped on the home screen (a synthesized
+/// Jellyfin "Latest"/"Resume"/"NextUp" row).
 class MediaHub {
-  /// Backend-opaque hub identifier (Plex `key`, synthesized for Jellyfin).
+  /// Backend-opaque hub identifier (synthesized for Jellyfin).
   final String id;
 
   /// Human-readable hub identifier for analytics and routing — e.g.

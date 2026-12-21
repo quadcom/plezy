@@ -94,10 +94,8 @@ abstract class BaseMediaListDetailScreen<T extends StatefulWidget> extends State
 
   /// Internal helper to play items with optional shuffle.
   ///
-  /// Dispatches to the right launcher implementation based on the item's
-  /// backend — Plex uses server-side `/playQueues`, Jellyfin builds an
-  /// in-memory queue client-side. Both show the loading indicator while
-  /// their round trips are in flight.
+  /// The launcher builds an in-memory queue client-side and shows the
+  /// loading indicator while its round trips are in flight.
   Future<void> _playWithShuffle(bool shuffle) async {
     if (items.isEmpty) {
       if (mounted) {
@@ -164,7 +162,6 @@ mixin StandardItemLoader<T extends StatefulWidget> on BaseMediaListDetailScreen<
     }
 
     try {
-      // Items are automatically tagged with server info by PlexClient
       final newItems = await fetchItems();
 
       if (mounted) {

@@ -949,10 +949,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     if (!_canUseDetail) return;
     _invalidatePlaybackProbes(refreshItems: true);
     if (widget.isOffline) return;
-    // Backend-neutral. Plex bundles metadata + on-deck in one round-trip
-    // (`?includeOnDeck=1`); Jellyfin's [fetchItemWithOnDeck] returns
-    // onDeckEpisode=null and on-deck repopulates from cached lists on
-    // the next navigation.
+    // Jellyfin's [fetchItemWithOnDeck] returns onDeckEpisode=null; on-deck
+    // repopulates from cached lists on the next navigation.
     final mediaClient = _getMediaClientForMetadata(context);
     if (mediaClient == null) return;
     final serverId = _metadata.serverId;
@@ -1319,7 +1317,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   /// mirroring [FittedMetadataLine]'s policy — instead of wrapping onto a
   /// second run that short heroes clip away entirely: the scores pill sheds
   /// one badge at a time from the end, then quality labels go rightmost-first,
-  /// then the Plex edition, certification, runtime, and finally the year. The
+  /// then certification, runtime, and finally the year. The
   /// tappable user-rating chip is the strip's only interactive element and is
   /// never dropped.
   ///
@@ -1769,9 +1767,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
 
     try {
-      // Backend-neutral lookup. Plex returns the OnDeck episode bundled in
-      // the same response (`?includeOnDeck=1`); Jellyfin's
-      // [fetchItemWithOnDeck] returns onDeckEpisode=null and the UI
+      // Jellyfin's [fetchItemWithOnDeck] returns onDeckEpisode=null; the UI
       // populates resume separately if needed.
       final client = getServerBoundMediaClient(context);
       if (client == null) {
@@ -1859,8 +1855,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         unawaited(_fetchAllEpisodes());
       }
 
-      // [_loadExtras] and [_loadRelatedHubs] short-circuit for non-Plex
-      // backends; safe to call unconditionally.
+      // Supplemental sections load in the background; safe to call
+      // unconditionally.
       unawaited(_loadExtras());
       unawaited(_loadServerTrailer());
       unawaited(_loadRelatedHubs());
@@ -1924,7 +1920,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       // Fork: with season pages on, a one-season show keeps its own show page
       // with a Seasons row of one, like any other show, so its season page has
       // a show to go back to (local/plans/one-season-show-page.md). A show
-      // Plex lays out as one row ("hide seasons") goes straight to its episodes.
+      // laid out as one row goes straight to its episodes.
       if (shouldShowEpisodesDirectly && seasonsWithServerId.isNotEmpty && !widget.isOffline && seasonPagesEnabled()) {
         if (seasonsWithServerId.length == 1) {
           shouldShowEpisodesDirectly = false;
@@ -2132,8 +2128,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           generation: generation,
         );
       } else {
-        // Resolve the right backend client so Jellyfin (where the typed
-        // PlexClient helper returns null) loads episodes too.
+        // Resolve the item's server client to load the season's episodes.
         final mediaClient = _getMediaClientForMetadata(context);
         if (mediaClient == null) {
           _completeSeasonEpisodesLoad(
@@ -2514,8 +2509,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   }
 
   /// Load related hubs (collections, similar, "more from" director/actor).
-  /// Backend-neutral — both Plex and Jellyfin implement
-  /// [MediaServerClient.fetchRelatedHubs].
+  /// Uses [MediaServerClient.fetchRelatedHubs].
   Future<void> _loadRelatedHubs() {
     return _loadSupplementalSection<List<MediaHub>>(
       resolveClient: () {
@@ -3682,9 +3676,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
   }
 
-  /// Handle shuffle play. Routes through [MediaListPlaybackLauncher.forItem]
-  /// so Plex uses its server-side `/playQueues` and Jellyfin builds a local
-  /// shuffled queue from `fetchClientSideEpisodeQueue`.
+  /// Handle shuffle play. Routes through [MediaListPlaybackLauncher.forItem],
+  /// which builds a local shuffled queue from `fetchClientSideEpisodeQueue`.
   Future<void> _handleShufflePlayWithQueue(BuildContext context, MediaItem metadata) async {
     if (!_canUseDetail) return;
     if (widget.isOffline) {

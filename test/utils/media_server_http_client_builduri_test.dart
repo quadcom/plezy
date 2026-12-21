@@ -4,7 +4,7 @@ import 'package:plezy/utils/media_server_http_client.dart';
 void main() {
   group('MediaServerHttpClient.buildUri', () {
     test('merges params into a path that already has a query string', () {
-      // Regression for #1282: Plex home hub keys carry the library in the query
+      // Regression for #1282: a hub path can carry the library in its query
       // string (`sectionID`). Pagination params must merge with `&`, not append a
       // second `?` that corrupts `sectionID`.
       final client = MediaServerHttpClient(baseUrl: 'https://plex.example.com');

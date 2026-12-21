@@ -6,10 +6,9 @@ part 'livetv_dvr.g.dart';
 
 List<ChannelMapping> _parseChannelMappings(Object? raw) => parseFlexibleJsonList(raw, ChannelMapping.fromJson);
 
-/// A Plex Live TV DVR (e.g., HDHomeRun tuner, IPTV provider), reduced to what
-/// Plezy renders: identity, lineup labelling, and the enabled-channel mapping.
-/// Plex also reports tuner hardware, `Setting`, and `Device` relations for DVR
-/// setup, which Plezy does not implement.
+/// A Live TV DVR lineup (e.g., HDHomeRun tuner, IPTV provider), reduced to
+/// identity, lineup labelling, and the enabled-channel mapping. The Jellyfin
+/// client reports no DVR entries (`fetchDvrs` returns an empty list).
 @JsonSerializable(createToJson: false)
 class LiveTvDvr {
   @JsonKey(defaultValue: '')

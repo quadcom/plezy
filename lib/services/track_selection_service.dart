@@ -622,7 +622,7 @@ const Map<String, List<String>> _audioCodecAliases = {
 };
 
 /// Check if two codec strings match: case-insensitively equal, or the MPV
-/// codec's [aliases] row lists the Plex codec.
+/// codec's [aliases] row lists the server codec.
 bool _codecsMatch(String? mpvCodec, String? serverCodec, Map<String, List<String>> aliases) {
   if (mpvCodec == null || serverCodec == null) return false;
 
@@ -1094,8 +1094,8 @@ class TrackSelectionService {
         appLogger.d('Subtitle intent declined: $intent');
     }
 
-    // Priority 2: Trust the server's selected track. Plex computes this from
-    // account/show/per-item prefs; MediaBrowser exposes DefaultSubtitleStreamIndex.
+    // Priority 2: Trust the server's selected track. MediaBrowser exposes
+    // DefaultSubtitleStreamIndex.
     final info = serverMediaInfo;
     if (info != null) {
       final serverSelectedTrack = info.subtitleTracks.where((track) => track.selected).firstOrNull;
@@ -1145,8 +1145,7 @@ class TrackSelectionService {
     }
 
     // Priority 3: Apply the server profile's subtitle mode where the server
-    // does not pre-select for us (MediaBrowser). Plex never reaches this with
-    // a mode: PMS already folded it into `selected` above.
+    // does not pre-select for us (MediaBrowser).
     final profileSelectedTrack = _selectSubtitleTrackByProfile(availableTracks, selectedAudioTrack);
     if (profileSelectedTrack != null) return profileSelectedTrack;
 
@@ -1223,7 +1222,7 @@ class TrackSelectionService {
       await audioMutation;
       if (!canMutatePlayer()) return false;
 
-      // Save to Plex if this was user's navigation preference (Priority 1)
+      // Report the user's navigation preference (Priority 1)
       if (audioResult.priority == TrackSelectionPriority.navigation && onAudioTrackChanged != null) {
         onAudioTrackChanged(selectedAudioTrack);
       }
@@ -1249,7 +1248,7 @@ class TrackSelectionService {
       await subtitleMutation;
       if (!canMutatePlayer()) return false;
 
-      // Save to Plex if this was user's navigation preference (Priority 1)
+      // Report the user's navigation preference (Priority 1)
       if (subtitleResult.priority == TrackSelectionPriority.navigation && onSubtitleTrackChanged != null) {
         onSubtitleTrackChanged(selectedSubtitleTrack);
       }

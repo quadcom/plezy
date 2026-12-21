@@ -187,8 +187,7 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
   Future<void> loadItems() => runLoadTransaction(_loadRecommendedHubs);
 
   Future<List<MediaHub>> _loadRecommendedHubs() async {
-    // Backend-aware fetch: Plex hits /hubs/sections, Jellyfin synthesises
-    // Continue Watching + Next Up + Recently Added.
+    // Jellyfin synthesises Continue Watching + Next Up + Recently Added.
     final client = context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId));
     final hubs = client == null
         ? <MediaHub>[]

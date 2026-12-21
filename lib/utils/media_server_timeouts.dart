@@ -1,15 +1,14 @@
-/// Centralized HTTP timeout constants for both backends. The same
-/// [MediaServerHttpClient] wrapper is used by Plex and Jellyfin clients —
-/// timeouts are kept here so the budgets per phase are visible at a
-/// glance.
+/// Centralized HTTP timeout constants for the [MediaServerHttpClient]
+/// wrapper the Jellyfin client uses — timeouts are kept here so the budgets
+/// per phase are visible at a glance.
 class MediaServerTimeouts {
   static const connect = Duration(seconds: 10);
 
   static const receive = Duration(seconds: 120);
 
   /// Whole-request deadline for home `/hubs` startup calls. These endpoints can
-  /// be slow while Plex wakes idle disks or a CDN-fronted Jellyfin runs a cold
-  /// query, but should not block forever.
+  /// be slow while the server wakes idle disks or a CDN-fronted Jellyfin runs
+  /// a cold query, but should not block forever.
   ///
   /// Deliberately a *single* budget rather than a retry ladder. `Client.send`
   /// resolves when response headers arrive, so this budget covers the server's
@@ -27,8 +26,7 @@ class MediaServerTimeouts {
   static const libraryHubDeadline = Duration(seconds: 20);
 
   /// Whole-request deadline for the Explore reverse library lookup
-  /// (`findByExternalIds`: Plex `/hubs/search` and `/library/all?guid=`,
-  /// Jellyfin `/Items?SearchTerm=`). It runs behind an in-page progress row
+  /// (`findByExternalIds`: Jellyfin `/Items?SearchTerm=`). It runs behind an in-page progress row
   /// after a tap, so it can afford the same budget as a library hub row. Used
   /// with endpoint failover off: a large library that answers slowly is not a
   /// dead endpoint, and treating the timeout as one used to cascade the whole
@@ -36,7 +34,7 @@ class MediaServerTimeouts {
   static const libraryLookup = Duration(seconds: 20);
 
   /// Timeout for probing a cached/preferred endpoint (used in
-  /// [PlexServer.findBestWorkingConnection]).
+  /// `raceEndpointCandidates`).
   static const preferredEndpointProbe = Duration(milliseconds: 1500);
 
   /// How long the cached/preferred endpoint probe gets to answer before the
@@ -47,7 +45,8 @@ class MediaServerTimeouts {
   static const preferredEndpointHeadStart = Duration(milliseconds: 300);
 
   /// Timeout for the connection race where all candidates are tested in
-  /// parallel (used in [PlexServer.findBestWorkingConnection]).
+  /// parallel (used in `raceEndpointCandidates` and Jellyfin endpoint
+  /// discovery).
   static const connectionRace = Duration(seconds: 2);
 
   /// Per-server connection watchdog ceiling. The discovery path is no longer
@@ -56,9 +55,9 @@ class MediaServerTimeouts {
   /// sum of phases.
   static const perServerConnect = Duration(milliseconds: 6500);
 
-  /// How long a caller waits for a Plex tune or a MediaBrowser Live TV
-  /// PlaybackInfo that opens a source. Matches Plex web's value: a cold
-  /// tuner can take longer than the default 10s to return response headers.
+  /// How long a caller waits for a Jellyfin Live TV PlaybackInfo that opens
+  /// a source. A cold tuner can take longer than the default 10s to return
+  /// response headers.
   ///
   /// Only the wait: the request itself runs to [tuneTransport]. Servers finish
   /// opening a tuner whether or not the client is still connected (#2394), so
@@ -90,8 +89,8 @@ class MediaServerTimeouts {
   /// and it may fan out one detail request per sibling episode when browse
   /// rows omit file paths.
   ///
-  /// Unlike the permission probe, expiry cannot fail closed — Plex never
-  /// sends file paths to restricted users, so refusing the delete would
+  /// Unlike the permission probe, expiry cannot fail closed — a server may
+  /// withhold file paths from some users, so refusing the delete would
   /// permanently remove a feature the server itself authorizes. Expiry
   /// instead downgrades the confirmation to its explicit "scope unverified"
   /// form.

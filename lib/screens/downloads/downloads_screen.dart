@@ -233,10 +233,8 @@ class DownloadsScreenState extends State<DownloadsScreen>
                       Consumer2<DownloadProvider, MultiServerProvider>(
                         builder: (context, downloadProvider, serverProvider, _) {
                           // Resolve the owning server's client from a download's
-                          // globalKey (`serverId:ratingKey`). Backend-neutral —
-                          // Jellyfin downloads also surface here, so the
-                          // resume/retry buttons need a [MediaServerClient]
-                          // (not a [PlexClient]) for both code paths.
+                          // globalKey (`serverId:ratingKey`), so the
+                          // resume/retry buttons get its [MediaServerClient].
                           getClient(String globalKey) {
                             final serverId = parseGlobalKey(globalKey)?.serverId ?? globalKey;
                             return serverProvider.serverManager.getClient(ServerId(serverId));

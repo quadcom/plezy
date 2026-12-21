@@ -30,7 +30,7 @@ const _pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk
 
 // Offline, the play-next card paints the next episode's still from the file
 // the download side wrote. That writer keys artwork by the thumb path with
-// `api_key` stripped, so the reader has to strip it too or a Jellyfin/Emby
+// `api_key` stripped, so the reader has to strip it too or a Jellyfin
 // still (whose thumb URL carries the token) never resolves and the card
 // silently degrades to text-only.
 void main() {

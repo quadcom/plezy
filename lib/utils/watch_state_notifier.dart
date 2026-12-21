@@ -44,7 +44,7 @@ enum WatchStateChangeType { watched, unwatched, progressUpdate, removedFromConti
 
 /// Event representing a watch state change with parent chain for hierarchical invalidation
 class WatchStateEvent with HierarchicalEventMixin {
-  /// The id of the item that changed (Plex ratingKey, Jellyfin GUID, …).
+  /// The id of the item that changed (the Jellyfin item GUID).
   @override
   final String itemId;
 
@@ -79,8 +79,8 @@ class WatchStateEvent with HierarchicalEventMixin {
   final bool? isNowWatched;
 
   /// Library section this item belongs to — used for per-tracker library
-  /// filtering. Null when emitted without full metadata. Plex sends a
-  /// numeric id, Jellyfin sends a UUID; both round-trip as strings.
+  /// filtering. Null when emitted without full metadata. Jellyfin sends a
+  /// UUID, carried as a string.
   final String? librarySectionID;
 
   /// Whether the server had already accepted this exact state when the event

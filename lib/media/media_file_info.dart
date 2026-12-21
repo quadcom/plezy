@@ -5,16 +5,16 @@ import 'media_stream.dart' show MediaStreamKind;
 
 export 'media_stream.dart' show MediaStreamKind;
 
-/// Backend-neutral file-info payload rendered by `FileInfoBottomSheet`.
+/// File-info payload rendered by `FileInfoBottomSheet`.
 ///
-/// The shape mirrors what both media servers actually return: an item owns one
-/// or more *versions* (Plex `Media`, Jellyfin `MediaSources`), a version owns
-/// one or more *parts* (Plex `Part`; Jellyfin folds the file into the source,
-/// so it always yields exactly one), and a part owns the demuxed *streams*.
+/// The shape mirrors what the server returns: an item owns one or more
+/// *versions* (Jellyfin `MediaSources`), a version owns one or more *parts*
+/// (Jellyfin folds the file into the source, so it always yields exactly
+/// one), and a part owns the demuxed *streams*.
 /// Nothing is collapsed to "the first entry" — split/stacked files and
 /// multi-version libraries surface every entry.
 ///
-/// Every field either backend exposes about the file itself is modelled here.
+/// Every field the server exposes about the file itself is modelled here.
 /// Deliberately excluded are Jellyfin's ffmpeg-input plumbing flags
 /// (`IgnoreDts`, `IgnoreIndex`, `GenPtsInput`, `ReadAtNativeFramerate`,
 /// `RequiresOpening`/`Closing`/`Looping`, `SupportsProbing`,
@@ -28,17 +28,15 @@ class MediaFileInfo {
   const MediaFileInfo({this.versions = const []});
 }
 
-/// One playable version of an item: Plex `Media`, Jellyfin `MediaSources[]`.
+/// One playable version of an item: Jellyfin `MediaSources[]`.
 ///
-/// The video/audio summary fields are the server's own roll-up of the primary
-/// streams. They are kept because Plex derives them independently of the
-/// stream table (an item can carry a `Media.videoResolution` label with no
-/// probed streams at all), and they are what the version picker shows.
+/// The video/audio summary fields are a roll-up of the primary streams
+/// (Jellyfin's are taken from the first video and audio stream), and they are
+/// what the version picker shows.
 class MediaFileVersion {
   final String? id;
 
-  /// Server-assigned version label (Plex `Media.title`, Jellyfin
-  /// `MediaSource.Name`).
+  /// Server-assigned version label (Jellyfin `MediaSource.Name`).
   final String? title;
 
   final String? container;
@@ -57,7 +55,7 @@ class MediaFileVersion {
   final String? videoCodec;
   final String? videoProfile;
 
-  /// Server frame-rate label (Plex `24p`, `NTSC`).
+  /// Frame-rate label (Jellyfin: the primary video stream's formatted rate).
   final String? videoFrameRateLabel;
 
   final String? audioCodec;
@@ -90,24 +88,24 @@ class MediaFileVersion {
   /// Jellyfin `MediaSource.Type` (`Default`, `Grouping`, `Placeholder`).
   final String? sourceType;
 
-  /// Plex `proxyType == 42` — this version is a server-generated optimized
-  /// copy rather than the original file.
+  /// This version is a server-generated optimized copy rather than the
+  /// original file. Not set by Jellyfin.
   final bool? isOptimizedVersion;
 
-  /// Plex `target` — the optimization profile that produced this version.
+  /// The optimization profile that produced this version. Not set by
+  /// Jellyfin.
   final String? optimizationTarget;
 
-  /// Plex `deletedAt` (epoch seconds). Plex keeps listing an optimized
-  /// version it has already deleted, and that is exactly what a user
-  /// staring at a missing file needs to see.
+  /// When the server deleted this (optimized) version while still listing
+  /// it. Not set by Jellyfin.
   final DateTime? deletedAt;
 
   /// Jellyfin `Timestamp` — transport-stream timestamp mode (`None`, `Zero`,
   /// `Valid`) for TS containers.
   final String? transportStreamTimestamp;
 
-  /// Plex `displayOffset` — where this version starts inside a multi-part
-  /// presentation, as a percentage.
+  /// Where this version starts inside a multi-part presentation, as a
+  /// percentage. Not set by Jellyfin.
   final int? displayOffsetPercent;
 
   final List<MediaFilePart> parts;
@@ -174,7 +172,7 @@ class MediaFileVersion {
   }
 }
 
-/// One file backing a version: Plex `Part`, or the Jellyfin source's own file.
+/// One file backing a version: the Jellyfin source's own file.
 class MediaFilePart {
   final String? id;
   final String? filePath;
@@ -184,27 +182,27 @@ class MediaFilePart {
   final bool? optimizedForStreaming;
   final bool? has64bitOffsets;
 
-  /// Plex: the server generated BIF/preview thumbnails for this part.
+  /// The server generated preview thumbnails for this part. Not set by
+  /// Jellyfin (its trickplay data travels on the playback info instead).
   final bool? hasThumbnail;
 
-  /// Plex `indexes` — which preview-thumbnail index exists (`sd`).
+  /// Which preview-thumbnail index exists (`sd`). Not set by Jellyfin.
   final String? indexes;
 
-  /// Plex `packetLength` for transport-stream containers.
+  /// Packet length for transport-stream containers. Not set by Jellyfin.
   final int? packetLength;
 
-  /// Plex `failureBIFResultCode` / `failureBIFRetryCount` — why the server
-  /// has no preview thumbnails for this file, and how often it has retried.
+  /// Why the server has no preview thumbnails for this file, and how often it
+  /// has retried. Not set by Jellyfin.
   final int? previewFailureCode;
   final int? previewRetryCount;
 
-  /// Plex `exists` / `accessible` — whether the file is still on disk and
-  /// whether the server can read it. Only populated when the metadata was
-  /// fetched with `checkFiles=1`, which is what the app's Plex client does.
+  /// Whether the file is still on disk and whether the server can read it.
+  /// Not set by Jellyfin.
   final bool? exists;
   final bool? accessible;
 
-  /// Plex `Part.key` — the server-relative streaming path for this file.
+  /// The server-relative streaming path for this file. Not set by Jellyfin.
   final String? streamKey;
 
   final List<MediaStreamDetails> streams;
@@ -257,8 +255,7 @@ class MediaFileAttachment {
 
 /// Colour/HDR classification of a video stream, normalised across backends.
 ///
-/// Jellyfin reports it directly (`VideoRangeType`); Plex is derived from the
-/// transfer characteristics plus the Dolby Vision block.
+/// Jellyfin reports it directly (`VideoRangeType`).
 enum MediaVideoRange {
   sdr,
   hdr,
@@ -286,8 +283,8 @@ enum MediaVideoRange {
   };
 }
 
-/// Dolby Vision descriptor. Plex exposes it as `DOVI*` keys on the video
-/// stream, Jellyfin as `Dv*`/`*PresentFlag`.
+/// Dolby Vision descriptor. Jellyfin exposes it as `Dv*`/`*PresentFlag` keys
+/// on the video stream.
 class MediaDolbyVisionInfo {
   final int? profile;
   final int? level;
@@ -332,12 +329,12 @@ class MediaDolbyVisionInfo {
 
 /// One demuxed stream of a part. A single class covers video/audio/subtitle so
 /// the sheet can render any stream the server reports — including the image
-/// and data streams both backends occasionally expose — without a per-kind
+/// and data streams the server occasionally exposes — without a per-kind
 /// parallel hierarchy. Fields that don't apply to a kind stay null.
 class MediaStreamDetails {
   final MediaStreamKind kind;
 
-  /// Backend stream id (Plex `Stream.id`, Jellyfin has none).
+  /// Backend stream id. Jellyfin has none, so this is not set.
   final String? id;
 
   /// Container stream ordinal.
@@ -348,19 +345,18 @@ class MediaStreamDetails {
 
   final String? title;
 
-  /// Server-rendered summary (Plex `extendedDisplayTitle`, Jellyfin
-  /// `DisplayTitle`).
+  /// Server-rendered summary (Jellyfin `DisplayTitle`).
   final String? displayTitle;
 
   final String? codec;
 
-  /// FourCC / container codec tag (Plex `codecID`, Jellyfin `CodecTag`).
+  /// FourCC / container codec tag (Jellyfin `CodecTag`).
   final String? codecTag;
 
   final String? profile;
   final int? level;
 
-  /// Human-readable language (Plex `language`, Jellyfin `DisplayLanguage`).
+  /// Human-readable language (Jellyfin `DisplayLanguage`).
   final String? language;
 
   /// ISO 639 code as the server reports it.
@@ -375,7 +371,7 @@ class MediaStreamDetails {
   final bool? isExternal;
   final bool? isHearingImpaired;
 
-  /// Plex dubbed/original audio flags.
+  /// Dubbed/original audio flags. Not set by Jellyfin.
   final bool? isDub;
   final bool? isOriginal;
 
@@ -411,26 +407,26 @@ class MediaStreamDetails {
   final bool? isAvc;
   final int? nalLengthSize;
 
-  /// Plex `hasScalingMatrix` — H.264 custom scaling matrices, which some
-  /// hardware decoders reject.
+  /// H.264 custom scaling matrices, which some hardware decoders reject. Not
+  /// set by Jellyfin.
   final bool? hasScalingMatrix;
 
   /// Transport-stream PID / program identifier.
   final String? streamIdentifier;
 
-  /// Free-form ffmpeg stream comment tag (Plex `comment`, Jellyfin
-  /// `Comment` on embedded cover art).
+  /// Free-form ffmpeg stream comment tag (Jellyfin `Comment` on embedded
+  /// cover art).
   final String? comment;
 
   /// Clockwise display rotation in degrees (Jellyfin `Rotation`).
   final int? rotation;
 
-  /// Plex `descriptions` — the track carries audio descriptions for the
-  /// visually impaired.
+  /// The track carries audio descriptions for the visually impaired. Not set
+  /// by Jellyfin.
   final bool? hasDescriptions;
 
-  /// Plex `headerCompression` — the Matroska track uses header stripping,
-  /// which some demuxers reject.
+  /// The Matroska track uses header stripping, which some demuxers reject.
+  /// Not set by Jellyfin.
   final bool? headerCompression;
 
   /// On-disk path of a sidecar stream (Jellyfin `Path` on external subtitle
@@ -455,25 +451,25 @@ class MediaStreamDetails {
   /// muxed in the stream.
   final bool? supportsExternalStream;
 
-  /// Sidecar subtitle file format (Plex `format`).
+  /// Sidecar subtitle file format. Not set by Jellyfin.
   final String? subtitleFormat;
 
-  /// Where a downloaded subtitle came from (Plex `providerTitle`).
+  /// Where a downloaded subtitle came from. Not set by Jellyfin.
   final String? providerTitle;
 
   /// Match score of a downloaded/auto-selected subtitle.
   final int? score;
 
-  /// Plex `key` on a sidecar subtitle — the server-relative path the
-  /// subtitle file is served from, and what marks the track external.
+  /// Jellyfin `DeliveryUrl` on a sidecar subtitle — where the subtitle file
+  /// is served from.
   final String? externalKey;
 
-  /// Plex `transient` — a subtitle attached to this playback only, not
-  /// stored on the item.
+  /// A subtitle attached to this playback only, not stored on the item. Not
+  /// set by Jellyfin.
   final bool? isTransient;
 
-  /// Plex `sourceKey` — the library stream a downloaded subtitle was
-  /// copied from.
+  /// The library stream a downloaded subtitle was copied from. Not set by
+  /// Jellyfin.
   final String? sourceKey;
 
   const MediaStreamDetails({

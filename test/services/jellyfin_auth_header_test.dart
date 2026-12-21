@@ -113,7 +113,7 @@ void main() {
     });
   });
 
-  // Jellyfin and Emby sessions carry no platform field, so session trackers
+  // Jellyfin sessions carry no platform field, so session trackers
   // (Tracearr's `normalizeClient`, for one) keyword-match the Client string
   // the way they do for `Jellyfin Android TV` and `Swiftfin tvOS`. Each
   // expected value below was checked against that matcher.

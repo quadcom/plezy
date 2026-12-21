@@ -23,9 +23,8 @@ import 'livetv_styles.dart';
 /// Record / Manage recording).
 ///
 /// [posterUrl] must arrive fully resolved (the caller already applied
-/// [MediaImageHelper.getOptimizedImageUrl] for the 80x120 slot); re-optimizing
-/// an absolute URL would route Plex transcode output back through
-/// `externalImageUrl` and ask the server to re-transcode its own transcode.
+/// [MediaImageHelper.getOptimizedImageUrl] for the 80x120 slot); it is used
+/// as is, never optimized a second time.
 ///
 /// [client] is the resolved [MediaServerClient] for the program's owning server.
 /// Recording affordances appear only when the client supports DVR

@@ -14,7 +14,7 @@ enum DeleteImpactScope {
   exclusive,
 
   /// Verified: the delete removes more than one file, or files that also back
-  /// other items (a Plex `S01E01-E03.mkv` multi-episode file).
+  /// other items (a `S01E01-E03.mkv` multi-episode file).
   broad,
 
   /// Not established. The confirmation must not claim a scope.
@@ -26,8 +26,7 @@ enum DeleteImpactUnverifiedReason {
   /// A metadata request failed or timed out. Transient; retrying may work.
   probeFailed,
 
-  /// The server answered but withheld file paths — Plex hides them from
-  /// restricted users. Retrying will never help.
+  /// The server answered but withheld file paths. Retrying will never help.
   noFileInfo,
 }
 
@@ -62,9 +61,8 @@ class DeleteImpact {
 /// one-entry set that silently understates the delete. Anything a
 /// confirmation asserts must survive that case, so a single path-less part
 /// invalidates the whole answer. `null` versions, an empty version list, and a
-/// version whose parts were synthesized by `PlexMappers.mediaVersion` (which
-/// fabricates one file-less part when the payload carried none) all fail here,
-/// which is the intent.
+/// version whose part carries no `file` (the payload had no path) all fail
+/// here, which is the intent.
 Set<String>? completePartFiles(List<MediaVersion> versions) {
   // No early return for an empty list: the `sawPart` gate below already
   // rejects it, and every other "nothing to trust" shape with it.
@@ -143,8 +141,7 @@ Future<DeleteImpact> _resolve(MediaItem item, MediaServerClient client, _ProbeCa
   final siblings = (await client.fetchChildren(parentId)).where((sibling) => sibling.id != item.id).toList();
 
   // Resolved one sibling at a time, bailing on the first whose paths stay
-  // unknown. Both backends normally carry paths on browse rows (Plex
-  // `/children` includes `Part.file`; Jellyfin episode rows request
+  // unknown. Browse rows normally carry paths (Jellyfin episode rows request
   // `MediaSources`), so a detail refetch here is the degraded path — but on a
   // thin season it is the rule, and `Future.wait` would then fan out one
   // request per episode. Rows that already carry paths cost no request at all.
@@ -169,9 +166,8 @@ Future<DeleteImpact> _resolve(MediaItem item, MediaServerClient client, _ProbeCa
 ///
 /// Deliberately not `resolveMediaVersions`: that helper returns inline
 /// versions without ever consulting the detail endpoint, so a thin browse row
-/// — including the single file-less part `PlexMappers.mediaVersion`
-/// fabricates when a payload carried none — would be mistaken for a server
-/// that withholds paths. It also flattens fetch failures into an empty list,
+/// — including one whose part carries no `file` because the payload had no
+/// path — would be mistaken for a server that withholds paths. It also flattens fetch failures into an empty list,
 /// erasing the transient-vs-permanent distinction the confirmation copy needs.
 Future<(Set<String>?, DeleteImpactUnverifiedReason?)> _completeFilesFor(
   MediaItem item,

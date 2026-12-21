@@ -5,7 +5,7 @@ import 'media_backend.dart';
 /// Backend-neutral playlist record. Holds metadata only — items are fetched
 /// separately via the client.
 class MediaPlaylist {
-  /// Backend-opaque identifier (Plex `ratingKey`, Jellyfin playlist `Id`).
+  /// Backend-opaque identifier (Jellyfin playlist `Id`).
   final String id;
   final MediaBackend backend;
   final String title;
@@ -25,7 +25,7 @@ class MediaPlaylist {
   final int? updatedAt;
   final int? lastViewedAt;
 
-  /// Plex composite (auto-generated grid). Null on Jellyfin.
+  /// Server-generated composite (auto-generated grid). Null on Jellyfin.
   final String? compositeImagePath;
   final String? thumbPath;
 
@@ -52,7 +52,7 @@ class MediaPlaylist {
   });
 
   /// Image used to represent the playlist in browse views. A user-assigned
-  /// poster ([thumbPath]) wins over the Plex auto-generated composite.
+  /// poster ([thumbPath]) wins over the auto-generated composite.
   String? get displayImagePath => thumbPath ?? compositeImagePath;
 
   /// Display-friendly title (alias of [title] for parity with [MediaItem]).

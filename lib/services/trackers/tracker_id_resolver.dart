@@ -10,7 +10,7 @@ import 'anime_lists_mapping_store.dart';
 import 'fribb_mapping_store.dart';
 import 'future_coalescer.dart';
 
-/// Paired ID output: always-present Plex external IDs (tvdb/imdb/tmdb) plus
+/// Paired ID output: always-present server external IDs (tvdb/imdb/tmdb) plus
 /// optional Fribb-sourced anime IDs (mal/anilist/simkl). Simkl uses [external]
 /// directly for non-anime titles; MAL/AniList no-op when [anime] is null.
 class TrackerIds {
@@ -65,11 +65,11 @@ class TrackerRatingContext {
 /// show-level external IDs. Anime-Lists XML is used when available to
 /// disambiguate same-season split-cour episode ranges by AniDB id.
 ///
-/// A HAMA-matched Plex library supplies an AniDB id and nothing else. That is
-/// Fribb's own primary key, so it resolves an anime directly — but Anime-Lists
-/// maps tvdb/tmdb episode coordinates onto AniDB rather than the reverse, so
-/// those items get no episode mapping and fall back to the show's own
-/// numbering, which is what HAMA's plain `anidb` mode already uses.
+/// An item that carries an AniDB id and nothing else resolves through Fribb's
+/// own primary key directly — but Anime-Lists maps tvdb/tmdb episode
+/// coordinates onto AniDB rather than the reverse, so those items get no
+/// episode mapping and fall back to the show's own numbering. (Jellyfin's
+/// `ProviderIds` mapping does not read AniDB ids today, so this path is idle.)
 ///
 /// The Fribb lookup is skipped when [needsFribb] returns false — set this way
 /// for Trakt (which never uses anime IDs) and for a Simkl-only configuration,
@@ -101,8 +101,7 @@ class TrackerIdResolver {
   static bool _returnTrue() => true;
 
   /// Fetch external IDs for an item via the neutral
-  /// [MediaServerClient.fetchExternalIds] surface — Plex hits
-  /// `/library/metadata/{id}?includeGuids=1`, Jellyfin reads the inline
+  /// [MediaServerClient.fetchExternalIds] surface — Jellyfin reads the inline
   /// `ProviderIds` map.
   Future<ExternalIds> _fetchExternalIds(String itemId) =>
       _externalIdLoads.run(itemId, () => _client.fetchExternalIds(itemId));
@@ -247,11 +246,11 @@ class TrackerIdResolver {
 
   /// The AniDB id to look Fribb up by, or null when it cannot be trusted.
   ///
-  /// Only Plex's HAMA agent supplies one, and only in its plain `anidb` mode:
-  /// one AniDB entry per Plex show, its episodes in season 1 and its specials
-  /// in season 0. A higher season means the library is numbered by TVDB
-  /// instead — HAMA warns about that itself — so the guid's entry does not
+  /// Trusted only for an AniDB-numbered library: one AniDB entry per show,
+  /// its episodes in season 1 and its specials in season 0. A higher season
+  /// means the library is numbered by TVDB instead, so the id's entry does not
   /// describe what is playing and the tvdb/tmdb/imdb ladder must handle it.
+  /// (Jellyfin's `ProviderIds` mapping does not read AniDB ids today.)
   int? _usableAnidbId(ExternalIds external, {required int? season}) {
     final anidb = external.anidb;
     if (anidb == null) return null;
@@ -333,7 +332,7 @@ class TrackerIdResolver {
 
   /// Pick the best row for a show lookup. When Fribb has multiple rows
   /// sharing the same show-level external ID (split-cour anime), prefer the
-  /// one whose `season.tvdb` or `season.tmdb` matches the Plex episode's
+  /// one whose `season.tvdb` or `season.tmdb` matches the episode's
   /// season; otherwise prefer regular TV/ONA rows.
   FribbMappingRow? _pickShowRow(List<FribbMappingRow> rows, {int? season, AnimeEpisodeMatch? animeMatch}) {
     if (rows.isEmpty) return null;

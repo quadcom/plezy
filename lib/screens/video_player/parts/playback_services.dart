@@ -505,8 +505,8 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
         onScrobbled: widget.isOldSchool
             ? null
             : () async {
-                // Other episodes of a Plex multi-episode file share this item's
-                // part — watching the file watched them too (#1500). Reusing
+                // Other episodes of a multi-episode file share this item's
+                // file — watching the file watched them too (#1500). Reusing
                 // markWatchedFromPlaybackStop keeps the local watched-event
                 // emission and the Jellyfin double-scrobble guard (#1287); the
                 // trackers hear about a sibling the same way any other watched mark

@@ -72,7 +72,7 @@ class JellyfinApiCache extends ApiCache {
   /// fail.
   ///
   /// Single-item path stays on the main isolate — decoding one BaseItemDto
-  /// is cheap and matches [PlexApiCache.getMetadata]'s shape. Bulk-load
+  /// is cheap. Bulk-load
   /// callers go through [getAllPinnedMetadata] which still parallelises.
   @override
   Future<MediaItem?> getMetadata(ServerId serverId, String itemId) async {
@@ -102,11 +102,11 @@ class JellyfinApiCache extends ApiCache {
   /// state across profiles.
   ///
   /// [viewOffsetMs] is converted to MediaBrowser 100-ns ticks for
-  /// `UserData.PlaybackPositionTicks`. [lastViewedAt] is treated as Plex's
+  /// `UserData.PlaybackPositionTicks`. [lastViewedAt] is treated as
   /// epoch-seconds and translated to the MediaBrowser ISO-8601
   /// `LastPlayedDate`. [viewedLeafCount] is ignored — Jellyfin computes
   /// per-show rollup from individual children via `UserData.UnplayedItemCount`.
-  /// The parameter is accepted for API parity with the Plex caller.
+  /// The parameter is accepted for API parity with the base class.
   @override
   Future<void> applyWatchState({
     required ServerId serverId,
@@ -172,8 +172,7 @@ class JellyfinApiCache extends ApiCache {
   /// Load all pinned MediaBrowser metadata in a single query.
   ///
   /// Returns a map keyed by `buildGlobalKey(ServerId(serverId), itemId)` for O(1)
-  /// lookups, mirroring [PlexApiCache.getAllPinnedMetadata] so callers can
-  /// spread-merge the two results.
+  /// lookups.
   @override
   Future<Map<String, MediaItem>> getAllPinnedMetadata({Set<ServerId>? cacheServerIds}) async {
     final allEntries = await _resolver.findPinnedItems();

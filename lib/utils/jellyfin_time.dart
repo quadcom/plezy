@@ -28,8 +28,8 @@ int? jellyfinIsoToEpochSeconds(String? iso) {
   return dt.millisecondsSinceEpoch ~/ 1000;
 }
 
-/// Truncate a Jellyfin ISO-8601 datetime to `YYYY-MM-DD` so it lines up with
-/// Plex's `originallyAvailableAt` shape. Returns `null` for empty input.
+/// Truncate a Jellyfin ISO-8601 datetime to `YYYY-MM-DD`, the shape
+/// `MediaItem.originallyAvailableAt` holds. Returns `null` for empty input.
 String? jellyfinIsoToYmd(String? iso) {
   if (iso == null || iso.isEmpty) return null;
   final i = iso.indexOf('T');

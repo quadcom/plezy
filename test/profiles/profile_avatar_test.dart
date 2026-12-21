@@ -94,7 +94,7 @@ void main() {
     const plexThumb = 'https://plex.tv/users/abc/avatar';
 
     // An empty override means "nothing derived". Treating it as a value would
-    // blank out a Plex Home profile that owns a perfectly good thumb.
+    // blank out a profile that owns a perfectly good thumb.
     await pumpAvatar(
       tester,
       profile: localProfile(avatarThumbUrl: plexThumb),

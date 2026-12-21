@@ -682,7 +682,7 @@ class _SearchScreenState extends State<SearchScreen>
   }
 
   /// Chip display order. `folder`/`unknown` are never search kinds, and
-  /// `clip`/`photo` rows (rare Plex extras) stay reachable under "All"
+  /// `clip`/`photo` rows (rare extras) stay reachable under "All"
   /// without a chip of their own.
   static const List<MediaKind> _kindFilterOrder = [
     MediaKind.movie,

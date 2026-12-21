@@ -88,8 +88,7 @@ enum EpisodeAction { play, details }
 /// How Specials (season 0) are placed in the episode watch order — the
 /// sequence auto-advance, offline next/prev, and "download next N" walk.
 enum SpecialsOrdering {
-  /// Follow the backend's own ordering: Plex builds its server-side show
-  /// queue from `/allLeaves` (aired order, Specials interleaved); Jellyfin's
+  /// Follow the server's own ordering: Jellyfin's
   /// `/Shows/{id}/Episodes` order is preserved as returned (Specials placed
   /// only by explicit `AirsBefore*` metadata, per the server-wide
   /// `DisplaySpecialsWithinSeasons` setting). Client-side selections with no
@@ -98,7 +97,7 @@ enum SpecialsOrdering {
   respectServer,
 
   /// Interleave Specials between regular episodes by air date on every
-  /// surface (#1416), the way Plex's own play queue orders a show.
+  /// surface (#1416).
   airDate,
 
   /// Specials strictly after the regular seasons on every surface (#1952).
@@ -747,8 +746,7 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// Where Specials (season 0) land in the episode watch order (#1416/#1952).
   /// Consumed by [sortEpisodesByWatchOrder] (Jellyfin online queue, offline
-  /// next/prev, download/sync "next N", offline OnDeck, Plex fallback queue)
-  /// and by the Plex show play-queue source URI.
+  /// next/prev, download/sync "next N", offline OnDeck).
   static const specialsOrdering = EnumPref<SpecialsOrdering>(
     'specials_ordering',
     values: SpecialsOrdering.values,
@@ -770,7 +768,7 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: NavigationTabId.discover,
   );
 
-  /// Whether the Explore tab (Plex Discover / tracker catalog rows) is shown
+  /// Whether the Explore tab (tracker catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
   static const showExploreTab = BoolPref('show_explore_tab', defaultValue: true);

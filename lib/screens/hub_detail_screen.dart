@@ -122,8 +122,8 @@ class _HubDetailScreenState extends State<HubDetailScreen>
     if (widget.hub.more) {
       _loadMoreItems();
     }
-    // Only a Plex library-scoped hub named a section whose sort options could
-    // be fetched; every PlezyFin hub uses the default sorts.
+    // Every PlezyFin hub uses the default sorts: no hub names a library
+    // whose sort options could be fetched.
     _sortOptions = _getDefaultSortOptions();
     autoFocusFirstItemAfterLoad();
   }

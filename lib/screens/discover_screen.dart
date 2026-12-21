@@ -160,8 +160,8 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   final _userMenuKey = GlobalKey<AppMenuButtonState<String>>();
 
   /// Backend-neutral hero client lookup. Returns the actual
-  /// [MediaServerClient] for the item's server (Plex or Jellyfin) so
-  /// [MediaImageHelper] uses the right transcoder for sized URLs.
+  /// [MediaServerClient] for the item's server so [MediaImageHelper] builds
+  /// sized URLs with that server.
   MediaServerClient? _getMediaClientForItem(MediaItem? item) {
     final serverId = item?.serverId;
     if (serverId == null) {
@@ -1699,8 +1699,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 child: Builder(
                   builder: (context) {
                     // heroClient resolves to the actual server's client
-                    // (Plex or Jellyfin) so each backend's transcoder
-                    // builds sized URLs.
+                    // so that server builds the sized URLs.
                     return blurArtwork(
                       CyclingMediaBackdrop(
                         mediaKey: heroItem.globalKey,

@@ -13,13 +13,12 @@ class MediaStream {
   final String? title;
   final String? displayTitle;
 
-  /// The server's current pick for this user (Plex `selected`, Jellyfin's
-  /// default-stream index). Distinct from [isDefault]: Plex marks the
-  /// container's default track separately, and the player's selection ladder
-  /// ranks the two differently.
+  /// The server's current pick for this user (Jellyfin's default-stream
+  /// index). Distinct from [isDefault], the container's own default track:
+  /// the player's selection ladder ranks the two differently.
   final bool selected;
 
-  /// The container's own default flag (Plex `default`, Jellyfin `IsDefault`).
+  /// The container's own default flag (Jellyfin `IsDefault`).
   final bool isDefault;
 
   // Audio

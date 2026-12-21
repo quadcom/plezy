@@ -6,7 +6,7 @@ import '../media/account_ref.dart';
 import '../media/media_backend.dart';
 
 /// Thrown when an account's preferences cannot be reached: its server client is
-/// offline, its Plex token has not been minted yet, or the connection is gone.
+/// offline or the connection is gone.
 /// Distinct from a transport failure so the UI can say "unavailable" instead of
 /// "request failed".
 class AccountPreferencesUnavailableException implements Exception {
@@ -30,9 +30,8 @@ class AccountPreferencesUnavailableException implements Exception {
 /// a missing one. Failures propagate; callers decide whether to show cached
 /// values read-only or an error state.
 ///
-/// Sources are resolved per call rather than held: a Plex Home token is minted
-/// lazily by the binder and a MediaBrowser client appears only once the server
-/// is online, so a snapshot taken at construction would strand the first read
+/// Sources are resolved per call rather than held: a MediaBrowser client
+/// appears only once the server is online, so a snapshot taken at construction would strand the first read
 /// after launch.
 class AccountPreferencesRepository {
   AccountPreferencesRepository({required this._sourceFor});

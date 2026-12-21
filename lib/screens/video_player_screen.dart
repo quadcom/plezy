@@ -485,7 +485,7 @@ class VideoPlayerScreen extends StatefulWidget {
 
   /// Audio stream ID to pass to the transcoder when [selectedQualityPreset]
   /// is non-original. When `null`, the playback service picks the `selected`
-  /// Plex audio track (fallback: first).
+  /// audio track (fallback: first).
   final int? selectedAudioStreamId;
 
   /// Present iff this screen plays live TV; carries the whole live launch
@@ -543,7 +543,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// How close to the capture buffer's end counts as "live". A live-edge
   /// transcode starts behind the buffer's edge by tuner ingest and encoder
   /// start-up latency (10–20 s observed), so a tighter threshold would flag
-  /// a freshly tuned stream as time-shifted. Matches Plex's own client.
+  /// a freshly tuned stream as time-shifted.
   static const int _liveEdgeThresholdSeconds = 15;
 
   // Track the currently active route target to guard duplicate navigation and
@@ -1088,8 +1088,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     },
   );
 
-  /// Backend-neutral lookup. Returns whichever client (Plex or Jellyfin)
-  /// owns this item. Used by the player initialization path.
+  /// Returns the client of the server that owns this item. Used by the player initialization path.
   MediaServerClient? _getMediaServerClient(BuildContext context) {
     final id = _currentMetadata.serverId;
     if (id == null) return null;
@@ -1487,10 +1486,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // Defer both operations until after the first frame to avoid calling
       // notifyListeners() during build
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        // Keep the queue when this item belongs to it — that covers both
-        // server-side queues (Plex `playQueueItemId`) and client-side
-        // launcher-seeded queues (Jellyfin playlist/collection/shuffled
-        // show, with synthetic ids tracked in the provider). For genuine
+        // Keep the queue when this item belongs to it — the client-side
+        // launcher-seeded queues (playlist/collection/shuffled show, with
+        // synthetic ids tracked in the provider). For genuine
         // standalone playback (continue-watching, direct episode tap with no
         // queue launcher) clear any stale queue so prev/next stays consistent.
         final meta = _currentMetadata;
@@ -1776,10 +1774,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // Skipped for live TV (has its own tune path — only the quality preset
       // is resolved below) and offline (its own branch in _startPlayback).
       if (!widget.isLive && !_offlineLibraryMode) {
-        // Backend-neutral lookup so Jellyfin items also flow through here.
-        // Plex-specific transcoder caching is gated on capabilities below;
         // Jellyfin's `streamHeaders` is empty because it embeds api_key in
-        // the query string, while Plex returns the X-Plex-* identity headers.
+        // the query string.
         final genericClient = _getMediaServerClient(context);
         if (genericClient == null) {
           throw StateError('No client registered for ${_currentMetadata.serverId}');

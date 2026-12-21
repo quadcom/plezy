@@ -6,9 +6,8 @@ import 'playback_report_session.dart';
 /// Lightweight state machine for Jellyfin live TV playback heartbeats.
 ///
 /// Delegates start/progress/stop ordering to [PlaybackReportSession] so live
-/// heartbeats follow the same terminal-state rules as normal playback. The
-/// Plex live path keeps its bespoke capture-buffer flow inline at the call
-/// site; this tracker only covers Jellyfin's `/Sessions/Playing*` flow.
+/// heartbeats follow the same terminal-state rules as normal playback. It
+/// covers Jellyfin's `/Sessions/Playing*` flow.
 class JellyfinLiveSessionTracker {
   JellyfinLiveSessionTracker({String? playSessionId, this.mediaSourceId, this.liveStreamId, this.playMethod})
     : _playSessionId = playSessionId ?? generateSessionIdentifier();

@@ -25,8 +25,8 @@ class LiveTvProgram {
   final bool? premiere;
 
   /// Recording-rule key targeting this airing directly (`subscriptionID`).
-  /// Plex stamps subscribed airings in the grid/metadata responses themselves;
-  /// the official client derives its "scheduled" state from these attributes.
+  /// The Jellyfin client stamps it from the airing's timer, and the guide
+  /// derives its "scheduled" state from these attributes.
   final String? subscriptionId;
 
   /// Recording-rule key targeting this airing's show (`grandparentSubscriptionID`).

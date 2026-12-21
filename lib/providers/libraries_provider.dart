@@ -155,8 +155,7 @@ class LibrariesProvider extends ChangeNotifier with DisposableChangeNotifierMixi
 
   /// The loaded library with [globalKey] (see [MediaLibrary.globalKey]), or
   /// null while unloaded or for an unknown key. The zero-request resolver for
-  /// items that carry a library id without its title — Plex search rows that
-  /// name their section only by `librarySectionKey` (#1970).
+  /// items that carry a library id without its title (#1970).
   MediaLibrary? libraryByGlobalKey(String globalKey) {
     _ensureLookups();
     return _byGlobalKey[globalKey];
@@ -173,8 +172,7 @@ class LibrariesProvider extends ChangeNotifier with DisposableChangeNotifierMixi
   /// The library name to attribute [item] with in search results (#1970), or
   /// null when no label should render: the library is unknown, or the owning
   /// server has only one. A missing title is resolved against the loaded
-  /// libraries, which covers Plex rows that carry a section id without its
-  /// title.
+  /// libraries, which covers rows that carry a library id without its title.
   String? libraryLabelFor(MediaItem item) {
     final serverId = item.serverId;
     if (serverId == null || libraryCountForServer(serverId) < 2) return null;
@@ -192,9 +190,9 @@ class LibrariesProvider extends ChangeNotifier with DisposableChangeNotifierMixi
   }
 
   /// Reload libraries when the set of online servers has grown since the last
-  /// load. Servers connect in waves — the owner Plex account, then each
-  /// borrowed/shared connection, then Jellyfin, plus slow servers that
-  /// reconnect after timing out — and each wave must surface in the sidebar
+  /// load. Servers connect in waves — each connection in turn, plus slow
+  /// servers that reconnect after timing out — and each wave must surface in
+  /// the sidebar
   /// without a profile re-switch or app restart.
   ///
   /// No-op when uninitialized, when [onlineServerIds] is empty, or when every
@@ -298,9 +296,8 @@ class LibrariesProvider extends ChangeNotifier with DisposableChangeNotifierMixi
     }
 
     try {
-      // Fetch libraries from every connected backend (Plex + Jellyfin).
-      // The aggregation service converts Plex-typed responses to MediaLibrary
-      // internally; Jellyfin clients return MediaLibrary natively.
+      // Fetch libraries from every connected server; the Jellyfin clients
+      // return MediaLibrary directly.
       final result = await _aggregationService!.getMediaLibrariesFromAllServers();
       if (isDisposed) return;
 

@@ -3,10 +3,9 @@ import 'ids.dart';
 import 'media_backend.dart';
 import 'media_kind.dart';
 
-/// A top-level browseable section on a server (Plex library section, Jellyfin
-/// view).
+/// A top-level browseable section on a server (a Jellyfin view).
 class MediaLibrary {
-  /// Backend-opaque identifier (Plex section id like `"5"`, Jellyfin view UUID).
+  /// Backend-opaque identifier (Jellyfin view UUID).
   final String id;
   final MediaBackend backend;
   final String title;
@@ -29,8 +28,8 @@ class MediaLibrary {
   /// Whether the user has hidden this library from the home browser.
   final bool hidden;
 
-  /// True for individually-shared items presented as a virtual library
-  /// (Plex's "shared with me" surface). Jellyfin returns no such marker.
+  /// True for individually-shared items presented as a virtual library.
+  /// Jellyfin returns no such marker, so this is always false.
   final bool isShared;
 
   final String? serverId;

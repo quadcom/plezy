@@ -35,12 +35,12 @@ class SubtitleSearchSheet extends StatefulWidget {
   final String serverId;
   final String? mediaTitle;
 
-  /// The version playing, for a PlezyFin search. Null on Plex.
+  /// The version playing, for a PlezyFin search.
   final String? mediaSourceId;
   final SubtitleDownloadedCallback? onSubtitleDownloaded;
 
-  /// Search and download behind the sheet. Null picks it from [serverId]'s
-  /// client: Plex's own search, or PlezyFin's.
+  /// Search and download behind the sheet. Null picks PlezyFin's search from
+  /// [serverId]'s client.
   final SubtitleSearchSource? source;
 
   const SubtitleSearchSheet({

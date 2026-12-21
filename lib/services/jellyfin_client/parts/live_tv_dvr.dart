@@ -14,7 +14,7 @@ String? _stripRuleKeyPrefix(String key, String prefix) =>
 
 /// Jellyfin implementation of [LiveTvDvrSupport].
 ///
-/// The neutral payload models are Plex wire shapes, so this adapter
+/// The neutral payload models have their own JSON shape, so this adapter
 /// synthesizes them from the timer APIs:
 ///
 /// - A *rule* is a `SeriesTimerInfoDto` (`/LiveTv/SeriesTimers`).
@@ -46,7 +46,7 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
   @override
   Future<List<LiveTvDvr>> fetchDvrs() async => const [];
 
-  /// No MediaBrowser equivalent of Plex's `reloadGuide`; guide refresh
+  /// MediaBrowser has no guide-reload call; guide refresh
   /// happens server-side on its own schedule. The refresh affordance still
   /// re-fetches channels and grid client-side.
   @override
@@ -217,7 +217,7 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
 
   /// Unused on MediaBrowser: guide programs carry their rule keys inline
   /// (`TimerId`/`SeriesTimerId`), and the UI's mapping fallback requires the
-  /// Plex-only `providerIdentifier`, which this backend never stamps.
+  /// `providerIdentifier`, which this backend never stamps.
   @override
   Future<List<MediaSubscription>> fetchSubscriptionMapping({
     required String providerId,
@@ -270,7 +270,7 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
   }
 
   /// One `TimerInfoDto` as a grab operation. The nested metadata map uses the
-  /// Plex key shape `LiveTvProgram.fromJson` parses, so the recordings tab
+  /// key shape `LiveTvProgram.fromJson` parses, so the recordings tab
   /// tiles and the guide's scheduled-key matching (`ratingKey`, channel+slot)
   /// work unchanged.
   MediaGrabOperation _grabFromTimer(Map<String, dynamic> dto) {

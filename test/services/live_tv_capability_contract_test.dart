@@ -43,7 +43,7 @@ void main() {
     expect(client.capabilities.liveTvDvr, isTrue);
     final dvr = client.liveTvDvr;
     expect(dvr, isNotNull);
-    // No Plex-style rule re-evaluation on MediaBrowser; the bolt action hides.
+    // No server-side rule re-evaluation on Jellyfin; the bolt action hides.
     expect(dvr!.supportsRuleProcessing, isFalse);
     // Empty on purpose: a non-empty list would replace the synthesized
     // `dvrKey: backend.id` identity that channels/favorites/playback key off.

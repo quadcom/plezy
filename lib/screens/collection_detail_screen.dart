@@ -178,8 +178,7 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
     if (!mounted) return;
 
     try {
-      // Backend-neutral [deleteCollection] reads `libraryId` from the
-      // [MediaItem] for Plex's section-id; Jellyfin ignores it.
+      // Jellyfin deletes the collection by its item id (`DELETE /Items/{id}`).
       final success = await mediaClient.deleteCollection(widget.collection);
 
       if (!mounted) return;

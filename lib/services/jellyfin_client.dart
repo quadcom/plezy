@@ -448,8 +448,8 @@ class JellyfinClient
     throwIfHttpError(response);
   }
 
-  /// Jellyfin exposes no per-server played-threshold pref, so we mirror
-  /// Plex's default of 90%.
+  /// Jellyfin exposes no per-server played-threshold pref, so we use a fixed
+  /// 90%.
   @override
   double get watchedThreshold => 0.9;
 

@@ -41,7 +41,7 @@ class _IndexLookupResult {
   const _IndexLookupResult({this.index});
 }
 
-/// Manages playback state using Plex's play queue API.
+/// Manages playback state for client-side play queues ([LocalPlayQueue]).
 /// This provider is session-only and does not persist across app restarts.
 class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
   // Play queue state
@@ -53,10 +53,9 @@ class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
   // Windowed items (loaded around current position)
   List<MediaItem> _loadedItems = [];
 
-  /// Synthetic per-item queue IDs for client-side queues (Jellyfin, etc.).
+  /// Synthetic per-item queue IDs for client-side queues.
   /// Parallel to [_loadedItems] — `_syntheticIds[i]` is the queue ID for
-  /// `_loadedItems[i]`. Empty when the queue is server-side (Plex), where
-  /// the real id lives on [PlexMediaItem.playQueueItemId].
+  /// `_loadedItems[i]`.
   List<int> _syntheticIds = const [];
 
   String? _contextKey; // The show/season/playlist ratingKey for this session
@@ -80,10 +79,9 @@ class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
   /// Whether any queue-based playback is active
   bool get isQueueActive => _playQueueId != null && _isQueueMode;
 
-  /// Whether [item] belongs to the currently active queue. Plex membership
-  /// requires both the server queue id and media identity to match a loaded
-  /// entry. Client-side membership uses the exact stored object because
-  /// duplicate media entries in playlists must remain distinguishable.
+  /// Whether [item] belongs to the currently active queue. Membership uses
+  /// the exact stored object because duplicate media entries in playlists
+  /// must remain distinguishable.
   /// Gates the player's "preserve vs. wipe launcher-set queue" decision in
   /// [VideoPlayerScreen.initState], `_ensurePlayQueue`, and
   /// [EpisodeNavigationService]'s `_ensureLocalEpisodeQueue`, so a
@@ -117,12 +115,11 @@ class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
     safeNotifyListeners();
   }
 
-  /// Initialize playback from a [LocalPlayQueue] (Jellyfin / any backend
-  /// without a server-side queue). Synthetic per-item queue IDs are
-  /// recorded in [_syntheticIds] (parallel to [_loadedItems]) so the
-  /// existing Plex-shaped UI — Queue sheet, content strip, current item
-  /// highlight — keeps working without a parallel rendering path. Items
-  /// themselves are stored unmutated.
+  /// Initialize playback from a [LocalPlayQueue] (a client-side queue).
+  /// Synthetic per-item queue IDs are recorded in [_syntheticIds] (parallel
+  /// to [_loadedItems]) so the queue UI — Queue sheet, content strip, current
+  /// item highlight — can address items by id. Items themselves are stored
+  /// unmutated.
   ///
   /// `playQueueId` is set to a sentinel so [isQueueActive] returns true.
   /// Client-side queues are fully resident; callers resolve adjacent items
@@ -187,9 +184,10 @@ class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
   ///
   /// Returns a typed result so a queue-window failure cannot be mistaken for
   /// the confirmed end of the queue. Entries backed by the same file as the
-  /// one playing are skipped: Plex lists each episode of a multi-episode file
-  /// (`S02E24-E25.mkv`) as its own queue item, and advancing to the sibling
-  /// would replay the file from the start (#1500). [playedPartId] pins the
+  /// one playing are skipped: a server may list each episode of a
+  /// multi-episode file (`S02E24-E25.mkv`) as its own queue item, and
+  /// advancing to the sibling would replay the file from the start (#1500).
+  /// [playedPartId] pins the
   /// comparison to the file of the part actually playing when known;
   /// otherwise any file overlap with the current item counts.
   Future<QueueNavigationResult> getNextEpisode(String currentItemKey, {String? playedPartId}) async {
@@ -276,7 +274,7 @@ class PlaybackStateProvider with ChangeNotifier, DisposableChangeNotifierMixin {
   }
 
   /// Queue items backed by the same physical file as [current] — the other
-  /// episodes of a Plex multi-episode file (#1500), which should share its
+  /// episodes of a multi-episode file (#1500), which should share its
   /// watched state. Scans the loaded window only: in sequential order
   /// same-file episodes are adjacent, so they are always co-resident.
   /// [current] may be a different object instance than the queue's copy;

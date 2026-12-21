@@ -1,14 +1,13 @@
 /// Bundled Trakt API credentials and base URLs.
 ///
 /// The client_id/client_secret are extractable from the binary; this is
-/// the standard pattern for native Trakt apps and is acceptable given the
-/// same threat model as the Plex token already in `SharedPreferences`.
+/// the standard pattern for native Trakt apps and is acceptable for a native
+/// client app.
 class TraktConstants {
   TraktConstants._();
 
-  // Registered Trakt app credentials. Same threat model as the Plex token in
-  // SharedPreferences — extractable from the binary, but acceptable for a
-  // native client app. To rotate, update the registration at
+  // Registered Trakt app credentials. Extractable from the binary, but
+  // acceptable for a native client app. To rotate, update the registration at
   // https://trakt.tv/oauth/applications.
   static const String clientId = '9861e686e95c13409dd321736f903973cb9b8e5c6abd0634bec8962f52ea30f4';
   static const String clientSecret = 'acfa17b9d77fabd7e51175b7da6631aea69423530a6d49b3b3c38cd107cbd207';

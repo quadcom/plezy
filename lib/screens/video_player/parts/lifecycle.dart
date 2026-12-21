@@ -277,8 +277,8 @@ extension _VideoPlayerLifecycleMethods on VideoPlayerScreenState {
       subtitleTrack: currentPlayer.state.track.subtitle,
       secondarySubtitleTrack: currentPlayer.state.track.secondarySubtitle,
     );
-    // Stop the heartbeat timer first: its paused tick also pings any Plex
-    // transcode session, which would keep that alive past the stop report.
+    // Stop the heartbeat timer first: its paused tick also reports progress
+    // to the server, which would keep the session alive past the stop report.
     // Start the stopped report before releasing the native stream — the same
     // ordering as the live background path and the reload flow, because
     // stop() resets player state the report would otherwise read. The

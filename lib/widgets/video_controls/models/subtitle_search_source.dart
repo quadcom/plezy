@@ -13,7 +13,7 @@ class SubtitleSearchHit {
   final String? subtitle;
   final int? score;
 
-  /// Made for this exact file (Plex's star).
+  /// Made for this exact file.
   final bool perfectMatch;
   final bool forced;
   final bool hearingImpaired;
@@ -54,8 +54,8 @@ class SubtitleDownloadResult {
   const SubtitleDownloadResult({required this.ok, this.message, this.hint});
 }
 
-/// Search and download behind the player's subtitle search sheet: Plex's
-/// own OpenSubtitles proxy, or PlezyFin's Bazarr routes.
+/// Search and download behind the player's subtitle search sheet: PlezyFin's
+/// Bazarr routes.
 abstract class SubtitleSearchSource {
   /// Whether the search can use another title (PlezyFin searches the item itself).
   bool get supportsTitle;

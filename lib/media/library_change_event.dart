@@ -4,24 +4,23 @@ import 'ids.dart';
 /// server push channel (#1646).
 ///
 /// Deliberately coarse for additions and updates: raw notifications arrive
-/// mid-scan when backends disagree about what an id even means (Plex emits
-/// per-state timeline floods, MediaBrowser batches server-side), and every
-/// consumer responds by refetching its own views anyway. The one exact
-/// carve-out is [removedItemIds]: a removal names an item the app may be
+/// mid-scan (Jellyfin batches them server-side), and every consumer responds
+/// by refetching its own views anyway. The one exact carve-out is
+/// [removedItemIds]: a removal names an item the app may be
 /// displaying right now, so those ids ride along for in-place drops through
-/// `DeletionNotifier` — the same split Plex Web uses (deletions patch stores
-/// directly; additions go through container refetch).
+/// `DeletionNotifier` (deletions patch stores directly; additions go through
+/// container refetch).
 class LibraryChangeEvent {
   /// Server whose library changed.
   final ServerId serverId;
 
-  /// Backend-native ids of the affected libraries (Plex section ids,
-  /// MediaBrowser collection-folder ids). Empty when the backend did not say,
-  /// which consumers must read as [targetsWholeServer] — never as "nothing".
+  /// Backend-native ids of the affected libraries (Jellyfin collection-folder
+  /// ids). Empty when the backend did not say, which consumers must read as
+  /// [targetsWholeServer] — never as "nothing".
   final Set<String> libraryIds;
 
-  /// Backend-native ids of removed items, when the backend named them (Plex
-  /// settled `type: -1` timeline entries, MediaBrowser `ItemsRemoved`).
+  /// Backend-native ids of removed items, when the backend named them
+  /// (Jellyfin `ItemsRemoved`).
   final Set<String> removedItemIds;
 
   /// Backend-native ids of updated items, when the backend named them
@@ -36,8 +35,7 @@ class LibraryChangeEvent {
   static const int maxNamedUpdatedItems = 100;
 
   /// Advisory flags describing what the change contained. A backend that
-  /// cannot distinguish (Plex settles adds and metadata updates identically)
-  /// sets the closest superset.
+  /// cannot distinguish sets the closest superset.
   final bool itemsAdded;
   final bool itemsRemoved;
   final bool itemsUpdated;

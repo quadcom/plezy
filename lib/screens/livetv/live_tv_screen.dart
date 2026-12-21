@@ -62,8 +62,8 @@ class _LiveTvScreenState extends State<LiveTvScreen>
   /// when at least one Live TV server has `liveTvDvr` capability.
   List<LiveTvTab> _visibleTabs = [LiveTvTab.guide];
 
-  /// Whether any connected DVR supports Plex-style rule re-evaluation;
-  /// gates the recordings tab's bolt action.
+  /// Whether any connected DVR supports recording-rule re-evaluation;
+  /// gates the recordings tab's bolt action. PlezyFin has none.
   bool _canProcessRules = false;
 
   // App bar action bar
@@ -378,8 +378,8 @@ class _LiveTvScreenState extends State<LiveTvScreen>
           favoriteStoreBySource[source] = storeKey;
 
           final channels = await genericClient.liveTv.fetchChannels(lineup: serverInfo.lineup);
-          // Plex's DVR exposes a separate enabled-channel mapping; Jellyfin
-          // already filters to subscribed channels server-side.
+          // Jellyfin already filters to subscribed channels server-side; a
+          // DVR's enabled-channel mapping, if it has one, narrows the list.
           final enabledKeys = enabledKeysByLiveServer[liveServerKey];
           appLogger.d(
             'Channels from ${serverInfo.dvrKey}: ${channels.length} channels (${enabledKeys?.length ?? 'all'} enabled)',
@@ -430,7 +430,7 @@ class _LiveTvScreenState extends State<LiveTvScreen>
 
       _refreshVisibleTabs(multiServer);
 
-      // Load favorites by backend store: Plex is cloud/account-scoped, Jellyfin per server.
+      // Load favorites from each server's own store.
       final favoritesLoad = _loadFavorites(multiServer);
       _favoritesLoadFuture = favoritesLoad;
       unawaited(
@@ -773,8 +773,8 @@ class _LiveTvScreenState extends State<LiveTvScreen>
                   tooltip: t.liveTv.reorderFavorites,
                   onPressed: _showReorderFavorites,
                 ),
-              // Rule re-evaluation is a Plex-only server operation; hide the
-              // bolt when no connected DVR supports it (MediaBrowser).
+              // Rule re-evaluation needs server support; hide the bolt when
+              // no connected DVR has it (PlezyFin never does).
               if (isRecordings && _canProcessRules)
                 FocusableAction(
                   icon: Symbols.bolt_rounded,

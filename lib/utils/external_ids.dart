@@ -23,7 +23,7 @@ class ExternalSeasonRef {
   /// the former numbers `2` the latter often folds into `1` at an episode
   /// offset. Which one a library follows is a server-side setting, not
   /// anything a dataset can tell us, and it is NOT inferable from which ids an
-  /// item exposes (a Plex show carries all three regardless). So when the two
+  /// item exposes (a show often carries all three regardless). So when the two
   /// disagree the honest answer is "cannot tell" and the caller must not gate.
   ///
   /// A missing number is not agreement either: `tvdb: 2, tmdb: null` means
@@ -54,9 +54,9 @@ class ExternalIds {
   final int? tmdb;
   final int? tvdb;
 
-  /// AniDB series id, only ever produced by Plex's HAMA agent. Separate from
-  /// the three catalog ids because almost nothing accepts it: it names a Fribb
-  /// row (and through it MAL/AniList/Simkl) but Trakt, Plex Discover, Seerr and
+  /// AniDB series id. [ExternalIds.fromJellyfinProviderIds] never sets it.
+  /// Separate from the three catalog ids because almost nothing accepts it: it
+  /// names a Fribb row (and through it MAL/AniList/Simkl) but Trakt, Seerr and
   /// the Anime-Lists episode mappings are all keyed the other way.
   final int? anidb;
 

@@ -198,9 +198,8 @@ class PlayerNative extends PlayerBase {
   /// options arg. Every header rides its own `-append` entry because mpv's
   /// string-LIST parser splits a plain `http-header-fields=a,b` value on
   /// commas with no way to escape them — a header value containing a comma
-  /// (`X-Plex-Device: Mac17,9` on Apple hardware) would be split into a
-  /// colon-less garbage line that Plex rejects with 400 "Error parsing HTTP
-  /// request". `-append` takes a single verbatim item; the fixed-length
+  /// would be split into a colon-less garbage line that the server can
+  /// reject with 400 "Error parsing HTTP request". `-append` takes a single verbatim item; the fixed-length
   /// quote shields it from the outer key=value list split. The leading
   /// `-clr` stops the file-local list from inheriting (and duplicating) the
   /// current track's global headers set by [open].
@@ -462,14 +461,13 @@ class PlayerNative extends PlayerBase {
 
     // Rebuild the header list via `change-list` items — a plain
     // `setProperty('http-header-fields', joined)` splits on commas inside
-    // header VALUES (`X-Plex-Device: Mac17,9` on Apple hardware), producing a
-    // malformed request Plex rejects with 400. `append` takes each item
+    // header VALUES, producing a malformed request the server can reject
+    // with 400. `append` takes each item
     // verbatim. Always clear first so a previous open's headers never leak
     // into header-less media. The commands are pipelined — dispatched without
     // awaiting between sends — because the method channel delivers messages in
     // send order and the native side executes them in arrival order; awaiting
-    // each round trip serially cost ~12 round trips per open with Plex's
-    // identity headers.
+    // each round trip serially cost one round trip per header on every open.
     final headerCommands = <Future<void>>[
       command(['change-list', 'http-header-fields', 'clr', '']),
     ];

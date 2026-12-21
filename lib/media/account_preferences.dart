@@ -2,26 +2,25 @@ import '../utils/language_codes.dart';
 import 'media_server_user_profile.dart';
 import 'search_scope.dart';
 
-/// One account-scoped preference. Every key is stored on the media server or on
-/// plex.tv, never on the device, and each backend supports a subset — see
+/// One account-scoped preference. Every key is stored on the media server,
+/// never on the device, and the server supports a subset — see
 /// [AccountPreferencesCapabilities].
 enum AccountPreferenceKey {
-  /// Preferred audio language. Jellyfin `AudioLanguagePreference` (ISO 639-2),
-  /// Plex `defaultAudioLanguage` (ISO 639-1). Applied by the server.
+  /// Preferred audio language. Jellyfin `AudioLanguagePreference` (ISO 639-2).
+  /// Applied by the server.
   preferredAudioLanguage(AccountPreferenceValueKind.languageCode),
 
   /// Auto-pick an audio track from the language preference instead of keeping
-  /// the file's default. Jellyfin `PlayDefaultAudioTrack`, Plex
-  /// `autoSelectAudio`. Applied by the server.
+  /// the file's default. Jellyfin `PlayDefaultAudioTrack`. Applied by the
+  /// server.
   autoSelectAudio(AccountPreferenceValueKind.boolean),
 
-  /// Preferred subtitle language. Jellyfin `SubtitleLanguagePreference`,
-  /// Plex `defaultSubtitleLanguage`. Applied by the server.
+  /// Preferred subtitle language. Jellyfin `SubtitleLanguagePreference`.
+  /// Applied by the server.
   preferredSubtitleLanguage(AccountPreferenceValueKind.languageCode),
 
-  /// When subtitles are auto-enabled. Jellyfin `SubtitleMode`, Plex
-  /// `autoSelectSubtitle`. Applied by the server. Domains differ — see
-  /// [AccountPreferencesCapabilities.subtitleModes].
+  /// When subtitles are auto-enabled. Jellyfin `SubtitleMode`. Applied by the
+  /// server. Supported values — see [AccountPreferencesCapabilities.subtitleModes].
   subtitleMode(AccountPreferenceValueKind.subtitleMode),
 
   /// Reuse the last audio track the user picked for the next item.
@@ -33,8 +32,7 @@ enum AccountPreferenceKey {
   rememberSubtitleSelections(AccountPreferenceValueKind.boolean),
 
   /// Play the next episode automatically. Jellyfin
-  /// `EnableNextEpisodeAutoPlay`. MediaBrowser only — Plex keeps its twin in
-  /// the per-device `experience` blob, which Plezy deliberately never writes.
+  /// `EnableNextEpisodeAutoPlay`. MediaBrowser only.
   autoPlayNextEpisode(AccountPreferenceValueKind.boolean),
 
   /// List episodes the library knows about but has no file for. Jellyfin
@@ -49,20 +47,20 @@ enum AccountPreferenceKey {
   /// Applied by the server. MediaBrowser only.
   displayCollectionsView(AccountPreferenceValueKind.boolean),
 
-  /// Which item types show a watched badge. Plex `watchedIndicator`.
-  /// Enforced by the client. Plex only.
+  /// Which item types show a watched badge. Enforced by the client. Not
+  /// supported by Jellyfin, so no server offers it today.
   watchedIndicator(AccountPreferenceValueKind.watchedIndicator),
 
-  /// Whose ratings and reviews to show. Plex `mediaReviewsVisibility`.
-  /// Enforced by the client. Plex only.
+  /// Whose ratings and reviews to show. Enforced by the client. Not
+  /// supported by Jellyfin, so no server offers it today.
   mediaReviewsVisibility(AccountPreferenceValueKind.mediaReviewsVisibility),
 
-  /// SDH handling for subtitle *searches*. Plex
-  /// `defaultSubtitleAccessibility`. Enforced by the client. Plex only.
+  /// SDH handling for subtitle *searches*. Enforced by the client. Not
+  /// supported by Jellyfin, so no server offers it today.
   subtitleAccessibility(AccountPreferenceValueKind.subtitleAccessibility),
 
-  /// Forced-subtitle handling for subtitle *searches*. Plex
-  /// `defaultSubtitleForced`. Enforced by the client. Plex only.
+  /// Forced-subtitle handling for subtitle *searches*. Enforced by the
+  /// client. Not supported by Jellyfin, so no server offers it today.
   forcedSubtitles(AccountPreferenceValueKind.forcedSubtitles),
 
   /// Keep a finished series in Next Up while the user rewatches it.
@@ -144,8 +142,8 @@ enum ForcedSubtitlePreference { preferNonForced, preferForced, onlyForced, onlyN
 ///
 /// Null means "unset or not supported by this backend"; consult
 /// [AccountPreferencesCapabilities] to tell those apart. Language fields keep
-/// the **server's own spelling** (Jellyfin returns 639-2 `deu`, Plex returns
-/// 639-1 `de`) because [MediaServerUserProfile] consumers match with
+/// the **server's own spelling** (Jellyfin returns 639-2 `deu`) because
+/// [MediaServerUserProfile] consumers match with
 /// [LanguageCodes.getVariations]; the UI reads the `*Code1` accessors instead.
 class AccountPreferences implements MediaServerUserProfile {
   const AccountPreferences({
@@ -240,11 +238,10 @@ class AccountPreferences implements MediaServerUserProfile {
 
 /// A sparse set of changes to apply to one account.
 ///
-/// Writes are patch-shaped because both backends demand it for different
-/// reasons: Plex Web sends only the changed keys as query parameters, and
-/// Jellyfin's `POST /Users/Configuration` replaces the whole object against
-/// constructor defaults, so its transport must merge the patch into a freshly
-/// read `Configuration` and preserve the fields Plezy does not model
+/// Writes are patch-shaped because Jellyfin's `POST /Users/Configuration`
+/// replaces the whole object against constructor defaults, so its transport
+/// must merge the patch into a freshly read `Configuration` and preserve the
+/// fields Plezy does not model
 /// (`OrderedViews`, `CastReceiverId`, …).
 class AccountPreferencesPatch {
   AccountPreferencesPatch(Map<AccountPreferenceKey, Object?> values)
@@ -308,10 +305,9 @@ class AccountPreferencesCapabilities {
   /// [AccountPreferenceKey.rememberAudioSelections] and
   /// [AccountPreferenceKey.rememberSubtitleSelections] are storable but have
   /// no row in the Account preferences screen: the local
-  /// `SettingsService.rememberTrackSelections` toggle is the one opt-in, the
-  /// only answer available for Plex, and the one the playback path reads. The
-  /// server, though, records and applies the stream indexes Plezy reports
-  /// only while these flags are on, so
+  /// `SettingsService.rememberTrackSelections` toggle is the one opt-in, and
+  /// the one the playback path reads. The server, though, records and applies
+  /// the stream indexes Plezy reports only while these flags are on, so
   /// `TrackManager` turns the flag for a picked track type on when the local
   /// toggle needs it. One direction only — nothing here turns them off — which
   /// is the rule for which side wins that a second switch would have lacked.

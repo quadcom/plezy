@@ -12,8 +12,9 @@ extension _VideoPlayerEpisodeQueueMethods on VideoPlayerScreenState {
               context: context,
               metadata: targetMetadata,
               // The part actually being played, so the queue can skip sibling
-              // entries of a Plex multi-episode file (#1500). MediaSourceInfo
-              // carries the Plex numeric part id; MediaPart.id is its string form.
+              // entries of a multi-episode file (#1500). MediaPart.id is the
+              // string form of MediaSourceInfo's numeric part id, which Jellyfin
+              // leaves null (any shared file then counts).
               playedPartId: _currentMediaInfo?.partId?.toString(),
             );
       _commitAdjacentEpisodes(targetMetadata, adjacentEpisodes, attempt);
@@ -78,10 +79,9 @@ extension _VideoPlayerEpisodeQueueMethods on VideoPlayerScreenState {
   /// API cache while the current episode plays (#1867).
   ///
   /// Adjacency comes from queue containers, so the per-item metadata row
-  /// (Plex `/library/metadata/{id}`, Jellyfin `/Users/{uid}/Items/{id}`) is
-  /// cold at the exact moment the transition needs it. Both backends'
-  /// [MediaServerClient.fetchItem] fetch network-first and write that same
-  /// row — the one playback initialization falls back to when the server is
+  /// (Jellyfin `/Users/{uid}/Items/{id}`) is cold at the exact moment the
+  /// transition needs it. [MediaServerClient.fetchItem] fetches network-first
+  /// and writes that same row — the one playback initialization falls back to when the server is
   /// transiently unreachable — so a warm row turns a connectivity blip at
   /// the transition into a normal start instead of a failed advance.
   ///

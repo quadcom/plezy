@@ -36,7 +36,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
   /// Device mode: libraries set to Not shown.
   Set<String> _off = {};
 
-  /// Libraries the user hid on their own Jellyfin/Emby server.
+  /// Libraries the user hid on their own PlezyFin server.
   Set<String> _serverHidden = {};
 
   List<MediaLibrary> _libraries = const [];
@@ -433,7 +433,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
   }
 
   /// With an account that has an Episode Poster Style, this device's setting
-  /// follows it, so every episode card it draws (Plex ones too) matches the
+  /// follows it, so every episode card it draws matches the
   /// web and the other devices. The device keeps that choice if the account
   /// goes away (PlezyFin PLAN_SHA_15).
   void _applyAccountAppearance() {
@@ -445,7 +445,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
   }
 
   /// Whether [library]'s page sort is kept with the account: a library of the
-  /// PlezyFin server itself. Plex and other servers keep it on the device
+  /// PlezyFin server itself. Other servers keep it on the device
   /// (PlezyFin, 2026-10-10).
   bool _sortsWithAccount(MediaLibrary library) =>
       isAccountLayout && library.backend.usesMediaBrowserApi && libraryLayoutServerId(library) == _ownServerId;
@@ -797,7 +797,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
     final key = library.globalKey;
     final client = _clientFor?.call(ServerId(library.serverId ?? ''));
     if (client is! JellyfinClient) {
-      throw StateError('No Jellyfin or Emby client for $key');
+      throw StateError('No Jellyfin client for $key');
     }
     final hidden = state != LibraryState.shown;
     if (_serverHidden.contains(key) != hidden) {

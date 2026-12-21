@@ -104,7 +104,7 @@ class MediaServerHttpClient {
   /// The underlying [http.Client] for direct streaming / multipart requests.
   http.Client get inner => _client;
 
-  /// Set on the media server clients (Jellyfin, Plex): while developer mode is
+  /// Set on the Jellyfin media server client: while developer mode is
   /// on, writes are held back by [ServerWriteGuard] (local/plans/dev-tools.md).
   final bool guardServerWrites;
 
@@ -424,11 +424,10 @@ class MediaServerHttpClient {
   Uri _buildUri(String path, Map<String, dynamic>? queryParameters) {
     final base = baseUrl.endsWith('/') ? baseUrl : '$baseUrl/';
     final cleanPath = path.startsWith('/') ? path.substring(1) : path;
-    // [path] may already carry a query string (e.g. Plex home hub keys like
-    // `/hubs/home/recentlyAdded?type=2&sectionID=2`). Merge via [_appendQuery] —
+    // [path] may already carry a query string. Merge via [_appendQuery] —
     // the same path used for absolute URLs in [_send] — so extra params join with
     // `&` instead of producing a malformed double-`?` URL that corrupts the
-    // existing params (e.g. sectionID).
+    // existing params.
     return _appendQuery(Uri.parse('$base$cleanPath'), queryParameters);
   }
 
@@ -466,8 +465,7 @@ class MediaServerHttpClient {
     // to match. `request.headers` is case-insensitive and already carries the
     // caller/default headers, so an explicit content type wins (Jellyfin pins
     // `application/json` in its defaults). Without this, `request.body` falls
-    // back to text/plain, which Plex's cloud endpoints reject — the favorites
-    // PUT to epg.provider.plex.tv answered 400 (#1878).
+    // back to text/plain, which JSON endpoints can reject with 400 (#1878).
     request.headers.putIfAbsent('content-type', () => 'application/json');
     request.body = jsonEncode(body);
   }
@@ -538,5 +536,5 @@ class _RequestScope {
 }
 
 /// Shared [MediaServerHttpClient] instance for ad-hoc requests (update checks,
-/// log uploads, image fetches, etc). No base URL or default Plex headers.
+/// log uploads, image fetches, etc). No base URL or default server headers.
 final httpClient = MediaServerHttpClient();

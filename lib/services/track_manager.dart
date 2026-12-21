@@ -16,9 +16,9 @@ import '../utils/app_logger.dart';
 import '../utils/track_label_builder.dart';
 
 /// Persists a track choice for the current part to the server and reports
-/// whether the server stored it. Plex only: backends whose picks ride the
-/// playback progress reports ([TrackSelectionMemoryEnabler]) or that keep no
-/// server-side stream selection leave this null.
+/// whether the server stored it. No current caller sets it: MediaBrowser
+/// picks ride the playback progress reports ([TrackSelectionMemoryEnabler]),
+/// and playback with no server keeps no server-side stream selection.
 ///
 /// A server refusal (non-2xx) throws [MediaServerHttpException] with its
 /// status code; transport failures keep their own [MediaServerHttpException]
@@ -46,13 +46,13 @@ class TrackManager {
   /// Returns false once the owning widget is unmounted or disposed.
   final bool Function() isActive;
 
-  /// Writes a track choice to Plex immediately. `null` for backends whose
+  /// Writes a track choice to the server immediately. `null` for backends whose
   /// picks ride the progress reports (MediaBrowser, see
   /// [enableTrackSelectionMemory]) and for playback with no server.
   final TrackPreferencePersister? persistTrackPreference;
 
   /// Makes a MediaBrowser server keep the picks its progress reports carry.
-  /// `null` for Plex and for playback with no server.
+  /// `null` for playback with no server.
   final TrackSelectionMemoryEnabler? enableTrackSelectionMemory;
 
   /// Resolves the user's profile settings (may be null during loading).

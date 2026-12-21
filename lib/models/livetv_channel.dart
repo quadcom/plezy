@@ -136,8 +136,7 @@ class LiveTvChannel {
       callSign ?? title ?? (number == null ? t.liveTv.unknownChannel : t.liveTv.channelNumber(number: number!));
 }
 
-/// A channel entry in the Plex cloud favorites list.
-/// Stored at `https://epg.provider.plex.tv/settings/favoriteChannels`.
+/// A channel entry in the user's live TV favorites list.
 @JsonSerializable(createToJson: false)
 class FavoriteChannel {
   @JsonKey(defaultValue: '')

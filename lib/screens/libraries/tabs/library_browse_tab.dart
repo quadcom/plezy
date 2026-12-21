@@ -208,7 +208,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   bool get isLiveRefreshBlocked => _innerPosition?.isScrollingNotifier.value ?? false;
 
   /// Server push while this grid is visible: refetch the loaded span in
-  /// place (Plex Web's `repopulateRange`) so new items materialize at their
+  /// place (a range repopulate) so new items materialize at their
   /// sorted positions and metadata updates land, then keep the first visible
   /// item stationary by compensating the scroll offset for any index shift
   /// the merge caused, and carry the D-pad highlight to wherever the focused
@@ -296,7 +296,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
   /// Pre-fetched filter values for MediaBrowser libraries — populated by
   /// `_loadContent` and consumed by the FiltersBottomSheet so the sheet
-  /// doesn't need to call back into a Plex client for value listings.
+  /// doesn't need to call back into the client for value listings.
   Map<String, List<MediaFilterValue>> _mediaBrowserFilterValues = const {};
   final ValueNotifier<int> _currentFirstVisibleIndex = ValueNotifier<int>(0);
   LibraryAlphaScrollMetrics _scrollMetrics = LibraryAlphaScrollMetrics.empty;
@@ -580,10 +580,9 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _resetTopOfPageState();
     _currentFirstVisibleIndex.value = 0;
 
-    // Plex returns categories from its published filter schema + `/sorts`;
-    // MediaBrowser clients map their filter endpoints into the same
-    // shape with values pre-cached and a hardcoded client-side sort list. Both
-    // flow through [MediaServerClient.fetchLibraryFiltersWithValues].
+    // Jellyfin maps its filter endpoint into categories with values
+    // pre-cached, plus a hardcoded client-side sort list, through
+    // [MediaServerClient.fetchLibraryFiltersWithValues].
     try {
       final client = context.getMediaClientForLibrary(library);
       // A PlezyFin library's sort comes from the account first, so the web
@@ -763,7 +762,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     });
   }
 
-  /// Initial UI state both Plex and MediaBrowser paths need before fetching:
+  /// Initial UI state needed before fetching:
   /// loading flag set, lists cleared, filter/sort caches reset.
   void _resetTopOfPageState() {
     setState(() {
@@ -890,7 +889,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     }
   }
 
-  /// Random sort: neither Plex nor Jellyfin can repeat a shuffle, so every
+  /// Random sort: Jellyfin can't repeat a shuffle, so every
   /// fetch drew a new one. Opening a title and coming back (a push-marked
   /// refresh) reshuffled the grid, and later pages repeated titles and
   /// skipped others (Adrian, 2026-10-10, Theater SHIELD). One shuffled list
@@ -991,10 +990,9 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     }
   }
 
-  /// `libraryType` for sort-option fetches. Plex music sections serve a
-  /// distinct sort list per type (`?type=9|10` for albums/tracks), so the
-  /// active grouping picks the type; every other grouping shares the
-  /// library's own list.
+  /// `libraryType` for sort-option fetches: the album and track groupings
+  /// pick their own type; every other grouping uses the library's own kind.
+  /// Jellyfin's client-side sort list does not depend on it today.
   String _sortOptionsLibraryType(String grouping) {
     return switch (grouping) {
       browseGroupingAlbums => MediaKind.album.id,
@@ -1330,8 +1328,8 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       libraryKey: widget.library.globalKey,
       loadFilterValues: _loadFilterValues,
       onBack: onBack,
-      // Pre-populated values arrive from MediaBrowser filter discovery. The
-      // empty map for Plex libraries falls through to lazy `getFilterValues`.
+      // Pre-populated values arrive from Jellyfin filter discovery. An empty
+      // map falls through to lazy `getFilterValues`.
       cachedValues: _mediaBrowserFilterValues.isEmpty ? null : _mediaBrowserFilterValues,
       onFiltersChanged: onChanged,
     );
@@ -2009,8 +2007,8 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     );
   }
 
-  /// How many items the current grouping, filters and search match, as Plex
-  /// reports it. Hidden in folders mode and until the first page arrives.
+  /// How many items the current grouping, filters and search match, as the
+  /// server reports it. Hidden in folders mode and until the first page arrives.
   String? get _itemCountLabel {
     if (_selectedGrouping == 'folders' || !hasLoadedData || (isLoading && totalSize == 0)) return null;
     return totalSize == 1 ? t.playlists.oneItem : t.playlists.itemCount(count: totalSize);
@@ -2163,7 +2161,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
         _selectedGrouping == browseGroupingArtists ||
         _selectedGrouping == browseGroupingAlbums ||
         _selectedGrouping == browseGroupingTracks;
-    // Clip libraries (MediaBrowser home videos, Plex "Other Videos") hold
+    // Clip libraries (Jellyfin home videos) hold
     // homogeneous 16:9 items, so the flat grid uses wide cells; poster cells
     // would letterbox every card (#2036).
     final isClipLibrary = widget.library.kind == MediaKind.clip;
@@ -2346,10 +2344,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
 /// Combined filter + sort listing loaded for a [MediaLibrary].
 ///
-/// Plex returns categories from `/library/sections/{id}/filters` and sort
-/// options from `/library/sections/{id}/sorts` separately, with values
-/// fetched lazily per-category via `FiltersBottomSheet`. Jellyfin returns
-/// categories *and* values together via `/Items/Filters` (so [cachedValues]
+/// Jellyfin returns categories *and* values together via `/Items/Filters` (so [cachedValues]
 /// is populated up-front) and has no sort-listing endpoint, so its sorts
 /// come from a client-side hardcoded list.
 class LoadedFiltersAndSorts {

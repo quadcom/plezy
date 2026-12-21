@@ -116,7 +116,7 @@ class JellyfinImageAbsolutizer {
       grandparentBackdropPaths: grandparentBackdropPaths,
       // Cast headshots come from the same /Items/{personId}/Images/Primary
       // endpoint and need the same absolutize+api_key treatment, otherwise
-      // they get routed through Plex's photo proxy and 404.
+      // they 404.
       roles: item.roles
           ?.map((r) => MediaRole(id: r.id, tag: r.tag, role: r.role, thumbPath: absolutize(r.thumbPath)))
           .toList(),
@@ -216,14 +216,14 @@ class JellyfinMappers {
       summary: item['Overview'] as String?,
       tagline: _firstString(item['Taglines']),
       // Music: a compilation track's own performer(s) go into originalTitle
-      // (matching Plex's convention) so MediaItem.trackArtistTitle can prefer
+      // so MediaItem.trackArtistTitle can prefer
       // it over the album artist. Only set when it actually differs.
       originalTitle: item['OriginalTitle'] as String? ?? _trackArtistsOriginalTitle(item),
       studio: _firstStudioName(item['Studios']),
       year: item['ProductionYear'] as int?,
       originallyAvailableAt: jellyfinIsoToYmd(item['PremiereDate'] as String?),
       contentRating: item['OfficialRating'] as String?,
-      // Music mirrors the episode hierarchy, matching Plex's parent chain:
+      // Music mirrors the episode hierarchy:
       // track parent = album (AlbumId / Album), track grandparent = album
       // artist (AlbumArtists[0] / AlbumArtist), and an *album's* parent is its
       // artist (Jellyfin album dtos link artists via tags, not ParentId).

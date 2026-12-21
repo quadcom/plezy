@@ -165,7 +165,7 @@ void main() {
       final client = testJellyfinClient(
         handler: (request) async {
           writes.add(request);
-          // Emby documents 200 with an empty body where Jellyfin answers 204.
+          // A 200 with an empty body must be accepted like Jellyfin's 204.
           return http.Response('', 200);
         },
       );

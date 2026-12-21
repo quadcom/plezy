@@ -6,9 +6,9 @@ import 'media_server_client.dart';
 
 /// Collect every episode below a show or season into [out] using the backend's
 /// one-shot recursive-leaves call ([MediaServerClient.fetchPlayableDescendants]
-/// — Plex's `/library/metadata/{id}/allLeaves`, Jellyfin's
-/// `/Items?Recursive=true&IncludeItemTypes=Movie,Episode`). This avoids walking
-/// show → seasons → episodes client-side and is not capped by a page size.
+/// — Jellyfin's `/Items?Recursive=true&IncludeItemTypes=Movie,Episode`). This
+/// avoids walking show → seasons → episodes client-side and is not capped by
+/// a page size.
 ///
 /// A failure propagates to the caller so download and sync transactions can
 /// surface or roll back the operation.
@@ -35,7 +35,7 @@ Future<void> collectEpisodes(
 /// expanded into their tracks (audio playlists/collections). Clips, nested
 /// collections/playlists, and unknown types are skipped. [unwatchedOnly] applies
 /// the same played-state filter to every kind — for tracks that means
-/// Plex/Jellyfin play counts.
+/// Jellyfin play counts.
 ///
 /// Shared by the one-shot "download this list" queue and the sync rule that
 /// keeps the same list downloaded, so both expand a list to the same items.
@@ -145,8 +145,8 @@ MediaItem? firstUnwatchedEpisode(List<MediaItem> episodes) {
 
 /// Orders episodes into the **aired watch order** — the sequence they're meant
 /// to be played in: primarily by air date ([MediaItem.originallyAvailableAt]),
-/// so a Special that aired between two regular episodes is played between them,
-/// the way Plex's own play queue and clients do (#1416).
+/// so a Special that aired between two regular episodes is played between them
+/// (#1416).
 ///
 /// Episodes without a usable air date sort *after* dated ones, falling back to
 /// [compareEpisodesSpecialsLast]. So undated Specials never wedge into the
@@ -191,9 +191,9 @@ int compareEpisodesSpecialsLast(MediaItem a, MediaItem b) {
 }
 
 /// Air date used to order episodes in [compareEpisodesByWatchOrder], or null
-/// when absent. Both backends normalize [MediaItem.originallyAvailableAt] to
-/// `YYYY-MM-DD` (Plex natively, Jellyfin from `PremiereDate`), so a plain
-/// lexicographic comparison is chronological.
+/// when absent. Jellyfin's mapper normalizes [MediaItem.originallyAvailableAt]
+/// to `YYYY-MM-DD` from `PremiereDate`, so a plain lexicographic comparison
+/// is chronological.
 String? _airDateKey(MediaItem episode) {
   final date = episode.originallyAvailableAt;
   return (date == null || date.isEmpty) ? null : date;
@@ -216,19 +216,19 @@ SpecialsOrdering effectiveSpecialsOrdering() =>
 /// - [SpecialsOrdering.respectServer] — this function has no server order to
 ///   respect, so it falls back to Specials-last: the safe order for "next N"
 ///   cuts (#1414) and offline auto-advance. Online queue builders implement
-///   the mode themselves: `createShowPlayQueue` picks the Plex source URI and
-///   the Jellyfin/Plex `fetchClientSideEpisodeQueue` overrides decide between
-///   preserving the response order and calling back into this sort.
+///   the mode themselves: the Jellyfin `fetchClientSideEpisodeQueue` override
+///   decides between preserving the response order and calling back into this
+///   sort.
 void sortEpisodesByWatchOrder(List<MediaItem> episodes, {SpecialsOrdering? ordering}) {
   final mode = ordering ?? effectiveSpecialsOrdering();
   episodes.sort(mode == SpecialsOrdering.airDate ? compareEpisodesByWatchOrder : compareEpisodesSpecialsLast);
 }
 
 /// The episode after [currentIdx] in [ordered] that is backed by a different
-/// file than the current one. Plex lists each episode of a multi-episode file
-/// (`S02E24-E25.mkv`) as its own item, and advancing to a same-file sibling
-/// would replay the file from the start (#1500). Items without part metadata
-/// never match, so this degrades to plain adjacency.
+/// file than the current one. A server may list each episode of a
+/// multi-episode file (`S02E24-E25.mkv`) as its own item, and advancing to a
+/// same-file sibling would replay the file from the start (#1500). Items
+/// without part metadata never match, so this degrades to plain adjacency.
 MediaItem? nextEpisodeSkippingSameFile(List<MediaItem> ordered, int currentIdx) {
   final current = ordered[currentIdx];
   for (var i = currentIdx + 1; i < ordered.length; i++) {
@@ -403,8 +403,8 @@ Future<void> _collectPlayable(
 }) async {
   final leaves = await client.fetchPlayableDescendants(parentId);
   // Collect into a local list and order it before handing back: the backend
-  // returns episodes in raw container order (Plex /grandchildren puts S00
-  // first). Sorting into aired watch order means order-capped callers ("next N
+  // returns episodes in raw container order (Specials may come first).
+  // Sorting into aired watch order means order-capped callers ("next N
   // unwatched" download, sync-rule deficit) slice the next episodes in the order
   // they're meant to be watched — Specials interleaved by air date, never the
   // whole Specials folder front-loaded (#1414). Sort the per-call slice, not the

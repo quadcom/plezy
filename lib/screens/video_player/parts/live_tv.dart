@@ -129,8 +129,8 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
                     window.seekableEndEpoch - VideoPlayerScreenState._liveEdgeThresholdSeconds);
               }
             });
-            // Time-shift arrived with this heartbeat (Plex publishes the
-            // capture buffer a beat after the tune): the session can now
+            // Time-shift arrived with this heartbeat (a server may publish the
+            // capture buffer a beat after the start): the session can now
             // advertise ±skip through it.
             if (!hadSeekWindow && _live.captureBuffer != null) {
               unawaited(_mediaControls.syncAvailability());
@@ -150,7 +150,7 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
 
   /// Resolve the owning live-TV server for [channel] and start a playback
   /// session on it — the shared resolution path for initial launch and
-  /// channel zapping (Plex tunes a DVR, Jellyfin negotiates a direct URL).
+  /// channel zapping (Jellyfin negotiates a direct URL).
   Future<LiveTvPlaybackSession?> _startLiveSession(LiveTvChannel channel) async {
     // IPTV: no server step, the feeds are in the line-up already.
     if (widget.isIptv) return _iptvStartSession(channel);
@@ -185,10 +185,7 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
 
   /// Retry the live stream with degraded direct-stream settings.
   ///
-  /// The session owns the per-backend recovery: Plex re-tunes the channel
-  /// for a fresh capture session (the previous one expires while MPV
-  /// exhausts its reconnect attempts) applying the degradation flags;
-  /// Jellyfin re-opens its session-less URL.
+  /// The session owns the recovery: Jellyfin re-opens its session-less URL.
   Future<void> _retryLiveStream() async {
     _liveSeek.cancel();
     final currentPlayer = player;
@@ -257,8 +254,8 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
   }
 
   /// Configure MPV options for live streaming.
-  /// The official Plex Media Player does not set client-side reconnect options —
-  /// reconnection is handled by the server's transcoder on the input side.
+  /// No client-side reconnect options are set — reconnection is left to the
+  /// server's transcoder on the input side.
   Future<void> _setLiveStreamOptions(Player player) => player.setProperty('force-seekable', 'no');
 
   /// Re-opens the current session's live stream at [streamUrl].
@@ -386,8 +383,8 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
   }
 
   /// Apply a source subtitle choice to the live stream by rebuilding it with
-  /// the backend's server-side delivery (Plex points the part's selection at
-  /// the stream and burns it). The live counterpart of the VOD source switch:
+  /// the server-side delivery (the server burns the chosen stream in). The
+  /// live counterpart of the VOD source switch:
   /// same [PlaybackSourceSubtitleChoice], but the restart is the raw
   /// `streamUrlAt → open(isLive: true)` every live URL change uses.
   Future<PlaybackSourceChangeOutcome> _switchLiveSubtitle(PlaybackSourceSubtitleChoice choice) async {

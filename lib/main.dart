@@ -1151,7 +1151,7 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
 
     if (exceptions.any(shouldDrop)) return null;
 
-    // Scrub Plex tokens and server URLs from exception messages
+    // Scrub server tokens and URLs from exception messages
     for (final e in exceptions) {
       final value = e.value;
       if (value != null) {
@@ -1632,7 +1632,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
     return MultiProvider(
       providers: [
         // Expose AppDatabase + ConnectionRegistry so screens (Settings, Setup)
-        // can manage stored Jellyfin/Plex connections without re-creating
+        // can manage stored Jellyfin connections without re-creating
         // the registry per-call site.
         Provider<SettingsService>.value(value: widget.settings),
         Provider<StorageService>.value(value: widget.storage),
@@ -1674,8 +1674,8 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
             return provider;
           },
         ),
-        // Profile binder owns the cold-start client connect: Plex token
-        // refresh + Jellyfin client creation. Hoisted out of MainScreen so
+        // Profile binder owns the cold-start client connect (Jellyfin
+        // client creation). Hoisted out of MainScreen so
         // the splash can await its first settle — without this, MainScreen
         // mounts (and discover/libraries query) before any client exists.
         // It is intentionally not auto-started here: SetupScreen first checks
@@ -1772,8 +1772,8 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
           ),
           update: (_, syncService, downloadProvider, previous) => previous!,
         ),
-        // Account preferences (server-stored: Jellyfin UserConfiguration,
-        // plex.tv user profile) live above the profile session so a write
+        // Account preferences (server-stored: Jellyfin UserConfiguration)
+        // live above the profile session so a write
         // survives navigation, and so a profile switch clears the cache in one
         // place. The repository is exposed separately because UI reads it
         // directly; the controller owns and disposes it.

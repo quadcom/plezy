@@ -443,9 +443,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   /// Whether the Request action can actually render: the tmdb id may only
   /// arrive with the detail fetch (see [_loadDetail]), so read the enriched
   /// item. Trakt items carry one natively and MAL items get theirs from the
-  /// Fribb mapping at row time, but Plex Discover's hub/search/related
-  /// endpoints ignore includeGuids, so a Plex item's tmdb id only arrives
-  /// with the detail fetch (issue #1959).
+  /// Fribb mapping at row time (issue #1959).
   bool get _canRequest => _requestSource != null && _item.ids.tmdb != null;
 
   /// Fork: the PlezyFin Request button shows (switched-on accounts only).
@@ -762,9 +760,8 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   }
 
   Widget _buildLibraryMatchTile(MediaItem match, int index) {
-    // Plex matches carry their library title; MediaBrowser search-based lookup
-    // only does when the ancestors call succeeded, so fall back to the server
-    // name alone. The subtitle carries whatever else tells two copies apart.
+    // A match carries its library title only when the ancestors call
+    // succeeded, so fall back to the server name alone. The subtitle carries whatever else tells two copies apart.
     final details = [?_libraryMatchQuality(match), ?(match.libraryTitle == null ? null : match.serverName)];
     return FocusableListTile(
       focusNode: _libraryMatchFocusNodes[index],

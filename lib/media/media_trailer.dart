@@ -44,7 +44,7 @@ final _youTubeIdSuffix = RegExp(r'\s*\[[\w-]{11}\]$');
 final _extension = RegExp(r'\.[A-Za-z0-9]{1,5}$');
 
 /// The trailer's file name without folder or extension, when the server
-/// sends its path (Jellyfin `Path`, Plex part `file`).
+/// sends its path (Jellyfin `Path`, else a media part's `file`).
 String? trailerFileStem(MediaItem trailer) {
   var path = trailer.raw?['Path'] as String?;
   if (path == null || path.isEmpty) {

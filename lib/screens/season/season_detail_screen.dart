@@ -53,8 +53,8 @@ String seasonLabel(MediaItem season) {
 /// description below. Fork-only; Adrian, 2026-10-09
 /// (local/plans/season-rail-layout.md).
 ///
-/// The background cycles through the show's fan art. Plex keeps one backdrop
-/// per show, so when there is only one the episode stills join the cycle.
+/// The background cycles through the show's fan art. When the show has only
+/// one backdrop, the episode stills join the cycle.
 /// Episodes play through the normal player, so the next one follows the
 /// Auto-Play Next Episode and Play Next Countdown settings.
 class SeasonDetailScreen extends StatefulWidget {
@@ -80,7 +80,7 @@ class SeasonDetailScreen extends StatefulWidget {
   final String? initialEpisodeId;
 
   /// Every episode of the show in one rail: shows the server says to flatten
-  /// (a single season, or Plex's "hide seasons").
+  /// (a show laid out as one row of episodes).
   final bool wholeShow;
 
   /// The show's own page is the route below, so "Go to show" goes back to it

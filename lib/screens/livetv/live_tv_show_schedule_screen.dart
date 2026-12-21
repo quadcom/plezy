@@ -23,7 +23,7 @@ import 'live_tv_actions_mixin.dart';
 import 'livetv_recording_actions.dart';
 import 'livetv_styles.dart';
 
-/// Shows all upcoming airings of a show, matching the Plex "upcoming episodes" view.
+/// Shows all upcoming airings of a show.
 class LiveTvShowScheduleScreen extends StatefulWidget {
   /// The show title to filter for (grandparentTitle for episodes, title for movies).
   final String showTitle;
@@ -100,7 +100,7 @@ class _LiveTvShowScheduleScreenState extends State<LiveTvShowScheduleScreen>
     final client = context.read<MultiServerProvider>().getClientForServer(ServerId(widget.serverId));
     if (client == null) return;
     // Use the first program with a guid as the seed for `getSubscriptionTemplate`.
-    // The template returned by Plex includes both episode-level and series-level
+    // The template returned by the server includes both episode-level and series-level
     // entries, so the user can still pick "Record Series" inside the options sheet.
     LiveTvProgram? seed;
     for (final p in _programs) {

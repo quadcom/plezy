@@ -339,7 +339,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '90');
     await tester.pumpAndSettle();
 
-    // Plex keeps durations in milliseconds: sent as typed, `duration>>=90`
+    // Durations are kept in milliseconds: sent as typed, `duration>>=90`
     // would match every item in the library.
     expect(applied.last, const [
       LibraryFilter(field: 'duration', op: LibraryFilterOperator.atLeast, values: ['5400000']),

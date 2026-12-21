@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 /// One frame of scrub-bar preview imagery, produced by a
 /// [ScrubPreviewSource] for a given timestamp.
 ///
-/// Plex's BIF returns standalone JPEG bytes per timestamp.
+/// A [BytesScrubFrame] carries standalone JPEG bytes per timestamp.
 /// Jellyfin's Trickplay returns a sprite-sheet URL plus the row/column of
 /// the right tile. The tooltip sizes itself to [aspectRatio] so the frame
 /// renders without letterboxing or cropping.
@@ -17,7 +17,7 @@ sealed class ScrubFrame {
   double get aspectRatio;
 }
 
-/// Plex BIF: standalone JPEG bytes ready for [Image.memory].
+/// Standalone JPEG bytes ready for [Image.memory].
 class BytesScrubFrame extends ScrubFrame {
   final Uint8List bytes;
   @override
@@ -49,7 +49,7 @@ class SheetScrubFrame extends ScrubFrame {
 }
 
 /// Backend-neutral source of [ScrubFrame]s for the timeline tooltip.
-/// Plex implements via BIF bytes; Jellyfin via Trickplay sheet crops.
+/// Jellyfin implements it via Trickplay sheet crops.
 abstract class ScrubPreviewSource {
   bool get isAvailable;
   ScrubFrame? getFrame(Duration time);

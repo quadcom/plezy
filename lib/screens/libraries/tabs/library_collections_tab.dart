@@ -9,7 +9,7 @@ import 'base_library_tab.dart';
 import 'paginated_card_grid_tab.dart';
 
 /// Collections tab for library screen.
-/// Plex scopes collections to the library; Jellyfin exposes a shared BoxSets root.
+/// Jellyfin exposes a shared BoxSets root, not one per library.
 class LibraryCollectionsTab extends BaseLibraryTab<MediaItem> {
   const LibraryCollectionsTab({
     super.key,

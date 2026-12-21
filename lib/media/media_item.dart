@@ -22,7 +22,7 @@ const double _squareHeroAspectRatio = 1.39;
 
 /// Backend-neutral media item shape used by UI, providers, persistence, and
 /// playback. Concrete variants retain backend-only fields without forcing the
-/// rest of the app to traffic in Plex/Jellyfin DTOs.
+/// rest of the app to traffic in Jellyfin DTOs.
 ///
 /// [JellyfinMediaItem] is the one variant: items from a Jellyfin (PlezyFin)
 /// server.
@@ -204,8 +204,8 @@ sealed class MediaItem with _$MediaItem {
   /// `[seasonId, showId]`. For a season: `[showId]`. For a movie: `[]`.
   List<String> get parentChain => [?parentId, ?grandparentId];
 
-  /// Server-side file paths across every version of this item. Plex
-  /// represents a multi-episode file (`S02E24-E25.mkv`) as distinct episode
+  /// Server-side file paths across every version of this item. A server may
+  /// represent a multi-episode file (`S02E24-E25.mkv`) as distinct episode
   /// items whose parts have *different* part ids but the same file, so the
   /// file path — not the part id — is the "same underlying file" signal
   /// (#1500).
@@ -219,8 +219,8 @@ sealed class MediaItem with _$MediaItem {
   /// [playedPartId] — the part actually being played, when known — pins the
   /// comparison to that part's file, so an episode with multiple versions
   /// only matches against the file on screen; otherwise any file overlap
-  /// between the two items counts. Items without file metadata (Plex hides
-  /// paths from restricted users) or from a different server never match.
+  /// between the two items counts. Items without file metadata (a server may
+  /// hide paths from restricted users) or from a different server never match.
   bool sharesFileWith(MediaItem other, {String? playedPartId}) {
     if (other.serverId != serverId) return false;
     final otherFiles = other.allPartFiles;
@@ -385,8 +385,8 @@ sealed class MediaItem with _$MediaItem {
   /// Track number within its disc, for [MediaKind.track] items.
   int? get trackNumber => kind == MediaKind.track ? index : null;
 
-  /// Disc number for [MediaKind.track] items (Plex `parentIndex`, Jellyfin
-  /// `ParentIndexNumber`). Null/1 on single-disc albums.
+  /// Disc number for [MediaKind.track] items (Jellyfin `ParentIndexNumber`).
+  /// Null/1 on single-disc albums.
   int? get discNumber => kind == MediaKind.track ? parentIndex : null;
 
   /// Album title for music items: a track's parent, an album's own title.
@@ -408,10 +408,9 @@ sealed class MediaItem with _$MediaItem {
     _ => null,
   };
 
-  /// Performing artist of a track. Falls back to [albumArtistTitle] — both
-  /// backends only populate a separate value when it differs (Plex stores a
-  /// compilation track's own artist in `originalTitle`; the Jellyfin mapper
-  /// mirrors that convention from `Artists`).
+  /// Performing artist of a track. Falls back to [albumArtistTitle] — the
+  /// Jellyfin mapper only puts a separate value in `originalTitle` (from
+  /// `Artists`) when it differs, such as a compilation track's own artist.
   String? get trackArtistTitle => kind == MediaKind.track ? (originalTitle ?? albumArtistTitle) : null;
 
   /// Returns the appropriate poster path based on episode poster mode.

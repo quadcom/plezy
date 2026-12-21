@@ -63,8 +63,7 @@ bool _isEarlier(Connection candidate, Connection incumbent) {
 
 /// Picture a single connection contributes to [link]'s profile, or `null`.
 ///
-/// Jellyfin and Emby use the same `/Users/{uid}/Images/Primary` route, so the
-/// shared [JellyfinConnection] arm is dialect-agnostic.
+/// Jellyfin serves it from `/Users/{uid}/Images/Primary`.
 String? connectionAvatarUrl({required Connection connection, required ProfileConnection link}) {
   return switch (connection) {
     JellyfinConnection(:final baseUrl, :final userId, :final primaryImageTag) => jellyfinUserImageUrl(

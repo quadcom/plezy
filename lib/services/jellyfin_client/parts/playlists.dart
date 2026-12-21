@@ -135,7 +135,7 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
   }
 
   /// The MediaBrowser move endpoint takes an absolute index, so [afterItem] is
-  /// ignored — its sibling Plex impl needs it for `?after=`. The "wrong
+  /// ignored. The "wrong
   /// backend" / "missing playlistItemId" branches still return `false`
   /// (business not-applicable, not a network error) so callers can revert
   /// optimistic UI changes; an HTTP error throws like the rest of the

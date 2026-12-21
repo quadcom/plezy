@@ -922,8 +922,7 @@ class DownloadManagerService {
           progressBar: true,
         );
 
-    // Protect native writes even while Flutter is suspended. Plex servers can
-    // also reject concurrent media downloads.
+    // Protect native writes even while Flutter is suspended.
     await FileDownloader().configure(
       globalConfig: [(Config.checkAvailableSpace, true), (Config.holdingQueue, (1, 1, 1))],
     );
@@ -3437,9 +3436,8 @@ class DownloadManagerService {
   /// Get chapter thumb paths from cached metadata, or null when the cache
   /// cannot answer. Backend-aware: routes through the resolved
   /// [MediaServerClient] so Jellyfin items return their
-  /// `/Items/.../Images/Chapter/...?tag=...` paths and Plex items return
-  /// their `/library/parts/.../indexes/sd/...` paths. Both shapes hash
-  /// through [DownloadStorageService] the same way.
+  /// `/Items/.../Images/Chapter/...?tag=...` paths, which hash
+  /// through [DownloadStorageService].
   ///
   /// Deliberately cache-only ([MediaServerClient.fetchPlaybackExtrasFromCacheOnly]):
   /// the deletion path calls this once per downloaded row and must not fan out
@@ -4014,8 +4012,8 @@ class DownloadManagerService {
         await _deleteFilesystemVideoAssets(videoPath);
       }
 
-      // thumbPath is a server-side API path (Plex /library/metadata/.../thumb,
-      // Jellyfin /Items/.../Images/Primary), not a local file path —
+      // thumbPath is a server-side API path (Jellyfin
+      // /Items/.../Images/Primary), not a local file path —
       // resolve it via getArtworkPathFromThumb
       if (deleteThumb && record.thumbPath != null) {
         final parsed = parseGlobalKey(record.globalKey);

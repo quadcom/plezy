@@ -41,8 +41,8 @@ class TimelineSlider extends StatefulWidget {
   final bool enabled;
 
   /// Optional callback that returns a scrub-preview frame for a given timestamp.
-  /// Plex returns [BytesScrubFrame] (BIF JPEG bytes); Jellyfin returns
-  /// [SheetScrubFrame] (sprite-sheet URL + crop). The tooltip renders both.
+  /// Jellyfin returns [SheetScrubFrame] (sprite-sheet URL + crop); the
+  /// tooltip also renders [BytesScrubFrame] (JPEG bytes).
   final ScrubFrame? Function(Duration time)? thumbnailDataBuilder;
 
   /// When true, show the preview thumbnail at the current playback position.

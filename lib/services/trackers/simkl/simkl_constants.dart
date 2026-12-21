@@ -14,8 +14,8 @@ extension SimklCatalogTypeApi on SimklCatalogType {
 class SimklConstants {
   SimklConstants._();
 
-  /// Registered Simkl app client ID. Extractable from the binary; same threat
-  /// model as the Plex token already in SharedPreferences.
+  /// Registered Simkl app client ID. Extractable from the binary, but
+  /// acceptable for a native client app.
   static const String clientId = 'ac97718a469c33eab948b63f92226106157e58fdcdd70c1b5857f1779b1d3a6a';
 
   static const String apiBase = 'https://api.simkl.com';

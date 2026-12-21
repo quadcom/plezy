@@ -21,7 +21,7 @@ class EndpointRaceSelection<C, R> {
   });
 }
 
-/// Shared two-phase endpoint discovery used by Plex and Jellyfin.
+/// Two-phase endpoint discovery used by the Jellyfin client.
 ///
 /// Phase 1 emits the first reachable endpoint quickly. A cached/preferred
 /// endpoint is probed first and wins deterministically when it answers within
@@ -35,8 +35,8 @@ class EndpointRaceSelection<C, R> {
 ///
 /// [tierOf] makes phase 1 class-aware without delaying any probe: candidates
 /// map to an integer tier (0 = preferred). Every probe still starts
-/// immediately, but a success from a higher (fallback) tier — e.g. a Plex
-/// relay — is held and only accepted once every lower-tier candidate has
+/// immediately, but a success from a higher (fallback) tier — e.g. a relay —
+/// is held and only accepted once every lower-tier candidate has
 /// failed, so a marginally slower direct endpoint always beats a fast relay
 /// edge. The hold is bounded by [raceTimeout] because that already bounds
 /// each probe. A cached/preferred URL resolving to a fallback-tier candidate
@@ -296,7 +296,7 @@ Future<({C candidate, R result})?> _raceFirstSuccess<C, R>({
             }
 
             // A fallback-tier endpoint answered while a preferred tier is
-            // still probing (e.g. Plex relay vs direct). Hold it: it wins
+            // still probing (e.g. relay vs direct). Hold it: it wins
             // only if every preferred-tier candidate fails, so a slower
             // direct endpoint always beats a fast relay edge (#1974).
             final current = held;

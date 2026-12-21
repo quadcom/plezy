@@ -59,7 +59,7 @@ class LiveTvSessionState {
   CaptureBuffer? captureBuffer;
 
   /// Server-side subtitle track the live stream is currently delivering
-  /// (Plex burn), or null when subtitles are off. Owned here because every
+  /// (burned in by the server), or null when subtitles are off. Owned here because every
   /// stream rebuild (time-shift seek, retry) must re-apply it. Reset by
   /// [adoptSession] — stream ids are tune-scoped — and re-established by
   /// flows that carry the choice across sessions (retry re-maps via
@@ -92,9 +92,8 @@ class LiveTvSessionState {
   final Map<int, _UnclaimedSourceEvents> _unclaimedSources = {};
   static const int _maxUnclaimedSources = 8;
 
-  /// Fallback level for live TV stream errors (mirrors Plex web client
-  /// behavior). 0 = directStream+directStreamAudio, 1 = no directStream,
-  /// 2 = no DS + no DS audio.
+  /// Fallback level for live TV stream errors. 0 = directStream +
+  /// directStreamAudio, 1 = no directStream, 2 = no DS + no DS audio.
   int fallbackLevel = 0;
   bool retrying = false;
   bool retryFailed = false;

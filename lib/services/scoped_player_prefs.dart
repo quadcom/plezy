@@ -30,7 +30,7 @@ final class ScopedPlayerPref<T> {
 /// Writes go to the configured scope: `off` writes nothing, `global` writes
 /// the property's pre-existing global pref, `library`/`title` write an entry
 /// keyed by the item's library/title identity. Items without the required
-/// identity (live TV placeholders, Jellyfin/Emby downloads without a stamped
+/// identity (live TV placeholders, Jellyfin downloads without a stamped
 /// library, search rows) fall back to the global pref so a change never
 /// silently vanishes.
 ///
@@ -192,15 +192,14 @@ abstract final class ScopedPlayerPrefs {
       case PlayerSettingScope.global:
         return null;
       case PlayerSettingScope.library:
-        // Null for Jellyfin/Emby items whose library was never stamped
+        // Null for Jellyfin items whose library was never stamped
         // (notably downloads) and for shared/search rows.
         final libraryKey = item.libraryGlobalKey;
         return libraryKey == null ? null : 'library:$libraryKey';
       case PlayerSettingScope.title:
         // Series key for episodes, own key for movies — the same rule as
-        // media-version preferences. Server-scoped because raw Plex rating
-        // keys are small integers that collide across servers; without a
-        // server id (live TV placeholders) fall back to global.
+        // media-version preferences. Server-scoped so item ids from different
+        // servers never collide; without a server id (live TV placeholders) fall back to global.
         final serverId = serverIdOrNull(item.serverId);
         if (serverId == null) return null;
         return 'title:${buildGlobalKey(serverId, item.grandparentId ?? item.id)}';

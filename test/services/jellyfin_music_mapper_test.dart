@@ -151,9 +151,8 @@ void main() {
       expect(item.title, 'Live at Testhalle');
       expect(item.albumTitle, 'Live at Testhalle');
       expect(item.year, 2022);
-      // An album's parent is its artist (Plex parity — Jellyfin albums link
-      // artists via tags, not ParentId), so navigation/getters can rely on
-      // parentId across backends.
+      // An album's parent is its artist (Jellyfin albums link artists via
+      // tags, not ParentId), so navigation/getters can rely on parentId.
       expect(item.parentId, 'a603621309dc866c91b6c5fe10cee64d');
       expect(item.parentTitle, 'The Synth Pops');
       expect(item.albumArtistTitle, 'The Synth Pops');

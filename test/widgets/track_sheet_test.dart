@@ -685,7 +685,7 @@ void main() {
     });
 
     test('live server-side tracks enable the source column without a transcode flag', () {
-      // A Plex live session delivers subtitles by rebuilding the stream with
+      // A live session can deliver subtitles by rebuilding the stream with
       // the chosen track burned in (DVB bitmap subtitles, issue #1983).
       final liveTrack = MediaSubtitleTrack(id: 92, codec: 'dvb_subtitle', selected: false, forced: false);
       final state = TrackControlsState(isLive: true, sourceSubtitleTracks: [liveTrack], onSwitchSubtitle: (_) async {});

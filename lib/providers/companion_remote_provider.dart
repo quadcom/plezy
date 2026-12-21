@@ -527,7 +527,7 @@ class CompanionRemoteProvider with ChangeNotifier, DisposableChangeNotifierMixin
 
   /// Fully tear down network/session state and forget derived crypto material.
   /// Used by logout so an app-level provider surviving route replacement does
-  /// not keep broadcasting with the previous Plex Home identity.
+  /// not keep broadcasting with the previous identity.
   Future<void> resetForLogout() {
     final detachedPeers = _invalidateRemoteLifecycle();
     _reconnectAttempts = 0;
