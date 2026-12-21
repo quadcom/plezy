@@ -85,69 +85,13 @@ extension _PlexVideoControlsNavigationMethods on _PlexVideoControlsState {
     if (widget.metadata.backend == MediaBackend.jellyfin) {
       return _applyDownloadedPlezyFinSubtitle(serverId: serverId, ratingKey: ratingKey, hint: hint);
     }
-    // The Plex flow below uses [getVideoPlaybackData] and the Plex token.
-    if (widget.metadata.backend != MediaBackend.plex) return SubtitleDownloadApplyOutcome.unavailable;
-    if (widget.metadata.serverId != serverId || widget.metadata.id != ratingKey) {
-      return SubtitleDownloadApplyOutcome.superseded;
-    }
-    final switchSource = widget.onPlaybackSourceChanged;
-    if (switchSource == null) return SubtitleDownloadApplyOutcome.unavailable;
-
-    final itemKey = widget.metadata.globalKey;
-    bool targetIsCurrent() =>
-        mounted &&
-        widget.metadata.globalKey == itemKey &&
-        widget.metadata.serverId == serverId &&
-        widget.metadata.id == ratingKey;
-
-    try {
-      final client = context.getPlexClientForServer(ServerId(serverId));
-
-      // Plex's OpenSubtitles download is asynchronous: the PUT returns immediately
-      // but the new stream entry shows up in metadata seconds later. Poll until it
-      // appears. Up to 15s matches what Plex-web tolerates before giving up.
-      // Snapshot the authoritative source IDs so we can identify the new
-      // download without asking mpv to synchronously open its remote URL.
-      final existingSourceIds = widget.sourceSubtitleTracks.map((track) => track.id).toSet();
-
-      final deadline = DateTime.now().add(const Duration(seconds: 15));
-      MediaSubtitleTrack? newTrack;
-
-      while (mounted && DateTime.now().isBefore(deadline)) {
-        await Future.delayed(const Duration(seconds: 2));
-        if (!mounted) return SubtitleDownloadApplyOutcome.superseded;
-
-        try {
-          if (!targetIsCurrent()) return SubtitleDownloadApplyOutcome.superseded;
-          // forceRefresh: playback start left a fresh /library/metadata row in
-          // the cache (and each network poll would re-stamp it), so a
-          // cache-eligible read here would never observe the new stream.
-          final data = await client.getVideoPlaybackData(ratingKey, forceRefresh: true);
-          if (!targetIsCurrent()) return SubtitleDownloadApplyOutcome.superseded;
-          if (data.mediaInfo == null) continue;
-
-          newTrack = findNewExternalSubtitleTrack(data.mediaInfo!.subtitleTracks, existingSourceIds);
-          if (newTrack != null) break;
-        } catch (e) {
-          appLogger.w('Subtitle download poll iteration failed', error: e);
-          if (!targetIsCurrent()) return SubtitleDownloadApplyOutcome.superseded;
-        }
-      }
-
-      if (!targetIsCurrent()) return SubtitleDownloadApplyOutcome.superseded;
-      if (newTrack == null) return SubtitleDownloadApplyOutcome.timedOut;
-      final outcome = await switchSource(newSubtitleChoice: PlaybackSourceSubtitleChoice.downloaded(newTrack.id));
-      return subtitleDownloadApplyOutcomeFor(outcome);
-    } catch (e) {
-      appLogger.w('Failed to refresh subtitles after download', error: e);
-      return SubtitleDownloadApplyOutcome.failed;
-    }
+    return SubtitleDownloadApplyOutcome.unavailable;
   }
 
   /// PlezyFin's download returns once the file is saved and the server then
   /// refreshes the item, so the new file shows up in the item's streams a
   /// moment later. Poll for it (2 s, up to about 15 s, one read at a time)
-  /// and switch to it the same way Plex does.
+  /// and switch to it.
   Future<SubtitleDownloadApplyOutcome> _applyDownloadedPlezyFinSubtitle({
     required String serverId,
     required String ratingKey,

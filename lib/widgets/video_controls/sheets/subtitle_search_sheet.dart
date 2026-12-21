@@ -10,7 +10,6 @@ import '../../../focus/input_mode_tracker.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../mixins/controller_disposer_mixin.dart';
 import '../../../services/jellyfin_client.dart';
-import '../../../services/plex_client.dart';
 import '../../../services/settings_service.dart';
 import '../../../utils/language_codes.dart';
 import '../../../utils/provider_extensions.dart';
@@ -111,13 +110,12 @@ class _SubtitleSearchSheetState extends State<SubtitleSearchSheet> with Controll
   SubtitleSearchSource? _sourceFromClient() {
     final client = context.tryGetMediaClientForServer(ServerId(widget.serverId));
     return switch (client) {
-      PlexClient() => PlexSubtitleSearchSource(client, widget.ratingKey),
       JellyfinClient() => PlezyFinSubtitleSearchSource(client, widget.ratingKey, mediaSourceId: widget.mediaSourceId),
       _ => null,
     };
   }
 
-  /// No source yet (no client) keeps Plex's layout, title box included.
+  /// No source yet (no client) keeps the title box.
   bool get _showsTitle => _source?.supportsTitle ?? true;
   bool get _showsForcedFilter => _source?.supportsForcedFilter ?? false;
 

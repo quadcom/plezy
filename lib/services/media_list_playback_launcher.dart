@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import '../exceptions/media_server_exceptions.dart';
 import '../i18n/strings.g.dart';
-import '../media/media_backend.dart';
 import '../media/media_item.dart';
 import '../media/media_kind.dart';
 import '../media/media_playlist.dart';
@@ -16,7 +15,6 @@ import '../utils/media_server_http_client.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/video_player_navigation.dart';
 import 'jellyfin_sequential_launcher.dart';
-import 'play_queue_launcher.dart';
 import 'settings_service.dart';
 import '../widgets/dialog_action_button.dart';
 import '../utils/error_message_utils.dart';
@@ -86,20 +84,9 @@ abstract class MediaListPlaybackLauncher {
     bool showLoadingIndicator = true,
   });
 
-  /// Pick the right implementation for [item]. Reads
-  /// [MediaItem.backend] / [MediaPlaylist.backend].
+  /// Pick the implementation for [item]: every backend speaks MediaBrowser.
   static MediaListPlaybackLauncher forItem(BuildContext context, Object item) {
-    final backend = _backendOf(item);
-    if (backend.usesMediaBrowserApi) {
-      return JellyfinSequentialLauncher(context: context);
-    }
-    return PlexPlayQueueLauncher.forContext(context, item);
-  }
-
-  static MediaBackend _backendOf(Object item) {
-    if (item is MediaItem) return item.backend;
-    if (item is MediaPlaylist) return item.backend;
-    throw ArgumentError('Unsupported item type for MediaListPlaybackLauncher: ${item.runtimeType}');
+    return JellyfinSequentialLauncher(context: context);
   }
 
   /// Pull (kind, id, serverId, serverName) from an [item] that's a

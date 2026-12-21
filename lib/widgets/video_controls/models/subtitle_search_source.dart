@@ -1,8 +1,6 @@
 import '../../../i18n/strings.g.dart';
-import '../../../models/plex/plex_subtitle_search_result.dart';
 import '../../../models/plezyfin_subtitles.dart';
 import '../../../services/jellyfin_client.dart';
-import '../../../services/plex_client.dart';
 import '../../../utils/app_logger.dart';
 import 'track_controls_state.dart';
 
@@ -59,7 +57,7 @@ class SubtitleDownloadResult {
 /// Search and download behind the player's subtitle search sheet: Plex's
 /// own OpenSubtitles proxy, or PlezyFin's Bazarr routes.
 abstract class SubtitleSearchSource {
-  /// Plex can search under another title; PlezyFin searches the item itself.
+  /// Whether the search can use another title (PlezyFin searches the item itself).
   bool get supportsTitle;
 
   /// PlezyFin offers the "Forced only" filter (foreign-language parts).
@@ -72,57 +70,6 @@ abstract class SubtitleSearchSource {
   Future<SubtitleSearchPage> search({required String language, String? title, bool forcedOnly = false});
 
   Future<SubtitleDownloadResult> download(SubtitleSearchHit hit, {required String language});
-}
-
-class PlexSubtitleSearchSource implements SubtitleSearchSource {
-  final PlexClient client;
-  final String ratingKey;
-
-  const PlexSubtitleSearchSource(this.client, this.ratingKey);
-
-  @override
-  bool get supportsTitle => true;
-
-  @override
-  bool get supportsForcedFilter => false;
-
-  @override
-  bool get showsTags => false;
-
-  @override
-  Future<SubtitleSearchPage> search({required String language, String? title, bool forcedOnly = false}) async {
-    final results = await client.searchSubtitles(ratingKey, language: language, title: title);
-    return SubtitleSearchPage(
-      hits: [
-        for (final result in results)
-          SubtitleSearchHit(
-            key: result.key,
-            result: result,
-            title: result.title ?? result.displayTitle,
-            subtitle: result.displayTitle ?? '',
-            score: result.score?.toInt(),
-            perfectMatch: result.perfectMatch,
-            forced: result.forced,
-            hearingImpaired: result.hearingImpaired,
-          ),
-      ],
-    );
-  }
-
-  @override
-  Future<SubtitleDownloadResult> download(SubtitleSearchHit hit, {required String language}) async {
-    final result = hit.result as PlexSubtitleSearchResult;
-    final ok = await client.downloadSubtitle(
-      ratingKey,
-      key: result.key,
-      codec: result.codec ?? 'srt',
-      language: result.languageCode ?? language,
-      hearingImpaired: result.hearingImpaired,
-      forced: result.forced,
-      providerTitle: result.providerTitle ?? '',
-    );
-    return SubtitleDownloadResult(ok: ok);
-  }
 }
 
 /// PlezyFin (PLAN_PFN_103): the server searches Bazarr for this item's

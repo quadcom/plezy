@@ -103,17 +103,6 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
       if (preference != null) _sessionSubtitlePreference = preference;
     }
 
-    // Snapshot the backend client before subtitle selection can cross an
-    // async boundary or the profile-scoped context can disappear.
-    final serverId = _currentMetadata.serverId;
-    final isPlexBacked = _currentMetadata.backend == MediaBackend.plex;
-    PlexClient? streamSelectClient;
-    if (isPlexBacked && serverId != null) {
-      try {
-        streamSelectClient = context.getPlexClientForServer(ServerId(serverId));
-      } catch (_) {}
-    }
-
     // A just-downloaded file is missing from (or shifted in) the catalog this
     // session opened with, so it can only arrive through a reload that picks
     // it by id from the fresh catalog.
@@ -190,35 +179,6 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
         if (!isCurrentSourceSwitch()) return PlaybackSourceChangeOutcome.superseded;
       }
 
-      // Writing the part's stream selection is persistence, not delivery —
-      // the reload carries the audio id and the subtitle intent itself. So it
-      // answers to the same setting the in-player track handlers gate on,
-      // instead of promising remembered selections the user switched off.
-      if (isPlexBacked && (isSubtitleChange || isAudioChange) && await TrackManager.shouldPersistTrackSelections()) {
-        final partId = _currentMediaInfo?.partId;
-        if (streamSelectClient == null || partId == null) {
-          throw PlaybackException(
-            t.messages.streamSelectionUnavailable,
-            reason: PlaybackFailureReason.invalidPlaybackData,
-          );
-        }
-        final saved = await streamSelectClient.selectStreams(
-          partId,
-          audioStreamID: isAudioChange ? effectiveAudioStreamId : null,
-          // Plex's wire API uses 0 for Off. Keep that convention at this
-          // backend boundary so it cannot collide with Jellyfin source ids.
-          subtitleStreamID: isSubtitleChange
-              ? newSubtitleChoice.isOff
-                    ? 0
-                    : newSubtitleChoice.sourceStreamId
-              : null,
-        );
-        if (!saved) {
-          throw PlaybackException(t.messages.streamSelectionFailed);
-        }
-        if (!isCurrentSourceSwitch()) return PlaybackSourceChangeOutcome.superseded;
-      }
-
       final outcome = await _reloadMediaInPlace(
         metadata: _currentMetadata.copyWith(viewOffsetMs: currentPlayer.state.position.inMilliseconds),
         selectedMediaIndex: effectiveMediaIndex,
@@ -288,18 +248,13 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
           burnedSourceStreamId != null &&
           _sidecarForSourceStreamId(burnSession, burnedSourceStreamId) != null,
       targetIsOff: choice.isOff,
-      // "A file the client fetches for itself", which the two backends mark differently: Jellyfin
-      // flags the row `IsExternal`, while Plex never sets that and instead gives a real external
-      // subtitle a `/library/streams/{id}` key - the same test `_selectedInternalSubtitleForHls`
-      // uses to decide what it must not burn. Reading only `isExternalFile` classified every Plex
-      // external file as an embedded target and sent an already-loaded track switch to the server.
+      // "A file the client fetches for itself": Jellyfin flags the row `IsExternal`.
       targetIsExternalFile:
           targetSourceStreamId != null &&
           (_currentMediaInfo?.subtitleTracks.any(
                 (track) =>
                     track.id == targetSourceStreamId &&
-                    (track.isExternalFile ||
-                        (_currentMetadata.backend == MediaBackend.plex && (track.key?.isNotEmpty ?? false))),
+                    track.isExternalFile,
               ) ??
               false),
     )) {

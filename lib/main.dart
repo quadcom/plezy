@@ -14,13 +14,11 @@ import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'connection/connection.dart';
-import 'connection/connection_bootstrap.dart';
 import 'connection/connection_registry.dart';
 import 'navigation/profile_navigation_scope.dart';
 import 'navigation/profile_session_screen.dart';
 import 'profiles/active_profile_binder.dart';
 import 'profiles/active_profile_provider.dart';
-import 'profiles/profile.dart';
 import 'profiles/profile_connection_cleanup.dart';
 import 'profiles/profile_connection_registry.dart';
 import 'profiles/profile_registry.dart';
@@ -28,9 +26,7 @@ import 'profiles/profile_selection_policy.dart';
 import 'models/external_player_models.dart';
 import 'mixins/mounted_set_state_mixin.dart';
 import 'theme/mono_theme.dart';
-import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
-import 'screens/profile/pin_entry_dialog.dart';
 import 'screens/profile/profile_switch_screen.dart';
 import 'services/storage_service.dart';
 import 'services/assistive_technology_service.dart';
@@ -71,14 +67,12 @@ import 'services/remote_user_data_applier.dart';
 import 'services/offline_watch_sync_service.dart';
 import 'services/data_aggregation_service.dart';
 import 'services/credential_vault.dart';
-import 'services/server_registry.dart';
 import 'services/download_manager_service.dart';
 import 'services/pip_service.dart';
 import 'services/download_storage_service.dart';
 import 'services/connectivity_probe.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'services/jellyfin_api_cache.dart';
-import 'services/plex_api_cache.dart';
 import 'database/app_database.dart';
 import 'database/download_operations.dart';
 import 'database/tvos_database_recovery_store.dart';
@@ -1260,17 +1254,6 @@ bool shouldEnterOfflineModeAfterStartupBind({required bool bindingSucceeded, req
   return !bindingSucceeded && !hasOnlineServers;
 }
 
-/// Top-level PIN prompt used by [ActiveProfileBinder] when it runs above the
-/// profile-scoped widget tree. Routes through the app-global
-/// [rootNavigatorKey] so the dialog survives profile-session remounts. Returns
-/// `null` when no Navigator is available yet (early boot, post-dispose) so the
-/// binder treats it as "PIN cancelled".
-Future<String?> _rootPinPrompt(Profile profile, {String? errorMessage}) {
-  final ctx = rootNavigatorKey.currentContext;
-  if (ctx == null) return Future.value(null);
-  return showPinEntryDialog(ctx, profile.displayName, errorMessage: errorMessage);
-}
-
 class MainApp extends StatefulWidget {
   final SettingsService settings;
   final StorageService storage;
@@ -1337,7 +1320,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
     _libraryEventService = LibraryEventService(_serverManager);
     _appDatabase = widget.appDatabase;
 
-    PlexApiCache.initialize(_appDatabase);
     JellyfinApiCache.initialize(_appDatabase);
     // Another device's watch changes reach open pages live
     // (local/plans/watched-on-other-tv.md).
@@ -1608,14 +1590,10 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
         if (now.difference(_lastResumeProbe) >= cooldown) {
           _lastResumeProbe = now;
           // Await health check before reconnecting so stale "online" servers
-          // get marked offline and included in the reconnection sweep. Servers
-          // that stayed online but were failed over onto a remote endpoint
-          // while local ones exist get re-raced: a same-interface sleep/wake
-          // never fires the connectivity event that would otherwise do it.
+          // get marked offline and included in the reconnection sweep.
           unawaited(() async {
             await _serverManager.checkServerHealth();
             await _serverManager.reconnectOfflineServers();
-            await _serverManager.reoptimizeDemotedServers(reason: 'resume');
           }());
         }
       case AppLifecycleState.paused:
@@ -1662,26 +1640,10 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
         Provider<ConnectionRegistry>(create: (_) => ConnectionRegistry(_appDatabase)),
         Provider<ProfileRegistry>(create: (_) => ProfileRegistry(_appDatabase)),
         Provider<ProfileConnectionRegistry>(create: (_) => ProfileConnectionRegistry(_appDatabase)),
-        Provider<PlexHomeService>(
-          create: (context) {
-            // Hydrate the disk cache eagerly for profile resolution. Live
-            // refresh is started only after MainScreen has settled the
-            // startup offline decision.
-            final service = PlexHomeService(
-              connections: context.read<ConnectionRegistry>(),
-              profileConnections: context.read<ProfileConnectionRegistry>(),
-              storage: context.read<StorageService>(),
-            );
-            unawaited(service.hydrate());
-            return service;
-          },
-          dispose: (_, s) => s.dispose(),
-        ),
         ChangeNotifierProvider<ActiveProfileProvider>(
           create: (context) {
             final provider = ActiveProfileProvider(
               registry: context.read<ProfileRegistry>(),
-              plexHome: context.read<PlexHomeService>(),
               connections: context.read<ConnectionRegistry>(),
               profileConnections: context.read<ProfileConnectionRegistry>(),
               storage: context.read<StorageService>(),
@@ -1729,7 +1691,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
               profileConnections: context.read<ProfileConnectionRegistry>(),
               serverManager: _serverManager,
               multiServerProvider: context.read<MultiServerProvider>(),
-              pinPrompt: _rootPinPrompt,
               shouldDeferInitialBind: (_) async {
                 final settings = await SettingsService.getInstance();
                 return activeProfile.requiresSelectionOnOpen(settings);
@@ -2105,26 +2066,13 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     _setStatus(t.common.checkingNetwork);
 
     final storage = await StorageService.getInstance();
-    final registry = ServerRegistry(storage);
 
-    // Idempotent: brings legacy SharedPreferences state (plexToken,
-    // currentUserUUID, homeUsersCache) into the new ConnectionRegistry +
-    // ProfileRegistry tables. No-op on subsequent launches.
     if (mounted) {
       try {
         final connRegistry = context.read<ConnectionRegistry>();
         final profileConnections = context.read<ProfileConnectionRegistry>();
-        final profileRegistry = context.read<ProfileRegistry>();
         final activeProfiles = context.read<ActiveProfileProvider>();
         final serverManager = context.read<MultiServerProvider>().serverManager;
-        final bootstrap = ConnectionBootstrap(
-          storage: storage,
-          connectionRegistry: connRegistry,
-          serverRegistry: registry,
-          profileRegistry: profileRegistry,
-          plexHome: context.read<PlexHomeService>(),
-        );
-        await bootstrap.run();
         final pruned = await ProfileConnectionCleanup(
           profileConnections: profileConnections,
           connections: connRegistry,
@@ -2134,10 +2082,8 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
         if (pruned > 0) {
           appLogger.i('Setup: pruned $pruned unreferenced MediaBrowser connection${pruned == 1 ? '' : 's'}');
         }
-        // Provider initialization starts before this screen runs the legacy
-        // migration. Reload after bootstrap so copied Plex Home users and the
-        // selected active profile are visible before setup decides binding is
-        // already settled and navigates to MainScreen.
+        // Reload so the selected active profile is visible before setup
+        // decides binding is already settled and navigates to MainScreen.
         await activeProfiles.reloadFromStorage();
       } catch (e, st) {
         appLogger.w('Boot-time migration failed', error: e, stackTrace: st);
@@ -2195,23 +2141,18 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     if (mounted) {
       setState(() {
         for (final conn in allConnections) {
-          if (conn is PlexAccountConnection) {
-            for (final s in conn.servers) {
-              _serverStatus[s.clientIdentifier] = (s.name, null);
-            }
-          } else if (conn is JellyfinConnection) {
+          if (conn is JellyfinConnection) {
             _serverStatus[conn.serverMachineId] = (conn.serverName, null);
           }
         }
       });
     }
 
-    final plexCount = allConnections.whereType<PlexAccountConnection>().fold<int>(0, (n, c) => n + c.servers.length);
     final mediaBrowserCount = allConnections.whereType<JellyfinConnection>().length;
     unawaited(
       Sentry.addBreadcrumb(
         Breadcrumb(
-          message: 'Handing off to MainScreen with $plexCount Plex + $mediaBrowserCount MediaBrowser server(s)',
+          message: 'Handing off to MainScreen with $mediaBrowserCount MediaBrowser server(s)',
           category: 'setup',
         ),
       ),

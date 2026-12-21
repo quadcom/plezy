@@ -30,7 +30,6 @@ import '../utils/global_key_utils.dart';
 import '../media/library_layout.dart';
 import '../utils/video_player_navigation.dart';
 import 'agent_control_protocol.dart';
-import 'plex_client.dart';
 import 'scoped_player_prefs.dart';
 import 'settings_service.dart';
 import 'shader_service.dart';
@@ -745,9 +744,7 @@ class AgentScopedSettingsCommands {
           // domain with whatever that returns.
           choices[filter.filter] = const [];
         } else {
-          final values =
-              result.cachedValues[filter.filter] ??
-              (client is PlexClient ? await client.getFilterValues(filter.key) : const <MediaFilterValue>[]);
+          final values = result.cachedValues[filter.filter] ?? const <MediaFilterValue>[];
           guard.check();
           choices[filter.filter] = values.map((v) => libraryFilterValueId(v.key, filter.filter)).toList();
         }
@@ -1196,7 +1193,7 @@ class _ScopedGuard {
     _profileLinks = {
       for (final row in active.connectionsByProfile[profileId] ?? const []) row.connectionId: row.userIdentifier,
     };
-    final connectionIds = {..._profileLinks.keys, if (active.active?.parentConnectionId case final String id) id};
+    final connectionIds = {..._profileLinks.keys};
     _connections = {
       for (final id in connectionIds)
         if (active.connectionsById[id] != null) id: active.connectionsById[id]!,

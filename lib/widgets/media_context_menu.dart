@@ -14,7 +14,6 @@ import '../media/media_playlist.dart';
 import '../media/media_server_client.dart';
 import '../metadata_edit/metadata_edit_adapters.dart';
 import '../metadata_edit/metadata_edit_models.dart';
-import '../services/plex_client.dart';
 import '../services/media_list_playback_launcher.dart';
 import '../services/music/music_playback_service.dart';
 import '../services/offline_watch_sync_service.dart';
@@ -26,7 +25,6 @@ import '../utils/content_utils.dart';
 import '../utils/delete_impact.dart';
 import '../utils/download_utils.dart';
 import '../utils/focus_utils.dart';
-import '../utils/global_key_utils.dart';
 import '../providers/download_provider.dart';
 import '../providers/multi_server_provider.dart';
 import '../providers/offline_mode_provider.dart';
@@ -35,7 +33,6 @@ import '../profiles/active_profile_provider.dart';
 import '../profiles/profile.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/app_logger.dart';
-import '../utils/library_refresh_notifier.dart';
 import '../utils/media_navigation_helper.dart';
 import '../utils/music_navigation.dart';
 import '../utils/platform_detector.dart';
@@ -43,8 +40,6 @@ import '../utils/downloads_enabled.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/dialogs.dart';
 import '../services/external_player_service.dart';
-import 'collection_picker_dialog.dart';
-import '../screens/plex_match_screen.dart';
 import '../screens/media_detail_screen.dart';
 import '../screens/metadata_edit_screen.dart';
 import '../screens/season/season_detail_screen.dart';
@@ -109,13 +104,6 @@ class _MenuContext {
   MediaKind? get mediaKind => mediaItem?.kind;
   bool get isCollection => mediaKind == MediaKind.collection;
   MediaBackend? get itemBackend => mediaItem?.backend ?? playlist?.backend;
-
-  /// Backend-aware gate: a few menu items remain Plex-only because the
-  /// server-side feature has no MediaBrowser equivalent (match/unmatch).
-  /// No fallback: items without a backend marker show only neutral actions —
-  /// dispatching a Plex-only action against an unknown-backend item could
-  /// crash or hit the wrong server.
-  bool get isPlex => itemBackend == MediaBackend.plex;
 }
 
 /// Whether the picked entry navigated away, in which case the menu must not
@@ -162,9 +150,7 @@ bool isAdminActionAllowedForMediaItem({
   required MediaBackend? itemBackend,
   required Profile? activeProfile,
 }) {
-  final blockedByPlexHomeRole =
-      itemBackend == MediaBackend.plex && activeProfile != null && activeProfile.isPlexHome && !activeProfile.plexAdmin;
-  return isOwnerOrAdmin && !blockedByPlexHomeRole;
+  return isOwnerOrAdmin;
 }
 
 /// Whether "Delete from server" may be offered for an item.
@@ -178,9 +164,6 @@ bool isAdminActionAllowedForMediaItem({
 /// [MediaDeletionPermissionClient]) is therefore the sole MediaBrowser condition,
 /// and anything unknown — offline, request failed, timed out, item invisible —
 /// stays hidden rather than offering a button that 401s.
-///
-/// Plex has no per-item permission on the wire, so it keeps the account-level
-/// owner/admin gate.
 bool isMediaDeletionAllowed({
   required MediaBackend? itemBackend,
   required bool? resolvedItemPermission,
@@ -188,7 +171,6 @@ bool isMediaDeletionAllowed({
 }) => switch (itemBackend) {
   null => false,
   MediaBackend.jellyfin || MediaBackend.emby => resolvedItemPermission == true,
-  MediaBackend.plex => isAdminActionAllowed,
 };
 
 /// A reusable wrapper widget that adds a context menu (long press / right click)
@@ -302,12 +284,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     MediaPlaylist(:final id) => id,
     _ => '',
   };
-
-  /// Get the correct PlexClient for this item's server. Throws on
-  /// non-Plex backends — Plex-only flows (Add to Collection, match,
-  /// unmatch, etc.) call this directly. Backend-neutral flows must use
-  /// [_getMediaClientForItem] instead.
-  PlexClient _getClientForItem() => context.getPlexClientWithFallback(serverIdOrNull(_itemServerId));
 
   /// Backend-neutral client for the active item's server. Used by flows
   /// that work for Jellyfin too (downloads, basic browse).
@@ -546,7 +522,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final isPartiallyWatched = mediaItem.isPartiallyWatched;
     final hasActiveProgress = isMovieOrEpisode && mediaItem.hasActiveProgress;
     final isVideoKind = mediaItem.isVideoContent;
-    final isUnmatched = _isUnmatched(mediaItem);
 
     // Go to Series (for episodes and seasons) — hide if already on that series' detail screen
     final ancestorMeta = context.findAncestorWidgetOfExactType<MediaDetailScreen>()?.metadata;
@@ -587,24 +562,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       // the kinds whose schema carries a 'label' field on both backends.
       if (menu.canEditMetadata && isMovieOrShow)
         _MenuAction(value: 'quick_tag', icon: Symbols.label_rounded, label: t.metadataEdit.quickTag),
-      // Match / Unmatch — Plex-only (MediaBrowser servers don't expose match agents).
-      if (menu.isPlex && menu.isAdmin && isMovieOrShow) ...[
-        _MenuAction(
-          value: 'match',
-          icon: Symbols.search_rounded,
-          label: isUnmatched ? t.matchScreen.match : t.matchScreen.fixMatch,
-        ),
-        if (!isUnmatched) _MenuAction(value: 'unmatch', icon: Symbols.link_off_rounded, label: t.matchScreen.unmatch),
-      ],
-      // Remove from Collection (only when viewing items within a collection).
-      // Plex-only — uses `removeFromCollection` API; MediaBrowser collection
-      // membership APIs aren't wired here yet.
-      if (menu.isPlex && widget.collectionId != null)
-        _MenuAction(
-          value: 'remove_from_collection',
-          icon: Symbols.delete_outline_rounded,
-          label: t.collections.removeFromCollection,
-        ),
       if ((mediaKind == MediaKind.episode || mediaKind == MediaKind.season) &&
           itemSeriesKey != null &&
           !widget.isInContinueWatching &&
@@ -714,11 +671,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
           icon: menu.watchlistRemoveOffered ? Symbols.bookmark_remove_rounded : Symbols.bookmark_add_rounded,
           label: menu.watchlistRemoveOffered ? t.explore.removeFromWatchlist : t.explore.addToWatchlist,
         ),
-      // Add to... (for episodes, movies, shows, and seasons). Plex-only —
-      // uses `buildMetadataUri` + `addToPlaylist` / `addToCollection`. The
-      // MediaBrowser item-add APIs are different and not wired here yet.
-      if (menu.isPlex && mediaItem.isVideoContent)
-        _MenuAction(value: 'add_to', icon: Symbols.add_rounded, label: t.common.addTo),
       // Delete media item (for episodes, movies, shows, and seasons). Routed
       // through `MediaServerClient.deleteMediaItem`, which every backend
       // implements (DELETE /library/metadata/{id} for Plex and
@@ -834,16 +786,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       case 'quick_tag':
         if (context.mounted) await _showQuickTagDialog(context, mediaItem);
         break;
-      case 'match':
-        outcome.didNavigate = true;
-        if (context.mounted) await _pushAndRefresh(context, mediaItem, PlexMatchScreen(metadata: mediaItem));
-        break;
-      case 'unmatch':
-        await _handleUnmatch(context, mediaItem);
-        break;
-      case 'remove_from_collection':
-        await _handleRemoveFromCollection(context, mediaItem);
-        break;
       case 'series':
         outcome.didNavigate = true;
         await _navigateToSeries(context, mediaItem);
@@ -882,9 +824,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
           position: position,
           openedFromKeyboard: openedFromKeyboard,
         );
-        break;
-      case 'add_to':
-        await _showAddToSubmenu(context);
         break;
       case 'delete_media':
         await _handleDeleteMediaItem(context, mediaItem.kind);
@@ -1073,40 +1012,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (context.mounted) {
         showSuccessSnackBar(context, successMessage);
         if (_mediaItem case final source?) _notifyRefresh(source);
-      }
-    } catch (e) {
-      if (context.mounted) {
-        showErrorSnackBar(context, t.messages.errorLoading(error: localizedErrorReason(e)));
-      }
-    }
-  }
-
-  /// Plex-only: an item is unmatched when its [MediaItem.guid] is missing or
-  /// references the Plex no-agent marker.
-  bool _isUnmatched(MediaItem item) {
-    final g = item.guid;
-    return g == null || g.isEmpty || g.contains('agents.none://');
-  }
-
-  Future<void> _handleUnmatch(BuildContext context, MediaItem item) async {
-    final confirmed = await showConfirmDialog(
-      context,
-      title: t.matchScreen.unmatch,
-      message: t.matchScreen.unmatchConfirm,
-      confirmText: t.matchScreen.unmatch,
-      isDestructive: true,
-    );
-    if (!confirmed || !context.mounted) return;
-
-    final client = _getClientForItem();
-    try {
-      final success = await client.unmatchItem(item.id);
-      if (!context.mounted) return;
-      if (success) {
-        showSuccessSnackBar(context, t.matchScreen.unmatchSuccess);
-        _notifyRefresh(item);
-      } else {
-        showErrorSnackBar(context, t.matchScreen.unmatchFailed);
       }
     } catch (e) {
       if (context.mounted) {
@@ -1347,209 +1252,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     await launcher.launchShuffledShow(metadata: mediaItem, showLoadingIndicator: true);
   }
 
-  /// Show submenu for Add to... (Playlist or Collection)
-  Future<void> _showAddToSubmenu(BuildContext context) async {
-    final selected = await showOptionPickerDialog<String>(
-      context,
-      title: t.common.addTo,
-      options: [
-        (icon: Symbols.playlist_play_rounded, label: t.playlists.playlist, value: 'playlist'),
-        (icon: Symbols.collections_rounded, label: t.collections.collection, value: 'collection'),
-      ],
-    );
-
-    if (selected == 'playlist' && context.mounted) {
-      await _showAddToPlaylistDialog(context);
-    } else if (selected == 'collection' && context.mounted) {
-      await _showAddToCollectionDialog(context);
-    }
-  }
-
-  Future<void> _showAddToPlaylistDialog(BuildContext context) async {
-    final client = _getMediaClientForItem();
-
-    try {
-      final item = _mediaItem!;
-
-      final result = await showScopedDialog<String>(
-        context: context,
-        builder: (context) => PlaylistSelectionDialog(client: client),
-      );
-
-      if (result == null || !context.mounted) return;
-
-      await _addItemToContainer<MediaPlaylist>(
-        context,
-        kind: 'playlist',
-        item: item,
-        client: client,
-        result: result,
-        createPrompt: (title: t.playlists.create, label: t.playlists.playlistName, hint: t.playlists.enterPlaylistName),
-        create: (name) => client.createPlaylist(title: name, items: [item]),
-        createdLog: (playlist) => 'Successfully created playlist: ${playlist.title}',
-        eagerSyncId: (_) => null,
-        add: () => client.addToPlaylist(playlistId: result, items: [item]),
-        messages: (
-          created: t.playlists.created,
-          createError: t.playlists.errorCreating,
-          added: t.playlists.itemAdded,
-          addError: t.playlists.errorAdding,
-        ),
-        notifyChanged: () => LibraryRefreshNotifier().notifyPlaylistsChanged(),
-      );
-    } catch (e, stackTrace) {
-      appLogger.e('Error in add to playlist flow', error: e, stackTrace: stackTrace);
-      if (context.mounted) {
-        showErrorSnackBar(context, '${t.playlists.errorLoading}: ${localizedErrorReason(e)}');
-      }
-    }
-  }
-
-  Future<void> _showAddToCollectionDialog(BuildContext context) async {
-    final client = _getMediaClientForItem();
-
-    try {
-      final item = _mediaItem!;
-      final itemKind = item.kind;
-
-      // Resolve the library/section id from the item itself, falling back to
-      // a metadata round-trip and the show's library if missing. Both
-      // backends store this on [MediaItem.libraryId].
-      String? libraryId = item.libraryId;
-      appLogger.d('Resolving libraryId for ${item.title} (initial: $libraryId)');
-
-      if (libraryId == null || libraryId.isEmpty) {
-        try {
-          final fullMetadata = await client.fetchItem(item.id);
-          libraryId = fullMetadata?.libraryId;
-          appLogger.d('  - libraryId from full metadata: $libraryId');
-        } catch (e) {
-          appLogger.w('Failed to get full metadata for libraryId: $e');
-        }
-      }
-
-      if ((libraryId == null || libraryId.isEmpty) && item.grandparentId != null) {
-        try {
-          final parentMeta = await client.fetchItem(item.grandparentId!);
-          libraryId = parentMeta?.libraryId;
-          appLogger.d('  - libraryId from grandparent: $libraryId');
-        } catch (e) {
-          appLogger.w('Failed to get parent metadata for libraryId: $e');
-        }
-      }
-
-      if (libraryId == null || libraryId.isEmpty) {
-        if (context.mounted) {
-          showErrorSnackBar(context, t.messages.unableToDetermineLibrarySection);
-        }
-        return;
-      }
-      final resolvedLibraryId = libraryId;
-      if (!context.mounted) return;
-
-      final result = await showScopedDialog<String>(
-        context: context,
-        builder: (context) => CollectionSelectionDialog(client: client, libraryId: resolvedLibraryId),
-      );
-
-      if (result == null || !context.mounted) return;
-
-      await _addItemToContainer<String>(
-        context,
-        kind: 'collection',
-        item: item,
-        client: client,
-        result: result,
-        createPrompt: (
-          title: t.common.createNew,
-          label: t.collections.collectionName,
-          hint: t.collections.enterCollectionName,
-        ),
-        create: (name) =>
-            client.createCollection(libraryId: resolvedLibraryId, title: name, items: [item], itemKind: itemKind),
-        createdLog: (id) => 'Successfully created collection with ID: $id',
-        eagerSyncId: (id) => id,
-        add: () => client.addToCollection(collectionId: result, items: [item]),
-        messages: (
-          created: t.collections.created,
-          createError: t.collections.errorAddingToCollection,
-          added: t.collections.addedToCollection,
-          addError: t.collections.errorAddingToCollection,
-        ),
-        notifyChanged: () => LibraryRefreshNotifier().notifyCollectionsChanged(),
-      );
-    } catch (e, stackTrace) {
-      appLogger.e('Error in add to collection flow', error: e, stackTrace: stackTrace);
-      if (context.mounted) {
-        showErrorSnackBar(context, '${t.collections.errorAddingToCollection}: ${localizedErrorReason(e)}');
-      }
-    }
-  }
-
-  /// Create-or-add tail shared by the "Add to playlist" and "Add to collection"
-  /// flows. [result] is the picker selection: an existing container id, or the
-  /// `_create_new` sentinel to prompt for a name and create one via [create].
-  /// [eagerSyncId] maps a freshly created container to the id to eager-sync, or
-  /// `null` to skip it.
-  Future<void> _addItemToContainer<T extends Object>(
-    BuildContext context, {
-    required String kind,
-    required MediaItem item,
-    required MediaServerClient client,
-    required String result,
-    required ({String title, String label, String hint}) createPrompt,
-    required Future<T?> Function(String name) create,
-    required String Function(T created) createdLog,
-    required String? Function(T created) eagerSyncId,
-    required Future<bool> Function() add,
-    required ({String created, String createError, String added, String addError}) messages,
-    required VoidCallback notifyChanged,
-  }) async {
-    if (result == '_create_new') {
-      final name = await showTextInputDialog(
-        context,
-        title: createPrompt.title,
-        labelText: createPrompt.label,
-        hintText: createPrompt.hint,
-      );
-
-      if (name == null || name.isEmpty || !context.mounted) return;
-
-      appLogger.d('Creating $kind "$name" seeded with item ${item.id}');
-      final created = await create(name);
-
-      if (!context.mounted) return;
-
-      if (created != null) {
-        appLogger.d(createdLog(created));
-        showSuccessSnackBar(context, messages.created);
-        notifyChanged();
-        final syncId = eagerSyncId(created);
-        if (syncId != null) {
-          _triggerEagerSyncIfRuleExists(context, client.serverId, syncId);
-        }
-      } else {
-        appLogger.e('Failed to create $kind - API returned null');
-        showErrorSnackBar(context, messages.createError);
-      }
-    } else {
-      appLogger.d('Adding item ${item.id} to $kind $result');
-      final success = await add();
-
-      if (!context.mounted) return;
-
-      if (success) {
-        appLogger.d('Successfully added item(s) to $kind $result');
-        showSuccessSnackBar(context, messages.added);
-        notifyChanged();
-        _triggerEagerSyncIfRuleExists(context, client.serverId, result);
-      } else {
-        appLogger.e('Failed to add item(s) to $kind $result - API returned false');
-        showErrorSnackBar(context, messages.addError);
-      }
-    }
-  }
-
   Future<void> _showRatingSheet(BuildContext context, MediaItem item, MediaServerClient client) async {
     if (!mounted) return;
     // Presented from the menu's own context so a screen-level
@@ -1565,46 +1267,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
         onServerFavoriteChanged: (_) => _notifyRefresh(item),
       ),
     );
-  }
-
-  Future<void> _handleRemoveFromCollection(BuildContext context, MediaItem item) async {
-    final client = _getMediaClientForItem();
-
-    if (widget.collectionId == null) {
-      appLogger.e('Cannot remove from collection: collectionId is null');
-      return;
-    }
-
-    // Show confirmation dialog
-    final confirmed = await showDeleteConfirmation(
-      context,
-      title: t.collections.removeFromCollection,
-      message: t.collections.removeFromCollectionConfirm(title: item.displayTitle),
-    );
-
-    if (!confirmed || !context.mounted) return;
-
-    try {
-      appLogger.d('Removing item ${item.id} from collection ${widget.collectionId}');
-      final success = await client.removeFromCollection(collectionId: widget.collectionId!, item: item);
-
-      if (context.mounted) {
-        if (success) {
-          showSuccessSnackBar(context, t.collections.removedFromCollection);
-          // Trigger refresh of collections tab
-          LibraryRefreshNotifier().notifyCollectionsChanged();
-          // Trigger list refresh to remove the item from the view
-          _notifyListRefresh();
-        } else {
-          showErrorSnackBar(context, t.collections.removeFromCollectionFailed);
-        }
-      }
-    } catch (e) {
-      appLogger.e('Failed to remove from collection', error: e);
-      if (context.mounted) {
-        showErrorSnackBar(context, t.collections.removeFromCollectionError(error: localizedErrorReason(e)));
-      }
-    }
   }
 
   Future<void> _handlePlay(BuildContext context, bool _, bool _) async {
@@ -1836,29 +1498,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     globalKey: _itemSyncRuleKey(context),
     displayTitle: _itemDisplayTitle(),
   );
-
-  /// Fire-and-forget: if a sync rule exists for the target list, run it now so
-  /// newly-added items download immediately instead of waiting for the next
-  /// cooldown-gated general pass. Fails silently — errors are logged only.
-  static void _triggerEagerSyncIfRuleExists(BuildContext context, ServerId serverId, String listId) {
-    try {
-      final downloadProvider = Provider.of<DownloadProvider>(context, listen: false);
-      final client = Provider.of<MultiServerProvider>(context, listen: false).getClientForServer(serverId);
-      final globalKey = client == null
-          ? buildGlobalKey(ServerId(serverId), listId)
-          : downloadProvider.syncRuleKeyForClient(client, listId, serverId: serverId);
-      if (!downloadProvider.hasSyncRule(globalKey)) return;
-      final serverManager = Provider.of<MultiServerProvider>(context, listen: false).serverManager;
-      unawaited(
-        downloadProvider.executeSyncRuleFor(globalKey, serverManager).catchError((e) {
-          appLogger.w('Eager sync-rule run failed for $globalKey: $e');
-          return null;
-        }),
-      );
-    } catch (e) {
-      appLogger.w('Failed to schedule eager sync-rule run: $e');
-    }
-  }
 
   Future<void> _handleRemoveSyncRule(BuildContext context) => removeSyncRuleAndSnack(
     context,

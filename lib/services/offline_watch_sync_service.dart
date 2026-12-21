@@ -18,7 +18,6 @@ import '../utils/global_key_utils.dart';
 import 'offline_mode_source.dart';
 import '../utils/watch_state_notifier.dart';
 import 'multi_server_manager.dart';
-import 'plex_client.dart';
 import 'settings_service.dart';
 import '../dev/server_write_guard.dart';
 import 'trackers/tracker_coordinator.dart';
@@ -63,15 +62,11 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
   VoidCallback? onWatchStatesRefreshed;
 
   /// Get watched threshold for a server. Cascades:
-  /// 1. Plex's fetched server prefs (`/:/prefs`)
-  /// 2. MediaBrowser's fixed [MediaServerClient.watchedThreshold] (0.9)
-  /// 3. Cached value in SettingsService (mirrored by PlexClient.fetchServerPrefs)
-  /// 4. Default 90%
+  /// 1. MediaBrowser's fixed [MediaServerClient.watchedThreshold] (0.9)
+  /// 2. Cached value in SettingsService
+  /// 3. Default 90%
   double getWatchedThreshold(ServerId serverId) {
     final client = _serverManager.getClient(serverId);
-    if (client is PlexClient && client.serverPrefs.isNotEmpty) {
-      return client.watchedThreshold;
-    }
     if (client != null && client.backend.usesMediaBrowserApi) {
       // MediaBrowser clients expose the fixed threshold that mirrors their
       // wire-protocol behaviour.

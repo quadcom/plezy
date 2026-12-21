@@ -695,10 +695,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     return TrackManager(
       player: forPlayer,
       isActive: () => mounted && player == forPlayer,
-      // Plex writes track changes immediately. MediaBrowser persists selected
-      // indexes through playback progress reports and only needs the account
-      // told to keep them.
-      persistTrackPreference: mediaClient is PlexClient ? _plexTrackPersister(mediaClient) : null,
+      // MediaBrowser persists selected indexes through playback progress
+      // reports and only needs the account told to keep them.
       enableTrackSelectionMemory: mediaClient is JellyfinClient
           ? _mediaBrowserTrackMemoryEnabler(mediaClient, context.read<AccountPreferencesController>())
           : null,

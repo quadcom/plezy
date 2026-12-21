@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
-import '../../connection/connection.dart';
 import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_backend.dart';
@@ -301,62 +300,15 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
 
   List<_ChipData> _chipsFor(Profile profile, ActiveProfileProvider activeProvider) {
     final chips = <_ChipData>[];
-    // Plex Home profiles implicitly own their parent Plex connection (no
-    // join-table row), so prepend it before any borrowed connections. The
-    // profile *is* the Home user there, so its own name identifies the user
-    // half of the label.
-    if (profile.isPlexHome) {
-      final parentId = profile.parentConnectionId;
-      if (parentId != null) {
-        final conn = activeProvider.connectionsById[parentId];
-        if (conn != null) chips.add(_chipFor(conn, user: profile.displayName));
-      }
-    }
     final pcs = visibleProfileConnections(
       profile,
       activeProvider.connectionsByProfile[profile.id] ?? const <ProfileConnection>[],
     );
     for (final pc in pcs) {
       final conn = activeProvider.connectionsById[pc.connectionId];
-      if (conn != null) chips.add(_chipFor(conn, user: _plexHomeUserName(activeProvider, conn, pc.userIdentifier)));
+      if (conn != null) chips.add(_ChipData(backend: conn.backend, label: conn.displayLabel));
     }
     return chips;
-  }
-
-  /// A Plex account connection labels itself with the account owner's name,
-  /// which under a profile tile reads as the profile being signed in as that
-  /// person — wrong for a Plex Home user, and wrong again for a local profile
-  /// that borrowed a Home user out of someone else's account.
-  ///
-  /// Both halves of that relation go through a single translated string so a
-  /// locale can order them itself; several put the account first (`ja`, `ko`,
-  /// `tr`, `zh`). [user] is null only when the Home cache cannot resolve the
-  /// connection's uuid yet, which falls back to naming the account alone.
-  _ChipData _chipFor(Connection conn, {required String? user}) {
-    return _ChipData(
-      backend: conn.backend,
-      label: switch (conn) {
-        PlexAccountConnection(:final accountLabel) when user != null => t.profiles.plexAccountUserChip(
-          user: user,
-          account: accountLabel,
-        ),
-        PlexAccountConnection(:final accountLabel) => t.profiles.plexAccountChip(account: accountLabel),
-        _ => conn.displayLabel,
-      },
-    );
-  }
-
-  /// Home user behind a borrowed Plex connection, or null when the live cache
-  /// has no match for [userIdentifier] (not loaded yet, or the row predates
-  /// the account's current Home membership).
-  String? _plexHomeUserName(ActiveProfileProvider activeProvider, Connection conn, String userIdentifier) {
-    if (conn is! PlexAccountConnection || userIdentifier.isEmpty) return null;
-    final users = activeProvider.plexHomeByConnectionId[conn.id];
-    if (users == null) return null;
-    for (final user in users) {
-      if (user.uuid == userIdentifier) return user.displayName;
-    }
-    return null;
   }
 
   Future<void> _addLocalProfile() async {

@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:cryptography/cryptography.dart';
 
-import '../../models/plex/plex_home.dart';
 import '../../utils/app_logger.dart';
 
 /// Cryptographic authentication service for companion remote.
@@ -66,15 +65,6 @@ class RemoteAuthService {
 
     appLogger.d('RemoteAuth: Derived home secret');
     return _cachedSecret!;
-  }
-
-  /// Derive the long-term home secret from a PlexHome object.
-  Future<List<int>> deriveHomeSecretFromHome(PlexHome home) async {
-    final admin = home.adminUser;
-    if (admin == null) {
-      throw StateError('PlexHome has no admin user');
-    }
-    return deriveHomeSecret(home.id, admin.uuid);
   }
 
   /// Derive a companion remote secret from a MediaBrowser server/user identity

@@ -502,9 +502,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
         hasRenderedPlayback: () => _firstFrame.rendered,
         subtitleOffIsDeliberate: () => _playbackSession?.subtitleSelection.declinedPreference == null,
         recordWatchState: !widget.isOldSchool,
-        onPausedKeepalive: mediaClient is PlexClient && effectivePlayMethod == 'Transcode'
-            ? () => mediaClient.pingTranscodeSession(_playbackTranscodeSessionId)
-            : null,
         onScrobbled: widget.isOldSchool
             ? null
             : () async {

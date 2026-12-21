@@ -1,7 +1,6 @@
 import 'dart:async';
 import '../media/home_layout.dart';
 import '../media/ids.dart';
-import '../media/media_backend.dart';
 
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
@@ -660,10 +659,9 @@ class DataAggregationService {
     final libs = libraries ?? await client.fetchLibraries();
     final visible = libs.where((l) {
       if (!kinds.contains(l.kind)) return false;
-      // A caller with its own list decides for Jellyfin and Emby: a library
-      // hidden on its server (folded in PlezyFin) can still have a home row
-      // (Adrian, 2026-10-10). Plex's own hidden flag still counts.
-      if (l.hidden && (hiddenLibraryKeys == null || l.backend == MediaBackend.plex)) return false;
+      // A caller with its own list decides: a library hidden on its server
+      // (folded in PlezyFin) can still have a home row (Adrian, 2026-10-10).
+      if (l.hidden && hiddenLibraryKeys == null) return false;
       if (hiddenLibraryKeys != null && hiddenLibraryKeys.contains(l.globalKey)) return false;
       return true;
     }).toList();

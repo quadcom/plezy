@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'home_layout.dart';
-import 'media_backend.dart';
 import 'media_library.dart';
 
 /// Where a library sits in the user's layout (Adrian, 2026-10-09; plan
@@ -37,13 +36,12 @@ String mediaBrowserIdKey(String id) => id.replaceAll('-', '').toLowerCase();
 /// The server half of [library]'s layout key.
 String libraryLayoutServerId(MediaLibrary library) {
   final serverId = library.serverId ?? '';
-  return library.backend == MediaBackend.plex ? serverId : mediaBrowserIdKey(serverId);
+  return mediaBrowserIdKey(serverId);
 }
 
-/// [library]'s key in the layout record: `<serverId>/<libraryId>`. Plex keeps
-/// its machine identifier and section key as they are.
+/// [library]'s key in the layout record: `<serverId>/<libraryId>`.
 String libraryLayoutKey(MediaLibrary library) {
-  final libraryId = library.backend == MediaBackend.plex ? library.id : mediaBrowserIdKey(library.id);
+  final libraryId = mediaBrowserIdKey(library.id);
   return '${libraryLayoutServerId(library)}/$libraryId';
 }
 

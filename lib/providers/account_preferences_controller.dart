@@ -18,8 +18,6 @@ import '../services/account_preferences_repository.dart';
 import '../services/jellyfin_client.dart';
 import '../services/media_browser_account_preferences_source.dart';
 import '../services/multi_server_manager.dart';
-import '../services/plex_account_preferences_source.dart';
-import '../services/plex_auth_service.dart';
 import '../utils/app_logger.dart';
 
 /// Owns the Account preferences feature's app-lifetime state: which accounts
@@ -39,9 +37,7 @@ import '../utils/app_logger.dart';
 /// parental restrictions, etc. — so an unminted token yields no preferences
 /// until the binder writes it.
 class AccountPreferencesController extends ChangeNotifier with DisposableChangeNotifierMixin {
-  /// [_plexServiceFactory] is a test seam for the plex.tv transport;
-  /// production uses [PlexAuthService.create].
-  AccountPreferencesController({this._plexServiceFactory}) {
+  AccountPreferencesController() {
     repository = AccountPreferencesRepository(sourceFor: _sourceFor);
     // A write in the Account preferences screen must reach playback without
     // an app restart: the repository is the one cache, so a change to the
@@ -52,7 +48,6 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
   }
 
   late final AccountPreferencesRepository repository;
-  final Future<PlexAuthService> Function()? _plexServiceFactory;
   late final StreamSubscription<AccountRef> _repositoryChanges;
 
   ConnectionRegistry? _connections;
@@ -225,9 +220,7 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
     final id = active.activeId;
     if (id == _lastSeenActiveProfileId) {
       final profile = active.active;
-      if (_watchedProfile?.kind != profile?.kind ||
-          _watchedProfile?.parentConnectionId != profile?.parentConnectionId ||
-          _watchedProfile?.plexHomeUserUuid != profile?.plexHomeUserUuid) {
+      if (_watchedProfile?.kind != profile?.kind) {
         _resetScope();
       }
       _watchedProfile = profile;
@@ -323,7 +316,6 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
   }
 
   static bool _sameCredentials(AccountPreferenceAccount a, AccountPreferenceAccount b) {
-    if (a.plexToken != b.plexToken) return false;
     final left = a.connection;
     final right = b.connection;
     if (left is JellyfinConnection && right is JellyfinConnection) {
@@ -417,10 +409,6 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
           return null;
         }
         return MediaBrowserAccountPreferencesSource(client);
-      case MediaBackend.plex:
-        final token = selected.plexToken;
-        if (token == null || token.isEmpty) return null;
-        return PlexAccountPreferencesSource(authToken: token, serviceFactory: _plexServiceFactory);
     }
   }
 

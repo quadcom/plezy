@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import '../media/home_layout.dart';
 import '../media/ids.dart';
 import '../media/library_layout.dart';
-import '../media/media_backend.dart';
 import '../media/media_library.dart';
 import '../media/media_server_client.dart';
 import '../mixins/disposable_change_notifier_mixin.dart';
@@ -531,11 +530,10 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
     safeNotifyListeners();
   }
 
-  /// The server-hidden keys among [libraries]. Plex's own `hidden` flag is not
-  /// a user choice made in a Plex client, so it does not count.
+  /// The server-hidden keys among [libraries].
   static Set<String> serverHiddenKeysOf(Iterable<MediaLibrary> libraries) => {
     for (final library in libraries)
-      if (library.hidden && library.backend != MediaBackend.plex) library.globalKey,
+      if (library.hidden) library.globalKey,
   };
 
   /// Follow the loaded [libraries], and check the PlezyFin account for them.
@@ -673,7 +671,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
   Future<JellyfinClient?> _findAccount(MediaServerClient? Function(ServerId) clientFor) async {
     final serverIds = {
       for (final library in _libraries)
-        if (library.backend != MediaBackend.plex && library.serverId != null) library.serverId!,
+        if (library.serverId != null) library.serverId!,
     };
     for (final serverId in serverIds) {
       final client = clientFor(ServerId(serverId));
@@ -707,7 +705,7 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
       final key = libraryLayoutKey(library);
       final serverId = libraryLayoutServerId(library);
       byServer.putIfAbsent(serverId, () => []).add(key.substring(key.indexOf('/') + 1));
-      if (library.backend != MediaBackend.plex) jellyfinServers[serverId] = library.serverId!;
+      jellyfinServers[serverId] = library.serverId!;
     }
     // Collections and playlists views are not browsable libraries in Plezy,
     // but the layout keeps every view so no client takes one for a new
@@ -797,25 +795,18 @@ class HiddenLibrariesProvider extends ChangeNotifier with DisposableChangeNotifi
       return;
     }
     final key = library.globalKey;
-    if (library.backend != MediaBackend.plex) {
-      final client = _clientFor?.call(ServerId(library.serverId ?? ''));
-      if (client is! JellyfinClient) {
-        throw StateError('No Jellyfin or Emby client for $key');
-      }
-      final hidden = state != LibraryState.shown;
-      if (_serverHidden.contains(key) != hidden) {
-        await client.setLibraryHiddenOnServer(library.id, hidden: hidden);
-        checkCurrent?.call();
-        _serverHidden = hidden ? {..._serverHidden, key} : ({..._serverHidden}..remove(key));
-        _onServerHiddenChanged?.call(key, hidden);
-      }
-      await _saveDevice(folded: {..._folded}..remove(key), off: _withOff(key, state == LibraryState.off));
-    } else {
-      await _saveDevice(
-        folded: state == LibraryState.folded ? {..._folded, key} : ({..._folded}..remove(key)),
-        off: _withOff(key, state == LibraryState.off),
-      );
+    final client = _clientFor?.call(ServerId(library.serverId ?? ''));
+    if (client is! JellyfinClient) {
+      throw StateError('No Jellyfin or Emby client for $key');
     }
+    final hidden = state != LibraryState.shown;
+    if (_serverHidden.contains(key) != hidden) {
+      await client.setLibraryHiddenOnServer(library.id, hidden: hidden);
+      checkCurrent?.call();
+      _serverHidden = hidden ? {..._serverHidden, key} : ({..._serverHidden}..remove(key));
+      _onServerHiddenChanged?.call(key, hidden);
+    }
+    await _saveDevice(folded: {..._folded}..remove(key), off: _withOff(key, state == LibraryState.off));
     checkCurrent?.call();
     safeNotifyListeners();
   }
