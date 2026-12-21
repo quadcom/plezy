@@ -1055,7 +1055,8 @@ void _startNonessentialInitialization(SettingsService settings) {
 
   bestEffort('Fullscreen monitor', () async {
     FullscreenStateManager().startMonitoring();
-    if (PlatformDetector.isDesktopOS() && settings.read(SettingsService.startInFullscreen)) {
+    if (PlatformDetector.isDesktopOS() &&
+        (settings.read(SettingsService.startInFullscreen) || FullscreenStateManager.pinnedFullscreen)) {
       await FullscreenStateManager().enterFullscreen();
     }
   });

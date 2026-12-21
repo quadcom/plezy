@@ -9,6 +9,8 @@ add_executable(${BINARY_NAME} WIN32
   "mpv/display_mode_manager.cpp"
   "mpv/mpv_player.cpp"
   "mpv/mpv_plugin.cpp"
+  "voice/atvv_remote.cpp"
+  "voice/remote_buttons.cpp"
   "${FLUTTER_MANAGED_DIR}/generated_plugin_registrant.cc"
   "Runner.rc"
   "runner.exe.manifest"
@@ -33,6 +35,8 @@ target_compile_options(simdutf PRIVATE /W0)
 
 target_link_libraries(${BINARY_NAME} PRIVATE flutter flutter_wrapper_app flutter_wrapper_plugin)
 target_link_libraries(${BINARY_NAME} PRIVATE "dwmapi.lib" "comctl32.lib" "dxgi.lib")
+# C++/WinRT for the Google TV remote voice link (voice/atvv_remote.cpp).
+target_link_libraries(${BINARY_NAME} PRIVATE "windowsapp.lib" "hid.lib")
 target_link_libraries(${BINARY_NAME} PRIVATE "${MPV_LIB_DIR}/libmpv.dll.a")
 target_link_libraries(${BINARY_NAME} PRIVATE simdutf)
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")

@@ -6,6 +6,12 @@
 #include "mpv/display_mode_manager.h"
 #include "mpv/mpv_plugin.h"
 
+// Wakes the platform thread to collect Google TV remote voice events.
+static constexpr UINT kAtvvEventsMessage = WM_APP + 0x0610;
+// Key repeat for a held TV-remote d-pad button.
+static constexpr UINT_PTR kRemoteRepeatTimer = 0x0611;
+static void InjectKey(WORD vk, bool down);
+
 static constexpr wchar_t kWindowPlacementKey[] = L"Software\\Plezy";
 static constexpr wchar_t kWindowPlacementValue[] = L"WindowPlacement";
 
@@ -165,6 +171,8 @@ bool FlutterWindow::OnCreate() {
       flutter_controller_->engine()->GetRegistrarForPlugin("MpvAudioPlayerPlugin"));
 
   RegisterWindowChannel();
+  RegisterAtvvChannel();
+  voice::RemoteButtons::Register(GetHandle());
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
@@ -198,6 +206,9 @@ void FlutterWindow::OnDestroy() {
   }
 
   window_channel_ = nullptr;
+  // Joins the Bluetooth worker before the channel it reports to goes away.
+  atvv_remote_ = nullptr;
+  atvv_channel_ = nullptr;
 
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -217,6 +228,35 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
   }
 
   switch (message) {
+    case kAtvvEventsMessage:
+      DeliverAtvvEvents();
+      return 0;
+    case WM_INPUT:
+      for (const auto& change : remote_buttons_.HandleRawInput(lparam)) HandleRemoteButton(change);
+      break;  // DefWindowProc must still see WM_INPUT
+    case WM_APPCOMMAND: {
+      // A TV remote's Home and Search (HID AC Home / AC Search) also arrive as
+      // browser commands; left unhandled, Windows passes them on and the shell
+      // opens the web browser over Plezy (Adrian, 2026-12-21). Plezy acts on
+      // those buttons itself (HandleRemoteButton), so claim the commands here.
+      const int command = GET_APPCOMMAND_LPARAM(lparam);
+      if (command == APPCOMMAND_BROWSER_HOME || command == APPCOMMAND_BROWSER_SEARCH ||
+          command == APPCOMMAND_BROWSER_BACKWARD) {
+        return TRUE;
+      }
+      break;
+    }
+    case WM_TIMER:
+      if (wparam == kRemoteRepeatTimer) {
+        if (remote_repeat_vk_ != 0) {
+          InjectKey(remote_repeat_vk_, true);
+          ::SetTimer(hwnd, kRemoteRepeatTimer, 60, nullptr);
+        } else {
+          ::KillTimer(hwnd, kRemoteRepeatTimer);
+        }
+        return 0;
+      }
+      break;
     case WM_DISPLAYCHANGE:
       // One bounded, serialized retry for a display that may have reconnected.
       mpv::DisplayModeManager::RecoverIfNeeded();
@@ -276,6 +316,136 @@ void FlutterWindow::RegisterWindowChannel() {
       result->NotImplemented();
     }
   });
+}
+
+// ---------------------------------------------------------------------------
+// Google TV remote voice (com.plezy/atvv_remote, PLAN_SHA_94)
+//
+// The remote's mic uses Google's own Bluetooth voice service, which Windows
+// ignores. voice::AtvvRemote holds the link; Dart (lib/services/voice/) runs the
+// protocol, decodes the audio and asks a Whisper server for the words.
+//   Dart -> native: "start" (look for the remote), "write" (Uint8List command)
+//   native -> Dart: "onEvent" {kind, data, text, value}
+// ---------------------------------------------------------------------------
+void FlutterWindow::RegisterAtvvChannel() {
+  auto messenger = flutter_controller_->engine()->messenger();
+  atvv_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      messenger, "com.plezy/atvv_remote", &flutter::StandardMethodCodec::GetInstance());
+
+  atvv_channel_->SetMethodCallHandler([this](
+                                          const flutter::MethodCall<flutter::EncodableValue>& call,
+                                          std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+    const std::string& name = call.method_name();
+    if (name == "start") {
+      if (!atvv_remote_) atvv_remote_ = std::make_unique<voice::AtvvRemote>(GetHandle(), kAtvvEventsMessage);
+      atvv_remote_->Start();
+      result->Success(flutter::EncodableValue(true));
+    } else if (name == "write") {
+      const auto* bytes = std::get_if<std::vector<uint8_t>>(call.arguments());
+      if (!bytes || !atvv_remote_) {
+        result->Success(flutter::EncodableValue(false));
+        return;
+      }
+      atvv_remote_->Write(*bytes);
+      result->Success(flutter::EncodableValue(true));
+    } else if (name == "setAway") {
+      const auto* away = std::get_if<bool>(call.arguments());
+      remote_away_ = away && *away;
+      result->Success(flutter::EncodableValue(remote_away_));
+    } else if (name == "isAttached") {
+      result->Success(flutter::EncodableValue(atvv_remote_ && atvv_remote_->attached()));
+    } else {
+      result->NotImplemented();
+    }
+  });
+}
+
+void FlutterWindow::DeliverAtvvEvents() {
+  if (!atvv_remote_ || !atvv_channel_) return;
+  for (auto& event : atvv_remote_->TakeEvents()) {
+    flutter::EncodableMap map{
+        {flutter::EncodableValue("kind"), flutter::EncodableValue(event.kind)},
+        {flutter::EncodableValue("data"), flutter::EncodableValue(std::move(event.data))},
+        {flutter::EncodableValue("text"), flutter::EncodableValue(event.text)},
+        {flutter::EncodableValue("value"), flutter::EncodableValue(event.value)},
+    };
+    atvv_channel_->InvokeMethod("onEvent", std::make_unique<flutter::EncodableValue>(std::move(map)));
+  }
+}
+
+// Posts a key press or release to the foreground window (Plezy: Raw Input only
+// reaches us while Plezy is in front).
+static void InjectKey(WORD vk, bool down) {
+  INPUT input{};
+  input.type = INPUT_KEYBOARD;
+  input.ki.wVk = vk;
+  input.ki.wScan = static_cast<WORD>(::MapVirtualKeyW(vk, MAPVK_VK_TO_VSC));
+  const bool extended = vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT || vk == VK_BROWSER_BACK;
+  input.ki.dwFlags = (extended ? KEYEVENTF_EXTENDEDKEY : 0) | (down ? 0 : KEYEVENTF_KEYUP);
+  ::SendInput(1, &input, sizeof(INPUT));
+}
+
+// TV remote d-pad -> arrow keys / Enter with repeat while held; the other
+// buttons go to Dart (PLAN_SHA_94b).
+void FlutterWindow::HandleRemoteButton(const voice::RemoteButtonChange& change) {
+  WORD vk = 0;
+  switch (change.usage) {
+    case voice::usage::kMenuUp:
+      vk = VK_UP;
+      break;
+    case voice::usage::kMenuDown:
+      vk = VK_DOWN;
+      break;
+    case voice::usage::kMenuLeft:
+      vk = VK_LEFT;
+      break;
+    case voice::usage::kMenuRight:
+      vk = VK_RIGHT;
+      break;
+    case voice::usage::kMenuPick:
+      vk = VK_RETURN;
+      break;
+    case voice::usage::kAcBack:
+      // A "back" key, not Escape: on a computer Plezy uses Escape to leave
+      // fullscreen, which showed the window frame (Adrian, 2026-12-21).
+      vk = VK_BROWSER_BACK;
+      break;
+    default:
+      break;
+  }
+  HWND hwnd = GetHandle();
+  if (vk != 0) {
+    if (remote_away_) return;
+    if (change.pressed) {
+      InjectKey(vk, true);
+      // Only the arrows repeat while held. A repeated Back reads as a second
+      // press, and Plezy's home screen exits on Back twice (Adrian, 2026-12-21).
+      const bool repeats = vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT;
+      if (repeats) {
+        remote_repeat_vk_ = vk;
+        ::SetTimer(hwnd, kRemoteRepeatTimer, 400, nullptr);
+      }
+    } else {
+      if (remote_repeat_vk_ == vk) {
+        remote_repeat_vk_ = 0;
+        ::KillTimer(hwnd, kRemoteRepeatTimer);
+      }
+      InjectKey(vk, false);
+    }
+    return;
+  }
+  if (change.pressed && change.usage != voice::usage::kAcBack) SendRemoteButtonToDart(change.usage);
+}
+
+void FlutterWindow::SendRemoteButtonToDart(uint16_t usage) {
+  if (!atvv_channel_) return;
+  flutter::EncodableMap map{
+      {flutter::EncodableValue("kind"), flutter::EncodableValue("button")},
+      {flutter::EncodableValue("data"), flutter::EncodableValue(std::vector<uint8_t>{})},
+      {flutter::EncodableValue("text"), flutter::EncodableValue("")},
+      {flutter::EncodableValue("value"), flutter::EncodableValue(static_cast<int64_t>(usage))},
+  };
+  atvv_channel_->InvokeMethod("onEvent", std::make_unique<flutter::EncodableValue>(std::move(map)));
 }
 
 void FlutterWindow::NotifyFullScreenChanged() {

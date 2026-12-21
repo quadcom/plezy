@@ -905,6 +905,18 @@ class SettingsService extends BaseSharedPreferencesService {
   static const startInFullscreen = BoolPref('start_in_fullscreen');
   static const exitFullscreenOnPlayerClose = BoolPref('exit_fullscreen_on_player_close');
 
+  /// Windows: the whisper.cpp-compatible speech-to-text endpoint that Google TV
+  /// remote voice search posts its clips to (PLAN_SHA_94). The default is the
+  /// server OpenWhispr runs on Adrian's desk PC.
+  static const voiceSpeechServer = StringPref('voice_speech_server', defaultValue: 'http://127.0.0.1:8178/inference');
+
+  /// Windows: URLs Plezy POSTs to when the TV remote's YouTube or Netflix button
+  /// is pressed (PLAN_SHA_94b) - Home Assistant webhooks that switch the
+  /// theater to the SHIELD for YouTube and back to the Plezy PC. Empty = the
+  /// button does nothing.
+  static const remoteYoutubeButtonUrl = StringPref('remote_youtube_button_url', defaultValue: '');
+  static const remoteNetflixButtonUrl = StringPref('remote_netflix_button_url', defaultValue: '');
+
   static const playbackBufferTier = EnumPref<PlaybackBufferTier>(
     'playback_buffer_tier',
     values: PlaybackBufferTier.values,
@@ -1525,6 +1537,9 @@ class SettingsService extends BaseSharedPreferencesService {
     customRelayUrl,
     companionRemoteLastHostAddress,
     rememberedBrightnessLevel,
+    voiceSpeechServer,
+    remoteYoutubeButtonUrl,
+    remoteNetflixButtonUrl,
   ];
 
   /// Settings that "Reset All Settings" actually resets.

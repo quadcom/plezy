@@ -10,6 +10,7 @@ export '../navigation/main_screen_scope.dart'
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:flutter/services.dart'
     show HardwareKeyboard, KeyDownEvent, KeyRepeatEvent, KeyUpEvent, LogicalKeyboardKey;
 import 'package:material_symbols_icons/symbols.dart';
@@ -57,6 +58,9 @@ import '../providers/offline_mode_provider.dart';
 import '../services/companion_remote/companion_remote_host_controller.dart';
 import '../models/companion_remote/remote_command.dart';
 import '../services/companion_remote/companion_remote_receiver.dart';
+import '../services/voice/remote_voice_service.dart';
+import '../services/voice_search_service.dart';
+import '../widgets/voice_listening_dialog.dart';
 import '../services/companion_remote/remote_pairing.dart';
 import '../widgets/companion_remote/remote_pairing_dialog.dart';
 import '../services/fullscreen_state_manager.dart';
@@ -524,6 +528,12 @@ class _MainScreenState extends State<MainScreen>
       windowManager.setPreventClose(true);
     }
 
+    // Google TV remote voice search on Windows (PLAN_SHA_94).
+    if (Platform.isWindows) {
+      unawaited(RemoteVoiceService.instance.start());
+      _remoteVoiceSub = RemoteVoiceService.instance.events.listen(_onRemoteVoice);
+    }
+
     // Synchronize _lastHasLiveTv with provider before building screens
     // so _buildScreens and _hasLiveTv getter agree from the start.
     try {
@@ -973,6 +983,8 @@ class _MainScreenState extends State<MainScreen>
   }
 
   bool _companionRemoteSetup = false;
+  StreamSubscription<RemoteVoiceEvent>? _remoteVoiceSub;
+  bool _remoteVoiceCardOpen = false;
   ValueListenable<PendingRemotePairing?>? _pairingListenable;
 
   /// A remote (Home Assistant) asked to pair: show its code, over the player
@@ -1072,14 +1084,7 @@ class _MainScreenState extends State<MainScreen>
     receiver.onTabSearch = () => _selectTab(NavigationTabId.search);
     receiver.onTabDownloads = () => _selectTab(NavigationTabId.downloads);
     receiver.onTabSettings = () => _selectTab(NavigationTabId.settings);
-    receiver.onHome = () {
-      final tabs = _getVisibleTabs(_isOffline);
-      if (tabs.isEmpty) return;
-      _selectTab(tabs.first.id);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _sideNavKey.currentState?.focusHomeItem();
-      });
-    };
+    receiver.onHome = _goHome;
     void sendPlayMediaResult(Map<String, dynamic> result) =>
         companionRemote.sendCommand(RemoteCommandType.playMediaResult, data: result);
     receiver.onPlayMediaResult = sendPlayMediaResult;
@@ -1087,18 +1092,126 @@ class _MainScreenState extends State<MainScreen>
       final reason = await _playRequestedItem(ServerId(serverId), ratingKey, source: 'Companion remote');
       sendPlayMediaResult({'serverId': serverId, 'ratingKey': ratingKey, 'ok': reason == null, 'reason': ?reason});
     };
-    receiver.onSearchAction = (query) {
-      final trimmed = query?.trim() ?? '';
-      final hasQuery = trimmed.isNotEmpty;
-      // With a query, don't focus the input (which would auto-open the TV
-      // keyboard); submitSearchQuery runs the search and focuses results.
-      _selectTab(NavigationTabId.search, focusSearchInput: !hasQuery);
-      if (hasQuery) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          _onScreen<SearchInputFocusable>(NavigationTabId.search, (screen) => screen.submitSearchQuery(trimmed));
-        });
+    receiver.onSearchAction = _openSearch;
+  }
+
+  void _goHome() {
+    final tabs = _getVisibleTabs(_isOffline);
+    if (tabs.isEmpty) return;
+    _selectTab(tabs.first.id);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _sideNavKey.currentState?.focusHomeItem();
+    });
+  }
+
+  /// Opens Search; with a query, runs it. Used by the companion remote and by
+  /// Google TV remote voice search.
+  void _openSearch(String? query) {
+    final trimmed = query?.trim() ?? '';
+    final hasQuery = trimmed.isNotEmpty;
+    // With a query, don't focus the input (which would auto-open the TV
+    // keyboard); submitSearchQuery runs the search and focuses results.
+    _selectTab(NavigationTabId.search, focusSearchInput: !hasQuery);
+    if (hasQuery) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _onScreen<SearchInputFocusable>(NavigationTabId.search, (screen) => screen.submitSearchQuery(trimmed));
+      });
+    }
+  }
+
+  /// Holding the Google TV remote's mic (Windows, PLAN_SHA_94): show Plezy's
+  /// listening card, then search for the words. Only from the main screen - a
+  /// press during playback or on a pushed page is ignored (Adrian, 2026-12-21).
+  Future<void> _onRemoteVoice(RemoteVoiceEvent event) async {
+    if (event is RemoteButtonPressed) return _onRemoteButton(event.usage);
+    if (event is! RemoteVoiceStarted || !mounted || _remoteVoiceCardOpen || _remoteAway) return;
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isCurrent || _isOffline) {
+      appLogger.d('Remote voice: ignored (player or another screen is on top, or offline)');
+      return;
+    }
+    _remoteVoiceCardOpen = true;
+    try {
+      final voice = RemoteVoiceService.instance;
+      final result = await showVoiceListeningDialog(
+        context,
+        prompt: t.search.voicePrompt,
+        listen: voice.nextResult,
+        events: voice.cardEvents(),
+        cancel: () async {},
+      );
+      if (!mounted) return;
+      final text = result.text;
+      if (result.outcome == VoiceSearchOutcome.heard && text != null) {
+        _openSearch(text);
+      } else if (result.outcome == VoiceSearchOutcome.failed) {
+        showAppSnackBar(context, t.search.voiceNoMatch);
       }
-    };
+    } finally {
+      _remoteVoiceCardOpen = false;
+    }
+  }
+
+  /// The TV remote's buttons Windows has no key for (PLAN_SHA_94b). YouTube
+  /// hands the theater to the SHIELD and Netflix brings it back (Adrian,
+  /// 2026-12-21), each through a URL - Home Assistant webhooks - set in
+  /// settings. While the SHIELD has the screen, Plezy ignores the d-pad and
+  /// voice so nothing moves unseen.
+  Future<void> _onRemoteButton(int usage) async {
+    if (!mounted) return;
+    switch (usage) {
+      case RemoteButtonPressed.youtube:
+        if (await _callRemoteButtonUrl(SettingsService.remoteYoutubeButtonUrl, 'YouTube')) {
+          _setRemoteAway(true);
+        }
+      case RemoteButtonPressed.netflix:
+        await _callRemoteButtonUrl(SettingsService.remoteNetflixButtonUrl, 'Netflix');
+        _setRemoteAway(false);
+      case RemoteButtonPressed.home:
+        if (_remoteAway) return;
+        if (ModalRoute.of(context)?.isCurrent != true) {
+          Navigator.of(context).popUntil((route) => route.isFirst || identical(route, ModalRoute.of(context)));
+        }
+        _goHome();
+      case RemoteButtonPressed.search:
+        if (_remoteAway || _isOffline || ModalRoute.of(context)?.isCurrent != true) return;
+        _openSearch(null);
+      default:
+        appLogger.d('Remote button 0x${usage.toRadixString(16)}: no action');
+    }
+  }
+
+  bool _remoteAway = false;
+
+  void _setRemoteAway(bool away) {
+    if (_remoteAway == away) return;
+    _remoteAway = away;
+    appLogger.i('Remote buttons: ${away ? 'another source has the screen; d-pad paused' : 'back on Plezy'}');
+    unawaited(RemoteVoiceService.instance.setAway(away));
+  }
+
+  /// POSTs to the URL set for a remote button; true when it answered 2xx.
+  Future<bool> _callRemoteButtonUrl(StringPref pref, String label) async {
+    final settings = await SettingsService.getInstance();
+    final raw = settings.read(pref).trim();
+    if (raw.isEmpty) {
+      appLogger.d('Remote button $label: no URL set');
+      return false;
+    }
+    final uri = Uri.tryParse(raw);
+    if (uri == null || !uri.hasScheme) {
+      appLogger.w('Remote button $label: the URL setting is not a URL');
+      return false;
+    }
+    try {
+      final response = await http.post(uri).timeout(const Duration(seconds: 5));
+      final ok = response.statusCode >= 200 && response.statusCode < 300;
+      appLogger.i('Remote button $label: ${uri.host} answered ${response.statusCode}');
+      return ok;
+    } on Exception catch (e) {
+      appLogger.w('Remote button $label: call failed', error: e);
+      return false;
+    }
   }
 
   Future<void> _autoStartCompanionRemoteServer() async {
@@ -1115,6 +1228,7 @@ class _MainScreenState extends State<MainScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_remoteVoiceSub?.cancel());
     _profileRouteObserver?.unsubscribe(this);
     if (PlatformDetector.isDesktopOS()) {
       windowManager.removeListener(this);
@@ -1581,6 +1695,15 @@ class _MainScreenState extends State<MainScreen>
         'passthrough=$_shouldPassTvosMenuToSystem picker=$_isShowingProfileSelection '
         'focus=${FocusManager.instance.primaryFocus?.debugLabel}',
       );
+      return KeyEventResult.handled;
+    }
+
+    // On a computer Back never closes Plezy: the theater PC boots straight into
+    // Plezy with no desktop to start it again from (Adrian, 2026-12-21: "it
+    // needs to NOT close plezzy from the homescreen"). The window's own close
+    // button still quits.
+    if (PlatformDetector.isDesktopOS()) {
+      _lastBackPressAt = null;
       return KeyEventResult.handled;
     }
 

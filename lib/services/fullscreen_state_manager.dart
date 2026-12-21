@@ -20,6 +20,12 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
 
   bool get isFullscreen => _isFullscreen;
 
+  /// In TV mode on a computer (the theater PC, which boots straight into Plezy
+  /// on a projector) Plezy stays fullscreen: no window frame, and nothing -
+  /// Escape, F11, leaving the player - drops back to a window (Adrian,
+  /// 2026-12-21). Turning TV mode off gives a normal window again.
+  static bool get pinnedFullscreen => PlatformDetector.isDesktopOS() && PlatformDetector.isTV();
+
   /// Whether the fullscreen currently active was entered while a scope opened
   /// by [beginScope] was on screen.
   ///
@@ -63,6 +69,7 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
   /// Toggle fullscreen state, handling maximized-to-fullscreen transition on Windows/Linux
   Future<void> toggleFullscreen() async {
     if (!PlatformDetector.isDesktopOS()) return;
+    if (pinnedFullscreen) return enterFullscreen();
 
     final isCurrentlyFullscreen = await _platformIsFullscreen();
     await _platformSetFullscreen(!isCurrentlyFullscreen);
@@ -77,7 +84,7 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
 
   /// Exit fullscreen, restoring maximized state if needed
   Future<void> exitFullscreen() async {
-    if (!PlatformDetector.isDesktopOS()) return;
+    if (!PlatformDetector.isDesktopOS() || pinnedFullscreen) return;
 
     await _platformSetFullscreen(false);
   }
@@ -87,7 +94,8 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
   /// Returns whether fullscreen consumed the request. Querying the native
   /// source avoids relying on listener state that may still be catching up.
   Future<bool> exitFullscreenIfActive() async {
-    if (!PlatformDetector.isDesktopOS()) return false;
+    // Pinned: report "nothing to exit" so Back carries on with its normal job.
+    if (!PlatformDetector.isDesktopOS() || pinnedFullscreen) return false;
 
     final isActive = await _platformIsFullscreen();
     if (!isActive) return false;
@@ -103,6 +111,7 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
   }
 
   Future<void> _platformSetFullscreen(bool value) async {
+    if (!value && pinnedFullscreen) return;
     if (Platform.isMacOS) {
       if (value) {
         await MacOSWindowService.enterFullscreen();

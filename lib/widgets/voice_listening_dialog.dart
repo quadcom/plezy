@@ -14,14 +14,24 @@ import 'corner_band.dart';
 /// Google's voice bar that covered Plezy's search page (Adrian, 2026-10-31).
 ///
 /// Resolves with what was said; Back or Cancel resolves with nothing.
-Future<VoiceSearchResult> showVoiceListeningDialog(BuildContext context, {String? prompt}) async {
+///
+/// By default it listens through [VoiceSearchService] (Android's speech
+/// service). A push source such as the Google TV remote on Windows passes its
+/// own [listen], [events] and [cancel] (PLAN_SHA_94).
+Future<VoiceSearchResult> showVoiceListeningDialog(
+  BuildContext context, {
+  String? prompt,
+  Future<VoiceSearchResult> Function()? listen,
+  Stream<VoiceSearchEvent>? events,
+  Future<void> Function()? cancel,
+}) async {
   final result = await showGeneralDialog<VoiceSearchResult>(
     context: context,
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: Colors.black.withValues(alpha: 0.55),
     transitionDuration: const Duration(milliseconds: 150),
-    pageBuilder: (_, _, _) => VoiceListeningCard(prompt: prompt),
+    pageBuilder: (_, _, _) => VoiceListeningCard(prompt: prompt, listen: listen, events: events, cancel: cancel),
     transitionBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
   );
   return result ?? const VoiceSearchResult(VoiceSearchOutcome.nothing);
@@ -29,8 +39,11 @@ Future<VoiceSearchResult> showVoiceListeningDialog(BuildContext context, {String
 
 class VoiceListeningCard extends StatefulWidget {
   final String? prompt;
+  final Future<VoiceSearchResult> Function()? listen;
+  final Stream<VoiceSearchEvent>? events;
+  final Future<void> Function()? cancel;
 
-  const VoiceListeningCard({super.key, this.prompt});
+  const VoiceListeningCard({super.key, this.prompt, this.listen, this.events, this.cancel});
 
   @override
   State<VoiceListeningCard> createState() => _VoiceListeningCardState();
@@ -46,9 +59,12 @@ class _VoiceListeningCardState extends State<VoiceListeningCard> with SingleTick
   @override
   void initState() {
     super.initState();
-    _events = VoiceSearchService.events.listen(_onEvent);
-    unawaited(VoiceSearchService.listen(prompt: widget.prompt).then(_close));
+    _events = (widget.events ?? VoiceSearchService.events).listen(_onEvent);
+    final listen = widget.listen;
+    unawaited((listen != null ? listen() : VoiceSearchService.listen(prompt: widget.prompt)).then(_close));
   }
+
+  Future<void> _cancelSource() => widget.cancel?.call() ?? VoiceSearchService.cancel();
 
   void _onEvent(VoiceSearchEvent event) {
     if (!mounted) return;
@@ -74,14 +90,14 @@ class _VoiceListeningCardState extends State<VoiceListeningCard> with SingleTick
 
   void _cancel() {
     if (_closed) return;
-    unawaited(VoiceSearchService.cancel());
+    unawaited(_cancelSource());
     _close(const VoiceSearchResult(VoiceSearchOutcome.nothing));
   }
 
   @override
   void dispose() {
     // Back or a barrier tap closes the route without [_cancel].
-    if (!_closed) unawaited(VoiceSearchService.cancel());
+    if (!_closed) unawaited(_cancelSource());
     _closed = true;
     unawaited(_events?.cancel());
     _pulse.dispose();

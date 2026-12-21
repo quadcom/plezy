@@ -8,6 +8,8 @@
 
 #include <memory>
 
+#include "voice/atvv_remote.h"
+#include "voice/remote_buttons.h"
 #include "win32_window.h"
 
 class FlutterWindow : public Win32Window {
@@ -37,6 +39,21 @@ class FlutterWindow : public Win32Window {
   void RegisterWindowChannel();
   void SetNativeFullScreen(bool fullscreen);
   void NotifyFullScreenChanged();
+
+  // Google TV (ATVV) remote voice link, "com.plezy/atvv_remote" (PLAN_SHA_94).
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> atvv_channel_;
+  std::unique_ptr<voice::AtvvRemote> atvv_remote_;
+  void RegisterAtvvChannel();
+  void DeliverAtvvEvents();
+
+  // TV remote buttons read through Raw Input (PLAN_SHA_94b).
+  voice::RemoteButtons remote_buttons_;
+  WORD remote_repeat_vk_ = 0;
+  // While another source (the SHIELD) is on screen, the d-pad must not move
+  // Plezy's focus unseen; set from Dart ("setAway").
+  bool remote_away_ = false;
+  void HandleRemoteButton(const voice::RemoteButtonChange& change);
+  void SendRemoteButtonToDart(uint16_t usage);
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_
