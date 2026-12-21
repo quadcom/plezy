@@ -755,7 +755,6 @@ class _Translations$accessibility$uz extends Translations$accessibility$en {
 	@override String get expandText => 'Matnni yoyish';
 	@override String get collapseText => 'Matnni yigʻish';
 	@override String get alphabetNavigation => 'Alifboli navigatsiya';
-	@override String get alphabetScrollHint => 'Harflar boʻyicha oʻtish uchun yuqoriga yoki pastga suring';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Qator ${row} / ${rowCount}, ustun ${column} / ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Qator ${row} / ${rowCount}';
 	@override String get autoScrollPlay => 'Avtomatik aylantirishni boshlash';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$uz extends Translations$playlists$en {
 	@override String get noPlaylists => 'Ijro roʻyxatlari topilmadi';
 	@override String get delete => 'Ijro roʻyxatini oʻchirish';
 	@override String get removeItem => 'Roʻyxatdan oʻchirish';
-	@override String get smartPlaylist => 'Aqlli ijro roʻyxati';
 	@override String itemCount({required Object count}) => '${count} element';
 	@override String get oneItem => '1 element';
 	@override String get emptyPlaylist => 'Ushbu roʻyxat boʻsh';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$uz extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '"${name}" oʻchirilsinmi?';
 	@override String get deleted => 'Ijro roʻyxati oʻchirildi';
 	@override String get itemRemoved => 'Roʻyxatdan oʻchirildi';
-	@override String get selectPlaylist => 'Roʻyxatni tanlash';
-	@override String get searchPlaylists => 'Ijro roʻyxatlaridan qidirish...';
 	@override String get errorDeleting => 'Roʻyxatni oʻchirib boʻlmadi';
 	@override String get errorReordering => 'Qayta tartiblab boʻlmadi';
 	@override String get errorRemoving => 'Roʻyxatdan oʻchirib boʻlmadi';
@@ -3452,7 +3448,6 @@ extension on TranslationsUz {
 			'accessibility.expandText' => 'Matnni yoyish',
 			'accessibility.collapseText' => 'Matnni yigʻish',
 			'accessibility.alphabetNavigation' => 'Alifboli navigatsiya',
-			'accessibility.alphabetScrollHint' => 'Harflar boʻyicha oʻtish uchun yuqoriga yoki pastga suring',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Qator ${row} / ${rowCount}, ustun ${column} / ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Qator ${row} / ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Avtomatik aylantirishni boshlash',
@@ -3880,9 +3875,9 @@ extension on TranslationsUz {
 			'libraries.sortLabels.officialRating' => 'Rasmiy reyting',
 			'libraries.sortLabels.premiereDate' => 'Premyera sanasi',
 			'libraries.sortLabels.startDate' => 'Boshlangan sanasi',
+			'libraries.sortLabels.airTime' => 'Efir vaqti',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Efir vaqti',
 			'libraries.sortLabels.studio' => 'Studiya',
 			'libraries.sortLabels.random' => 'Tasodifiy',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Soʻnggi qoʻshilgan qism sanasi',
@@ -4187,7 +4182,6 @@ extension on TranslationsUz {
 			'playlists.noPlaylists' => 'Ijro roʻyxatlari topilmadi',
 			'playlists.delete' => 'Ijro roʻyxatini oʻchirish',
 			'playlists.removeItem' => 'Roʻyxatdan oʻchirish',
-			'playlists.smartPlaylist' => 'Aqlli ijro roʻyxati',
 			'playlists.itemCount' => ({required Object count}) => '${count} element',
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Ushbu roʻyxat boʻsh',
@@ -4195,8 +4189,6 @@ extension on TranslationsUz {
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" oʻchirilsinmi?',
 			'playlists.deleted' => 'Ijro roʻyxati oʻchirildi',
 			'playlists.itemRemoved' => 'Roʻyxatdan oʻchirildi',
-			'playlists.selectPlaylist' => 'Roʻyxatni tanlash',
-			'playlists.searchPlaylists' => 'Ijro roʻyxatlaridan qidirish...',
 			'playlists.errorDeleting' => 'Roʻyxatni oʻchirib boʻlmadi',
 			'playlists.errorReordering' => 'Qayta tartiblab boʻlmadi',
 			'playlists.errorRemoving' => 'Roʻyxatdan oʻchirib boʻlmadi',
@@ -4394,12 +4386,12 @@ extension on TranslationsUz {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ni cheklangan kutish holatiga oʻtkazdi. Batareya foydalanishini "Cheklanmagan" qilib belgilang.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Yuklash bildirishnomalari oʻchirilgan, shuning uchun jarayon koʻrsatkichi va boshqaruv elementlari mavjud boʻlmasligi mumkin.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Bildirishnomalar oʻchirilgan. Android 13 va undan yangi versiyalarda uzoq davom etadigan fondagi yuklamalar uchun ular talab qilinadi.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Trafik tejash yoqilgan, bu mobil internetda fondagi yuklamalarni bloklaydi. Wi-Fi orqali yuklamalar ishlashi kerak.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy fonda boʻlganida yuklamalar bir necha marta toʻxtadi. Plezy-ning batareya yoki fondagi foydalanish sozlamalarini tekshiring.',
 			'downloads.backgroundWarning.openSettings' => 'Sozlamalarni ochish',
 			'downloads.backgroundWarning.stillNotWorking' => 'Qurilmaga oid yordam',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Qurilmangiz uchun qadamlarni koʻring yoki muammo davom etsa Sozlamalar › Jurnallarni koʻrish boʻlimidan jurnal yuboring.',
 			'downloads.backgroundWarning.dialogTitle' => 'Yuklamalar tugamasligi mumkin',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Baribir yuklash',

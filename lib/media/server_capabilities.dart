@@ -34,12 +34,6 @@ class ServerCapabilities {
   /// playback progress. Plex exposes this directly; Jellyfin does not.
   final bool continueWatchingRemoval;
 
-  /// External subtitle search/marketplace (Plex `/library/metadata/{id}/subtitles`).
-  /// Hides the "Search subtitles" affordance when false. A PlezyFin server
-  /// is asked at run time instead (`PlezyFin/Subtitles/Status`, see
-  /// `subtitleSearchOffered`), so this stays false for Jellyfin.
-  final bool externalSubtitleSearch;
-
   /// Server exposes metadata edit endpoints. Hides edit affordances when false.
   final bool richMetadataEdit;
 
@@ -80,7 +74,6 @@ class ServerCapabilities {
     this.numericUserRating = false,
     this.userFavorites = false,
     this.continueWatchingRemoval = false,
-    this.externalSubtitleSearch = false,
     this.richMetadataEdit = false,
     this.scrubThumbnails = false,
     this.folderGrouping = false,
@@ -104,7 +97,6 @@ class ServerCapabilities {
     videoTranscoding: true,
     numericUserRating: false,
     userFavorites: true,
-    externalSubtitleSearch: false,
     richMetadataEdit: true,
     scrubThumbnails: true,
     folderGrouping: true,
@@ -134,32 +126,10 @@ class ServerCapabilities {
     numericUserRating: false,
     userFavorites: true,
     continueWatchingRemoval: true,
-    externalSubtitleSearch: false,
     richMetadataEdit: true,
     scrubThumbnails: true,
     folderGrouping: true,
     instantMix: true,
     libraryChangeEvents: true,
   );
-
-  /// Every flag here is fixed per backend *kind*; [videoTranscoding] is the
-  /// only override this type offers. Widen the parameter list if another flag
-  /// ever becomes a runtime probe.
-  ServerCapabilities copyWith({bool? videoTranscoding}) {
-    return ServerCapabilities(
-      liveTv: liveTv,
-      liveTvDvr: liveTvDvr,
-      videoTranscoding: videoTranscoding ?? this.videoTranscoding,
-      numericUserRating: numericUserRating,
-      userFavorites: userFavorites,
-      continueWatchingRemoval: continueWatchingRemoval,
-      externalSubtitleSearch: externalSubtitleSearch,
-      richMetadataEdit: richMetadataEdit,
-      scrubThumbnails: scrubThumbnails,
-      folderGrouping: folderGrouping,
-      instantMix: instantMix,
-      libraryChangeEvents: libraryChangeEvents,
-      searchFacets: searchFacets,
-    );
-  }
 }

@@ -2175,9 +2175,6 @@ class Translations$accessibility$en {
 	/// en: 'Alphabet navigation'
 	String get alphabetNavigation => 'Alphabet navigation';
 
-	/// en: 'Swipe up or down to move by letter'
-	String get alphabetScrollHint => 'Swipe up or down to move by letter';
-
 	/// en: 'Row ${row} of ${rowCount}, column ${column} of ${columnCount}'
 	String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Row ${row} of ${rowCount}, column ${column} of ${columnCount}';
 
@@ -4083,9 +4080,6 @@ class Translations$playlists$en {
 	/// en: 'Remove from Playlist'
 	String get removeItem => 'Remove from Playlist';
 
-	/// en: 'Smart Playlist'
-	String get smartPlaylist => 'Smart Playlist';
-
 	/// en: '${count} items'
 	String itemCount({required Object count}) => '${count} items';
 
@@ -4106,12 +4100,6 @@ class Translations$playlists$en {
 
 	/// en: 'Removed from playlist'
 	String get itemRemoved => 'Removed from playlist';
-
-	/// en: 'Select Playlist'
-	String get selectPlaylist => 'Select Playlist';
-
-	/// en: 'Search playlists...'
-	String get searchPlaylists => 'Search playlists...';
 
 	/// en: 'Failed to delete playlist'
 	String get errorDeleting => 'Failed to delete playlist';
@@ -8558,7 +8546,6 @@ extension on Translations {
 			'accessibility.expandText' => 'Expand text',
 			'accessibility.collapseText' => 'Collapse text',
 			'accessibility.alphabetNavigation' => 'Alphabet navigation',
-			'accessibility.alphabetScrollHint' => 'Swipe up or down to move by letter',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Row ${row} of ${rowCount}, column ${column} of ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Row ${row} of ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Play auto-scroll',
@@ -8847,9 +8834,9 @@ extension on Translations {
 			'accountPreferences.noPreference' => 'No preference',
 			'accountPreferences.notSet' => 'Not set',
 			'accountPreferences.groups.audioAndSubtitles' => 'Audio & subtitles',
+			'accountPreferences.groups.libraryDisplay' => 'Library',
 			_ => null,
 		} ?? switch (path) {
-			'accountPreferences.groups.libraryDisplay' => 'Library',
 			'accountPreferences.groups.personalMedia' => 'Personal media',
 			'accountPreferences.preferredAudioLanguage' => 'Preferred audio language',
 			'accountPreferences.autoSelectAudio' => 'Choose audio by language',
@@ -9353,7 +9340,6 @@ extension on Translations {
 			'playlists.noPlaylists' => 'No playlists found',
 			'playlists.delete' => 'Delete Playlist',
 			'playlists.removeItem' => 'Remove from Playlist',
-			'playlists.smartPlaylist' => 'Smart Playlist',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'This playlist is empty',
@@ -9361,12 +9347,10 @@ extension on Translations {
 			'playlists.deleteMessage' => ({required Object name}) => 'Are you sure you want to delete "${name}"?',
 			'playlists.deleted' => 'Playlist deleted',
 			'playlists.itemRemoved' => 'Removed from playlist',
-			_ => null,
-		} ?? switch (path) {
-			'playlists.selectPlaylist' => 'Select Playlist',
-			'playlists.searchPlaylists' => 'Search playlists...',
 			'playlists.errorDeleting' => 'Failed to delete playlist',
 			'playlists.errorReordering' => 'Failed to reorder playlist item',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
 			'music.goToAlbum' => 'Go to album',
 			'music.goToArtist' => 'Go to artist',
@@ -9875,12 +9859,12 @@ extension on Translations {
 			'services.notConnected' => 'Not connected',
 			'services.connectedAs' => ({required Object username}) => 'Connected as @${username}',
 			'services.scrobble' => 'Track progress automatically',
-			_ => null,
-		} ?? switch (path) {
 			'services.scrobbleDescription' => 'Update your list when you finish an episode or movie.',
 			'services.disconnectConfirm' => ({required Object service}) => 'Disconnect ${service}?',
 			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy will stop updating ${service}. Reconnect any time.',
 			'services.connectFailed' => ({required Object service}) => 'Couldn\'t connect to ${service}. Try again.',
+			_ => null,
+		} ?? switch (path) {
 			'services.names.mal' => 'MyAnimeList',
 			'services.names.anilist' => 'AniList',
 			'services.names.simkl' => 'Simkl',

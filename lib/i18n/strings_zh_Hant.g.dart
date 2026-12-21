@@ -753,7 +753,6 @@ class _Translations$accessibility$zh_Hant extends Translations$accessibility$zh 
 	@override String get expandText => '展開文字';
 	@override String get collapseText => '收合文字';
 	@override String get alphabetNavigation => '字母導覽';
-	@override String get alphabetScrollHint => '向上或向下滑動以按字母移動';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => '第 ${row} 列，共 ${rowCount} 列；第 ${column} 欄，共 ${columnCount} 欄';
 	@override String rowPosition({required Object row, required Object rowCount}) => '第 ${row} 列，共 ${rowCount} 列';
 	@override String get autoScrollPlay => '開始自動捲動';
@@ -1520,7 +1519,6 @@ class _Translations$playlists$zh_Hant extends Translations$playlists$zh {
 	@override String get noPlaylists => '找不到播放清單';
 	@override String get delete => '刪除播放清單';
 	@override String get removeItem => '從播放清單中移除';
-	@override String get smartPlaylist => '智慧播放清單';
 	@override String itemCount({required Object count}) => '${count} 個項目';
 	@override String get oneItem => '1 個項目';
 	@override String get emptyPlaylist => '此播放清單為空';
@@ -1528,8 +1526,6 @@ class _Translations$playlists$zh_Hant extends Translations$playlists$zh {
 	@override String deleteMessage({required Object name}) => '確定要刪除「${name}」嗎？';
 	@override String get deleted => '播放清單已刪除';
 	@override String get itemRemoved => '已從播放清單移除';
-	@override String get selectPlaylist => '選擇播放清單';
-	@override String get searchPlaylists => '搜尋播放清單…';
 	@override String get errorDeleting => '刪除播放清單失敗';
 	@override String get errorReordering => '重新排序播放清單項目失敗';
 	@override String get errorRemoving => '從播放清單移除失敗';
@@ -3442,7 +3438,6 @@ extension on TranslationsZhHant {
 			'accessibility.expandText' => '展開文字',
 			'accessibility.collapseText' => '收合文字',
 			'accessibility.alphabetNavigation' => '字母導覽',
-			'accessibility.alphabetScrollHint' => '向上或向下滑動以按字母移動',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => '第 ${row} 列，共 ${rowCount} 列；第 ${column} 欄，共 ${columnCount} 欄',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => '第 ${row} 列，共 ${rowCount} 列',
 			'accessibility.autoScrollPlay' => '開始自動捲動',
@@ -3870,9 +3865,9 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.officialRating' => '官方分級',
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '開始日期',
+			'libraries.sortLabels.airTime' => '播出時間',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => '播出時間',
 			'libraries.sortLabels.studio' => '工作室',
 			'libraries.sortLabels.random' => '隨機',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新一集新增日期',
@@ -4177,7 +4172,6 @@ extension on TranslationsZhHant {
 			'playlists.noPlaylists' => '找不到播放清單',
 			'playlists.delete' => '刪除播放清單',
 			'playlists.removeItem' => '從播放清單中移除',
-			'playlists.smartPlaylist' => '智慧播放清單',
 			'playlists.itemCount' => ({required Object count}) => '${count} 個項目',
 			'playlists.oneItem' => '1 個項目',
 			'playlists.emptyPlaylist' => '此播放清單為空',
@@ -4185,8 +4179,6 @@ extension on TranslationsZhHant {
 			'playlists.deleteMessage' => ({required Object name}) => '確定要刪除「${name}」嗎？',
 			'playlists.deleted' => '播放清單已刪除',
 			'playlists.itemRemoved' => '已從播放清單移除',
-			'playlists.selectPlaylist' => '選擇播放清單',
-			'playlists.searchPlaylists' => '搜尋播放清單…',
 			'playlists.errorDeleting' => '刪除播放清單失敗',
 			'playlists.errorReordering' => '重新排序播放清單項目失敗',
 			'playlists.errorRemoving' => '從播放清單移除失敗',
@@ -4384,12 +4376,12 @@ extension on TranslationsZhHant {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android 已將 Plezy 設為受限待命狀態。請將電池用量設為「無限制」。',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => '下載通知已關閉，因此可能無法查看進度或使用控制項。',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '通知已關閉。在 Android 13 或更新版本中，長時間背景下載需要啟用通知。',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '已開啟數據節省模式，因此系統會封鎖使用行動數據的背景下載。透過 Wi-Fi 下載應仍可正常執行。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy 在背景執行時，下載屢次停止。請檢查 Plezy 的電池用量或背景使用設定。',
 			'downloads.backgroundWarning.openSettings' => '開啟設定',
 			'downloads.backgroundWarning.stillNotWorking' => '裝置專屬說明',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '查看適用於你裝置的步驟；若問題持續發生，也可從設定 › 查看日誌傳送日誌。',
 			'downloads.backgroundWarning.dialogTitle' => '下載可能無法完成',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => '仍要下載',

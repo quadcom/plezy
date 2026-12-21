@@ -191,8 +191,7 @@ void main() {
       expect(client.cachedSubtitleSearchAvailable, isFalse);
     });
 
-    test('other servers keep their capability', () {
-      expect(subtitleSearchOffered(_CapabilityClient(const ServerCapabilities(externalSubtitleSearch: true))), isTrue);
+    test('a client that is not a PlezyFin server never offers search', () {
       expect(subtitleSearchOffered(_CapabilityClient(ServerCapabilities.jellyfin)), isFalse);
       expect(subtitleSearchOffered(null), isFalse);
     });

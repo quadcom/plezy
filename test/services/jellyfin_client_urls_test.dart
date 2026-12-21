@@ -5847,22 +5847,5 @@ void main() {
       expect(base64Decode(capturedBody!), bytes);
       expect(capturedHeaders!['Content-Type'] ?? capturedHeaders!['content-type'], contains('image/jpeg'));
     });
-
-    test('smart=true returns empty without network I/O', () async {
-      var requestCount = 0;
-      final client = JellyfinClient.forTesting(
-        connection: _conn(),
-        httpClient: MockClient((_) async {
-          requestCount++;
-          return http.Response('unexpected', 500);
-        }),
-      );
-      addTearDown(client.close);
-
-      final page = await client.fetchPlaylistsPage(playlistType: 'video', smart: true);
-
-      expect(page.items, isEmpty);
-      expect(requestCount, 0);
-    });
   });
 }

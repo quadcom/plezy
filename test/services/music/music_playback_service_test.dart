@@ -36,6 +36,7 @@ import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/playback_launch_observer.dart';
+import 'package:plezy/utils/watch_state_notifier.dart';
 import 'package:provider/provider.dart';
 import '../../test_helpers/discord_rpc_fakes.dart';
 import '../../test_helpers/media_items.dart';
@@ -446,6 +447,16 @@ class RecordedReport {
   String toString() => '$state($itemId @ ${position.inSeconds}s/${duration?.inSeconds}s)';
 }
 
+/// Ids of items announced watched on [WatchStateNotifier] from now on.
+List<String> _watchedItemIds() {
+  final ids = <String>[];
+  final subscription = WatchStateNotifier().stream
+      .where((event) => event.changeType == WatchStateChangeType.watched)
+      .listen((event) => ids.add(event.itemId));
+  addTearDown(subscription.cancel);
+  return ids;
+}
+
 /// Records the progress-report surface; everything else is unimplemented
 /// (the engine and tracker never touch it in these tests).
 class FakeMediaServerClient extends Fake with PlaybackReportRecorder implements MediaServerClient {
@@ -462,7 +473,7 @@ class FakeMediaServerClient extends Fake with PlaybackReportRecorder implements 
   double get watchedThreshold => 0.9;
 
   @override
-  bool get marksWatchedOnPlaybackStopped => false;
+  bool get marksWatchedOnPlaybackStopped => true;
 
   @override
   void close() {}
@@ -1280,6 +1291,7 @@ void main() {
   });
 
   test('trackTransition advances the cursor, re-arms, and reports the previous track stopped at duration', () async {
+    final watched = _watchedItemIds();
     await h.playTracks([t1, t2, t3]);
 
     h.player.emitTransition(_urlFor(t2));
@@ -1296,8 +1308,10 @@ void main() {
     expect(stopped, hasLength(1));
     expect(stopped.single.itemId, 't1');
     expect(stopped.single.position, _trackDuration);
-    // Full playout crossed the watched threshold.
-    expect(h.client.markedWatched, ['t1']);
+    // Full playout crossed the watched threshold. The server marks it played
+    // from the stopped report, so no explicit mark is sent.
+    expect(watched, ['t1']);
+    expect(h.client.markedWatched, isEmpty);
     // New session started for the new track.
     expect(h.client.reportsFor('started').map((r) => r.itemId), ['t1', 't2']);
   });
@@ -1313,6 +1327,7 @@ void main() {
       durationMs: const Duration(minutes: 7).inMilliseconds,
       serverId: 'srv',
     );
+    final watched = _watchedItemIds();
     await h.playTracks([long, t2]);
 
     // When the advance is announced, the live player state still carries the
@@ -1330,7 +1345,8 @@ void main() {
     expect(started.last.duration, _trackDuration, reason: 'the initial report carries t2\'s own duration');
     // The finished track is the only one whose watch settles; t2 must not be
     // latched watched off the stale ~100% sample.
-    expect(h.client.markedWatched, ['long']);
+    expect(watched, ['long']);
+    expect(h.client.markedWatched, isEmpty);
   });
 
   test('a track with no metadata duration is reported stopped where the source actually got to', () async {

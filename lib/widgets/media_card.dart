@@ -123,7 +123,6 @@ String _buildMediaMetadataLine(MediaItem item, {CatalogItem? catalogItem, bool c
     if (formatted.isNotEmpty) parts.add(formatted);
   }
   if (item.year case final year?) parts.add('$year');
-  if (item.editionTitle case final editionTitle?) parts.add(editionTitle);
   if (item.durationMs case final durationMs?) parts.add(formatDurationTextual(durationMs));
   if (ratingPart() case final rating?) parts.add(rating);
 
@@ -791,7 +790,6 @@ class _MediaCardList extends StatelessWidget {
       if (current.durationMs case final durationMs?) {
         parts.add(formatDurationTextual(durationMs));
       }
-      if (current.smart) parts.add(t.playlists.smartPlaylist);
       return parts.join(' • ');
     }
     return current is MediaItem ? _buildMediaMetadataLine(current, catalogItem: catalogItem) : '';
@@ -1247,10 +1245,7 @@ class _MediaCardHelpers {
 
     if (mi.displaySubtitle != null) return mi.displaySubtitle;
     if (mi.parentTitle != null) return mi.parentTitle;
-    if (mi.year case final year?) {
-      final edition = mi.editionTitle;
-      return edition != null ? '$year · $edition' : '$year';
-    }
+    if (mi.year case final year?) return '$year';
     return null;
   }
 }

@@ -755,7 +755,6 @@ class _Translations$accessibility$tr extends Translations$accessibility$en {
 	@override String get expandText => 'Metni genişlet';
 	@override String get collapseText => 'Metni daralt';
 	@override String get alphabetNavigation => 'Alfabe gezinmesi';
-	@override String get alphabetScrollHint => 'Harfe göre gitmek için yukarı veya aşağı kaydırın';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Satır ${row} / ${rowCount}, sütun ${column} / ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Satır ${row} / ${rowCount}';
 	@override String get autoScrollPlay => 'Otomatik kaydırmayı başlat';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$tr extends Translations$playlists$en {
 	@override String get noPlaylists => 'Oynatma listesi bulunamadı';
 	@override String get delete => 'Oynatma Listesini Sil';
 	@override String get removeItem => 'Oynatma Listesinden Kaldır';
-	@override String get smartPlaylist => 'Akıllı Oynatma Listesi';
 	@override String itemCount({required Object count}) => '${count} öge';
 	@override String get oneItem => '1 öge';
 	@override String get emptyPlaylist => 'Bu oynatma listesi boş';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$tr extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '"${name}" listesini silmek istediğinizden emin misiniz?';
 	@override String get deleted => 'Oynatma listesi silindi';
 	@override String get itemRemoved => 'Oynatma listesinden kaldırıldı';
-	@override String get selectPlaylist => 'Oynatma Listesi Seç';
-	@override String get searchPlaylists => 'Oynatma listelerinde ara...';
 	@override String get errorDeleting => 'Oynatma listesi silinemedi';
 	@override String get errorReordering => 'Oynatma listesi ögesi yeniden sıralanamadı';
 	@override String get errorRemoving => 'Oynatma listesinden kaldırılamadı';
@@ -3452,7 +3448,6 @@ extension on TranslationsTr {
 			'accessibility.expandText' => 'Metni genişlet',
 			'accessibility.collapseText' => 'Metni daralt',
 			'accessibility.alphabetNavigation' => 'Alfabe gezinmesi',
-			'accessibility.alphabetScrollHint' => 'Harfe göre gitmek için yukarı veya aşağı kaydırın',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Satır ${row} / ${rowCount}, sütun ${column} / ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Satır ${row} / ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Otomatik kaydırmayı başlat',
@@ -3880,9 +3875,9 @@ extension on TranslationsTr {
 			'libraries.sortLabels.officialRating' => 'Resmi Puan',
 			'libraries.sortLabels.premiereDate' => 'Prömiyer Tarihi',
 			'libraries.sortLabels.startDate' => 'Başlangıç Tarihi',
+			'libraries.sortLabels.airTime' => 'Yayın Zamanı',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Yayın Zamanı',
 			'libraries.sortLabels.studio' => 'Stüdyo',
 			'libraries.sortLabels.random' => 'Rastgele',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Eklenen Son Bölüm Tarihi',
@@ -4187,7 +4182,6 @@ extension on TranslationsTr {
 			'playlists.noPlaylists' => 'Oynatma listesi bulunamadı',
 			'playlists.delete' => 'Oynatma Listesini Sil',
 			'playlists.removeItem' => 'Oynatma Listesinden Kaldır',
-			'playlists.smartPlaylist' => 'Akıllı Oynatma Listesi',
 			'playlists.itemCount' => ({required Object count}) => '${count} öge',
 			'playlists.oneItem' => '1 öge',
 			'playlists.emptyPlaylist' => 'Bu oynatma listesi boş',
@@ -4195,8 +4189,6 @@ extension on TranslationsTr {
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" listesini silmek istediğinizden emin misiniz?',
 			'playlists.deleted' => 'Oynatma listesi silindi',
 			'playlists.itemRemoved' => 'Oynatma listesinden kaldırıldı',
-			'playlists.selectPlaylist' => 'Oynatma Listesi Seç',
-			'playlists.searchPlaylists' => 'Oynatma listelerinde ara...',
 			'playlists.errorDeleting' => 'Oynatma listesi silinemedi',
 			'playlists.errorReordering' => 'Oynatma listesi ögesi yeniden sıralanamadı',
 			'playlists.errorRemoving' => 'Oynatma listesinden kaldırılamadı',
@@ -4394,12 +4386,12 @@ extension on TranslationsTr {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android, Plezy\'yi kısıtlı bekleme durumuna aldı. Pil kullanımını "Kısıtlanmamış" olarak ayarlayın.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'İndirme bildirimleri kapalı; bu nedenle ilerleme ve kontroller kullanılamayabilir.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Bildirimler kapalı. Android 13 ve sonraki sürümlerde uzun arka plan indirmeleri için gereklidir.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Veri Tasarrufu açık; bu, mobil veride arka plan indirmelerini engeller. Wi-Fi üzerinde indirmeler yine de çalışır.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arka plandayken indirmeler tekrar tekrar durdu. Plezy\'nin pil veya arka plan kullanım ayarlarını kontrol edin.',
 			'downloads.backgroundWarning.openSettings' => 'Ayarları aç',
 			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özel yardım',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Cihazınıza yönelik adımlara bakın veya sorun sürerse Ayarlar › Günlükleri Görüntüle bölümünden bir günlük gönderin.',
 			'downloads.backgroundWarning.dialogTitle' => 'İndirmeler tamamlanmayabilir',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Yine de indir',

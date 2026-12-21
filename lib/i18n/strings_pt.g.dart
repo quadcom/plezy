@@ -755,7 +755,6 @@ class _Translations$accessibility$pt extends Translations$accessibility$en {
 	@override String get expandText => 'Expandir texto';
 	@override String get collapseText => 'Recolher texto';
 	@override String get alphabetNavigation => 'Navegação alfabética';
-	@override String get alphabetScrollHint => 'Deslize para cima ou para baixo para avançar por letra';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Linha ${row} de ${rowCount}, coluna ${column} de ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Linha ${row} de ${rowCount}';
 	@override String get autoScrollPlay => 'Iniciar rolagem automática';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$pt extends Translations$playlists$en {
 	@override String get noPlaylists => 'Nenhuma playlist encontrada';
 	@override String get delete => 'Excluir Playlist';
 	@override String get removeItem => 'Remover da Playlist';
-	@override String get smartPlaylist => 'Playlist Inteligente';
 	@override String itemCount({required Object count}) => '${count} itens';
 	@override String get oneItem => '1 item';
 	@override String get emptyPlaylist => 'Esta playlist está vazia';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$pt extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Tem certeza de que deseja excluir "${name}"?';
 	@override String get deleted => 'Playlist excluída';
 	@override String get itemRemoved => 'Removido da playlist';
-	@override String get selectPlaylist => 'Selecionar Playlist';
-	@override String get searchPlaylists => 'Pesquisar playlists...';
 	@override String get errorDeleting => 'Falha ao excluir playlist';
 	@override String get errorReordering => 'Falha ao reordenar item da playlist';
 	@override String get errorRemoving => 'Falha ao remover da playlist';
@@ -3452,7 +3448,6 @@ extension on TranslationsPt {
 			'accessibility.expandText' => 'Expandir texto',
 			'accessibility.collapseText' => 'Recolher texto',
 			'accessibility.alphabetNavigation' => 'Navegação alfabética',
-			'accessibility.alphabetScrollHint' => 'Deslize para cima ou para baixo para avançar por letra',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Linha ${row} de ${rowCount}, coluna ${column} de ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Linha ${row} de ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Iniciar rolagem automática',
@@ -3880,9 +3875,9 @@ extension on TranslationsPt {
 			'libraries.sortLabels.officialRating' => 'Classificação oficial',
 			'libraries.sortLabels.premiereDate' => 'Data de estreia',
 			'libraries.sortLabels.startDate' => 'Data de início',
+			'libraries.sortLabels.airTime' => 'Horário de exibição',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Horário de exibição',
 			'libraries.sortLabels.studio' => 'Estúdio',
 			'libraries.sortLabels.random' => 'Aleatório',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Data de adição do último episódio',
@@ -4187,7 +4182,6 @@ extension on TranslationsPt {
 			'playlists.noPlaylists' => 'Nenhuma playlist encontrada',
 			'playlists.delete' => 'Excluir Playlist',
 			'playlists.removeItem' => 'Remover da Playlist',
-			'playlists.smartPlaylist' => 'Playlist Inteligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} itens',
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'Esta playlist está vazia',
@@ -4195,8 +4189,6 @@ extension on TranslationsPt {
 			'playlists.deleteMessage' => ({required Object name}) => 'Tem certeza de que deseja excluir "${name}"?',
 			'playlists.deleted' => 'Playlist excluída',
 			'playlists.itemRemoved' => 'Removido da playlist',
-			'playlists.selectPlaylist' => 'Selecionar Playlist',
-			'playlists.searchPlaylists' => 'Pesquisar playlists...',
 			'playlists.errorDeleting' => 'Falha ao excluir playlist',
 			'playlists.errorReordering' => 'Falha ao reordenar item da playlist',
 			'playlists.errorRemoving' => 'Falha ao remover da playlist',
@@ -4394,12 +4386,12 @@ extension on TranslationsPt {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'O Android colocou o Plezy em um modo de espera restrito. Defina o uso da bateria como "Sem restrições".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'As notificações de download estão desativadas; por isso, o progresso e os controles podem ficar indisponíveis.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'As notificações estão desativadas. No Android 13 ou mais recente, elas são necessárias para downloads longos em segundo plano.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'A Economia de dados está ativada e bloqueia downloads em segundo plano usando dados móveis. Os downloads ainda devem funcionar no Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Os downloads foram interrompidos várias vezes enquanto o Plezy estava em segundo plano. Verifique as configurações de bateria ou uso em segundo plano do Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir configurações',
 			'downloads.backgroundWarning.stillNotWorking' => 'Ajuda específica para o dispositivo',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Veja as instruções para seu dispositivo ou, se o problema persistir, envie um log em Configurações › Ver Logs.',
 			'downloads.backgroundWarning.dialogTitle' => 'Os downloads podem não ser concluídos',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Baixar mesmo assim',

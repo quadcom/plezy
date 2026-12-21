@@ -6,15 +6,10 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
   @override
   Future<LibraryPage<MediaPlaylist>> fetchPlaylistsPage({
     String playlistType = 'video',
-    bool? smart,
     int? start,
     int? size,
     AbortController? abort,
   }) async {
-    if (smart == true) {
-      return LibraryPage<MediaPlaylist>(items: const [], totalCount: 0, offset: start ?? 0);
-    }
-
     final offset = start ?? 0;
     final pageSize = size ?? _playlistsPageSize;
     final requestedType = playlistType.toLowerCase();
@@ -75,7 +70,6 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
       backend: dialect.backend,
       title: item.title ?? t.playlists.playlist,
       summary: item.summary,
-      smart: false,
       playlistType: _playlistMediaType(item),
       durationMs: item.durationMs,
       leafCount: item.leafCount,
@@ -202,7 +196,6 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
       backend: dialect.backend,
       title: json['Name'] as String? ?? t.playlists.playlist,
       summary: json['Overview'] as String?,
-      smart: false,
       playlistType: (json['MediaType'] as String?)?.toLowerCase() ?? labelType,
       leafCount: json['ChildCount'] as int?,
       addedAt: jellyfinIsoToEpochSeconds(json['DateCreated'] as String?),

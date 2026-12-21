@@ -1239,14 +1239,12 @@ void main() {
       fakeAsync((async) {
         final client = _FakeServerClient();
         final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
-        var pausedKeepalives = 0;
         final tracker = PlaybackProgressTracker(
           client: client,
           metadata: _meta(),
           player: player,
           isOffline: false,
           updateInterval: const Duration(seconds: 1),
-          onPausedKeepalive: () async => pausedKeepalives++,
         );
 
         tracker.startTracking();
@@ -1265,13 +1263,11 @@ void main() {
         async.elapse(const Duration(seconds: 1));
         async.flushMicrotasks();
         expect(client.updateProgressCalls.map((call) => call.state), ['playing', 'playing', 'paused']);
-        expect(pausedKeepalives, 1);
 
         player.playing = true;
         async.elapse(const Duration(seconds: 1));
         async.flushMicrotasks();
         expect(client.updateProgressCalls.map((call) => call.state), ['playing', 'playing', 'paused', 'playing']);
-        expect(pausedKeepalives, 1);
 
         tracker.dispose();
       });

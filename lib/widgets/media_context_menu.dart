@@ -30,7 +30,6 @@ import '../providers/multi_server_provider.dart';
 import '../providers/offline_mode_provider.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../profiles/active_profile_provider.dart';
-import '../profiles/profile.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/app_logger.dart';
 import '../utils/media_navigation_helper.dart';
@@ -145,17 +144,9 @@ List<_MenuAction> _syncDownloadMenuActions({
   ];
 }
 
-bool isAdminActionAllowedForMediaItem({
-  required bool isOwnerOrAdmin,
-  required MediaBackend? itemBackend,
-  required Profile? activeProfile,
-}) {
-  return isOwnerOrAdmin;
-}
-
 /// Whether "Delete from server" may be offered for an item.
 ///
-/// Deliberately not folded into [isAdminActionAllowedForMediaItem]: on MediaBrowser servers
+/// Deliberately not folded into the server admin check: on MediaBrowser servers
 /// the admin bit says nothing about deletion. `BaseItem.IsAuthorizedToDelete`
 /// consults `EnableContentDeletion` and the per-library grant only, and only
 /// the auto-created first user gets the former for free — so an administrator
@@ -164,14 +155,11 @@ bool isAdminActionAllowedForMediaItem({
 /// [MediaDeletionPermissionClient]) is therefore the sole MediaBrowser condition,
 /// and anything unknown — offline, request failed, timed out, item invisible —
 /// stays hidden rather than offering a button that 401s.
-bool isMediaDeletionAllowed({
-  required MediaBackend? itemBackend,
-  required bool? resolvedItemPermission,
-  required bool isAdminActionAllowed,
-}) => switch (itemBackend) {
-  null => false,
-  MediaBackend.jellyfin || MediaBackend.emby => resolvedItemPermission == true,
-};
+bool isMediaDeletionAllowed({required MediaBackend? itemBackend, required bool? resolvedItemPermission}) =>
+    switch (itemBackend) {
+      null => false,
+      MediaBackend.jellyfin || MediaBackend.emby => resolvedItemPermission == true,
+    };
 
 /// A reusable wrapper widget that adds a context menu (long press / right click)
 /// to any media item with appropriate actions based on the item type.
@@ -398,19 +386,10 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final mediaKind = mediaItem?.kind;
     final itemBackend = mediaItem?.backend ?? playlist?.backend;
 
-    // Check if user has admin privileges. Backend-neutral: Plex uses the
-    // server-owned flag (folded with the active Plex Home profile's admin
-    // bit, when applicable); MediaBrowser servers use `JellyfinConnection.isAdministrator`
+    // Check if user has admin privileges: `JellyfinConnection.isAdministrator`
     // captured at sign-in.
     final multiServerProvider = Provider.of<MultiServerProvider>(context, listen: false);
-    final activeProfile = context.read<ActiveProfileProvider>().active;
-    final isOwnerOrAdmin =
-        _itemServerId != null && multiServerProvider.serverManager.isOwnerOrAdmin(ServerId(_itemServerId!));
-    final isAdmin = isAdminActionAllowedForMediaItem(
-      isOwnerOrAdmin: isOwnerOrAdmin,
-      itemBackend: itemBackend,
-      activeProfile: activeProfile,
-    );
+    final isAdmin = _itemServerId != null && multiServerProvider.serverManager.isOwnerOrAdmin(ServerId(_itemServerId!));
 
     // Backend capabilities gate menu items so we don't expose actions the
     // active server cannot perform.
@@ -474,7 +453,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
             item: mediaItem,
             serverOnline: itemServerOnline,
           ),
-          isAdminActionAllowed: isAdmin,
         );
     return _MenuContext(
       mediaItem: mediaItem,

@@ -427,9 +427,6 @@ sealed class MediaItem with _$MediaItem {
   /// mirrors that convention from `Artists`).
   String? get trackArtistTitle => kind == MediaKind.track ? (originalTitle ?? albumArtistTitle) : null;
 
-  /// Edition label (a Plex-only field; always null now).
-  String? get editionTitle => null;
-
   /// Returns the appropriate poster path based on episode poster mode.
   String? posterThumb({EpisodePosterMode mode = EpisodePosterMode.seriesPoster, bool mixedHubContext = false}) {
     if (kind == MediaKind.episode) {

@@ -755,7 +755,6 @@ class _Translations$accessibility$az extends Translations$accessibility$en {
 	@override String get expandText => 'Mətni genişləndir';
 	@override String get collapseText => 'Mətni yığ';
 	@override String get alphabetNavigation => 'Əlifba naviqasiyası';
-	@override String get alphabetScrollHint => 'Hərflərə görə keçmək üçün yuxarı və ya aşağı sürüşdürün';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Sətir ${row} / ${rowCount}, sütun ${column} / ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Sətir ${row} / ${rowCount}';
 	@override String get autoScrollPlay => 'Avtomatik sürüşdürməni başlat';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String get noPlaylists => 'Oynatma siyahısı tapılmadı';
 	@override String get delete => 'Oynatma siyahısını sil';
 	@override String get removeItem => 'Oynatma siyahısından sil';
-	@override String get smartPlaylist => 'Ağıllı oynatma siyahısı';
 	@override String itemCount({required Object count}) => '${count} element';
 	@override String get oneItem => '1 element';
 	@override String get emptyPlaylist => 'Bu oynatma siyahısı boşdur';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '"${name}" siyahısını silmək istədiyinizdən əminsiniz?';
 	@override String get deleted => 'Oynatma siyahısı silindi';
 	@override String get itemRemoved => 'Oynatma siyahısından silindi';
-	@override String get selectPlaylist => 'Oynatma siyahısı seç';
-	@override String get searchPlaylists => 'Oynatma siyahılarında axtar...';
 	@override String get errorDeleting => 'Oynatma siyahısı silinə bilmədi';
 	@override String get errorReordering => 'Element yenidən sıralana bilmədi';
 	@override String get errorRemoving => 'Oynatma siyahısından silinə bilmədi';
@@ -3452,7 +3448,6 @@ extension on TranslationsAz {
 			'accessibility.expandText' => 'Mətni genişləndir',
 			'accessibility.collapseText' => 'Mətni yığ',
 			'accessibility.alphabetNavigation' => 'Əlifba naviqasiyası',
-			'accessibility.alphabetScrollHint' => 'Hərflərə görə keçmək üçün yuxarı və ya aşağı sürüşdürün',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Sətir ${row} / ${rowCount}, sütun ${column} / ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Sətir ${row} / ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Avtomatik sürüşdürməni başlat',
@@ -3880,9 +3875,9 @@ extension on TranslationsAz {
 			'libraries.sortLabels.officialRating' => 'Rəsmi reytinq',
 			'libraries.sortLabels.premiereDate' => 'Premyera tarixi',
 			'libraries.sortLabels.startDate' => 'Başlanğıc tarixi',
+			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
 			'libraries.sortLabels.studio' => 'Studiya',
 			'libraries.sortLabels.random' => 'Təsadüfi',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Əlavə olunan son seriya tarixi',
@@ -4187,7 +4182,6 @@ extension on TranslationsAz {
 			'playlists.noPlaylists' => 'Oynatma siyahısı tapılmadı',
 			'playlists.delete' => 'Oynatma siyahısını sil',
 			'playlists.removeItem' => 'Oynatma siyahısından sil',
-			'playlists.smartPlaylist' => 'Ağıllı oynatma siyahısı',
 			'playlists.itemCount' => ({required Object count}) => '${count} element',
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Bu oynatma siyahısı boşdur',
@@ -4195,8 +4189,6 @@ extension on TranslationsAz {
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" siyahısını silmək istədiyinizdən əminsiniz?',
 			'playlists.deleted' => 'Oynatma siyahısı silindi',
 			'playlists.itemRemoved' => 'Oynatma siyahısından silindi',
-			'playlists.selectPlaylist' => 'Oynatma siyahısı seç',
-			'playlists.searchPlaylists' => 'Oynatma siyahılarında axtar...',
 			'playlists.errorDeleting' => 'Oynatma siyahısı silinə bilmədi',
 			'playlists.errorReordering' => 'Element yenidən sıralana bilmədi',
 			'playlists.errorRemoving' => 'Oynatma siyahısından silinə bilmədi',
@@ -4394,12 +4386,12 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ni məhdud gözləmə rejiminə salıb. Batareya istifadəsini "Məhdudiyyətsiz" edin.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Yükləmə bildirişləri söndürülüb, ona görə gedişat və idarəetmələr əlçatan olmaya bilər.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Bildirişlər söndürülüb. Android 13 və daha yeni versiyalarda uzun arxa fon yükləmələri üçün onlar tələb olunur.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Data Saver aktivdir və bu, mobil internetdə arxa fon yükləmələrini bloklayır. Wi-Fi ilə yükləmələr işləməlidir.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arxa fonda olarkən yükləmələr dəfələrlə dayandı. Plezy-nin batareya və ya arxa fon istifadəsi tənzimləmələrini yoxlayın.',
 			'downloads.backgroundWarning.openSettings' => 'Tənzimləmələri aç',
 			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özəl kömək',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Cihazınız üçün addımlara baxın və ya problem davam edərsə Tənzimləmələr › Jurnallara bax bölməsindən jurnal göndərin.',
 			'downloads.backgroundWarning.dialogTitle' => 'Yükləmələr tamamlanmaya bilər',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Yenə də yüklə',

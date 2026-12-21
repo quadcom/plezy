@@ -27,7 +27,6 @@ import '../../../utils/media_image_helper.dart';
 import '../../../utils/provider_extensions.dart';
 import '../alpha_jump_bar.dart';
 import '../alpha_jump_helper.dart';
-import '../alpha_scroll_handle.dart';
 import '../library_browse_grouping.dart';
 import '../library_alpha_bar_strategy.dart';
 import '../library_alpha_scroll_metrics.dart';
@@ -206,7 +205,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   /// Live in-place repopulation while a scroll/jump is running would fight
   /// the user; the blocked-retry timer picks it up once the grid is idle.
   @override
-  bool get isLiveRefreshBlocked => _isJumpScrolling || (_innerPosition?.isScrollingNotifier.value ?? false);
+  bool get isLiveRefreshBlocked => _innerPosition?.isScrollingNotifier.value ?? false;
 
   /// Server push while this grid is visible: refetch the loaded span in
   /// place (Plex Web's `repopulateRange`) so new items materialize at their
@@ -316,16 +315,8 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   bool? _listMetricsUsesWideRatio;
   CardShape? _listMetricsShape;
   final FocusNode _alphaJumpBarFocusNode = FocusNode(debugLabel: 'alpha_jump_bar');
-  // When the user taps a letter, pin the highlight so scroll-based recalculation
-  // doesn't immediately override it (e.g. when the letter has fewer items than a full row).
-  bool _hasJumpPin = false;
-  // True while a jump-triggered animateTo is in progress — suppresses all
-  // scroll-based letter recalculation to prevent flashing.
-  bool _isJumpScrolling = false;
-  // Incremented on each jump so that overlapping animations don't clobber each other.
-  int _jumpScrollGeneration = 0;
 
-  // Scroll activity tracking (for phone scroll handle and range-load gating)
+  // Scroll activity tracking (for range-load gating)
   final ValueNotifier<bool> _isScrollActive = ValueNotifier<bool>(false);
   Timer? _scrollActivityTimer;
 
@@ -334,7 +325,6 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   Timer? _alphaUpdateTimer;
 
   int _firstCharactersRequestId = 0;
-  static const int _fetchSize = 200;
   static const int _mediaBrowserFetchSize = 72;
   Timer? _scrollIdleTimer;
   bool _rangeLoadScheduled = false;
@@ -374,8 +364,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     }
   }
 
-  bool get _isMediaBrowserLibrary => widget.library.backend.usesMediaBrowserApi;
-  int get _activeFetchSize => _isMediaBrowserLibrary ? _mediaBrowserFetchSize : _fetchSize;
+  int get _activeFetchSize => _mediaBrowserFetchSize;
 
   // Focus nodes for filter chips
   final FocusNode _groupingChipFocusNode = FocusNode(debugLabel: 'grouping_chip');
@@ -552,9 +541,6 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _scrollActivityTimer?.cancel();
     _scrollIdleTimer?.cancel();
     _isScrollActive.value = false;
-    _hasJumpPin = false;
-    _isJumpScrolling = false;
-    _jumpScrollGeneration++;
     _currentFirstVisibleIndex.value = 0;
     _measuredListRowHeight = null;
 
@@ -622,36 +608,18 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       final restoredGrouping = _normalizeGrouping(savedGrouping);
       final sortLibraryType = _sortOptionsLibraryType(restoredGrouping);
 
-      final LoadedFiltersAndSorts loaded;
-      if (library.backend.usesMediaBrowserApi) {
-        // MediaBrowser filter discovery can be much slower than the paged
-        // `/Items` browse request on large libraries. Load only the local sort
-        // list before page 1, then fill filter values in the background.
-        final sorts = await client.fetchSortOptions(library.id, libraryType: sortLibraryType);
-        loaded = LoadedFiltersAndSorts(filters: const [], sorts: sorts);
-      } else {
-        // Plex filters+sorts must resolve before items so saved-sort restoration
-        // can match a saved key against the just-loaded sort list, and so the
-        // first item fetch already includes the restored sort param.
-        final filtersFuture = client.fetchLibraryFiltersWithValues(library.id, libraryKind: library.kind);
-        final sortsFuture = client.fetchSortOptions(library.id, libraryType: sortLibraryType);
-        // Settle both before reading either so a dual failure can't leave an
-        // unhandled error; the first error propagates as-is.
-        await Future.wait([filtersFuture, sortsFuture]);
-        final filterResult = await filtersFuture;
-        loaded = LoadedFiltersAndSorts(
-          filters: filterResult.filters,
-          sorts: await sortsFuture,
-          cachedValues: filterResult.cachedValues,
-        );
-      }
+      // MediaBrowser filter discovery can be much slower than the paged
+      // `/Items` browse request on large libraries. Load only the local sort
+      // list before page 1, then fill filter values in the background.
+      final sorts = await client.fetchSortOptions(library.id, libraryType: sortLibraryType);
+      final loaded = LoadedFiltersAndSorts(filters: const [], sorts: sorts);
 
       if (!isCurrentLibraryLoad(generation, libraryGlobalKey)) return;
       setState(() {
         _filters = loaded.filters;
         _sortOptions = loaded.sorts;
-        // Plex returns no cached values (filters fetched lazily per-category);
-        // assigning the empty map is a no-op for Plex and a real payload for MediaBrowser libraries.
+        // Empty until the background filter load fills it, so a previous
+        // library's values never linger.
         _mediaBrowserFilterValues = loaded.cachedValues;
         _selectedFilters = savedFilters;
         _selectedGrouping = restoredGrouping;
@@ -679,9 +647,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       });
       _notifyFiltersActive();
 
-      if (library.backend.usesMediaBrowserApi) {
-        _loadMediaBrowserFiltersInBackground(generation, libraryGlobalKey, library);
-      }
+      _loadMediaBrowserFiltersInBackground(generation, libraryGlobalKey, library);
 
       // Folder grouping renders the tree, not the flat page or the alpha
       // bar: the tree is the sole owner of readiness, error and epoch credit
@@ -1708,16 +1674,6 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
     if (!_shouldShowAlphaJumpBar || !_scrollMetrics.isUsable) return;
 
-    // During a jump animation, skip alpha bar processing to avoid flashing.
-    if (_isJumpScrolling) return;
-
-    // If pinned from a completed jump, the next scroll event must be
-    // user-initiated (touch drag, mouse wheel, etc.) — clear the pin
-    // and resume normal tracking.
-    if (_hasJumpPin) {
-      _hasJumpPin = false;
-    }
-
     // Throttle alpha bar updates to ~50fps, with a trailing-edge timer
     // so the final scroll position always gets an update
     final now = DateTime.now();
@@ -1759,32 +1715,15 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
   double get _contentStartScrollOffset => (_usesMobileBrowseOptions ? 0.0 : _chipsBarHeight) + _effectiveTopPadding;
 
-  /// Handle a tap on the letter at [targetIndex] in the alpha bar. The
-  /// active [LibraryAlphaBarStrategy] owns the per-backend behaviour and
-  /// invokes one of the two callbacks — Plex scrolls the grid to the
-  /// cumulative item offset, while MediaBrowser backends toggle a
-  /// `NameStartsWith` filter.
+  /// Handle a tap on the letter at [targetIndex] in the alpha bar: the
+  /// [LibraryAlphaBarStrategy] toggles a `NameStartsWith` filter.
   void _jumpToIndex(int targetIndex) {
     _alphaStrategy.onLetterPressed(
       targetIndex,
       _alphaHelper,
       currentMediaBrowserPrefix: _mediaBrowserAlphaPrefix,
-      onPlexJump: _scrollGridToIndex,
       onMediaBrowserPrefixChange: _applyMediaBrowserAlphaPrefix,
     );
-  }
-
-  /// Scroll the current layout so the item at [targetIndex] becomes the first visible
-  /// row. Used by [PlexAlphaBarStrategy] via [_jumpToIndex].
-  void _scrollGridToIndex(int targetIndex) {
-    _jumpScrollGeneration++;
-    _isJumpScrolling = true;
-
-    _hasJumpPin = true;
-    final clamped = targetIndex.clamp(0, totalSize > 0 ? totalSize - 1 : 0);
-    _currentFirstVisibleIndex.value = clamped;
-
-    _scrollToItemIndex(clamped);
   }
 
   /// Apply a MediaBrowser `NameStartsWith` prefix from the alpha bar and
@@ -1801,41 +1740,6 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     });
     _scheduleTopScrollReset();
     _loadItems(preserveFocus: _alphaJumpBarFocusNode.hasFocus && nextPrefix != null);
-  }
-
-  /// Scroll the current layout so that [index] is visible just below the chrome.
-  void _scrollToItemIndex(int index) {
-    final pos = _innerPosition;
-    if (!_scrollMetrics.isUsable || pos == null) {
-      _isJumpScrolling = false;
-      return;
-    }
-
-    // Position the target row at the top of the viewport. Inline chips, when
-    // present, and grid top padding both precede items in scroll coordinates.
-    final offset = _scrollMetrics.scrollOffsetForItemIndex(index, contentStartOffset: _contentStartScrollOffset);
-
-    final gen = _jumpScrollGeneration;
-    final maxExtent = pos.maxScrollExtent;
-    if (!maxExtent.isFinite) {
-      _isJumpScrolling = false;
-      return;
-    }
-    final clampedOffset = offset.clamp(0.0, maxExtent);
-
-    // If a newer jump already superseded this one, skip the animation
-    // entirely — the next call will handle the final position.
-    if (gen != _jumpScrollGeneration) {
-      pos.jumpTo(clampedOffset);
-      return;
-    }
-
-    pos.animateTo(clampedOffset, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut).then((_) {
-      // Only clear the flag if no newer jump has started.
-      if (mounted && gen == _jumpScrollGeneration) {
-        _isJumpScrolling = false;
-      }
-    });
   }
 
   @override
@@ -1867,34 +1771,19 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
             child: SafeArea(
               top: false,
               bottom: false,
-              child: _isPhone(context)
-                  ? ListenableSelector<String>(
-                      listenable: _currentFirstVisibleIndex,
-                      selector: () => _alphaLetterFor(_currentFirstVisibleIndex.value),
-                      builder: (context, currentLetter, _) => ValueListenableBuilder<bool>(
-                        valueListenable: _isScrollActive,
-                        builder: (context, scrolling, _) => AlphaScrollHandle(
-                          firstCharacters: _firstCharacters,
-                          onJump: _jumpToIndex,
-                          currentLetter: currentLetter,
-                          descending: _isTitleSortDescending,
-                          isScrolling: scrolling,
-                        ),
-                      ),
-                    )
-                  : ListenableSelector<String>(
-                      listenable: _currentFirstVisibleIndex,
-                      selector: () => _alphaLetterFor(_currentFirstVisibleIndex.value),
-                      builder: (context, currentLetter, _) => AlphaJumpBar(
-                        firstCharacters: _firstCharacters,
-                        onJump: _jumpToIndex,
-                        currentLetter: currentLetter,
-                        descending: _isTitleSortDescending,
-                        focusNode: _alphaJumpBarFocusNode,
-                        onNavigateLeft: _navigateToGridNearScroll,
-                        onBack: _navigateToGridNearScroll,
-                      ),
-                    ),
+              child: ListenableSelector<String>(
+                listenable: _currentFirstVisibleIndex,
+                selector: () => _alphaLetterFor(_currentFirstVisibleIndex.value),
+                builder: (context, currentLetter, _) => AlphaJumpBar(
+                  firstCharacters: _firstCharacters,
+                  onJump: _jumpToIndex,
+                  currentLetter: currentLetter,
+                  descending: _isTitleSortDescending,
+                  focusNode: _alphaJumpBarFocusNode,
+                  onNavigateLeft: _navigateToGridNearScroll,
+                  onBack: _navigateToGridNearScroll,
+                ),
+              ),
             ),
           ),
       ],
@@ -2015,10 +1904,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       if (rowHeight <= 0) return _activeFetchSize;
       final visibleRows = (screenSize.height / rowHeight).ceil() + 1;
       final visibleCount = visibleRows * columnCount;
-      if (_isMediaBrowserLibrary) {
-        return (visibleCount * 2).clamp(36, _mediaBrowserFetchSize).toInt();
-      }
-      return (visibleCount * 3).clamp(100, 500).toInt();
+      return (visibleCount * 2).clamp(36, _mediaBrowserFetchSize).toInt();
     } catch (_) {
       return _activeFetchSize;
     }

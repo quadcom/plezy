@@ -755,7 +755,6 @@ class _Translations$accessibility$es extends Translations$accessibility$en {
 	@override String get expandText => 'Expandir texto';
 	@override String get collapseText => 'Contraer texto';
 	@override String get alphabetNavigation => 'Navegación alfabética';
-	@override String get alphabetScrollHint => 'Desliza hacia arriba o abajo para avanzar por letra';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Fila ${row} de ${rowCount}, columna ${column} de ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Fila ${row} de ${rowCount}';
 	@override String get autoScrollPlay => 'Iniciar desplazamiento automático';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$es extends Translations$playlists$en {
 	@override String get noPlaylists => 'No se encontraron listas de reproducción';
 	@override String get delete => 'Eliminar lista de reproducción';
 	@override String get removeItem => 'Eliminar de la lista de reproducción';
-	@override String get smartPlaylist => 'Lista de reproducción inteligente';
 	@override String itemCount({required Object count}) => '${count} elementos';
 	@override String get oneItem => '1 elemento';
 	@override String get emptyPlaylist => 'Esta lista de reproducción está vacía';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$es extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '¿Estás seguro de que quieres eliminar "${name}"?';
 	@override String get deleted => 'Lista de reproducción eliminada';
 	@override String get itemRemoved => 'Eliminado de la lista de reproducción';
-	@override String get selectPlaylist => 'Seleccionar lista de reproducción';
-	@override String get searchPlaylists => 'Buscar listas de reproducción...';
 	@override String get errorDeleting => 'Error al eliminar la lista de reproducción';
 	@override String get errorReordering => 'Error al reordenar el elemento de la lista de reproducción';
 	@override String get errorRemoving => 'Error al eliminar de la lista de reproducción';
@@ -3452,7 +3448,6 @@ extension on TranslationsEs {
 			'accessibility.expandText' => 'Expandir texto',
 			'accessibility.collapseText' => 'Contraer texto',
 			'accessibility.alphabetNavigation' => 'Navegación alfabética',
-			'accessibility.alphabetScrollHint' => 'Desliza hacia arriba o abajo para avanzar por letra',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Fila ${row} de ${rowCount}, columna ${column} de ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Fila ${row} de ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Iniciar desplazamiento automático',
@@ -3880,9 +3875,9 @@ extension on TranslationsEs {
 			'libraries.sortLabels.officialRating' => 'Clasificación oficial',
 			'libraries.sortLabels.premiereDate' => 'Fecha de estreno',
 			'libraries.sortLabels.startDate' => 'Fecha de inicio',
+			'libraries.sortLabels.airTime' => 'Hora de emisión',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Hora de emisión',
 			'libraries.sortLabels.studio' => 'Estudio',
 			'libraries.sortLabels.random' => 'Aleatorio',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Fecha en que se añadió el último episodio',
@@ -4187,7 +4182,6 @@ extension on TranslationsEs {
 			'playlists.noPlaylists' => 'No se encontraron listas de reproducción',
 			'playlists.delete' => 'Eliminar lista de reproducción',
 			'playlists.removeItem' => 'Eliminar de la lista de reproducción',
-			'playlists.smartPlaylist' => 'Lista de reproducción inteligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementos',
 			'playlists.oneItem' => '1 elemento',
 			'playlists.emptyPlaylist' => 'Esta lista de reproducción está vacía',
@@ -4195,8 +4189,6 @@ extension on TranslationsEs {
 			'playlists.deleteMessage' => ({required Object name}) => '¿Estás seguro de que quieres eliminar "${name}"?',
 			'playlists.deleted' => 'Lista de reproducción eliminada',
 			'playlists.itemRemoved' => 'Eliminado de la lista de reproducción',
-			'playlists.selectPlaylist' => 'Seleccionar lista de reproducción',
-			'playlists.searchPlaylists' => 'Buscar listas de reproducción...',
 			'playlists.errorDeleting' => 'Error al eliminar la lista de reproducción',
 			'playlists.errorReordering' => 'Error al reordenar el elemento de la lista de reproducción',
 			'playlists.errorRemoving' => 'Error al eliminar de la lista de reproducción',
@@ -4394,12 +4386,12 @@ extension on TranslationsEs {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android ha puesto a Plezy en un estado de espera restringido. Configura el uso de batería como "Sin restricciones".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Las notificaciones de descargas están desactivadas, por lo que el progreso y los controles podrían no estar disponibles.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Las notificaciones están desactivadas. En Android 13 o versiones posteriores, son necesarias para las descargas largas en segundo plano.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'El Ahorro de datos está activado y bloquea las descargas en segundo plano con datos móviles. Las descargas deberían seguir funcionando con Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Las descargas se detuvieron repetidamente mientras Plezy estaba en segundo plano. Revisa la configuración de batería o de uso en segundo plano de Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir configuración',
 			'downloads.backgroundWarning.stillNotWorking' => 'Ayuda específica para tu dispositivo',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Consulta los pasos para tu dispositivo o envía un registro desde Configuración › Ver registros si el problema continúa.',
 			'downloads.backgroundWarning.dialogTitle' => 'Es posible que las descargas no finalicen',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Descargar de todos modos',

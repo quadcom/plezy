@@ -755,7 +755,6 @@ class _Translations$accessibility$hu extends Translations$accessibility$en {
 	@override String get expandText => 'Szöveg kibontása';
 	@override String get collapseText => 'Szöveg összecsukása';
 	@override String get alphabetNavigation => 'Ábécé szerinti navigáció';
-	@override String get alphabetScrollHint => 'A betűnkénti léptetéshez pöccints felfelé vagy lefelé';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => '${row}. sor a(z) ${rowCount} sorból, ${column}. oszlop a(z) ${columnCount} oszlopból';
 	@override String rowPosition({required Object row, required Object rowCount}) => '${row}. sor a(z) ${rowCount} sorból';
 	@override String get autoScrollPlay => 'Automatikus görgetés indítása';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$hu extends Translations$playlists$en {
 	@override String get noPlaylists => 'Nem találhatók lejátszási listák';
 	@override String get delete => 'Lejátszási lista törlése';
 	@override String get removeItem => 'Eltávolítás a lejátszási listáról';
-	@override String get smartPlaylist => 'Okos lejátszási lista';
 	@override String itemCount({required Object count}) => '${count} elem';
 	@override String get oneItem => '1 elem';
 	@override String get emptyPlaylist => 'Ez a lejátszási lista üres';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$hu extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Biztosan törölni szeretnéd a következőt: "${name}"?';
 	@override String get deleted => 'Lejátszási lista törölve';
 	@override String get itemRemoved => 'Eltávolítva a lejátszási listáról';
-	@override String get selectPlaylist => 'Lejátszási lista kiválasztása';
-	@override String get searchPlaylists => 'Lejátszási listák keresése...';
 	@override String get errorDeleting => 'Nem sikerült a lejátszási lista törlése';
 	@override String get errorReordering => 'Nem sikerült átrendezni a lejátszási lista elemét';
 	@override String get errorRemoving => 'Nem sikerült az eltávolítás a lejátszási listáról';
@@ -3452,7 +3448,6 @@ extension on TranslationsHu {
 			'accessibility.expandText' => 'Szöveg kibontása',
 			'accessibility.collapseText' => 'Szöveg összecsukása',
 			'accessibility.alphabetNavigation' => 'Ábécé szerinti navigáció',
-			'accessibility.alphabetScrollHint' => 'A betűnkénti léptetéshez pöccints felfelé vagy lefelé',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => '${row}. sor a(z) ${rowCount} sorból, ${column}. oszlop a(z) ${columnCount} oszlopból',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => '${row}. sor a(z) ${rowCount} sorból',
 			'accessibility.autoScrollPlay' => 'Automatikus görgetés indítása',
@@ -3880,9 +3875,9 @@ extension on TranslationsHu {
 			'libraries.sortLabels.officialRating' => 'Hivatalos besorolás',
 			'libraries.sortLabels.premiereDate' => 'Premier dátuma',
 			'libraries.sortLabels.startDate' => 'Kezdés dátuma',
+			'libraries.sortLabels.airTime' => 'Adásidő',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Adásidő',
 			'libraries.sortLabels.studio' => 'Stúdió',
 			'libraries.sortLabels.random' => 'Véletlenszerű',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Utolsó epizód hozzáadásának dátuma',
@@ -4187,7 +4182,6 @@ extension on TranslationsHu {
 			'playlists.noPlaylists' => 'Nem találhatók lejátszási listák',
 			'playlists.delete' => 'Lejátszási lista törlése',
 			'playlists.removeItem' => 'Eltávolítás a lejátszási listáról',
-			'playlists.smartPlaylist' => 'Okos lejátszási lista',
 			'playlists.itemCount' => ({required Object count}) => '${count} elem',
 			'playlists.oneItem' => '1 elem',
 			'playlists.emptyPlaylist' => 'Ez a lejátszási lista üres',
@@ -4195,8 +4189,6 @@ extension on TranslationsHu {
 			'playlists.deleteMessage' => ({required Object name}) => 'Biztosan törölni szeretnéd a következőt: "${name}"?',
 			'playlists.deleted' => 'Lejátszási lista törölve',
 			'playlists.itemRemoved' => 'Eltávolítva a lejátszási listáról',
-			'playlists.selectPlaylist' => 'Lejátszási lista kiválasztása',
-			'playlists.searchPlaylists' => 'Lejátszási listák keresése...',
 			'playlists.errorDeleting' => 'Nem sikerült a lejátszási lista törlése',
 			'playlists.errorReordering' => 'Nem sikerült átrendezni a lejátszási lista elemét',
 			'playlists.errorRemoving' => 'Nem sikerült az eltávolítás a lejátszási listáról',
@@ -4394,12 +4386,12 @@ extension on TranslationsHu {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Az Android korlátozott készenléti állapotba helyezte a Plezyt. Állítsd az akkumulátorhasználatát „Korlátlan” értékre.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'A letöltési értesítések ki vannak kapcsolva, ezért előfordulhat, hogy a folyamatjelzés és a vezérlők nem érhetők el.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Az értesítések ki vannak kapcsolva. Android 13 vagy újabb rendszeren szükségesek a hosszú háttérbeli letöltésekhez.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Az Adatforgalom-csökkentő be van kapcsolva, ezért mobiladat-kapcsolaton nem működnek a háttérbeli letöltések. Wi-Fi-n továbbra is működniük kell.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'A letöltések többször leálltak, miközben a Plezy a háttérben futott. Ellenőrizd a Plezy akkumulátor- vagy háttérhasználati beállításait.',
 			'downloads.backgroundWarning.openSettings' => 'Beállítások megnyitása',
 			'downloads.backgroundWarning.stillNotWorking' => 'Eszközspecifikus segítség',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Nézd meg az eszközödhöz tartozó lépéseket, vagy ha a probléma továbbra is fennáll, küldj naplót a Beállítások › Naplók megtekintése menüből.',
 			'downloads.backgroundWarning.dialogTitle' => 'A letöltések nem biztos, hogy befejeződnek',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Letöltés mégis',

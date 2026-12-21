@@ -27,7 +27,6 @@ import '../widgets/focused_scroll_scaffold.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/optimized_media_image.dart';
 import '../widgets/tag_edit_dialog.dart';
-import 'settings/settings_utils.dart';
 
 class MetadataEditScreen extends StatefulWidget {
   final MediaItem metadata;
@@ -223,48 +222,6 @@ class _MetadataEditScreenState extends State<MetadataEditScreen> {
     }
   }
 
-  Future<void> _editChoice(MetadataEditField field) async {
-    final adapter = _adapter;
-    final draft = _draft;
-    if (adapter == null || draft == null || _isCommitting) return;
-    final current = draft.value<String>(field.id) ?? '';
-    final picked = await showSelectionDialog<String>(
-      context: context,
-      title: field.label,
-      options: [for (final option in field.options) DialogOption(value: option.value, title: option.label)],
-      currentValue: current,
-    );
-
-    if (picked == null || !mounted || _isCommitting || !identical(_draft, draft)) return;
-    final result = picked.value;
-    if (field.saveMode == MetadataEditSaveMode.immediate) {
-      final metadata = widget.metadata;
-      final previous = draft.values[field.id];
-      setState(() {
-        draft.setValue(field.id, result);
-        _isCommitting = true;
-      });
-      bool success = false;
-      try {
-        success = await adapter.saveImmediateField(draft, field, result);
-      } catch (e, st) {
-        appLogger.e('Failed to update metadata field', error: e, stackTrace: st);
-      }
-      if (!mounted) return;
-      final ownsCompletion = identical(_draft, draft) && _sameMedia(widget.metadata, metadata);
-      setState(() {
-        _isCommitting = false;
-        if (!success && ownsCompletion && metadataEditValueEquals(draft.values[field.id], result)) {
-          draft.setValue(field.id, previous);
-        }
-      });
-      if (!ownsCompletion) return;
-      if (!success) showErrorSnackBar(context, t.metadataEdit.metadataUpdateFailed);
-    } else {
-      setState(() => draft.setValue(field.id, result));
-    }
-  }
-
   Future<void> _openArtworkPicker(MetadataEditField field) async {
     final adapter = _adapter;
     final draft = _draft;
@@ -379,11 +336,6 @@ class _MetadataEditScreenState extends State<MetadataEditScreen> {
         value: metadataStringList(draft.values[field.id]).join(', '),
         onTap: () => _editStringList(field),
       ),
-      MetadataEditFieldType.choice => _buildFieldTile(
-        label: field.label,
-        value: _choiceDisplayValue(field, draft.value<String>(field.id)),
-        onTap: () => _editChoice(field),
-      ),
       MetadataEditFieldType.artwork => _buildArtworkTile(adapter, draft, field),
     };
   }
@@ -435,13 +387,6 @@ class _MetadataEditScreenState extends State<MetadataEditScreen> {
       dense: false,
       visualDensity: VisualDensity.standard,
     );
-  }
-
-  String _choiceDisplayValue(MetadataEditField field, String? value) {
-    for (final option in field.options) {
-      if (option.value == value) return option.label;
-    }
-    return value == null || value.isEmpty ? t.metadataEdit.notSet : value;
   }
 }
 

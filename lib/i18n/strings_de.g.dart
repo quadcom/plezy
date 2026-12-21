@@ -755,7 +755,6 @@ class _Translations$accessibility$de extends Translations$accessibility$en {
 	@override String get expandText => 'Text ausklappen';
 	@override String get collapseText => 'Text einklappen';
 	@override String get alphabetNavigation => 'Alphabetische Navigation';
-	@override String get alphabetScrollHint => 'Nach oben oder unten wischen, um einen Buchstaben weiterzugehen';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Zeile ${row} von ${rowCount}, Spalte ${column} von ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Zeile ${row} von ${rowCount}';
 	@override String get autoScrollPlay => 'Automatisches Scrollen starten';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$de extends Translations$playlists$en {
 	@override String get noPlaylists => 'Keine Wiedergabelisten gefunden';
 	@override String get delete => 'Wiedergabeliste löschen';
 	@override String get removeItem => 'Aus Wiedergabeliste entfernen';
-	@override String get smartPlaylist => 'Intelligente Wiedergabeliste';
 	@override String itemCount({required Object count}) => '${count} Elemente';
 	@override String get oneItem => '1 Element';
 	@override String get emptyPlaylist => 'Diese Wiedergabeliste ist leer';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$de extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '„${name}“ wirklich löschen?';
 	@override String get deleted => 'Wiedergabeliste gelöscht';
 	@override String get itemRemoved => 'Aus Wiedergabeliste entfernt';
-	@override String get selectPlaylist => 'Wiedergabeliste auswählen';
-	@override String get searchPlaylists => 'Wiedergabelisten durchsuchen...';
 	@override String get errorDeleting => 'Wiedergabeliste konnte nicht gelöscht werden';
 	@override String get errorReordering => 'Element der Wiedergabeliste konnte nicht neu geordnet werden';
 	@override String get errorRemoving => 'Konnte nicht aus der Wiedergabeliste entfernt werden';
@@ -3452,7 +3448,6 @@ extension on TranslationsDe {
 			'accessibility.expandText' => 'Text ausklappen',
 			'accessibility.collapseText' => 'Text einklappen',
 			'accessibility.alphabetNavigation' => 'Alphabetische Navigation',
-			'accessibility.alphabetScrollHint' => 'Nach oben oder unten wischen, um einen Buchstaben weiterzugehen',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Zeile ${row} von ${rowCount}, Spalte ${column} von ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Zeile ${row} von ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Automatisches Scrollen starten',
@@ -3880,9 +3875,9 @@ extension on TranslationsDe {
 			'libraries.sortLabels.officialRating' => 'Offizielle Bewertung',
 			'libraries.sortLabels.premiereDate' => 'Veröffentlichungsdatum',
 			'libraries.sortLabels.startDate' => 'Startdatum',
+			'libraries.sortLabels.airTime' => 'Sendezeit',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Sendezeit',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Zufällig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Hinzugefügt am (neueste Folge)',
@@ -4187,7 +4182,6 @@ extension on TranslationsDe {
 			'playlists.noPlaylists' => 'Keine Wiedergabelisten gefunden',
 			'playlists.delete' => 'Wiedergabeliste löschen',
 			'playlists.removeItem' => 'Aus Wiedergabeliste entfernen',
-			'playlists.smartPlaylist' => 'Intelligente Wiedergabeliste',
 			'playlists.itemCount' => ({required Object count}) => '${count} Elemente',
 			'playlists.oneItem' => '1 Element',
 			'playlists.emptyPlaylist' => 'Diese Wiedergabeliste ist leer',
@@ -4195,8 +4189,6 @@ extension on TranslationsDe {
 			'playlists.deleteMessage' => ({required Object name}) => '„${name}“ wirklich löschen?',
 			'playlists.deleted' => 'Wiedergabeliste gelöscht',
 			'playlists.itemRemoved' => 'Aus Wiedergabeliste entfernt',
-			'playlists.selectPlaylist' => 'Wiedergabeliste auswählen',
-			'playlists.searchPlaylists' => 'Wiedergabelisten durchsuchen...',
 			'playlists.errorDeleting' => 'Wiedergabeliste konnte nicht gelöscht werden',
 			'playlists.errorReordering' => 'Element der Wiedergabeliste konnte nicht neu geordnet werden',
 			'playlists.errorRemoving' => 'Konnte nicht aus der Wiedergabeliste entfernt werden',
@@ -4394,12 +4386,12 @@ extension on TranslationsDe {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android hat Plezy in einen eingeschränkten Standby-Modus versetzt. Stelle die Akkunutzung auf „Uneingeschränkt“.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Download-Benachrichtigungen sind deaktiviert. Fortschritt und Steuerelemente sind daher möglicherweise nicht verfügbar.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Benachrichtigungen sind deaktiviert. Ab Android 13 sind sie für lange Downloads im Hintergrund erforderlich.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Der Datensparmodus ist aktiviert und blockiert Downloads im Hintergrund über mobile Daten. Über Wi-Fi sollten Downloads weiterhin funktionieren.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads wurden wiederholt gestoppt, während Plezy im Hintergrund war. Prüfe die Einstellungen zur Akku- oder Hintergrundnutzung von Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Einstellungen öffnen',
 			'downloads.backgroundWarning.stillNotWorking' => 'Gerätespezifische Hilfe',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Sieh dir die Schritte für dein Gerät an oder sende bei anhaltendem Problem ein Protokoll über Einstellungen › Protokolle anzeigen.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads werden möglicherweise nicht abgeschlossen',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Trotzdem herunterladen',

@@ -66,7 +66,6 @@ class _HubDetailScreenState extends State<HubDetailScreen>
   bool _isSortDescending = false;
   bool _isLoading = false;
   String? _errorMessage;
-  bool _replaceContinuationItems = false;
   bool _usesPaginatedLoader = false;
 
   late final ContinuationPaginationCoordinator<MediaItem> _continuation = ContinuationPaginationCoordinator<MediaItem>(
@@ -310,12 +309,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
 
       _applySort();
       if (!usesCustomLoader && !_usesPaginatedLoader && client != null && loadedCount < totalCount) {
-        _replaceContinuationItems = !client.backend.usesMediaBrowserApi;
-        if (_replaceContinuationItems) {
-          _continuation.setContinuation(startIndex: 0, totalCount: 1);
-        } else {
-          _continuation.setContinuation(startIndex: loadedCount, totalCount: totalCount);
-        }
+        _continuation.setContinuation(startIndex: loadedCount, totalCount: totalCount);
         unawaited(_continuation.loadRemaining());
       } else if (_usesPaginatedLoader && loadedCount < totalCount) {
         _scheduleNextHubPageCheck();
@@ -337,14 +331,6 @@ class _HubDetailScreenState extends State<HubDetailScreen>
     final client = serverId == null ? null : context.tryGetMediaClientForServer(ServerId(serverId));
     if (client == null) throw StateError('No media client available for hub continuation');
 
-    if (_replaceContinuationItems) {
-      final items = _applySectionFilter(await client.fetchMoreHubItems(widget.hub.id));
-      if (items.isEmpty && _items.isNotEmpty) {
-        throw StateError('Hub continuation returned no items');
-      }
-      return ContinuationPage(items: items, totalCount: 1, consumedCount: 1);
-    }
-
     final page = await client.fetchMoreHubItemsPage(widget.hub.id, start: startIndex, size: _pageSize);
     return ContinuationPage(
       items: _applySectionFilter(page.items),
@@ -355,7 +341,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
 
   void _applyContinuationPage(ContinuationPage<MediaItem> page) {
     if (!mounted) return;
-    _replaceItems(_replaceContinuationItems ? List.of(page.items) : (List.of(_items)..addAll(page.items)));
+    _replaceItems(List.of(_items)..addAll(page.items));
   }
 
   /// Swap in the merged item list and re-derive the sorted view from it.

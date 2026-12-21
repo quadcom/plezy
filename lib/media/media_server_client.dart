@@ -473,7 +473,6 @@ abstract class MediaServerClient {
   /// servers can render incrementally.
   Future<LibraryPage<MediaPlaylist>> fetchPlaylistsPage({
     String playlistType = 'video',
-    bool? smart,
     int? start,
     int? size,
     AbortController? abort,

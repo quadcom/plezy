@@ -10,7 +10,6 @@ MediaPlaylist _playlist({
   MediaBackend backend = MediaBackend.jellyfin,
   String title = 'My Playlist',
   String playlistType = 'video',
-  bool smart = false,
   String? compositeImagePath,
   String? thumbPath,
   String? serverId = 's1',
@@ -19,7 +18,6 @@ MediaPlaylist _playlist({
   backend: backend,
   title: title,
   playlistType: playlistType,
-  smart: smart,
   compositeImagePath: compositeImagePath,
   thumbPath: thumbPath,
   serverId: serverId,
@@ -60,7 +58,6 @@ void main() {
       final minimal = MediaPlaylist(id: 'pl', backend: MediaBackend.jellyfin, title: 'Min', playlistType: 'video');
       expect(minimal.summary, isNull);
       expect(minimal.guid, isNull);
-      expect(minimal.smart, isFalse);
       expect(minimal.durationMs, isNull);
       expect(minimal.leafCount, isNull);
       expect(minimal.viewCount, isNull);

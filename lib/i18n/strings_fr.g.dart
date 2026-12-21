@@ -755,7 +755,6 @@ class _Translations$accessibility$fr extends Translations$accessibility$en {
 	@override String get expandText => 'Développer le texte';
 	@override String get collapseText => 'Replier le texte';
 	@override String get alphabetNavigation => 'Navigation alphabétique';
-	@override String get alphabetScrollHint => 'Balayez vers le haut ou le bas pour changer de lettre';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Ligne ${row} sur ${rowCount}, colonne ${column} sur ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Ligne ${row} sur ${rowCount}';
 	@override String get autoScrollPlay => 'Lancer le défilement automatique';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$fr extends Translations$playlists$en {
 	@override String get noPlaylists => 'Aucune playlist trouvée';
 	@override String get delete => 'Supprimer la playlist';
 	@override String get removeItem => 'Retirer de la playlist';
-	@override String get smartPlaylist => 'Playlist intelligente';
 	@override String itemCount({required Object count}) => '${count} éléments';
 	@override String get oneItem => '1 élément';
 	@override String get emptyPlaylist => 'Cette playlist est vide';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$fr extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Voulez-vous vraiment supprimer « ${name} » ?';
 	@override String get deleted => 'Playlist supprimée';
 	@override String get itemRemoved => 'Retiré de la playlist';
-	@override String get selectPlaylist => 'Sélectionner une playlist';
-	@override String get searchPlaylists => 'Rechercher des playlists...';
 	@override String get errorDeleting => 'Échec de la suppression de la playlist';
 	@override String get errorReordering => 'Échec de la réorganisation de l’élément de la playlist';
 	@override String get errorRemoving => 'Échec du retrait de l’élément de la playlist';
@@ -3452,7 +3448,6 @@ extension on TranslationsFr {
 			'accessibility.expandText' => 'Développer le texte',
 			'accessibility.collapseText' => 'Replier le texte',
 			'accessibility.alphabetNavigation' => 'Navigation alphabétique',
-			'accessibility.alphabetScrollHint' => 'Balayez vers le haut ou le bas pour changer de lettre',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Ligne ${row} sur ${rowCount}, colonne ${column} sur ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Ligne ${row} sur ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Lancer le défilement automatique',
@@ -3880,9 +3875,9 @@ extension on TranslationsFr {
 			'libraries.sortLabels.officialRating' => 'Classification officielle',
 			'libraries.sortLabels.premiereDate' => 'Date de première',
 			'libraries.sortLabels.startDate' => 'Date de début',
+			'libraries.sortLabels.airTime' => 'Heure de diffusion',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Heure de diffusion',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Aléatoire',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Date d\'ajout du dernier épisode',
@@ -4187,7 +4182,6 @@ extension on TranslationsFr {
 			'playlists.noPlaylists' => 'Aucune playlist trouvée',
 			'playlists.delete' => 'Supprimer la playlist',
 			'playlists.removeItem' => 'Retirer de la playlist',
-			'playlists.smartPlaylist' => 'Playlist intelligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} éléments',
 			'playlists.oneItem' => '1 élément',
 			'playlists.emptyPlaylist' => 'Cette playlist est vide',
@@ -4195,8 +4189,6 @@ extension on TranslationsFr {
 			'playlists.deleteMessage' => ({required Object name}) => 'Voulez-vous vraiment supprimer « ${name} » ?',
 			'playlists.deleted' => 'Playlist supprimée',
 			'playlists.itemRemoved' => 'Retiré de la playlist',
-			'playlists.selectPlaylist' => 'Sélectionner une playlist',
-			'playlists.searchPlaylists' => 'Rechercher des playlists...',
 			'playlists.errorDeleting' => 'Échec de la suppression de la playlist',
 			'playlists.errorReordering' => 'Échec de la réorganisation de l’élément de la playlist',
 			'playlists.errorRemoving' => 'Échec du retrait de l’élément de la playlist',
@@ -4394,12 +4386,12 @@ extension on TranslationsFr {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android a placé Plezy en veille restreinte. Réglez l’utilisation de la batterie sur « Sans restriction ».',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Les notifications de téléchargement sont désactivées. La progression et les commandes peuvent donc être indisponibles.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Les notifications sont désactivées. Sur Android 13 ou version ultérieure, elles sont nécessaires pour les longs téléchargements en arrière-plan.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'L’Économiseur de données est activé et bloque les téléchargements en arrière-plan via les données mobiles. Ils devraient toujours fonctionner en Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Les téléchargements se sont arrêtés plusieurs fois lorsque Plezy était en arrière-plan. Vérifiez les paramètres de batterie ou d’utilisation en arrière-plan de Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Ouvrir les paramètres',
 			'downloads.backgroundWarning.stillNotWorking' => 'Aide spécifique à l’appareil',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Consultez les étapes adaptées à votre appareil ou, si le problème persiste, envoyez un journal depuis Paramètres › Voir les journaux.',
 			'downloads.backgroundWarning.dialogTitle' => 'Les téléchargements risquent de ne pas aboutir',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Télécharger quand même',

@@ -2,14 +2,8 @@ import 'media_item.dart';
 
 /// Master Class courses, as served by PMB (plex-media-bridge). Fork-only.
 ///
-/// On Plex a course is a show from PMB's custom metadata provider, whose guids
-/// read `tv.plex.agents.custom.pmb.masterclass://show/pc-mc60`, with
-/// `.../season/pc-mc60-s1` and `.../episode/pc-mc60-e1` below it. On Jellyfin
-/// PMB marks the series with `ProviderIds["PmbMasterClass"] = "pc-mc60"`.
-const String plexCourseGuidScheme = 'tv.plex.agents.custom.pmb.masterclass://';
+/// PMB marks a course series with `ProviderIds["PmbMasterClass"] = "pc-mc60"`.
 const String jellyfinCourseProviderId = 'PmbMasterClass';
-
-final _levelSuffix = RegExp(r'-[se]\d+$');
 
 /// The leading `Folder: <name> [pmb-<id>]` line PMB writes into a course
 /// summary, with the blank line after it.
@@ -17,15 +11,10 @@ final _pmbFolderLine = RegExp(r'^Folder:[^\n]*\[pmb-[^\]\n]*\][^\n]*\n\s*');
 
 extension MediaItemCourse on MediaItem {
   /// The course this item belongs to (`pc-<id>`) when it is a Master Class
-  /// course, or one of its seasons or lessons on Plex; null otherwise.
-  /// Jellyfin marks the series only, and only where its `ProviderIds` were
-  /// fetched (detail requests ask for them; browse pages do not).
+  /// course; null otherwise. PMB marks the series only, and only where its
+  /// `ProviderIds` were fetched (detail requests ask for them; browse pages
+  /// do not).
   String? get courseKey {
-    final guid = this.guid;
-    if (guid != null && guid.startsWith(plexCourseGuidScheme)) {
-      final key = guid.substring(guid.lastIndexOf('/') + 1).replaceFirst(_levelSuffix, '');
-      return key.isEmpty ? null : key;
-    }
     final providerIds = raw?['ProviderIds'];
     if (providerIds is Map) {
       final key = providerIds[jellyfinCourseProviderId];

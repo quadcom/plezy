@@ -4,11 +4,6 @@ import 'alpha_jump_helper.dart';
 
 /// Backend-specific alpha-jump-bar behaviour.
 ///
-/// Plex libraries use real per-letter counts from
-/// `/library/sections/{id}/firstCharacter`, so the bar is scroll-position
-/// driven — tapping a letter scrolls to that letter's cumulative offset and
-/// the highlighted letter follows the visible row.
-///
 /// MediaBrowser libraries have no per-letter count endpoint. The bar
 /// synthesises the 27-letter alphabet (`#`, `A`–`Z`) and acts as a name-prefix
 /// filter that refetches the page when the user picks a letter (matching the
@@ -34,22 +29,18 @@ abstract class LibraryAlphaBarStrategy {
     required bool descending,
   });
 
-  /// Letter to highlight given the current scroll-derived index. Plex maps
-  /// the index back through the cumulative offsets; MediaBrowser backends echo
-  /// back whatever filter is active.
+  /// Letter to highlight given the current scroll-derived index. MediaBrowser
+  /// backends echo back whatever filter is active.
   String currentLetter(int index, AlphaJumpHelper helper, {String? mediaBrowserAlphaPrefix});
 
-  /// Handle a tap on the letter at [targetIndex]. Plex strategies invoke
-  /// [onPlexJump] with the cumulative item index for in-grid scrolling;
-  /// MediaBrowser strategies invoke [onMediaBrowserPrefixChange] with the next
-  /// `NameStartsWith` prefix (or `null` to clear the filter when the user
-  /// re-taps the active letter). Each strategy ignores the callback that
-  /// doesn't apply to its UX, so callers can wire both unconditionally.
+  /// Handle a tap on the letter at [targetIndex]: MediaBrowser strategies
+  /// invoke [onMediaBrowserPrefixChange] with the next `NameStartsWith`
+  /// prefix (or `null` to clear the filter when the user re-taps the active
+  /// letter).
   void onLetterPressed(
     int targetIndex,
     AlphaJumpHelper helper, {
     required String? currentMediaBrowserPrefix,
-    required void Function(int index) onPlexJump,
     required void Function(String? nextPrefix) onMediaBrowserPrefixChange,
   });
 
@@ -134,7 +125,6 @@ class MediaBrowserAlphaBarStrategy implements LibraryAlphaBarStrategy {
     int targetIndex,
     AlphaJumpHelper helper, {
     required String? currentMediaBrowserPrefix,
-    required void Function(int index) onPlexJump,
     required void Function(String? nextPrefix) onMediaBrowserPrefixChange,
   }) {
     if (targetIndex < 0 || targetIndex >= helper.letters.length) return;

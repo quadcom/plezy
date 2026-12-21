@@ -755,7 +755,6 @@ class _Translations$accessibility$bg extends Translations$accessibility$en {
 	@override String get expandText => 'Разгъни текста';
 	@override String get collapseText => 'Свий текста';
 	@override String get alphabetNavigation => 'Навигация по азбуката';
-	@override String get alphabetScrollHint => 'Плъзни нагоре или надолу, за да преминеш към друга буква';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Ред ${row} от ${rowCount}, колона ${column} от ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Ред ${row} от ${rowCount}';
 	@override String get autoScrollPlay => 'Пусни автоматичното превъртане';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$bg extends Translations$playlists$en {
 	@override String get noPlaylists => 'Не са намерени плейлисти';
 	@override String get delete => 'Изтрий плейлист';
 	@override String get removeItem => 'Премахни от плейлист';
-	@override String get smartPlaylist => 'Умен плейлист';
 	@override String itemCount({required Object count}) => '${count} елемента';
 	@override String get oneItem => '1 елемент';
 	@override String get emptyPlaylist => 'Този плейлист е празен';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$bg extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Сигурни ли сте, че искате да изтриете "${name}"?';
 	@override String get deleted => 'Плейлистът е изтрит';
 	@override String get itemRemoved => 'Премахнато от плейлист';
-	@override String get selectPlaylist => 'Избери плейлист';
-	@override String get searchPlaylists => 'Търсене в плейлисти...';
 	@override String get errorDeleting => 'Неуспешно изтриване на плейлист';
 	@override String get errorReordering => 'Неуспешно пренареждане на елемент в плейлиста';
 	@override String get errorRemoving => 'Неуспешно премахване от плейлист';
@@ -3452,7 +3448,6 @@ extension on TranslationsBg {
 			'accessibility.expandText' => 'Разгъни текста',
 			'accessibility.collapseText' => 'Свий текста',
 			'accessibility.alphabetNavigation' => 'Навигация по азбуката',
-			'accessibility.alphabetScrollHint' => 'Плъзни нагоре или надолу, за да преминеш към друга буква',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Ред ${row} от ${rowCount}, колона ${column} от ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Ред ${row} от ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Пусни автоматичното превъртане',
@@ -3880,9 +3875,9 @@ extension on TranslationsBg {
 			'libraries.sortLabels.officialRating' => 'Официален рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Дата на премиера',
 			'libraries.sortLabels.startDate' => 'Начална дата',
+			'libraries.sortLabels.airTime' => 'Час на излъчване',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Час на излъчване',
 			'libraries.sortLabels.studio' => 'Студио',
 			'libraries.sortLabels.random' => 'Случайно',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата на добавяне на последния епизод',
@@ -4187,7 +4182,6 @@ extension on TranslationsBg {
 			'playlists.noPlaylists' => 'Не са намерени плейлисти',
 			'playlists.delete' => 'Изтрий плейлист',
 			'playlists.removeItem' => 'Премахни от плейлист',
-			'playlists.smartPlaylist' => 'Умен плейлист',
 			'playlists.itemCount' => ({required Object count}) => '${count} елемента',
 			'playlists.oneItem' => '1 елемент',
 			'playlists.emptyPlaylist' => 'Този плейлист е празен',
@@ -4195,8 +4189,6 @@ extension on TranslationsBg {
 			'playlists.deleteMessage' => ({required Object name}) => 'Сигурни ли сте, че искате да изтриете "${name}"?',
 			'playlists.deleted' => 'Плейлистът е изтрит',
 			'playlists.itemRemoved' => 'Премахнато от плейлист',
-			'playlists.selectPlaylist' => 'Избери плейлист',
-			'playlists.searchPlaylists' => 'Търсене в плейлисти...',
 			'playlists.errorDeleting' => 'Неуспешно изтриване на плейлист',
 			'playlists.errorReordering' => 'Неуспешно пренареждане на елемент в плейлиста',
 			'playlists.errorRemoving' => 'Неуспешно премахване от плейлист',
@@ -4394,12 +4386,12 @@ extension on TranslationsBg {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android е поставил Plezy в ограничено състояние на готовност. Задайте използването на батерията на „Без ограничения“.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Известията за изтегляния са изключени, затова напредъкът и контролите може да не са достъпни.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Известията са изключени. В Android 13 или по-нова версия те са необходими за продължителни изтегляния във фонов режим.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '„Икономия на данни“ е включена и блокира изтеглянията във фонов режим през мобилни данни. Изтеглянията би трябвало да продължат през Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Изтеглянията спираха многократно, докато Plezy беше във фонов режим. Проверете настройките за батерията или работата на Plezy във фонов режим.',
 			'downloads.backgroundWarning.openSettings' => 'Отвори настройките',
 			'downloads.backgroundWarning.stillNotWorking' => 'Помощ за конкретното устройство',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Вижте стъпките за устройството си или изпратете лог от Настройки › Виж логовете, ако проблемът продължи.',
 			'downloads.backgroundWarning.dialogTitle' => 'Изтеглянията може да не завършат',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Изтегли въпреки това',

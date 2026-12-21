@@ -761,7 +761,6 @@ class _Translations$accessibility$ru extends Translations$accessibility$en {
 	@override String get expandText => 'Развернуть текст';
 	@override String get collapseText => 'Свернуть текст';
 	@override String get alphabetNavigation => 'Навигация по алфавиту';
-	@override String get alphabetScrollHint => 'Проведите вверх или вниз для перехода по буквам';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Строка ${row} из ${rowCount}, столбец ${column} из ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Строка ${row} из ${rowCount}';
 	@override String get autoScrollPlay => 'Запустить автопрокрутку';
@@ -1543,7 +1542,6 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String get noPlaylists => 'Плейлисты не найдены';
 	@override String get delete => 'Удалить плейлист';
 	@override String get removeItem => 'Удалить из плейлиста';
-	@override String get smartPlaylist => 'Умный плейлист';
 	@override String itemCount({required Object count}) => '${count} элементов';
 	@override String get oneItem => '1 элемент';
 	@override String get emptyPlaylist => 'Этот плейлист пуст';
@@ -1551,8 +1549,6 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Вы уверены, что хотите удалить "${name}"?';
 	@override String get deleted => 'Плейлист удалён';
 	@override String get itemRemoved => 'Удалено из плейлиста';
-	@override String get selectPlaylist => 'Выбрать плейлист';
-	@override String get searchPlaylists => 'Поиск плейлистов...';
 	@override String get errorDeleting => 'Не удалось удалить плейлист';
 	@override String get errorReordering => 'Не удалось переупорядочить элемент плейлиста';
 	@override String get errorRemoving => 'Не удалось удалить из плейлиста';
@@ -3474,7 +3470,6 @@ extension on TranslationsRu {
 			'accessibility.expandText' => 'Развернуть текст',
 			'accessibility.collapseText' => 'Свернуть текст',
 			'accessibility.alphabetNavigation' => 'Навигация по алфавиту',
-			'accessibility.alphabetScrollHint' => 'Проведите вверх или вниз для перехода по буквам',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Строка ${row} из ${rowCount}, столбец ${column} из ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Строка ${row} из ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Запустить автопрокрутку',
@@ -3902,9 +3897,9 @@ extension on TranslationsRu {
 			'libraries.sortLabels.officialRating' => 'Официальный рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Дата премьеры',
 			'libraries.sortLabels.startDate' => 'Дата начала',
+			'libraries.sortLabels.airTime' => 'Время эфира',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Время эфира',
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Случайно',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата добавления последнего эпизода',
@@ -4209,7 +4204,6 @@ extension on TranslationsRu {
 			'playlists.noPlaylists' => 'Плейлисты не найдены',
 			'playlists.delete' => 'Удалить плейлист',
 			'playlists.removeItem' => 'Удалить из плейлиста',
-			'playlists.smartPlaylist' => 'Умный плейлист',
 			'playlists.itemCount' => ({required Object count}) => '${count} элементов',
 			'playlists.oneItem' => '1 элемент',
 			'playlists.emptyPlaylist' => 'Этот плейлист пуст',
@@ -4217,8 +4211,6 @@ extension on TranslationsRu {
 			'playlists.deleteMessage' => ({required Object name}) => 'Вы уверены, что хотите удалить "${name}"?',
 			'playlists.deleted' => 'Плейлист удалён',
 			'playlists.itemRemoved' => 'Удалено из плейлиста',
-			'playlists.selectPlaylist' => 'Выбрать плейлист',
-			'playlists.searchPlaylists' => 'Поиск плейлистов...',
 			'playlists.errorDeleting' => 'Не удалось удалить плейлист',
 			'playlists.errorReordering' => 'Не удалось переупорядочить элемент плейлиста',
 			'playlists.errorRemoving' => 'Не удалось удалить из плейлиста',
@@ -4416,12 +4408,12 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android перевёл Plezy в режим ожидания с ограничениями. Для расхода заряда батареи выберите «Без ограничений».',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Уведомления о загрузках отключены, поэтому ход загрузок и элементы управления могут быть недоступны.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Уведомления отключены. В Android 13 и более новых версиях они необходимы для длительных фоновых загрузок.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Экономия трафика включена, поэтому фоновые загрузки через мобильную сеть заблокированы. Загрузки по Wi-Fi должны работать.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Загрузки неоднократно останавливались, пока Plezy работал в фоне. Проверьте настройки расхода заряда батареи или фоновой работы для Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Открыть настройки',
 			'downloads.backgroundWarning.stillNotWorking' => 'Помощь для вашего устройства',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Посмотрите инструкции для своего устройства. Если проблема не исчезнет, отправьте лог через Настройки › Просмотр логов.',
 			'downloads.backgroundWarning.dialogTitle' => 'Загрузки могут не завершиться',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Всё равно скачать',

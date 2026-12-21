@@ -755,7 +755,6 @@ class _Translations$accessibility$kk extends Translations$accessibility$en {
 	@override String get expandText => 'Мәтінді жаю';
 	@override String get collapseText => 'Мәтінді жинау';
 	@override String get alphabetNavigation => 'Алфавиттік навигация';
-	@override String get alphabetScrollHint => 'Әріптер бойынша өту үшін жоғары немесе төмен сырғытыңыз';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Жол ${row} / ${rowCount}, баған ${column} / ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Жол ${row} / ${rowCount}';
 	@override String get autoScrollPlay => 'Автоайналдыруды бастау';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String get noPlaylists => 'Ойнату тізімдері табылмады';
 	@override String get delete => 'Ойнату тізімін өшіру';
 	@override String get removeItem => 'Тізімнен өшіру';
-	@override String get smartPlaylist => 'Ақылды ойнату тізімі';
 	@override String itemCount({required Object count}) => '${count} элемент';
 	@override String get oneItem => '1 элемент';
 	@override String get emptyPlaylist => 'Бұл ойнату тізімі бос';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '"${name}" өшірілсін бе?';
 	@override String get deleted => 'Ойнату тізімі өшірілді';
 	@override String get itemRemoved => 'Тізімнен өшірілді';
-	@override String get selectPlaylist => 'Тізімді таңдау';
-	@override String get searchPlaylists => 'Ойнату тізімдерінен іздеу...';
 	@override String get errorDeleting => 'Тізімді өшіру мүмкін болмады';
 	@override String get errorReordering => 'Қайта реттеу мүмкін болмады';
 	@override String get errorRemoving => 'Тізімнен өшіру мүмкін болмады';
@@ -3452,7 +3448,6 @@ extension on TranslationsKk {
 			'accessibility.expandText' => 'Мәтінді жаю',
 			'accessibility.collapseText' => 'Мәтінді жинау',
 			'accessibility.alphabetNavigation' => 'Алфавиттік навигация',
-			'accessibility.alphabetScrollHint' => 'Әріптер бойынша өту үшін жоғары немесе төмен сырғытыңыз',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Жол ${row} / ${rowCount}, баған ${column} / ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Жол ${row} / ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Автоайналдыруды бастау',
@@ -3880,9 +3875,9 @@ extension on TranslationsKk {
 			'libraries.sortLabels.officialRating' => 'Ресми рейтинг',
 			'libraries.sortLabels.premiereDate' => 'Премьера күні',
 			'libraries.sortLabels.startDate' => 'Басталған күні',
+			'libraries.sortLabels.airTime' => 'Эфир уақыты',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Эфир уақыты',
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Кездейсоқ',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Соңғы қосылған бөлім күні',
@@ -4187,7 +4182,6 @@ extension on TranslationsKk {
 			'playlists.noPlaylists' => 'Ойнату тізімдері табылмады',
 			'playlists.delete' => 'Ойнату тізімін өшіру',
 			'playlists.removeItem' => 'Тізімнен өшіру',
-			'playlists.smartPlaylist' => 'Ақылды ойнату тізімі',
 			'playlists.itemCount' => ({required Object count}) => '${count} элемент',
 			'playlists.oneItem' => '1 элемент',
 			'playlists.emptyPlaylist' => 'Бұл ойнату тізімі бос',
@@ -4195,8 +4189,6 @@ extension on TranslationsKk {
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}" өшірілсін бе?',
 			'playlists.deleted' => 'Ойнату тізімі өшірілді',
 			'playlists.itemRemoved' => 'Тізімнен өшірілді',
-			'playlists.selectPlaylist' => 'Тізімді таңдау',
-			'playlists.searchPlaylists' => 'Ойнату тізімдерінен іздеу...',
 			'playlists.errorDeleting' => 'Тізімді өшіру мүмкін болмады',
 			'playlists.errorReordering' => 'Қайта реттеу мүмкін болмады',
 			'playlists.errorRemoving' => 'Тізімнен өшіру мүмкін болмады',
@@ -4394,12 +4386,12 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android Plezy-ді шектеулі күту режиміне ауыстырды. Батарея пайдалануын "Шектеусіз" етіп қойыңыз.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Жүктеу хабарландырулары өшірілген, сондықтан жүктеу барысы мен басқару элементтері қолжетімсіз болуы мүмкін.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Хабарландырулар өшірілген. Android 13 және одан жаңа нұсқаларда ұзақ фондық жүктеулер үшін олар қажет.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Трафикті үнемдеу қосулы, бұл мобильді деректер арқылы фондық жүктеулерді бұғаттайды. Wi-Fi арқылы жүктеулер жұмыс істеуі тиіс.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy фонда тұрғанда жүктеулер бірнеше рет тоқтады. Plezy-дің батарея немесе фондық пайдалану баптауларын тексеріңіз.',
 			'downloads.backgroundWarning.openSettings' => 'Баптауларды ашу',
 			'downloads.backgroundWarning.stillNotWorking' => 'Құрылғыға арналған көмек',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Құрылғыңызға арналған қадамдарды қараңыз немесе мәселе жалғасса Баптаулар › Журналдарды көру бөлімінен журнал жіберіңіз.',
 			'downloads.backgroundWarning.dialogTitle' => 'Жүктеулер аяқталмауы мүмкін',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Сонда да жүктеу',

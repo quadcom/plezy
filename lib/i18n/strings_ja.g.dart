@@ -752,7 +752,6 @@ class _Translations$accessibility$ja extends Translations$accessibility$en {
 	@override String get expandText => 'テキストを展開';
 	@override String get collapseText => 'テキストを折りたたむ';
 	@override String get alphabetNavigation => 'アルファベットナビゲーション';
-	@override String get alphabetScrollHint => '上下にスワイプして文字ごとに移動';
 	@override String rowColumnPosition({required Object rowCount, required Object row, required Object columnCount, required Object column}) => '${rowCount}行中${row}行、${columnCount}列中${column}列';
 	@override String rowPosition({required Object rowCount, required Object row}) => '${rowCount}行中${row}行';
 	@override String get autoScrollPlay => '自動スクロールを再生';
@@ -1519,7 +1518,6 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String get noPlaylists => 'プレイリストが見つかりません';
 	@override String get delete => 'プレイリストを削除';
 	@override String get removeItem => 'プレイリストから削除';
-	@override String get smartPlaylist => 'スマートプレイリスト';
 	@override String itemCount({required Object count}) => '${count}件';
 	@override String get oneItem => '1件';
 	@override String get emptyPlaylist => 'このプレイリストは空です';
@@ -1527,8 +1525,6 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '「${name}」を削除しますか？';
 	@override String get deleted => 'プレイリストを削除しました';
 	@override String get itemRemoved => 'プレイリストから削除しました';
-	@override String get selectPlaylist => 'プレイリストを選択';
-	@override String get searchPlaylists => 'プレイリストを検索…';
 	@override String get errorDeleting => 'プレイリストの削除に失敗しました';
 	@override String get errorReordering => 'プレイリストアイテムの並べ替えに失敗しました';
 	@override String get errorRemoving => 'プレイリストからの削除に失敗しました';
@@ -3441,7 +3437,6 @@ extension on TranslationsJa {
 			'accessibility.expandText' => 'テキストを展開',
 			'accessibility.collapseText' => 'テキストを折りたたむ',
 			'accessibility.alphabetNavigation' => 'アルファベットナビゲーション',
-			'accessibility.alphabetScrollHint' => '上下にスワイプして文字ごとに移動',
 			'accessibility.rowColumnPosition' => ({required Object rowCount, required Object row, required Object columnCount, required Object column}) => '${rowCount}行中${row}行、${columnCount}列中${column}列',
 			'accessibility.rowPosition' => ({required Object rowCount, required Object row}) => '${rowCount}行中${row}行',
 			'accessibility.autoScrollPlay' => '自動スクロールを再生',
@@ -3869,9 +3864,9 @@ extension on TranslationsJa {
 			'libraries.sortLabels.officialRating' => '公式レーティング',
 			'libraries.sortLabels.premiereDate' => '初公開日',
 			'libraries.sortLabels.startDate' => '開始日',
+			'libraries.sortLabels.airTime' => '放送時刻',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => '放送時刻',
 			'libraries.sortLabels.studio' => 'スタジオ',
 			'libraries.sortLabels.random' => 'ランダム',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新エピソード追加日',
@@ -4176,7 +4171,6 @@ extension on TranslationsJa {
 			'playlists.noPlaylists' => 'プレイリストが見つかりません',
 			'playlists.delete' => 'プレイリストを削除',
 			'playlists.removeItem' => 'プレイリストから削除',
-			'playlists.smartPlaylist' => 'スマートプレイリスト',
 			'playlists.itemCount' => ({required Object count}) => '${count}件',
 			'playlists.oneItem' => '1件',
 			'playlists.emptyPlaylist' => 'このプレイリストは空です',
@@ -4184,8 +4178,6 @@ extension on TranslationsJa {
 			'playlists.deleteMessage' => ({required Object name}) => '「${name}」を削除しますか？',
 			'playlists.deleted' => 'プレイリストを削除しました',
 			'playlists.itemRemoved' => 'プレイリストから削除しました',
-			'playlists.selectPlaylist' => 'プレイリストを選択',
-			'playlists.searchPlaylists' => 'プレイリストを検索…',
 			'playlists.errorDeleting' => 'プレイリストの削除に失敗しました',
 			'playlists.errorReordering' => 'プレイリストアイテムの並べ替えに失敗しました',
 			'playlists.errorRemoving' => 'プレイリストからの削除に失敗しました',
@@ -4383,12 +4375,12 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Androidにより、Plezyが制限付きのスタンバイ状態に設定されています。バッテリー使用量を「制限なし」に設定してください。',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'ダウンロード通知がオフのため、進行状況や操作ボタンを利用できない場合があります。',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '通知がオフです。Android 13以降では、長時間のバックグラウンドダウンロードに通知が必要です。',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'データセーバーがオンのため、モバイルデータ通信ではバックグラウンドダウンロードがブロックされます。Wi-Fiでは引き続きダウンロードできるはずです。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezyがバックグラウンドで動作中に、ダウンロードが繰り返し停止しました。Plezyのバッテリー使用量またはバックグラウンド使用の設定を確認してください。',
 			'downloads.backgroundWarning.openSettings' => '設定を開く',
 			'downloads.backgroundWarning.stillNotWorking' => '端末別のヘルプ',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'お使いの端末向けの手順を確認してください。問題が続く場合は、設定 › ログを表示 からログを送信してください。',
 			'downloads.backgroundWarning.dialogTitle' => 'ダウンロードが完了しない可能性があります',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'このままダウンロード',

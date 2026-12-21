@@ -37,12 +37,6 @@ class LibraryAlphaScrollMetrics {
     return (row * columnCount).clamp(0, maxIndex);
   }
 
-  double scrollOffsetForItemIndex(int index, {required double contentStartOffset}) {
-    if (!isUsable) return contentStartOffset;
-    final targetRow = index ~/ columnCount;
-    return contentStartOffset + targetRow * rowHeight;
-  }
-
   int visibleItemCount(double viewportHeight) {
     if (!isUsable || !viewportHeight.isFinite) return 0;
     final visibleRows = (viewportHeight / rowHeight).ceil() + 1;

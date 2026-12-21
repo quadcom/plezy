@@ -12,9 +12,6 @@ class MediaPlaylist {
   final String? summary;
   final String? guid;
 
-  /// Plex smart-playlist marker; always false for Jellyfin (no equivalent).
-  final bool smart;
-
   /// `video`, `audio`, or `photo`. Drives default sort and rendering.
   final String playlistType;
 
@@ -42,7 +39,6 @@ class MediaPlaylist {
     required this.playlistType,
     this.summary,
     this.guid,
-    this.smart = false,
     this.durationMs,
     this.leafCount,
     this.viewCount,

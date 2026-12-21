@@ -8,10 +8,7 @@ String formatQueueItemSubtitle(MediaItem item) {
     return '$grandparentTitle \u00b7 S${item.parentIndex}E${item.index}';
   }
   if (grandparentTitle != null) return grandparentTitle;
-  if (item.year != null) {
-    final edition = item.editionTitle;
-    return edition != null ? '${item.year} \u00b7 $edition' : '${item.year}';
-  }
+  if (item.year != null) return '${item.year}';
   return item.kind.label;
 }
 

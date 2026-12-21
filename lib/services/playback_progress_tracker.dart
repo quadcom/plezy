@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import '../exceptions/media_server_exceptions.dart';
 import '../media/ids.dart';
 
 import '../mpv/mpv.dart';
@@ -18,19 +17,14 @@ import 'track_selection_service.dart';
 import '../utils/app_logger.dart';
 import '../utils/watch_state_notifier.dart';
 
-/// Tracks playback progress and reports it to the active media server.
-///
-/// Plex and both MediaBrowser dialects go through the unified
-/// [MediaServerClient.reportPlayback*] surface — Plex maps the three signals
-/// onto `/:/timeline` updates with appropriate `state`, while MediaBrowser
-/// uses the three `/Sessions/Playing*` endpoints.
+/// Tracks playback progress and reports it to the active media server through
+/// the unified [MediaServerClient.reportPlayback*] surface (the three
+/// MediaBrowser `/Sessions/Playing*` endpoints).
 ///
 /// Local watched state flips as soon as the position crosses the client's
-/// [MediaServerClient.watchedThreshold] (per-server pref on Plex, fixed 90% on
-/// MediaBrowser). The *server-side* mark is a separate decision: each backend
-/// already marks an item played from a threshold crossing it observes in the
-/// reports this tracker sends, so an explicit mark is issued only for sessions
-/// that gave it no such crossing (#1287, #1740).
+/// [MediaServerClient.watchedThreshold] (fixed 90% on MediaBrowser). The
+/// server marks the item played itself from the playback-stopped report, so
+/// no explicit mark is sent (#1287).
 class PlaybackProgressTracker {
   /// Server client for online progress updates (null when offline). Pinned
   /// for the tracker's lifetime — one playback session against the server
@@ -64,19 +58,12 @@ class PlaybackProgressTracker {
   final MediaSourceInfo? mediaInfo;
 
   /// Invoked once after the item is successfully scrobbled. The player wires
-  /// this to mark same-file sibling episodes of a Plex multi-episode file
-  /// watched (#1500) — resolved lazily here because the play queue holding
+  /// this to mark same-file sibling episodes of a multi-episode file watched
+  /// (#1500) — resolved lazily here because the play queue holding
   /// the siblings is created fire-and-forget and may not exist when this
   /// tracker is constructed. Best-effort: failures are logged and never
   /// un-scrobble the primary item.
   final Future<void> Function()? onScrobbled;
-
-  /// Invoked on every paused progress tick. The player wires this to the
-  /// Plex transcoder keepalive ping (`/video/:/transcode/universal/ping`) —
-  /// timeline reports alone historically have not been enough to stop PMS
-  /// from reaping an idle transcode, so official Plex clients send both
-  /// while paused. Best-effort; failures are the callee's to swallow.
-  final Future<void> Function()? onPausedKeepalive;
 
   /// Whether non-terminal playback reports reflect real playback output.
   /// Video passes first-frame readiness so a native clock cannot create
@@ -115,35 +102,12 @@ class PlaybackProgressTracker {
   /// on the first observed threshold crossing, delivered to the server or not.
   bool _scrobbled = false;
 
-  /// The backend has received a report from this session at a position that is
-  /// both strictly positive and below [MediaServerClient.watchedThreshold], so
-  /// a later at-or-above report reads as a crossing.
-  ///
-  /// Position zero does not count. Verified against PMS 1.43: a session
-  /// reporting `time=0` and then the full duration is not marked played, while
-  /// the same session starting at `time=1000` is. Plex treats a zero position
-  /// as session initialisation rather than progress, so it has nothing to
-  /// cross from. (Retention of a resume point is a separate, higher bar —
-  /// reports at 5s and 30s arm the crossing without persisting an offset.)
-  bool _deliveredBelow = false;
-
-  /// The backend has received an at-or-above-threshold report while already
-  /// holding a sub-threshold offset — it observed the crossing and marked the
-  /// item itself, so an explicit mark would record the same watch twice
-  /// (#1287 Jellyfin, #1740 Plex).
-  bool _serverObservedCrossing = false;
-
-  /// The terminal stopped report has been delivered; no further report can
-  /// change what the backend saw.
-  bool _sessionEnded = false;
-
   /// The in-flight [_settleServerMark], so the terminal stopped report can wait
   /// for the explicit mark it triggers instead of leaving it racing teardown.
   Future<void>? _pendingSettle;
 
-  /// The server-side mark is resolved: either the backend marked the item from
-  /// its own crossing, or we issued the explicit mark. Reset on failure so the
-  /// next delivered report retries.
+  /// The server-side mark is resolved: the backend marks the item from the
+  /// stopped report.
   bool _serverMarkSettled = false;
 
   /// The post-watch hook has run; it fires at most once per tracker.
@@ -176,12 +140,6 @@ class PlaybackProgressTracker {
   /// Whether the final stopped progress event was already emitted locally.
   bool _stopProgressNotified = false;
 
-  /// The server explicitly terminated this playback session (#1916). While
-  /// set, paused heartbeats stay closed (the report session is terminal) and
-  /// the paused transcode keepalive is suppressed; the next playing report
-  /// clears it and legitimately opens a fresh server session.
-  bool _serverTerminatedSession = false;
-
   Future<void>? _stoppedProgressFuture;
 
   Duration? _lastProgressNotifiedPosition;
@@ -209,7 +167,6 @@ class PlaybackProgressTracker {
     this.playSessionId,
     this.mediaInfo,
     this.onScrobbled,
-    this.onPausedKeepalive,
     this.canReportPlayback,
     this.hasRenderedPlayback,
     this.subtitleOffIsDeliberate,
@@ -272,15 +229,9 @@ class PlaybackProgressTracker {
         _sendProgress('playing');
       } else {
         // Report every tick while paused too — official clients do the
-        // same (~10s); the timeline heartbeat is what keeps the server
-        // session and its transcoder from being reaped during a long
-        // pause (#1520). Not after the server terminated the session:
-        // pinging the reaped transcoder would only produce doomed requests.
+        // same (~10s); the heartbeat is what keeps the server session and
+        // its transcoder from being reaped during a long pause (#1520).
         _sendProgress('paused');
-        if (!_serverTerminatedSession) {
-          final keepalive = onPausedKeepalive;
-          if (keepalive != null) unawaited(keepalive());
-        }
       }
     });
 
@@ -327,49 +278,16 @@ class PlaybackProgressTracker {
   void resumeAfterStoppedReport() {
     _stoppedProgressFuture = null;
     _reportSession?.resetAfterStop();
-    // A server-side termination latched against the old session does not
-    // apply to the new one (and its fresh transcode needs its keepalive).
-    _serverTerminatedSession = false;
-    // A re-armed session is a new server-side session: backends only act on a
-    // threshold crossing observed within one, so it must earn its own
-    // below-threshold report before we can rely on it again.
-    _deliveredBelow = false;
-    _serverObservedCrossing = false;
-    _sessionEnded = false;
+    // A re-armed session is a new server-side session.
     _hasDeliveredStart = false;
     _stoppedReportActedOn = false;
     _stoppedProgressServerAcknowledged = false;
-  }
-
-  /// The server killed this playback session out from under the client
-  /// (Plex admin stop, paused-too-long auto-termination). Continuing the
-  /// heartbeat loop would re-register the session on PMS as a zombie row the
-  /// admin can no longer clear (#1916), so the local reporting session is
-  /// closed with one final stopped report at the current playhead — verified
-  /// against PMS 1.43 to remove the session row. No user-facing message and
-  /// no forced player stop: buffered playback drains on its own and its
-  /// eventual stall or exit rides the existing error/teardown paths.
-  ///
-  /// Deliberately not a failure: no backoff and no offline-queue write —
-  /// the server received the report and answered it.
-  void _handleServerTermination(PlaybackSessionTerminatedException e) {
-    if (_serverTerminatedSession) return;
-    _serverTerminatedSession = true;
-    appLogger.w('Closing reporting session for ${metadata.id}: terminated server-side', error: e);
-    unawaited(sendStoppedProgressOnce());
   }
 
   Future<void> _sendProgress(String state, {Duration? positionOverride, Duration? durationOverride}) async {
     Duration? attemptedPosition;
     Duration? attemptedDuration;
     try {
-      // A playing report after a server-side termination is real consumption
-      // again (unpause, or playback still draining its buffer): re-arm so it
-      // opens a fresh, honest server session. Paused heartbeats never re-arm —
-      // that is exactly what created the zombie.
-      if (state == 'playing' && _serverTerminatedSession) {
-        resumeAfterStoppedReport();
-      }
       final canReport = canReportPlayback?.call() ?? true;
       final hasRenderedOutput = hasRenderedPlayback?.call() ?? canReport;
       if (state != 'stopped' && !canReport) return;
@@ -422,10 +340,6 @@ class PlaybackProgressTracker {
                 _resetBackoff();
               })
               .catchError((Object e) {
-                if (e is PlaybackSessionTerminatedException) {
-                  _handleServerTermination(e);
-                  return;
-                }
                 _recordProgressFailure(e);
                 unawaited(_queueOnlineFailureProgress(position, duration));
               }),
@@ -542,116 +456,49 @@ class PlaybackProgressTracker {
     return accepted;
   }
 
-  /// Records what the backend actually received, then re-evaluates whether the
-  /// explicit mark is still needed.
-  ///
-  /// Every supported backend marks an item played from a watched-threshold *crossing*
-  /// observed inside a single reporting session — a report below the threshold
-  /// followed by one at or above it. Absolute position is not enough: a session
-  /// whose every report sits above the threshold, or one resuming past it, is
-  /// never marked server-side.
+  /// Records what the backend actually received, then settles the server-side
+  /// mark once it is known.
   void _onReportDelivered(PlaybackReportSnapshot snapshot) {
     final c = client;
-    // The same backend as the client's, but read from the item so the
-    // classification matches the pattern already used for track selection
-    // below and does not depend on a client method.
-    final persistsPositionOnEveryReport = !metadata.backend.usesMediaBrowserApi;
     if (snapshot.isStopped) {
       // MediaBrowser needs a successfully opened session before Stopped can
-      // persist position or record the watch; Plex timeline reports are
-      // independent.
-      _stoppedReportActedOn = persistsPositionOnEveryReport || _hasDeliveredStart;
+      // persist position or record the watch.
+      _stoppedReportActedOn = _hasDeliveredStart;
       _stoppedProgressServerAcknowledged = _stoppedReportActedOn;
-      // A backend that marks played from the stop has now done so, so a
+      // The backend marks played from the stop, so it has now done so, and a
       // crossing latched earlier this session is no longer a write owed to
       // it. Ordering runs both ways -- the crossing can latch before this
       // stop or from it -- so _settleServerMark promotes on the other path.
-      if (_stoppedReportActedOn && (c?.marksWatchedOnPlaybackStopped ?? false)) _promoteWatchedPatch();
+      if (_stoppedReportActedOn && c != null) _promoteWatchedPatch();
     } else {
       final isStarted = !_hasDeliveredStart;
       _hasDeliveredStart = true;
       // A MediaBrowser `Started` saves play count and last-played date but
       // deliberately not the position, so it cannot acknowledge an offset.
-      _deliveredProgressAcknowledgements[snapshot] = !isStarted || persistsPositionOnEveryReport;
+      _deliveredProgressAcknowledgements[snapshot] = !isStarted;
     }
 
-    final threshold = c?.watchedThreshold;
-    // isWatchedProgress reports false for an unknown duration; treating that as
-    // a below-threshold report would wrongly arm the crossing.
-    if (threshold == null || snapshot.duration.inMilliseconds <= 0) return;
-    if (snapshot.isStopped) _sessionEnded = true;
-    if (isWatchedProgress(
-      positionMs: snapshot.position.inMilliseconds,
-      durationMs: snapshot.duration.inMilliseconds,
-      threshold: threshold,
-    )) {
-      if (_deliveredBelow) _serverObservedCrossing = true;
-    } else if (snapshot.position > Duration.zero) {
-      // Zero is session initialisation, not progress: the backend has nothing
-      // to cross from, so it will never mark the item off such a session.
-      _deliveredBelow = true;
-    }
+    if (c == null || snapshot.duration.inMilliseconds <= 0) return;
     // _settleServerMark swallows its own failures, so this never escapes.
-    final settle = _settleServerMark(client);
+    final settle = _settleServerMark(c);
     _pendingSettle = settle;
     unawaited(settle);
   }
 
-  /// Issues the explicit server-side mark, but only once it is clear the
-  /// backend will not record the watch itself.
+  /// Resolves the server-side mark once the item is watched locally.
   ///
-  /// Called after the local crossing latches and again on every delivered
-  /// report — between them those cover every transition that can change the
-  /// answer.
+  /// MediaBrowser marks played from the playback-stopped report, and the
+  /// terminal stop is always sent. An explicit mark on top would
+  /// double-scrobble through the Jellyfin Trakt plugin (#1287), so none is
+  /// sent: this only promotes the watched patch once the stop reached an open
+  /// session and runs the post-watch hook.
   Future<void> _settleServerMark(MediaServerClient? c) async {
     if (c == null || !_scrobbled || _serverMarkSettled) return;
-    // Backends that mark played from the playback-stopped report do it there,
-    // and the terminal stop is always sent. An explicit mark on top would
-    // double-scrobble through the Jellyfin Trakt plugin (#1287).
-    if (c.marksWatchedOnPlaybackStopped) {
-      _serverMarkSettled = true;
-      // Only once the stop actually reached an open session: settling happens
-      // when the crossing latches, which can be before the stop is sent, and
-      // until it lands the watch is still owed to the server.
-      if (_stoppedReportActedOn) _promoteWatchedPatch();
-      await _runScrobbledHook();
-      return;
-    }
-    // The backend observed the crossing and marked the item itself. Marking
-    // again records the same watch twice (#1740).
-    if (_serverObservedCrossing) {
-      _serverMarkSettled = true;
-      // Delivery is proven: the crossing was assembled from two delivered
-      // reports, so nothing is owed.
-      _promoteWatchedPatch();
-      await _runScrobbledHook();
-      return;
-    }
-    // Never mark while the session is still live. A crossing can appear at any
-    // point until the stop: even a session that began past the threshold can
-    // seek back below it and cross again, and the backend records that crossing
-    // itself. No eager decision can know a future rewind won't create one.
-    // Marking eagerly and then hitting that path reproduces the very
-    // double-count this guards against — verified against PMS 1.43, where an
-    // explicit mark followed by an in-session crossing leaves viewCount at 2
-    // with a Play History row (#1740).
-    //
-    // A session that only ever sent its stop reaches this already ended, so the
-    // common crossing-less case is still resolved immediately.
-    if (!_sessionEnded) return;
-    // The session is over and the backend never saw a crossing: a resume that
-    // stayed past the threshold, one that only sent its stop, or one whose
-    // crossing was coalesced away and never re-delivered. It will not mark this
-    // itself.
     _serverMarkSettled = true;
-    try {
-      await c.markWatched(metadata);
-    } catch (e) {
-      appLogger.w('Failed to mark ${metadata.id} watched', error: e);
-      _serverMarkSettled = false; // Retry on the next delivered report.
-      return;
-    }
-    _promoteWatchedPatch();
+    // Only once the stop actually reached an open session: settling happens
+    // when the crossing latches, which can be before the stop is sent, and
+    // until it lands the watch is still owed to the server.
+    if (_stoppedReportActedOn) _promoteWatchedPatch();
     await _runScrobbledHook();
   }
 
@@ -674,10 +521,7 @@ class PlaybackProgressTracker {
   /// accounted for server-side.
   ///
   /// Its production caller marks same-file sibling episodes (#1500) with real
-  /// server writes, so it must never run ahead of the primary: a resumed
-  /// session whose explicit mark is still pending — or has just failed — would
-  /// otherwise leave the siblings watched and the episode actually played
-  /// unwatched. Hook failures are logged and never un-settle the mark.
+  /// server writes. Hook failures are logged and never un-settle the mark.
   Future<void> _runScrobbledHook() async {
     final hook = onScrobbled;
     if (hook == null || _scrobbledHookRan) return;

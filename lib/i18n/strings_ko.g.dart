@@ -752,7 +752,6 @@ class _Translations$accessibility$ko extends Translations$accessibility$en {
 	@override String get expandText => '텍스트 펼치기';
 	@override String get collapseText => '텍스트 접기';
 	@override String get alphabetNavigation => '알파벳 탐색';
-	@override String get alphabetScrollHint => '위아래로 스와이프하여 글자별로 이동';
 	@override String rowColumnPosition({required Object rowCount, required Object row, required Object columnCount, required Object column}) => '${rowCount}행 중 ${row}행, ${columnCount}열 중 ${column}열';
 	@override String rowPosition({required Object rowCount, required Object row}) => '${rowCount}행 중 ${row}행';
 	@override String get autoScrollPlay => '자동 스크롤 재생';
@@ -1519,7 +1518,6 @@ class _Translations$playlists$ko extends Translations$playlists$en {
 	@override String get noPlaylists => '재생 목록을 찾을 수 없습니다';
 	@override String get delete => '재생 목록 삭제';
 	@override String get removeItem => '재생 목록에서 항목 제거';
-	@override String get smartPlaylist => '스마트 재생 목록';
 	@override String itemCount({required Object count}) => '${count}개 항목';
 	@override String get oneItem => '1개 항목';
 	@override String get emptyPlaylist => '이 재생 목록은 비어 있습니다';
@@ -1527,8 +1525,6 @@ class _Translations$playlists$ko extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?';
 	@override String get deleted => '재생 목록이 삭제되었습니다';
 	@override String get itemRemoved => '재생 목록에서 제거됨';
-	@override String get selectPlaylist => '재생 목록 선택';
-	@override String get searchPlaylists => '재생 목록 검색...';
 	@override String get errorDeleting => '재생 목록 삭제 실패';
 	@override String get errorReordering => '재생 목록 항목 재정렬 실패';
 	@override String get errorRemoving => '재생 목록에서 제거 실패';
@@ -3441,7 +3437,6 @@ extension on TranslationsKo {
 			'accessibility.expandText' => '텍스트 펼치기',
 			'accessibility.collapseText' => '텍스트 접기',
 			'accessibility.alphabetNavigation' => '알파벳 탐색',
-			'accessibility.alphabetScrollHint' => '위아래로 스와이프하여 글자별로 이동',
 			'accessibility.rowColumnPosition' => ({required Object rowCount, required Object row, required Object columnCount, required Object column}) => '${rowCount}행 중 ${row}행, ${columnCount}열 중 ${column}열',
 			'accessibility.rowPosition' => ({required Object rowCount, required Object row}) => '${rowCount}행 중 ${row}행',
 			'accessibility.autoScrollPlay' => '자동 스크롤 재생',
@@ -3869,9 +3864,9 @@ extension on TranslationsKo {
 			'libraries.sortLabels.officialRating' => '공식 등급',
 			'libraries.sortLabels.premiereDate' => '최초 공개일',
 			'libraries.sortLabels.startDate' => '시작일',
+			'libraries.sortLabels.airTime' => '방영 시간',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => '방영 시간',
 			'libraries.sortLabels.studio' => '스튜디오',
 			'libraries.sortLabels.random' => '무작위',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '최신 에피소드 추가일',
@@ -4176,7 +4171,6 @@ extension on TranslationsKo {
 			'playlists.noPlaylists' => '재생 목록을 찾을 수 없습니다',
 			'playlists.delete' => '재생 목록 삭제',
 			'playlists.removeItem' => '재생 목록에서 항목 제거',
-			'playlists.smartPlaylist' => '스마트 재생 목록',
 			'playlists.itemCount' => ({required Object count}) => '${count}개 항목',
 			'playlists.oneItem' => '1개 항목',
 			'playlists.emptyPlaylist' => '이 재생 목록은 비어 있습니다',
@@ -4184,8 +4178,6 @@ extension on TranslationsKo {
 			'playlists.deleteMessage' => ({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?',
 			'playlists.deleted' => '재생 목록이 삭제되었습니다',
 			'playlists.itemRemoved' => '재생 목록에서 제거됨',
-			'playlists.selectPlaylist' => '재생 목록 선택',
-			'playlists.searchPlaylists' => '재생 목록 검색...',
 			'playlists.errorDeleting' => '재생 목록 삭제 실패',
 			'playlists.errorReordering' => '재생 목록 항목 재정렬 실패',
 			'playlists.errorRemoving' => '재생 목록에서 제거 실패',
@@ -4383,12 +4375,12 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android가 Plezy를 제한된 대기 상태로 전환했습니다. 배터리 사용량을 "제한 없음"으로 설정하세요.',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => '다운로드 알림이 꺼져 있어 진행 상황과 제어 기능을 사용하지 못할 수 있습니다.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => '알림이 꺼져 있습니다. Android 13 이상에서는 장시간 백그라운드 다운로드에 알림이 필요합니다.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => '데이터 절약 모드가 켜져 있어 모바일 데이터로 백그라운드 다운로드를 할 수 없습니다. Wi-Fi에서는 계속 다운로드할 수 있습니다.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy가 백그라운드에 있을 때 다운로드가 반복해서 중지되었습니다. Plezy의 배터리 또는 백그라운드 사용 설정을 확인하세요.',
 			'downloads.backgroundWarning.openSettings' => '설정 열기',
 			'downloads.backgroundWarning.stillNotWorking' => '기기별 도움말',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '기기에 맞는 단계를 확인하세요. 문제가 계속되면 설정 › 로그 보기에서 로그를 보내 주세요.',
 			'downloads.backgroundWarning.dialogTitle' => '다운로드가 완료되지 않을 수 있음',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => '그래도 다운로드',

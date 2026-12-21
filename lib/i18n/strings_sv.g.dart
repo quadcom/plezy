@@ -755,7 +755,6 @@ class _Translations$accessibility$sv extends Translations$accessibility$en {
 	@override String get expandText => 'Expandera text';
 	@override String get collapseText => 'Fäll ihop text';
 	@override String get alphabetNavigation => 'Alfabetisk navigering';
-	@override String get alphabetScrollHint => 'Svep uppåt eller nedåt för att gå mellan bokstäver';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rad ${row} av ${rowCount}, kolumn ${column} av ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Rad ${row} av ${rowCount}';
 	@override String get autoScrollPlay => 'Starta automatisk rullning';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$sv extends Translations$playlists$en {
 	@override String get noPlaylists => 'Inga spellistor hittades';
 	@override String get delete => 'Ta bort spellista';
 	@override String get removeItem => 'Ta bort från spellista';
-	@override String get smartPlaylist => 'Smart spellista';
 	@override String itemCount({required Object count}) => '${count} objekt';
 	@override String get oneItem => '1 objekt';
 	@override String get emptyPlaylist => 'Denna spellista är tom';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$sv extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Är du säker på att du vill ta bort "${name}"?';
 	@override String get deleted => 'Spellistan har tagits bort';
 	@override String get itemRemoved => 'Objektet har tagits bort från spellistan';
-	@override String get selectPlaylist => 'Välj spellista';
-	@override String get searchPlaylists => 'Sök i spellistor...';
 	@override String get errorDeleting => 'Det gick inte att ta bort spellistan';
 	@override String get errorReordering => 'Det gick inte att flytta objektet i spellistan';
 	@override String get errorRemoving => 'Det gick inte att ta bort objektet från spellistan';
@@ -3452,7 +3448,6 @@ extension on TranslationsSv {
 			'accessibility.expandText' => 'Expandera text',
 			'accessibility.collapseText' => 'Fäll ihop text',
 			'accessibility.alphabetNavigation' => 'Alfabetisk navigering',
-			'accessibility.alphabetScrollHint' => 'Svep uppåt eller nedåt för att gå mellan bokstäver',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rad ${row} av ${rowCount}, kolumn ${column} av ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Rad ${row} av ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Starta automatisk rullning',
@@ -3880,9 +3875,9 @@ extension on TranslationsSv {
 			'libraries.sortLabels.officialRating' => 'Officiell klassificering',
 			'libraries.sortLabels.premiereDate' => 'Premiärdatum',
 			'libraries.sortLabels.startDate' => 'Startdatum',
+			'libraries.sortLabels.airTime' => 'Sändningstid',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Sändningstid',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Slumpmässigt',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum då senaste avsnittet lades till',
@@ -4187,7 +4182,6 @@ extension on TranslationsSv {
 			'playlists.noPlaylists' => 'Inga spellistor hittades',
 			'playlists.delete' => 'Ta bort spellista',
 			'playlists.removeItem' => 'Ta bort från spellista',
-			'playlists.smartPlaylist' => 'Smart spellista',
 			'playlists.itemCount' => ({required Object count}) => '${count} objekt',
 			'playlists.oneItem' => '1 objekt',
 			'playlists.emptyPlaylist' => 'Denna spellista är tom',
@@ -4195,8 +4189,6 @@ extension on TranslationsSv {
 			'playlists.deleteMessage' => ({required Object name}) => 'Är du säker på att du vill ta bort "${name}"?',
 			'playlists.deleted' => 'Spellistan har tagits bort',
 			'playlists.itemRemoved' => 'Objektet har tagits bort från spellistan',
-			'playlists.selectPlaylist' => 'Välj spellista',
-			'playlists.searchPlaylists' => 'Sök i spellistor...',
 			'playlists.errorDeleting' => 'Det gick inte att ta bort spellistan',
 			'playlists.errorReordering' => 'Det gick inte att flytta objektet i spellistan',
 			'playlists.errorRemoving' => 'Det gick inte att ta bort objektet från spellistan',
@@ -4394,12 +4386,12 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android har satt Plezy i ett begränsat vänteläge. Ställ in batterianvändningen på "Obegränsad".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Aviseringar om nedladdningar är avstängda, så förlopp och kontroller kanske inte är tillgängliga.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Aviseringar är avstängda. På Android 13 eller senare krävs de för långa bakgrundsnedladdningar.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing är aktiverad, vilket blockerar bakgrundsnedladdningar via mobildata. Nedladdningar bör fortfarande fungera via Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Nedladdningar stoppades upprepade gånger när Plezy kördes i bakgrunden. Kontrollera Plezys inställningar för batteri- eller bakgrundsanvändning.',
 			'downloads.backgroundWarning.openSettings' => 'Öppna inställningar',
 			'downloads.backgroundWarning.stillNotWorking' => 'Enhetsspecifik hjälp',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se anvisningar för din enhet eller skicka en logg från Inställningar › Visa loggar om problemet kvarstår.',
 			'downloads.backgroundWarning.dialogTitle' => 'Nedladdningar kanske inte slutförs',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Ladda ned ändå',

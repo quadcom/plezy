@@ -149,8 +149,8 @@ List<MediaSubtitleTrack> selectableSourceSubtitleTracks(
       .toList(growable: false);
 }
 
-/// Whether the player offers "Search subtitles" for [client]'s items: Plex
-/// by capability; a PlezyFin server when its `PlezyFin/Subtitles/Status`
+/// Whether the player offers "Search subtitles" for [client]'s items: only a
+/// PlezyFin server, when its `PlezyFin/Subtitles/Status`
 /// route exists and says Enabled and Allowed for this user
 /// (local/plans/subtitle-search-plezyfin.md). Until that status is known the
 /// row stays hidden and [loadStatus] is asked to read it; the client keeps
@@ -167,7 +167,7 @@ bool subtitleSearchOffered(
     if (known == null && !client.subtitleSearchStatusPending) loadStatus?.call(client);
     return known ?? false;
   }
-  return client?.capabilities.externalSubtitleSearch ?? false;
+  return false;
 }
 
 @visibleForTesting

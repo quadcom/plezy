@@ -140,70 +140,25 @@ void main() {
       // Jellyfin's own check (`BaseItem.IsAuthorizedToDelete`) never consults
       // `IsAdministrator` for library items, and only the first user created on
       // a server gets `EnableContentDeletion` for free.
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.jellyfin,
-          resolvedItemPermission: false,
-          isAdminActionAllowed: true,
-        ),
-        isFalse,
-      );
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.jellyfin,
-          resolvedItemPermission: true,
-          isAdminActionAllowed: false,
-        ),
-        isTrue,
-      );
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.jellyfin, resolvedItemPermission: false), isFalse);
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.jellyfin, resolvedItemPermission: true), isTrue);
     });
 
     test('Jellyfin fails closed when the permission is unknown', () {
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.jellyfin,
-          resolvedItemPermission: null,
-          isAdminActionAllowed: true,
-        ),
-        isFalse,
-      );
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.jellyfin, resolvedItemPermission: null), isFalse);
     });
 
     test('Emby follows the server answer, not the admin bit', () {
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.emby,
-          resolvedItemPermission: false,
-          isAdminActionAllowed: true,
-        ),
-        isFalse,
-      );
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.emby,
-          resolvedItemPermission: true,
-          isAdminActionAllowed: false,
-        ),
-        isTrue,
-      );
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: false), isFalse);
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: true), isTrue);
     });
 
     test('Emby fails closed when the permission is unknown', () {
-      expect(
-        isMediaDeletionAllowed(
-          itemBackend: MediaBackend.emby,
-          resolvedItemPermission: null,
-          isAdminActionAllowed: true,
-        ),
-        isFalse,
-      );
+      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: null), isFalse);
     });
 
     test('an item with no backend marker is never deletable', () {
-      expect(
-        isMediaDeletionAllowed(itemBackend: null, resolvedItemPermission: true, isAdminActionAllowed: true),
-        isFalse,
-      );
+      expect(isMediaDeletionAllowed(itemBackend: null, resolvedItemPermission: true), isFalse);
     });
   });
 

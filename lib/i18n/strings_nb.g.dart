@@ -755,7 +755,6 @@ class _Translations$accessibility$nb extends Translations$accessibility$en {
 	@override String get expandText => 'Utvid tekst';
 	@override String get collapseText => 'Fold sammen tekst';
 	@override String get alphabetNavigation => 'Alfabetisk navigasjon';
-	@override String get alphabetScrollHint => 'Sveip opp eller ned for å gå én bokstav om gangen';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rad ${row} av ${rowCount}, kolonne ${column} av ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Rad ${row} av ${rowCount}';
 	@override String get autoScrollPlay => 'Start automatisk rulling';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$nb extends Translations$playlists$en {
 	@override String get noPlaylists => 'Ingen spillelister funnet';
 	@override String get delete => 'Slett spilleliste';
 	@override String get removeItem => 'Fjern fra spilleliste';
-	@override String get smartPlaylist => 'Smart spilleliste';
 	@override String itemCount({required Object count}) => '${count} elementer';
 	@override String get oneItem => '1 element';
 	@override String get emptyPlaylist => 'Denne spillelisten er tom';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$nb extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Er du sikker på at du vil slette "${name}"?';
 	@override String get deleted => 'Spilleliste slettet';
 	@override String get itemRemoved => 'Fjernet fra spilleliste';
-	@override String get selectPlaylist => 'Velg spilleliste';
-	@override String get searchPlaylists => 'Søk i spillelister...';
 	@override String get errorDeleting => 'Kunne ikke slette spilleliste';
 	@override String get errorReordering => 'Kunne ikke omorganisere spillelisteelement';
 	@override String get errorRemoving => 'Kunne ikke fjerne fra spilleliste';
@@ -3452,7 +3448,6 @@ extension on TranslationsNb {
 			'accessibility.expandText' => 'Utvid tekst',
 			'accessibility.collapseText' => 'Fold sammen tekst',
 			'accessibility.alphabetNavigation' => 'Alfabetisk navigasjon',
-			'accessibility.alphabetScrollHint' => 'Sveip opp eller ned for å gå én bokstav om gangen',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rad ${row} av ${rowCount}, kolonne ${column} av ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Rad ${row} av ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Start automatisk rulling',
@@ -3880,9 +3875,9 @@ extension on TranslationsNb {
 			'libraries.sortLabels.officialRating' => 'Offisiell vurdering',
 			'libraries.sortLabels.premiereDate' => 'Premieredato',
 			'libraries.sortLabels.startDate' => 'Startdato',
+			'libraries.sortLabels.airTime' => 'Sendetid',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Sendetid',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Tilfeldig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Dato for sist lagt til episode',
@@ -4187,7 +4182,6 @@ extension on TranslationsNb {
 			'playlists.noPlaylists' => 'Ingen spillelister funnet',
 			'playlists.delete' => 'Slett spilleliste',
 			'playlists.removeItem' => 'Fjern fra spilleliste',
-			'playlists.smartPlaylist' => 'Smart spilleliste',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementer',
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Denne spillelisten er tom',
@@ -4195,8 +4189,6 @@ extension on TranslationsNb {
 			'playlists.deleteMessage' => ({required Object name}) => 'Er du sikker på at du vil slette "${name}"?',
 			'playlists.deleted' => 'Spilleliste slettet',
 			'playlists.itemRemoved' => 'Fjernet fra spilleliste',
-			'playlists.selectPlaylist' => 'Velg spilleliste',
-			'playlists.searchPlaylists' => 'Søk i spillelister...',
 			'playlists.errorDeleting' => 'Kunne ikke slette spilleliste',
 			'playlists.errorReordering' => 'Kunne ikke omorganisere spillelisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra spilleliste',
@@ -4394,12 +4386,12 @@ extension on TranslationsNb {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android har satt Plezy i begrenset hvilemodus. Sett batteribruken til «Ubegrenset».',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Varsler om nedlastinger er slått av, så fremdrift og kontroller kan være utilgjengelige.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Varsler er slått av. På Android 13 eller nyere kreves de for lange bakgrunnsnedlastinger.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Datasparing er slått på og blokkerer bakgrunnsnedlastinger via mobildata. Nedlastinger skal fortsatt fungere på Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Nedlastinger har stoppet gjentatte ganger mens Plezy var i bakgrunnen. Sjekk innstillingene for batteribruk eller bakgrunnsbruk for Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Åpne innstillinger',
 			'downloads.backgroundWarning.stillNotWorking' => 'Enhetsspesifikk hjelp',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se fremgangsmåten for enheten din, eller send en logg fra Innstillinger › Vis logger hvis problemet vedvarer.',
 			'downloads.backgroundWarning.dialogTitle' => 'Nedlastinger blir kanskje ikke fullført',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Last ned likevel',

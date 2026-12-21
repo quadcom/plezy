@@ -755,7 +755,6 @@ class _Translations$accessibility$da extends Translations$accessibility$en {
 	@override String get expandText => 'Udvid tekst';
 	@override String get collapseText => 'Fold tekst sammen';
 	@override String get alphabetNavigation => 'Alfabetnavigation';
-	@override String get alphabetScrollHint => 'Stryg op eller ned for at flytte ét bogstav';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Række ${row} af ${rowCount}, kolonne ${column} af ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Række ${row} af ${rowCount}';
 	@override String get autoScrollPlay => 'Start automatisk rulning';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$da extends Translations$playlists$en {
 	@override String get noPlaylists => 'Ingen playlister fundet';
 	@override String get delete => 'Slet playliste';
 	@override String get removeItem => 'Fjern fra playliste';
-	@override String get smartPlaylist => 'Smart playliste';
 	@override String itemCount({required Object count}) => '${count} elementer';
 	@override String get oneItem => '1 element';
 	@override String get emptyPlaylist => 'Denne playliste er tom';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$da extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Er du sikker på, at du vil slette "${name}"?';
 	@override String get deleted => 'Playliste slettet';
 	@override String get itemRemoved => 'Fjernet fra playliste';
-	@override String get selectPlaylist => 'Vælg playliste';
-	@override String get searchPlaylists => 'Søg i playlister...';
 	@override String get errorDeleting => 'Kunne ikke slette playliste';
 	@override String get errorReordering => 'Kunne ikke ændre rækkefølge på playlisteelement';
 	@override String get errorRemoving => 'Kunne ikke fjerne fra playliste';
@@ -3452,7 +3448,6 @@ extension on TranslationsDa {
 			'accessibility.expandText' => 'Udvid tekst',
 			'accessibility.collapseText' => 'Fold tekst sammen',
 			'accessibility.alphabetNavigation' => 'Alfabetnavigation',
-			'accessibility.alphabetScrollHint' => 'Stryg op eller ned for at flytte ét bogstav',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Række ${row} af ${rowCount}, kolonne ${column} af ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Række ${row} af ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Start automatisk rulning',
@@ -3880,9 +3875,9 @@ extension on TranslationsDa {
 			'libraries.sortLabels.officialRating' => 'Officiel vurdering',
 			'libraries.sortLabels.premiereDate' => 'Premieredato',
 			'libraries.sortLabels.startDate' => 'Startdato',
+			'libraries.sortLabels.airTime' => 'Sendetid',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Sendetid',
 			'libraries.sortLabels.studio' => 'Studie',
 			'libraries.sortLabels.random' => 'Tilfældig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Dato for senest tilføjede episode',
@@ -4187,7 +4182,6 @@ extension on TranslationsDa {
 			'playlists.noPlaylists' => 'Ingen playlister fundet',
 			'playlists.delete' => 'Slet playliste',
 			'playlists.removeItem' => 'Fjern fra playliste',
-			'playlists.smartPlaylist' => 'Smart playliste',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementer',
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Denne playliste er tom',
@@ -4195,8 +4189,6 @@ extension on TranslationsDa {
 			'playlists.deleteMessage' => ({required Object name}) => 'Er du sikker på, at du vil slette "${name}"?',
 			'playlists.deleted' => 'Playliste slettet',
 			'playlists.itemRemoved' => 'Fjernet fra playliste',
-			'playlists.selectPlaylist' => 'Vælg playliste',
-			'playlists.searchPlaylists' => 'Søg i playlister...',
 			'playlists.errorDeleting' => 'Kunne ikke slette playliste',
 			'playlists.errorReordering' => 'Kunne ikke ændre rækkefølge på playlisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra playliste',
@@ -4394,12 +4386,12 @@ extension on TranslationsDa {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android har sat Plezy i begrænset standbytilstand. Indstil batteriforbruget til "Ubegrænset".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Notifikationer om downloads er slået fra, så status og betjeningsknapper muligvis ikke er tilgængelige.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Notifikationer er slået fra. På Android 13 eller nyere er de nødvendige ved lange downloads i baggrunden.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Datasparefunktionen er slået til, hvilket blokerer downloads i baggrunden via mobildata. Downloads bør stadig køre på Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads stoppede gentagne gange, mens Plezy var i baggrunden. Tjek Plezys indstillinger for batteriforbrug eller baggrundsaktivitet.',
 			'downloads.backgroundWarning.openSettings' => 'Åbn indstillinger',
 			'downloads.backgroundWarning.stillNotWorking' => 'Enhedsspecifik hjælp',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se vejledningen til din enhed, eller send en logfil fra Indstillinger › Vis logfiler, hvis problemet fortsætter.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads bliver muligvis ikke færdige',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Download alligevel',

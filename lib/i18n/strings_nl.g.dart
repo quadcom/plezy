@@ -755,7 +755,6 @@ class _Translations$accessibility$nl extends Translations$accessibility$en {
 	@override String get expandText => 'Tekst uitvouwen';
 	@override String get collapseText => 'Tekst samenvouwen';
 	@override String get alphabetNavigation => 'Alfabetische navigatie';
-	@override String get alphabetScrollHint => 'Veeg omhoog of omlaag om per letter te bewegen';
 	@override String rowColumnPosition({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rij ${row} van ${rowCount}, kolom ${column} van ${columnCount}';
 	@override String rowPosition({required Object row, required Object rowCount}) => 'Rij ${row} van ${rowCount}';
 	@override String get autoScrollPlay => 'Automatisch scrollen starten';
@@ -1527,7 +1526,6 @@ class _Translations$playlists$nl extends Translations$playlists$en {
 	@override String get noPlaylists => 'Geen afspeellijsten gevonden';
 	@override String get delete => 'Afspeellijst verwijderen';
 	@override String get removeItem => 'Verwijderen uit afspeellijst';
-	@override String get smartPlaylist => 'Slimme afspeellijst';
 	@override String itemCount({required Object count}) => '${count} items';
 	@override String get oneItem => '1 item';
 	@override String get emptyPlaylist => 'Deze afspeellijst is leeg';
@@ -1535,8 +1533,6 @@ class _Translations$playlists$nl extends Translations$playlists$en {
 	@override String deleteMessage({required Object name}) => 'Weet je zeker dat je "${name}" wilt verwijderen?';
 	@override String get deleted => 'Afspeellijst verwijderd';
 	@override String get itemRemoved => 'Verwijderd uit afspeellijst';
-	@override String get selectPlaylist => 'Afspeellijst selecteren';
-	@override String get searchPlaylists => 'Afspeellijsten zoeken...';
 	@override String get errorDeleting => 'Afspeellijst verwijderen mislukt';
 	@override String get errorReordering => 'Afspeellijstitem herschikken mislukt';
 	@override String get errorRemoving => 'Verwijderen uit afspeellijst mislukt';
@@ -3452,7 +3448,6 @@ extension on TranslationsNl {
 			'accessibility.expandText' => 'Tekst uitvouwen',
 			'accessibility.collapseText' => 'Tekst samenvouwen',
 			'accessibility.alphabetNavigation' => 'Alfabetische navigatie',
-			'accessibility.alphabetScrollHint' => 'Veeg omhoog of omlaag om per letter te bewegen',
 			'accessibility.rowColumnPosition' => ({required Object row, required Object rowCount, required Object column, required Object columnCount}) => 'Rij ${row} van ${rowCount}, kolom ${column} van ${columnCount}',
 			'accessibility.rowPosition' => ({required Object row, required Object rowCount}) => 'Rij ${row} van ${rowCount}',
 			'accessibility.autoScrollPlay' => 'Automatisch scrollen starten',
@@ -3880,9 +3875,9 @@ extension on TranslationsNl {
 			'libraries.sortLabels.officialRating' => 'Officiële beoordeling',
 			'libraries.sortLabels.premiereDate' => 'Premièredatum',
 			'libraries.sortLabels.startDate' => 'Begindatum',
+			'libraries.sortLabels.airTime' => 'Uitzendtijd',
 			_ => null,
 		} ?? switch (path) {
-			'libraries.sortLabels.airTime' => 'Uitzendtijd',
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Willekeurig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum laatst toegevoegde aflevering',
@@ -4187,7 +4182,6 @@ extension on TranslationsNl {
 			'playlists.noPlaylists' => 'Geen afspeellijsten gevonden',
 			'playlists.delete' => 'Afspeellijst verwijderen',
 			'playlists.removeItem' => 'Verwijderen uit afspeellijst',
-			'playlists.smartPlaylist' => 'Slimme afspeellijst',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'Deze afspeellijst is leeg',
@@ -4195,8 +4189,6 @@ extension on TranslationsNl {
 			'playlists.deleteMessage' => ({required Object name}) => 'Weet je zeker dat je "${name}" wilt verwijderen?',
 			'playlists.deleted' => 'Afspeellijst verwijderd',
 			'playlists.itemRemoved' => 'Verwijderd uit afspeellijst',
-			'playlists.selectPlaylist' => 'Afspeellijst selecteren',
-			'playlists.searchPlaylists' => 'Afspeellijsten zoeken...',
 			'playlists.errorDeleting' => 'Afspeellijst verwijderen mislukt',
 			'playlists.errorReordering' => 'Afspeellijstitem herschikken mislukt',
 			'playlists.errorRemoving' => 'Verwijderen uit afspeellijst mislukt',
@@ -4394,12 +4386,12 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android heeft Plezy in een beperkte stand-bymodus geplaatst. Stel het batterijgebruik in op "Onbeperkt".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Downloadmeldingen zijn uitgeschakeld, waardoor voortgang en bediening mogelijk niet beschikbaar zijn.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Meldingen zijn uitgeschakeld. Op Android 13 of nieuwer zijn ze vereist voor langdurige downloads op de achtergrond.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing is ingeschakeld en blokkeert downloads op de achtergrond via mobiele data. Via Wi-Fi zouden downloads nog wel moeten werken.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads zijn herhaaldelijk gestopt terwijl Plezy op de achtergrond draaide. Controleer de instellingen voor het batterij- of achtergrondgebruik van Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Instellingen openen',
 			'downloads.backgroundWarning.stillNotWorking' => 'Apparaatspecifieke hulp',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Bekijk de stappen voor je apparaat of stuur een logbestand vanuit Instellingen › Logbestanden bekijken als het probleem aanhoudt.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads worden mogelijk niet voltooid',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Toch downloaden',

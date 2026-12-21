@@ -13,7 +13,6 @@ import '../../utils/app_logger.dart';
 import '../../utils/error_message_utils.dart';
 import '../../utils/continuation_pagination_coordinator.dart';
 import '../../utils/music_navigation.dart';
-import '../../widgets/app_icon.dart';
 import '../../widgets/desktop_app_bar.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../focus/dpad_select_long_press_controller.dart';
@@ -63,11 +62,6 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
 
   @override
   bool get hasItems => items.isNotEmpty;
-
-  /// True when the playlist can't be reordered or have items removed.
-  /// Currently only Plex smart playlists (server-side rule-based; managed via
-  /// filter rules, not direct edits). Jellyfin has no equivalent concept.
-  bool get _isReadOnly => widget.playlist.smart;
 
   /// Audio playlists play through the music session (mini-player /
   /// now-playing) instead of the video play-queue launcher.
@@ -122,25 +116,22 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
         showDownload: isDownloadablePlaylist && (items.isNotEmpty || hasRule),
         onDownload: _downloadPlaylist,
       ),
-      // Delete works on both backends now (Jellyfin uses /Items/{id} DELETE,
-      // wrapped in the neutral [MediaServerClient.deletePlaylist]). Smart
-      // playlists are still skipped — they're a Plex concept and are
-      // managed server-side via filter rules, not via DELETE.
-      if (!widget.playlist.smart)
-        FocusableAction(
-          icon: Symbols.delete_rounded,
-          tooltip: t.playlists.delete,
-          onPressed: _deletePlaylist,
-          iconColor: Colors.red,
-        ),
+      // Jellyfin deletes through /Items/{id} DELETE, wrapped in the neutral
+      // [MediaServerClient.deletePlaylist].
+      FocusableAction(
+        icon: Symbols.delete_rounded,
+        tooltip: t.playlists.delete,
+        onPressed: _deletePlaylist,
+        iconColor: Colors.red,
+      ),
     ];
   }
 
-  // Focus management for regular (non-smart) reorderable lists
+  // Focus management for the reorderable list
   final FocusNode _listFocusNode = FocusNode(debugLabel: 'playlist_list');
   final FocusNode _continuationRetryFocusNode = FocusNode(debugLabel: 'playlist_continuation_retry');
 
-  // Navigation state for regular (non-smart) playlists
+  // Navigation state for the reorderable list
   int _focusedIndex = 0;
   int _focusedColumn = 0; // 0=content, 1=drag handle, 2=remove button
   final ValueNotifier<int> _focusRevision = ValueNotifier<int>(0);
@@ -174,7 +165,7 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
 
   bool get _isPlaylistFullyLoaded => _continuation.totalCount != null && items.length >= _continuation.totalCount!;
 
-  bool get _canEditPlaylist => !_isReadOnly && _isPlaylistFullyLoaded;
+  bool get _canEditPlaylist => _isPlaylistFullyLoaded;
   bool get _canMutatePlaylist => _canEditPlaylist && !_isPlaylistMutationPending;
 
   @override
@@ -265,29 +256,21 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
             _focusedIndex = 0;
             _focusedColumn = 0;
           });
-          if (_isReadOnly) {
-            firstItemFocusNode.requestFocus();
-          } else {
-            _listFocusNode.requestFocus();
-          }
+          _listFocusNode.requestFocus();
         }
       });
     }
   }
 
-  /// Navigate from app bar down to content - overridden to handle both grid and list
+  /// Navigate from app bar down to content: the reorderable list, not a grid.
   @override
   void navigateToGrid() {
     if (!hasItems) return;
 
-    if (_isReadOnly) {
-      super.navigateToGrid();
-    } else {
-      setState(() {
-        isAppBarFocused = false;
-      });
-      _listFocusNode.requestFocus();
-    }
+    setState(() {
+      isAppBarFocused = false;
+    });
+    _listFocusNode.requestFocus();
   }
 
   Future<void> _downloadPlaylist() => downloadPlaylist(
@@ -694,9 +677,9 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
     final isKeyboardMode = InputModeTracker.isKeyboardMode(context);
     final allowsNativeBackGesture = PlatformDetector.isHandheldIOS(context);
 
-    // For regular playlists, wrap the scroll view with the Focus widget
-    // (Focus is a RenderObject widget and cannot directly wrap a sliver)
-    final needsListFocus = !_isReadOnly && items.isNotEmpty;
+    // Wrap the scroll view with the list's Focus widget (Focus is a
+    // RenderObject widget and cannot directly wrap a sliver)
+    final needsListFocus = items.isNotEmpty;
 
     Widget scrollView = CustomScrollView(
       primary: true,
@@ -704,45 +687,20 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
         CustomAppBar(
           title: Column(
             crossAxisAlignment: .start,
-            children: [
-              Text(widget.playlist.title, style: const TextStyle(fontSize: 16)),
-              if (widget.playlist.smart)
-                Row(
-                  mainAxisSize: .min,
-                  children: [
-                    AppIcon(
-                      Symbols.auto_awesome_rounded,
-                      fill: 1,
-                      size: 12,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      t.playlists.smartPlaylist,
-                      style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.primary, fontWeight: .normal),
-                    ),
-                  ],
-                ),
-            ],
+            children: [Text(widget.playlist.title, style: const TextStyle(fontSize: 16))],
           ),
           actions: buildFocusableAppBarActions(),
         ),
         ...buildStateSlivers(),
         if (items.isNotEmpty) ...[
-          if (_isReadOnly)
-            // Smart playlists / Jellyfin playlists: focusable grid view
-            // (read-only, no reordering or removal)
-            buildFocusableGrid(items: items, onRefresh: updateItem, shape: _isAudioPlaylist ? CardShape.square : null)
-          else
-            // Plex regular playlists: sliver reorderable list
-            _buildReorderableList(),
+          _buildReorderableList(),
           if (_continuation.isLoading || _continuation.error != null)
             ContinuationStatusSliver(
               error: _continuation.error,
               onRetry: _retryPlaylistContinuation,
               retryFocusNode: _continuationRetryFocusNode,
               errorContext: widget.playlist.title,
-              onNavigateUp: _isReadOnly ? navigateToGrid : _listFocusNode.requestFocus,
+              onNavigateUp: _listFocusNode.requestFocus,
               onBack: handleBackFromContent,
             ),
         ],

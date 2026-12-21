@@ -8,7 +8,6 @@ import '../focus/key_event_utils.dart';
 import '../i18n/strings.g.dart';
 import '../media/library_query.dart';
 import '../media/media_item.dart';
-import '../media/media_playlist.dart';
 import '../media/media_server_client.dart';
 import '../utils/media_server_http_client.dart';
 import 'app_icon.dart';
@@ -215,40 +214,6 @@ class _PickerDialogScaffoldState<T> extends State<_PickerDialogScaffold<T>> {
         ),
         actions: [DialogActionButton(onPressed: () => Navigator.pop(context), label: t.common.cancel)],
       ),
-    );
-  }
-}
-
-/// Dialog to select a playlist or create a new one.
-class PlaylistSelectionDialog extends StatelessWidget {
-  final MediaServerClient client;
-
-  const PlaylistSelectionDialog({super.key, required this.client});
-
-  @override
-  Widget build(BuildContext context) {
-    return _PickerDialogScaffold<MediaPlaylist>(
-      title: t.playlists.selectPlaylist,
-      searchHint: t.playlists.searchPlaylists,
-      emptyMessage: t.playlists.noPlaylists,
-      loadPage: (start, size, abort) =>
-          client.fetchPlaylistsPage(playlistType: 'video', smart: false, start: start, size: size, abort: abort),
-      itemTitle: (playlist) => playlist.title,
-      itemBuilder: (context, playlist) {
-        final leafCount = playlist.leafCount;
-        final subtitleText = leafCount == 1 ? t.playlists.oneItem : t.playlists.itemCount(count: leafCount ?? 0);
-        return FocusableListTile(
-          leading: playlist.smart
-              ? const AppIcon(Symbols.auto_awesome_rounded, fill: 1)
-              : const AppIcon(Symbols.playlist_play_rounded, fill: 1),
-          title: Text(playlist.title),
-          subtitle: playlist.leafCount != null ? Text(subtitleText) : null,
-          onTap: playlist.smart
-              ? null // Disable smart playlists
-              : () => Navigator.pop(context, playlist.id),
-          enabled: !playlist.smart,
-        );
-      },
     );
   }
 }
