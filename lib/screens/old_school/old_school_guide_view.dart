@@ -499,10 +499,14 @@ class _OldSchoolGuideViewState extends State<OldSchoolGuideView> {
       onKeyEvent: _onKey,
       child: Stack(
         children: [
+          // Always a ClipPath, cutting the hole only while video shows: swapping
+          // the wrapper in and out rebuilt the whole guide and reset its
+          // scroll position (local/plans/iptv-guide-scroll.md).
           Positioned.fill(
-            child: widget.videoActive
-                ? ClipPath(clipper: OldSchoolHoleClipper(layout.windowRect), child: content)
-                : content,
+            child: ClipPath(
+              clipper: widget.videoActive ? OldSchoolHoleClipper(layout.windowRect) : null,
+              child: content,
+            ),
           ),
           Positioned.fromRect(rect: layout.windowRect, child: _buildWindow(context)),
           _buildExit(context),

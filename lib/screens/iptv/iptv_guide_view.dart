@@ -587,8 +587,11 @@ class _IptvGuideViewState extends State<IptvGuideView> {
       onFocusChange: (_) => setState(() {}),
       child: Stack(
         children: [
+          // Always a ClipPath, cutting the hole only while video shows: swapping
+          // the wrapper in and out rebuilt the whole guide, and the channel
+          // list jumped back to the top (local/plans/iptv-guide-scroll.md).
           Positioned.fill(
-            child: cutOut ? ClipPath(clipper: OldSchoolHoleClipper(layout.windowRect), child: content) : content,
+            child: ClipPath(clipper: cutOut ? OldSchoolHoleClipper(layout.windowRect) : null, child: content),
           ),
           Positioned.fromRect(rect: layout.windowRect, child: _buildWindow(context)),
           _buildExit(context),
