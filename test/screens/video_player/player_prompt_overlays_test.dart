@@ -380,7 +380,7 @@ AnimatedPositioned _promptPosition(WidgetTester tester) {
 MediaItem _episode() {
   return testMediaItem(
     id: 'episode-2',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.episode,
     title: 'Episode 2',
     parentIndex: 1,
@@ -391,13 +391,13 @@ MediaItem _episode() {
 MediaItem _thumbEpisode() {
   return testMediaItem(
     id: 'episode-2',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.episode,
     title: 'Episode 2',
     parentIndex: 1,
     index: 2,
     serverId: 'server-1',
-    thumbPath: '/library/metadata/episode-2/thumb/1',
+    thumbPath: '/Items/episode-2/Images/Primary?tag=abc',
   );
 }
 

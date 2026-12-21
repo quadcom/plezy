@@ -16,7 +16,7 @@ class _StatePlayer extends Fake implements Player {
   _StatePlayer(this.state);
 }
 
-MediaItem _film({String? library = 'Movies', MediaKind kind = MediaKind.movie}) => MediaItem.plex(
+MediaItem _film({String? library = 'Movies', MediaKind kind = MediaKind.movie}) => MediaItem.jellyfin(
   id: 'm1',
   kind: kind,
   title: 'Real Steel',
@@ -26,7 +26,7 @@ MediaItem _film({String? library = 'Movies', MediaKind kind = MediaKind.movie}) 
   libraryTitle: library,
 );
 
-MediaItem _episode({String? library = 'TV'}) => MediaItem.plex(
+MediaItem _episode({String? library = 'TV'}) => MediaItem.jellyfin(
   id: 'e1',
   kind: MediaKind.episode,
   title: 'Pilot',

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:plezy/media/library_layout.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_library.dart';
@@ -6,24 +9,24 @@ import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/services/base_shared_preferences_service.dart';
 import 'package:plezy/services/storage_service.dart';
 
+import '../test_helpers/backend_client_fixtures.dart';
+import '../test_helpers/http_fixtures.dart';
 import '../test_helpers/prefs.dart';
 
 void main() {
   setUp(resetSharedPreferencesForTest);
 
   group('HiddenLibrariesProvider', () {
-    test('device mode: folded and Not shown are kept apart, server-hidden reads as folded', () async {
+    test('device mode: server-hidden reads as folded', () async {
       final p = HiddenLibrariesProvider();
       await p.ensureInitialized();
-      await p.hideLibrary('srv-plex:1');
+      await p.hideLibrary('srv-other:1');
 
       var notified = 0;
       p.addListener(() => notified++);
       const libraries = [
         MediaLibrary(id: 'kids', backend: MediaBackend.jellyfin, title: 'Kids', hidden: true, serverId: 'srv-jf'),
         MediaLibrary(id: 'movies', backend: MediaBackend.jellyfin, title: 'Movies', serverId: 'srv-jf'),
-        // Plex's own hidden flag is not a choice made in a client.
-        MediaLibrary(id: '2', backend: MediaBackend.plex, title: 'Plex', hidden: true, serverId: 'srv-plex'),
       ];
       p.syncLibraries(libraries);
       final kids = libraries.first.globalKey;
@@ -31,25 +34,65 @@ void main() {
       expect(p.stateOf(libraries.first), LibraryState.folded);
       expect(p.stateOf(libraries.last), LibraryState.shown);
       expect(p.foldedLibraryKeys, {kids});
-      expect(p.hiddenLibraryKeys, {'srv-plex:1', kids});
+      expect(p.hiddenLibraryKeys, {'srv-other:1', kids});
       expect(p.offLibraryKeys, isEmpty);
       expect(notified, 1);
 
       p.syncLibraries(libraries);
       expect(notified, 1);
 
-      await p.setLibraryState(libraries.last, LibraryState.off);
-      expect(p.offLibraryKeys, {libraries.last.globalKey});
-      expect(p.hiddenLibraryKeys, contains(libraries.last.globalKey));
+      p.dispose();
+    });
+
+    test('device mode: Not shown is kept apart from folded and survives a new provider', () async {
+      final posted = <Map<String, dynamic>>[];
+      final client = testJellyfinClient(
+        connection: testJellyfinConnection(machineId: 'srv-jf'),
+        handler: (request) async {
+          // Not a PlezyFin server, so the provider stays in device mode.
+          if (request.url.path == '/System/Info/Public') return jsonResponse({'Id': 'srv-jf'});
+          if (request.method == 'GET' && request.url.path == '/Users/Me') {
+            return jsonResponse({
+              'Configuration': {'MyMediaExcludes': <String>[]},
+            });
+          }
+          if (request.method == 'POST' && request.url.path == '/Users/user-1/Configuration') {
+            posted.add(jsonDecode(request.body) as Map<String, dynamic>);
+            return http.Response('', 204);
+          }
+          return http.Response('', 404);
+        },
+      );
+      addTearDown(client.close);
+      final p = HiddenLibrariesProvider();
+      addTearDown(p.dispose);
+      await p.ensureInitialized();
+      p.bind(
+        clientFor: (serverId) => serverId.toString() == 'srv-jf' ? client : null,
+        onServerHiddenChanged: (_, _) {},
+      );
+      const libraries = [
+        MediaLibrary(id: 'kids', backend: MediaBackend.jellyfin, title: 'Kids', hidden: true, serverId: 'srv-jf'),
+        MediaLibrary(id: 'movies', backend: MediaBackend.jellyfin, title: 'Movies', serverId: 'srv-jf'),
+      ];
+      p.syncLibraries(libraries);
+      await p.refreshAccount();
+      expect(p.isAccountLayout, isFalse);
+      final kids = libraries.first.globalKey;
+      final movies = libraries.last;
+
+      await p.setLibraryState(movies, LibraryState.off);
+
+      expect(posted.single['MyMediaExcludes'], ['movies']);
+      expect(p.offLibraryKeys, {movies.globalKey});
+      expect(p.hiddenLibraryKeys, contains(movies.globalKey));
       expect(p.foldedLibraryKeys, {kids});
 
       final again = HiddenLibrariesProvider();
+      addTearDown(again.dispose);
       await again.ensureInitialized();
       again.syncLibraries(libraries);
-      expect(again.stateOf(libraries.last), LibraryState.off);
-
-      p.dispose();
-      again.dispose();
+      expect(again.stateOf(movies), LibraryState.off);
     });
 
     test('starts uninitialized and exposes empty set', () async {

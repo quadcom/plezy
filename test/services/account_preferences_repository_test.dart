@@ -9,7 +9,7 @@ import 'package:plezy/models/jellyfin/jellyfin_account_preferences.dart';
 import 'package:plezy/services/account_preferences_repository.dart';
 
 void main() {
-  const ref = AccountRef.plex(accountConnectionId: 'parent', homeUserUuid: 'home');
+  const ref = AccountRef.mediaBrowser(backend: MediaBackend.jellyfin, connectionId: 'parent/home');
   const oldPreferences = AccountPreferences(preferredAudioLanguage: 'jpn');
   const currentPreferences = AccountPreferences(preferredAudioLanguage: 'fra');
 
@@ -22,7 +22,7 @@ void main() {
         ref,
         AccountPreferencesPatch({
           AccountPreferenceKey.autoSelectAudio: false,
-          AccountPreferenceKey.hidePlayedInLatest: true,
+          AccountPreferenceKey.autoPlayNextEpisode: true,
         }),
       ),
       throwsA(isA<UnsupportedError>()),
@@ -340,7 +340,7 @@ class _PendingSource extends AccountPreferencesSource {
   AccountPreferencesPatch? written;
 
   @override
-  AccountPreferencesCapabilities get capabilities => AccountPreferencesCapabilities.plex;
+  AccountPreferencesCapabilities get capabilities => AccountPreferencesCapabilities.jellyfin;
 
   @override
   Future<AccountPreferences> read() {

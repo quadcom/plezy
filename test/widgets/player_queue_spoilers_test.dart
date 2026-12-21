@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/play_queue.dart';
@@ -324,7 +323,6 @@ PlaybackStateProvider _playbackWithQueue() {
         _episode('watched-episode', title: 'Watched Episode', viewCount: 1),
         testMediaItem(
           id: 'movie',
-          backend: MediaBackend.plex,
           kind: MediaKind.movie,
           title: 'Movie',
           thumbPath: 'https://example.invalid/movie.jpg',
@@ -338,7 +336,6 @@ PlaybackStateProvider _playbackWithQueue() {
 MediaItem _episode(String id, {required String title, int? viewCount}) {
   return testMediaItem(
     id: id,
-    backend: MediaBackend.plex,
     kind: MediaKind.episode,
     title: title,
     grandparentTitle: 'Show',

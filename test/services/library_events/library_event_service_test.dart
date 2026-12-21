@@ -10,8 +10,11 @@ import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/services/library_events/library_event_service.dart';
+import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/library_events/library_event_socket.dart';
-import 'package:plezy/services/library_events/plex_library_event_socket.dart';
+import 'package:plezy/services/library_events/media_browser_library_event_socket.dart';
+import 'package:plezy/services/library_events/old_school_guide_events.dart';
+import 'package:plezy/services/library_events/remote_user_data_events.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/utils/deletion_notifier.dart';
 import 'package:plezy/utils/library_content_notifier.dart';
@@ -58,11 +61,11 @@ class _FakeClient implements MediaServerClient {
   String? get serverName => serverIdValue;
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
   ServerCapabilities get capabilities =>
-      supportsEvents ? ServerCapabilities.plex : const ServerCapabilities(libraryChangeEvents: false);
+      supportsEvents ? ServerCapabilities.jellyfin : const ServerCapabilities(libraryChangeEvents: false);
 
   @override
   LibraryEventChannel? createLibraryEventChannel() {
@@ -122,10 +125,7 @@ void main() {
           final transport = _PushTransport();
           var available = false;
           var connections = 0;
-          final channel = PlexLibraryEventSocket(
-            serverId: ServerId('server_1'),
-            baseUrl: () => 'http://server.invalid',
-            token: () => 'token',
+          final channel = _pushSocket(
             debounce: Duration.zero,
             retryBaseDelay: const Duration(seconds: 5),
             maxConnectAttempts: 2,
@@ -184,10 +184,7 @@ void main() {
     fakeAsync((async) {
       final transport = _PushTransport();
       var connections = 0;
-      final channel = PlexLibraryEventSocket(
-        serverId: ServerId('server_1'),
-        baseUrl: () => 'http://server.invalid',
-        token: () => 'token',
+      final channel = _pushSocket(
         debounce: Duration.zero,
         retryBaseDelay: const Duration(seconds: 5),
         channelFactory: (_) => (
@@ -361,6 +358,27 @@ void main() {
   });
 }
 
+/// A real PlezyFin (Jellyfin) push socket over an injected transport; the
+/// retry budget and backoff under test live in the shared socket base.
+MediaBrowserLibraryEventSocket _pushSocket({
+  required Duration debounce,
+  required Duration retryBaseDelay,
+  int maxConnectAttempts = 5,
+  required LibraryEventChannelFactory channelFactory,
+}) => MediaBrowserLibraryEventSocket(
+  serverId: ServerId('server_1'),
+  dialect: MediaBrowserDialect.jellyfin,
+  baseUrl: () => 'http://server.invalid',
+  accessToken: 'token',
+  deviceId: 'device',
+  oldSchoolGuideEvents: OldSchoolGuideEvents(),
+  remoteUserDataEvents: RemoteUserDataEvents(),
+  debounce: debounce,
+  retryBaseDelay: retryBaseDelay,
+  maxConnectAttempts: maxConnectAttempts,
+  channelFactory: channelFactory,
+);
+
 class _SocketClient extends _FakeClient {
   _SocketClient(this.channel) : super('server_1');
 
@@ -382,11 +400,10 @@ class _PushTransport implements WebSocketChannel, WebSocketSink {
   void addChange(String libraryId) {
     _frames.add(
       jsonEncode({
-        'NotificationContainer': {
-          'type': 'timeline',
-          'TimelineEntry': [
-            {'identifier': 'com.plexapp.plugins.library', 'sectionID': libraryId, 'state': 5, 'type': 1},
-          ],
+        'MessageType': 'LibraryChanged',
+        'Data': {
+          'ItemsAdded': ['item'],
+          'CollectionFolders': [libraryId],
         },
       }),
     );

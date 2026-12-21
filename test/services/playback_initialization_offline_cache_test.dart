@@ -11,14 +11,13 @@ import 'package:plezy/media/media_backend.dart';
 
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_server_client.dart';
+import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/services/cached_playback_metadata_service.dart';
 import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/jellyfin_media_info_mapper.dart';
 import 'package:plezy/services/playback_initialization_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_mappers.dart';
 import 'package:plezy/services/saf_storage_service.dart';
 import 'package:plezy/services/settings_service.dart';
 
@@ -46,7 +45,6 @@ void main() {
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(db);
     JellyfinApiCache.initialize(db);
   });
 
@@ -61,20 +59,20 @@ void main() {
     }
   });
 
-  test('pure-offline playback loads cached Plex media source info without a client', () async {
+  test('pure-offline playback loads cached media source info without a client', () async {
     await _insertDownloaded(
       db,
       serverId: ServerId('srv-1'),
       ratingKey: 'movie-1',
       videoFilePath: 'content://offline/movie-1',
     );
-    await PlexApiCache.instance.put(ServerId('srv-1'), '/library/metadata/movie-1', _plexMetadataEnvelope());
+    await _putJellyfinMovie();
 
     final result = await PlaybackInitializationService(database: db).getPlaybackData(
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -105,7 +103,7 @@ void main() {
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'track-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.track,
           serverId: ServerId('srv-1'),
         ),
@@ -127,14 +125,14 @@ void main() {
       ratingKey: 'movie-1',
       videoFilePath: 'content://offline/movie-1',
     );
-    await PlexApiCache.instance.put(ServerId('srv-1'), '/library/metadata/movie-1', _plexMetadataEnvelope());
+    await _putJellyfinMovie();
     final client = _FailingPlaybackClient(serverId: ServerId('srv-1'));
 
     final result = await PlaybackInitializationService(client: client, database: db).getPlaybackData(
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -150,7 +148,7 @@ void main() {
     expect(result.mediaInfo?.audioTracks.single.languageCode, 'eng');
   });
 
-  test('pure-offline playback uses cached Plex media source for selected version', () async {
+  test('pure-offline playback uses cached media source for selected version', () async {
     await _insertDownloaded(
       db,
       serverId: ServerId('srv-1'),
@@ -158,17 +156,13 @@ void main() {
       videoFilePath: 'content://offline/movie-1-v2',
       mediaIndex: 1,
     );
-    await PlexApiCache.instance.put(
-      ServerId('srv-1'),
-      '/library/metadata/movie-1',
-      _plexMetadataEnvelope(includeSecondVersion: true),
-    );
+    await _putJellyfinMovie(includeSecondVersion: true);
 
     final result = await PlaybackInitializationService(database: db).getPlaybackData(
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -193,17 +187,13 @@ void main() {
       mediaIndex: 1,
       mediaSourceId: 'source-b',
     );
-    await PlexApiCache.instance.put(
-      ServerId('srv-1'),
-      '/library/metadata/movie-1',
-      _plexMetadataEnvelope(includeSecondVersion: true),
-    );
+    await _putJellyfinMovie(includeSecondVersion: true);
 
     final result = await PlaybackInitializationService(database: db).getPlaybackData(
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -232,7 +222,7 @@ void main() {
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -264,7 +254,7 @@ void main() {
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -350,7 +340,7 @@ void main() {
       PlaybackInitializationOptions(
         metadata: testMediaItem(
           id: 'movie-1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           serverId: ServerId('srv-1'),
         ),
@@ -369,47 +359,49 @@ void main() {
     );
   });
 
-  test('cache-only playback extras fills missing Plex marker types from chapters', () async {
-    await PlexApiCache.instance.put(ServerId('srv-1'), '/library/metadata/movie-1', _plexMetadataEnvelope());
+  test('cache-only playback extras fills missing marker types from chapters', () async {
+    await _putJellyfinMovie();
 
     final extras = await CachedPlaybackMetadataService.fetchPlaybackExtras(
-      backend: MediaBackend.plex,
-      cacheServerId: 'srv-1',
+      backend: MediaBackend.jellyfin,
+      cacheServerId: 'srv-1/user-1',
       itemId: 'movie-1',
     );
 
-    expect(extras?.chapters.single.title, 'Intro');
+    expect(extras?.chapters.map((c) => c.title), ['Intro', 'Movie']);
     expect(extras?.markers.map((m) => m.type), ['intro', 'credits']);
   });
 
-  test('Plex extras parser skips malformed entries and keeps valid ones', () async {
-    await PlexApiCache.instance.put(
-      ServerId('srv-1'),
-      '/library/metadata/movie-1',
-      _plexMetadataEnvelope(malformedExtras: true),
-    );
+  test('cache-only extras skip malformed entries and keep valid ones', () async {
+    await _putJellyfinMovie(malformedExtras: true);
 
     final extras = await CachedPlaybackMetadataService.fetchPlaybackExtras(
-      backend: MediaBackend.plex,
-      cacheServerId: 'srv-1',
+      backend: MediaBackend.jellyfin,
+      cacheServerId: 'srv-1/user-1',
       itemId: 'movie-1',
     );
 
-    expect(extras?.chapters.map((c) => c.title), ['Intro']);
+    expect(extras?.chapters.map((c) => c.title), ['Intro', 'Movie']);
     expect(extras?.markers.map((m) => m.type), ['intro', 'credits']);
   });
 
-  test('Plex extras parser can force chapter fallback over native marker timings', () {
-    final extras = plexPlaybackExtrasFromCacheJson({
-      'Chapter': [
-        {'id': 1, 'index': 0, 'startTimeOffset': 5000, 'endTimeOffset': 45000, 'tag': 'Intro'},
-        {'id': 2, 'index': 1, 'startTimeOffset': 90000, 'endTimeOffset': 100000, 'tag': 'Credits'},
+  test('Jellyfin extras parser can force chapter fallback over native marker timings', () {
+    final extras = jellyfinPlaybackExtrasFromRaw(
+      {
+        'RunTimeTicks': 1000000000,
+        'Chapters': [
+          {'Name': 'Intro', 'StartPositionTicks': 50000000},
+          {'Name': 'Episode', 'StartPositionTicks': 450000000},
+          {'Name': 'Credits', 'StartPositionTicks': 900000000},
+        ],
+      },
+      'item-1',
+      forceChapterFallback: true,
+      markers: [
+        MediaMarker(id: 10, type: 'intro', startTimeOffset: 12000, endTimeOffset: 30000),
+        MediaMarker(id: 11, type: 'credits', startTimeOffset: 93000, endTimeOffset: 98000),
       ],
-      'Marker': [
-        {'id': 10, 'type': 'intro', 'startTimeOffset': 12000, 'endTimeOffset': 30000},
-        {'id': 11, 'type': 'credits', 'startTimeOffset': 93000, 'endTimeOffset': 98000},
-      ],
-    }, forceChapterFallback: true);
+    );
 
     final intro = extras.markers.firstWhere((m) => m.type == 'intro');
     final credits = extras.markers.firstWhere((m) => m.type == 'credits');
@@ -546,43 +538,39 @@ Future<void> _insertDownloaded(
       );
 }
 
-Map<String, dynamic> _plexMetadataEnvelope({bool includeSecondVersion = false, bool malformedExtras = false}) {
-  final chapters = <Map<String, dynamic>>[
-    if (malformedExtras) {'id': 'bad'},
-    {'id': 1, 'index': 0, 'startTimeOffset': 0, 'endTimeOffset': 10000, 'tag': 'Intro'},
-  ];
-  final markers = <Map<String, dynamic>>[
-    if (malformedExtras) {'id': 99, 'type': 'broken'},
-    {'id': 2, 'type': 'credits', 'startTimeOffset': 90000, 'endTimeOffset': 100000},
-  ];
-  final media = <Map<String, dynamic>>[
-    _plexMediaWithAudio('English', 'eng'),
-    if (includeSecondVersion) _plexMediaWithAudio('French', 'fre'),
-  ];
-  return {
-    'MediaContainer': {
-      'Metadata': [
-        {
-          'ratingKey': 'movie-1',
-          'type': 'movie',
-          'title': 'Movie',
-          'Chapter': chapters,
-          'Marker': markers,
-          'Media': media,
-        },
-      ],
-    },
-  };
+/// Caches a Jellyfin movie under the compound `{machineId}/{userId}` scope the
+/// way a live session writes it. Offline playback looks it up by the bare
+/// machine id `srv-1` (single user, so the resolver may match it).
+Future<void> _putJellyfinMovie({bool includeSecondVersion = false, bool malformedExtras = false}) async {
+  await JellyfinApiCache.instance.put(ServerId('srv-1/user-1'), '/Users/user-1/Items/movie-1', {
+    'Id': 'movie-1',
+    'Type': 'Movie',
+    'Name': 'Movie',
+    'RunTimeTicks': 1000000000,
+    'Chapters': [
+      if (malformedExtras) 'bad',
+      {'Name': 'Intro', 'StartPositionTicks': 0},
+      {'Name': 'Movie', 'StartPositionTicks': 100000000},
+    ],
+    'MediaSources': [
+      _jellyfinSourceWithAudio('source-a', 'English', 'eng'),
+      if (includeSecondVersion) _jellyfinSourceWithAudio('source-b', 'French', 'fre'),
+    ],
+  });
+  await JellyfinApiCache.instance.put(ServerId('srv-1/user-1'), JellyfinApiCache.mediaSegmentsEndpoint('movie-1'), {
+    'Items': [
+      if (malformedExtras) 'junk',
+      if (malformedExtras) {'Type': 'Broken', 'StartTicks': 10000000, 'EndTicks': 20000000},
+      {'Type': 'Outro', 'StartTicks': 900000000, 'EndTicks': 1000000000},
+    ],
+  });
 }
 
-Map<String, dynamic> _plexMediaWithAudio(String language, String languageCode) {
+Map<String, dynamic> _jellyfinSourceWithAudio(String id, String language, String languageCode) {
   return {
-    'Part': [
-      {
-        'Stream': [
-          {'id': 10, 'streamType': 2, 'index': 1, 'language': language, 'languageCode': languageCode},
-        ],
-      },
+    'Id': id,
+    'MediaStreams': [
+      {'Type': 'Audio', 'Index': 1, 'Language': languageCode, 'DisplayLanguage': language},
     ],
   };
 }

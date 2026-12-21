@@ -1,14 +1,13 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:plezy/database/app_database.dart';
-import 'package:plezy/focus/focusable_tile_mixin.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -23,12 +22,11 @@ import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/screens/metadata_edit_screen.dart';
 import 'package:plezy/services/file_picker_service.dart';
+import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/widgets/dialog_action_button.dart';
 import 'package:plezy/widgets/focusable_list_tile.dart';
-import 'package:plezy/widgets/loading_indicator_box.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
@@ -42,108 +40,8 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
   });
 
-  testWidgets('immediate choices serialize commits and block edits and route dismissal', (tester) async {
-    final requests = _PlexMetadataRequests();
-    final harness = await _pumpEditor(tester, requests);
-    final first = requests.holdNextPreferenceUpdate();
-
-    await _chooseEpisodeSort(tester, 'Oldest first');
-    await tester.pump();
-
-    expect(requests.preferenceUpdateCalls, 1);
-    expect(find.byType(LoadingIndicatorBox), findsOneWidget);
-    expect(find.byTooltip('Save'), findsNothing);
-    await tester.pump(const Duration(milliseconds: 300));
-
-    await tester.tap(_fieldTile('Episode Sorting'), warnIfMissed: false);
-    await tester.tap(_fieldTile('Keep'), warnIfMissed: false);
-    await tester.pump();
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(requests.preferenceUpdateCalls, 1);
-
-    await tester.binding.handlePopRoute();
-    await tester.pump();
-    expect(find.byType(MetadataEditScreen), findsOneWidget);
-
-    first.complete(_ok());
-    await tester.pumpAndSettle();
-    expect(_tileText('Episode Sorting', 'Oldest first'), findsOneWidget);
-
-    final second = requests.holdNextPreferenceUpdate();
-    await _chooseEpisodeSort(tester, 'Newest first');
-    await tester.pump();
-    expect(requests.preferenceUpdateCalls, 2);
-    expect(requests.maxConcurrentPreferenceUpdates, 1);
-
-    second.complete(_ok());
-    await tester.pumpAndSettle();
-    expect(_tileText('Episode Sorting', 'Newest first'), findsOneWidget);
-    expect(requests.serverPreferences['episodeSort'], '1');
-
-    await harness.dispose();
-  });
-
-  testWidgets('boolean preference selection and updates use canonical choice values', (tester) async {
-    final requests = _PlexMetadataRequests();
-    final harness = await _pumpEditor(tester, requests);
-    addTearDown(harness.dispose);
-
-    await _scrollToImmediateChoice(tester, 'Use Original Title');
-    expect(_tileText('Use Original Title', 'Yes'), findsOneWidget);
-
-    await _chooseImmediateChoice(tester, 'Use Original Title', 'No');
-    await tester.pumpAndSettle();
-
-    expect(_tileText('Use Original Title', 'No'), findsOneWidget);
-    expect(requests.preferenceUpdatePayloads.single['useOriginalTitle'], '0');
-    expect(requests.serverPreferences['useOriginalTitle'], '0');
-
-    await _chooseImmediateChoice(tester, 'Use Original Title', 'Yes');
-    await tester.pumpAndSettle();
-
-    expect(_tileText('Use Original Title', 'Yes'), findsOneWidget);
-    expect(requests.preferenceUpdatePayloads.last['useOriginalTitle'], '1');
-    expect(requests.preferenceUpdatePayloads.map((payload) => payload['useOriginalTitle']), orderedEquals(['0', '1']));
-  });
-
-  testWidgets('D-pad arrows in a choice dialog move focus without committing a value', (tester) async {
-    final requests = _PlexMetadataRequests();
-    final harness = await _pumpEditor(tester, requests);
-    addTearDown(harness.dispose);
-
-    await _scrollToImmediateChoice(tester, 'Episode Sorting');
-    // Reach the row the way a remote does: a navigation key starts the keyboard
-    // session, then Select opens the picker with the current value focused.
-    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    tester
-        .state<FocusableTileStateMixin<FocusableListTile>>(_fieldTile('Episode Sorting'))
-        .effectiveFocusNode
-        .requestFocus();
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(AlertDialog), findsOneWidget);
-    expect(_dialogOptionFocus(tester, 'Library default').hasPrimaryFocus, isTrue);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(AlertDialog), findsOneWidget);
-    expect(_dialogOptionFocus(tester, 'Oldest first').hasPrimaryFocus, isTrue);
-    expect(requests.preferenceUpdateCalls, 0);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(AlertDialog), findsNothing);
-    expect(_tileText('Episode Sorting', 'Newest first'), findsOneWidget);
-    expect(requests.preferenceUpdatePayloads.single['episodeSort'], '1');
-  });
-
   testWidgets('the label field offers server tag suggestions as chips', (tester) async {
-    final requests = _PlexMetadataRequests();
+    final requests = _JellyfinMetadataRequests();
     final harness = await _pumpEditor(tester, requests);
     addTearDown(harness.dispose);
 
@@ -162,27 +60,8 @@ void main() {
     expect(_tileText('Label', 'kids'), findsOneWidget);
   });
 
-  testWidgets('immediate failure rolls back its value and re-enables controls', (tester) async {
-    final requests = _PlexMetadataRequests()..queuePreferenceResponse(_response(503));
-    final harness = await _pumpEditor(tester, requests);
-
-    await _chooseEpisodeSort(tester, 'Oldest first');
-    await tester.pumpAndSettle();
-
-    expect(_tileText('Episode Sorting', 'Library default'), findsOneWidget);
-    expect(find.text('Failed to update metadata'), findsOneWidget);
-    expect(find.byType(LoadingIndicatorBox), findsNothing);
-
-    await _chooseEpisodeSort(tester, 'Newest first');
-    await tester.pumpAndSettle();
-    expect(_tileText('Episode Sorting', 'Newest first'), findsOneWidget);
-    expect(requests.preferenceUpdateCalls, 2);
-
-    await harness.dispose();
-  });
-
   testWidgets('final save rejects duplicate submit and back then recovers after failure', (tester) async {
-    final requests = _PlexMetadataRequests();
+    final requests = _JellyfinMetadataRequests();
     final harness = await _pumpEditor(tester, requests);
     await _editTitle(tester, 'Updated title');
     final save = requests.holdNextMetadataUpdate();
@@ -211,7 +90,7 @@ void main() {
   });
 
   testWidgets('late final save completion cannot pop a replacement media editor', (tester) async {
-    final requests = _PlexMetadataRequests();
+    final requests = _JellyfinMetadataRequests();
     final harness = await _pumpEditor(tester, requests);
     await _editTitle(tester, 'Updated first title');
     final save = requests.holdNextMetadataUpdate();
@@ -337,29 +216,12 @@ Finder _tileText(String label, String value) {
   return find.descendant(of: _fieldTile(label), matching: find.text(value));
 }
 
-FocusNode _dialogOptionFocus(WidgetTester tester, String option) {
-  final tile = find.descendant(of: find.byType(AlertDialog), matching: find.widgetWithText(FocusableListTile, option));
-  return tester.state<FocusableTileStateMixin<FocusableListTile>>(tile).effectiveFocusNode;
-}
-
 Finder _artworkOption() {
   return find.descendant(of: find.byType(GridView), matching: find.byType(FocusableWrapper)).first;
 }
 
 DialogActionButton _dialogButton(WidgetTester tester, String label) {
   return tester.widget<DialogActionButton>(find.widgetWithText(DialogActionButton, label));
-}
-
-Future<void> _chooseEpisodeSort(WidgetTester tester, String option) {
-  return _chooseImmediateChoice(tester, 'Episode Sorting', option);
-}
-
-Future<void> _chooseImmediateChoice(WidgetTester tester, String labelText, String option) async {
-  await _scrollToImmediateChoice(tester, labelText);
-  await tester.tap(_fieldTile(labelText));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(option));
-  await tester.pump();
 }
 
 Future<void> _scrollToImmediateChoice(WidgetTester tester, String labelText) async {
@@ -384,13 +246,16 @@ Future<void> _editTitle(WidgetTester tester, String title) async {
   expect(_tileText('Title', title), findsOneWidget);
 }
 
-Future<_EditorHarness> _pumpEditor(WidgetTester tester, _PlexMetadataRequests requests) async {
+Future<_EditorHarness> _pumpEditor(WidgetTester tester, _JellyfinMetadataRequests requests) async {
   tester.view.physicalSize = const Size(1280, 720);
   tester.view.devicePixelRatio = 1;
 
   final database = AppDatabase.forTesting(NativeDatabase.memory());
-  PlexApiCache.initialize(database);
-  final client = testPlexClient(serverId: ServerId('server-1'), handler: requests.handle);
+  JellyfinApiCache.initialize(database);
+  final client = testJellyfinClient(
+    connection: testJellyfinConnection(machineId: 'server-1'),
+    handler: requests.handle,
+  );
   final manager = MultiServerManager()..debugRegisterClientForTesting(client);
   final provider = testMultiServerProvider(manager);
   final stack = await ProfileStack.create(db: database, withStorage: false);
@@ -447,7 +312,7 @@ Future<_EditorHarness> _pumpEditor(WidgetTester tester, _PlexMetadataRequests re
 
 MediaItem _show({String id = 'show-1', String title = 'First show'}) => testMediaItem(
   id: id,
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   kind: MediaKind.show,
   title: title,
   originalTitle: 'Original $title',
@@ -485,32 +350,9 @@ class _EditorHarness {
   }
 }
 
-class _PlexMetadataRequests {
-  final serverPreferences = <String, Object>{
-    'episodeSort': '-1',
-    'autoDeletionItemPolicyUnwatchedLibrary': '0',
-    'autoDeletionItemPolicyWatchedLibrary': '0',
-    'flattenSeasons': '-1',
-    'showOrdering': '',
-    'languageOverride': '',
-    'useOriginalTitle': true,
-    'audioLanguage': '',
-    'subtitleLanguage': '',
-    'subtitleMode': '-1',
-  };
-  final Queue<Future<http.Response>> _preferenceResponses = Queue();
-  final List<Map<String, String>> preferenceUpdatePayloads = [];
+class _JellyfinMetadataRequests {
   final Queue<Future<http.Response>> _metadataResponses = Queue();
-  int preferenceUpdateCalls = 0;
   int metadataUpdateCalls = 0;
-  int _activePreferenceUpdates = 0;
-  int maxConcurrentPreferenceUpdates = 0;
-
-  Completer<http.Response> holdNextPreferenceUpdate() {
-    final completer = Completer<http.Response>();
-    _preferenceResponses.add(completer.future);
-    return completer;
-  }
 
   Completer<http.Response> holdNextMetadataUpdate() {
     final completer = Completer<http.Response>();
@@ -518,70 +360,28 @@ class _PlexMetadataRequests {
     return completer;
   }
 
-  void queuePreferenceResponse(http.Response response) {
-    _preferenceResponses.add(Future.value(response));
-  }
-
   Future<http.Response> handle(http.Request request) async {
     final path = request.url.path;
-    if (request.method == 'GET' &&
-        path.startsWith('/library/metadata/') &&
-        request.url.queryParameters['includePreferences'] == '1') {
+    if (request.method == 'GET' && path.startsWith('/Users/user-1/Items/')) {
       final id = path.split('/').last;
       return jsonResponse({
-        'MediaContainer': {
-          'Metadata': [
-            {
-              'ratingKey': id,
-              'Setting': [
-                for (final entry in serverPreferences.entries) {'id': entry.key, 'value': entry.value},
-              ],
-            },
-          ],
-        },
+        'Id': id,
+        'Type': 'Series',
+        'Tags': <String>[],
+        'Genres': <String>[],
+        'People': <Object>[],
+        'Studios': <Object>[],
       });
     }
 
-    if (request.method == 'GET' && path == '/library/sections/1/filters') {
+    if (request.method == 'GET' && path == '/Items/Filters') {
       return jsonResponse({
-        'MediaContainer': {
-          'Directory': [
-            {'filter': 'label', 'filterType': 'string', 'key': '/library/sections/1/label', 'title': 'Label'},
-          ],
-        },
+        'Tags': ['kids', 'horror'],
+        'Genres': <String>[],
       });
     }
 
-    if (request.method == 'GET' && path == '/library/sections/1/label') {
-      return jsonResponse({
-        'MediaContainer': {
-          'Directory': [
-            {'key': '42', 'title': 'kids'},
-            {'key': '43', 'title': 'horror'},
-          ],
-        },
-      });
-    }
-
-    if (request.method == 'PUT' && path.endsWith('/prefs')) {
-      preferenceUpdateCalls++;
-      preferenceUpdatePayloads.add(Map<String, String>.of(request.url.queryParameters));
-      _activePreferenceUpdates++;
-      if (_activePreferenceUpdates > maxConcurrentPreferenceUpdates) {
-        maxConcurrentPreferenceUpdates = _activePreferenceUpdates;
-      }
-      final response = await (_preferenceResponses.isEmpty ? Future.value(_ok()) : _preferenceResponses.removeFirst());
-      _activePreferenceUpdates--;
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        for (final key in serverPreferences.keys) {
-          final value = request.url.queryParameters[key];
-          if (value != null) serverPreferences[key] = value;
-        }
-      }
-      return response;
-    }
-
-    if (request.method == 'PUT' && path == '/library/sections/1/all') {
+    if (request.method == 'POST' && path.startsWith('/Items/')) {
       metadataUpdateCalls++;
       return _metadataResponses.isEmpty ? _ok() : await _metadataResponses.removeFirst();
     }
@@ -694,10 +494,10 @@ class _ArtworkAdapter extends MetadataEditAdapter {
 
 class _NoopMediaClient implements MediaServerClient {
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   ServerId get serverId => ServerId('server-1');

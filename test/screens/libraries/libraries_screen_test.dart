@@ -53,14 +53,14 @@ import '../../test_helpers/prefs.dart';
 
 const _libraryA = MediaLibrary(
   id: 'movies',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Library A',
   kind: MediaKind.movie,
   serverId: 'server',
 );
 const _libraryB = MediaLibrary(
   id: 'shows',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Library B',
   kind: MediaKind.show,
   serverId: 'server',
@@ -379,13 +379,16 @@ void main() {
     client.hubs = [_recommendationHub('B'), _recommendationHub('C')];
     await tester.pump(const Duration(minutes: 2, seconds: 1));
     await tester.pump();
-    expect(client.libraryHubCalls, hubCalls, reason: 'hidden Recommended must not reconcile in the background');
+    // Discover's home rows come from the same per-library hubs on PlezyFin, so
+    // its own paced refresh (the onDeck call below) adds exactly one hub call;
+    // the hidden Recommended tab must add none.
+    expect(client.libraryHubCalls, hubCalls + 1, reason: 'hidden Recommended must not reconcile in the background');
     expect(client.onDeckCalls, onDeckCalls + 1);
     enabled.value = true;
     await tester.pump();
     (tester.state(find.byType(LibrariesScreen)) as TabVisibilityAware).onTabShown();
     await tester.pumpAndSettle();
-    expect(client.libraryHubCalls, hubCalls + 1, reason: 'activation consumes the push-marked library epoch');
+    expect(client.libraryHubCalls, hubCalls + 2, reason: 'activation consumes the push-marked library epoch');
     expect(_rowState(tester, 'B').widget.hub.items.map((item) => item.id), ['B-0', 'B-1']);
   });
 }
@@ -588,7 +591,7 @@ MediaHub _recommendationHub(String id) => MediaHub(
         id: '$id-$i',
         title: '$id-$i',
         kind: MediaKind.collection,
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         serverId: 'server',
       ),
   ],
@@ -601,10 +604,10 @@ class _HubClient extends _PagedClient {
   final Object authenticationSessionId = Object();
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   List<MediaHub> hubs = [_recommendationHub('A'), _recommendationHub('B'), _recommendationHub('C')];
   Future<List<MediaHub>>? nextHubs;

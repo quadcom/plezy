@@ -116,17 +116,6 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
-
-  testWidgets('offline play-next paints the downloaded still for a token-free Plex thumb', (tester) async {
-    final episode = _episode(backend: MediaBackend.plex, thumbPath: '/library/metadata/episode-2/thumb/1');
-    final written = (await tester.runAsync(() => downloadThumb(episode)))!;
-
-    await pumpOfflinePrompt(tester, episode);
-
-    expect(_renderedStill(tester), _decodesFrom(written));
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
 }
 
 Widget _wrapPrompt(Widget child, {required MultiServerProvider servers}) {

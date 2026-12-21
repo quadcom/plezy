@@ -6,7 +6,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/focus/locked_hub_controller.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_hub.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -37,12 +36,7 @@ void main() {
   });
 
   testWidgets('custom item callbacks own pointer actions', (tester) async {
-    final item = testMediaItem(
-      id: 'pointer_item',
-      backend: MediaBackend.plex,
-      kind: MediaKind.movie,
-      title: 'Pointer Movie',
-    );
+    final item = testMediaItem(id: 'pointer_item', kind: MediaKind.movie, title: 'Pointer Movie');
     MediaItem? tappedItem;
     MediaItem? longPressedItem;
 
@@ -66,12 +60,7 @@ void main() {
   });
 
   testWidgets('custom item callbacks own D-pad actions', (tester) async {
-    final item = testMediaItem(
-      id: 'dpad_item',
-      backend: MediaBackend.plex,
-      kind: MediaKind.movie,
-      title: 'D-pad Movie',
-    );
+    final item = testMediaItem(id: 'dpad_item', kind: MediaKind.movie, title: 'D-pad Movie');
     final hubKey = GlobalKey<HubSectionState>();
     MediaItem? tappedItem;
     MediaItem? longPressedItem;
@@ -105,12 +94,7 @@ void main() {
     // Regression: switching to the Explore tab hands focus to the first hub;
     // in touch mode that must not scroll the page (it hid the app bar and
     // search field). Keyboard/D-pad focus keeps scrolling the hub into view.
-    final item = testMediaItem(
-      id: 'scroll_item',
-      backend: MediaBackend.plex,
-      kind: MediaKind.movie,
-      title: 'Scroll Movie',
-    );
+    final item = testMediaItem(id: 'scroll_item', kind: MediaKind.movie, title: 'Scroll Movie');
     final hubKey = GlobalKey<HubSectionState>();
     final scrollController = ScrollController();
     addTearDown(scrollController.dispose);
@@ -154,7 +138,6 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(true);
     final item = testMediaItem(
       id: 'poster_episode',
-      backend: MediaBackend.plex,
       kind: MediaKind.episode,
       title: 'Poster Episode',
       parentIndex: 1,
@@ -193,7 +176,6 @@ void main() {
     // should fold the poster preference back to 2:3 (#2036).
     final item = testMediaItem(
       id: 'home_video',
-      backend: MediaBackend.plex,
       kind: MediaKind.clip,
       title: 'Home Video',
       thumbPath: '/video-frame.jpg',
@@ -225,7 +207,6 @@ void main() {
 
     final item = testMediaItem(
       id: 'clip_wide',
-      backend: MediaBackend.plex,
       kind: MediaKind.clip,
       title: 'Home Video',
       thumbPath: '/video-frame.jpg',
@@ -257,10 +238,7 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
-    final items = [
-      for (var i = 0; i < 3; i++)
-        testMediaItem(id: 'movie_$i', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Movie $i'),
-    ];
+    final items = [for (var i = 0; i < 3; i++) testMediaItem(id: 'movie_$i', kind: MediaKind.movie, title: 'Movie $i')];
     final hub = MediaHub(id: 'movies', title: 'Movies', type: 'movie', items: items, size: items.length);
 
     await tester.pumpWidget(
@@ -296,10 +274,7 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
-    final items = [
-      for (var i = 0; i < 3; i++)
-        testMediaItem(id: 'movie_$i', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Movie $i'),
-    ];
+    final items = [for (var i = 0; i < 3; i++) testMediaItem(id: 'movie_$i', kind: MediaKind.movie, title: 'Movie $i')];
     final hub = MediaHub(id: 'movies', title: 'Movies', type: 'movie', items: items, size: items.length);
 
     Future<({double card, double header, double width})> measure(double extra) async {
@@ -342,7 +317,6 @@ void main() {
 
     final item = testMediaItem(
       id: 'clip_wide_tv',
-      backend: MediaBackend.plex,
       kind: MediaKind.clip,
       title: 'Home Video',
       thumbPath: '/video-frame.jpg',
@@ -372,12 +346,7 @@ void main() {
   });
 
   testWidgets('shows a provider result count in the existing hub header only when supplied', (tester) async {
-    final item = testMediaItem(
-      id: 'counted_item',
-      backend: MediaBackend.plex,
-      kind: MediaKind.movie,
-      title: 'Counted Movie',
-    );
+    final item = testMediaItem(id: 'counted_item', kind: MediaKind.movie, title: 'Counted Movie');
     final hub = MediaHub(id: 'counted_hub', title: 'Popular', type: 'mixed', items: [item], size: 237, more: true);
 
     await tester.pumpWidget(
@@ -398,7 +367,7 @@ void main() {
   testWidgets('restores within one owner but resets for a fresh owner', (tester) async {
     final items = [
       for (var index = 0; index < 3; index++)
-        testMediaItem(id: 'item_$index', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Item $index'),
+        testMediaItem(id: 'item_$index', kind: MediaKind.movie, title: 'Item $index'),
     ];
     MediaHub hub(String id) => MediaHub(id: id, title: id, type: 'movie', items: items, size: items.length);
 
@@ -461,7 +430,7 @@ void main() {
   testWidgets('visual focus follows the played item when the hub reorders', (tester) async {
     final items = [
       for (var index = 0; index < 3; index++)
-        testMediaItem(id: 'item_$index', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Item $index'),
+        testMediaItem(id: 'item_$index', kind: MediaKind.movie, title: 'Item $index'),
     ];
     MediaHub hub(List<MediaItem> hubItems) => MediaHub(
       id: 'continue_watching',

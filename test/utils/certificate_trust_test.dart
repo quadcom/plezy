@@ -76,11 +76,18 @@ void main() {
       expect(userStore, isNotNull);
       expect(CertificateTrust.contextFor('192.168.1.3'), same(userStore));
       expect(
-        CertificateTrust.contextFor('notplex.tv'),
+        CertificateTrust.contextFor('notplezy.app'),
         same(userStore),
         reason: 'a parent-domain match must stop at a label boundary',
       );
-      for (final fixed in ['plex.tv', 'app.plex.tv', 'PLEX.TV', 'ice.plezy.app', 'api.github.com', 'image.tmdb.org']) {
+      for (final fixed in [
+        'plezy.app',
+        'bugs.plezy.app',
+        'PLEZY.APP',
+        'ice.plezy.app',
+        'api.github.com',
+        'image.tmdb.org',
+      ]) {
         expect(CertificateTrust.contextFor(fixed), isNull, reason: fixed);
       }
     });

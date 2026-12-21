@@ -24,7 +24,6 @@ import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/mixins/refreshable.dart';
 import 'package:plezy/mixins/tab_visibility_aware.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/profiles/plex_home_service.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/profiles/profile_connection_registry.dart';
@@ -82,7 +81,7 @@ void main() {
 
     final item = testMediaItem(
       id: 'movie_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Movie 1',
       serverId: 'server_1',
@@ -102,15 +101,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: profileRegistry,
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -135,7 +127,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -273,15 +264,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: _FakeProfileRegistry(db),
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -301,7 +285,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       // multiServerProvider + its manager are torn down by testMultiServer.
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -386,15 +369,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: _FakeProfileRegistry(db),
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -415,7 +391,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       // multiServerProvider + its manager are torn down by testMultiServer.
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -484,7 +459,7 @@ void main() {
 
     final recommendedItem = testMediaItem(
       id: 'recommended',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Recommended',
       serverId: 'server_1',
@@ -492,7 +467,7 @@ void main() {
     );
     final continueItem = testMediaItem(
       id: 'continue',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Continue Watching',
       serverId: 'server_1',
@@ -518,15 +493,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: profileRegistry,
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -548,7 +516,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -608,7 +575,7 @@ void main() {
       for (var i = 0; i < 3; i++)
         testMediaItem(
           id: 'movie_$i',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           title: 'Movie $i',
           serverId: 'server_1',
@@ -628,15 +595,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: profileRegistry,
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -657,7 +617,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -754,7 +713,7 @@ void main() {
     final onDeck = [
       testMediaItem(
         id: 'started',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Started Movie',
         serverId: 'server_1',
@@ -764,7 +723,7 @@ void main() {
       ),
       testMediaItem(
         id: 'next',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Next Movie',
         serverId: 'server_1',
@@ -784,15 +743,8 @@ void main() {
     final connectionRegistry = _FakeConnectionRegistry(db);
     final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
     final storage = await StorageService.getInstance();
-    final plexHome = PlexHomeService(
-      connections: connectionRegistry,
-      profileConnections: profileConnectionRegistry,
-      storage: storage,
-      plexHomeUserFetcher: (_) async => const [],
-    );
     final activeProfileProvider = ActiveProfileProvider(
       registry: profileRegistry,
-      plexHome: plexHome,
       connections: connectionRegistry,
       profileConnections: profileConnectionRegistry,
       storage: storage,
@@ -813,7 +765,6 @@ void main() {
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
-      await plexHome.dispose();
       await db.close();
     });
 
@@ -993,7 +944,9 @@ class _GatedDiscover {
           id: 'hub_1',
           title: 'Recommended',
           type: 'movie',
-          items: [testMediaItem(id: 'movie_1', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Movie 1')],
+          items: [
+            testMediaItem(id: 'movie_1', backend: MediaBackend.jellyfin, kind: MediaKind.movie, title: 'Movie 1'),
+          ],
           size: 1,
         ),
       );
@@ -1029,15 +982,8 @@ Future<_GatedDiscover> _pumpGatedDiscover(WidgetTester tester) async {
   final connectionRegistry = _FakeConnectionRegistry(db);
   final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
   final storage = await StorageService.getInstance();
-  final plexHome = PlexHomeService(
-    connections: connectionRegistry,
-    profileConnections: profileConnectionRegistry,
-    storage: storage,
-    plexHomeUserFetcher: (_) async => const [],
-  );
   final activeProfileProvider = ActiveProfileProvider(
     registry: _FakeProfileRegistry(db),
-    plexHome: plexHome,
     connections: connectionRegistry,
     profileConnections: profileConnectionRegistry,
     storage: storage,
@@ -1061,7 +1007,6 @@ Future<_GatedDiscover> _pumpGatedDiscover(WidgetTester tester) async {
     librariesProvider.dispose();
     hiddenLibrariesProvider.dispose();
     // multiServerProvider + its manager are torn down by testMultiServer.
-    await plexHome.dispose();
     await db.close();
   });
 
@@ -1136,15 +1081,8 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv}) async
   final storage = await StorageService.getInstance();
   final connectionRegistry = _FakeConnectionRegistry(db);
   final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
-  final plexHome = PlexHomeService(
-    connections: connectionRegistry,
-    profileConnections: profileConnectionRegistry,
-    storage: storage,
-    plexHomeUserFetcher: (_) async => const [],
-  );
   final activeProfileProvider = ActiveProfileProvider(
     registry: _FakeProfileRegistry(db),
-    plexHome: plexHome,
     connections: connectionRegistry,
     profileConnections: profileConnectionRegistry,
     storage: storage,
@@ -1165,7 +1103,6 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv}) async
     librariesProvider.dispose();
     hiddenLibrariesProvider.dispose();
     multiServerProvider.dispose();
-    await plexHome.dispose();
     await db.close();
   });
 
@@ -1205,6 +1142,16 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv}) async
   await tester.pump(const Duration(milliseconds: 100));
 }
 
+/// The one library the fake servers report. Home rows come from per-library
+/// hubs, so every fake serves its hubs for this library.
+const _homeLibrary = MediaLibrary(
+  id: 'lib_1',
+  backend: MediaBackend.jellyfin,
+  title: 'Movies',
+  kind: MediaKind.movie,
+  serverId: 'server_1',
+);
+
 class _FakeMediaServerClient implements MediaServerClient {
   final List<MediaHub> hubs;
   List<MediaItem> continueWatching;
@@ -1218,19 +1165,26 @@ class _FakeMediaServerClient implements MediaServerClient {
   String? get serverName => 'Server';
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   Future<List<MediaItem>> fetchContinueWatching({int? count = 20}) async => continueWatching;
 
   @override
-  Future<List<MediaHub>> fetchGlobalHubs({
+  Future<List<MediaLibrary>> fetchLibraries() async => const [_homeLibrary];
+
+  @override
+  Future<List<MediaHub>> fetchLibraryHubs(
+    String libraryId, {
+    required String libraryName,
     int limit = defaultHubPreviewLimit,
     bool includePlaybackHubs = true,
+    MediaKind? libraryKind,
     HubFetchDiagnostics? diagnostics,
+    HomeRowSort recentSort = HomeRowSort.added,
   }) async => hubs;
 
   @override
@@ -1259,22 +1213,26 @@ class _GatedHubsFakeClient implements MediaServerClient {
   String? get serverName => 'Server';
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   Future<List<MediaItem>> fetchContinueWatching({int? count = 20}) async => const [];
 
   @override
-  Future<List<MediaLibrary>> fetchLibraries() async => const [];
+  Future<List<MediaLibrary>> fetchLibraries() async => const [_homeLibrary];
 
   @override
-  Future<List<MediaHub>> fetchGlobalHubs({
+  Future<List<MediaHub>> fetchLibraryHubs(
+    String libraryId, {
+    required String libraryName,
     int limit = defaultHubPreviewLimit,
     bool includePlaybackHubs = true,
+    MediaKind? libraryKind,
     HubFetchDiagnostics? diagnostics,
+    HomeRowSort recentSort = HomeRowSort.added,
   }) {
     hubCalls++;
     final gate = Completer<List<MediaHub>>();

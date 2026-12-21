@@ -4,8 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/plex/plex_home.dart';
-import 'package:plezy/models/plex/plex_home_user.dart';
 import 'package:plezy/models/companion_remote/remote_command.dart';
 import 'package:plezy/models/companion_remote/remote_session.dart';
 import 'package:plezy/profiles/profile.dart';
@@ -657,8 +655,8 @@ void main() {
       final stack = await ProfileStack.create();
       addTearDown(stack.dispose);
 
-      final accountA = _plexAccount('plex-a', 'client-a');
-      final accountB = _plexAccount('plex-b', 'client-b');
+      final accountA = _jellyfinConnection('jf-a');
+      final accountB = _jellyfinConnection('jf-b');
       final profileA = _localProfile('profile-a');
       final profileB = _localProfile('profile-b');
       await stack.connections.upsert(accountA);
@@ -666,11 +664,11 @@ void main() {
       await stack.profiles.upsert(profileA);
       await stack.profiles.upsert(profileB);
       await stack.profileConnections.upsert(
-        ProfileConnection(profileId: profileA.id, connectionId: accountA.id, userIdentifier: 'admin-a'),
+        ProfileConnection(profileId: profileA.id, connectionId: accountA.id, userIdentifier: accountA.userId),
         makeDefault: true,
       );
       await stack.profileConnections.upsert(
-        ProfileConnection(profileId: profileB.id, connectionId: accountB.id, userIdentifier: 'admin-b'),
+        ProfileConnection(profileId: profileB.id, connectionId: accountB.id, userIdentifier: accountB.userId),
         makeDefault: true,
       );
       await stack.storage.setActiveProfileId(profileA.id);
@@ -679,11 +677,9 @@ void main() {
       final provider = CompanionRemoteProvider();
       addTearDown(provider.dispose);
       final okA = await provider.ensureCryptoReady(
-        _home('admin-a'),
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
-        account: accountA,
       );
       expect(okA, isTrue);
       expect(provider.debugCryptoConnectionId, accountA.id);
@@ -692,48 +688,14 @@ void main() {
       await stack.active.activate(profileB);
 
       final ok = await provider.ensureCryptoReady(
-        _home('admin-b'),
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
-        account: accountB,
       );
 
       expect(ok, isTrue);
       expect(provider.debugCryptoConnectionId, accountB.id);
       expect(provider.debugCryptoProfileId, profileB.id);
-    });
-
-    test('ensureCryptoReady uses the active local profile Plex row', () async {
-      final stack = await ProfileStack.create();
-      addTearDown(stack.dispose);
-
-      final accountA = _plexAccount('plex-a', 'client-a');
-      final accountB = _plexAccount('plex-b', 'client-b');
-      final profile = _localProfile('profile-local');
-      await stack.connections.upsert(accountA);
-      await stack.connections.upsert(accountB);
-      await stack.profiles.upsert(profile);
-      await stack.profileConnections.upsert(
-        ProfileConnection(profileId: profile.id, connectionId: accountB.id, userIdentifier: 'child-b', isDefault: true),
-        makeDefault: true,
-      );
-      await stack.storage.setActiveProfileId(profile.id);
-      await stack.active.initialize();
-
-      final provider = CompanionRemoteProvider();
-      addTearDown(provider.dispose);
-      final ok = await provider.ensureCryptoReady(
-        _homeWithUsers('admin-b', ['child-b']),
-        connections: stack.connections,
-        activeProfile: stack.active,
-        profileConnections: stack.profileConnections,
-      );
-
-      expect(ok, isTrue);
-      expect(provider.debugCryptoConnectionId, accountB.id);
-      expect(provider.debugCryptoProfileId, profile.id);
-      expect(provider.debugCryptoUserUuid, 'child-b');
     });
 
     test('ensureCryptoReady uses the active local profile Jellyfin row', () async {
@@ -754,7 +716,6 @@ void main() {
       final provider = CompanionRemoteProvider();
       addTearDown(provider.dispose);
       final ok = await provider.ensureCryptoReady(
-        null,
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
@@ -770,10 +731,9 @@ void main() {
       final stack = await ProfileStack.create();
       addTearDown(stack.dispose);
 
-      final account = _plexAccount('plex-a', 'client-a');
       final jellyfin = _jellyfinConnection('jf-a');
+      final account = _jellyfinConnection('jf-b');
       final profile = _localProfile('profile-mixed');
-      final home = _homeWithUsers('admin-a', ['child-a']);
       await stack.connections.upsert(account);
       await stack.connections.upsert(jellyfin);
       await stack.profiles.upsert(profile);
@@ -782,7 +742,7 @@ void main() {
         makeDefault: true,
       );
       await stack.profileConnections.upsert(
-        ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: 'child-a'),
+        ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: account.userId),
       );
       await stack.storage.setActiveProfileId(profile.id);
       await stack.active.initialize();
@@ -790,11 +750,9 @@ void main() {
       final provider = CompanionRemoteProvider();
       addTearDown(provider.dispose);
       final ok = await provider.ensureCryptoReady(
-        home,
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
-        plexHomeForConnection: (_) async => home,
       );
 
       expect(ok, isTrue);
@@ -806,14 +764,13 @@ void main() {
       final stack = await ProfileStack.create();
       addTearDown(stack.dispose);
 
-      await stack.connections.upsert(_plexAccount('plex-a', 'client-a'));
+      await stack.connections.upsert(_jellyfinConnection('jf-a'));
       await stack.profiles.upsert(_localProfile('profile-a'));
       await stack.active.initialize();
 
       final provider = CompanionRemoteProvider();
       addTearDown(provider.dispose);
       final ok = await provider.ensureCryptoReady(
-        _home('admin-a'),
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
@@ -827,12 +784,12 @@ void main() {
       final stack = await ProfileStack.create();
       addTearDown(stack.dispose);
 
-      final account = _plexAccount('plex-a', 'client-a');
+      final account = _jellyfinConnection('jf-a');
       final profile = _localProfile('profile-a');
       await stack.connections.upsert(account);
       await stack.profiles.upsert(profile);
       await stack.profileConnections.upsert(
-        ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: 'admin-a'),
+        ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: account.userId),
         makeDefault: true,
       );
       await stack.storage.setActiveProfileId(profile.id);
@@ -841,11 +798,9 @@ void main() {
       final provider = CompanionRemoteProvider();
       addTearDown(provider.dispose);
       await provider.ensureCryptoReady(
-        _home('admin-a'),
         connections: stack.connections,
         activeProfile: stack.active,
         profileConnections: stack.profileConnections,
-        account: account,
       );
       expect(provider.isCryptoReady, isTrue);
 
@@ -856,16 +811,6 @@ void main() {
       expect(provider.debugCryptoProfileId, isNull);
     });
   });
-}
-
-PlexAccountConnection _plexAccount(String id, String clientIdentifier) {
-  return PlexAccountConnection(
-    id: id,
-    accountToken: 'token-$id',
-    clientIdentifier: clientIdentifier,
-    accountLabel: id,
-    createdAt: DateTime(2026, 1, 1),
-  );
 }
 
 JellyfinConnection _jellyfinConnection(String id) => testJellyfinConnection(
@@ -882,32 +827,6 @@ JellyfinConnection _jellyfinConnection(String id) => testJellyfinConnection(
 
 Profile _localProfile(String id) {
   return Profile.local(id: id, displayName: id, createdAt: DateTime(2026, 1, 1));
-}
-
-PlexHome _home(String adminUuid) {
-  return PlexHome(id: 1, users: [_homeUser(adminUuid, admin: true)]);
-}
-
-PlexHome _homeWithUsers(String adminUuid, List<String> userUuids) {
-  return PlexHome(
-    id: 1,
-    users: [_homeUser(adminUuid, admin: true), for (final uuid in userUuids) _homeUser(uuid, admin: false)],
-  );
-}
-
-PlexHomeUser _homeUser(String uuid, {required bool admin}) {
-  return PlexHomeUser(
-    id: admin ? 1 : 2,
-    uuid: uuid,
-    title: uuid,
-    thumb: '',
-    hasPassword: false,
-    restricted: false,
-    updatedAt: null,
-    admin: admin,
-    guest: false,
-    protected: false,
-  );
 }
 
 class _FakePeerFactory {
@@ -1136,12 +1055,12 @@ class _RemoteHarness {
   }) async {
     final stack = await ProfileStack.create();
 
-    final account = _plexAccount('remote-account', 'remote-client');
+    final account = _jellyfinConnection('remote-account');
     final profile = _localProfile('remote-profile');
     await stack.connections.upsert(account);
     await stack.profiles.upsert(profile);
     await stack.profileConnections.upsert(
-      ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: 'remote-admin'),
+      ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: account.userId),
       makeDefault: true,
     );
     await stack.storage.setActiveProfileId(profile.id);
@@ -1152,11 +1071,9 @@ class _RemoteHarness {
       discoveryServiceFactory: discoveryServiceFactory,
     );
     final ready = await provider.ensureCryptoReady(
-      _home('remote-admin'),
       connections: stack.connections,
       activeProfile: stack.active,
       profileConnections: stack.profileConnections,
-      account: account,
     );
     if (!ready) {
       throw StateError('Remote test harness failed to initialize crypto');

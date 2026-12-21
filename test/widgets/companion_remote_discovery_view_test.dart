@@ -2,13 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/connection/connection.dart';
 import 'package:plezy/connection/connection_registry.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/plex/plex_home_user.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/profiles/plex_home_service.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/profiles/profile_connection_registry.dart';
@@ -20,6 +17,7 @@ import 'package:plezy/services/companion_remote/remote_auth_service.dart';
 import 'package:plezy/widgets/companion_remote/discovery_view.dart';
 import 'package:provider/provider.dart';
 
+import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/profile_stack.dart';
 import '../test_helpers/theme.dart';
@@ -55,7 +53,7 @@ void main() {
 
   testWidgets('a failed connect restarts discovery and re-lists the broadcasting host', (tester) async {
     resetSharedPreferencesForTest();
-    final stack = await ProfileStack.create(homeUsers: [_adminHomeUser('remote-admin')]);
+    final stack = await ProfileStack.create();
     var stackDisposed = false;
     Future<void> disposeStack() async {
       if (stackDisposed) return;
@@ -65,18 +63,17 @@ void main() {
 
     addTearDown(disposeStack);
 
-    final account = PlexAccountConnection(
+    final account = testJellyfinConnection(
       id: 'remote-account',
-      accountToken: 'token-remote-account',
-      clientIdentifier: 'remote-client',
-      accountLabel: 'remote-account',
-      createdAt: DateTime(2026, 1, 1),
+      machineId: 'remote-server',
+      userId: 'remote-user',
+      deviceId: 'remote-client',
     );
     final profile = Profile.local(id: 'remote-profile', displayName: 'remote-profile', createdAt: DateTime(2026, 1, 1));
     await stack.connections.upsert(account);
     await stack.profiles.upsert(profile);
     await stack.profileConnections.upsert(
-      ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: 'remote-admin'),
+      ProfileConnection(profileId: profile.id, connectionId: account.id, userIdentifier: account.userId),
       makeDefault: true,
     );
     await stack.storage.setActiveProfileId(profile.id);
@@ -92,13 +89,14 @@ void main() {
       if (!provider.isDisposed) provider.dispose();
     });
 
-    await stack.plexHome.refresh(account);
-    final home = await stack.plexHome.materializePlexHomeForConnection(account.id);
-    final homeSecret = await RemoteAuthService.instance.deriveHomeSecretFromHome(home!);
+    final homeSecret = await RemoteAuthService.instance.deriveJellyfinSecret(
+      serverMachineId: account.serverMachineId,
+      userId: account.userId,
+    );
     final host = DiscoveredHost(
       authContextId: RemoteAuthService.instance.computeAuthContextId(homeSecret),
       clientId: 'host-client',
-      name: 'Plex-PC',
+      name: 'Living-Room-PC',
       platform: 'Windows',
       port: 48632,
       ips: const ['192.168.11.16'],
@@ -111,7 +109,6 @@ void main() {
           Provider<ConnectionRegistry>.value(value: stack.connections),
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
           Provider<ProfileConnectionRegistry>.value(value: stack.profileConnections),
-          Provider<PlexHomeService>.value(value: stack.plexHome),
         ],
         child: MaterialApp(
           theme: ThemeData(extensions: const [testMonoTokens]),
@@ -129,9 +126,9 @@ void main() {
 
     discovery.emitHosts([host]);
     await tester.pump();
-    expect(find.text('Plex-PC'), findsOneWidget);
+    expect(find.text('Living-Room-PC'), findsOneWidget);
 
-    await tester.tap(find.text('Plex-PC'));
+    await tester.tap(find.text('Living-Room-PC'));
     for (var i = 0; i < 50 && discovery.startListeningCalls < 2; i++) {
       await tester.pump(const Duration(milliseconds: 20));
     }
@@ -144,11 +141,11 @@ void main() {
 
     discovery.emitHosts([host]);
     await tester.pump();
-    expect(find.text('Plex-PC'), findsOneWidget);
+    expect(find.text('Living-Room-PC'), findsOneWidget);
     expect(find.text(t.companionRemote.pairing.noDevicesFound), findsNothing);
 
     // Unmount and dispose in-body: the pending-timer invariant runs before
-    // teardowns, and PlexHomeService holds a periodic refresh ticker.
+    // teardowns.
     await tester.pumpWidget(const SizedBox());
     provider.dispose();
     // Real event loop: the profile stack's teardown awaits drift stream
@@ -156,21 +153,6 @@ void main() {
     // pumping has stopped.
     await tester.runAsync(disposeStack);
   });
-}
-
-PlexHomeUser _adminHomeUser(String uuid) {
-  return PlexHomeUser(
-    id: 1,
-    uuid: uuid,
-    title: uuid,
-    thumb: '',
-    hasPassword: false,
-    restricted: false,
-    updatedAt: null,
-    admin: true,
-    guest: false,
-    protected: false,
-  );
 }
 
 class _FailingJoinPeerService extends CompanionRemotePeerService {

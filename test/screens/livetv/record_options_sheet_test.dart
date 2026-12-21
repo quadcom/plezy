@@ -139,13 +139,13 @@ void main() {
   testWidgets('create still requires a target when eligible libraries exist and none resolves', (tester) async {
     final client = _FakeClient()
       // An int-id show library makes the picker eligible, but nothing is
-      // selected and the template names no section — the Plex guard holds.
+      // selected and the template names no section — the guard holds.
       ..libraries = [
         MediaLibrary(
           id: '5',
           title: 'TV',
           kind: MediaKind.show,
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           serverId: ServerId('server-1'),
         ),
       ];

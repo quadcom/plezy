@@ -5,7 +5,6 @@ import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/providers/watch_state_store.dart';
 import 'package:plezy/services/watch_state_resolver.dart';
-import 'package:plezy/utils/active_client_scope.dart';
 import 'package:plezy/utils/watch_state_notifier.dart';
 import '../test_helpers/media_items.dart';
 
@@ -596,35 +595,35 @@ void main() {
     });
   });
 
-  // The reporter's setup: Plex on macOS, where the client's cache scope is a
-  // profile scope that differs from the public server id. The observation and
-  // the patch must land on the same key or suppression silently never fires.
-  group("the reporter's Plex handoff (#1829)", () {
-    final plexScope = buildPlexProfileScopeId(serverId: ServerId('plex-machine'), profileId: 'profile-a');
-    final plexEpisode = testMediaItem(
+  // The reporter's setup (#1829): the client's cache scope is a user scope
+  // that differs from the public server id. The observation and the patch
+  // must land on the same key or suppression silently never fires.
+  group("the reporter's scoped handoff (#1829)", () {
+    const scope = 'jf-machine/user-a';
+    final scopedEpisode = testMediaItem(
       id: 'episode-1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
-      serverId: 'plex-machine',
+      serverId: 'jf-machine',
       durationMs: 3600000,
     );
 
-    test('a refreshed row overrides the offset the Mac paused at', () async {
+    test('a refreshed row overrides the offset the other device paused at', () async {
       final store = WatchStateStore();
       addTearDown(store.dispose);
       // Exactly how ProfileSessionScreen wires the map: serverId -> the
       // client's own cacheServerId.
-      store.setActiveClientScopesByServer({'plex-machine': plexScope});
+      store.setActiveClientScopesByServer({'jf-machine': scope});
 
-      // The Mac pauses with 30 minutes left. Plex persists position on every
-      // timeline report, so the tracker acknowledges it.
+      // One device pauses with 30 minutes left; the server persists the
+      // position, so the tracker acknowledges it.
       await _emit(
         _event(
           changeType: WatchStateChangeType.progressUpdate,
           isNowWatched: false,
-          serverId: 'plex-machine',
+          serverId: 'jf-machine',
           itemId: 'episode-1',
-          cacheServerId: plexScope,
+          cacheServerId: scope,
           viewOffset: 1800000,
           serverAcknowledged: true,
         ),
@@ -632,13 +631,13 @@ void main() {
 
       // Precondition: without an observation the local patch pins the row.
       // This is the bug as reported.
-      final serverRow = plexEpisode.copyWith(viewOffsetMs: 2700000);
+      final serverRow = scopedEpisode.copyWith(viewOffsetMs: 2700000);
       expect(store.apply(serverRow).viewOffsetMs, 1800000);
 
-      // The iPad advances the server to 15 minutes left; Refresh reads it back.
+      // Another device advances the server to 15 minutes left; Refresh reads it back.
       final watermark = store.observationWatermark;
       store.recordObservations(
-        [(item: serverRow, clientScope: plexScope)],
+        [(item: serverRow, clientScope: scope)],
         watermark: watermark,
         epoch: store.observationEpoch,
       );
@@ -649,12 +648,12 @@ void main() {
     test('a pre-refresh pause still pins, so a later local action is not lost', () async {
       final store = WatchStateStore();
       addTearDown(store.dispose);
-      store.setActiveClientScopesByServer({'plex-machine': plexScope});
+      store.setActiveClientScopesByServer({'jf-machine': scope});
 
-      final serverRow = plexEpisode.copyWith(viewOffsetMs: 2700000);
+      final serverRow = scopedEpisode.copyWith(viewOffsetMs: 2700000);
       final watermark = store.observationWatermark;
       store.recordObservations(
-        [(item: serverRow, clientScope: plexScope)],
+        [(item: serverRow, clientScope: scope)],
         watermark: watermark,
         epoch: store.observationEpoch,
       );
@@ -664,9 +663,9 @@ void main() {
         _event(
           changeType: WatchStateChangeType.progressUpdate,
           isNowWatched: false,
-          serverId: 'plex-machine',
+          serverId: 'jf-machine',
           itemId: 'episode-1',
-          cacheServerId: plexScope,
+          cacheServerId: scope,
           viewOffset: 3000000,
           serverAcknowledged: true,
         ),
@@ -679,7 +678,7 @@ void main() {
       final store = WatchStateStore();
       addTearDown(store.dispose);
       // DownloadMetadataStore replaces the scope map with only the servers it
-      // has downloads for, so a Plex server without downloads can end up
+      // has downloads for, so a server without downloads can end up
       // unscoped. The patch keys off the event's own cacheServerId, so both
       // sides miss together rather than leaving a stale pin behind.
       store.setActiveClientScopesByServer(const {});
@@ -688,15 +687,15 @@ void main() {
         _event(
           changeType: WatchStateChangeType.progressUpdate,
           isNowWatched: false,
-          serverId: 'plex-machine',
+          serverId: 'jf-machine',
           itemId: 'episode-1',
-          cacheServerId: plexScope,
+          cacheServerId: scope,
           viewOffset: 1800000,
           serverAcknowledged: true,
         ),
       );
 
-      final serverRow = plexEpisode.copyWith(viewOffsetMs: 2700000);
+      final serverRow = scopedEpisode.copyWith(viewOffsetMs: 2700000);
       expect(store.apply(serverRow).viewOffsetMs, 2700000);
     });
   });

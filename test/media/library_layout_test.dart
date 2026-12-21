@@ -6,13 +6,9 @@ import 'package:plezy/media/media_library.dart';
 MediaLibrary _jf(String serverId, String id) =>
     MediaLibrary(id: id, backend: MediaBackend.jellyfin, title: id, serverId: serverId);
 
-MediaLibrary _plex(String serverId, String id) =>
-    MediaLibrary(id: id, backend: MediaBackend.plex, title: id, serverId: serverId);
-
 void main() {
-  test('keys: Jellyfin ids lose dashes and case, Plex keeps its own', () {
+  test('keys: Jellyfin ids lose dashes and case', () {
     expect(libraryLayoutKey(_jf('793A-A546', 'F137-A2DD')), '793aa546/f137a2dd');
-    expect(libraryLayoutKey(_plex('AbC123', '1')), 'AbC123/1');
   });
 
   test('the sample record from PlezyFin round-trips', () {

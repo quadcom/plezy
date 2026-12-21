@@ -5,19 +5,16 @@ import 'package:drift/native.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/database/app_database.dart';
-import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
+import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/media_source_info.dart';
-import 'package:plezy/media/playback_report_metadata.dart';
 import 'package:plezy/mpv/mpv.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_progress_tracker.dart';
-import 'package:plezy/services/plex_client.dart';
 import 'package:plezy/utils/watch_state_notifier.dart';
-import 'package:plezy/utils/active_client_scope.dart';
 
 import '../test_helpers/prefs.dart';
 import '../test_helpers/media_items.dart';
@@ -84,42 +81,36 @@ class _FakePlayer implements Player {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// Recording fake [PlexClient] that captures every progress / scrobble call
-/// without touching the network.
-class _FakePlexClient with PlaybackReportRecorder implements PlexClient {
-  _FakePlexClient({this.thresholdPercent = 90});
+/// Recording fake PlezyFin (Jellyfin) client that captures every playback
+/// report and explicit mark without touching the network.
+class _FakeServerClient with PlaybackReportRecorder implements MediaServerClient, ScopedMediaServerClient {
+  _FakeServerClient({this.thresholdPercent = 90});
 
-  /// Watched-threshold percentage to report. Defaults to 90 (matches
-  /// production fallback).
+  /// Watched-threshold percentage to report. Defaults to 90 (the fixed
+  /// MediaBrowser threshold).
   final int thresholdPercent;
 
-  /// Override [PlexClient.watchedThresholdPercent] without going through
-  /// `_serverPrefs`.
   @override
-  int get watchedThresholdPercent => thresholdPercent;
+  ServerId get serverId => ServerId('srv');
 
-  /// markWatchedFromPlaybackStop resolves the event's cacheServerId from
-  /// [serverId] after the transport call.
+  /// Jellyfin's compound `{machineId}/{userId}` connection id, which is what
+  /// local watch events are keyed on.
   @override
-  ServerId get serverId => ServerId('scrobbler');
-  @override
-  PlexProfileScopeId profileScopeId = buildPlexProfileScopeId(serverId: ServerId('scrobbler'), profileId: 'profile-a');
-
-  @override
-  String get scopedServerId => profileScopeId;
+  String get scopedServerId => 'srv/user-a';
 
   @override
   double get watchedThreshold => thresholdPercent / 100.0;
 
-  /// Plex relies on the explicit markWatched call (no auto-mark from the stop
-  /// report), so the scrobble path hits [markWatched].
+  /// Jellyfin marks the item played from the stopped report itself, so the
+  /// in-player scrobble path emits only the local watch event and never the
+  /// explicit server mark (#1287).
   @override
-  bool get marksWatchedOnPlaybackStopped => false;
+  bool get marksWatchedOnPlaybackStopped => true;
 
-  /// (ratingKey, time, state, duration) tuples for every updateProgress call.
-  final List<({String ratingKey, int time, String state, int? duration})> updateProgressCalls = [];
+  /// (itemId, time, state, duration) tuples for every playback report.
+  final List<({String itemId, int time, String state, int? duration})> updateProgressCalls = [];
 
-  /// Rating keys passed to markWatched.
+  /// Item ids passed to markWatched.
   final List<String> markWatchedCalls = [];
 
   /// PlaySessionIds forwarded through the reportPlayback* methods.
@@ -134,26 +125,7 @@ class _FakePlexClient with PlaybackReportRecorder implements PlexClient {
   Object? throwOnNextCall;
 
   @override
-  Future<void> updateProgress(
-    String ratingKey, {
-    required int time,
-    required String state,
-    int? duration,
-    String? sessionIdentifier,
-    PlaybackReportMetadata report = const PlaybackReportMetadata.live(),
-  }) async {
-    if (throwOnNextCall != null) {
-      final err = throwOnNextCall!;
-      throwOnNextCall = null;
-      throw err;
-    }
-    updateProgressCalls.add((ratingKey: ratingKey, time: time, state: state, duration: duration));
-  }
-
-  // The interface report* methods delegate to updateProgress so existing
-  // assertions on `updateProgressCalls` keep working.
-  @override
-  Future<void> onPlaybackReport(PlaybackReportCall call) {
+  Future<void> onPlaybackReport(PlaybackReportCall call) async {
     playbackSessionIds.add(call.playSessionId);
     oldSchoolLabels.add(call.isOldSchool);
     playbackStreamSelections.add((
@@ -161,8 +133,13 @@ class _FakePlexClient with PlaybackReportRecorder implements PlexClient {
       audioStreamIndex: call.audioStreamIndex,
       subtitleStreamIndex: call.subtitleStreamIndex,
     ));
-    return updateProgress(
-      call.itemId,
+    if (throwOnNextCall != null) {
+      final err = throwOnNextCall!;
+      throwOnNextCall = null;
+      throw err;
+    }
+    updateProgressCalls.add((
+      itemId: call.itemId,
       time: call.position.inMilliseconds,
       state: switch (call.kind) {
         PlaybackReportKind.started => 'playing',
@@ -170,11 +147,9 @@ class _FakePlexClient with PlaybackReportRecorder implements PlexClient {
         PlaybackReportKind.stopped => 'stopped',
       },
       duration: call.duration?.inMilliseconds,
-    );
+    ));
   }
 
-  // Transport-only, like production: the single watch event for the stop
-  // flow is emitted by markWatchedFromPlaybackStop after this returns.
   @override
   Future<void> markWatched(MediaItem item) async {
     if (throwOnNextCall != null) {
@@ -186,20 +161,10 @@ class _FakePlexClient with PlaybackReportRecorder implements PlexClient {
   }
 
   @override
-  Future<void> markAsWatched(String ratingKey) async {
-    if (throwOnNextCall != null) {
-      final err = throwOnNextCall!;
-      throwOnNextCall = null;
-      throw err;
-    }
-    markWatchedCalls.add(ratingKey);
-  }
-
-  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _DelayedStartClient extends _FakePlexClient {
+class _DelayedStartClient extends _FakeServerClient {
   final Completer<void> startCompleter = Completer<void>();
 
   @override
@@ -231,7 +196,7 @@ class _DelayedStartClient extends _FakePlexClient {
   }
 }
 
-class _DelayedProgressClient extends _FakePlexClient {
+class _DelayedProgressClient extends _FakeServerClient {
   final List<int> progressAttempts = [];
   final List<Completer<void>> progressGates = [];
 
@@ -269,7 +234,7 @@ class _DelayedProgressClient extends _FakePlexClient {
   }
 }
 
-class _FailingProgressClient extends _FakePlexClient {
+class _FailingProgressClient extends _FakeServerClient {
   _FailingProgressClient({required this.failuresRemaining});
 
   int failuresRemaining;
@@ -310,49 +275,29 @@ class _FailingProgressClient extends _FakePlexClient {
   }
 }
 
-/// Jellyfin-style backend: the playback-stopped report marks the item played
-/// server-side, so the in-player scrobble path must emit only the local watch
-/// event and skip the explicit server mark (#1287).
-class _StopMarksWatchedClient extends _FakePlexClient {
-  @override
-  bool get marksWatchedOnPlaybackStopped => true;
-
-  @override
-  ServerId get serverId => ServerId('srv');
-}
-
-/// Answers one progress report with a server-side termination (#1916) and
-/// records report kinds so the fresh-session re-open is observable.
-class _TerminatingProgressClient extends _FakePlexClient {
-  final List<PlaybackReportKind> reportKinds = [];
-  bool terminateNextProgress = false;
-
-  @override
-  Future<void> onPlaybackReport(PlaybackReportCall call) async {
-    reportKinds.add(call.kind);
-    if (call.kind == PlaybackReportKind.progress && terminateNextProgress) {
-      terminateNextProgress = false;
-      throw PlaybackSessionTerminatedException(code: 2006, reason: 'Admin terminated playback with reason: Go Away');
-    }
-    await super.onPlaybackReport(call);
-  }
-}
-
 const Object _defaultServerId = Object();
 
-MediaItem _meta({
-  String ratingKey = '42',
-  Object? serverId = _defaultServerId,
-  String? type = 'movie',
-  int? viewOffsetMs,
-}) => testMediaItem(
-  id: ratingKey,
-  backend: MediaBackend.plex,
-  kind: MediaKind.fromString(type),
-  title: 'Test Item',
-  serverId: identical(serverId, _defaultServerId) ? ServerId('srv') : serverId as ServerId?,
-  viewOffsetMs: viewOffsetMs,
-);
+MediaItem _meta({String id = '42', Object? serverId = _defaultServerId, String? type = 'movie', int? viewOffsetMs}) =>
+    testMediaItem(
+      id: id,
+      backend: MediaBackend.jellyfin,
+      kind: MediaKind.fromString(type),
+      title: 'Test Item',
+      serverId: identical(serverId, _defaultServerId) ? ServerId('srv') : serverId as ServerId?,
+      viewOffsetMs: viewOffsetMs,
+    );
+
+/// Collects the local `watched` events for [itemId] until the test ends. With
+/// a backend that marks played from the stopped report, this event is the
+/// observable scrobble: no explicit server mark is ever sent (#1287).
+List<WatchStateEvent> _watchedEventsFor(String itemId) {
+  final events = <WatchStateEvent>[];
+  final sub = WatchStateNotifier().stream
+      .where((e) => e.affectsItem(itemId) && e.changeType == WatchStateChangeType.watched)
+      .listen(events.add);
+  addTearDown(sub.cancel);
+  return events;
+}
 
 void main() {
   setUp(resetSharedPreferencesForTest);
@@ -375,7 +320,7 @@ void main() {
 
   group('sendProgress: duration guard', () {
     test('does NOT send progress when duration is zero (player not yet ready)', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(); // duration = Duration.zero
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -388,7 +333,7 @@ void main() {
 
   group('sendProgress: playback readiness', () {
     test('blocks non-terminal reports until playback output is ready', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       var ready = false;
       final tracker = PlaybackProgressTracker(
@@ -414,7 +359,7 @@ void main() {
     });
 
     test('stopped before rendered output terminates at known progress without scrobbling', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 99), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
@@ -425,17 +370,19 @@ void main() {
         hasRenderedPlayback: () => false,
       );
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped', positionOverride: player.state.duration);
+      await Future<void>.delayed(Duration.zero);
 
       expect(client.updateProgressCalls, hasLength(1));
       expect(client.updateProgressCalls.single.state, 'stopped');
       expect(client.updateProgressCalls.single.time, 12000);
-      expect(client.markWatchedCalls, isEmpty);
+      expect(watched, isEmpty);
     });
 
     test('fatal stop uses the last reportable position instead of the advancing native clock', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
       var canReport = true;
       final tracker = PlaybackProgressTracker(
@@ -447,28 +394,30 @@ void main() {
         hasRenderedPlayback: () => true,
       );
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('playing');
       await Future<void>.delayed(Duration.zero);
       canReport = false;
       player.position = const Duration(seconds: 95);
       await tracker.sendProgress('stopped');
+      await Future<void>.delayed(Duration.zero);
 
       expect(client.updateProgressCalls.map((call) => (call.time, call.state)), [
         (50000, 'playing'),
         (50000, 'stopped'),
       ]);
-      expect(client.markWatchedCalls, isEmpty);
+      expect(watched, isEmpty);
     });
   });
 
   group('sendProgress: online', () {
     test('"stopped" awaits the underlying call and reports correct args', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 30), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
       );
@@ -476,34 +425,36 @@ void main() {
 
       await tracker.sendProgress('stopped');
 
-      // updateProgress is awaited synchronously when state == 'stopped'.
+      // The stopped report is awaited synchronously.
       expect(client.updateProgressCalls, hasLength(1));
       final call = client.updateProgressCalls.single;
-      expect(call.ratingKey, '42');
+      expect(call.itemId, '42');
       expect(call.time, 30000); // 30s in ms
       expect(call.state, 'stopped');
       expect(call.duration, 100000); // 100s in ms
     });
 
     test('"stopped" can override stale player position for completion', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 12), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
       );
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped', positionOverride: const Duration(seconds: 100));
+      await Future<void>.delayed(Duration.zero);
 
       expect(client.updateProgressCalls.single.time, 100000);
-      expect(client.markWatchedCalls, ['42']);
+      expect(watched, hasLength(1));
     });
 
     test('"playing" fires-and-forgets but eventually invokes updateProgress', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -517,11 +468,11 @@ void main() {
     });
 
     test('forwards PlaySessionId to started, progress, and stopped reports', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         playSessionId: 'play-session-1',
@@ -539,11 +490,11 @@ void main() {
     });
 
     test('an Old School tracker labels start, progress and stop, also after a reload re-arms it', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         recordWatchState: false,
@@ -572,7 +523,7 @@ void main() {
     });
 
     test('a normal tracker never labels its reports as Old School', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -642,7 +593,7 @@ void main() {
     });
 
     test('coalesces concurrent stopped reports into one terminal stop', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -659,7 +610,7 @@ void main() {
     });
 
     test('allows a later stopped report to retry after final stop fails', () async {
-      final client = _FakePlexClient()..throwOnNextCall = Exception('network blip');
+      final client = _FakeServerClient()..throwOnNextCall = Exception('network blip');
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -676,7 +627,7 @@ void main() {
     });
 
     test('stoppedReportDelivered gates the TV-suspend retry and overrides survive a reset player (#1911)', () async {
-      final client = _FakePlexClient()..throwOnNextCall = Exception('connect timed out');
+      final client = _FakeServerClient()..throwOnNextCall = Exception('connect timed out');
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -702,7 +653,7 @@ void main() {
     });
 
     test('maps current player tracks to server stream indexes for progress reports', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const selectedAudio = AudioTrack(id: 'audio_1', language: 'jpn');
       const subtitlesOff = SubtitleTrack(id: 'no');
       final player = _FakePlayer(
@@ -729,7 +680,7 @@ void main() {
       );
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         mediaInfo: mediaInfo,
@@ -748,7 +699,7 @@ void main() {
     });
 
     test('Jellyfin progress reports selected source audio when player exposes a single output track', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const outputAudio = AudioTrack(id: 'audio_0', language: 'jpn');
       const subtitlesOff = SubtitleTrack(id: 'no');
       final player = _FakePlayer(
@@ -791,7 +742,7 @@ void main() {
     });
 
     test('an off that fell out of a declined carry is not persisted as -1 (#1785)', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const selectedAudio = AudioTrack(id: 'audio_1', language: 'jpn');
       const subtitlesOff = SubtitleTrack(id: 'no');
       final player = _FakePlayer(
@@ -818,7 +769,7 @@ void main() {
       );
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         mediaInfo: mediaInfo,
@@ -840,7 +791,7 @@ void main() {
     });
 
     test('stopped reports carry the engine stream selection so a late pick still persists', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const selectedAudio = AudioTrack(id: 'audio_1', language: 'jpn');
       const selectedSubtitle = SubtitleTrack(id: 'text_0', language: 'eng');
       final player = _FakePlayer(
@@ -858,7 +809,7 @@ void main() {
       );
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         mediaInfo: mediaInfo,
@@ -877,7 +828,7 @@ void main() {
     });
 
     test('stopped reports do not persist a declined off as -1 (#1785)', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const selectedAudio = AudioTrack(id: 'audio_1', language: 'jpn');
       final player = _FakePlayer(
         position: const Duration(seconds: 5),
@@ -900,7 +851,7 @@ void main() {
       );
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         mediaInfo: mediaInfo,
@@ -919,7 +870,7 @@ void main() {
 
     test('stopped reports withhold stream indexes when remembering is off', () async {
       resetSharedPreferencesForTest(initialAsync: {'remember_track_selections': false});
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       const selectedAudio = AudioTrack(id: 'audio_1', language: 'jpn');
       const selectedSubtitle = SubtitleTrack(id: 'text_0', language: 'eng');
       final player = _FakePlayer(
@@ -937,7 +888,7 @@ void main() {
       );
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         mediaInfo: mediaInfo,
@@ -956,31 +907,15 @@ void main() {
   group('threshold gating', () {
     test('does NOT scrobble when percent < watchedThresholdPercent', () async {
       // 89% < 90% threshold.
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 89), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped');
-      expect(client.markWatchedCalls, isEmpty);
-    });
-
-    test('a session with no observable crossing still issues the explicit mark', () async {
-      // A lone stopped report at 95%: Plex never held a sub-threshold offset
-      // for this session, so it will not mark the item itself (#1740).
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('stopped');
-
-      expect(client.markWatchedCalls, ['42']);
+      await Future<void>.delayed(Duration.zero);
+      expect(watched, isEmpty);
     });
 
     test('backend that marks watched on stop skips the explicit server mark (#1287)', () async {
@@ -988,21 +923,16 @@ void main() {
       // so an explicit markWatched here would double-scrobble via the Trakt
       // plugin. The local watch event must still fire (UI + Plezy's own Trakt
       // sync, which key on `watched` events, not progress).
-      final client = _StopMarksWatchedClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
       );
       addTearDown(tracker.dispose);
-
-      final watched = <WatchStateEvent>[];
-      final sub = WatchStateNotifier().stream
-          .where((e) => e.affectsItem('42') && e.changeType == WatchStateChangeType.watched)
-          .listen(watched.add);
-      addTearDown(sub.cancel);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped');
       await Future<void>.delayed(Duration.zero);
@@ -1011,69 +941,47 @@ void main() {
       expect(watched, hasLength(1));
     });
 
-    test('respects a custom server threshold (e.g. 80%)', () async {
+    test('respects the client threshold rather than a fixed 90% (e.g. 80%)', () async {
       // 81% >= 80%, but < 90% default.
-      final client = _FakePlexClient(thresholdPercent: 80);
+      final client = _FakeServerClient(thresholdPercent: 80);
       final player = _FakePlayer(position: const Duration(seconds: 81), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
       );
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped');
-      expect(client.markWatchedCalls, ['42']);
+      await Future<void>.delayed(Duration.zero);
+      expect(watched, hasLength(1));
     });
 
     test('scrobble is idempotent across multiple progress calls', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('stopped');
       await tracker.sendProgress('stopped');
       await tracker.sendProgress('stopped');
+      await Future<void>.delayed(Duration.zero);
 
-      // markAsWatched fired exactly once — _scrobbled stays true.
-      expect(client.markWatchedCalls, hasLength(1));
-    });
-
-    test('a failed explicit mark is retried on the next session end', () async {
-      // The mark is only attempted once a session ends with no crossing the
-      // backend could see. A failure must leave it unsettled so the next
-      // terminal report tries again.
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final precise = _ScrobblePreciseClient(thresholdPercent: 90, failScrobbleFirstTime: true);
-      final tracker = PlaybackProgressTracker(
-        client: precise,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(precise.markWatchedAttempts, 1);
-      expect(precise.markWatchedSuccesses, 0);
-
-      tracker.resumeAfterStoppedReport();
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(precise.markWatchedAttempts, 2);
-      expect(precise.markWatchedSuccesses, 1);
+      // The watched event fired exactly once — _scrobbled stays true.
+      expect(watched, hasLength(1));
     });
 
     test('onScrobbled fires once after a successful scrobble (#1500)', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       var hookCalls = 0;
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         onScrobbled: () async => hookCalls++,
@@ -1083,12 +991,12 @@ void main() {
       await tracker.sendProgress('stopped');
       await tracker.sendProgress('stopped');
 
-      expect(client.markWatchedCalls, ['42']);
+      expect(client.markWatchedCalls, isEmpty);
       expect(hookCalls, 1);
     });
 
     test('onScrobbled is not invoked below threshold', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 89), duration: const Duration(seconds: 100));
       var hookCalls = 0;
       final tracker = PlaybackProgressTracker(
@@ -1104,71 +1012,15 @@ void main() {
       expect(hookCalls, 0);
     });
 
-    test('onScrobbled waits for the explicit mark and never runs ahead of it (#1500)', () async {
-      // The hook marks same-file siblings with real server writes, so it must
-      // not run while this item's own mark is still pending: a hard kill in
-      // between would leave the siblings watched and the episode actually
-      // played unwatched.
-      final precise = _ScrobblePreciseClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      var hookCalls = 0;
-      final tracker = PlaybackProgressTracker(
-        client: precise,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-        onScrobbled: () async => hookCalls++,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      expect(precise.markWatchedAttempts, 0, reason: 'the mark waits for the session to end');
-      expect(hookCalls, 0, reason: 'and the siblings wait for the mark');
-
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(precise.markWatchedSuccesses, 1);
-      expect(hookCalls, 1);
-    });
-
-    test('onScrobbled does not run when the explicit mark fails, and runs on the retry', () async {
-      // The exact inconsistency to avoid: siblings marked watched while the
-      // primary episode is still unmarked on the server.
-      final precise = _ScrobblePreciseClient(thresholdPercent: 90, failScrobbleFirstTime: true);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      var hookCalls = 0;
-      final tracker = PlaybackProgressTracker(
-        client: precise,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-        onScrobbled: () async => hookCalls++,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(precise.markWatchedAttempts, 1);
-      expect(precise.markWatchedSuccesses, 0);
-      expect(hookCalls, 0, reason: 'siblings must not be marked while the primary is not');
-
-      tracker.resumeAfterStoppedReport();
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(precise.markWatchedSuccesses, 1);
-      expect(hookCalls, 1);
-    });
-
     test('a throwing onScrobbled does not reset the scrobble latch', () async {
       // A sibling-mark failure must not re-scrobble the primary item — that
       // would inflate its view count on the next progress tick.
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       var hookCalls = 0;
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42'),
+        metadata: _meta(id: '42'),
         player: player,
         isOffline: false,
         onScrobbled: () async {
@@ -1177,378 +1029,15 @@ void main() {
         },
       );
       addTearDown(tracker.dispose);
+      final watched = _watchedEventsFor('42');
 
       await tracker.sendProgress('playing');
       await pumpEventQueue();
       await tracker.sendProgress('stopped');
       await pumpEventQueue();
 
-      expect(client.markWatchedCalls, hasLength(1));
+      expect(watched, hasLength(1));
       expect(hookCalls, 1);
-    });
-
-    // ----------------------------------------------------------
-    // Server-side crossing detection (#1740)
-    //
-    // Both backends mark an item played from a watched-threshold crossing they
-    // observe inside one reporting session: a report below the threshold
-    // followed by one at or above it. Verified against PMS 1.43 — consecutive
-    // above-threshold reports mark nothing, and a resume point from an earlier
-    // session does not arm a new one. The explicit mark must therefore be sent
-    // only when the backend had no crossing to observe.
-    // ----------------------------------------------------------
-
-    test('a delivered crossing marks watched locally and never issues the explicit mark (#1740)', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      final watched = <WatchStateEvent>[];
-      final sub = WatchStateNotifier().stream
-          .where((e) => e.affectsItem('42') && e.changeType == WatchStateChangeType.watched)
-          .listen(watched.add);
-      addTearDown(sub.cancel);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 95);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty, reason: 'the server saw the crossing and marked it itself');
-      expect(watched, hasLength(1), reason: 'local watched state still flips exactly once');
-    });
-
-    test('a session that begins past the threshold marks explicitly, but only once it ends', () async {
-      // Resume at 95%: the server never holds a sub-threshold offset for this
-      // session, so no crossing is observable and it will not mark the item.
-      // The mark still waits for the stop — until then the session could seek
-      // back and create a crossing of its own.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      expect(client.markWatchedCalls, isEmpty, reason: 'still live — a rewind could yet create a crossing');
-
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, ['42']);
-    });
-
-    test('the explicit mark completes with the stopped report future', () async {
-      // The mark is resolved at session end, so it must ride the terminal
-      // report rather than race teardown: callers await the stop and then
-      // dispose the tracker.
-      final client = _ScrobblePreciseClient(thresholdPercent: 90)..markGate = Completer<void>();
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      var stopDone = false;
-      final stop = tracker.sendStoppedProgressOnce().then((_) => stopDone = true);
-      await pumpEventQueue();
-      expect(client.markWatchedAttempts, 1);
-      expect(stopDone, isFalse, reason: 'the stopped future must wait for the mark it triggered');
-
-      client.markGate!.complete();
-      await stop;
-      expect(client.markWatchedSuccesses, 1);
-    });
-
-    test('a session that begins past the threshold then rewinds and re-crosses never marks explicitly', () async {
-      // Verified against PMS 1.43: an explicit mark followed by an in-session
-      // crossing leaves viewCount at 2 with a Play History row. Marking eagerly
-      // at the start of a resumed-past-threshold session would recreate #1740
-      // for anyone who rewinds and watches the end again.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 50);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 92);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty, reason: 'the server observed the 50% -> 92% crossing itself');
-    });
-
-    test('a crossing landing on the stopped report suppresses the explicit mark', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty);
-    });
-
-    test('a crossing landing on a paused report suppresses the explicit mark', () async {
-      // The shape in the issue log: the threshold is crossed on a paused
-      // heartbeat, ~2 minutes before playback actually ends.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 92);
-      await tracker.sendProgress('paused');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty);
-    });
-
-    test('onScrobbled still fires when the explicit mark is suppressed (#1500)', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      var hookCalls = 0;
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-        onScrobbled: () async => hookCalls++,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 95);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty);
-      expect(hookCalls, 1, reason: 'same-file siblings are still marked');
-    });
-
-    test('resumeAfterStoppedReport clears the crossing state for the next session', () async {
-      // Session 1 only ever reports below the threshold. If its sub-threshold
-      // offset leaked into session 2, the first above-threshold report there
-      // would look like a crossing and the explicit mark would be skipped —
-      // but the server treats them as separate sessions and marks nothing.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 40), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(client.markWatchedCalls, isEmpty, reason: 'never crossed the threshold');
-
-      tracker.resumeAfterStoppedReport();
-      player.position = const Duration(seconds: 95);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, ['42']);
-    });
-
-    test('a below-threshold report dropped during startup does not arm the crossing', () async {
-      // The start report (95%) is in flight; a same-state 50% heartbeat arriving
-      // meanwhile is coalesced away by PlaybackReportSession even though its
-      // future resolves true. The server only ever saw 95%, so there is no
-      // crossing and the explicit mark must still go out.
-      final client = _DelayedStartClient();
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      final crossing = tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 50);
-      final dropped = tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      client.startCompleter.complete();
-      await Future.wait([crossing, dropped]);
-      await pumpEventQueue();
-
-      expect(client.updateProgressCalls.map((c) => c.time), [95000], reason: 'the 50% snapshot was never sent');
-
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-      expect(client.markWatchedCalls, ['42']);
-    });
-
-    test('a dropped crossing followed by a seek back below the threshold marks explicitly', () async {
-      // The crossing snapshot is coalesced away, so the server never sees an
-      // at-or-above report; playback then seeks back and the terminal stop
-      // carries a sub-threshold position. Deciding at the crossing would have
-      // lost this watch entirely.
-      final client = _DelayedStartClient();
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      final below = tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 95);
-      final dropped = tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      client.startCompleter.complete();
-      await Future.wait([below, dropped]);
-      await pumpEventQueue();
-
-      expect(client.updateProgressCalls.map((c) => c.time), [50000], reason: 'the crossing snapshot was dropped');
-      expect(client.markWatchedCalls, isEmpty, reason: 'the decision is deferred, not made');
-
-      player.position = const Duration(seconds: 50);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, ['42'], reason: 'the session ended with no crossing the server could see');
-    });
-
-    test('a dropped crossing settles as server-marked once a later report is delivered', () async {
-      final client = _DelayedStartClient();
-      final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      final below = tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 95);
-      final dropped = tracker.sendProgress('playing');
-      await pumpEventQueue();
-
-      client.startCompleter.complete();
-      await Future.wait([below, dropped]);
-      await pumpEventQueue();
-      expect(client.markWatchedCalls, isEmpty);
-
-      player.position = const Duration(seconds: 96);
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty, reason: 'the later delivery completed the crossing server-side');
-    });
-
-    test('a report at position zero does not arm the crossing', () async {
-      // Verified against PMS 1.43: a session reporting time=0 and then the full
-      // duration is NOT marked played, while the same session starting at
-      // time=1000 is. Plex treats zero as session initialisation, so it has
-      // nothing to cross from. Short music tracks hit this — the initial report
-      // fires at 0 and the next one is the terminal stop at duration.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: Duration.zero, duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, ['42']);
-    });
-
-    test('a report one second in does arm the crossing', () async {
-      // The boundary is strictly positive, not some larger minimum: PMS marks
-      // a 1s -> 100% session played even though it persists no resume point.
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 1), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42'),
-        player: player,
-        isOffline: false,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      player.position = const Duration(seconds: 100);
-      await tracker.sendProgress('stopped');
-      await pumpEventQueue();
-
-      expect(client.markWatchedCalls, isEmpty);
     });
   });
 
@@ -1571,7 +1060,7 @@ void main() {
       final player = _FakePlayer(position: const Duration(seconds: 12), duration: const Duration(seconds: 60));
       final tracker = PlaybackProgressTracker(
         client: null,
-        metadata: _meta(ratingKey: '42', serverId: ServerId('srv')),
+        metadata: _meta(id: '42', serverId: ServerId('srv')),
         player: player,
         isOffline: true,
         offlineWatchService: svc,
@@ -1600,7 +1089,7 @@ void main() {
       var ready = false;
       final tracker = PlaybackProgressTracker(
         client: null,
-        metadata: _meta(ratingKey: '42', serverId: ServerId('srv')),
+        metadata: _meta(id: '42', serverId: ServerId('srv')),
         player: player,
         isOffline: true,
         offlineWatchService: svc,
@@ -1627,7 +1116,7 @@ void main() {
       final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 60));
       final tracker = PlaybackProgressTracker(
         client: null,
-        metadata: _meta(ratingKey: '42', serverId: null), // <— no serverId
+        metadata: _meta(id: '42', serverId: null), // <— no serverId
         player: player,
         isOffline: true,
         offlineWatchService: svc,
@@ -1646,11 +1135,11 @@ void main() {
         await db.close();
       });
 
-      final client = _FakePlexClient()..throwOnNextCall = StateError('offline');
+      final client = _FakeServerClient()..throwOnNextCall = StateError('offline');
       final player = _FakePlayer(position: const Duration(seconds: 10), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42', serverId: ServerId('srv')),
+        metadata: _meta(id: '42', serverId: ServerId('srv')),
         player: player,
         isOffline: false,
         offlineWatchService: svc,
@@ -1669,11 +1158,11 @@ void main() {
 
   group('WatchStateNotifier event on "stopped"', () {
     test('emits a progress-update event when stopped past position 0', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 30), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: '42', serverId: ServerId('srv')),
+        metadata: _meta(id: '42', serverId: ServerId('srv')),
         player: player,
         isOffline: false,
       );
@@ -1688,19 +1177,19 @@ void main() {
       // Stream is broadcast — give it a microtask.
       await Future<void>.delayed(Duration.zero);
 
-      // We expect at least one progressUpdate event for ratingKey=42.
+      // We expect at least one progressUpdate event for item 42.
       final progressEvents = events.where((e) => e.changeType == WatchStateChangeType.progressUpdate).toList();
       expect(progressEvents, isNotEmpty);
       expect(progressEvents.first.viewOffset, 30000);
-      expect(progressEvents.first.cacheServerId, client.profileScopeId);
+      expect(progressEvents.first.cacheServerId, client.scopedServerId);
     });
 
     test('does NOT emit on "stopped" if position is 0 (no real watch)', () async {
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: Duration.zero, duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: 'no-watch', serverId: ServerId('srv')),
+        metadata: _meta(id: 'no-watch', serverId: ServerId('srv')),
         player: player,
         isOffline: false,
       );
@@ -1718,13 +1207,13 @@ void main() {
     });
 
     test('does NOT emit a progress event when scrobble already fired', () async {
-      // 95% triggers a scrobble (markAsWatched → notifyWatched). The progress
+      // 95% triggers a scrobble (the local watched event). The progress
       // event must be suppressed by the `_scrobbled` flag.
-      final client = _FakePlexClient(thresholdPercent: 90);
+      final client = _FakeServerClient(thresholdPercent: 90);
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
-        metadata: _meta(ratingKey: 'scrobbler', serverId: ServerId('srv')),
+        metadata: _meta(id: 'scrobbler', serverId: ServerId('srv')),
         player: player,
         isOffline: false,
       );
@@ -1737,7 +1226,7 @@ void main() {
       await tracker.sendProgress('stopped');
       await Future<void>.delayed(Duration.zero);
 
-      // Watched event from markAsWatched fires; progressUpdate is suppressed.
+      // The scrobble's watched event fires; progressUpdate is suppressed.
       final watched = events.where((e) => e.changeType == WatchStateChangeType.watched).toList();
       final progress = events.where((e) => e.changeType == WatchStateChangeType.progressUpdate).toList();
       expect(watched, hasLength(1));
@@ -1748,7 +1237,7 @@ void main() {
   group('periodic tracking', () {
     test('reports immediately, follows cadence, and resumes playing after pause', () {
       fakeAsync((async) {
-        final client = _FakePlexClient();
+        final client = _FakeServerClient();
         final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
         var pausedKeepalives = 0;
         final tracker = PlaybackProgressTracker(
@@ -1790,7 +1279,7 @@ void main() {
 
     test('startTracking overrides only the initial report with the caller-supplied start state (#1849)', () {
       fakeAsync((async) {
-        final client = _FakePlexClient();
+        final client = _FakeServerClient();
         // At bind time the player state can still carry the *previous* item's
         // playhead (gapless music advance) — reporting it as this item's first
         // sample told the backend playback was already at ~100%.
@@ -1910,7 +1399,7 @@ void main() {
 
     test('dispose cancels future periodic reports', () {
       fakeAsync((async) {
-        final client = _FakePlexClient();
+        final client = _FakeServerClient();
         final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
         final tracker = PlaybackProgressTracker(
           client: client,
@@ -1932,106 +1421,8 @@ void main() {
     });
   });
 
-  group('server-side session termination (#1916)', () {
-    test('terminated paused session sends one final stop, goes silent, and re-opens on resume', () {
-      fakeAsync((async) {
-        final client = _TerminatingProgressClient();
-        final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
-        var pausedKeepalives = 0;
-        final tracker = PlaybackProgressTracker(
-          client: client,
-          metadata: _meta(),
-          player: player,
-          isOffline: false,
-          updateInterval: const Duration(seconds: 1),
-          onPausedKeepalive: () async => pausedKeepalives++,
-        );
-
-        tracker.startTracking();
-        async.flushMicrotasks();
-        player.playing = false;
-        async.elapse(const Duration(seconds: 1));
-        async.flushMicrotasks();
-        expect(client.updateProgressCalls.map((call) => call.state), ['playing', 'paused']);
-        expect(pausedKeepalives, 1);
-
-        // The server answers the next paused heartbeat with a termination:
-        // the tracker closes the session with one stop at the current
-        // playhead instead of retrying/queueing.
-        client.terminateNextProgress = true;
-        async.elapse(const Duration(seconds: 1));
-        async.flushMicrotasks();
-        expect(client.updateProgressCalls.map((call) => call.state), ['playing', 'paused', 'stopped']);
-        expect(client.updateProgressCalls.last.time, 5000);
-
-        // Continued pause: no heartbeats re-registering the zombie session and
-        // no transcode keepalives. (The keepalive count includes the detection
-        // tick, whose ping raced the not-yet-latched termination.)
-        async.elapse(const Duration(seconds: 5));
-        async.flushMicrotasks();
-        expect(client.updateProgressCalls, hasLength(3));
-        expect(pausedKeepalives, 2);
-
-        // Unpause: real consumption again — a fresh session opens with a new
-        // started report, immediately (a failure-style backoff would skip
-        // this tick).
-        player.playing = true;
-        async.elapse(const Duration(seconds: 1));
-        async.flushMicrotasks();
-        expect(client.reportKinds, [
-          PlaybackReportKind.started,
-          PlaybackReportKind.progress,
-          PlaybackReportKind.progress, // the terminated attempt
-          PlaybackReportKind.stopped,
-          PlaybackReportKind.started, // fresh session
-        ]);
-
-        // The new session pauses normally: heartbeats and keepalives resume.
-        player.playing = false;
-        async.elapse(const Duration(seconds: 1));
-        async.flushMicrotasks();
-        expect(client.updateProgressCalls.last.state, 'paused');
-        expect(pausedKeepalives, 3);
-
-        tracker.dispose();
-      });
-    });
-
-    test('termination is not a report failure: nothing is queued for offline replay', () async {
-      final db = AppDatabase.forTesting(NativeDatabase.memory());
-      final mgr = MultiServerManager();
-      final svc = OfflineWatchSyncService(database: db, serverManager: mgr);
-      addTearDown(() async {
-        svc.dispose();
-        mgr.dispose();
-        await db.close();
-      });
-
-      final client = _TerminatingProgressClient();
-      final player = _FakePlayer(position: const Duration(seconds: 10), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(
-        client: client,
-        metadata: _meta(ratingKey: '42', serverId: ServerId('srv')),
-        player: player,
-        isOffline: false,
-        offlineWatchService: svc,
-        queueOnOnlineFailure: true,
-      );
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('playing');
-      await pumpEventQueue();
-      client.terminateNextProgress = true;
-      await tracker.sendProgress('paused');
-      await pumpEventQueue();
-
-      expect(client.updateProgressCalls.map((call) => call.state), ['playing', 'stopped']);
-      expect(await svc.getPendingSyncCount(), 0);
-    });
-  });
-
   test('resumeAfterStoppedReport opens a fresh reporting session', () async {
-    final client = _FakePlexClient();
+    final client = _FakeServerClient();
     final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
     final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
     addTearDown(tracker.dispose);
@@ -2054,7 +1445,7 @@ void main() {
     // server — a repeated `playing` at the end is what servers extrapolate into
     // a ghost session running past the item duration.
     fakeAsync((async) {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 50), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
@@ -2084,7 +1475,7 @@ void main() {
 
   group('lifecycle', () {
     test('startTracking + stopTracking is a clean no-op for an inactive player', () async {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(playing: false); // not active
       final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
       addTearDown(tracker.dispose);
@@ -2100,7 +1491,7 @@ void main() {
 
     test('startTracking is idempotent: a second call neither re-reports nor starts a second timer', () {
       fakeAsync((async) {
-        final client = _FakePlexClient();
+        final client = _FakeServerClient();
         final player = _FakePlayer(position: const Duration(seconds: 5), duration: const Duration(seconds: 100));
         final tracker = PlaybackProgressTracker(
           client: client,
@@ -2126,7 +1517,7 @@ void main() {
     });
 
     test('dispose is idempotent', () {
-      final client = _FakePlexClient();
+      final client = _FakeServerClient();
       final tracker = PlaybackProgressTracker(
         client: client,
         metadata: _meta(),
@@ -2161,27 +1552,12 @@ void main() {
       return seen;
     }
 
-    test('a delivered stop promotes the crossing on a backend that marks on stop', () async {
-      final promotions = listenForPromotions();
-      final client = _StopMarksWatchedClient();
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('stopped');
-      await Future<void>.delayed(Duration.zero);
-
-      expect(promotions, hasLength(1));
-      // The #1287 contract is unchanged: still no explicit mark.
-      expect(client.markWatchedCalls, isEmpty);
-    });
-
     test('a MediaBrowser stop for a session that never opened does not promote', () async {
       // Jellyfin drops a stop for a session it never opened, so the watch it
       // would have recorded never happened and the patch is still owed.
       final promotions = listenForPromotions();
       final watched = listenForWatchedEvents();
-      final client = _StopMarksWatchedClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
@@ -2206,7 +1582,7 @@ void main() {
 
     test('a MediaBrowser stop into an opened session promotes', () async {
       final promotions = listenForPromotions();
-      final client = _StopMarksWatchedClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 10), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
@@ -2229,61 +1605,9 @@ void main() {
       expect(promotions, hasLength(1));
     });
 
-    test('a server-observed crossing promotes without an explicit mark (#1740)', () async {
-      final promotions = listenForPromotions();
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 10), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
-      addTearDown(tracker.dispose);
-
-      // Below then above, both delivered: the backend saw the crossing itself.
-      // The playing report is dispatched fire-and-forget, so let it land before
-      // the stop that completes the crossing.
-      await tracker.sendProgress('playing');
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      player.position = const Duration(seconds: 95);
-      await tracker.sendProgress('stopped');
-      await Future<void>.delayed(Duration.zero);
-
-      expect(promotions, hasLength(1));
-      expect(client.markWatchedCalls, isEmpty);
-    });
-
-    test('the explicit-mark path promotes exactly once', () async {
-      final promotions = listenForPromotions();
-      final client = _FakePlexClient(thresholdPercent: 90);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
-      addTearDown(tracker.dispose);
-
-      // No observable crossing, so this session takes the explicit mark.
-      await tracker.sendProgress('stopped');
-      await Future<void>.delayed(Duration.zero);
-
-      expect(client.markWatchedCalls, ['42']);
-      expect(promotions, hasLength(1));
-    });
-
-    test('a failed explicit mark leaves the patch owed', () async {
-      final promotions = listenForPromotions();
-      final watched = listenForWatchedEvents();
-      final client = _ScrobblePreciseClient(thresholdPercent: 90, failScrobbleFirstTime: true);
-      final player = _FakePlayer(position: const Duration(seconds: 95), duration: const Duration(seconds: 100));
-      final tracker = PlaybackProgressTracker(client: client, metadata: _meta(), player: player, isOffline: false);
-      addTearDown(tracker.dispose);
-
-      await tracker.sendProgress('stopped');
-      await Future<void>.delayed(Duration.zero);
-
-      // The crossing latched locally, so there is a patch to leave owed.
-      expect(watched, hasLength(1));
-      // The write never landed, so nothing may retire the local patch.
-      expect(promotions, isEmpty);
-    });
-
     test('a re-armed session does not promote off the previous stop', () async {
       final promotions = listenForPromotions();
-      final client = _StopMarksWatchedClient();
+      final client = _FakeServerClient();
       final player = _FakePlayer(position: const Duration(seconds: 10), duration: const Duration(seconds: 100));
       final tracker = PlaybackProgressTracker(
         client: client,
@@ -2310,78 +1634,4 @@ void main() {
       expect(promotions, hasLength(1));
     });
   });
-}
-
-/// A more precise fake than [_FakePlexClient]: lets the test independently
-/// fail the scrobble (markWatched) without touching the progress signals.
-class _ScrobblePreciseClient with PlaybackReportRecorder implements PlexClient {
-  _ScrobblePreciseClient({this.thresholdPercent = 90, this.failScrobbleFirstTime = false});
-
-  final int thresholdPercent;
-
-  /// markWatchedFromPlaybackStop resolves the event's cacheServerId from
-  /// [serverId] after the transport call — without this override the
-  /// notify step throws NoSuchMethodError and a successful markWatched
-  /// still registers as a failed scrobble.
-  @override
-  ServerId get serverId => ServerId('scrobbler');
-  @override
-  PlexProfileScopeId profileScopeId = buildPlexProfileScopeId(serverId: ServerId('scrobbler'), profileId: 'profile-a');
-
-  @override
-  String get scopedServerId => profileScopeId;
-
-  @override
-  int get watchedThresholdPercent => thresholdPercent;
-
-  @override
-  double get watchedThreshold => thresholdPercent / 100.0;
-
-  @override
-  bool get marksWatchedOnPlaybackStopped => false;
-
-  bool failScrobbleFirstTime;
-  int markWatchedAttempts = 0;
-  int markWatchedSuccesses = 0;
-
-  /// When set, [markWatched] blocks on this so a test can observe whether the
-  /// caller awaits the mark.
-  Completer<void>? markGate;
-  @override
-  Future<void> updateProgress(
-    String ratingKey, {
-    required int time,
-    required String state,
-    int? duration,
-    String? sessionIdentifier,
-    PlaybackReportMetadata report = const PlaybackReportMetadata.live(),
-  }) async {}
-
-  @override
-  Future<void> onPlaybackReport(PlaybackReportCall call) async {}
-
-  @override
-  Future<void> markWatched(MediaItem item) async {
-    markWatchedAttempts++;
-    final gate = markGate;
-    if (gate != null) await gate.future;
-    if (failScrobbleFirstTime) {
-      failScrobbleFirstTime = false;
-      throw StateError('simulated scrobble failure');
-    }
-    markWatchedSuccesses++;
-  }
-
-  @override
-  Future<void> markAsWatched(String ratingKey, {MediaItem? item}) async {
-    markWatchedAttempts++;
-    if (failScrobbleFirstTime) {
-      failScrobbleFirstTime = false;
-      throw StateError('simulated scrobble failure');
-    }
-    markWatchedSuccesses++;
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

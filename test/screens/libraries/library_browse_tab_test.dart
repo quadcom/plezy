@@ -1,15 +1,10 @@
 import 'dart:async';
 import 'dart:collection';
-import 'dart:convert';
 
-import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
-import 'package:plezy/database/app_database.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/library_filter_result.dart';
 import 'package:plezy/media/library_change_event.dart';
@@ -21,15 +16,12 @@ import 'package:plezy/media/media_library.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/media_sort.dart';
 import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/models/plex/plex_config.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/screens/libraries/alpha_scroll_handle.dart';
 import 'package:plezy/screens/libraries/sort_bottom_sheet.dart';
 import 'package:plezy/screens/libraries/state_messages.dart';
 import 'package:plezy/screens/libraries/tabs/library_browse_tab.dart';
 import 'package:plezy/services/jellyfin_mappers.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
@@ -39,7 +31,6 @@ import 'package:plezy/widgets/focusable_filter_chip.dart';
 import 'package:plezy/widgets/focusable_media_card.dart';
 import 'package:plezy/widgets/options_chips_bar.dart';
 
-import '../../test_helpers/backend_client_fixtures.dart';
 import '../../test_helpers/library_tab_scaffold.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
@@ -381,56 +372,25 @@ void main() {
     });
   }
 
-  testWidgets('phone landscape keeps the alpha handle and grid clear of the trailing system inset', (tester) async {
-    // A landscape iPhone: the nav rail consumes the leading inset, but the
-    // trailing one (notch / rounded corner) reaches the browse tab untouched.
-    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    const size = Size(900, 410);
-    const devicePixelRatio = 3.0;
-    const trailingInset = 48.0;
-    tester.view.padding = const FakeViewPadding(right: trailingInset * devicePixelRatio);
-    addTearDown(tester.view.reset);
-
-    final harness = _PlexBrowseHarness();
-    addTearDown(harness.dispose);
-
-    await pumpLibraryTab(
-      tester,
-      provider: harness.provider,
-      size: size,
-      devicePixelRatio: devicePixelRatio,
-      tab: LibraryBrowseTab(library: harness.library, canGroupByFolders: true, isActive: true),
-    );
-    await _pumpUntil(tester, () => harness.pageRequestCount >= 1 && harness.firstCharacterRequestCount >= 1);
-    await pumpRequestFrames(tester);
-
-    final handle = find.byType(AlphaScrollHandle);
-    expect(handle, findsOneWidget);
-    final handleRight = tester.getRect(handle).right;
-    final cardRights = [
-      for (final card in find.byType(FocusableMediaCard).evaluate()) tester.getRect(find.byWidget(card.widget)).right,
-    ];
-    // Foundation debug variables must be restored before the framework's
-    // end-of-test invariant check, which runs ahead of tear-downs.
-    debugDefaultTargetPlatformOverride = null;
-
-    expect(handleRight, size.width - trailingInset);
-    expect(cardRights, isNotEmpty);
-    expect(cardRights, everyElement(lessThanOrEqualTo(size.width - trailingInset)));
-  });
-
   testWidgets('folder grouping loads only the tree and reports its own readiness', (tester) async {
-    final harness = _PlexBrowseHarness();
-    addTearDown(harness.dispose);
+    final client = _FolderBrowseClient();
+    final servers = testMultiServer(clients: [client]);
+    final library = MediaLibrary(
+      id: 'movies',
+      backend: MediaBackend.jellyfin,
+      title: 'Movies',
+      kind: MediaKind.movie,
+      serverId: client.serverId,
+    );
     final storage = await StorageService.getInstance();
-    await storage.saveLibraryGrouping(harness.library.globalKey, 'folders');
+    await storage.saveLibraryGrouping(library.globalKey, 'folders');
     var readyNotifications = 0;
 
     await pumpLibraryTab(
       tester,
-      provider: harness.provider,
+      provider: servers.provider,
       tab: LibraryBrowseTab(
-        library: harness.library,
+        library: library,
         canGroupByFolders: true,
         isActive: true,
         onDataLoaded: () => readyNotifications++,
@@ -440,21 +400,12 @@ void main() {
     await pumpRequestFrames(tester);
 
     expect(find.text('Folder One'), findsOneWidget);
-    expect(harness.folderRequestCount, greaterThanOrEqualTo(1));
-    // The tree is the rendered surface, so the flat page and the alpha
-    // character buckets are never fetched.
-    expect(harness.pageRequestCount, 0);
-    expect(harness.firstCharacterRequestCount, 0);
-    // Discovery still runs (the chips come back when the grouping changes),
-    // but it only asks for the filter schema.
-    expect(harness.filterMetadataRequestCount, 1);
-    // An assertion inside the mock handler could not fail this test: the HTTP
-    // client rewraps anything thrown there as a transport error, which
-    // discovery catches and answers from `/filters`.
-    expect(harness.filterMetadataRequests.single.queryParameters['X-Plex-Container-Size'], '0');
-    // A lone `Size=0` makes PMS return the whole section, so the schema probe
-    // has to carry the start offset too.
-    expect(harness.filterMetadataRequests.single.queryParameters['X-Plex-Container-Start'], '0');
+    expect(client.folderRequestCount, greaterThanOrEqualTo(1));
+    // The tree is the rendered surface, so the flat page is never fetched.
+    expect(client.pageRequestCount, 0);
+    // Filter discovery still runs (the chips come back when the grouping
+    // changes).
+    expect(client.filterRequestCount, 1);
   });
 }
 
@@ -591,154 +542,6 @@ class _BrowseHarness {
   }
 }
 
-/// A Plex movie library large enough for the alpha bar strategy to show the
-/// phone scroll handle (≥ 80 items, ≥ 6 first-character buckets).
-class _PlexBrowseHarness {
-  static const _itemCount = 100;
-  static final _serverId = ServerId('plex-server');
-
-  final AppDatabase database;
-  late final MediaLibrary library;
-  late final MultiServerManager manager;
-  late final MultiServerProvider provider;
-  var pageRequestCount = 0;
-  var firstCharacterRequestCount = 0;
-  var folderRequestCount = 0;
-  var filterMetadataRequestCount = 0;
-  final filterMetadataRequests = <Uri>[];
-
-  _PlexBrowseHarness() : database = AppDatabase.forTesting(NativeDatabase.memory()) {
-    PlexApiCache.initialize(database);
-    library = MediaLibrary(
-      id: 'movies',
-      backend: MediaBackend.plex,
-      title: 'Movies',
-      kind: MediaKind.movie,
-      serverId: _serverId,
-    );
-    final client = testPlexClient(
-      config: PlexConfig(
-        baseUrl: 'https://plex.example.com',
-        token: 'token',
-        clientIdentifier: 'client-id',
-        product: 'Plezy',
-        version: 'test',
-      ),
-      serverId: _serverId,
-      httpClient: MockClient(_handle),
-    );
-    manager = MultiServerManager()..debugRegisterClientForTesting(client);
-    provider = testMultiServerProvider(manager);
-  }
-
-  Future<http.Response> _handle(http.Request request) async {
-    Map<String, Object?> container;
-    switch (request.url.path) {
-      case '/library/sections/movies/all':
-        // Filter discovery reads the same endpoint with `includeMeta=1` and
-        // an explicit zero page size: it asks for the field/operator schema,
-        // never for items, so it is not a page request.
-        if (request.url.queryParameters['includeMeta'] == '1') {
-          filterMetadataRequestCount++;
-          filterMetadataRequests.add(request.url);
-          return http.Response(
-            jsonEncode({
-              'MediaContainer': {
-                'size': 0,
-                'totalSize': _itemCount,
-                'Meta': {
-                  'Type': [
-                    {
-                      'type': 'movie',
-                      'active': true,
-                      'Field': [
-                        {'key': 'genre', 'title': 'Genre', 'type': 'tag'},
-                        {'key': 'year', 'title': 'Year', 'type': 'integer'},
-                        {'key': 'unwatched', 'title': 'Unwatched', 'type': 'boolean'},
-                      ],
-                    },
-                  ],
-                  'FieldType': [
-                    {
-                      'type': 'tag',
-                      'Operator': [
-                        {'key': '=', 'title': 'is'},
-                        {'key': '!=', 'title': 'is not'},
-                      ],
-                    },
-                    {
-                      'type': 'integer',
-                      'Operator': [
-                        {'key': '=', 'title': 'is'},
-                        {'key': '>>=', 'title': 'is greater than'},
-                        {'key': '<<=', 'title': 'is less than'},
-                      ],
-                    },
-                    {
-                      'type': 'boolean',
-                      'Operator': [
-                        {'key': '=', 'title': 'is'},
-                        {'key': '!=', 'title': 'is not'},
-                      ],
-                    },
-                  ],
-                },
-              },
-            }),
-            200,
-            headers: const {'content-type': 'application/json'},
-          );
-        }
-        pageRequestCount++;
-        final start = int.tryParse(request.url.queryParameters['X-Plex-Container-Start'] ?? '') ?? 0;
-        final requested = int.tryParse(request.url.queryParameters['X-Plex-Container-Size'] ?? '') ?? _itemCount;
-        final end = (start + requested).clamp(0, _itemCount);
-        container = {
-          'size': end - start,
-          'totalSize': _itemCount,
-          'offset': start,
-          'Metadata': [
-            for (var i = start; i < end; i++) {'ratingKey': 'movie-$i', 'type': 'movie', 'title': 'Movie $i'},
-          ],
-        };
-      case '/library/sections/movies/firstCharacter':
-        firstCharacterRequestCount++;
-        container = {
-          'Directory': [
-            for (final letter in const ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
-              {'key': letter, 'title': letter, 'size': '${_itemCount ~/ 8}'},
-          ],
-        };
-      case '/library/sections/movies/folder':
-        folderRequestCount++;
-        container = {
-          'Directory': [
-            {'key': '/library/sections/movies/folder?parent=1', 'type': 'folder', 'title': 'Folder One'},
-          ],
-        };
-      case '/library/sections/movies/sorts':
-        container = {
-          'Directory': [
-            {'key': 'titleSort', 'descKey': 'titleSort:desc', 'title': 'Title', 'defaultDirection': 'asc'},
-          ],
-        };
-      default:
-        return http.Response('{}', 200, headers: const {'content-type': 'application/json'});
-    }
-    return http.Response(
-      jsonEncode({'MediaContainer': container}),
-      200,
-      headers: const {'content-type': 'application/json'},
-    );
-  }
-
-  Future<void> dispose() async {
-    provider.dispose();
-    manager.dispose();
-    await database.close();
-  }
-}
-
 class _BrowseClient implements MediaServerClient {
   @override
   final ServerId serverId;
@@ -791,4 +594,36 @@ class _BrowseClient implements MediaServerClient {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// A Jellyfin movie library browsed as a folder tree.
+class _FolderBrowseClient extends _BrowseClient {
+  _FolderBrowseClient() : super('server-folders', 'Movies');
+
+  var folderRequestCount = 0;
+  var filterRequestCount = 0;
+
+  @override
+  Future<LibraryFilterResult> fetchLibraryFiltersWithValues(String libraryId, {MediaKind? libraryKind}) {
+    filterRequestCount++;
+    return super.fetchLibraryFiltersWithValues(libraryId, libraryKind: libraryKind);
+  }
+
+  @override
+  Future<List<MediaItem>> fetchLibraryFolders(
+    String libraryId, {
+    void Function(List<MediaItem> itemsSoFar)? onPage,
+    bool withFileDetails = false,
+  }) async {
+    folderRequestCount++;
+    return [
+      testMediaItem(
+        id: 'folder-1',
+        kind: MediaKind.folder,
+        title: 'Folder One',
+        serverId: serverId.value,
+        serverName: serverName,
+      ),
+    ];
+  }
 }

@@ -20,7 +20,7 @@ const _own = 'srv1';
 
 const _movies = MediaLibrary(id: 'movies', backend: MediaBackend.jellyfin, title: 'Movies', serverId: 'srv-1');
 const _master = MediaLibrary(id: 'master', backend: MediaBackend.jellyfin, title: 'Master Class', serverId: 'srv-1');
-const _dadsPlex = MediaLibrary(id: '1', backend: MediaBackend.plex, title: 'Dad Movies', serverId: 'plexmachine');
+const _dadsMovies = MediaLibrary(id: '1', backend: MediaBackend.jellyfin, title: 'Dad Movies', serverId: 'dadsbox');
 
 /// A PlezyFin server: reports PlezyFinVersion, serves the admin default, and
 /// keeps the user's layout record in DisplayPreferences.
@@ -101,7 +101,7 @@ void main() {
       onServerHiddenChanged: (_, _) {},
     );
     await client.fetchLibraries();
-    provider.syncLibraries(const [_movies, _master, _dadsPlex]);
+    provider.syncLibraries(const [_movies, _master, _dadsMovies]);
     await provider.refreshAccount();
     return (provider, server);
   }
@@ -113,16 +113,16 @@ void main() {
     expect(provider.stateOf(_movies), LibraryState.shown);
     expect(provider.stateOf(_master), LibraryState.folded);
     // Another server's library starts folded.
-    expect(provider.stateOf(_dadsPlex), LibraryState.folded);
+    expect(provider.stateOf(_dadsMovies), LibraryState.folded);
 
     expect(server.layoutWrites, 1);
     final stored = LibraryLayout.tryParse(server.storedLayout)!;
     // Every view is kept, Collections included, and the Favourites entry.
     expect(stored.known, {
       _own: ['movies', 'master', 'collections', 'continuewatching', 'nextup', 'favorites'],
-      'plexmachine': ['1'],
+      'dadsbox': ['1'],
     });
-    expect(stored.state['plexmachine/1'], LibraryState.folded);
+    expect(stored.state['dadsbox/1'], LibraryState.folded);
     expect(stored.state['$_own/collections'], LibraryState.folded);
     expect(stored.state['$_own/favorites'], LibraryState.shown);
     // Continue Watching and Next Up start first, as home always showed them.
@@ -136,18 +136,18 @@ void main() {
   test('Favourites starts shown, after the libraries', () async {
     final (provider, _) = await connect();
     expect(provider.favoritesState, LibraryState.shown);
-    expect(provider.favoritesIndexIn(const [_movies, _master, _dadsPlex]), 3);
+    expect(provider.favoritesIndexIn(const [_movies, _master, _dadsMovies]), 3);
 
     await provider.saveArrangement(
       [
         (library: _movies, state: LibraryState.shown),
         (library: _master, state: LibraryState.shown),
-        (library: _dadsPlex, state: LibraryState.shown),
+        (library: _dadsMovies, state: LibraryState.shown),
       ],
       entries: [(entry: LayoutEntry.favorites, index: 1, state: LibraryState.folded)],
     );
     expect(provider.favoritesState, LibraryState.folded);
-    expect(provider.favoritesIndexIn(const [_movies, _master, _dadsPlex]), 1);
+    expect(provider.favoritesIndexIn(const [_movies, _master, _dadsMovies]), 1);
   });
 
   // Adrian, 2026-10-09: Continue Watching and Next Up are placed, folded and
@@ -167,7 +167,7 @@ void main() {
       [
         (library: _movies, state: LibraryState.shown),
         (library: _master, state: LibraryState.shown),
-        (library: _dadsPlex, state: LibraryState.folded),
+        (library: _dadsMovies, state: LibraryState.folded),
       ],
       entries: [
         (entry: LayoutEntry.nextUp, index: 1, state: LibraryState.shown),
@@ -199,21 +199,17 @@ void main() {
     final (provider, server) = await connect();
 
     await provider.saveArrangement([
-      (library: _dadsPlex, state: LibraryState.shown),
+      (library: _dadsMovies, state: LibraryState.shown),
       (library: _movies, state: LibraryState.shown),
       (library: _master, state: LibraryState.off),
     ]);
 
-    expect(provider.stateOf(_dadsPlex), LibraryState.shown);
+    expect(provider.stateOf(_dadsMovies), LibraryState.shown);
     expect(provider.offLibraryKeys, {_master.globalKey});
     expect(provider.foldedLibraryKeys, isEmpty);
-    expect(provider.accountOrder, [_dadsPlex.globalKey, _movies.globalKey, _master.globalKey]);
+    expect(provider.accountOrder, [_dadsMovies.globalKey, _movies.globalKey, _master.globalKey]);
     // Collections and Favourites, which this arrangement did not place, follow.
-    expect(LibraryLayout.tryParse(server.storedLayout)!.order.take(3), [
-      'plexmachine/1',
-      '$_own/movies',
-      '$_own/master',
-    ]);
+    expect(LibraryLayout.tryParse(server.storedLayout)!.order.take(3), ['dadsbox/1', '$_own/movies', '$_own/master']);
   });
 
   test('an existing record is followed without another write', () async {
@@ -221,11 +217,11 @@ void main() {
       ..storedLayout = jsonEncode({
         'v': 1,
         'rev': 7,
-        'order': ['plexmachine/1', '$_own/movies', '$_own/master'],
-        'state': {'plexmachine/1': 'shown', '$_own/master': 'off'},
+        'order': ['dadsbox/1', '$_own/movies', '$_own/master'],
+        'state': {'dadsbox/1': 'shown', '$_own/master': 'off'},
         'known': {
           _own: ['movies', 'master', 'continuewatching', 'nextup', 'favorites'],
-          'plexmachine': ['1'],
+          'dadsbox': ['1'],
         },
       });
     final JellyfinClient client = testJellyfinClient(handler: server.handle);
@@ -233,13 +229,16 @@ void main() {
     final provider = HiddenLibrariesProvider();
     addTearDown(provider.dispose);
     await provider.ensureInitialized();
-    provider.bind(clientFor: (serverId) => client, onServerHiddenChanged: (_, _) {});
-    provider.syncLibraries(const [_movies, _master, _dadsPlex]);
+    provider.bind(
+      clientFor: (serverId) => serverId.toString() == 'srv-1' ? client : null,
+      onServerHiddenChanged: (_, _) {},
+    );
+    provider.syncLibraries(const [_movies, _master, _dadsMovies]);
     await provider.refreshAccount();
 
     expect(server.layoutWrites, 0);
     expect(provider.stateOf(_master), LibraryState.off);
     expect(provider.stateOf(_movies), LibraryState.shown);
-    expect(provider.accountOrder, [_dadsPlex.globalKey, _movies.globalKey, _master.globalKey]);
+    expect(provider.accountOrder, [_dadsMovies.globalKey, _movies.globalKey, _master.globalKey]);
   });
 }

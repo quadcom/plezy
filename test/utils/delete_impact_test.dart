@@ -1,125 +1,67 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:drift/native.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_part.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/media_version.dart';
-import 'package:plezy/models/plex/plex_config.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_client.dart';
 import 'package:plezy/utils/delete_impact.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/media_items.dart';
 
-/// Plex is the backend that actually produces multi-episode files, and #1781
-/// was reported against it. These drive the real [PlexClient] and Plex mappers
-/// over a [MockClient], so the wire shape Plezy depends on — `Media` → `Part` →
-/// `file` on both `/library/metadata/{id}` and `/library/metadata/{id}/children`
-/// — is asserted rather than assumed.
-///
-/// Plain `test`, not `testWidgets`: the Plex metadata cache is a real Drift
-/// database, and its I/O never completes under the widget tester's fake clock.
-/// Awaiting the resolver directly keeps this deterministic with no clock
-/// pumping and no wall-clock waiting.
+/// The resolver only talks to the neutral [MediaServerClient] (`fetchItem`,
+/// `fetchChildren`), so these cases drive it through [_ScriptedClient], which
+/// answers with ready-made items and records which lookups were made. The
+/// Jellyfin wire shape (`MediaSources[].Path` on rows and details) is covered
+/// end to end by the delete flow in `media_context_menu_test.dart`.
 void main() {
   const sharedFile = '/tv/Breaking Bad/Season 01/S01E02-E03.mkv';
 
-  /// Episode `Metadata` entry. [file]/[files] land on nested `Part` entries,
-  /// which is the attribute the shared-file signal reads.
+  /// An episode row of season-1. [file]/[files] land on the parts of one
+  /// version, which is what the shared-file signal reads.
   ///
-  /// [partWithoutPath] emits a `Media` whose `Part` carries no `file` — what a
-  /// Plex restricted user receives. Passing none of the three omits `Media`
-  /// entirely, the thin-row shape.
-  Map<String, Object?> episodeMetadata({
+  /// [partWithoutPath] gives a version whose part carries no `file` — a
+  /// server that withholds paths. Passing none of the three leaves the item
+  /// without versions entirely, the thin-row shape.
+  MediaItem episode({
     required String id,
     required int index,
     String? file,
     List<String>? files,
     bool partWithoutPath = false,
-  }) => {
-    'ratingKey': id,
-    'key': '/library/metadata/$id',
-    'type': 'episode',
-    'title': 'Episode $index',
-    'index': index,
-    'parentIndex': 1,
-    'parentRatingKey': 'season-1',
-    'grandparentRatingKey': 'show-1',
-    'grandparentTitle': 'Breaking Bad',
-    if (file != null || files != null || partWithoutPath)
-      'Media': [
-        {
-          'id': 'media-$id',
-          'container': 'mkv',
-          'Part': [
-            if (partWithoutPath)
-              {'id': 'part-$id', 'key': '/library/parts/$id/file.mkv', 'size': 1024}
-            else
-              for (final path in files ?? <String>[file!])
-                {'id': 'part-$id-${path.hashCode}', 'key': '/library/parts/$id/file.mkv', 'file': path, 'size': 1024},
-          ],
-        },
-      ],
-  };
-
-  http.Response container(List<Map<String, Object?>> metadata) => http.Response(
-    jsonEncode({
-      'MediaContainer': {'size': metadata.length, 'totalSize': metadata.length, 'Metadata': metadata},
-    }),
-    200,
-    headers: const {'content-type': 'application/json'},
+  }) => testMediaItem(
+    id: id,
+    kind: MediaKind.episode,
+    title: 'Episode $index',
+    parentId: 'season-1',
+    parentIndex: 1,
+    index: index,
+    grandparentId: 'show-1',
+    grandparentTitle: 'Breaking Bad',
+    serverId: 'srv-1',
+    mediaVersions: file != null || files != null || partWithoutPath
+        ? [
+            MediaVersion(
+              id: 'media-$id',
+              container: 'mkv',
+              parts: [
+                if (partWithoutPath)
+                  MediaPart(id: 'part-$id')
+                else
+                  for (final path in files ?? <String>[file!]) MediaPart(id: 'part-$id-${path.hashCode}', file: path),
+              ],
+            ),
+          ]
+        : null,
   );
-
-  /// A real PlexClient over [handler], with the metadata cache backed by an
-  /// in-memory database. Recorded request paths let a test prove which
-  /// endpoints the resolver actually consulted.
-  ({PlexClient client, List<String> paths, List<String> deleted}) plexClient(
-    Future<http.Response> Function(String path) handler,
-  ) {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(db);
-    final paths = <String>[];
-    final deleted = <String>[];
-    final client = testPlexClient(
-      config: PlexConfig(
-        baseUrl: 'https://plex.example.com',
-        token: 'token',
-        clientIdentifier: 'client-id',
-        product: 'Plezy',
-        version: '1',
-      ),
-      serverId: ServerId('plex-1'),
-      httpClient: MockClient((request) async {
-        paths.add(request.url.path);
-        if (request.method == 'DELETE') {
-          deleted.add(request.url.path.split('/').last);
-          return http.Response('', 200);
-        }
-        return handler(request.url.path);
-      }),
-    );
-    addTearDown(() async {
-      client.close();
-      await db.close();
-    });
-    return (client: client, paths: paths, deleted: deleted);
-  }
 
   /// The reported shape: an episode row Plezy holds with no media at all.
   final thinEpisode = testMediaItem(
     id: 'ep-2',
-    backend: MediaBackend.plex,
     kind: MediaKind.episode,
     title: 'Cat in the Bag',
     parentId: 'season-1',
@@ -127,64 +69,59 @@ void main() {
     index: 2,
     grandparentId: 'show-1',
     grandparentTitle: 'Breaking Bad',
-    serverId: 'plex-1',
+    serverId: 'srv-1',
   );
 
   test('a thin row recovers scope from detail and finds the episode sharing its file', () async {
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-1', index: 1, file: '/tv/Breaking Bad/Season 01/S01E01.mkv'),
-          episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
-          episodeMetadata(id: 'ep-3', index: 3, file: sharedFile),
-        ]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile)},
+      children: {
+        'season-1': [
+          episode(id: 'ep-1', index: 1, file: '/tv/Breaking Bad/Season 01/S01E01.mkv'),
+          episode(id: 'ep-2', index: 2, file: sharedFile),
+          episode(id: 'ep-3', index: 3, file: sharedFile),
+        ],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.broad);
     expect(impact.files, {sharedFile});
     expect(impact.sharedWith.map((item) => item.id), ['ep-3']);
-    // The inline row carried nothing, so both endpoints had to be consulted.
-    expect(plex.paths, contains('/library/metadata/ep-2'));
-    expect(plex.paths, contains('/library/metadata/season-1/children'));
+    // The inline row carried nothing, so both lookups had to be made.
+    expect(client.itemFetches, contains('ep-2'));
+    expect(client.childrenFetches, contains('season-1'));
   });
 
   test('deletes only the resolved episode rating key', () async {
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
-          episodeMetadata(id: 'ep-3', index: 3, file: sharedFile),
-        ]),
-        _ => http.Response('not found', 404),
+    final deleted = <String>[];
+    final client = testJellyfinClient(
+      handler: (request) async {
+        if (request.method == 'DELETE') deleted.add(request.url.path);
+        return http.Response('', 204);
       },
     );
+    addTearDown(client.close);
 
-    expect(await plex.client.deleteMediaItem(thinEpisode), isTrue);
+    expect(await client.deleteMediaItem(thinEpisode), isTrue);
 
-    expect(plex.deleted, ['ep-2'], reason: 'a shared file must not widen the DELETE to its siblings');
-    expect(plex.paths, contains('/library/metadata/ep-2'));
+    expect(deleted, ['/Items/ep-2'], reason: 'a shared file must not widen the DELETE to its siblings');
   });
 
   test('an episode alone in its file resolves as exclusive', () async {
     const ownFile = '/tv/Breaking Bad/Season 01/S01E02.mkv';
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: ownFile)]),
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-2', index: 2, file: ownFile),
-          episodeMetadata(id: 'ep-3', index: 3, file: '/tv/Breaking Bad/Season 01/S01E03.mkv'),
-        ]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2, file: ownFile)},
+      children: {
+        'season-1': [
+          episode(id: 'ep-2', index: 2, file: ownFile),
+          episode(id: 'ep-3', index: 3, file: '/tv/Breaking Bad/Season 01/S01E03.mkv'),
+        ],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.exclusive);
     expect(impact.sharedWith, isEmpty);
@@ -192,15 +129,14 @@ void main() {
 
   test('a multi-part episode counts every file it will destroy', () async {
     const parts = ['/tv/bb/S01E02-cd1.mkv', '/tv/bb/S01E02-cd2.mkv'];
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, files: parts)]),
-        '/library/metadata/season-1/children' => container([episodeMetadata(id: 'ep-2', index: 2, files: parts)]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2, files: parts)},
+      children: {
+        'season-1': [episode(id: 'ep-2', index: 2, files: parts)],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.broad);
     expect(impact.files, parts.toSet());
@@ -208,20 +144,17 @@ void main() {
   });
 
   test('a Part carrying no path is unverified, not a single known file', () async {
-    // A restricted user gets Media and Part but never `file`. Skipping such a
-    // part instead of invalidating the answer would report one path-less part
-    // as an exclusive single-file delete.
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, partWithoutPath: true)]),
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-2', index: 2, partWithoutPath: true),
-        ]),
-        _ => http.Response('not found', 404),
+    // A server that withholds paths still sends versions and parts, but never
+    // `file`. Skipping such a part instead of invalidating the answer would
+    // report one path-less part as an exclusive single-file delete.
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2, partWithoutPath: true)},
+      children: {
+        'season-1': [episode(id: 'ep-2', index: 2, partWithoutPath: true)],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.unverified);
     expect(impact.reason, DeleteImpactUnverifiedReason.noFileInfo);
@@ -229,15 +162,14 @@ void main() {
   });
 
   test('a payload with no media at all is unverified', () async {
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2)]),
-        '/library/metadata/season-1/children' => container([episodeMetadata(id: 'ep-2', index: 2)]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2)},
+      children: {
+        'season-1': [episode(id: 'ep-2', index: 2)],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.unverified);
     expect(impact.reason, DeleteImpactUnverifiedReason.noFileInfo);
@@ -247,45 +179,44 @@ void main() {
     // Neither the browse row nor the detail refetch names ep-3's file, so it
     // could be backed by this very file. Assuming it is distinct would hide a
     // shared-file delete behind a confident confirmation.
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
-          episodeMetadata(id: 'ep-3', index: 3, partWithoutPath: true),
-        ]),
-        '/library/metadata/ep-3' => container([episodeMetadata(id: 'ep-3', index: 3, partWithoutPath: true)]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {
+        'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile),
+        'ep-3': episode(id: 'ep-3', index: 3, partWithoutPath: true),
+      },
+      children: {
+        'season-1': [
+          episode(id: 'ep-2', index: 2, file: sharedFile),
+          episode(id: 'ep-3', index: 3, partWithoutPath: true),
+        ],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.unverified);
     expect(impact.reason, DeleteImpactUnverifiedReason.noFileInfo);
-    expect(plex.paths, contains('/library/metadata/ep-3'));
+    expect(client.itemFetches, contains('ep-3'));
   });
 
   test('a sibling row without a path is resolved before ruling out a shared file', () async {
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-        // The browse row omits ep-3's path; trusting it would report the delete
-        // as exclusive while the server destroys ep-3 with the same file.
-        '/library/metadata/season-1/children' => container([
-          episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
-          episodeMetadata(id: 'ep-3', index: 3),
-        ]),
-        '/library/metadata/ep-3' => container([episodeMetadata(id: 'ep-3', index: 3, file: sharedFile)]),
-        _ => http.Response('not found', 404),
+    final client = _ScriptedClient(
+      details: {
+        'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile),
+        'ep-3': episode(id: 'ep-3', index: 3, file: sharedFile),
+      },
+      // The browse row omits ep-3's path; trusting it would report the delete
+      // as exclusive while the server destroys ep-3 with the same file.
+      children: {
+        'season-1': [episode(id: 'ep-2', index: 2, file: sharedFile), episode(id: 'ep-3', index: 3)],
       },
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.broad);
     expect(impact.sharedWith.map((item) => item.id), ['ep-3']);
-    expect(plex.paths, contains('/library/metadata/ep-3'));
+    expect(client.itemFetches, contains('ep-3'));
   });
 
   // Direct contract of the predicate every verdict above rests on. Neither
@@ -349,14 +280,12 @@ void main() {
   });
 
   test('a failed sibling lookup is a transient probe failure', () async {
-    final plex = plexClient(
-      (path) async => switch (path) {
-        '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-        _ => http.Response('boom', 500),
-      },
+    // No children are scripted, so the season lookup fails.
+    final client = _ScriptedClient(
+      details: {'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile)},
     );
 
-    final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+    final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
     expect(impact.scope, DeleteImpactScope.unverified);
     expect(impact.reason, DeleteImpactUnverifiedReason.probeFailed);
@@ -365,59 +294,50 @@ void main() {
   group('bounded probing', () {
     /// A season whose rows all arrive without paths — the shape that would fan
     /// out one detail request per episode.
-    List<Map<String, Object?>> pathlessSeason(int count) => [
-      episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
-      for (var index = 3; index < 3 + count; index++)
-        episodeMetadata(id: 'ep-$index', index: index, partWithoutPath: true),
+    List<MediaItem> pathlessSeason(int count) => [
+      episode(id: 'ep-2', index: 2, file: sharedFile),
+      for (var index = 3; index < 3 + count; index++) episode(id: 'ep-$index', index: index, partWithoutPath: true),
     ];
 
-    int detailFetches(List<String> paths) =>
-        paths.where((path) => path.startsWith('/library/metadata/ep-') && !path.endsWith('/children')).length;
-
     test('stops at the first sibling it cannot resolve instead of fanning out', () async {
-      final plex = plexClient(
-        (path) async => switch (path) {
-          '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-          '/library/metadata/season-1/children' => container(pathlessSeason(60)),
-          // Every sibling detail refuses; only the first may ever be asked.
-          _ => http.Response('boom', 500),
-        },
+      // Every sibling detail fails (none is scripted); only the first may
+      // ever be asked.
+      final client = _ScriptedClient(
+        details: {'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile)},
+        children: {'season-1': pathlessSeason(60)},
       );
 
-      final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+      final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
       expect(impact.scope, DeleteImpactScope.unverified);
       expect(impact.reason, DeleteImpactUnverifiedReason.probeFailed);
       expect(
-        detailFetches(plex.paths),
-        2,
+        client.itemFetches,
+        hasLength(2),
         reason: 'the target plus exactly one sibling — not one request per path-less episode',
       );
     });
 
     test('asks nothing extra of a season whose rows already carry paths', () async {
-      final plex = plexClient(
-        (path) async => switch (path) {
-          '/library/metadata/ep-2' => container([episodeMetadata(id: 'ep-2', index: 2, file: sharedFile)]),
-          '/library/metadata/season-1/children' => container([
-            episodeMetadata(id: 'ep-2', index: 2, file: sharedFile),
+      final client = _ScriptedClient(
+        details: {'ep-2': episode(id: 'ep-2', index: 2, file: sharedFile)},
+        children: {
+          'season-1': [
+            episode(id: 'ep-2', index: 2, file: sharedFile),
             for (var index = 3; index < 40; index++)
-              episodeMetadata(id: 'ep-$index', index: index, file: '/tv/bb/S01E$index.mkv'),
-          ]),
-          _ => http.Response('should not be fetched', 500),
+              episode(id: 'ep-$index', index: index, file: '/tv/bb/S01E$index.mkv'),
+          ],
         },
       );
 
-      final impact = await resolveDeleteImpact(item: thinEpisode, client: plex.client);
+      final impact = await resolveDeleteImpact(item: thinEpisode, client: client);
 
       expect(impact.scope, DeleteImpactScope.exclusive);
-      expect(detailFetches(plex.paths), 1, reason: 'only the thin target itself needs a detail request');
+      expect(client.itemFetches, hasLength(1), reason: 'only the thin target itself needs a detail request');
     });
   });
-  // The Plex cases above cannot express a deadline: their cache is a real
-  // database, so they need a real clock. Cancellation is backend-neutral, so it
-  // is pinned here against a narrow fake under `fakeAsync` — deterministic,
-  // and no wall-clock waiting.
+  // Cancellation is pinned against a narrow fake whose lookups can be held
+  // open, under `fakeAsync` — deterministic, and no wall-clock waiting.
   group('cancellation on timeout', () {
     const timeout = Duration(seconds: 10);
 
@@ -544,6 +464,38 @@ void main() {
       });
     });
   });
+}
+
+/// Neutral client that answers `fetchItem` from [details] and `fetchChildren`
+/// from [children]. An id with nothing scripted fails the way an unreachable
+/// server does. The recorded ids let a test prove which lookups the resolver
+/// actually made.
+class _ScriptedClient implements MediaServerClient {
+  _ScriptedClient({this.details = const {}, this.children = const {}});
+
+  final Map<String, MediaItem> details;
+  final Map<String, List<MediaItem>> children;
+  final List<String> itemFetches = [];
+  final List<String> childrenFetches = [];
+
+  @override
+  Future<MediaItem?> fetchItem(String id) async {
+    itemFetches.add(id);
+    final item = details[id];
+    if (item == null) throw StateError('no detail scripted for $id');
+    return item;
+  }
+
+  @override
+  Future<List<MediaItem>> fetchChildren(String parentId) async {
+    childrenFetches.add(parentId);
+    final rows = children[parentId];
+    if (rows == null) throw StateError('no children scripted for $parentId');
+    return rows;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// Neutral client whose item lookups can be held open, so a test can place the

@@ -34,16 +34,16 @@ import 'package:plezy/screens/season/season_poster_row.dart';
 import 'package:plezy/widgets/cast_member_strip.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
-import 'package:plezy/services/plex_mappers.dart';
 
 import '../test_helpers/download_fixtures.dart';
 import '../test_helpers/paged_fakes.dart';
 import 'package:plezy/services/download_manager_service.dart';
 import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
+import 'package:plezy/services/jellyfin_mappers.dart';
+import 'package:plezy/services/jellyfin_media_info_mapper.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/layout_constants.dart';
@@ -185,7 +185,7 @@ void main() {
         'A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on '
         'the run from a corporation. Meanwhile, a meteorologist tracks a storm that never ends, and every '
         'agency denies any connection between the two events.';
-    const movie = MediaItem.plex(
+    const movie = MediaItem.jellyfin(
       id: 'movie_details_sheet',
       kind: MediaKind.movie,
       title: 'Disclosure Day',
@@ -282,7 +282,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    const movie = MediaItem.plex(
+    const movie = MediaItem.jellyfin(
       id: 'movie_1',
       kind: MediaKind.movie,
       title: 'Multi Source Movie',
@@ -325,7 +325,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     // What a hub listing yields when the server sent only the audience scalar.
-    const movie = MediaItem.plex(
+    const movie = MediaItem.jellyfin(
       id: 'movie_1',
       kind: MediaKind.movie,
       title: 'Audience Rating Movie',
@@ -357,9 +357,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    // The #1893 shape: a Plex detail response with all four attributed scores
-    // used to push the quality labels past the right edge of the line.
-    final movie = MediaItem.plex(
+    // The #1893 shape: a detail response with all four attributed scores used
+    // to push the quality labels past the right edge of the line.
+    final movie = MediaItem.jellyfin(
       id: 'movie_1',
       serverId: ServerId('server_1'),
       kind: MediaKind.movie,
@@ -1186,7 +1186,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     // The episode's cached media source, as the item's own fetch leaves it:
-    // Plex-selected English audio, no subtitle row selected.
+    // server-selected English audio, no subtitle row selected.
     final source = MediaSourceInfo(
       videoUrl: '',
       audioTracks: [
@@ -1201,7 +1201,7 @@ void main() {
     const version = MediaVersion(id: 'v1', videoResolution: '1080', videoCodec: 'hevc');
     final show = testMediaItem(
       id: 'show_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.show,
       title: 'The Show',
       serverId: 'server_1',
@@ -1209,7 +1209,7 @@ void main() {
     );
     final season = testMediaItem(
       id: 'season_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.season,
       title: 'Season 1',
       index: 1,
@@ -1219,7 +1219,7 @@ void main() {
     );
     final episode = testMediaItem(
       id: 'episode_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
       title: 'Pilot',
       index: 1,
@@ -1262,7 +1262,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     // The row's trailing status is the player's own ladder run over the
-    // source rows Play will use: Plex-selected English audio, subtitles off
+    // source rows Play will use: server-selected English audio, subtitles off
     // (no row selected).
     final status = find.byKey(const ValueKey('detail_playback_tracks'));
     expect(status, findsOneWidget);
@@ -1355,7 +1355,7 @@ void main() {
       tester,
     ) async {
       final raw = _previewItem('movie');
-      final movie = PlexMappers.mediaItemFromCacheJson(raw, serverId: ServerId('server_1'));
+      final movie = _previewMediaItem(raw);
       final client = _FakeMediaServerClient(show: movie, childrenByParent: {}, rawItems: {'movie': raw});
       await saveMediaVersionPreferenceFor(movie, index: 1, versions: movie.mediaVersions!);
       await pumpDetail(tester, client);
@@ -1386,7 +1386,7 @@ void main() {
       tester,
     ) async {
       final raw = _previewItem('movie');
-      final movie = PlexMappers.mediaItemFromCacheJson(raw, serverId: ServerId('server_1'));
+      final movie = _previewMediaItem(raw);
       final client = _FakeMediaServerClient(show: movie, childrenByParent: {}, rawItems: {'movie': raw});
       await saveMediaVersionPreferenceFor(movie, index: 1, versions: movie.mediaVersions!);
       final navigator = await pumpDetail(tester, client);
@@ -1395,14 +1395,14 @@ void main() {
         unawaited(navigator.currentState!.push(MaterialPageRoute<void>(builder: (_) => const SizedBox())));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
-        client.rawItems['movie'] = {...raw, 'Media': media};
+        client.rawItems['movie'] = {...raw, 'MediaSources': media};
         navigator.currentState!.pop();
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
         await settleSelection(tester);
       }
 
-      final versions = raw['Media'] as List;
+      final versions = raw['MediaSources'] as List;
       await returnAfterChanging(versions.reversed.toList());
       expect(status(tester), contains('4K'));
       expect(status(tester), contains('Japanese'));
@@ -1412,21 +1412,9 @@ void main() {
       expect(status(tester), isNot(contains('Japanese')));
     });
 
-    testWidgets('unavailable saved source falls back to the same playable version and part as Play', (tester) async {
-      final raw = _previewItem('movie', alternateAccessible: false, firstPartAccessible: false);
-      final movie = PlexMappers.mediaItemFromCacheJson(raw, serverId: ServerId('server_1'));
-      final client = _FakeMediaServerClient(show: movie, childrenByParent: {}, rawItems: {'movie': raw});
-      await saveMediaVersionPreferenceFor(movie, index: 1, versions: movie.mediaVersions!);
-      await pumpDetail(tester, client);
-      expect(status(tester), contains('1080p'));
-      expect(status(tester), contains('English'));
-      expect(status(tester), isNot(contains('French')));
-      expect(status(tester), isNot(contains('Japanese')));
-    });
-
     testWidgets('old selection probe cannot publish after preference change or screen disposal', (tester) async {
       final raw = _previewItem('movie');
-      final movie = PlexMappers.mediaItemFromCacheJson(raw, serverId: ServerId('server_1'));
+      final movie = _previewMediaItem(raw);
       final gate = Completer<void>();
       final client = _FakeMediaServerClient(show: movie, childrenByParent: {}, rawItems: {'movie': raw})
         ..sourceGate = gate;
@@ -1454,12 +1442,17 @@ void main() {
     ) async {
       final rawFirst = _previewItem('ep1', episode: true);
       final rawSecond = _previewItem('ep2', episode: true, reverseVersions: true, sourceIdBase: 200);
-      final first = PlexMappers.mediaItemFromCacheJson(rawFirst, serverId: ServerId('server_1'));
-      final second = PlexMappers.mediaItemFromCacheJson(rawSecond, serverId: ServerId('server_1'));
-      final show = testMediaItem(id: 'show', backend: MediaBackend.plex, kind: MediaKind.show, serverId: 'server_1');
+      final first = _previewMediaItem(rawFirst);
+      final second = _previewMediaItem(rawSecond);
+      final show = testMediaItem(
+        id: 'show',
+        backend: MediaBackend.jellyfin,
+        kind: MediaKind.show,
+        serverId: 'server_1',
+      );
       final season = testMediaItem(
         id: 'season',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.season,
         parentId: 'show',
         index: 1,
@@ -1490,11 +1483,10 @@ void main() {
       tester,
     ) async {
       final raw = _previewItem('offline-movie');
-      final movie = PlexMappers.mediaItemFromCacheJson(raw, serverId: ServerId('server_1'));
+      final movie = _previewMediaItem(raw);
       final client = _FakeMediaServerClient(show: movie, childrenByParent: {}, rawItems: {'offline-movie': raw});
       await saveMediaVersionPreferenceFor(movie, index: 0, versions: movie.mediaVersions!);
       final database = AppDatabase.forTesting(NativeDatabase.memory());
-      PlexApiCache.initialize(database);
       JellyfinApiCache.initialize(database);
       await tester.runAsync(
         () => database.insertDownload(
@@ -1581,7 +1573,6 @@ void main() {
       },
     );
     final database = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(database);
     JellyfinApiCache.initialize(database);
     final manager = MultiServerManager()..debugRegisterClientForTesting(client);
     final multiServerProvider = testMultiServerProvider(manager);
@@ -1700,7 +1691,6 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final db = AppDatabase.forTesting(NativeDatabase.memory());
-      PlexApiCache.initialize(db);
       JellyfinApiCache.initialize(db);
       final downloadManager = DownloadManagerService(
         database: db,
@@ -2043,7 +2033,7 @@ void main() {
     testWidgets('shows directors when they are the only additional info', (tester) async {
       final movie = testMediaItem(
         id: 'director_only',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Director-only metadata',
         directors: ['Jane Director'],
@@ -2061,7 +2051,7 @@ void main() {
     testWidgets('omits the director row for an empty list', (tester) async {
       final movie = testMediaItem(
         id: 'no_directors',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'No directors',
         studio: 'Example Studio',
@@ -2311,7 +2301,7 @@ void main() {
     testWidgets('portrait phone hero shows square art instead of the cropped backdrop', (tester) async {
       final movie = testMediaItem(
         id: 'square_hero',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Square hero',
         artPath: '/library/metadata/square_hero/art',
@@ -3077,7 +3067,6 @@ void main() {
       tester,
     ) async {
       final database = AppDatabase.forTesting(NativeDatabase.memory());
-      PlexApiCache.initialize(database);
       JellyfinApiCache.initialize(database);
       final manager = DownloadManagerService(
         database: database,
@@ -3183,50 +3172,73 @@ void main() {
   });
 }
 
+/// A cached BaseItemDto with two versions: 1080p H.264 with English audio,
+/// then 4K HEVC with Japanese audio.
 Map<String, dynamic> _previewItem(
   String id, {
   bool episode = false,
   bool reverseVersions = false,
-  bool alternateAccessible = true,
-  bool firstPartAccessible = true,
   int sourceIdBase = 100,
 }) {
-  Map<String, dynamic> part(int partId, String language, {bool accessible = true}) => {
-    'id': partId,
-    'key': '/library/parts/$partId/file.mkv',
-    'accessible': accessible,
-    'Stream': [
-      {'id': partId * 10, 'streamType': 2, 'index': 1, 'codec': 'aac', 'languageCode': language, 'selected': true},
-    ],
-  };
   final versions = [
     {
-      'id': sourceIdBase,
-      'videoResolution': '1080',
-      'videoCodec': 'h264',
-      'container': 'mkv',
-      'Part': [if (!firstPartAccessible) part(9, 'fre', accessible: false), part(10, 'eng')],
+      'Id': 'src$sourceIdBase',
+      'Container': 'mkv',
+      'MediaStreams': [
+        {'Type': 'Video', 'Index': 0, 'Codec': 'h264', 'Height': 1080, 'Width': 1920},
+        {'Type': 'Audio', 'Index': 1, 'Codec': 'aac', 'Language': 'eng', 'IsDefault': true},
+      ],
     },
     {
-      'id': sourceIdBase + 1,
-      'videoResolution': '4k',
-      'videoCodec': 'hevc',
-      'container': 'mkv',
-      'Part': [part(20, 'jpn', accessible: alternateAccessible)],
+      'Id': 'src${sourceIdBase + 1}',
+      'Container': 'mkv',
+      'MediaStreams': [
+        {'Type': 'Video', 'Index': 0, 'Codec': 'hevc', 'Height': 2160, 'Width': 3840},
+        {'Type': 'Audio', 'Index': 1, 'Codec': 'aac', 'Language': 'jpn', 'IsDefault': true},
+      ],
     },
   ];
   return {
-    'ratingKey': id,
-    'type': episode ? 'episode' : 'movie',
-    'title': id,
+    'Id': id,
+    'Type': episode ? 'Episode' : 'Movie',
+    'Name': id,
     if (episode) ...{
-      'grandparentRatingKey': 'show',
-      'parentRatingKey': 'season',
-      'parentIndex': 1,
-      'index': id == 'ep1' ? 1 : 2,
+      'SeriesId': 'show',
+      'SeasonId': 'season',
+      'ParentIndexNumber': 1,
+      'IndexNumber': id == 'ep1' ? 1 : 2,
     },
-    'Media': reverseVersions ? versions.reversed.toList() : versions,
+    'MediaSources': reverseVersions ? versions.reversed.toList() : versions,
   };
+}
+
+MediaItem _previewMediaItem(Map<String, dynamic> raw) =>
+    JellyfinMappers.mediaItem(raw, serverId: ServerId('server_1'), serverName: 'Server', absolutizer: null)!;
+
+/// The cached source a Jellyfin client resolves for a saved version, read
+/// from [raw]: the saved source id wins, then the saved version signature,
+/// then the saved index, falling back to the first source.
+MediaSourceInfo? _cachedSourceInfo(
+  Map<String, dynamic> raw, {
+  required int mediaIndex,
+  String? mediaSourceId,
+  String? preferredVersionSignature,
+}) {
+  final sources = raw['MediaSources'];
+  if (sources is! List || sources.isEmpty) return null;
+  var index = mediaSourceId == null
+      ? -1
+      : sources.indexWhere((source) => source is Map<String, dynamic> && source['Id'] == mediaSourceId);
+  if (index < 0 && preferredVersionSignature != null && preferredVersionSignature.isNotEmpty) {
+    index = MediaVersion.findMatchingIndex(jellyfinSourcesToVersions(sources), {preferredVersionSignature}) ?? -1;
+  }
+  if (index < 0) index = mediaIndex;
+  if (index >= sources.length) index = 0;
+  return jellyfinMediaSourceToMediaSourceInfo(
+    sources[index] as Map<String, dynamic>,
+    chapters: raw['Chapters'],
+    mediaIndex: index,
+  );
 }
 
 class _FakeMediaServerClient implements MediaServerClient {
@@ -3314,7 +3326,9 @@ class _FakeMediaServerClient implements MediaServerClient {
   Future<MediaItem?> fetchItem(String id) async {
     itemReads++;
     final raw = rawItems[id];
-    if (raw != null) return PlexMappers.mediaItemFromCacheJson(raw, serverId: serverId);
+    if (raw != null) {
+      return JellyfinMappers.mediaItem(raw, serverId: serverId, serverName: serverName, absolutizer: null);
+    }
     if (show.id == id) return show;
     for (final items in childrenByParent.values) {
       for (final item in items) {
@@ -3335,7 +3349,7 @@ class _FakeMediaServerClient implements MediaServerClient {
     final raw = rawItems[itemId];
     final source = raw == null
         ? mediaSourcesById[itemId]
-        : plexMediaSourceInfoFromCacheJson(
+        : _cachedSourceInfo(
             raw,
             mediaIndex: mediaIndex,
             mediaSourceId: mediaSourceId,

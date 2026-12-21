@@ -10,7 +10,6 @@ import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/library_events/library_event_socket.dart';
 import 'package:plezy/services/library_events/media_browser_library_event_socket.dart';
 import 'package:plezy/services/library_events/old_school_guide_events.dart';
-import 'package:plezy/services/library_events/plex_library_event_socket.dart';
 import 'package:plezy/services/library_events/remote_user_data_events.dart';
 
 /// Ephemeral loopback websocket server standing in for a media server's
@@ -58,37 +57,6 @@ class _NotificationServer {
   }
 }
 
-/// Frames captured live from Plex 1.43 during one library scan (2026-08-31).
-Map<String, dynamic> _plexTimeline(List<Map<String, dynamic>> entries) => {
-  'NotificationContainer': {'type': 'timeline', 'size': entries.length, 'TimelineEntry': entries},
-};
-
-Map<String, dynamic> _plexTimelineEntry({
-  required int state,
-  int type = 1,
-  String? sectionId = '1',
-  String? metadataState,
-}) => {
-  'identifier': 'com.plexapp.plugins.library',
-  'sectionID': ?sectionId,
-  'itemID': '10141',
-  'type': type,
-  'title': 'Prefix Test (2024)',
-  'state': state,
-  'metadataState': ?metadataState,
-  'updatedAt': 1788180088,
-};
-
-const _plexPlayingFrame = {
-  'NotificationContainer': {
-    'type': 'playing',
-    'size': 1,
-    'PlaySessionStateNotification': [
-      {'sessionKey': '3', 'ratingKey': '9940', 'key': '/library/metadata/9940', 'state': 'paused'},
-    ],
-  },
-};
-
 /// LibraryChanged as captured from Jellyfin 10.11 / Emby 4.9.5.
 const _libraryChangedFrame = {
   'MessageType': 'LibraryChanged',
@@ -129,25 +97,13 @@ void main() {
     servers.clear();
   });
 
-  PlexLibraryEventSocket plexSocket(
-    _NotificationServer server, {
-    Duration debounce = const Duration(milliseconds: 100),
-  }) => track(
-    PlexLibraryEventSocket(
-      serverId: ServerId('plex_1'),
-      baseUrl: () => server.baseUrl,
-      token: () => 'token-1',
-      debounce: debounce,
-      retryBaseDelay: const Duration(milliseconds: 50),
-    ),
-  );
-
   MediaBrowserLibraryEventSocket mediaBrowserSocket(
     _NotificationServer server, {
     MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
     Future<void> Function()? registerCapabilities,
     OldSchoolGuideEvents? oldSchoolGuideEvents,
     RemoteUserDataEvents? remoteUserDataEvents,
+    Duration debounce = const Duration(milliseconds: 100),
   }) => track(
     MediaBrowserLibraryEventSocket(
       serverId: ServerId('mb_1'),
@@ -159,23 +115,12 @@ void main() {
       cacheServerId: 'mb_1/user-1',
       oldSchoolGuideEvents: oldSchoolGuideEvents ?? OldSchoolGuideEvents(),
       remoteUserDataEvents: remoteUserDataEvents ?? RemoteUserDataEvents(),
-      debounce: const Duration(milliseconds: 100),
+      debounce: debounce,
       retryBaseDelay: const Duration(milliseconds: 50),
     ),
   );
 
   test('websocket URIs preserve a reverse-proxy path prefix', () {
-    final plex = track(
-      PlexLibraryEventSocket(
-        serverId: ServerId('plex_1'),
-        baseUrl: () => 'https://proxy.example/plex',
-        token: () => 'token-1',
-        debounce: Duration.zero,
-      ),
-    );
-    expect(plex.buildUri().path, '/plex/:/websockets/notifications');
-    expect(plex.buildUri().scheme, 'wss');
-
     final mb = track(
       MediaBrowserLibraryEventSocket(
         serverId: ServerId('mb_1'),
@@ -186,81 +131,34 @@ void main() {
       ),
     );
     expect(mb.buildUri().path, '/jellyfin/socket');
+    expect(mb.buildUri().scheme, 'wss');
   });
 
-  group('PlexLibraryEventSocket', () {
-    test('first settled entry emits immediately; the rest of the flood coalesces', () async {
-      final server = await startServer();
-      final channel = plexSocket(server);
-      final events = <LibraryChangeEvent>[];
-      channel.events.listen(events.add);
-      channel.start();
-      final socket = await server.nextConnection();
+  // Transport and throttle behaviour lives in the shared LibraryEventSocket
+  // base; the PlezyFin (Jellyfin) socket stands in for it here.
+  MediaBrowserLibraryEventSocket transportSocket(
+    String baseUrl, {
+    int maxConnectAttempts = 5,
+    LibraryEventChannelFactory? channelFactory,
+  }) => track(
+    MediaBrowserLibraryEventSocket(
+      serverId: ServerId('mb_1'),
+      dialect: MediaBrowserDialect.jellyfin,
+      baseUrl: () => baseUrl,
+      accessToken: 'access-1',
+      deviceId: 'device-1',
+      oldSchoolGuideEvents: OldSchoolGuideEvents(),
+      remoteUserDataEvents: RemoteUserDataEvents(),
+      debounce: Duration.zero,
+      maxConnectAttempts: maxConnectAttempts,
+      channelFactory: channelFactory,
+    ),
+  );
 
-      expect(server.requestUris.single.path, '/:/websockets/notifications');
-      expect(server.requestUris.single.queryParameters['X-Plex-Token'], 'token-1');
-
-      // The measured state walk for one new item, plus unrelated session
-      // noise: only the settled state-5 entries may schedule the event.
-      server.send(socket, _plexPlayingFrame);
-      for (final state in [0, 1, 2, 3, 4]) {
-        server.send(socket, _plexTimeline([_plexTimelineEntry(state: state, metadataState: 'created')]));
-      }
-      server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5)]));
-      server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5)]));
-      server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5, sectionId: '2')]));
-
-      // Leading edge (Plex Web parity): the first settled entry surfaces
-      // without waiting out the debounce.
-      final first = await channel.events.first.timeout(const Duration(milliseconds: 500));
-      expect(first.serverId, 'plex_1');
-      expect(first.libraryIds, {'1'});
-      expect(first.itemsAdded, isTrue);
-      expect(first.itemsUpdated, isTrue);
-      expect(first.itemsRemoved, isFalse);
-
-      // The remaining settled entries merge into exactly one trailing event.
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-      expect(events, hasLength(2));
-      expect(events[1].libraryIds, {'1', '2'});
-    });
-
-    test('an entry without a section absorbs the named ones in its window, in either order', () async {
-      for (final unnamedFirst in [true, false]) {
-        final server = await startServer();
-        final channel = plexSocket(server);
-        final events = <LibraryChangeEvent>[];
-        channel.events.listen(events.add);
-        channel.start();
-        final socket = await server.nextConnection();
-
-        // Prime the window so everything below coalesces into one trailing
-        // event instead of surfacing on the leading edge.
-        server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5, sectionId: '9')]));
-        await channel.events.first.timeout(const Duration(milliseconds: 500));
-
-        final unnamed = _plexTimeline([_plexTimelineEntry(state: 5, sectionId: null)]);
-        final named = _plexTimeline([_plexTimelineEntry(state: 5, sectionId: '1')]);
-        server.send(socket, unnamedFirst ? unnamed : named);
-        server.send(socket, unnamedFirst ? named : unnamed);
-        server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5, sectionId: '2')]));
-
-        await Future<void>.delayed(const Duration(milliseconds: 300));
-        expect(events, hasLength(2), reason: 'unnamedFirst=$unnamedFirst');
-        expect(events[1].targetsWholeServer, isTrue, reason: 'unnamedFirst=$unnamedFirst');
-        expect(events[1].libraryIds, isEmpty, reason: 'unnamedFirst=$unnamedFirst');
-
-        // The absorbed scope does not leak into the next window.
-        server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5, sectionId: '3')]));
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-        expect(events, hasLength(3), reason: 'unnamedFirst=$unnamedFirst');
-        expect(events[2].libraryIds, {'3'}, reason: 'unnamedFirst=$unnamedFirst');
-      }
-    });
-
+  group('LibraryEventSocket transport', () {
     test('a sustained stream emits once per window instead of starving', () async {
       final server = await startServer();
-      final channel = plexSocket(server, debounce: const Duration(milliseconds: 150));
+      final channel = mediaBrowserSocket(server, debounce: const Duration(milliseconds: 150));
       final events = <LibraryChangeEvent>[];
       channel.events.listen(events.add);
       channel.start();
@@ -270,7 +168,7 @@ void main() {
       // nothing until the stream stops; the min-interval throttle emits a
       // leading event plus one per elapsed window.
       for (var i = 0; i < 15; i++) {
-        server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5)]));
+        server.send(socket, _libraryChangedFrame);
         await Future<void>.delayed(const Duration(milliseconds: 80));
       }
 
@@ -278,29 +176,15 @@ void main() {
       expect(events.length, lessThanOrEqualTo(10), reason: 'at most one event per 150 ms window, not per frame');
     });
 
-    test('settled deletion entry reports itemsRemoved', () async {
-      final server = await startServer();
-      final channel = plexSocket(server);
-      channel.start();
-      final socket = await server.nextConnection();
-
-      server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5, type: -1)]));
-
-      final event = await channel.events.first.timeout(const Duration(seconds: 5));
-      expect(event.itemsRemoved, isTrue);
-      expect(event.itemsAdded, isFalse);
-      expect(event.removedItemIds, {'10141'}, reason: 'deletion ids ride along for in-place drops');
-    });
-
     test('a malformed frame does not kill the channel', () async {
       final server = await startServer();
-      final channel = plexSocket(server);
+      final channel = mediaBrowserSocket(server);
       channel.start();
       final socket = await server.nextConnection();
 
       socket.add('this is not json');
       socket.add('[1,2,3]');
-      server.send(socket, _plexTimeline([_plexTimelineEntry(state: 5)]));
+      server.send(socket, _libraryChangedFrame);
 
       final event = await channel.events.first.timeout(const Duration(seconds: 5));
       expect(event.itemsAdded, isTrue);
@@ -308,7 +192,7 @@ void main() {
 
     test('reconnects after the server drops the connection', () async {
       final server = await startServer();
-      final channel = plexSocket(server);
+      final channel = mediaBrowserSocket(server);
       channel.start();
       final first = await server.nextConnection();
 
@@ -316,14 +200,14 @@ void main() {
       // Backoff is 50ms; the second connection must arrive on its own.
       await _waitFor(() => server.sockets.length >= 2);
 
-      server.send(server.sockets[1], _plexTimeline([_plexTimelineEntry(state: 5)]));
+      server.send(server.sockets[1], _libraryChangedFrame);
       final event = await channel.events.first.timeout(const Duration(seconds: 5));
       expect(event.itemsAdded, isTrue);
     });
 
     test('stop() prevents reconnecting', () async {
       final server = await startServer();
-      final channel = plexSocket(server);
+      final channel = mediaBrowserSocket(server);
       channel.start();
       await server.nextConnection();
 
@@ -348,15 +232,10 @@ void main() {
         unawaited(socket.done.then((_) => lateSocketClosed.complete()));
       });
 
-      final channel = track(
-        PlexLibraryEventSocket(
-          serverId: ServerId('plex_1'),
-          baseUrl: () => 'http://${server.address.address}:${server.port}',
-          token: () => 'token-1',
-          debounce: Duration.zero,
-          maxConnectAttempts: 0,
-          channelFactory: libraryEventChannelFactory(connectTimeout: const Duration(milliseconds: 200)),
-        ),
+      final channel = transportSocket(
+        'http://${server.address.address}:${server.port}',
+        maxConnectAttempts: 0,
+        channelFactory: libraryEventChannelFactory(connectTimeout: const Duration(milliseconds: 200)),
       );
       channel.start();
       // The deadline fires while the upgrade is still held back; with no
@@ -383,14 +262,9 @@ void main() {
         await blackHole.close();
       });
 
-      final channel = track(
-        PlexLibraryEventSocket(
-          serverId: ServerId('plex_1'),
-          baseUrl: () => 'http://${blackHole.address.address}:${blackHole.port}',
-          token: () => 'token-1',
-          debounce: Duration.zero,
-          channelFactory: libraryEventChannelFactory(connectTimeout: const Duration(seconds: 30)),
-        ),
+      final channel = transportSocket(
+        'http://${blackHole.address.address}:${blackHole.port}',
+        channelFactory: libraryEventChannelFactory(connectTimeout: const Duration(seconds: 30)),
       );
       channel.start();
       await _waitFor(() => stalled.isNotEmpty);
@@ -408,24 +282,19 @@ void main() {
       final server = await startServer();
       final established = Completer<void>();
       final release = Completer<void>();
-      final channel = track(
-        PlexLibraryEventSocket(
-          serverId: ServerId('plex_1'),
-          baseUrl: () => server.baseUrl,
-          token: () => 'token-1',
-          debounce: Duration.zero,
-          channelFactory: (uri) {
-            final connection = libraryEventChannelFactory()(uri);
-            return (
-              channel: connection.channel.then((connected) async {
-                established.complete();
-                await release.future;
-                return connected;
-              }),
-              cancel: connection.cancel,
-            );
-          },
-        ),
+      final channel = transportSocket(
+        server.baseUrl,
+        channelFactory: (uri) {
+          final connection = libraryEventChannelFactory()(uri);
+          return (
+            channel: connection.channel.then((connected) async {
+              established.complete();
+              await release.future;
+              return connected;
+            }),
+            cancel: connection.cancel,
+          );
+        },
       );
       channel.start();
       final peer = await server.nextConnection().timeout(const Duration(seconds: 5));

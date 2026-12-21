@@ -10,11 +10,11 @@ void main() {
     final libraries = [
       const MediaLibrary(
         id: '1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         title: 'Movies',
         kind: MediaKind.movie,
-        serverId: 'plex-server',
-        serverName: 'Plex Server',
+        serverId: 'second-server',
+        serverName: 'Second Server',
       ),
       const MediaLibrary(
         id: '2',
@@ -42,7 +42,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Plex Server'), findsOneWidget);
+    expect(find.text('Second Server'), findsOneWidget);
     expect(find.text('Jellyfin Server'), findsOneWidget);
     expect(find.text('Movies'), findsOneWidget);
     expect(find.text('Shows'), findsOneWidget);
@@ -55,11 +55,11 @@ void main() {
     final libraries = [
       const MediaLibrary(
         id: '1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         title: 'Movies',
         kind: MediaKind.movie,
-        serverId: 'plex-server',
-        serverName: 'Plex Server',
+        serverId: 'second-server',
+        serverName: 'Second Server',
       ),
       const MediaLibrary(
         id: '2',
@@ -88,7 +88,7 @@ void main() {
 
     expect(find.text('Movies'), findsOneWidget);
     expect(find.text('Shows'), findsOneWidget);
-    expect(find.text('Plex Server'), findsOneWidget);
+    expect(find.text('Second Server'), findsOneWidget);
     expect(find.text('Jellyfin Server'), findsOneWidget);
   });
 }

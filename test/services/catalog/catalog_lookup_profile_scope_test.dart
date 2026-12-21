@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -17,8 +15,6 @@ import 'package:plezy/services/catalog/catalog_library_matcher.dart';
 import 'package:plezy/services/data_aggregation_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_auth_service.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
 
 import '../../test_helpers/backend_client_fixtures.dart';
 import '../../test_helpers/prefs.dart';
@@ -78,32 +74,17 @@ class _LibraryServer {
   }
 }
 
-PlexAccountConnection _clientlessAccount(String serverId, String baseUrl) => PlexAccountConnection(
-  id: 'account-$serverId',
-  accountToken: 'account-token-$serverId',
-  clientIdentifier: 'test-client',
-  accountLabel: serverId,
-  createdAt: DateTime.utc(2026),
-  servers: [
-    PlexServer(
-      name: serverId,
-      clientIdentifier: serverId,
-      accessToken: 'old-server-token',
-      owned: true,
-      connections: [
-        PlexConnection(
-          protocol: 'http',
-          address: '127.0.0.1',
-          port: Uri.parse(baseUrl).port,
-          uri: baseUrl,
-          local: true,
-          relay: false,
-          ipv6: false,
-        ),
-      ],
-    ),
-  ],
-);
+/// A loopback URL nothing listens on: the bind expects its server but never
+/// keeps a live client for it.
+Future<String> _unreachableBaseUrl() async {
+  final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  final port = socket.port;
+  await socket.close();
+  return 'http://127.0.0.1:$port';
+}
+
+Future<JellyfinConnection> _clientlessAccount(String serverId) async =>
+    testJellyfinConnection(machineId: serverId, baseUrl: await _unreachableBaseUrl());
 
 void main() {
   test('clientless A registrations do not contaminate B, but expected clientless B servers stay unchecked', () async {
@@ -117,29 +98,12 @@ void main() {
     final bServer = await _LibraryServer.start('b');
     final manager = MultiServerManager(connectivityChanges: () => const Stream.empty());
     final multiServer = MultiServerProvider(manager, DataAggregationService(manager));
-    final auth = PlexAuthService.forTesting(
-      http: MediaServerHttpClient(
-        client: MockClient((request) async {
-          if (request.url.path.endsWith('/switch')) {
-            return http.Response(
-              jsonEncode({'authToken': 'fresh-rejected-token'}),
-              201,
-              headers: {'content-type': 'application/json'},
-            );
-          }
-          expect(request.url.path.endsWith('/resources'), isTrue);
-          return http.Response('{}', 401, headers: {'content-type': 'application/json'});
-        }),
-      ),
-    );
     final binder = ActiveProfileBinder(
       activeProfile: stack.active,
       connections: stack.connections,
       profileConnections: stack.profileConnections,
       serverManager: manager,
       multiServerProvider: multiServer,
-      pinPrompt: (_, {String? errorMessage}) async => null,
-      plexAuth: auth,
     );
     final matchers = <CatalogLibraryMatcher>[];
     addTearDown(() async {
@@ -149,7 +113,6 @@ void main() {
       binder.dispose();
       multiServer.dispose();
       manager.dispose();
-      auth.dispose();
       await aServer.close();
       await bServer.close();
       await stack.dispose();
@@ -158,8 +121,8 @@ void main() {
     final b = Profile.local(id: 'profile-b', displayName: 'B', createdAt: DateTime.utc(2026));
     await stack.profiles.upsert(a);
     await stack.profiles.upsert(b);
-    final aClientless = _clientlessAccount('a-clientless', aServer.baseUrl);
-    final bClientless = _clientlessAccount('b-clientless', bServer.baseUrl);
+    final aClientless = await _clientlessAccount('a-clientless');
+    final bClientless = await _clientlessAccount('b-clientless');
     final aConnection = testJellyfinConnection(machineId: 'a', baseUrl: aServer.baseUrl);
     final bConnection = testJellyfinConnection(machineId: 'b', baseUrl: bServer.baseUrl);
     for (final connection in <Connection>[aClientless, bClientless, aConnection, bConnection]) {
@@ -181,7 +144,6 @@ void main() {
     await binder.rebindActive();
     expect(stack.active.lastBindingSucceeded, isTrue);
     expect(manager.getClient(ServerId('a-clientless')), isNull);
-    expect(manager.authErrorServerIds, contains('a-clientless'));
 
     const item = CatalogItem(
       source: CatalogSourceId.trakt,
@@ -202,7 +164,7 @@ void main() {
     await binder.rebindActive();
     expect(stack.active.lastBindingSucceeded, isTrue);
     expect(manager.getClient(ServerId('a')), isNull);
-    expect(manager.authErrorServerIds, contains('a-clientless'));
+    expect(manager.getClient(ServerId('a-clientless')), isNull);
     final bMatcher = newMatcher();
     final bMiss = await bMatcher.match(item);
     expect(bMiss.items, isEmpty);

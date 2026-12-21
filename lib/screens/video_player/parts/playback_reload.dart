@@ -251,11 +251,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
       // "A file the client fetches for itself": Jellyfin flags the row `IsExternal`.
       targetIsExternalFile:
           targetSourceStreamId != null &&
-          (_currentMediaInfo?.subtitleTracks.any(
-                (track) =>
-                    track.id == targetSourceStreamId &&
-                    track.isExternalFile,
-              ) ??
+          (_currentMediaInfo?.subtitleTracks.any((track) => track.id == targetSourceStreamId && track.isExternalFile) ??
               false),
     )) {
       return false;

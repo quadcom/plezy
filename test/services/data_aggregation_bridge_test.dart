@@ -25,7 +25,6 @@ import 'package:plezy/services/data_aggregation_service.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/external_ids.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
@@ -64,6 +63,7 @@ class _LibrariesClient implements MediaServerClient {
   final Object? searchError;
   final List<MediaItem> searchResults;
   Set<String>? lastExcludedLibraryIds;
+  int? lastLimit;
 
   @override
   Future<List<MediaLibrary>> fetchLibraries() async {
@@ -79,6 +79,7 @@ class _LibrariesClient implements MediaServerClient {
     Set<String> excludedLibraryIds = const {},
   }) async {
     lastExcludedLibraryIds = excludedLibraryIds;
+    lastLimit = limit;
     abort?.throwIfAborted();
     if (searchError != null) throw searchError!;
     return searchResults;
@@ -161,7 +162,7 @@ class _FacetClient implements MediaServerClient {
   final asked = <SearchScopeKind>[];
 
   @override
-  ServerCapabilities get capabilities => supportsFacets ? ServerCapabilities.jellyfin : ServerCapabilities.plex;
+  ServerCapabilities get capabilities => supportsFacets ? ServerCapabilities.jellyfin : const ServerCapabilities();
 
   @override
   Future<List<SearchFacetMatch>> searchFacet(SearchScopeKind kind, String query, {AbortController? abort}) async {
@@ -186,6 +187,59 @@ class _FacetClient implements MediaServerClient {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// Continue Watching client: answers [rows] and resolves each item's external
+/// ids from [externalIds], recording every requested count.
+class _ContinueWatchingClient implements MediaServerClient {
+  _ContinueWatchingClient(this.rows, {this.externalIds = const {}});
+
+  final List<MediaItem> rows;
+  final Map<String, ExternalIds> externalIds;
+  final requestedCounts = <int?>[];
+
+  @override
+  ServerId get serverId => ServerId(_cwServerId);
+
+  @override
+  String get serverName => 'PlezyFin';
+
+  @override
+  Future<List<MediaItem>> fetchContinueWatching({int? count = 20}) async {
+    requestedCounts.add(count);
+    return rows;
+  }
+
+  @override
+  Future<ExternalIds> fetchExternalIds(String itemId) async => externalIds[itemId] ?? const ExternalIds();
+
+  @override
+  void close() {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+const _cwServerId = 'jf-1';
+
+/// A Continue Watching row on [_cwServerId].
+MediaItem _cwRow(
+  String id, {
+  MediaKind kind = MediaKind.movie,
+  required String title,
+  String? showId,
+  String? showTitle,
+  int? lastViewedAt,
+  String? libraryId,
+}) => testMediaItem(
+  id: id,
+  kind: kind,
+  title: title,
+  grandparentId: showId,
+  grandparentTitle: showTitle,
+  lastViewedAt: lastViewedAt,
+  libraryId: libraryId,
+  serverId: _cwServerId,
+);
+
 /// Covers the remaining cross-server [DataAggregationService] fan-out surface;
 /// single-server calls now go through the per-server client context.
 void main() {
@@ -197,7 +251,6 @@ void main() {
     resetSharedPreferencesForTest();
     SettingsService.resetForTesting();
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(db);
     JellyfinApiCache.initialize(db);
     manager = MultiServerManager();
     service = DataAggregationService(manager);
@@ -208,76 +261,23 @@ void main() {
     await db.close();
   });
 
-  /// Registers a Plex server whose `/hubs` answers a single Continue Watching
-  /// hub built from [rows]; [metadata] answers `/library/metadata/<ratingKey>`
-  /// for the keys it recognises. Any other request is an unexpected one.
-  /// Returns the URLs the server was asked for.
-  List<Uri> registerContinueWatchingPlex(
-    List<Map<String, Object?>> rows, {
-    Map<String, Object?>? Function(String ratingKey)? metadata,
+  /// Registers a PlezyFin server whose Continue Watching answers [rows];
+  /// [externalIds] answers each show's or movie's external ids. Returns the
+  /// client so a test can read the counts it was asked for.
+  _ContinueWatchingClient registerContinueWatching(
+    List<MediaItem> rows, {
+    Map<String, ExternalIds> externalIds = const {},
   }) {
-    final requests = <Uri>[];
-    final client = testPlexClient(
-      serverId: ServerId('plex-1'),
-      serverName: 'Plex',
-      handler: (req) async {
-        requests.add(req.url);
-        if (req.url.path == '/hubs') {
-          return _json({
-            'MediaContainer': {
-              'Hub': [
-                {
-                  'key': '/hubs/home/continueWatching',
-                  'title': 'Continue Watching',
-                  'type': 'mixed',
-                  'hubIdentifier': 'home.continue',
-                  'size': rows.length,
-                  'Metadata': rows,
-                },
-              ],
-            },
-          });
-        }
-        if (metadata != null && req.url.path.startsWith('/library/metadata/')) {
-          final entry = metadata(req.url.pathSegments.last);
-          if (entry != null) {
-            return _json({
-              'MediaContainer': {
-                'Metadata': [entry],
-              },
-            });
-          }
-        }
-        return http.Response('unexpected request', 500);
-      },
-    );
-    addTearDown(client.close);
+    final client = _ContinueWatchingClient(rows, externalIds: externalIds);
     manager.debugRegisterClientForTesting(client);
-    return requests;
+    return client;
   }
 
-  for (final backend in ['plex', 'jellyfin', 'emby']) {
+  for (final backend in ['jellyfin', 'emby']) {
     test('$backend offline expected-server misses expire and reveal copies after recovery', () async {
       var requests = 0;
       Future<http.Response> respond(http.Request request) async {
         requests++;
-        if (backend == 'plex') {
-          return _json({
-            'MediaContainer': {
-              'Metadata': request.url.path == '/library/all'
-                  ? [
-                      {
-                        'ratingKey': 'recovered',
-                        'type': 'movie',
-                        'title': 'Recovered Movie',
-                        'guid': 'com.plexapp.agents.themoviedb://42?lang=en',
-                      },
-                    ]
-                  : <Object>[],
-              'Hub': <Object>[],
-            },
-          });
-        }
         return request.url.path.endsWith('/Ancestors')
             ? _json(<Object>[])
             : _json({
@@ -293,7 +293,6 @@ void main() {
       }
 
       final MediaServerClient client = switch (backend) {
-        'plex' => testPlexClient(serverId: ServerId(backend), handler: respond),
         'emby' => testEmbyClient(
           connection: testEmbyConnection(machineId: backend),
           handler: respond,
@@ -341,53 +340,29 @@ void main() {
   group('external-id query coverage', () {
     for (final query in [
       (
-        name: 'Plex-only guid',
-        ids: const ExternalIds(),
-        titles: const ['Night on the Galactic Railroad'],
-        plexGuid: 'plex://movie/5d776b59ad5437001f79c6f8',
-        succeeded: {'plex'},
-        plexPaths: ['/library/all'],
-        mediaBrowserPaths: <String>[],
-      ),
-      (
         name: 'external id without title',
         ids: const ExternalIds(tmdb: 34523),
         titles: const <String>[],
-        plexGuid: null,
-        succeeded: {'plex'},
-        plexPaths: ['/library/all'],
+        succeeded: <String>{},
         mediaBrowserPaths: <String>[],
       ),
       (
         name: 'external id and native title',
         ids: const ExternalIds(tmdb: 34523),
         titles: const ['銀河鉄道の夜'],
-        plexGuid: null,
-        succeeded: {'plex', 'jellyfin', 'emby'},
-        plexPaths: ['/library/all', '/hubs/search'],
+        succeeded: {'jellyfin', 'emby'},
         mediaBrowserPaths: ['/Items'],
       ),
       (
         name: 'title without a verifiable identity',
         ids: const ExternalIds(),
         titles: const ['Night on the Galactic Railroad'],
-        plexGuid: null,
         succeeded: <String>{},
-        plexPaths: <String>[],
         mediaBrowserPaths: <String>[],
       ),
     ]) {
       test('${query.name} counts only executed backend lookups as successful misses', () async {
-        final requests = <String, List<String>>{'plex': [], 'jellyfin': [], 'emby': []};
-        final plex = testPlexClient(
-          serverId: ServerId('plex'),
-          handler: (request) async {
-            requests['plex']!.add(request.url.path);
-            return _json({
-              'MediaContainer': {'Metadata': <Object>[], 'Hub': <Object>[]},
-            });
-          },
-        );
+        final requests = <String, List<String>>{'jellyfin': [], 'emby': []};
         final jellyfin = testJellyfinClient(
           connection: testJellyfinConnection(machineId: 'jellyfin'),
           handler: (request) async {
@@ -402,24 +377,22 @@ void main() {
             return _json({'Items': <Object>[]});
           },
         );
-        for (final client in <MediaServerClient>[plex, jellyfin, emby]) {
+        for (final client in <MediaServerClient>[jellyfin, emby]) {
           manager.debugRegisterClientForTesting(client);
         }
 
         final result = await service.findByExternalIdsAcrossServers(
           query.ids,
           kind: MediaKind.movie,
-          serverIds: {'plex', 'jellyfin', 'emby'},
+          serverIds: {'jellyfin', 'emby'},
           titles: query.titles,
-          plexGuid: query.plexGuid,
         );
 
         expect(result.items, isEmpty);
         expect(result.succeededServerIds, query.succeeded);
-        expect(result.unqueriedServerIds, {'plex', 'jellyfin', 'emby'}.difference(query.succeeded));
+        expect(result.unqueriedServerIds, {'jellyfin', 'emby'}.difference(query.succeeded));
         expect(result.failedServerIds, isEmpty);
         expect(result.cancelledServerIds, isEmpty);
-        expect(requests['plex'], query.plexPaths);
         expect(requests['jellyfin'], query.mediaBrowserPaths);
         expect(requests['emby'], query.mediaBrowserPaths);
       });
@@ -428,7 +401,6 @@ void main() {
     test('unsupported media kinds are unqueried, not successful empty answers', () async {
       Future<http.Response> unexpected(http.Request request) async => fail('Unexpected lookup: ${request.url}');
       final clients = <MediaServerClient>[
-        testPlexClient(serverId: ServerId('plex'), handler: unexpected),
         testJellyfinClient(
           connection: testJellyfinConnection(machineId: 'jellyfin'),
           handler: unexpected,
@@ -445,18 +417,21 @@ void main() {
         const ExternalIds(tmdb: 42),
         kind: MediaKind.episode,
         titles: const ['Pilot'],
-        serverIds: {'plex', 'jellyfin', 'emby'},
+        serverIds: {'jellyfin', 'emby'},
       );
       expect(result.items, isEmpty);
       expect(result.succeededServerIds, isEmpty);
-      expect(result.unqueriedServerIds, {'plex', 'jellyfin', 'emby'});
+      expect(result.unqueriedServerIds, {'jellyfin', 'emby'});
       expect(result.failedServerIds, isEmpty);
       expect(result.cancelledServerIds, isEmpty);
     });
 
     test('cancellation, HTTP failure and unavailable clients remain distinct from successful misses', () async {
       manager.debugRegisterClientForTesting(
-        testPlexClient(serverId: ServerId('cancelled'), handler: (_) async => throw http.RequestAbortedException()),
+        testJellyfinClient(
+          connection: testJellyfinConnection(machineId: 'cancelled'),
+          handler: (_) async => throw http.RequestAbortedException(),
+        ),
       );
       manager.debugRegisterClientForTesting(
         testJellyfinClient(
@@ -550,7 +525,7 @@ void main() {
       manager.debugRegisterClientForTesting(
         _LibrariesClient(
           ServerId('ok'),
-          libraries: [MediaLibrary(id: '1', backend: MediaBackend.plex, title: 'Movies', serverId: ServerId('ok'))],
+          libraries: [MediaLibrary(id: '1', backend: MediaBackend.jellyfin, title: 'Movies', serverId: ServerId('ok'))],
         ),
       );
       manager.debugRegisterClientForTesting(
@@ -576,7 +551,7 @@ void main() {
     test('search classifies successful, cancelled, and failed servers independently', () async {
       final item = testMediaItem(
         id: 'show-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.show,
         title: 'Target',
         serverId: 'ok',
@@ -606,38 +581,38 @@ void main() {
     test('searchAcrossServers drops hidden-library results and keeps unattributed ones', () async {
       final visible = testMediaItem(
         id: 'visible-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '1',
       );
       final hidden = testMediaItem(
         id: 'hidden-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '2',
       );
-      // Plex search asks for external media, and shared rows carry no local
-      // section. The user cannot have hidden a library that isn't theirs, so
-      // an unattributed row must survive the filter.
+      // A row that carries no library id (shared or external media) cannot
+      // belong to a library the user hid, so an unattributed row must survive
+      // the filter.
       final unattributed = testMediaItem(
         id: 'shared-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
       );
       manager.debugRegisterClientForTesting(
-        _LibrariesClient(ServerId('plex'), searchResults: [visible, hidden, unattributed]),
+        _LibrariesClient(ServerId('jellyfin'), searchResults: [visible, hidden, unattributed]),
       );
 
-      final result = await service.searchAcrossServers('Target', hiddenLibraryKeys: {'plex:2'});
+      final result = await service.searchAcrossServers('Target', hiddenLibraryKeys: {'jellyfin:2'});
 
       expect(result.items.map((item) => item.id), unorderedEquals(['visible-1', 'shared-1']));
-      expect(result.succeededServerIds, {'plex'});
+      expect(result.succeededServerIds, {'jellyfin'});
     });
 
     test('hidden-library results are dropped before the ranking limit is spent', () async {
@@ -646,23 +621,23 @@ void main() {
       // return nothing at all.
       final hidden = testMediaItem(
         id: 'hidden-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '2',
       );
       final visible = testMediaItem(
         id: 'visible-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target Sequel',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '1',
       );
-      manager.debugRegisterClientForTesting(_LibrariesClient(ServerId('plex'), searchResults: [hidden, visible]));
+      manager.debugRegisterClientForTesting(_LibrariesClient(ServerId('jellyfin'), searchResults: [hidden, visible]));
 
-      final result = await service.searchAcrossServers('Target', limit: 1, hiddenLibraryKeys: {'plex:2'});
+      final result = await service.searchAcrossServers('Target', limit: 1, hiddenLibraryKeys: {'jellyfin:2'});
 
       expect(result.items.map((item) => item.id), ['visible-1']);
     });
@@ -673,33 +648,33 @@ void main() {
       // a hidden library's rows must not be.
       final movie = testMediaItem(
         id: 'movie-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '1',
       );
       final episode = testMediaItem(
         id: 'episode-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.episode,
         title: 'Target Sequel',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '1',
       );
       final hidden = testMediaItem(
         id: 'hidden-1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.track,
         title: 'Target',
-        serverId: 'plex',
+        serverId: 'jellyfin',
         libraryId: '2',
       );
       manager.debugRegisterClientForTesting(
-        _LibrariesClient(ServerId('plex'), searchResults: [movie, episode, hidden]),
+        _LibrariesClient(ServerId('jellyfin'), searchResults: [movie, episode, hidden]),
       );
 
-      final result = await service.searchAcrossServers('Target', limit: 1, hiddenLibraryKeys: {'plex:2'});
+      final result = await service.searchAcrossServers('Target', limit: 1, hiddenLibraryKeys: {'jellyfin:2'});
 
       expect(result.items.map((item) => item.id), ['movie-1']);
       expect(result.candidates.map((item) => item.id), unorderedEquals(['movie-1', 'episode-1']));
@@ -729,31 +704,17 @@ void main() {
     });
 
     test('searchAcrossServers overfetches and ranks before trimming across backends', () async {
-      final plexRequests = <Uri>[];
       final jellyfinRequests = <Uri>[];
 
-      final plexClient = testPlexClient(
-        serverId: ServerId('plex-1'),
-        serverName: 'Plex',
-        httpClient: MockClient((req) async {
-          plexRequests.add(req.url);
-          if (req.url.path == '/library/search') {
-            return _json({
-              'MediaContainer': {
-                'SearchResult': [
-                  {
-                    'score': 100,
-                    'Metadata': {'ratingKey': 'plex-movie', 'type': 'movie', 'title': 'Spider Man Returns'},
-                  },
-                ],
-              },
-            });
-          }
-          return http.Response('unexpected request', 500);
-        }),
+      // Registered first, so without ranking its weaker match would win the
+      // single slot on fan-out order alone.
+      final otherServer = _LibrariesClient(
+        ServerId('other-1'),
+        searchResults: [
+          testMediaItem(id: 'other-movie', kind: MediaKind.movie, title: 'Spider Man Returns', serverId: 'other-1'),
+        ],
       );
-      addTearDown(plexClient.close);
-      manager.debugRegisterClientForTesting(plexClient);
+      manager.debugRegisterClientForTesting(otherServer);
 
       final jellyfinClient = JellyfinClient.forTesting(
         connection: _conn(),
@@ -787,9 +748,7 @@ void main() {
       // ever learns its library (#1970).
       expect(results.items.single.libraryId, 'shows');
       expect(results.items.single.libraryTitle, 'Shows');
-      expect(plexRequests.single.queryParameters['query'], 'Spider Man');
-      expect(plexRequests.single.queryParameters['limit'], '100');
-      expect(plexRequests.single.queryParameters['searchTypes'], 'movies,tv,music,otherVideos');
+      expect(otherServer.lastLimit, 100);
       // Jellyfin search is always library-scoped: each visible library gets
       // its own /Items request with the full candidate budget, and a video
       // library issues no /Artists leg.
@@ -801,83 +760,56 @@ void main() {
     });
 
     test('getOnDeckFromAllServers forwards preview limit to clients', () async {
-      final captured = registerContinueWatchingPlex([
-        {'ratingKey': 'movie-1', 'type': 'movie', 'title': 'Movie 1'},
-      ]);
+      final client = registerContinueWatching([_cwRow('movie-1', title: 'Movie 1')]);
 
       final result = await service.getOnDeckFromAllServers(limit: 21);
 
       expect(result.items.map((item) => item.id), ['movie-1']);
-      expect(result.succeededServerIds, {'plex-1'});
-      expect(captured.single.path, '/hubs');
-      expect(captured.single.queryParameters['count'], '21');
+      expect(result.succeededServerIds, {_cwServerId});
+      expect(client.requestedCounts, [21]);
     });
 
-    test('getOnDeckFromAllServers filters hidden Plex continue-watching libraries', () async {
-      registerContinueWatchingPlex([
-        {
-          'ratingKey': 'movie-visible',
-          'type': 'movie',
-          'title': 'Visible Movie',
-          'lastViewedAt': 100,
-          'librarySectionID': 1,
-        },
-        {
-          'ratingKey': 'movie-hidden',
-          'type': 'movie',
-          'title': 'Hidden Movie',
-          'lastViewedAt': 200,
-          'librarySectionID': 2,
-        },
+    test('getOnDeckFromAllServers filters hidden continue-watching libraries', () async {
+      registerContinueWatching([
+        _cwRow('movie-visible', title: 'Visible Movie', lastViewedAt: 100, libraryId: '1'),
+        _cwRow('movie-hidden', title: 'Hidden Movie', lastViewedAt: 200, libraryId: '2'),
       ]);
 
-      final result = await service.getOnDeckFromAllServers(limit: 10, hiddenLibraryKeys: {'plex-1:2'});
+      final result = await service.getOnDeckFromAllServers(limit: 10, hiddenLibraryKeys: {'$_cwServerId:2'});
 
       expect(result.items.map((item) => item.id), ['movie-visible']);
-      expect(result.succeededServerIds, {'plex-1'});
+      expect(result.succeededServerIds, {_cwServerId});
     });
 
     test('getOnDeckFromAllServers hides duplicate show entries by stable show ids', () async {
-      registerContinueWatchingPlex(
+      registerContinueWatching(
         [
-          {
-            'ratingKey': 'old-episode',
-            'type': 'episode',
-            'title': 'Episode 1',
-            'grandparentRatingKey': 'old-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'plex://episode/shared-episode-1',
-            'lastViewedAt': 100,
-            'librarySectionID': 1,
-          },
-          {
-            'ratingKey': 'new-episode',
-            'type': 'episode',
-            'title': 'Episode 2',
-            'grandparentRatingKey': 'new-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'plex://episode/shared-episode-2',
-            'lastViewedAt': 200,
-            'librarySectionID': 2,
-          },
+          _cwRow(
+            'old-episode',
+            kind: MediaKind.episode,
+            title: 'Episode 1',
+            showId: 'old-show',
+            showTitle: 'Shared Show',
+            lastViewedAt: 100,
+            libraryId: '1',
+          ),
+          _cwRow(
+            'new-episode',
+            kind: MediaKind.episode,
+            title: 'Episode 2',
+            showId: 'new-show',
+            showTitle: 'Shared Show',
+            lastViewedAt: 200,
+            libraryId: '2',
+          ),
         ],
-        metadata: (ratingKey) {
-          if (ratingKey != 'old-show' && ratingKey != 'new-show') return null;
-          return {
-            'ratingKey': ratingKey,
-            'type': 'show',
-            'title': 'Shared Show',
-            'Guid': [
-              {'id': 'tvdb://12345'},
-            ],
-          };
-        },
+        externalIds: const {'old-show': ExternalIds(tvdb: 12345), 'new-show': ExternalIds(tvdb: 12345)},
       );
 
       final result = await service.getOnDeckFromAllServers(limit: 10);
 
       expect(result.items.map((item) => item.id), ['new-episode']);
-      expect(result.succeededServerIds, {'plex-1'});
+      expect(result.succeededServerIds, {_cwServerId});
     });
 
     test('getOnDeckFromAllServers prefers the locally last-played duplicate sibling', () async {
@@ -886,46 +818,34 @@ void main() {
       // reliably. The locally recorded play must decide the surviving card —
       // and it must keep the winner in the group's original shelf slot,
       // ahead of the unrelated movie sorted between the two episodes (#1492).
-      registerContinueWatchingPlex(
+      registerContinueWatching(
         [
-          {
-            'ratingKey': 'hd-episode',
-            'type': 'episode',
-            'title': 'Episode 1',
-            'grandparentRatingKey': 'hd-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'plex://episode/shared-episode-hd',
-            'lastViewedAt': 200,
-            'librarySectionID': 1,
-          },
-          {'ratingKey': 'movie-between', 'type': 'movie', 'title': 'Unrelated Movie', 'lastViewedAt': 150},
-          {
-            'ratingKey': 'uhd-episode',
-            'type': 'episode',
-            'title': 'Episode 1',
-            'grandparentRatingKey': 'uhd-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'plex://episode/shared-episode-uhd',
-            'lastViewedAt': 100,
-            'librarySectionID': 2,
-          },
+          _cwRow(
+            'hd-episode',
+            kind: MediaKind.episode,
+            title: 'Episode 1',
+            showId: 'hd-show',
+            showTitle: 'Shared Show',
+            lastViewedAt: 200,
+            libraryId: '1',
+          ),
+          _cwRow('movie-between', title: 'Unrelated Movie', lastViewedAt: 150),
+          _cwRow(
+            'uhd-episode',
+            kind: MediaKind.episode,
+            title: 'Episode 1',
+            showId: 'uhd-show',
+            showTitle: 'Shared Show',
+            lastViewedAt: 100,
+            libraryId: '2',
+          ),
         ],
-        metadata: (ratingKey) {
-          if (ratingKey != 'hd-show' && ratingKey != 'uhd-show') return null;
-          return {
-            'ratingKey': ratingKey,
-            'type': 'show',
-            'title': 'Shared Show',
-            'Guid': [
-              {'id': 'tvdb://12345'},
-            ],
-          };
-        },
+        externalIds: const {'hd-show': ExternalIds(tvdb: 12345), 'uhd-show': ExternalIds(tvdb: 12345)},
       );
 
       // The user last played something in the 4K library's show tree.
       final settings = await SettingsService.getInstance();
-      await settings.write(SettingsService.localLastPlayedAt, {'plex-1:uhd-show': 999999});
+      await settings.write(SettingsService.localLastPlayedAt, {'$_cwServerId:uhd-show': 999999});
 
       final result = await service.getOnDeckFromAllServers(limit: 10);
 
@@ -936,40 +856,16 @@ void main() {
     });
 
     test('getOnDeckFromAllServers prefers a duplicate recorded by item key', () async {
-      registerContinueWatchingPlex(
+      registerContinueWatching(
         [
-          {
-            'ratingKey': 'movie-hd',
-            'type': 'movie',
-            'title': 'Shared Movie',
-            'guid': 'plex://movie/shared-movie',
-            'lastViewedAt': 200,
-            'librarySectionID': 1,
-          },
-          {
-            'ratingKey': 'movie-uhd',
-            'type': 'movie',
-            'title': 'Shared Movie',
-            'guid': 'plex://movie/shared-movie',
-            'lastViewedAt': 100,
-            'librarySectionID': 2,
-          },
+          _cwRow('movie-hd', title: 'Shared Movie', lastViewedAt: 200, libraryId: '1'),
+          _cwRow('movie-uhd', title: 'Shared Movie', lastViewedAt: 100, libraryId: '2'),
         ],
-        metadata: (ratingKey) {
-          if (ratingKey != 'movie-hd' && ratingKey != 'movie-uhd') return null;
-          return {
-            'ratingKey': ratingKey,
-            'type': 'movie',
-            'title': 'Shared Movie',
-            'Guid': [
-              {'id': 'tmdb://777'},
-            ],
-          };
-        },
+        externalIds: const {'movie-hd': ExternalIds(tmdb: 777), 'movie-uhd': ExternalIds(tmdb: 777)},
       );
 
       final settings = await SettingsService.getInstance();
-      await settings.write(SettingsService.localLastPlayedAt, {'plex-1:movie-uhd': 999999});
+      await settings.write(SettingsService.localLastPlayedAt, {'$_cwServerId:movie-uhd': 999999});
 
       final result = await service.getOnDeckFromAllServers(limit: 10);
 
@@ -977,37 +873,29 @@ void main() {
     });
 
     test('getOnDeckFromAllServers keeps duplicate titles without stable ids', () async {
-      registerContinueWatchingPlex(
-        [
-          {
-            'ratingKey': 'old-unmatched',
-            'type': 'episode',
-            'title': 'Episode 1',
-            'grandparentRatingKey': 'old-unmatched-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'com.plexapp.agents.none://old-unmatched',
-            'lastViewedAt': 100,
-          },
-          {
-            'ratingKey': 'new-unmatched',
-            'type': 'episode',
-            'title': 'Episode 2',
-            'grandparentRatingKey': 'new-unmatched-show',
-            'grandparentTitle': 'Shared Show',
-            'guid': 'com.plexapp.agents.none://new-unmatched',
-            'lastViewedAt': 200,
-          },
-        ],
-        metadata: (ratingKey) {
-          if (ratingKey != 'old-unmatched-show' && ratingKey != 'new-unmatched-show') return null;
-          return {'ratingKey': ratingKey, 'type': 'show', 'title': 'Shared Show'};
-        },
-      );
+      registerContinueWatching([
+        _cwRow(
+          'old-unmatched',
+          kind: MediaKind.episode,
+          title: 'Episode 1',
+          showId: 'old-unmatched-show',
+          showTitle: 'Shared Show',
+          lastViewedAt: 100,
+        ),
+        _cwRow(
+          'new-unmatched',
+          kind: MediaKind.episode,
+          title: 'Episode 2',
+          showId: 'new-unmatched-show',
+          showTitle: 'Shared Show',
+          lastViewedAt: 200,
+        ),
+      ]);
 
       final result = await service.getOnDeckFromAllServers(limit: 10);
 
       expect(result.items.map((item) => item.id), ['new-unmatched', 'old-unmatched']);
-      expect(result.succeededServerIds, {'plex-1'});
+      expect(result.succeededServerIds, {_cwServerId});
     });
 
     test('per-library hubs skip playback rows and fetch in bounded batches', () async {
@@ -1272,212 +1160,14 @@ void main() {
         'PremiereDate,OriginalTitle,SortName',
       });
     });
-
-    test('Plex home layout keeps promoted hubs instead of splitting by preview libraries', () async {
-      final captured = <Uri>[];
-
-      final client = testPlexClient(
-        serverId: ServerId('plex-1'),
-        serverName: 'Plex',
-        promotedHubKey: '/hubs/promoted',
-        httpClient: MockClient((req) async {
-          captured.add(req.url);
-          if (req.url.path == '/library/sections') {
-            return _json({
-              'MediaContainer': {
-                'Directory': [
-                  {'key': '2', 'type': 'show', 'title': 'TV Shows'},
-                ],
-              },
-            });
-          }
-          if (req.url.path == '/hubs/promoted') {
-            return _json({
-              'MediaContainer': {
-                'Hub': [
-                  {
-                    'key': '/hubs/home/recentlyAdded?type=2',
-                    'title': 'Recently Added TV',
-                    'type': 'mixed',
-                    'hubIdentifier': 'home.television.recent',
-                    'size': 7,
-                    'more': true,
-                    'Metadata': [
-                      for (var i = 1; i <= 7; i++)
-                        {
-                          'ratingKey': 'show-$i',
-                          'type': 'show',
-                          'title': 'Show $i',
-                          'librarySectionID': i,
-                          'librarySectionTitle': 'Library $i',
-                        },
-                    ],
-                  },
-                ],
-              },
-            });
-          }
-          return http.Response('unexpected request', 500);
-        }),
-      );
-      addTearDown(client.close);
-      manager.debugRegisterClientForTesting(client);
-
-      final result = await service.getHubsFromAllServers(useGlobalHubs: true, includePlaybackHubs: false);
-      final hubs = result.hubs;
-
-      expect(result.succeededServerIds, {'plex-1'});
-      expect(hubs, hasLength(1));
-      expect(hubs.single.title, 'Recently Added TV');
-      expect(hubs.single.identifier, 'home.television.recent');
-      expect(hubs.single.libraryId, isNull);
-      expect(hubs.single.items, hasLength(7));
-      // Library prefetch (music detection) + the promoted hubs — no
-      // per-library hub calls without a music section.
-      expect(captured.map((uri) => uri.path), ['/library/sections', '/hubs/promoted']);
-      expect(
-        captured.singleWhere((uri) => uri.path == '/hubs/promoted').queryParameters['count'],
-        defaultHubPreviewLimit.toString(),
-      );
-    });
-
-    test('Plex home layout appends music library hubs the promoted endpoint excludes', () async {
-      final captured = <Uri>[];
-
-      final client = testPlexClient(
-        serverId: ServerId('plex-1'),
-        serverName: 'Plex',
-        promotedHubKey: '/hubs/promoted',
-        httpClient: MockClient((req) async {
-          captured.add(req.url);
-          if (req.url.path == '/library/sections') {
-            return _json({
-              'MediaContainer': {
-                'Directory': [
-                  {'key': '1', 'type': 'movie', 'title': 'Movies'},
-                  {'key': '9', 'type': 'artist', 'title': 'Music'},
-                ],
-              },
-            });
-          }
-          if (req.url.path == '/hubs/promoted') {
-            return _json({
-              'MediaContainer': {
-                'Hub': [
-                  {
-                    'key': '/hubs/home/recentlyAdded?type=1',
-                    'title': 'Recently Added Movies',
-                    'type': 'movie',
-                    'hubIdentifier': 'home.movies.recent',
-                    'size': 1,
-                    'Metadata': [
-                      {'ratingKey': 'movie-1', 'type': 'movie', 'title': 'Movie', 'librarySectionID': 1},
-                    ],
-                  },
-                ],
-              },
-            });
-          }
-          if (req.url.path == '/hubs/sections/9') {
-            return _json({
-              'MediaContainer': {
-                'Hub': [
-                  {
-                    'key': '/library/sections/9/recentlyAdded',
-                    'title': 'Recently Added Music',
-                    'type': 'album',
-                    'hubIdentifier': 'music.recent',
-                    'size': 1,
-                    'Metadata': [
-                      {'ratingKey': 'album-1', 'type': 'album', 'title': 'Album', 'librarySectionID': 9},
-                    ],
-                  },
-                ],
-              },
-            });
-          }
-          return http.Response('unexpected request', 500);
-        }),
-      );
-      addTearDown(client.close);
-      manager.debugRegisterClientForTesting(client);
-
-      final result = await service.getHubsFromAllServers(useGlobalHubs: true, includePlaybackHubs: false);
-      final hubs = result.hubs;
-
-      expect(result.succeededServerIds, {'plex-1'});
-      expect(hubs.map((h) => h.identifier), ['home.movies.recent', 'music.recent']);
-      expect(hubs[1].items.single.kind, MediaKind.album);
-      // Only the music section gets a per-library hub call — the movie
-      // library's rows already came from the promoted endpoint.
-      expect(captured.where((uri) => uri.path.startsWith('/hubs/sections/')).map((uri) => uri.path), [
-        '/hubs/sections/9',
-      ]);
-    });
-
-    test('Plex server with a failed global leg is not marked succeeded by the optional music append', () async {
-      // /hubs/promoted failures are recorded in diagnostics and returned as []
-      // (never thrown), so only the success accounting separates "promoted
-      // hubs are gone" from "promoted hubs are empty". Counting the optional
-      // music leg as server success let DiscoverProvider replace every cached
-      // movie/TV home row with the lone music row.
-      final client = testPlexClient(
-        serverId: ServerId('plex-1'),
-        serverName: 'Plex',
-        promotedHubKey: '/hubs/promoted',
-        httpClient: MockClient((req) async {
-          if (req.url.path == '/library/sections') {
-            return _json({
-              'MediaContainer': {
-                'Directory': [
-                  {'key': '1', 'type': 'movie', 'title': 'Movies'},
-                  {'key': '9', 'type': 'artist', 'title': 'Music'},
-                ],
-              },
-            });
-          }
-          if (req.url.path == '/hubs/promoted') {
-            return http.Response('server error', 500);
-          }
-          if (req.url.path == '/hubs/sections/9') {
-            return _json({
-              'MediaContainer': {
-                'Hub': [
-                  {
-                    'key': '/library/sections/9/recentlyAdded',
-                    'title': 'Recently Added Music',
-                    'type': 'album',
-                    'hubIdentifier': 'music.recent',
-                    'size': 1,
-                    'Metadata': [
-                      {'ratingKey': 'album-1', 'type': 'album', 'title': 'Album', 'librarySectionID': 9},
-                    ],
-                  },
-                ],
-              },
-            });
-          }
-          return http.Response('unexpected request', 500);
-        }),
-      );
-      addTearDown(client.close);
-      manager.debugRegisterClientForTesting(client);
-
-      final result = await service.getHubsFromAllServers(useGlobalHubs: true, includePlaybackHubs: false);
-
-      expect(result.succeededServerIds, isEmpty, reason: 'the optional music leg must not vouch for the server');
-      expect(result.failedServerIds, {'plex-1'});
-      // The music rows that did arrive are still delivered.
-      expect(result.hubs.map((h) => h.identifier), ['music.recent']);
-    });
   });
 
   group('searchFacetsAcrossServers', () {
     test('asks each facet server once per ticked extra kind and never for titles', () async {
       final jellyfin = _FacetClient(ServerId('jf'));
-      final plex = _FacetClient(ServerId('plex'), supportsFacets: false);
+      final noFacets = _FacetClient(ServerId('no-facets'), supportsFacets: false);
       manager.debugRegisterClientForTesting(jellyfin);
-      manager.debugRegisterClientForTesting(plex);
+      manager.debugRegisterClientForTesting(noFacets);
 
       final matches = await service.searchFacetsAcrossServers('amanda', {
         SearchScopeKind.titles,
@@ -1486,7 +1176,7 @@ void main() {
       });
 
       expect(jellyfin.asked, unorderedEquals([SearchScopeKind.actors, SearchScopeKind.keywords]));
-      expect(plex.asked, isEmpty, reason: 'a server without search facets is never asked');
+      expect(noFacets.asked, isEmpty, reason: 'a server without search facets is never asked');
       expect(matches.map((match) => match.kind), unorderedEquals([SearchScopeKind.actors, SearchScopeKind.keywords]));
     });
 

@@ -10,18 +10,13 @@ import 'package:plezy/services/external_player_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
-import 'package:plezy/utils/active_client_scope.dart';
 import 'package:plezy/utils/watch_state_notifier.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/playback_report_fakes.dart';
 
 class _RecordingClient with PlaybackReportRecorder implements MediaServerClient, ScopedMediaServerClient {
-  _RecordingClient({this.backend = MediaBackend.plex, String? scopedServerId})
-    : scopedServerId =
-          scopedServerId ??
-          (backend == MediaBackend.plex
-              ? buildPlexProfileScopeId(serverId: ServerId('srv'), profileId: 'profile-a')
-              : 'srv/user-a');
+  _RecordingClient({this.marksWatchedOnPlaybackStopped = true, String? scopedServerId})
+    : scopedServerId = scopedServerId ?? 'srv/user-a';
 
   bool failStart = false;
   bool failStop = false;
@@ -33,7 +28,7 @@ class _RecordingClient with PlaybackReportRecorder implements MediaServerClient,
   ServerId get serverId => ServerId('srv');
 
   @override
-  final MediaBackend backend;
+  MediaBackend get backend => MediaBackend.jellyfin;
   @override
   final String scopedServerId;
 
@@ -42,9 +37,10 @@ class _RecordingClient with PlaybackReportRecorder implements MediaServerClient,
 
   // Mirror the real clients: Jellyfin marks played from the stopped report, so
   // the external-player completion path emits only the local watch event
-  // (#1287); Plex needs the explicit markWatched.
+  // (#1287). A client that cannot mark from its stop report needs the explicit
+  // markWatched.
   @override
-  bool get marksWatchedOnPlaybackStopped => backend == MediaBackend.jellyfin;
+  final bool marksWatchedOnPlaybackStopped;
 
   @override
   Future<void> onPlaybackReport(PlaybackReportCall call) async {
@@ -73,7 +69,7 @@ class _RecordingClient with PlaybackReportRecorder implements MediaServerClient,
 MediaItem _item({int? durationMs}) {
   return testMediaItem(
     id: 'item-1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.movie,
     serverId: 'srv',
     durationMs: durationMs,
@@ -122,7 +118,7 @@ void main() {
   });
 
   test('Android external progress emits the exact client cache scope', () async {
-    final scope = buildPlexProfileScopeId(serverId: ServerId('srv'), profileId: 'profile-a');
+    const scope = 'srv/user-b';
     final client = _RecordingClient(scopedServerId: scope);
     final events = <WatchStateEvent>[];
     final subscription = WatchStateNotifier().stream
@@ -159,7 +155,7 @@ void main() {
   });
 
   test('Android external progress reports full duration for explicit completion', () async {
-    final client = _RecordingClient();
+    final client = _RecordingClient(marksWatchedOnPlaybackStopped: false);
 
     await ExternalPlayerService.reportAndroidExternalProgressForTesting(
       positionMs: null,
@@ -175,7 +171,7 @@ void main() {
   });
 
   test('Android external completion on Jellyfin marks watched via the stop report, not markWatched (#1287)', () async {
-    final client = _RecordingClient(backend: MediaBackend.jellyfin);
+    final client = _RecordingClient();
 
     await ExternalPlayerService.reportAndroidExternalProgressForTesting(
       positionMs: null,

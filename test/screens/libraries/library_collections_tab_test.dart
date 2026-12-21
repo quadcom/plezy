@@ -10,12 +10,10 @@ import 'package:http/testing.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/library_change_event.dart';
 import 'package:plezy/media/media_library.dart';
 import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/models/plex/plex_config.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/screens/collection_detail_screen.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
@@ -23,7 +21,6 @@ import 'package:plezy/screens/libraries/tabs/library_collections_tab.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/utils/library_content_notifier.dart';
@@ -43,13 +40,6 @@ import '../../test_helpers/profile_stack.dart';
 
 final _serverId = ServerId('collection-server');
 final _jellyfinServerId = ServerId('jellyfin-collection-server');
-final _musicLibrary = MediaLibrary(
-  id: 'music',
-  backend: MediaBackend.plex,
-  title: 'Music',
-  kind: MediaKind.artist,
-  serverId: _serverId,
-);
 final _jellyfinMusicLibrary = MediaLibrary(
   id: 'music-library',
   backend: MediaBackend.jellyfin,
@@ -59,7 +49,7 @@ final _jellyfinMusicLibrary = MediaLibrary(
 );
 final _movieLibrary = MediaLibrary(
   id: 'movies',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Movies',
   kind: MediaKind.movie,
   serverId: _serverId,
@@ -77,20 +67,6 @@ void main() {
   });
 
   tearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
-
-  testWidgets('music library collections use square grid geometry and square cards', (tester) async {
-    final harness = _CollectionHarness.plex();
-    addTearDown(harness.dispose);
-    TvDetectionService.debugSetAppleTVOverride(true);
-    await SettingsService.instance.write(SettingsService.tvFullCardLayout, true);
-
-    await _pumpTab(tester, harness: harness, library: _musicLibrary);
-
-    final layout = tester.widget<MediaCardSliverLayout>(find.byType(MediaCardSliverLayout));
-    expect(layout.shape, CardShape.square);
-    expect(layout.fullBleedImage, isFalse);
-    expect(tester.widget<FocusableMediaCard>(find.byType(FocusableMediaCard)).cardShapeOverride, CardShape.square);
-  });
 
   testWidgets('Jellyfin video collections keep poster geometry when opened from a music library', (tester) async {
     final harness = _CollectionHarness.jellyfin();
@@ -110,7 +86,7 @@ void main() {
     var count = 2;
     var first = 1;
     Completer<void>? gate;
-    final harness = _CollectionHarness.plexMovies(
+    final harness = _CollectionHarness.movies(
       collectionCount: 2,
       currentCount: () => count,
       firstIndex: () => first,
@@ -158,7 +134,7 @@ void main() {
       var first = 1;
       var count = 3;
       Completer<void>? gate;
-      final harness = _CollectionHarness.plexMovies(
+      final harness = _CollectionHarness.movies(
         collectionCount: 3,
         currentCount: () => count,
         firstIndex: () => first,
@@ -231,7 +207,7 @@ void main() {
 
   group('D-pad grid navigation', () {
     testWidgets('UP moves one row up without resetting the scroll position', (tester) async {
-      final harness = _CollectionHarness.plexMovies(collectionCount: 60);
+      final harness = _CollectionHarness.movies(collectionCount: 60);
       addTearDown(harness.dispose);
 
       await _pumpTab(tester, harness: harness, library: _movieLibrary);
@@ -258,7 +234,7 @@ void main() {
     });
 
     testWidgets('UP from the first row hands focus to onBack', (tester) async {
-      final harness = _CollectionHarness.plexMovies(collectionCount: 60);
+      final harness = _CollectionHarness.movies(collectionCount: 60);
       addTearDown(harness.dispose);
       var backCalls = 0;
 
@@ -272,7 +248,7 @@ void main() {
     });
 
     testWidgets('LEFT and RIGHT move within a row; first column LEFT reaches the sidebar', (tester) async {
-      final harness = _CollectionHarness.plexMovies(collectionCount: 60);
+      final harness = _CollectionHarness.movies(collectionCount: 60);
       addTearDown(harness.dispose);
       var sidebarCalls = 0;
 
@@ -362,94 +338,51 @@ class _CollectionHarness {
     provider = testMultiServerProvider(manager);
   }
 
-  factory _CollectionHarness.plex() {
-    final database = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(database);
-    final client = testPlexClient(
-      config: PlexConfig(
-        baseUrl: 'https://plex.example.com',
-        token: 'token',
-        clientIdentifier: 'client-id',
-        product: 'Plezy',
-        version: 'test',
-      ),
-      serverId: _serverId,
-      httpClient: MockClient((request) async {
-        if (request.url.path != '/library/sections/music/collections') {
-          return http.Response('not found', 404);
-        }
-        return http.Response(
-          jsonEncode({
-            'MediaContainer': {
-              'size': 1,
-              'totalSize': 1,
-              'Metadata': [
-                {'ratingKey': 'collection-1', 'type': 'collection', 'title': 'Music Collection', 'childCount': 4},
-              ],
-            },
-          }),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      }),
-    );
-    return _CollectionHarness._(database: database, client: client);
-  }
-
-  /// Movie library with [collectionCount] collections, served as one page.
-  /// [currentCount] overrides the count per request, [firstIndex] the lowest
-  /// collection number in the payload (so a refetch can prepend rather than
-  /// append), and [responseGate] holds a response open, so live-refresh tests
-  /// can stage a changed payload and observe the in-flight state.
-  factory _CollectionHarness.plexMovies({
+  /// Movie library with [collectionCount] collections. [currentCount]
+  /// overrides the count per request, [firstIndex] the lowest collection
+  /// number in the payload (so a refetch can prepend rather than append), and
+  /// [responseGate] holds a response open, so live-refresh tests can stage a
+  /// changed payload and observe the in-flight state.
+  factory _CollectionHarness.movies({
     required int collectionCount,
     int Function()? currentCount,
     int Function()? firstIndex,
     Future<void> Function()? responseGate,
   }) {
     final database = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(database);
-    final client = testPlexClient(
-      config: PlexConfig(
-        baseUrl: 'https://plex.example.com',
-        token: 'token',
-        clientIdentifier: 'client-id',
-        product: 'Plezy',
-        version: 'test',
-      ),
-      serverId: _serverId,
+    JellyfinApiCache.initialize(database);
+    final client = JellyfinClient.forTesting(
+      connection: testJellyfinConnection(machineId: _serverId),
       httpClient: MockClient((request) async {
-        if (request.url.path == '/library/collections/collection-1/children') {
+        if (request.url.path != '/Items') return http.Response('not found', 404);
+        final query = request.url.queryParameters;
+        if (query['ParentId'] == 'collection-1') {
           return http.Response(
             jsonEncode({
-              'MediaContainer': {
-                'size': 2,
-                'totalSize': 2,
-                'Metadata': [
-                  for (var i = 1; i <= 2; i++) {'ratingKey': 'member-$i', 'type': 'movie', 'title': 'Member $i'},
-                ],
-              },
+              'TotalRecordCount': 2,
+              'Items': [
+                for (var i = 1; i <= 2; i++) {'Id': 'member-$i', 'Name': 'Member $i', 'Type': 'Movie'},
+              ],
             }),
             200,
             headers: {'content-type': 'application/json'},
           );
         }
-        if (request.url.path != '/library/sections/movies/collections') {
-          return http.Response('not found', 404);
-        }
+        if (query['IncludeItemTypes'] != 'BoxSet') return http.Response('not found', 404);
         await responseGate?.call();
         final count = currentCount?.call() ?? collectionCount;
         final first = firstIndex?.call() ?? 0;
+        final start = int.tryParse(query['StartIndex'] ?? '') ?? 0;
+        final limit = int.tryParse(query['Limit'] ?? '') ?? count;
+        final end = (start + limit).clamp(0, count);
         return http.Response(
           jsonEncode({
-            'MediaContainer': {
-              'size': count,
-              'totalSize': count,
-              'Metadata': [
-                for (var i = first; i < first + count; i++)
-                  {'ratingKey': 'collection-$i', 'type': 'collection', 'title': 'Collection $i', 'childCount': 2},
-              ],
-            },
+            'TotalRecordCount': count,
+            'StartIndex': start,
+            'Items': [
+              for (var i = first + start; i < first + end; i++)
+                {'Id': 'collection-$i', 'Name': 'Collection $i', 'Type': 'BoxSet', 'ChildCount': 2},
+            ],
           }),
           200,
           headers: {'content-type': 'application/json'},

@@ -184,8 +184,7 @@ class MultiServerManager {
   @visibleForTesting
   void debugEmitStatusForTesting() => _emitStatus();
 
-  String serverDisplayName(ServerId serverId) =>
-      _clients[serverId]?.serverName ?? serverId;
+  String serverDisplayName(ServerId serverId) => _clients[serverId]?.serverName ?? serverId;
 
   /// Backend-neutral "is this user an owner/admin on [serverId]?" probe used
   /// by UI gates that hide destructive admin entries (delete, edit metadata,

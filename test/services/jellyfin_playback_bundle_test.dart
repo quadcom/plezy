@@ -10,7 +10,6 @@ import 'package:plezy/database/app_database.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/jellyfin_client.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 
@@ -39,11 +38,8 @@ void main() {
 
   setUp(() {
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    // JellyfinClient routes its `cache` getter through JellyfinApiCache, so
-    // both backend caches need to be registered (PlexApiCache for any Plex
-    // code paths the test setup happens to touch; JellyfinApiCache for the
+    // JellyfinClient routes its `cache` getter through JellyfinApiCache (the
     // shared MediaServerCacheMixin used by JellyfinClient.fetchItem).
-    PlexApiCache.initialize(db);
     JellyfinApiCache.initialize(db);
   });
 
@@ -204,8 +200,7 @@ void main() {
       final lo = await client.fetchPlaybackBundle('item-2', sourceIndex: -3);
       expect(lo!.selectedSourceId, 'src-A');
 
-      // Out-of-range high → clamps to 0 (mirrors Plex's
-      // parseVideoPlaybackDataFromJson behaviour).
+      // Out-of-range high → clamps to 0.
       final hi = await client.fetchPlaybackBundle('item-2', sourceIndex: 7);
       expect(hi!.selectedSourceId, 'src-A');
 

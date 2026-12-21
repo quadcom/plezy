@@ -1097,17 +1097,6 @@ void main() {
       await profiles().markUsed('p1', DateTime.fromMillisecondsSinceEpoch(9100));
       await recoverCriticalRows();
 
-      await profiles().upsert(
-        Profile.plexHome(
-          id: 'legacy-home',
-          displayName: 'Legacy',
-          parentConnectionId: 'c1',
-          createdAt: DateTime.fromMillisecondsSinceEpoch(1),
-        ),
-      );
-      expect(await profiles().dropAllPlexHomeRows(), 1);
-      await recoverCriticalRows();
-
       await joins().upsert(
         const ProfileConnection(profileId: 'p1', connectionId: 'c1', userToken: 'token-1', userIdentifier: 'u1'),
       );

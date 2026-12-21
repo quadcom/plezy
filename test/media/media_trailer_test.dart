@@ -3,21 +3,24 @@ import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_trailer.dart';
 
-PlexMediaItem _trailer(String id, String title) =>
-    PlexMediaItem(id: id, kind: MediaKind.clip, subtype: 'trailer', title: title);
+JellyfinMediaItem _trailer(String id, String title) =>
+    JellyfinMediaItem(id: id, kind: MediaKind.clip, title: title, raw: const {'ExtraType': 'Trailer'});
 
 /// A Jellyfin trailer whose title and file name can differ.
 JellyfinMediaItem _jfTrailer(String id, String title, {String? path}) =>
     JellyfinMediaItem(id: id, kind: MediaKind.clip, title: title, raw: {'ExtraType': 'Trailer', 'Path': ?path});
 
 void main() {
-  const show = PlexMediaItem(id: 'show', kind: MediaKind.show, title: 'Monster');
+  const show = JellyfinMediaItem(id: 'show', kind: MediaKind.show, title: 'Monster');
 
   group('isExtraVideo (no display switch for these)', () {
     test('trailers and other extras count', () {
       expect(isExtraVideo(_trailer('a', 'Monster')), isTrue);
       expect(isExtraVideo(_jfTrailer('b', 'WAR')), isTrue);
-      expect(isExtraVideo(const PlexMediaItem(id: 'c', kind: MediaKind.clip, subtype: 'behindTheScenes')), isTrue);
+      expect(
+        isExtraVideo(const JellyfinMediaItem(id: 'c', kind: MediaKind.clip, raw: {'ExtraType': 'BehindTheScenes'})),
+        isTrue,
+      );
       expect(
         isExtraVideo(const JellyfinMediaItem(id: 'd', kind: MediaKind.clip, raw: {'ExtraType': 'Featurette'})),
         isTrue,
@@ -39,8 +42,7 @@ void main() {
         isFalse,
       );
       expect(isExtraVideo(const JellyfinMediaItem(id: 'g', kind: MediaKind.episode)), isFalse);
-      expect(isExtraVideo(const PlexMediaItem(id: 'h', kind: MediaKind.clip, subtype: 'clip')), isFalse);
-      expect(isExtraVideo(const PlexMediaItem(id: 'i', kind: MediaKind.clip, subtype: 'musicVideo')), isFalse);
+      expect(isExtraVideo(const JellyfinMediaItem(id: 'h', kind: MediaKind.clip)), isFalse);
       expect(
         isExtraVideo(const JellyfinMediaItem(id: 'j', kind: MediaKind.clip, raw: {'Type': 'MusicVideo'})),
         isFalse,
@@ -89,7 +91,7 @@ void main() {
       expect(trailerSeasonNumber(_trailer('a', 'Monsters')), isNull);
       expect(trailerSeasonNumber(_trailer('a', 'Mrs Davis 2')), isNull);
       expect(trailerSeasonNumber(_trailer('a', 'S.W.A.T.')), isNull);
-      expect(trailerSeasonNumber(const PlexMediaItem(id: 'a', kind: MediaKind.clip)), isNull);
+      expect(trailerSeasonNumber(const JellyfinMediaItem(id: 'a', kind: MediaKind.clip)), isNull);
     });
   });
 
@@ -135,7 +137,12 @@ void main() {
     });
 
     test('non-trailer extras are not trailers', () {
-      const featurette = PlexMediaItem(id: 'f', kind: MediaKind.clip, subtype: 'featurette', title: 'Monster S01');
+      const featurette = JellyfinMediaItem(
+        id: 'f',
+        kind: MediaKind.clip,
+        title: 'Monster S01',
+        raw: {'ExtraType': 'Featurette'},
+      );
       expect(
         pickSeasonTrailer(seasonNumber: 1, seasonExtras: const [featurette], showExtras: const [featurette]),
         isNull,
@@ -175,7 +182,12 @@ void main() {
 
   group('seasonPageExtras', () {
     test("season trailers, season extras, then the show's, each once", () {
-      const featurette = PlexMediaItem(id: 'f', kind: MediaKind.clip, subtype: 'featurette', title: 'Making of');
+      const featurette = JellyfinMediaItem(
+        id: 'f',
+        kind: MediaKind.clip,
+        title: 'Making of',
+        raw: {'ExtraType': 'Featurette'},
+      );
       final seasonTrailer = _trailer('st', 'Show S01');
       final showTrailer = _trailer('sh', 'Show -');
       final ids = seasonPageExtras(
@@ -189,7 +201,12 @@ void main() {
 
     // PLAN_SHA_91 (Adrian, 2026-12-19: all trailers in one Trailers folder; untagged = season 1's).
     test('season 2 lists its tagged show trailer, never the untagged one or another season\'s', () {
-      const featurette = PlexMediaItem(id: 'f', kind: MediaKind.clip, subtype: 'featurette', title: 'Making of');
+      const featurette = JellyfinMediaItem(
+        id: 'f',
+        kind: MediaKind.clip,
+        title: 'Making of',
+        raw: {'ExtraType': 'Featurette'},
+      );
       final ids = seasonPageExtras(
         seasonNumber: 2,
         seasonExtras: const [],
@@ -245,7 +262,7 @@ void main() {
     });
 
     test('a movie keeps the usual rule', () {
-      const movie = PlexMediaItem(id: 'm', kind: MediaKind.movie, title: 'Film');
+      const movie = JellyfinMediaItem(id: 'm', kind: MediaKind.movie, title: 'Film');
       final extras = [_trailer('a', 'Film S01'), _trailer('b', 'Film S02')];
       expect(pickShowTrailer(movie, extras)?.id, 'a');
     });

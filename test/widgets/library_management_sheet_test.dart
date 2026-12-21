@@ -9,27 +9,27 @@ import 'package:plezy/database/app_database.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_library.dart';
 import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
+import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/library_management_sheet.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
+import '../test_helpers/hidden_libraries_fixtures.dart';
 import '../test_helpers/multi_server_fixtures.dart';
 
 import '../test_helpers/prefs.dart';
 
 const _qualifiedLibrary = MediaLibrary(
   id: 'shared-section',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Movies',
   kind: MediaKind.movie,
   serverId: 'server-a',
@@ -48,6 +48,12 @@ Future<({int Function() selects, int Function() backs})> _pumpLibraryManagementL
   final hiddenLibrariesProvider = HiddenLibrariesProvider();
   await hiddenLibrariesProvider.ensureInitialized();
   addTearDown(hiddenLibrariesProvider.dispose);
+  final plainServers = bindPlainJellyfinServers(hiddenLibrariesProvider, serverIds: ['server-a', 'server-b']);
+  addTearDown(() {
+    for (final c in plainServers.clients) {
+      c.close();
+    }
+  });
 
   final fallbackManager = multiServerProvider == null ? MultiServerManager() : null;
   final effectiveMultiServerProvider = multiServerProvider ?? testMultiServerProvider(fallbackManager!);
@@ -102,7 +108,7 @@ Future<({int Function() selects, int Function() backs})> _pumpLibraryManagementL
   return (selects: () => underlyingSelects, backs: () => underlyingBacks);
 }
 
-Future<void> _openScanConfirmation(WidgetTester tester) async {
+Future<void> _openRefreshConfirmation(WidgetTester tester) async {
   // Switch from the desktop pointer default to keyboard mode, then activate the
   // focused launcher using the same key path as a keyboard/remote user.
   await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
@@ -119,11 +125,11 @@ Future<void> _openScanConfirmation(WidgetTester tester) async {
   await tester.sendKeyEvent(LogicalKeyboardKey.enter);
   await tester.pumpAndSettle();
 
-  expect(find.text(t.libraries.scanLibraryFiles), findsOneWidget);
+  expect(find.text(t.libraries.refreshMetadata), findsOneWidget);
 
   // The hosted menu focuses its first entry in keyboard mode. The two "Move
-  // to" entries come first; past them, selecting Scan must close the whole
-  // hosted sheet before presenting the confirmation.
+  // to" entries come first; past them, selecting Refresh metadata must close
+  // the whole hosted sheet before presenting the confirmation.
   await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
   await tester.pump();
   await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
@@ -133,7 +139,13 @@ Future<void> _openScanConfirmation(WidgetTester tester) async {
 
   expect(find.byType(AlertDialog), findsOneWidget);
   expect(find.text(t.libraries.manageLibraries), findsNothing);
-  expect(find.text(t.libraries.scanLibraryFiles), findsNothing);
+  // The confirmation is titled with the action, so its title is the only
+  // copy of the label left: the menu entry itself is gone.
+  expect(find.text(t.libraries.refreshMetadata), findsOneWidget);
+  expect(
+    find.descendant(of: find.byType(AlertDialog), matching: find.text(t.libraries.refreshMetadata)),
+    findsOneWidget,
+  );
   expect(OverlaySheetController.openSheetCount.value, 0);
 
   final dialogElement = tester.element(find.byType(AlertDialog));
@@ -178,7 +190,7 @@ void main() {
     TvDetectionService.setForceTVSync(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
     database = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(database);
+    JellyfinApiCache.initialize(database);
   });
 
   tearDown(() {
@@ -195,7 +207,7 @@ void main() {
   ]) {
     testWidgets('${interaction.name} is handled by confirmation after the hosted action sheet closes', (tester) async {
       final underlyingActions = await _pumpLibraryManagementLauncher(tester);
-      await _openScanConfirmation(tester);
+      await _openRefreshConfirmation(tester);
 
       // Ignore launcher/menu navigation. From this point onward, neither key
       // may reach the underlying page while the modal confirmation has focus.
@@ -227,7 +239,7 @@ void main() {
         for (var i = 0; i < 60; i++)
           MediaLibrary(
             id: 'section-$i',
-            backend: MediaBackend.plex,
+            backend: MediaBackend.jellyfin,
             title: 'Library $i',
             kind: MediaKind.movie,
             serverId: 'server-a',
@@ -302,39 +314,31 @@ void main() {
     expect(layoutOf(tester).offLibraryKeys, isEmpty);
   });
 
-  for (final action in ['scan', 'empty_trash']) {
-    testWidgets('$action refuses an absent library owner while another Plex server is online', (tester) async {
-      final harness = _LibraryActionHarness(includeOwner: false);
-      addTearDown(harness.dispose);
-      await _pumpLibraryManagementLauncher(tester, multiServerProvider: harness.provider);
+  // Refresh metadata is the one library action; it must reach only the
+  // library's owning server, never another online one.
+  testWidgets('refresh refuses an absent library owner while another server is online', (tester) async {
+    final harness = _LibraryActionHarness(includeOwner: false);
+    addTearDown(harness.dispose);
+    await _pumpLibraryManagementLauncher(tester, multiServerProvider: harness.provider);
 
-      final label = action == 'scan' ? t.libraries.scanLibraryFiles : t.libraries.emptyTrash;
-      await _confirmLibraryAction(tester, label);
+    await _confirmLibraryAction(tester, t.libraries.refreshMetadata);
 
-      expect(harness.replacementRequests, isEmpty);
-      expect(find.textContaining(t.errors.noClientAvailable), findsOneWidget);
-    });
+    expect(harness.replacementRequests, isEmpty);
+    expect(find.textContaining(t.errors.noClientAvailable), findsOneWidget);
+  });
 
-    testWidgets('$action reaches only the exact library owner with the original section id', (tester) async {
-      final harness = _LibraryActionHarness(includeOwner: true);
-      addTearDown(harness.dispose);
-      await _pumpLibraryManagementLauncher(tester, multiServerProvider: harness.provider);
+  testWidgets('refresh reaches only the exact library owner with the original library id', (tester) async {
+    final harness = _LibraryActionHarness(includeOwner: true);
+    addTearDown(harness.dispose);
+    await _pumpLibraryManagementLauncher(tester, multiServerProvider: harness.provider);
 
-      final label = action == 'scan' ? t.libraries.scanLibraryFiles : t.libraries.emptyTrash;
-      await _confirmLibraryAction(tester, label);
+    await _confirmLibraryAction(tester, t.libraries.refreshMetadata);
 
-      expect(harness.replacementRequests, isEmpty);
-      expect(harness.ownerRequests, hasLength(1));
-      final expectedPath = action == 'scan'
-          ? '/library/sections/shared-section/refresh'
-          : '/library/sections/shared-section/emptyTrash';
-      expect(harness.ownerRequests.single.url.path, expectedPath);
-      final successMessage = action == 'scan'
-          ? t.messages.libraryScanStarted(title: _qualifiedLibrary.title)
-          : t.libraries.trashEmptied(title: _qualifiedLibrary.title);
-      expect(find.text(successMessage), findsOneWidget);
-    });
-  }
+    expect(harness.replacementRequests, isEmpty);
+    expect(harness.ownerRequests, hasLength(1));
+    expect(harness.ownerRequests.single.url.path, '/Items/shared-section/Refresh');
+    expect(find.text(t.messages.metadataRefreshStarted(title: _qualifiedLibrary.title)), findsOneWidget);
+  });
 }
 
 class _LibraryActionHarness {
@@ -344,8 +348,8 @@ class _LibraryActionHarness {
   late final MultiServerProvider provider;
 
   _LibraryActionHarness({required bool includeOwner}) {
-    final replacement = testPlexClient(
-      serverId: ServerId('server-b'),
+    final replacement = testJellyfinClient(
+      connection: testJellyfinConnection(machineId: 'server-b'),
       handler: (request) async {
         replacementRequests.add(request);
         return http.Response('{}', 200, headers: const {'content-type': 'application/json'});
@@ -353,8 +357,8 @@ class _LibraryActionHarness {
     );
     manager = MultiServerManager()..debugRegisterClientForTesting(replacement);
     if (includeOwner) {
-      final owner = testPlexClient(
-        serverId: ServerId('server-a'),
+      final owner = testJellyfinClient(
+        connection: testJellyfinConnection(machineId: 'server-a'),
         handler: (request) async {
           ownerRequests.add(request);
           return http.Response('{}', 200, headers: const {'content-type': 'application/json'});

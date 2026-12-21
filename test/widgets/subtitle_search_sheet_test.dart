@@ -1,14 +1,10 @@
-import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/focusable_button.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/ids.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/video_controls/models/subtitle_search_source.dart';
@@ -82,24 +78,19 @@ void main() {
   });
 
   group('search error contract', () {
-    late AppDatabase database;
-
-    setUp(() {
-      LocaleSettings.setLocaleSync(AppLocale.en);
-      database = AppDatabase.forTesting(NativeDatabase.memory());
-      PlexApiCache.initialize(database);
-    });
-
-    tearDown(() => database.close());
+    setUp(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
     testWidgets('HTTP 500 from searchSubtitles shows the sheet error state, not "no subtitles found"', (tester) async {
-      final client = testPlexClient(serverId: ServerId('server'), handler: (_) async => http.Response('{}', 500));
+      final client = testJellyfinClient(
+        connection: testJellyfinConnection(machineId: 'server'),
+        handler: (_) async => http.Response('{}', 500),
+      );
       final provider = testMultiServer(clients: [client]).provider;
 
       await _pumpSearchSheet(tester, multiServer: provider);
 
-      // [PlexClient._wrapListApiCall] rethrows HTTP failures; the sheet's
-      // catch must render its error text instead of an empty-result state.
+      // [JellyfinClient.searchSubtitlesViaServer] throws on HTTP failures; the
+      // sheet's catch must render its error text instead of an empty-result state.
       expect(find.textContaining('HTTP 500'), findsOneWidget);
       expect(find.text(t.videoControls.noSubtitlesFound), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsNothing);

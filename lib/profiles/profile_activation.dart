@@ -30,7 +30,6 @@ class _ProfileActivationResult {
 ///
 /// The retry loop shakes on a wrong PIN — see [showPinEntryDialog].
 Future<_ProfileActivationResult> _activateProfileWithPin(BuildContext context, Profile profile) async {
-
   if (!profile.isPinProtected) {
     return _activateVerifiedProfile(context, profile);
   }

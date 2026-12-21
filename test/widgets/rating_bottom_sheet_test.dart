@@ -50,7 +50,7 @@ void main() {
     await _pumpRatingSheet(
       tester,
       viewport: const Size(1280, 800),
-      serverClient: _StubServerClient(ServerCapabilities.plex),
+      serverClient: _StubServerClient(ServerCapabilities.jellyfin),
       profileUuid: _profileUuid,
       item: testMediaItem(id: 'ep-1', kind: MediaKind.episode, serverId: 'server-1', serverName: 'Living Room'),
     );
@@ -183,7 +183,7 @@ class _StubServerClient implements MediaServerClient {
   String? get serverName => 'Living Room';
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

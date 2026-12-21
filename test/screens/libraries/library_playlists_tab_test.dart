@@ -13,12 +13,11 @@ import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_library.dart';
 import 'package:plezy/media/media_playlist.dart';
-import 'package:plezy/models/plex/plex_config.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/screens/libraries/tabs/library_playlists_tab.dart';
+import 'package:plezy/services/jellyfin_api_cache.dart';
+import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_client.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/layout_constants.dart';
 import 'package:plezy/utils/platform_detector.dart';
@@ -34,14 +33,14 @@ import '../../test_helpers/prefs.dart';
 final _serverId = ServerId('playlist-server');
 final _library = MediaLibrary(
   id: 'movies',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Movies',
   kind: MediaKind.movie,
   serverId: _serverId,
 );
 final _musicLibrary = MediaLibrary(
   id: 'music',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Music',
   kind: MediaKind.artist,
   serverId: _serverId,
@@ -238,43 +237,36 @@ class _PlaylistHarness {
 
   final String playlistType;
   final requestStarts = <int>[];
-  late final PlexClient client;
+  late final JellyfinClient client;
   late final AppDatabase database;
   late final MultiServerManager manager;
   late final MultiServerProvider provider;
 
   _PlaylistHarness({this.playlistType = 'video'}) {
     database = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(database);
-    client = testPlexClient(
-      config: PlexConfig(
-        baseUrl: 'https://plex.example.com',
-        token: 'token',
-        clientIdentifier: 'client-id',
-        product: 'Plezy',
-        version: 'test',
-      ),
-      serverId: _serverId,
+    JellyfinApiCache.initialize(database);
+    client = JellyfinClient.forTesting(
+      connection: testJellyfinConnection(machineId: _serverId),
       httpClient: MockClient((request) async {
-        if (request.url.path != '/playlists') return http.Response('not found', 404);
-        final start = int.tryParse(request.url.queryParameters['X-Plex-Container-Start'] ?? '') ?? 0;
-        final size = int.tryParse(request.url.queryParameters['X-Plex-Container-Size'] ?? '') ?? 200;
+        final query = request.url.queryParameters;
+        if (request.url.path != '/Items' || query['IncludeItemTypes'] != 'Playlist') {
+          return http.Response('not found', 404);
+        }
+        final start = int.tryParse(query['StartIndex'] ?? '') ?? 0;
+        final size = int.tryParse(query['Limit'] ?? '') ?? 200;
         requestStarts.add(start);
         final end = min(start + size, totalPlaylists);
-        final metadata = List.generate(end - start, (offset) {
+        final items = List.generate(end - start, (offset) {
           final index = start + offset;
           return {
-            'ratingKey': 'playlist-$index',
-            'type': 'playlist',
-            'playlistType': playlistType,
-            'title': 'Playlist $index',
-            'smart': false,
+            'Id': 'playlist-$index',
+            'Type': 'Playlist',
+            'MediaType': playlistType == 'audio' ? 'Audio' : 'Video',
+            'Name': 'Playlist $index',
           };
         });
         return http.Response(
-          jsonEncode({
-            'MediaContainer': {'size': metadata.length, 'totalSize': totalPlaylists, 'Metadata': metadata},
-          }),
+          jsonEncode({'TotalRecordCount': totalPlaylists, 'StartIndex': start, 'Items': items}),
           200,
           headers: {'content-type': 'application/json'},
         );

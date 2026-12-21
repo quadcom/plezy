@@ -3,19 +3,15 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/account_preferences.dart';
 import 'package:plezy/media/account_ref.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_browser_dialect.dart';
-import 'package:plezy/models/plex/plex_home_user.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/providers/account_preferences_controller.dart';
-import 'package:plezy/services/plex_auth_service.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
@@ -26,64 +22,6 @@ void main() {
   setUp(resetSharedPreferencesForTest);
 
   group('AccountPreferencesController.activePreferences', () {
-    test('Plex Home profile without a switched token makes no request and has no preferences', () async {
-      final fixture = await _Fixture.plexHome();
-      addTearDown(fixture.dispose);
-
-      await fixture.controller.ensureActiveLoaded();
-
-      expect(fixture.requests, isEmpty);
-      expect(fixture.controller.activePreferences, isNull);
-    });
-
-    test('Plex Home profile with an empty switched token makes no request', () async {
-      final fixture = await _Fixture.plexHome(switchedToken: '');
-      addTearDown(fixture.dispose);
-
-      await fixture.controller.ensureActiveLoaded();
-
-      expect(fixture.requests, isEmpty);
-      expect(fixture.controller.activePreferences, isNull);
-    });
-
-    test('Plex Home profile loads with its exact switched token, never the owner token', () async {
-      final fixture = await _Fixture.plexHome(switchedToken: 'switched-home-user-marker');
-      addTearDown(fixture.dispose);
-
-      await fixture.controller.ensureActiveLoaded();
-
-      expect(fixture.requests, hasLength(1));
-      final request = fixture.requests.single;
-      expect(request.url, Uri.parse('https://clients.plex.tv/api/v2/user/profile'));
-      expect(request.headers['X-Plex-Token'], 'switched-home-user-marker');
-      final prefs = fixture.controller.activePreferences;
-      expect(prefs?.autoSelectAudio, isFalse);
-      expect(prefs?.defaultAudioLanguage, 'jpn');
-    });
-
-    test('a switched token minted after attach is picked up without a second initialize', () async {
-      final fixture = await _Fixture.plexHome();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      expect(fixture.requests, isEmpty);
-
-      final loaded = fixture.nextLoad();
-      await fixture.stack.profileConnections.upsert(
-        ProfileConnection(
-          profileId: fixture.stack.active.activeId!,
-          connectionId: _Fixture.parentAccountId,
-          userToken: 'late-minted-token',
-          userIdentifier: _Fixture.homeUserUuid,
-          isDefault: true,
-        ),
-        makeDefault: true,
-      );
-      await loaded;
-
-      expect(fixture.requests.single.headers['X-Plex-Token'], 'late-minted-token');
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-    });
-
     test('local profile reads with the selected account, not another bound owner token', () async {
       final fixture = await _Fixture.local();
       addTearDown(fixture.dispose);
@@ -91,7 +29,7 @@ void main() {
       await fixture.controller.ensureActiveLoaded();
 
       expect(fixture.requests, hasLength(1));
-      expect(fixture.requests.single.headers['X-Plex-Token'], 'selected-owner-token');
+      expect(fixture.requests.single.headers['X-Emby-Token'], 'selected-owner-token');
       expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
     });
 
@@ -213,45 +151,6 @@ void main() {
     });
 
     for (final dialect in MediaBrowserDialect.values) {
-      test('Home jpn survives a borrowed $dialect default, inverse changes and profile switches', () async {
-        final fixture = await _Fixture.plexHome(switchedToken: 'home-token');
-        addTearDown(fixture.dispose);
-        await fixture.controller.ensureActiveLoaded();
-        final home = fixture.stack.active.active!;
-        final borrowed = testJellyfinConnection(dialect: dialect);
-        await fixture.bindBorrowed(borrowed);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.accounts.first.ref.connectionId, borrowed.id);
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-
-        fixture.registerBorrowedClient(borrowed, language: 'deu');
-        final borrowedRef = fixture.controller.accounts.first.ref;
-        await fixture.controller.repository.load(borrowedRef);
-        expect(fixture.controller.repository.cached(borrowedRef)?.defaultAudioLanguage, 'deu');
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-
-        await fixture.stack.profileConnections.setDefault(home.id, _Fixture.parentAccountId);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-        await fixture.stack.profileConnections.setDefault(home.id, borrowed.id);
-        await pumpEventQueue();
-        final other = Profile.local(id: 'other', displayName: 'Other', createdAt: DateTime(2026));
-        await fixture.stack.profiles.upsert(other);
-        await fixture.stack.active.activate(other);
-        expect(fixture.controller.activePreferences, isNull);
-        await fixture.stack.active.activate(home);
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.accounts.first.ref.connectionId, borrowed.id);
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-        await fixture.stack.profileConnections.remove(home.id, borrowed.id);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-        expect(fixture.requests.every((request) => request.headers['X-Plex-Token'] == 'home-token'), isTrue);
-      });
-
       test('local $dialect default selects its own preferences without reachable-account substitution', () async {
         final fixture = await _Fixture.local();
         addTearDown(fixture.dispose);
@@ -264,54 +163,12 @@ void main() {
         fixture.registerBorrowedClient(borrowed, language: 'deu');
         await fixture.controller.ensureActiveLoaded();
         expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
-        await fixture.stack.profileConnections.setDefault(fixture.stack.active.activeId!, 'plex-b');
+        await fixture.stack.profileConnections.setDefault(fixture.stack.active.activeId!, _Fixture.selectedOwner.id);
         await pumpEventQueue();
         await fixture.controller.ensureActiveLoaded();
         expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
       });
     }
-
-    test('a borrowed default before Home token mint never supplies playback preferences', () async {
-      final fixture = await _Fixture.plexHome();
-      addTearDown(fixture.dispose);
-      final borrowed = testJellyfinConnection();
-      fixture.registerBorrowedClient(borrowed, language: 'deu');
-      await fixture.bindBorrowed(borrowed);
-      await pumpEventQueue();
-      await fixture.controller.ensureActiveLoaded();
-      expect(fixture.controller.accounts.single.ref.connectionId, borrowed.id);
-      expect(fixture.controller.activePreferences, isNull);
-      expect(fixture.requests, isEmpty);
-      final loaded = fixture.nextLoad();
-      await fixture.stack.profileConnections.upsert(
-        ProfileConnection(
-          profileId: fixture.stack.active.activeId!,
-          connectionId: _Fixture.parentAccountId,
-          userIdentifier: _Fixture.homeUserUuid,
-          userToken: 'late-home-token',
-        ),
-      );
-      await loaded;
-      expect(fixture.controller.accounts.first.ref.connectionId, borrowed.id);
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
-    });
-
-    test('removing Home credentials publishes null rather than the previous cache or borrowed identity', () async {
-      final fixture = await _Fixture.plexHome(switchedToken: 'home-token');
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final borrowed = testJellyfinConnection();
-      await fixture.bindBorrowed(borrowed);
-      await pumpEventQueue();
-      final observed = <String?>[];
-      fixture.controller.addListener(() => observed.add(fixture.controller.activePreferences?.defaultAudioLanguage));
-      await fixture.stack.profileConnections.recordToken(fixture.stack.active.activeId!, _Fixture.parentAccountId, '');
-      await pumpEventQueue();
-      await fixture.controller.ensureActiveLoaded();
-      expect(fixture.controller.activePreferences, isNull);
-      expect(observed, isNotEmpty);
-      expect(observed, everyElement(isNull));
-    });
 
     test('an old load cannot repopulate preferences after A to B to A', () async {
       final fixture = await _Fixture.local();
@@ -338,7 +195,7 @@ void main() {
     });
 
     test('same-principal token refresh detaches an old load before publishing the replacement', () async {
-      final fixture = await _Fixture.plexHome(switchedToken: 'old-token');
+      final fixture = await _Fixture.local();
       addTearDown(fixture.dispose);
       await fixture.controller.ensureActiveLoaded();
       final oldGate = Completer<void>();
@@ -350,13 +207,11 @@ void main() {
       fixture.responseGate = null;
       fixture.audioLanguage = 'deu';
       final replacement = fixture.nextLoad();
-      await fixture.stack.profileConnections.recordToken(
-        fixture.stack.active.activeId!,
-        _Fixture.parentAccountId,
-        'new-token',
-      );
+      final refreshed = _Fixture.selectedOwner.copyWith(accessToken: 'new-token');
+      fixture.registerOwnerClient(refreshed);
+      await fixture.stack.connections.upsert(refreshed);
       await replacement;
-      expect(fixture.requests.last.headers['X-Plex-Token'], 'new-token');
+      expect(fixture.requests.last.headers['X-Emby-Token'], 'new-token');
       oldGate.complete();
       await oldLoad;
       expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
@@ -367,8 +222,21 @@ void main() {
 class _Fixture {
   _Fixture._(this.stack, this.controller, this.requests, this.serverManager);
 
-  static const parentAccountId = 'plex-parent';
-  static const homeUserUuid = 'home-user-a';
+  /// An owner account stored on the device but not linked to the profile.
+  static final otherOwner = testJellyfinConnection(
+    machineId: 'srv-a',
+    userId: 'user-a',
+    accessToken: 'wrong-owner-token',
+    serverName: 'Server A',
+  );
+
+  /// The profile's default account.
+  static final selectedOwner = testJellyfinConnection(
+    machineId: 'srv-b',
+    userId: 'user-b',
+    accessToken: 'selected-owner-token',
+    serverName: 'Server B',
+  );
 
   final ProfileStack stack;
   final AccountPreferencesController controller;
@@ -437,63 +305,50 @@ class _Fixture {
     return completer.future;
   }
 
-  static Future<_Fixture> plexHome({String? switchedToken}) async {
-    final stack = await ProfileStack.create(
-      homeUsers: [_homeUser(uuid: homeUserUuid, title: 'Home User')],
+  /// Serve an owner account whose `UserConfiguration` carries [audioLanguage].
+  /// Reads of the configuration are recorded in [requests] and held by
+  /// [responseGate]; writes update [audioLanguage].
+  void registerOwnerClient(JellyfinConnection connection) {
+    serverManager.debugRegisterJellyfinClientForTesting(
+      testJellyfinClient(
+        connection: connection,
+        handler: (request) async {
+          if (request.url.path.contains('/DisplayPreferences/')) {
+            return request.method == 'POST'
+                ? http.Response('', 204)
+                : jsonResponse({'CustomPrefs': <String, dynamic>{}});
+          }
+          if (request.method == 'POST') {
+            final language = (jsonDecode(request.body) as Map<String, dynamic>)['AudioLanguagePreference'];
+            if (language is String) audioLanguage = language;
+            return http.Response('', 204);
+          }
+          requests.add(request);
+          final response = jsonResponse({
+            'Configuration': {'AudioLanguagePreference': audioLanguage},
+          });
+          final gate = responseGate;
+          final started = requestStarted;
+          if (started != null && !started.isCompleted) started.complete();
+          await gate;
+          return response;
+        },
+      ),
     );
-    final account = PlexAccountConnection(
-      id: parentAccountId,
-      accountToken: 'parent-account-marker',
-      clientIdentifier: 'client-a',
-      accountLabel: 'Plex Parent',
-      createdAt: DateTime(2026, 1, 1),
-    );
-    await stack.connections.upsert(account);
-    await stack.plexHome.refresh(account);
-
-    final activeId = plexHomeProfileId(accountConnectionId: account.id, homeUserUuid: homeUserUuid);
-    if (switchedToken != null) {
-      await stack.profileConnections.upsert(
-        ProfileConnection(
-          profileId: activeId,
-          connectionId: account.id,
-          userToken: switchedToken,
-          userIdentifier: homeUserUuid,
-          isDefault: true,
-        ),
-        makeDefault: true,
-      );
-    }
-    await stack.storage.setActiveProfileId(activeId);
-    await stack.active.initialize();
-    return _attach(stack, audioLanguage: 'jpn');
   }
 
   static Future<_Fixture> local() async {
     final stack = await ProfileStack.create();
     final profile = Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
-    final accountA = PlexAccountConnection(
-      id: 'plex-a',
-      accountToken: 'wrong-owner-token',
-      clientIdentifier: 'client-a',
-      accountLabel: 'Plex A',
-      createdAt: DateTime(2026, 1, 1),
-    );
-    final accountB = PlexAccountConnection(
-      id: 'plex-b',
-      accountToken: 'selected-owner-token',
-      clientIdentifier: 'client-b',
-      accountLabel: 'Plex B',
-      createdAt: DateTime(2026, 1, 1),
-    );
     await stack.profiles.upsert(profile);
-    await stack.connections.upsert(accountA);
-    await stack.connections.upsert(accountB);
+    await stack.connections.upsert(otherOwner);
+    await stack.connections.upsert(selectedOwner);
     await stack.profileConnections.upsert(
       ProfileConnection(
         profileId: profile.id,
-        connectionId: accountB.id,
-        userIdentifier: 'home-user-b',
+        connectionId: selectedOwner.id,
+        userIdentifier: selectedOwner.userId,
+        userToken: selectedOwner.accessToken,
         isDefault: true,
       ),
       makeDefault: true,
@@ -506,25 +361,17 @@ class _Fixture {
   static _Fixture _attach(ProfileStack stack, {required String audioLanguage}) {
     final requests = <http.Request>[];
     final serverManager = MultiServerManager();
-    late final _Fixture fixture;
-    final controller =
-        AccountPreferencesController(
-          plexServiceFactory: () async => _recordingAuth(
-            requests,
-            audioLanguage: () => fixture.audioLanguage,
-            responseGate: () => fixture.responseGate,
-            onRequest: () {
-              final started = fixture.requestStarted;
-              if (started != null && !started.isCompleted) started.complete();
-            },
-          ),
-        )..attach(
-          connections: stack.connections,
-          profileConnections: stack.profileConnections,
-          activeProfile: stack.active,
-          serverManager: serverManager,
-        );
-    fixture = _Fixture._(stack, controller, requests, serverManager)..audioLanguage = audioLanguage;
+    final controller = AccountPreferencesController();
+    final fixture = _Fixture._(stack, controller, requests, serverManager)..audioLanguage = audioLanguage;
+    fixture
+      ..registerOwnerClient(otherOwner)
+      ..registerOwnerClient(selectedOwner);
+    controller.attach(
+      connections: stack.connections,
+      profileConnections: stack.profileConnections,
+      activeProfile: stack.active,
+      serverManager: serverManager,
+    );
     return fixture;
   }
 
@@ -533,56 +380,4 @@ class _Fixture {
     serverManager.dispose();
     await stack.dispose();
   }
-}
-
-PlexHomeUser _homeUser({required String uuid, required String title}) {
-  return PlexHomeUser(
-    id: 1,
-    uuid: uuid,
-    title: title,
-    thumb: '',
-    hasPassword: false,
-    restricted: false,
-    updatedAt: null,
-    admin: false,
-    guest: true,
-    protected: false,
-  );
-}
-
-PlexAuthService _recordingAuth(
-  List<http.Request> requests, {
-  required String Function() audioLanguage,
-  required Future<void>? Function() responseGate,
-  required void Function() onRequest,
-}) {
-  return PlexAuthService.forTesting(
-    http: MediaServerHttpClient(
-      client: MockClient((request) async {
-        requests.add(request);
-        final language = audioLanguage();
-        final gate = responseGate();
-        onRequest();
-        await gate;
-        return http.Response(
-          jsonEncode({
-            'profile': {
-              'autoSelectAudio': false,
-              'defaultAudioLanguage': language,
-              'defaultAudioLanguages': '$language,eng',
-              'defaultSubtitleLanguage': 'eng',
-              'defaultSubtitleLanguages': ['eng'],
-              'autoSelectSubtitle': 0,
-              'defaultSubtitleAccessibility': 0,
-              'defaultSubtitleForced': 1,
-              'watchedIndicator': 1,
-              'mediaReviewsVisibility': 0,
-            },
-          }),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      }),
-    ),
-  );
 }

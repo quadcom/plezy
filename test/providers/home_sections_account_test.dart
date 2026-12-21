@@ -360,7 +360,7 @@ void main() {
       });
     });
 
-    test("a PlezyFin library's page sort is saved with the account; a Plex one is not", () async {
+    test("a PlezyFin library's page sort is saved with the account; another server's is not", () async {
       final server = _FakePlezyFin();
       final provider = await connect(server);
 
@@ -371,9 +371,9 @@ void main() {
       });
       expect(provider.accountLibrarySort(_movies), (by: 'PremiereDate', descending: true));
 
-      const plex = MediaLibrary(id: '1', backend: MediaBackend.plex, title: 'Plex Films', serverId: 'plexbox');
-      expect(provider.accountLibrarySort(plex), isNull);
-      await provider.saveAccountLibrarySort(plex, (by: 'titleSort', descending: false));
+      const other = MediaLibrary(id: '1', backend: MediaBackend.jellyfin, title: 'Other Films', serverId: 'otherbox');
+      expect(provider.accountLibrarySort(other), isNull);
+      await provider.saveAccountLibrarySort(other, (by: 'titleSort', descending: false));
       expect((server.stored['sort'] as Map).keys, ['$_own/movies']);
     });
   });

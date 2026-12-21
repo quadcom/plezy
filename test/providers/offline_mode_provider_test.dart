@@ -7,7 +7,6 @@ import 'package:plezy/connection/connection.dart';
 import 'package:plezy/providers/offline_mode_provider.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_auth_service.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/multi_server_fixtures.dart';
@@ -126,14 +125,14 @@ void main() {
       final multi = testMultiServerProvider(manager);
       final p = OfflineModeProvider(manager, multiServerProvider: multi);
       await p.initialize();
-      manager.updateServerStatus(ServerId('plex-server'), false);
+      manager.updateServerStatus(ServerId('remote-server'), false);
       await Future<void>.delayed(Duration.zero);
       expect(p.isOffline, isFalse);
 
       var notifications = 0;
       p.addListener(() => notifications++);
 
-      multi.setExpectedVisibleServerIds({'plex-server'});
+      multi.setExpectedVisibleServerIds({'remote-server'});
       multi.setVisibleServerIds(<String>{});
       await Future<void>.delayed(Duration.zero);
 
@@ -172,25 +171,6 @@ void main() {
       manager.dispose();
     });
 
-    test('Plex auth errors without live clients stay out of generic offline', () async {
-      final manager = MultiServerManager();
-      final multi = testMultiServerProvider(manager);
-      final p = OfflineModeProvider(manager, multiServerProvider: multi);
-      await p.initialize();
-
-      multi.setExpectedVisibleServerIds({'plex-server'});
-      manager.markPlexConnectionAuthError(_plexConnection());
-      await Future<void>.delayed(Duration.zero);
-
-      expect(multi.authErrorServerIds, ['plex-server']);
-      expect(multi.authErrorServers.single.displayName, 'Plex');
-      expect(p.isOffline, isFalse);
-
-      p.dispose();
-      multi.dispose();
-      manager.dispose();
-    });
-
     group('connectivity transitions', () {
       test('regaining any network notifies even while servers stay unreachable', () async {
         final manager = MultiServerManager();
@@ -198,8 +178,8 @@ void main() {
         final p = OfflineModeProvider(manager, multiServerProvider: multi);
         // Settle visibility with nothing reachable, so offline is owned by
         // `noServerConnection` rather than the network flag or startup warmup.
-        multi.setExpectedVisibleServerIds({'plex-server'});
-        multi.setVisibleServerIds({'plex-server'});
+        multi.setExpectedVisibleServerIds({'remote-server'});
+        multi.setVisibleServerIds({'remote-server'});
         await Future<void>.delayed(Duration.zero);
         p.applyConnectivityResults(const [ConnectivityResult.none]);
         expect(p.hasNetworkConnection, isFalse);
@@ -267,35 +247,6 @@ void main() {
       });
     });
   });
-}
-
-PlexAccountConnection _plexConnection() {
-  return PlexAccountConnection(
-    id: 'plex-account',
-    accountToken: 'account-token',
-    clientIdentifier: 'client-id',
-    accountLabel: 'Plex Account',
-    servers: [
-      PlexServer(
-        name: 'Plex',
-        clientIdentifier: 'plex-server',
-        accessToken: 'server-token',
-        connections: [
-          PlexConnection(
-            protocol: 'https',
-            address: 'plex.example',
-            port: 32400,
-            uri: 'https://plex.example:32400',
-            local: true,
-            relay: false,
-            ipv6: false,
-          ),
-        ],
-        owned: true,
-      ),
-    ],
-    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-  );
 }
 
 JellyfinConnection _jellyfinConnection() => testJellyfinConnection(

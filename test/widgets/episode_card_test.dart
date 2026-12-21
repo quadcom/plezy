@@ -15,7 +15,6 @@ import 'package:plezy/providers/download_provider.dart';
 import 'package:plezy/services/download_manager_service.dart';
 import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/platform_detector.dart';
@@ -85,7 +84,7 @@ void main() {
   testWidgets('shows file size alongside media quality labels', (tester) async {
     final episode = testMediaItem(
       id: 'sized_episode',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
       title: 'A Large Episode',
       index: 4,
@@ -144,7 +143,7 @@ void main() {
   testWidgets('downloaded episode shows the resume progress bar', (tester) async {
     final episode = testMediaItem(
       id: 'resumable_episode',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
       title: 'Halfway There',
       index: 5,
@@ -160,7 +159,6 @@ void main() {
 
 Future<void> _pumpEpisodeCard(WidgetTester tester, MediaItem episode, {VoidCallback? onTap}) async {
   final db = AppDatabase.forTesting(NativeDatabase.memory());
-  PlexApiCache.initialize(db);
   JellyfinApiCache.initialize(db);
   final downloadManager = DownloadManagerService(
     database: db,

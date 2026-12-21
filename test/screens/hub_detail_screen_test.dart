@@ -143,36 +143,6 @@ void main() {
     expect(find.text('Item 449'), findsOneWidget);
   });
 
-  testWidgets('Plex hub replaces its preview with the full-hub response', (tester) async {
-    final items = List.generate(205, (index) => _item(index, backend: MediaBackend.plex));
-    final harness = await _createHarness(items, backend: MediaBackend.plex);
-
-    await tester.pumpWidget(
-      harness.wrap(
-        HubDetailScreen(
-          hub: MediaHub(
-            id: '/hubs/home/recentlyAdded',
-            title: 'Recently Added',
-            type: 'movie',
-            items: items.take(5).toList(),
-            size: items.length,
-            more: true,
-            serverId: 'server_1',
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(harness.client.requestedStarts, [0]);
-    expect(harness.client.fullHubRequests, 1);
-    expect(find.text(t.common.retry), findsNothing);
-
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -30000));
-    await tester.pumpAndSettle();
-    expect(find.text('Item 204'), findsOneWidget);
-  });
-
   testWidgets('hub detail grid packs the same columns as a library grid at equal width and density', (tester) async {
     // Regression for #2039: hub detail was the only surface on the
     // padding-aware target-count formula, rendering 5 tiny columns on a 360dp
@@ -181,8 +151,8 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
-    final items = List.generate(12, (index) => _item(index, backend: MediaBackend.plex));
-    final harness = await _createHarness(items, backend: MediaBackend.plex);
+    final items = List.generate(12, (index) => _item(index, backend: MediaBackend.jellyfin));
+    final harness = await _createHarness(items, backend: MediaBackend.jellyfin);
     await SettingsService.instance.write(SettingsService.libraryDensity, 2);
 
     await tester.pumpWidget(
@@ -220,7 +190,7 @@ void main() {
     final items = [_titled('z', 'Zulu'), _titled('m', 'Mike'), _titled('a', 'Alpha')];
 
     Future<void> pumpAndSortByTitle(WidgetTester tester, {required String focusTitle}) async {
-      final harness = await _createHarness(items, backend: MediaBackend.plex);
+      final harness = await _createHarness(items, backend: MediaBackend.jellyfin);
       await tester.pumpWidget(
         harness.wrap(
           HubDetailScreen(
@@ -266,11 +236,9 @@ void main() {
   });
 
   group('default sort fallback logging', () {
-    // Sort options are fetched per Plex library section. Aggregated rows
-    // (Continue Watching spans servers) and MediaBrowser hubs name no section,
-    // so falling back to the default sorts is the designed path and must not
-    // raise a warning; a Plex section hub that lost its serverId is a real
-    // tagging defect and must.
+    // Every hub uses the default sorts. Aggregated rows (Continue Watching
+    // spans servers) and MediaBrowser hubs name no library section, so the
+    // default is the designed path and must not raise a warning.
     late Logger originalLogger;
     late _RecordingLogOutput logOutput;
 
@@ -282,8 +250,8 @@ void main() {
     tearDown(() => logging.appLogger = originalLogger);
 
     Future<void> pumpHub(WidgetTester tester, {required String id, String? identifier, String? serverId}) async {
-      final items = List.generate(3, (index) => _item(index, backend: MediaBackend.plex));
-      final harness = await _createHarness(items, backend: MediaBackend.plex);
+      final items = List.generate(3, (index) => _item(index, backend: MediaBackend.jellyfin));
+      final harness = await _createHarness(items, backend: MediaBackend.jellyfin);
       await tester.pumpWidget(
         harness.wrap(
           HubDetailScreen(
@@ -314,12 +282,6 @@ void main() {
 
       expect(logOutput.levels.where((level) => level.value >= Level.warning.value), isEmpty);
     });
-
-    testWidgets('a Plex section hub that lost its serverId still warns', (tester) async {
-      await pumpHub(tester, id: '/hubs/sections/1/recentlyAdded');
-
-      expect(logOutput.levels, contains(Level.warning));
-    });
   });
 }
 
@@ -335,7 +297,7 @@ MediaItem _item(int index, {required MediaBackend backend, String? libraryId}) =
 
 MediaItem _titled(String id, String title) => testMediaItem(
   id: id,
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   kind: MediaKind.movie,
   title: title,
   serverId: 'server_1',
@@ -398,8 +360,7 @@ class _PagedHubClient implements MediaServerClient {
   String? get serverName => 'Server';
 
   @override
-  ServerCapabilities get capabilities =>
-      backend == MediaBackend.plex ? ServerCapabilities.plex : ServerCapabilities.jellyfin;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   Future<LibraryPage<MediaItem>> fetchMoreHubItemsPage(

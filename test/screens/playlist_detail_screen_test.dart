@@ -29,7 +29,6 @@ import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/playlist_items_loader.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/media_navigation_helper.dart';
@@ -37,8 +36,6 @@ import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/app_menu.dart';
 import 'package:plezy/widgets/media_card.dart';
-import 'package:plezy/widgets/focusable_media_card.dart';
-import 'package:plezy/widgets/media_card_sliver_layout.dart';
 import 'package:plezy/widgets/optimized_media_image.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/utils/media_image_helper.dart';
@@ -71,7 +68,7 @@ void main() {
       playlistItemsPageSize + 5,
       (index) => testMediaItem(
         id: 'item_$index',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.movie,
         title: 'Item $index',
         serverId: 'server_1',
@@ -105,7 +102,7 @@ void main() {
     final harness = await _createHarness([
       testMediaItem(
         id: 'track_1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.track,
         title: 'Track 1',
         serverId: 'server_1',
@@ -127,33 +124,6 @@ void main() {
           .imageType,
       ImageType.square,
     );
-  });
-
-  testWidgets('read-only audio playlists use square grid geometry and cards', (tester) async {
-    final harness = await _createHarness([
-      testMediaItem(
-        id: 'track_1',
-        backend: MediaBackend.plex,
-        kind: MediaKind.track,
-        title: 'Track 1',
-        serverId: 'server_1',
-        serverName: 'Server',
-      ),
-    ]);
-    TvDetectionService.debugSetAppleTVOverride(true);
-    await SettingsService.instance.write(SettingsService.tvFullCardLayout, true);
-
-    await tester.pumpWidget(
-      harness.wrap(
-        const SizedBox(width: 1280, height: 720, child: PlaylistDetailScreen(playlist: _smartAudioPlaylist)),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    final layout = tester.widget<MediaCardSliverLayout>(find.byType(MediaCardSliverLayout));
-    expect(layout.shape, CardShape.square);
-    expect(layout.fullBleedImage, isFalse);
-    expect(tester.widget<FocusableMediaCard>(find.byType(FocusableMediaCard)).cardShapeOverride, CardShape.square);
   });
 
   testWidgets('keeps partial playlist pages and retries from the failed offset', (tester) async {
@@ -731,7 +701,7 @@ List<String> _visiblePlaylistItemIds(WidgetTester tester) {
 
 const _playlist = MediaPlaylist(
   id: 'playlist_1',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Long Playlist',
   playlistType: 'video',
   serverId: 'server_1',
@@ -749,19 +719,9 @@ const _jellyfinPlaylist = MediaPlaylist(
 
 const _audioPlaylist = MediaPlaylist(
   id: 'audio_playlist_1',
-  backend: MediaBackend.plex,
+  backend: MediaBackend.jellyfin,
   title: 'Audio Playlist',
   playlistType: 'audio',
-  serverId: 'server_1',
-  serverName: 'Server',
-);
-
-const _smartAudioPlaylist = MediaPlaylist(
-  id: 'smart_audio_playlist_1',
-  backend: MediaBackend.plex,
-  title: 'Smart Audio Playlist',
-  playlistType: 'audio',
-  smart: true,
   serverId: 'server_1',
   serverName: 'Server',
 );
@@ -771,7 +731,7 @@ List<MediaItem> _mediaItems(int count) {
     count,
     (index) => testMediaItem(
       id: 'item_$index',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Item $index',
       serverId: 'server_1',
@@ -784,12 +744,11 @@ Future<_PlaylistHarness> _createHarness(
   List<MediaItem> items, {
   int? failOnceAt,
   bool deleteResult = false,
-  MediaBackend backend = MediaBackend.plex,
+  MediaBackend backend = MediaBackend.jellyfin,
 }) async {
   await SettingsService.getInstance();
 
   final db = AppDatabase.forTesting(NativeDatabase.memory());
-  PlexApiCache.initialize(db);
   JellyfinApiCache.initialize(db);
 
   final downloadManager = DownloadManagerService(
@@ -879,7 +838,7 @@ class _PagedPlaylistClient implements MediaServerClient {
     List<MediaItem> items, {
     int? failOnceAt,
     bool deleteResult = false,
-    MediaBackend backend = MediaBackend.plex,
+    MediaBackend backend = MediaBackend.jellyfin,
   }) => _PagedPlaylistClient._(items, failOnceAt, deleteResult, backend);
 
   _PagedPlaylistClient._(this.items, this.failOnceAt, this.deleteResult, this._backend);
@@ -896,8 +855,7 @@ class _PagedPlaylistClient implements MediaServerClient {
   MediaBackend get backend => _backend;
 
   @override
-  ServerCapabilities get capabilities =>
-      _backend == MediaBackend.jellyfin ? ServerCapabilities.jellyfin : ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   Future<LibraryPage<MediaItem>> fetchPlaylistPage(String id, {int? start, int? size, AbortController? abort}) async {

@@ -46,6 +46,7 @@ import 'package:plezy/widgets/loading_indicator_box.dart';
 import 'package:plezy/widgets/search_scope_panel.dart';
 import 'package:provider/provider.dart';
 
+import '../test_helpers/hidden_libraries_fixtures.dart';
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/media_items.dart';
@@ -53,7 +54,7 @@ import '../test_helpers/multi_server_fixtures.dart';
 
 /// The library behind 'Movie 2' (`server_1:2`). Only Not shown takes a
 /// library's items out of search; a folded one stays searchable.
-const _libraryTwo = MediaLibrary(id: '2', backend: MediaBackend.plex, title: 'Library 2', serverId: 'server_1');
+const _libraryTwo = MediaLibrary(id: '2', backend: MediaBackend.jellyfin, title: 'Library 2', serverId: 'server_1');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -80,7 +81,7 @@ void main() {
     final key = GlobalKey<State<SearchScreen>>();
     final item = testMediaItem(
       id: 'movie_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Movie 1',
       serverId: 'server_1',
@@ -256,6 +257,12 @@ void main() {
     final hiddenLibraries = HiddenLibrariesProvider();
     addTearDown(hiddenLibraries.dispose);
     await hiddenLibraries.ensureInitialized();
+    final servers = bindPlainJellyfinServers(hiddenLibraries, serverIds: ['server_1']);
+    addTearDown(() {
+      for (final c in servers.clients) {
+        c.close();
+      }
+    });
     await hiddenLibraries.setLibraryState(_libraryTwo, LibraryState.off);
 
     final (client, key) = await _pumpTvSearchScreen(
@@ -278,6 +285,12 @@ void main() {
   testWidgets('setting a library to Not shown while results are shown re-runs the query', (tester) async {
     final hiddenLibraries = HiddenLibrariesProvider();
     addTearDown(hiddenLibraries.dispose);
+    final servers = bindPlainJellyfinServers(hiddenLibraries, serverIds: ['server_1']);
+    addTearDown(() {
+      for (final c in servers.clients) {
+        c.close();
+      }
+    });
 
     final (client, key) = await _pumpTvSearchScreen(
       tester,
@@ -366,7 +379,7 @@ void main() {
   testWidgets('card refresh stays server-qualified without restarting search', (tester) async {
     final serverOneItem = testMediaItem(
       id: 'shared-id',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Shared',
       serverId: 'server_1',
@@ -374,7 +387,7 @@ void main() {
     );
     final serverTwoItem = testMediaItem(
       id: 'shared-id',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Shared Alternate',
       serverId: 'server_2',
@@ -454,7 +467,7 @@ void main() {
       items: [
         testMediaItem(
           id: 'movie_1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           title: 'Movie 1',
           serverId: 'server_1',
@@ -464,7 +477,7 @@ void main() {
         ),
         testMediaItem(
           id: 'movie_2',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           title: 'Movie 2',
           serverId: 'server_1',
@@ -489,8 +502,8 @@ void main() {
   });
 
   testWidgets('library name back-fills from loaded libraries when the row only carries an id', (tester) async {
-    // Plex search rows name their section only by librarySectionKey; the
-    // title must resolve against the loaded libraries without a request.
+    // A search row may name its library only by id; the title must resolve
+    // against the loaded libraries without a request.
     final (_, key) = await _pumpTvSearchScreen(
       tester,
       items: _twoLibraryMovies(),
@@ -511,7 +524,7 @@ void main() {
       items: [
         testMediaItem(
           id: 'movie_1',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.movie,
           title: 'Movie 1',
           serverId: 'server_1',
@@ -535,7 +548,7 @@ void main() {
   testWidgets('card refresh keeps the library stamp', (tester) async {
     final stamped = testMediaItem(
       id: 'movie_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Movie 1',
       serverId: 'server_1',
@@ -558,7 +571,7 @@ void main() {
     // response has none); the merge must keep the stamp search applied.
     client.itemResult = testMediaItem(
       id: 'movie_1',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.movie,
       title: 'Movie 1 (Refreshed)',
       serverId: 'server_1',
@@ -626,7 +639,7 @@ void main() {
       for (var i = 0; i < 100; i++)
         testMediaItem(
           id: 'episode_$i',
-          backend: MediaBackend.plex,
+          backend: MediaBackend.jellyfin,
           kind: MediaKind.episode,
           title: 'Paw Patrol',
           serverId: 'server_1',
@@ -634,7 +647,7 @@ void main() {
         ),
       testMediaItem(
         id: 'track_1',
-        backend: MediaBackend.plex,
+        backend: MediaBackend.jellyfin,
         kind: MediaKind.track,
         title: 'Underwater Instrumental Extended Version (paw remix)',
         serverId: 'server_1',
@@ -973,7 +986,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
         [
           testMediaItem(
             id: 'movie_1',
-            backend: MediaBackend.plex,
+            backend: MediaBackend.jellyfin,
             kind: MediaKind.movie,
             title: 'Movie 1',
             serverId: 'server_1',
@@ -1043,7 +1056,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
 List<MediaItem> _twoLibraryMovies() => [
   testMediaItem(
     id: 'movie_1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.movie,
     title: 'Movie 1',
     serverId: 'server_1',
@@ -1052,7 +1065,7 @@ List<MediaItem> _twoLibraryMovies() => [
   ),
   testMediaItem(
     id: 'movie_2',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.movie,
     title: 'Movie 2',
     serverId: 'server_1',
@@ -1066,7 +1079,7 @@ List<MediaItem> _twoLibraryMovies() => [
 List<MediaItem> _mixedKindItems() => [
   testMediaItem(
     id: 'movie_1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.movie,
     title: 'Paw Patrol: The Movie',
     serverId: 'server_1',
@@ -1074,7 +1087,7 @@ List<MediaItem> _mixedKindItems() => [
   ),
   testMediaItem(
     id: 'episode_1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.episode,
     title: 'Paw Patrol Rescue',
     serverId: 'server_1',
@@ -1082,7 +1095,7 @@ List<MediaItem> _mixedKindItems() => [
   ),
   testMediaItem(
     id: 'track_1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.track,
     title: 'Paw Patrol Theme',
     serverId: 'server_1',
@@ -1093,7 +1106,7 @@ List<MediaItem> _mixedKindItems() => [
 /// A library on `server_1`, keyed so `MediaItem.libraryGlobalKey` for items
 /// with the same `libraryId` resolves to it.
 MediaLibrary _library(String id, String title) =>
-    MediaLibrary(id: id, backend: MediaBackend.plex, title: title, kind: MediaKind.movie, serverId: 'server_1');
+    MediaLibrary(id: id, backend: MediaBackend.jellyfin, title: title, kind: MediaKind.movie, serverId: 'server_1');
 
 TextEditingController _searchController(WidgetTester tester) {
   return tester.widget<FocusableTextField>(find.byType(FocusableTextField)).controller;
@@ -1197,7 +1210,8 @@ class _FakeMediaServerClient implements MediaServerClient {
   Completer<void>? searchGate;
   AbortController? lastSearchAbort;
 
-  /// Set: a Jellyfin-like server that answers the extra search kinds.
+  /// Set: a server that answers the extra search kinds. Unset: a server with
+  /// no search-kind support, asked for titles alone.
   final Map<SearchScopeKind, List<SearchFacetMatch>>? facets;
   final List<SearchScopeKind> facetQueries = [];
 
@@ -1216,10 +1230,10 @@ class _FakeMediaServerClient implements MediaServerClient {
   String? get serverName => serverNameValue;
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => facets == null ? ServerCapabilities.plex : ServerCapabilities.jellyfin;
+  ServerCapabilities get capabilities => facets == null ? const ServerCapabilities() : ServerCapabilities.jellyfin;
 
   @override
   Future<List<SearchFacetMatch>> searchFacet(SearchScopeKind kind, String query, {AbortController? abort}) async {

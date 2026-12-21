@@ -77,21 +77,20 @@ void main() {
   });
 
   group('MediaBackend MediaBrowser predicate', () {
-    test('usesMediaBrowserApi covers Jellyfin and Emby but not Plex', () {
-      expect(MediaBackend.plex.usesMediaBrowserApi, isFalse);
+    test('usesMediaBrowserApi covers Jellyfin and Emby', () {
       expect(MediaBackend.jellyfin.usesMediaBrowserApi, isTrue);
       expect(MediaBackend.emby.usesMediaBrowserApi, isTrue);
-      expect(MediaBackend.plex.dialect, isNull);
     });
 
     test('emby round-trips through the persisted id helpers', () {
       expect(MediaBackend.emby.id, 'emby');
       expect(MediaBackend.fromId('emby'), MediaBackend.emby);
-      expect(MediaBackend.fromString('emby'), MediaBackend.emby);
+      expect(MediaBackend.tryParse('emby'), MediaBackend.emby);
     });
 
-    test('a missing backend id still falls back to Plex for pre-Jellyfin cache rows', () {
-      expect(MediaBackend.fromString(null), MediaBackend.plex);
+    test('a missing or legacy Plex backend id parses to null so pre-Jellyfin cache rows are dropped', () {
+      expect(MediaBackend.tryParse(null), isNull);
+      expect(MediaBackend.tryParse('plex'), isNull);
     });
   });
 }

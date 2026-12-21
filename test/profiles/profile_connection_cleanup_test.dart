@@ -3,13 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/connection/connection_registry.dart';
 import 'package:plezy/database/app_database.dart';
-import 'package:plezy/models/plex/plex_home_user.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/profiles/profile_connection_cleanup.dart';
 import 'package:plezy/profiles/profile_connection_registry.dart';
 import 'package:plezy/profiles/profile_registry.dart';
-import 'package:plezy/services/plex_auth_service.dart';
 import 'package:plezy/services/storage_service.dart';
 
 import '../test_helpers/prefs.dart';
@@ -26,51 +24,6 @@ JellyfinConnection _jellyfin({String machineId = 'jf-machine', String userId = '
     deviceId: 'device-1',
     createdAt: DateTime.fromMillisecondsSinceEpoch(1_000_000),
     lastAuthenticatedAt: DateTime.fromMillisecondsSinceEpoch(1_000_000),
-  );
-}
-
-PlexAccountConnection _plex({String id = 'plex-account', String serverMachineId = 'plex-machine'}) {
-  return PlexAccountConnection(
-    id: id,
-    accountToken: 'account-token',
-    clientIdentifier: 'client-1',
-    accountLabel: 'Plex',
-    servers: [
-      PlexServer(
-        name: 'Plex Server',
-        clientIdentifier: serverMachineId,
-        accessToken: 'server-token',
-        connections: [
-          PlexConnection(
-            protocol: 'https',
-            address: 'plex.example.test',
-            port: 443,
-            uri: 'https://plex.example.test',
-            local: false,
-            relay: false,
-            ipv6: false,
-          ),
-        ],
-        owned: true,
-      ),
-    ],
-    createdAt: DateTime.fromMillisecondsSinceEpoch(1_000_000),
-    lastAuthenticatedAt: DateTime.fromMillisecondsSinceEpoch(1_000_000),
-  );
-}
-
-PlexHomeUser _homeUser(String uuid) {
-  return PlexHomeUser(
-    id: 1,
-    uuid: uuid,
-    title: 'User $uuid',
-    thumb: '',
-    hasPassword: false,
-    restricted: false,
-    updatedAt: null,
-    admin: false,
-    guest: false,
-    protected: false,
   );
 }
 
@@ -202,28 +155,6 @@ void main() {
       expect(await connections.get(sharedServer.id), isNotNull);
       expect(storage.getHiddenLibraries(), {'jf-machine:movies'});
     });
-
-    test('Plex profile unlink clears only that profile because Plex Home access can be implicit', () async {
-      final conn = _plex();
-      await connections.upsert(conn);
-      await profileConnections.upsert(
-        ProfileConnection(profileId: 'p1', connectionId: conn.id, userToken: 'user-token', userIdentifier: 'home-user'),
-      );
-
-      await storage.setActiveProfileId('p1');
-      await storage.saveHiddenLibraries({'plex-machine:movies'});
-      await storage.setActiveProfileId('p2');
-      await storage.saveHiddenLibraries({'plex-machine:movies'});
-
-      await cleanup.removeProfileConnection(profileId: 'p1', connection: conn);
-
-      expect(await connections.get(conn.id), isNotNull);
-      expect(await profileConnections.listForConnection(conn.id), isEmpty);
-      await storage.setActiveProfileId('p1');
-      expect(storage.getHiddenLibraries(), isEmpty);
-      await storage.setActiveProfileId('p2');
-      expect(storage.getHiddenLibraries(), {'plex-machine:movies'});
-    });
   });
 
   group('resolvePostRemovalState', () {
@@ -233,10 +164,8 @@ void main() {
       profileRegistry = ProfileRegistry(db);
     });
 
-    Future<({PostRemovalRoute route, List<Profile> profiles})> resolve({
-      Map<String, List<PlexHomeUser>> plexHomeUsers = const {},
-    }) {
-      return cleanup.resolvePostRemovalState(profileRegistry: profileRegistry, plexHomeUsers: plexHomeUsers);
+    Future<({PostRemovalRoute route, List<Profile> profiles})> resolve() {
+      return cleanup.resolvePostRemovalState(profileRegistry: profileRegistry);
     }
 
     Profile local(String id) =>
@@ -258,25 +187,11 @@ void main() {
       expect(await connections.list(), isEmpty);
     });
 
-    test('account with cached home users → stay signed in with the virtual profiles', () async {
-      final acct = _plex();
-      await connections.upsert(acct);
-
-      final result = await resolve(
-        plexHomeUsers: {
-          acct.id: [_homeUser('aaaaaaaaaaaaaaaa')],
-        },
-      );
-
-      expect(result.route, PostRemovalRoute.staySignedIn);
-      expect(result.profiles.single.isPlexHome, isTrue);
-    });
-
-    test('account but no resolvable home users and no locals → signed out (boot-guard mirror)', () async {
-      final acct = _plex();
-      await connections.upsert(acct);
-      // Referenced so the prune keeps nothing to do; still unresolvable.
-      await profileConnections.upsert(_row('plex-home-${acct.id}-aaaaaaaaaaaaaaaa', acct));
+    test('referenced connection but no local profiles → signed out (boot-guard mirror)', () async {
+      final jf = _jellyfin();
+      await connections.upsert(jf);
+      // Referenced so the prune keeps nothing to do; no profile to show.
+      await profileConnections.upsert(_row('missing-profile', jf));
 
       final result = await resolve();
 

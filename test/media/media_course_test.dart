@@ -7,35 +7,6 @@ import 'package:plezy/media/media_trailer.dart';
 
 void main() {
   group('courseKey', () {
-    // Real guids from Plex section 26 (PMB's provider), read 2026-10-08.
-    test('reads the course from a Plex show, season and lesson guid', () {
-      const show = PlexMediaItem(
-        id: '111085',
-        kind: MediaKind.show,
-        guid: 'tv.plex.agents.custom.pmb.masterclass://show/pc-mc60',
-      );
-      const season = PlexMediaItem(
-        id: '111086',
-        kind: MediaKind.season,
-        guid: 'tv.plex.agents.custom.pmb.masterclass://season/pc-mc60-s1',
-      );
-      const lesson = PlexMediaItem(
-        id: '111087',
-        kind: MediaKind.episode,
-        guid: 'tv.plex.agents.custom.pmb.masterclass://episode/pc-mc60-e1',
-      );
-      expect(show.courseKey, 'pc-mc60');
-      expect(season.courseKey, 'pc-mc60');
-      expect(lesson.courseKey, 'pc-mc60');
-      expect(show.isCourse, isTrue);
-    });
-
-    test('ignores ordinary Plex shows', () {
-      const show = PlexMediaItem(id: '1', kind: MediaKind.show, guid: 'plex://show/5d9c086c46115600200aa2fe');
-      expect(show.courseKey, isNull);
-      expect(show.isCourse, isFalse);
-    });
-
     test('reads the course from a Jellyfin series ProviderIds', () {
       const series = JellyfinMediaItem(
         id: 'abc',
@@ -52,13 +23,15 @@ void main() {
         },
       );
       expect(series.courseKey, 'pc-mc60');
+      expect(series.isCourse, isTrue);
       expect(plain.courseKey, isNull);
+      expect(plain.isCourse, isFalse);
     });
   });
 
   group('courseInstructors', () {
     test('takes the people PMB names as Instructor', () {
-      const course = PlexMediaItem(
+      const course = JellyfinMediaItem(
         id: '1',
         kind: MediaKind.show,
         roles: [
@@ -129,23 +102,14 @@ void main() {
   });
 
   group('pickTrailer', () {
-    const course = PlexMediaItem(id: 's', kind: MediaKind.show);
+    const course = JellyfinMediaItem(id: 's', kind: MediaKind.show);
 
     test('picks the extra marked as a trailer', () {
       const extras = [
-        PlexMediaItem(id: 'a', kind: MediaKind.clip, subtype: 'behindTheScenes'),
-        PlexMediaItem(id: 'b', kind: MediaKind.clip, subtype: 'trailer'),
+        JellyfinMediaItem(id: 'a', kind: MediaKind.clip, raw: {'ExtraType': 'BehindTheScenes'}),
+        JellyfinMediaItem(id: 'b', kind: MediaKind.clip, raw: {'ExtraType': 'Trailer'}),
       ];
       expect(pickTrailer(course, extras)?.id, 'b');
-    });
-
-    test('prefers the primary extra Plex names', () {
-      const named = PlexMediaItem(id: 's', kind: MediaKind.show, trailerKey: '/library/metadata/c');
-      const extras = [
-        PlexMediaItem(id: 'b', kind: MediaKind.clip, subtype: 'trailer'),
-        PlexMediaItem(id: 'c', kind: MediaKind.clip, subtype: 'trailer'),
-      ];
-      expect(pickTrailer(named, extras)?.id, 'c');
     });
 
     test('reads the Jellyfin trailer type', () {
@@ -157,7 +121,12 @@ void main() {
 
     test('is null without a trailer', () {
       expect(pickTrailer(course, const []), isNull);
-      expect(pickTrailer(course, const [PlexMediaItem(id: 'a', kind: MediaKind.clip, subtype: 'interview')]), isNull);
+      expect(
+        pickTrailer(course, const [
+          JellyfinMediaItem(id: 'a', kind: MediaKind.clip, raw: {'ExtraType': 'Interview'}),
+        ]),
+        isNull,
+      );
     });
   });
 }

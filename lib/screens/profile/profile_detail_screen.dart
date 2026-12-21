@@ -383,54 +383,54 @@ class _ConnectionsListState extends State<_ConnectionsList> {
           );
         }
         return StreamBuilder<List<Connection>>(
-              stream: _connectionsStream,
-              builder: (context, snap) {
-                final all = snap.data ?? const <Connection>[];
-                final byId = {for (final c in all) c.id: c};
-                final visiblePcs = visibleProfileConnections(profile, pcs);
-                if (visiblePcs.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Text(
-                      t.profiles.noConnectionsHint,
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+          stream: _connectionsStream,
+          builder: (context, snap) {
+            final all = snap.data ?? const <Connection>[];
+            final byId = {for (final c in all) c.id: c};
+            final visiblePcs = visibleProfileConnections(profile, pcs);
+            if (visiblePcs.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  t.profiles.noConnectionsHint,
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                ),
+              );
+            }
+            // The screen already pads its content; SettingsGroup supplies
+            // the M3E connected-group card geometry.
+            return SettingsGroup(
+              margin: EdgeInsets.zero,
+              children: [
+                for (final pc in visiblePcs)
+                  if (byId[pc.connectionId] case final conn?)
+                    ListTile(
+                      leading: BackendBadge(backend: conn.backend, size: 24),
+                      title: Text(conn.displayLabel),
+                      subtitle: _ConnectionSubtitle.build(pc: pc),
+                      trailing: FocusablePopupMenuButton<String>(
+                        icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+                        tooltip: t.profiles.manage,
+                        onSelected: (value) {
+                          if (value == 'default') {
+                            unawaited(pcRegistry.setDefault(profile.id, pc.connectionId));
+                          } else if (value == 'edit') {
+                            unawaited(widget.onEdit(conn));
+                          } else if (value == 'remove') {
+                            unawaited(widget.onRemove(pc, conn));
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          if (!pc.isDefault) AppMenuItem(value: 'default', label: t.profiles.makeDefault),
+                          if (conn is JellyfinConnection) AppMenuItem(value: 'edit', label: t.common.edit),
+                          AppMenuItem(value: 'remove', label: t.profiles.removeConnection),
+                        ],
+                      ),
                     ),
-                  );
-                }
-                // The screen already pads its content; SettingsGroup supplies
-                // the M3E connected-group card geometry.
-                return SettingsGroup(
-                  margin: EdgeInsets.zero,
-                  children: [
-                    for (final pc in visiblePcs)
-                      if (byId[pc.connectionId] case final conn?)
-                        ListTile(
-                          leading: BackendBadge(backend: conn.backend, size: 24),
-                          title: Text(conn.displayLabel),
-                          subtitle: _ConnectionSubtitle.build(pc: pc),
-                          trailing: FocusablePopupMenuButton<String>(
-                            icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
-                            tooltip: t.profiles.manage,
-                            onSelected: (value) {
-                              if (value == 'default') {
-                                unawaited(pcRegistry.setDefault(profile.id, pc.connectionId));
-                              } else if (value == 'edit') {
-                                unawaited(widget.onEdit(conn));
-                              } else if (value == 'remove') {
-                                unawaited(widget.onRemove(pc, conn));
-                              }
-                            },
-                            itemBuilder: (_) => [
-                              if (!pc.isDefault) AppMenuItem(value: 'default', label: t.profiles.makeDefault),
-                              if (conn is JellyfinConnection) AppMenuItem(value: 'edit', label: t.common.edit),
-                              AppMenuItem(value: 'remove', label: t.profiles.removeConnection),
-                            ],
-                          ),
-                        ),
-                  ],
-                );
-              },
+              ],
             );
+          },
+        );
       },
     );
   }

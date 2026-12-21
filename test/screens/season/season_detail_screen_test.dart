@@ -23,7 +23,7 @@ import '../../test_helpers/prefs.dart';
 
 const _serverId = 'srv-season';
 
-const _show = PlexMediaItem(
+const _show = MediaItem.jellyfin(
   id: 'show',
   kind: MediaKind.show,
   title: 'The Expanse',
@@ -33,7 +33,7 @@ const _show = PlexMediaItem(
   serverId: _serverId,
 );
 
-PlexMediaItem _season(int n) => PlexMediaItem(
+MediaItem _season(int n) => MediaItem.jellyfin(
   id: 's$n',
   kind: MediaKind.season,
   title: 'Season $n',
@@ -44,7 +44,7 @@ PlexMediaItem _season(int n) => PlexMediaItem(
   serverId: _serverId,
 );
 
-PlexMediaItem _episode(int season, int n, {int? viewCount}) => PlexMediaItem(
+MediaItem _episode(int season, int n, {int? viewCount}) => MediaItem.jellyfin(
   id: 'e$season-$n',
   kind: MediaKind.episode,
   title: 'Episode title $season-$n',
@@ -59,7 +59,7 @@ PlexMediaItem _episode(int season, int n, {int? viewCount}) => PlexMediaItem(
 );
 
 /// A not-yet-aired placeholder, as PlezyFin lists it from Sonarr.
-PlexMediaItem _upcoming(int season, int n, {String? title, String? summary}) => PlexMediaItem(
+MediaItem _upcoming(int season, int n, {String? title, String? summary}) => MediaItem.jellyfin(
   id: 'u$season-$n',
   kind: MediaKind.episode,
   title: title,
@@ -77,7 +77,7 @@ PlexMediaItem _upcoming(int season, int n, {String? title, String? summary}) => 
 );
 
 /// A virtual episode that is not one of Sonarr's upcoming ones (a missing one).
-PlexMediaItem _missing(int season, int n) => PlexMediaItem(
+MediaItem _missing(int season, int n) => MediaItem.jellyfin(
   id: 'm$season-$n',
   kind: MediaKind.episode,
   title: 'Missing $season-$n',
@@ -275,7 +275,7 @@ void main() {
     });
 
     testWidgets('a season the server lists for upcoming episodes only says so', (tester) async {
-      const upcomingSeason = PlexMediaItem(
+      const upcomingSeason = MediaItem.jellyfin(
         id: 's3',
         kind: MediaKind.season,
         title: 'Season 3',
@@ -358,8 +358,13 @@ void main() {
   });
 
   group('season trailers (PLAN_PMB_56)', () {
-    PlexMediaItem trailer(String id, String title) =>
-        PlexMediaItem(id: id, kind: MediaKind.clip, subtype: 'trailer', title: title, serverId: _serverId);
+    MediaItem trailer(String id, String title) => MediaItem.jellyfin(
+      id: id,
+      kind: MediaKind.clip,
+      title: title,
+      serverId: _serverId,
+      raw: const {'ExtraType': 'Trailer'},
+    );
 
     testWidgets("a season with its own trailer offers it", (tester) async {
       await pump(
@@ -525,7 +530,7 @@ void main() {
           seasons: [
             _season(1),
             _season(2),
-            const PlexMediaItem(id: 's9', kind: MediaKind.season, index: 9),
+            const MediaItem.jellyfin(id: 's9', kind: MediaKind.season, index: 9),
           ],
           client: null,
           focusNodes: const [],

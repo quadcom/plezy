@@ -7,7 +7,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/download_models.dart';
@@ -31,7 +30,6 @@ import '../../test_helpers/stub_music_playback_service.dart';
 
 final _track = testMediaItem(
   id: 'track_1',
-  backend: MediaBackend.plex,
   kind: MediaKind.track,
   title: 'Dawn',
   parentId: 'album_1',
@@ -296,7 +294,6 @@ void main() {
     service.advanceTo(
       testMediaItem(
         id: 'track_2',
-        backend: MediaBackend.plex,
         kind: MediaKind.track,
         title: 'Noon',
         grandparentId: 'artist_2',
@@ -317,7 +314,6 @@ void main() {
   testWidgets('progress resets immediately when the current track changes', (tester) async {
     final nextTrack = testMediaItem(
       id: 'track_2',
-      backend: MediaBackend.plex,
       kind: MediaKind.track,
       title: 'Noon',
       durationMs: 180000,

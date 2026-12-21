@@ -14,10 +14,9 @@ import '../../test_helpers/multi_server_fixtures.dart';
 
 const _serverId = 'srv-course';
 
-PlexMediaItem _lesson(int n, String title, {int? viewCount, int? viewOffsetMs}) => PlexMediaItem(
+MediaItem _lesson(int n, String title, {int? viewCount, int? viewOffsetMs}) => MediaItem.jellyfin(
   id: 'l$n',
   kind: MediaKind.episode,
-  guid: 'tv.plex.agents.custom.pmb.masterclass://episode/pc-mc60-e$n',
   title: title,
   summary: 'Notes for $title.',
   index: n,
@@ -68,10 +67,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    const course = PlexMediaItem(
+    const course = MediaItem.jellyfin(
       id: '111085',
       kind: MediaKind.show,
-      guid: 'tv.plex.agents.custom.pmb.masterclass://show/pc-mc60',
       title: 'Aaron Franklin Teaches Texas Style BBQ',
       summary: 'Folder: Aaron Franklin Teaches Texas Style BBQ [pmb-mc60]\n\nMeet your new instructor.',
       year: 2019,
@@ -145,7 +143,13 @@ void main() {
     await pumpCourse(
       tester,
       extras: const [
-        PlexMediaItem(id: 't1', kind: MediaKind.clip, subtype: 'trailer', title: 'Trailer', serverId: _serverId),
+        MediaItem.jellyfin(
+          id: 't1',
+          kind: MediaKind.clip,
+          title: 'Trailer',
+          serverId: _serverId,
+          raw: {'ExtraType': 'Trailer'},
+        ),
       ],
     );
     expect(find.text('Watch trailer'), findsOneWidget);

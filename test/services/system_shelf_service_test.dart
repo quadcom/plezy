@@ -11,7 +11,6 @@ import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/system_shelf_service.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
@@ -30,10 +29,10 @@ class _ShelfClient implements MediaServerClient {
   String get serverName => 'Server';
 
   @override
-  MediaBackend get backend => MediaBackend.plex;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
   @override
   String thumbnailUrl(String? path, {int? width, int? height, bool cover = true}) {
@@ -51,11 +50,10 @@ void main() {
   const channel = MethodChannel('test/system_shelf');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
-  // The real Plex/Jellyfin client fixtures used by the updateSources tests
+  // The real Jellyfin client fixtures used by the updateSources tests
   // construct their API caches at creation time.
   setUpAll(() {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(db);
     JellyfinApiCache.initialize(db);
     addTearDown(db.close);
   });
@@ -158,7 +156,7 @@ void main() {
     service.beginProfileSession('owner-a');
     final item = testMediaItem(
       id: 'item-a',
-      backend: MediaBackend.plex,
+      backend: MediaBackend.jellyfin,
       title: 'Private title',
       summary: 'Private summary',
       thumbPath: '/poster',
@@ -202,7 +200,7 @@ void main() {
 
   MediaItem shelfEpisode({String? parentThumbPath, String? grandparentThumbPath}) => testMediaItem(
     id: 'ep-1',
-    backend: MediaBackend.plex,
+    backend: MediaBackend.jellyfin,
     kind: MediaKind.episode,
     title: 'Finale',
     grandparentTitle: 'Show',
@@ -279,12 +277,6 @@ void main() {
     final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => true);
     service.beginProfileSession('owner-a');
 
-    final plex = testPlexClient(
-      serverId: ServerId('plex-1'),
-      serverName: 'Plex Server',
-      baseUrl: 'https://plex.example.com',
-      token: 'plex-token',
-    );
     final jellyfin = testJellyfinClient(
       connection: testJellyfinConnection(
         machineId: 'jf-1',
@@ -297,23 +289,12 @@ void main() {
     final emby = testEmbyClient(
       connection: testEmbyConnection(machineId: 'emby-1', userId: 'emby-user', accessToken: 'emby-token'),
     );
-    final tokenlessPlex = testPlexClient(serverId: ServerId('plex-2'), token: null);
     final tokenlessJellyfin = testJellyfinClient(
       connection: testJellyfinConnection(machineId: 'jf-2', accessToken: ''),
     );
     final unknownBackend = _ShelfClient();
 
-    expect(
-      await service.syncServerSources('owner-a', [
-        plex,
-        jellyfin,
-        emby,
-        tokenlessPlex,
-        tokenlessJellyfin,
-        unknownBackend,
-      ]),
-      isTrue,
-    );
+    expect(await service.syncServerSources('owner-a', [jellyfin, emby, tokenlessJellyfin, unknownBackend]), isTrue);
 
     expect(calls.single.method, 'updateSources');
     final envelope = calls.single.arguments as Map;
@@ -323,15 +304,8 @@ void main() {
     expect(envelope['maxItems'], 20);
     expect(envelope['sectionTitle'], 'Continue Watching');
     final servers = (envelope['servers'] as List).cast<Map>();
-    expect(servers, hasLength(3));
+    expect(servers, hasLength(2));
     expect(servers[0], {
-      'serverId': 'plex-1',
-      'kind': 'plex',
-      'name': 'Plex Server',
-      'baseUrl': 'https://plex.example.com',
-      'token': 'plex-token',
-    });
-    expect(servers[1], {
       'serverId': 'jf-1',
       'kind': 'jellyfin',
       'name': 'Jellyfin Server',
@@ -339,9 +313,9 @@ void main() {
       'token': 'jf-token',
       'userId': 'user-7',
     });
-    expect(servers[2]['kind'], 'emby');
-    expect(servers[2]['userId'], 'emby-user');
-    expect(servers[2]['token'], 'emby-token');
+    expect(servers[1]['kind'], 'emby');
+    expect(servers[1]['userId'], 'emby-user');
+    expect(servers[1]['token'], 'emby-token');
   });
 
   test('syncServerSources is a no-op off tvOS', () async {
@@ -353,7 +327,7 @@ void main() {
     final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => false);
     service.beginProfileSession('owner-a');
 
-    expect(await service.syncServerSources('owner-a', [testPlexClient()]), isFalse);
+    expect(await service.syncServerSources('owner-a', [testJellyfinClient()]), isFalse);
     expect(nativeCalls, 0);
   });
 
@@ -366,7 +340,7 @@ void main() {
     final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => true);
     service.beginProfileSession('owner-a');
 
-    final pending = service.syncServerSources('owner-a', [testPlexClient()]);
+    final pending = service.syncServerSources('owner-a', [testJellyfinClient()]);
     final ended = service.endProfileSession('owner-a');
 
     expect(await pending, isFalse);

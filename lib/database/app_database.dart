@@ -366,7 +366,7 @@ class AppDatabase extends _$AppDatabase {
   static const FormatException _invalidRecoveryImage = FormatException('Invalid tvOS database recovery image');
 
   @override
-  int get schemaVersion => 25;
+  int get schemaVersion => 26;
 
   @override
   MigrationStrategy get migration {
@@ -764,6 +764,19 @@ class AppDatabase extends _$AppDatabase {
             'DownloadedMedia.serverRequestId column',
             () => m.addColumn(downloadedMedia, downloadedMedia.serverRequestId),
           );
+        }
+        if (from < 26) {
+          // Plex support was removed (PlezyFin only). Drop any Plex accounts,
+          // Plex Home profiles and Plex download owners a device still holds.
+          // Foreign keys are off during migrations, so the join rows go by hand.
+          appLogger.i('Removing Plex connections and profiles (v26 migration)');
+          await customStatement("DELETE FROM connections WHERE kind = 'plex'");
+          await customStatement(
+            'DELETE FROM profile_connections WHERE connection_id NOT IN (SELECT id FROM connections)',
+          );
+          await customStatement("DELETE FROM profiles WHERE kind = 'plex_home'");
+          await customStatement('DELETE FROM profile_connections WHERE profile_id NOT IN (SELECT id FROM profiles)');
+          await customStatement("DELETE FROM download_owners WHERE backend = 'plex'");
         }
       },
     );

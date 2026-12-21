@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/io_client.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/database/download_operations.dart';
@@ -13,11 +12,6 @@ import 'package:plezy/media/ids.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/services/base_shared_preferences_service.dart';
 import 'package:plezy/services/credential_vault.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/utils/active_client_scope.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../test_helpers/download_fixtures.dart';
@@ -74,24 +68,30 @@ class _AppDatabaseTestSuite {
         expect(await db.select(db.profileConnections).get(), isEmpty);
       });
 
-      test('ProfileConnections has no profile_id FK (virtual plex_home profiles)', () async {
-        // v20 dropped the profile_id FK so virtual Plex Home profiles can
-        // persist join rows without a parent `profiles` row. Profile deletion
-        // instead cleans up join rows explicitly (via the teardown flow's
+      test('ProfileConnections has no profile_id FK', () async {
+        // v20 dropped the profile_id FK so join rows can exist without a
+        // parent `profiles` row. Profile deletion instead cleans up join rows
+        // explicitly (via the teardown flow's
         // ProfileConnectionCleanup.removeAllProfileConnections) before deleting
         // the profile, so the cascade isn't needed.
         final now = DateTime.now().millisecondsSinceEpoch;
         await db
             .into(db.connections)
             .insert(
-              ConnectionsCompanion.insert(id: 'c1', kind: 'plex', displayName: 'C1', configJson: '{}', createdAt: now),
+              ConnectionsCompanion.insert(
+                id: 'c1',
+                kind: 'jellyfin',
+                displayName: 'C1',
+                configJson: '{}',
+                createdAt: now,
+              ),
             );
         // No `profiles` row inserted — this would have failed pre-v20.
         await db
             .into(db.profileConnections)
             .insert(
               ProfileConnectionsCompanion.insert(
-                profileId: 'plex-home-c1-uuid',
+                profileId: 'missing-profile',
                 connectionId: 'c1',
                 userIdentifier: 'uuid',
               ),
@@ -104,7 +104,13 @@ class _AppDatabaseTestSuite {
         await db
             .into(db.connections)
             .insert(
-              ConnectionsCompanion.insert(id: 'c2', kind: 'plex', displayName: 'C2', configJson: '{}', createdAt: now),
+              ConnectionsCompanion.insert(
+                id: 'c2',
+                kind: 'jellyfin',
+                displayName: 'C2',
+                configJson: '{}',
+                createdAt: now,
+              ),
             );
         await db
             .into(db.profiles)
@@ -330,211 +336,6 @@ class _AppDatabaseTestSuite {
           db = AppDatabase.forTesting(NativeDatabase.memory());
         }
       });
-      test(
-        'schema-v13 ownerless Plex download upgrades through sanitized transfer scope and stays adoptable on retry',
-        () async {
-          await db.close();
-          final tempDir = await Directory.systemTemp.createTemp('plezy_db_v13_plex_transfer_test_');
-          final file = File('${tempDir.path}/plezy_downloads.db');
-          AppDatabase? seeded;
-          AppDatabase? reopened;
-          AppDatabase? reopenedAgain;
-          DownloadManagerService? manager;
-          MediaServerHttpClient? testHttp;
-          const transferScope = 'plex-server/~plex-transfer';
-          const privateFields = {
-            'lastRatedAt',
-            'lastViewedAt',
-            'skipCount',
-            'userRating',
-            'viewCount',
-            'viewOffset',
-            'viewedLeafCount',
-          };
-          final leafPayload = jsonEncode({
-            'MediaContainer': {
-              'size': 1,
-              'viewOffset': 9000,
-              'Metadata': [
-                {
-                  'ratingKey': 'leaf',
-                  'parentRatingKey': 'season',
-                  'type': 'episode',
-                  'title': 'Offline leaf',
-                  'lastRatedAt': 1,
-                  'lastViewedAt': 2,
-                  'skipCount': 3,
-                  'userRating': 8.5,
-                  'viewCount': 4,
-                  'viewOffset': 5000,
-                  'viewedLeafCount': 6,
-                  'nested': {'viewOffset': 777, 'safe': 'kept'},
-                },
-              ],
-            },
-          });
-          final parentPayload = jsonEncode({
-            'MediaContainer': {
-              'Metadata': [
-                {'ratingKey': 'season', 'type': 'season', 'title': 'Offline parent', 'viewCount': 5},
-              ],
-            },
-          });
-
-          Future<void> expectTransferState(AppDatabase database) async {
-            final cacheRows = await database.select(database.apiCache).get();
-            expect(cacheRows.map((row) => row.cacheKey).toSet(), {
-              '$transferScope:/library/metadata/leaf',
-              '$transferScope:/library/metadata/season',
-              'plex-server:/library/sections/1/all',
-            });
-            for (final row in cacheRows.where((row) => row.cacheKey.startsWith(transferScope))) {
-              final payload = jsonDecode(row.data);
-              expect(_recursiveJsonKeys(payload).intersection(privateFields), isEmpty);
-              expect(row.pinned, isTrue);
-            }
-            final transferredLeaf = cacheRows.singleWhere(
-              (row) => row.cacheKey == '$transferScope:/library/metadata/leaf',
-            );
-            final leaf = jsonDecode(transferredLeaf.data) as Map<String, dynamic>;
-            final leafMetadata =
-                ((leaf['MediaContainer'] as Map<String, dynamic>)['Metadata'] as List).single as Map<String, dynamic>;
-            expect(leafMetadata['title'], 'Offline leaf');
-            expect((leafMetadata['nested'] as Map<String, dynamic>)['safe'], 'kept');
-
-            final transferredParent = cacheRows.singleWhere(
-              (row) => row.cacheKey == '$transferScope:/library/metadata/season',
-            );
-            final parent = jsonDecode(transferredParent.data) as Map<String, dynamic>;
-            final parentMetadata =
-                ((parent['MediaContainer'] as Map<String, dynamic>)['Metadata'] as List).single as Map<String, dynamic>;
-            expect(parentMetadata['title'], 'Offline parent');
-
-            final download = await database.select(database.downloadedMedia).getSingle();
-            expect(download.globalKey, 'plex-server:leaf');
-            expect(download.status, DownloadStatus.completed.index);
-            expect(download.videoFilePath, '/offline/leaf.mkv');
-            expect(download.clientScopeId, transferScope);
-          }
-
-          try {
-            seeded = AppDatabase.forTesting(NativeDatabase(file));
-            await _createSchemaV13Fixture(seeded);
-            await seeded.customStatement(
-              '''
-                INSERT INTO downloaded_media (
-                  server_id, rating_key, global_key, type, parent_rating_key, status, video_file_path
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
-              ''',
-              [
-                'plex-server',
-                'leaf',
-                'plex-server:leaf',
-                'episode',
-                'season',
-                DownloadStatus.completed.index,
-                '/offline/leaf.mkv',
-              ],
-            );
-            for (final entry in {
-              'plex-server:/library/metadata/leaf': leafPayload,
-              'plex-server:/library/metadata/season': parentPayload,
-              'plex-server:/library/metadata/orphan': jsonEncode({
-                'MediaContainer': {
-                  'Metadata': [
-                    {'ratingKey': 'orphan', 'title': 'Must be removed'},
-                  ],
-                },
-              }),
-              'plex-server:/library/sections/1/all': '{}',
-            }.entries) {
-              await seeded.customStatement('INSERT INTO api_cache (cache_key, data, pinned) VALUES (?, ?, 1)', [
-                entry.key,
-                entry.value,
-              ]);
-            }
-            await seeded.close();
-            seeded = null;
-
-            reopened = AppDatabase.forTesting(NativeDatabase(file));
-            await expectTransferState(reopened);
-            expect(await reopened.select(reopened.downloadOwners).get(), isEmpty);
-
-            // Exercise the v17 statements a second time against their own
-            // output, matching an interrupted upgrade whose version write did
-            // not survive.
-            await reopened.customStatement('PRAGMA user_version = 16');
-            await reopened.close();
-            reopened = null;
-
-            reopenedAgain = AppDatabase.forTesting(NativeDatabase(file));
-            await expectTransferState(reopenedAgain);
-            expect(await reopenedAgain.select(reopenedAgain.downloadOwners).get(), isEmpty);
-
-            for (final profileId in const ['profile-a', 'profile-b']) {
-              await reopenedAgain
-                  .into(reopenedAgain.profiles)
-                  .insert(
-                    ProfilesCompanion.insert(
-                      id: profileId,
-                      kind: 'local',
-                      displayName: profileId,
-                      configJson: '{}',
-                      createdAt: 1000,
-                    ),
-                  );
-            }
-            await reopenedAgain.adoptLegacyDownloadsForProfile('profile-a');
-            await reopenedAgain.adoptLegacyDownloadsForProfile('profile-a');
-            await reopenedAgain.adoptLegacyDownloadsForProfile('profile-b');
-
-            final owners = await reopenedAgain.select(reopenedAgain.downloadOwners).get();
-            expect(owners, hasLength(1));
-            expect(owners.single.profileId, 'profile-a');
-            expect(owners.single.globalKey, 'plex-server:leaf');
-            expect(owners.single.backend, 'plex');
-            expect(owners.single.clientScopeId, transferScope);
-            expect((await reopenedAgain.getDownloadedMedia('plex-server:leaf'))?.clientScopeId, transferScope);
-            PlexApiCache.initialize(reopenedAgain);
-            testHttp = MediaServerHttpClient(client: IOClient());
-            manager = DownloadManagerService(
-              database: reopenedAgain,
-              storageService: DownloadStorageService.instance,
-              clientResolver: (_, {clientScopeId}) => null,
-              http: testHttp,
-            );
-            await manager.adoptTransferredPlexMetadataForProfile('profile-a');
-            await manager.adoptTransferredPlexMetadataForProfile('profile-a');
-
-            const profileScope = 'plex-server/~plex-profile/profile-a';
-            final adoptedOwner = await reopenedAgain.getDownloadOwner(
-              profileId: 'profile-a',
-              globalKey: 'plex-server:leaf',
-            );
-            expect(adoptedOwner?.backend, 'plex');
-            expect(adoptedOwner?.clientScopeId, profileScope);
-            expect((await reopenedAgain.getDownloadedMedia('plex-server:leaf'))?.clientScopeId, profileScope);
-            final adoptedCacheRows = await reopenedAgain.select(reopenedAgain.apiCache).get();
-            expect(adoptedCacheRows.map((row) => row.cacheKey).toSet(), {
-              '$profileScope:/library/metadata/leaf',
-              '$profileScope:/library/metadata/season',
-              'plex-server:/library/sections/1/all',
-            });
-            expect(adoptedCacheRows.where((row) => row.cacheKey.startsWith(transferScope)), isEmpty);
-            for (final row in adoptedCacheRows.where((row) => row.cacheKey.startsWith(profileScope))) {
-              expect(_recursiveJsonKeys(jsonDecode(row.data)).intersection(privateFields), isEmpty);
-            }
-          } finally {
-            manager?.dispose();
-            testHttp?.close();
-            await reopenedAgain?.close();
-            await reopened?.close();
-            await seeded?.close();
-            await tempDir.delete(recursive: true);
-            db = AppDatabase.forTesting(NativeDatabase.memory());
-          }
-        },
-      );
       test('tvOS protects legacy connection and profile tokens before the first recovery snapshot', () async {
         await db.close();
         resetSharedPreferencesForTest();
@@ -544,18 +345,13 @@ class _AppDatabaseTestSuite {
         final prefs = await BaseSharedPreferencesService.sharedCache();
         AppDatabase? seeded;
         AppDatabase? opened;
-        const accountToken = 'legacy-account-token-canary';
         const serverToken = 'legacy-server-token-canary';
         const profileToken = 'legacy-profile-token-canary';
 
         Future<void> expectProtectedConfig(String configJson) async {
           final config = jsonDecode(configJson) as Map<String, dynamic>;
-          final protectedAccountToken = config['accountToken'] as String;
-          final protectedServerToken =
-              ((config['servers'] as List).single as Map<String, dynamic>)['accessToken'] as String;
-          expect(CredentialVault.isProtected(protectedAccountToken), isTrue);
+          final protectedServerToken = config['accessToken'] as String;
           expect(CredentialVault.isProtected(protectedServerToken), isTrue);
-          expect(await CredentialVault.reveal(protectedAccountToken), accountToken);
           expect(await CredentialVault.reveal(protectedServerToken), serverToken);
         }
 
@@ -566,14 +362,17 @@ class _AppDatabaseTestSuite {
               .into(seeded.connections)
               .insert(
                 ConnectionsCompanion.insert(
-                  id: 'plex-account',
-                  kind: 'plex',
-                  displayName: 'Legacy Plex',
+                  id: 'jellyfin-connection',
+                  kind: 'jellyfin',
+                  displayName: 'Legacy PlezyFin',
                   configJson: jsonEncode({
-                    'accountToken': accountToken,
-                    'servers': [
-                      {'machineIdentifier': 'plex-server', 'accessToken': serverToken},
-                    ],
+                    'baseUrl': 'https://jellyfin.example',
+                    'serverName': 'PlezyFin',
+                    'serverMachineId': 'jellyfin-server',
+                    'userId': 'jellyfin-user',
+                    'userName': 'User',
+                    'accessToken': serverToken,
+                    'deviceId': 'device',
                   }),
                   createdAt: 1000,
                 ),
@@ -594,9 +393,9 @@ class _AppDatabaseTestSuite {
               .insert(
                 ProfileConnectionsCompanion.insert(
                   profileId: 'profile-a',
-                  connectionId: 'plex-account',
+                  connectionId: 'jellyfin-connection',
                   userToken: const Value(profileToken),
-                  userIdentifier: 'plex-user',
+                  userIdentifier: 'jellyfin-user',
                 ),
               );
           await seeded.close();
@@ -614,7 +413,6 @@ class _AppDatabaseTestSuite {
 
           final identityRaw = prefs.getString(TvosDatabaseRecoveryStore.identityKey);
           expect(identityRaw, isNotNull);
-          expect(identityRaw, isNot(contains(accountToken)));
           expect(identityRaw, isNot(contains(serverToken)));
           expect(identityRaw, isNot(contains(profileToken)));
           final envelope = jsonDecode(identityRaw!) as Map<String, dynamic>;
@@ -796,18 +594,6 @@ class _AppDatabaseTestSuite {
               .into(seeded.downloadedMedia)
               .insert(
                 DownloadedMediaCompanion.insert(
-                  serverId: 'plex-server',
-                  clientScopeId: const Value('plex-server/~plex-profile/profile-a'),
-                  ratingKey: 'plex-item',
-                  globalKey: 'plex-server:plex-item',
-                  type: 'movie',
-                  status: DownloadStatus.completed.index,
-                ),
-              );
-          await seeded
-              .into(seeded.downloadedMedia)
-              .insert(
-                DownloadedMediaCompanion.insert(
                   serverId: 'jf-machine',
                   clientScopeId: const Value('jf-machine/user-a'),
                   ratingKey: 'jf-item',
@@ -829,7 +615,6 @@ class _AppDatabaseTestSuite {
                 ),
               );
           for (final profileId in const ['profile-a', 'profile-b', 'profile-c']) {
-            await seeded.addDownloadOwner(profileId: profileId, globalKey: 'plex-server:plex-item');
             await seeded.addDownloadOwner(profileId: profileId, globalKey: 'jf-machine:jf-item');
           }
           await seeded.addDownloadOwner(profileId: 'profile-literal', globalKey: 'jf%_machine:literal-item');
@@ -856,10 +641,6 @@ class _AppDatabaseTestSuite {
           DownloadOwnerItem owner(String profileId, String globalKey) =>
               owners.singleWhere((row) => row.profileId == profileId && row.globalKey == globalKey);
 
-          expect(owner('profile-a', 'plex-server:plex-item').backend, 'plex');
-          expect(owner('profile-a', 'plex-server:plex-item').clientScopeId, 'plex-server/~plex-profile/profile-a');
-          expect(owner('profile-b', 'plex-server:plex-item').backend, 'plex');
-          expect(owner('profile-b', 'plex-server:plex-item').clientScopeId, 'plex-server/~plex-profile/profile-b');
           expect(owner('profile-a', 'jf-machine:jf-item').backend, 'jellyfin');
           expect(owner('profile-a', 'jf-machine:jf-item').clientScopeId, 'jf-machine/user-z');
           expect(owner('profile-b', 'jf-machine:jf-item').backend, 'jellyfin');
@@ -941,7 +722,7 @@ class _AppDatabaseTestSuite {
               .insert(
                 ConnectionsCompanion.insert(
                   id: 'c1',
-                  kind: 'plex',
+                  kind: 'jellyfin',
                   displayName: 'C1',
                   configJson: '{}',
                   createdAt: 1000,
@@ -1078,6 +859,53 @@ class _AppDatabaseTestSuite {
           final stamped = await reopened.getDownloadedMedia('srv:movie-2');
           expect(stamped?.libraryId, 'lib-7');
           expect(stamped?.libraryTitle, 'Movies');
+        } finally {
+          await reopened?.close();
+          await seeded?.close();
+          await tempDir.delete(recursive: true);
+          db = AppDatabase.forTesting(NativeDatabase.memory());
+        }
+      });
+      test('v26 migration drops Plex connections, Plex Home profiles and Plex download owners', () async {
+        await db.close();
+        final tempDir = await Directory.systemTemp.createTemp('plezy_db_v26_migration_test_');
+        final file = File('${tempDir.path}/plezy_downloads.db');
+        AppDatabase? seeded;
+        AppDatabase? reopened;
+
+        try {
+          // A v25 database still holding a Plex account, a Plex Home profile
+          // and its token cache row, beside a PlezyFin connection and profile.
+          seeded = AppDatabase.forTesting(NativeDatabase(file));
+          await seeded.select(seeded.connections).get();
+          await seeded.customStatement('PRAGMA foreign_keys = OFF');
+          for (final statement in [
+            "INSERT INTO connections (id, kind, display_name, config_json, created_at) "
+                "VALUES ('plex.acct', 'plex', 'Plex', '{}', 1), ('jf/u1', 'jellyfin', 'PlezyFin', '{}', 1)",
+            "INSERT INTO profiles (id, kind, display_name, config_json, created_at) "
+                "VALUES ('local-1', 'local', 'Adrian', '{}', 1), ('plex-home-plex.acct-abc', 'plex_home', 'Kid', '{}', 1)",
+            "INSERT INTO profile_connections (profile_id, connection_id, user_identifier) "
+                "VALUES ('local-1', 'jf/u1', 'u1'), ('local-1', 'plex.acct', 'abc'), "
+                "('plex-home-plex.acct-abc', 'jf/u1', 'u1')",
+            "INSERT INTO download_owners (profile_id, global_key, backend, created_at) "
+                "VALUES ('local-1', 'jf:movie-1', 'jellyfin', 1), ('local-1', 'plex:movie-2', 'plex', 1)",
+          ]) {
+            await seeded.customStatement(statement);
+          }
+          await seeded.customStatement('PRAGMA user_version = 25');
+          await seeded.close();
+          seeded = null;
+
+          reopened = AppDatabase.forTesting(NativeDatabase(file));
+          Future<List<String>> column(String sql, String name) async =>
+              (await reopened!.customSelect(sql).get()).map((row) => row.read<String>(name)).toList();
+
+          expect(await column('SELECT id FROM connections', 'id'), ['jf/u1']);
+          expect(await column('SELECT id FROM profiles', 'id'), ['local-1']);
+          expect(await column("SELECT profile_id || '>' || connection_id AS link FROM profile_connections", 'link'), [
+            'local-1>jf/u1',
+          ]);
+          expect(await column('SELECT global_key FROM download_owners', 'global_key'), ['jf:movie-1']);
         } finally {
           await reopened?.close();
           await seeded?.close();
@@ -1404,19 +1232,19 @@ class _AppDatabaseTestSuite {
           await db.addDownloadOwner(
             profileId: 'profile-a',
             globalKey: globalKey,
-            backendId: 'plex',
-            clientScopeId: 'srv1/plex-profile/profile-a',
+            backendId: 'jellyfin',
+            clientScopeId: 'srv1/user-a',
           );
           await db.addDownloadOwner(
             profileId: 'profile-b',
             globalKey: globalKey,
-            backendId: 'plex',
-            clientScopeId: 'srv1/plex-profile/profile-b',
+            backendId: 'jellyfin',
+            clientScopeId: 'srv1/user-b',
           );
         }
 
         await insertMovie(
-          clientScopeId: 'srv1/plex-profile/profile-a',
+          clientScopeId: 'srv1/user-a',
           ratingKey: 'queued-shared',
           status: DownloadStatus.queued.index,
         );
@@ -1429,7 +1257,7 @@ class _AppDatabaseTestSuite {
 
         expect(queuedResult.hasRemainingOwner, isTrue);
         expect(queuedResult.removedOwner?.profileId, 'profile-a');
-        expect((await db.getDownloadedMedia('srv1:queued-shared'))?.clientScopeId, 'srv1/plex-profile/profile-b');
+        expect((await db.getDownloadedMedia('srv1:queued-shared'))?.clientScopeId, 'srv1/user-b');
         expect(await db.getDownloadOwner(profileId: 'profile-a', globalKey: 'srv1:queued-shared'), isNull);
         expect(await db.getDownloadOwner(profileId: 'profile-b', globalKey: 'srv1:queued-shared'), isNotNull);
 
@@ -1441,7 +1269,7 @@ class _AppDatabaseTestSuite {
         expect(await db.getDownloadOwner(profileId: 'profile-b', globalKey: 'srv1:queued-shared'), isNotNull);
 
         await insertMovie(
-          clientScopeId: 'srv1/plex-profile/profile-a',
+          clientScopeId: 'srv1/user-a',
           ratingKey: 'completed-shared',
           status: DownloadStatus.completed.index,
         );
@@ -1453,7 +1281,7 @@ class _AppDatabaseTestSuite {
         );
 
         expect(completedResult.hasRemainingOwner, isTrue);
-        expect((await db.getDownloadedMedia('srv1:completed-shared'))?.clientScopeId, 'srv1/plex-profile/profile-a');
+        expect((await db.getDownloadedMedia('srv1:completed-shared'))?.clientScopeId, 'srv1/user-a');
       });
 
       test('adoptLegacyDownloadsForProfile claims only ownerless physical rows', () async {
@@ -1554,21 +1382,6 @@ class _AppDatabaseTestSuite {
 
         expect(await db.getDownloadOwnerKeysForProfile('profile-b'), isEmpty);
         expect((await db.getDownloadedMedia('jf-machine:ambiguous'))?.clientScopeId, 'jf-machine/user-a');
-      });
-
-      test('legacy Plex download adoption respects the persisted profile scope', () async {
-        final profileAScope = buildPlexProfileScopeId(serverId: ServerId('srv1'), profileId: 'profile-a');
-        await insertMovie(
-          clientScopeId: profileAScope,
-          ratingKey: 'profile-a-item',
-          status: DownloadStatus.completed.index,
-        );
-
-        await db.adoptLegacyDownloadsForProfile('profile-b');
-        expect(await db.getDownloadOwnerKeysForProfile('profile-b'), isEmpty);
-
-        await db.adoptLegacyDownloadsForProfile('profile-a');
-        expect(await db.getDownloadOwnerKeysForProfile('profile-a'), {'srv1:profile-a-item'});
       });
     });
   }
@@ -2448,16 +2261,6 @@ Future<void> _createSchemaV13Fixture(AppDatabase database) async {
   await database.customStatement('ALTER TABLE sync_rules DROP COLUMN profile_id');
   await database.customStatement('ALTER TABLE sync_rules DROP COLUMN include_specials');
   await database.customStatement('PRAGMA user_version = 13');
-}
-
-Set<String> _recursiveJsonKeys(Object? value) {
-  if (value is Map<String, dynamic>) {
-    return {...value.keys, for (final nested in value.values) ..._recursiveJsonKeys(nested)};
-  }
-  if (value is List) {
-    return {for (final nested in value) ..._recursiveJsonKeys(nested)};
-  }
-  return const {};
 }
 
 class _ThrowingDocumentsPathProvider extends PathProviderPlatform with MockPlatformInterfaceMixin {

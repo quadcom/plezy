@@ -4,12 +4,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_server_client.dart';
+import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_client.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
@@ -20,16 +18,10 @@ void main() {
 
   setUp(() {
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    PlexApiCache.initialize(db);
+    JellyfinApiCache.initialize(db);
   });
 
   tearDown(() => db.close());
-
-  PlexClient plexClient(http.Client httpClient) => testPlexClient(
-    config: testPlexConfig(token: 'plex-token', clientIdentifier: 'plex-device', machineIdentifier: 'plex-machine'),
-    serverId: ServerId('plex-machine'),
-    httpClient: httpClient,
-  );
 
   JellyfinClient jellyfinClient(http.Client httpClient) => testJellyfinClient(
     connection: testJellyfinConnection(
@@ -42,29 +34,6 @@ void main() {
     ),
     httpClient: httpClient,
   );
-
-  test('Plex exposes one centralized Live TV DVR adapter', () async {
-    final requests = <Uri>[];
-    final client = plexClient(
-      MockClient((request) async {
-        requests.add(request.url);
-        return jsonResponse({
-          'MediaContainer': {
-            'Dvr': [
-              {'key': 'dvr-1', 'uuid': 'dvr-1'},
-            ],
-          },
-        });
-      }),
-    );
-    addTearDown(client.close);
-
-    expect(client.capabilities.liveTvDvr, isTrue);
-    expect(client.liveTv.dvr, same(client));
-    expect(client.liveTvDvr, same(client));
-    expect((await client.liveTvDvr!.fetchDvrs()).single.key, 'dvr-1');
-    expect(requests.single.path, '/livetv/dvrs');
-  });
 
   test('Jellyfin exposes a DVR adapter that preserves the synthesized server identity', () async {
     final client = jellyfinClient(MockClient((_) async => fail('DVR adapter access must not issue a request')));
@@ -82,20 +51,6 @@ void main() {
   });
 
   test('availability call site gates DVR requests and still includes Jellyfin', () async {
-    final plexRequests = <Uri>[];
-    final plex = plexClient(
-      MockClient((request) async {
-        plexRequests.add(request.url);
-        if (request.url.path != '/livetv/dvrs') fail('Unexpected Plex request: ${request.url}');
-        return jsonResponse({
-          'MediaContainer': {
-            'Dvr': [
-              {'key': 'dvr-1', 'uuid': 'dvr-1'},
-            ],
-          },
-        });
-      }),
-    );
     final jellyfinRequests = <Uri>[];
     final jellyfin = jellyfinClient(
       MockClient((request) async {
@@ -105,7 +60,6 @@ void main() {
       }),
     );
     final manager = MultiServerManager();
-    manager.debugRegisterClientForTesting(plex);
     manager.debugRegisterJellyfinClientForTesting(jellyfin);
     final provider = testMultiServerProvider(manager);
     addTearDown(() {
@@ -115,11 +69,9 @@ void main() {
 
     await provider.checkLiveTvAvailability();
 
-    expect(plexRequests.map((uri) => uri.path), ['/livetv/dvrs']);
     expect(jellyfinRequests.map((uri) => uri.path), ['/LiveTv/Channels']);
-    expect(
-      provider.liveTvServers.map((server) => (server.serverId, server.dvrKey)),
-      containsAll([('plex-machine', 'dvr-1'), ('jellyfin-machine', 'jellyfin')]),
-    );
+    expect(provider.liveTvServers.map((server) => (server.serverId, server.dvrKey)), [
+      ('jellyfin-machine', 'jellyfin'),
+    ]);
   });
 }

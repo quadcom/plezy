@@ -11,7 +11,7 @@ void main() {
   final now = DateTime(2026, 9, 30);
 
   MediaLibrary library(String serverId, String id, String title) =>
-      MediaLibrary(id: id, backend: MediaBackend.plex, title: title, kind: MediaKind.movie, serverId: serverId);
+      MediaLibrary(id: id, backend: MediaBackend.jellyfin, title: title, kind: MediaKind.movie, serverId: serverId);
 
   MediaItem item(String id, String serverId, String libraryId, {String? date, int? year}) =>
       testMediaItem(id: id, serverId: serverId, libraryId: libraryId, originallyAvailableAt: date, year: year);
