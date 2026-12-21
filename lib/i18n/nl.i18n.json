@@ -2129,6 +2129,7 @@
     "serverTimedOut": "De server heeft niet op tijd gereageerd",
     "responseNotJson": "Het serverantwoord was geen geldige JSON",
     "responseMissingIdentity": "In het antwoord ontbreekt een ID of servernaam — is dit een ${product}-server?",
+    "embyNotSupported": "Dit is een Emby-server. Plezy maakt alleen verbinding met ${product}-servers.",
     "probeFailed": "Kon de server niet bereiken: ${error}",
     "enterAtLeastOneUrl": "Voer ten minste één URL van een ${product}-server in",
     "noReachableServer": "Er is geen bereikbare ${product}-server gevonden",

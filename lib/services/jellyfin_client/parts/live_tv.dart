@@ -20,7 +20,7 @@ mixin _JellyfinLiveTvMethods on _JellyfinClientInternals {
       }
       return false;
     } catch (e) {
-      appLogger.d('${dialect.productName} Live TV probe failed', error: e);
+      appLogger.d('$mediaServerProductName Live TV probe failed', error: e);
       return false;
     }
   }
@@ -40,8 +40,8 @@ mixin _JellyfinLiveTvMethods on _JellyfinClientInternals {
 
   /// EPG / programs grid. [channelIds] scopes to specific channels (when
   /// empty, the server returns programs across all channels). [beginsAt] /
-  /// [endsAt] are epoch seconds and bound the time window — both MediaBrowser
-  /// dialects use ISO 8601 strings on the wire. The lower bound is sent as
+  /// [endsAt] are epoch seconds and bound the time window — Jellyfin uses
+  /// ISO 8601 strings on the wire. The lower bound is sent as
   /// `minEndDate` (programme still running at window start), not
   /// `minStartDate` (started inside the window), so a currently-airing
   /// programme that began before the window still overlaps it.
@@ -160,7 +160,7 @@ mixin _JellyfinLiveTvMethods on _JellyfinClientInternals {
       );
       throwIfHttpError(response);
     } catch (error, stackTrace) {
-      appLogger.w('Failed to close a ${dialect.productName} live stream', error: error, stackTrace: stackTrace);
+      appLogger.w('Failed to close a $mediaServerProductName live stream', error: error, stackTrace: stackTrace);
     }
   }
 
@@ -177,7 +177,7 @@ mixin _JellyfinLiveTvMethods on _JellyfinClientInternals {
       );
       throwIfHttpError(response);
     } catch (error, stackTrace) {
-      appLogger.w('Failed to stop a ${dialect.productName} live transcode', error: error, stackTrace: stackTrace);
+      appLogger.w('Failed to stop a $mediaServerProductName live transcode', error: error, stackTrace: stackTrace);
     }
   }
 
@@ -253,7 +253,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
           )
           .timeoutReleasingLate(
             MediaServerTimeouts.tune,
-            operation: '${_client.dialect.productName} Live TV tune',
+            operation: '$mediaServerProductName Live TV tune',
             releaseLate: _releaseLateNegotiation,
           );
     } on TimeoutException catch (error) {
@@ -266,7 +266,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
     final firstSource = sources.first;
     if (firstSource is! Map<String, dynamic>) {
       throw PlaybackException(
-        t.liveTv.invalidPlaybackData(product: _client.dialect.productName),
+        t.liveTv.invalidPlaybackData(product: mediaServerProductName),
         reason: PlaybackFailureReason.invalidPlaybackData,
       );
     }
@@ -305,7 +305,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
     final rawUrl = nonEmptyString(source['TranscodingUrl']);
     final rawUri = rawUrl == null ? null : Uri.tryParse(rawUrl);
     if (rawUrl == null || rawUri == null || !rawUri.path.toLowerCase().endsWith('.m3u8')) {
-      appLogger.w('${_client.dialect.productName} Live TV negotiation returned no HLS transcode URL');
+      appLogger.w('$mediaServerProductName Live TV negotiation returned no HLS transcode URL');
       // AutoOpenLiveStream already opened the tuner; bailing without a
       // session means no stop report will ever release it.
       if (liveStreamId != null) {
@@ -343,7 +343,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
     final source = (info['MediaSources'] as List).firstOrNull;
     final liveStreamId = source is Map<String, dynamic> ? _openedLiveStreamId(source) : null;
     if (liveStreamId == null) return;
-    appLogger.i('${_client.dialect.productName} Live TV tune answered after its caller gave up; closing its stream');
+    appLogger.i('$mediaServerProductName Live TV tune answered after its caller gave up; closing its stream');
     await _client._closeLiveStream(liveStreamId);
   }
 
@@ -361,7 +361,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
   /// SharedPreferences key for the locally-persisted favorite-channel list.
   /// Keyed by the compound connection id (`{machineId}/{userId}`) so users on
   /// the same MediaBrowser server don't share favorites.
-  // Keep the legacy prefix: the connection id isolates both dialects, and changing it would lose Jellyfin ordering.
+  // Keep the legacy prefix: changing it would lose the saved channel order.
   String get _favoritesPrefsKey => 'jellyfin_fav_channels:${_client.connection.id}';
 
   /// Legacy bare-machineId key, kept for one-shot migration.
@@ -413,7 +413,7 @@ class _JellyfinLiveTvSupport implements LiveTvSupport {
         firstError ??= error;
         firstStackTrace ??= stackTrace;
         appLogger.w(
-          'Failed to update a ${_client.dialect.productName} favorite channel',
+          'Failed to update a $mediaServerProductName favorite channel',
           error: error,
           stackTrace: stackTrace,
         );

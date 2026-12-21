@@ -450,7 +450,7 @@ TrackSelectionMemoryEnabler _mediaBrowserTrackMemoryEnabler(
   JellyfinClient client,
   AccountPreferencesController accountPreferences,
 ) {
-  final ref = AccountRef.mediaBrowser(backend: client.dialect.backend, connectionId: client.connection.id);
+  final ref = AccountRef.mediaBrowser(backend: client.backend, connectionId: client.connection.id);
   return (trackType) => accountPreferences.ensureRemembersTrackSelections(
     ref,
     trackType == 'audio'

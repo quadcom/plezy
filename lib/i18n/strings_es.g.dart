@@ -2104,6 +2104,7 @@ class _Translations$addServer$es extends Translations$addServer$en {
 	@override String get serverTimedOut => 'El servidor no respondió a tiempo';
 	@override String get responseNotJson => 'La respuesta del servidor no era un JSON válido';
 	@override String responseMissingIdentity({required Object product}) => 'A la respuesta le falta un ID o el nombre del servidor. ¿Es este un servidor ${product}?';
+	@override String embyNotSupported({required Object product}) => 'Este es un servidor Emby. Plezy solo se conecta a servidores ${product}.';
 	@override String probeFailed({required Object error}) => 'No se pudo conectar con el servidor: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Introduce al menos una URL de servidor ${product}';
 	@override String noReachableServer({required Object product}) => 'No se encontró ningún servidor ${product} accesible';
@@ -4753,6 +4754,7 @@ extension on TranslationsEs {
 			'addServer.serverTimedOut' => 'El servidor no respondió a tiempo',
 			'addServer.responseNotJson' => 'La respuesta del servidor no era un JSON válido',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'A la respuesta le falta un ID o el nombre del servidor. ¿Es este un servidor ${product}?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Este es un servidor Emby. Plezy solo se conecta a servidores ${product}.',
 			'addServer.probeFailed' => ({required Object error}) => 'No se pudo conectar con el servidor: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Introduce al menos una URL de servidor ${product}',
 			'addServer.noReachableServer' => ({required Object product}) => 'No se encontró ningún servidor ${product} accesible',

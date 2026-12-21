@@ -15,6 +15,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/loading_indicator_box.dart';
 import 'async_form_state_mixin.dart';
+import '../../media/media_backend.dart';
 
 class EditJellyfinConnectionScreen extends StatefulWidget {
   final JellyfinConnection connection;
@@ -52,7 +53,7 @@ class _EditJellyfinConnectionScreenState extends State<EditJellyfinConnectionScr
       },
       errorMapper: (e) {
         if (e is MediaServerUrlException) return e.display ?? e.message;
-        appLogger.e('Edit ${widget.connection.dialect.productName} connection failed', error: e);
+        appLogger.e('Edit $mediaServerProductName connection failed', error: e);
         return t.addServer.couldNotReachServer(error: e.toString());
       },
     );
@@ -64,7 +65,7 @@ class _EditJellyfinConnectionScreenState extends State<EditJellyfinConnectionScr
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return FocusedScrollScaffold(
-      title: Text(t.connections.editMediaBrowserTitle(product: widget.connection.dialect.productName)),
+      title: Text(t.connections.editMediaBrowserTitle(product: mediaServerProductName)),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.all(16),

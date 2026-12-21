@@ -286,15 +286,15 @@ void main() {
         accessToken: 'jf-token',
       ),
     );
-    final emby = testEmbyClient(
-      connection: testEmbyConnection(machineId: 'emby-1', userId: 'emby-user', accessToken: 'emby-token'),
+    final second = testJellyfinClient(
+      connection: testJellyfinConnection(machineId: 'jf-3', userId: 'second-user', accessToken: 'second-token'),
     );
     final tokenlessJellyfin = testJellyfinClient(
       connection: testJellyfinConnection(machineId: 'jf-2', accessToken: ''),
     );
     final unknownBackend = _ShelfClient();
 
-    expect(await service.syncServerSources('owner-a', [jellyfin, emby, tokenlessJellyfin, unknownBackend]), isTrue);
+    expect(await service.syncServerSources('owner-a', [jellyfin, second, tokenlessJellyfin, unknownBackend]), isTrue);
 
     expect(calls.single.method, 'updateSources');
     final envelope = calls.single.arguments as Map;
@@ -313,9 +313,9 @@ void main() {
       'token': 'jf-token',
       'userId': 'user-7',
     });
-    expect(servers[1]['kind'], 'emby');
-    expect(servers[1]['userId'], 'emby-user');
-    expect(servers[1]['token'], 'emby-token');
+    expect(servers[1]['kind'], 'jellyfin');
+    expect(servers[1]['userId'], 'second-user');
+    expect(servers[1]['token'], 'second-token');
   });
 
   test('syncServerSources is a no-op off tvOS', () async {

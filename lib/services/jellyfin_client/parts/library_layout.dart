@@ -18,7 +18,7 @@ mixin _JellyfinLibraryLayoutMethods on _JellyfinClientInternals {
   Future<String?>? _plezyFinVersion;
 
   /// The server's PlezyFin layout level from `/System/Info/Public`, or null
-  /// for stock Jellyfin and Emby. A failed read is retried on the next call.
+  /// for stock Jellyfin. A failed read is retried on the next call.
   Future<String?> plezyFinVersion() => _plezyFinVersion ??= _readPlezyFinVersion();
 
   Future<String?> _readPlezyFinVersion() async {

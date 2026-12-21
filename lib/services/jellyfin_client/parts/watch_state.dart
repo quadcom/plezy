@@ -46,23 +46,12 @@ mixin _JellyfinWatchStateMethods on _JellyfinClientInternals {
 
   /// Hide [item] from Continue Watching while keeping its resume position.
   ///
-  /// Emby-only. `POST /Users/{uid}/Items/{id}/HideFromResume?Hide=true` drops
-  /// the row from `/Users/{uid}/Items/Resume` — the one listing that honours
-  /// the flag, and therefore the route every Emby playback shelf reads (see
-  /// [MediaBrowserDialect.resumeReturnsOnlyStartedItems]) — while leaving
-  /// `UserData.PlaybackPositionTicks` untouched. Hiding a zero-position Next Up
-  /// row also removes its series' entry, and reporting new playback clears the
-  /// flag, so a removed item returns once the user actually resumes it (all
-  /// verified on Emby 4.9.5). Jellyfin 10.11 has no equivalent route, so it
-  /// keeps throwing and [ServerCapabilities.continueWatchingRemoval] keeps the
-  /// affordance hidden.
+  /// Jellyfin 10.11 has no such route (`HideFromResume` 404s under both
+  /// spellings), so this always throws and
+  /// [ServerCapabilities.continueWatchingRemoval] keeps the affordance hidden.
   @override
   Future<void> removeFromContinueWatching(MediaItem item) async {
-    if (!dialect.supportsContinueWatchingRemoval) {
-      throw UnsupportedError('${dialect.productName} does not support removing items from Continue Watching.');
-    }
-    final response = await _http.post(paths.hideFromResume(item.id), queryParameters: {'Hide': 'true'});
-    throwIfHttpError(response);
+    throw UnsupportedError('$mediaServerProductName does not support removing items from Continue Watching.');
   }
 
   @override
@@ -85,7 +74,7 @@ mixin _JellyfinWatchStateMethods on _JellyfinClientInternals {
   Future<void> setFavorite(MediaItem item, bool isFavorite) => _setItemFavorite(item.id, isFavorite);
 
   /// Toggle the per-user `IsFavorite` flag for [itemId]. Backs [setFavorite]
-  /// and the live-TV favorite-channel adapter; works on either MediaBrowser dialect.
+  /// and the live-TV favorite-channel adapter; used by both.
   Future<void> _setItemFavorite(String itemId, bool isFavorite) async {
     final path = paths.favoriteItem(itemId);
     final response = isFavorite

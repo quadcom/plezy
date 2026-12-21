@@ -46,7 +46,7 @@ abstract class LibraryAlphaBarStrategy {
   /// Construct the right strategy for [backend].
   factory LibraryAlphaBarStrategy.forBackend(MediaBackend backend) {
     return switch (backend) {
-      MediaBackend.jellyfin || MediaBackend.emby => const MediaBrowserAlphaBarStrategy(),
+      MediaBackend.jellyfin => const MediaBrowserAlphaBarStrategy(),
     };
   }
 }

@@ -3,15 +3,14 @@ import '../../utils/app_logger.dart';
 import '../server_messages.dart';
 import 'dart:convert';
 
-import '../../media/media_browser_dialect.dart';
 import 'library_event_socket.dart';
 import 'old_school_guide_events.dart';
 import 'remote_user_data_events.dart';
 
-/// MediaBrowser (Jellyfin/Emby) session socket:
-/// `ws(s)://<server><dialect.webSocketPath>?<dialect token key>=<token>&deviceId=<id>`.
+/// Jellyfin session socket:
+/// `ws(s)://<server>/socket?ApiKey=<token>&deviceId=<id>`.
 ///
-/// Protocol (verified against Jellyfin 10.11 and Emby 4.9.5):
+/// Protocol (verified against Jellyfin 10.11):
 /// - The server opens with `ForceKeepAlive` whose `Data` is the timeout in
 ///   seconds; the client must send `{"MessageType": "KeepAlive"}` within it
 ///   or the session is dropped. jellyfin-web pings at half the timeout.
@@ -26,10 +25,8 @@ import 'remote_user_data_events.dart';
 ///   "CollectionFolders": ["f137a2dd..."], "IsEmpty": false}}
 /// ```
 ///
-/// Emby additionally requires the session to have registered device
-/// capabilities before it routes `LibraryChanged` frames — see
-/// [MediaBrowserDialect.requiresSessionCapabilitiesForLibraryEvents]; the
-/// client supplies that call through [registerCapabilities].
+/// The client registers device capabilities through [registerCapabilities]
+/// before each connect, so the session can show server messages.
 /// - PlezyFin adds `OldSchoolGuideChanged` (`{"ChannelIds", "From", "To"}`)
 ///   when stored Old School guide entries change (PLAN_PFN_87); it goes to
 ///   [OldSchoolGuideEvents], not the library-change path; so does
@@ -40,7 +37,6 @@ import 'remote_user_data_events.dart';
 class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   MediaBrowserLibraryEventSocket({
     required super.serverId,
-    required this.dialect,
     required this.baseUrl,
     required this.accessToken,
     required this.deviceId,
@@ -56,8 +52,6 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
        _oldSchoolGuideEvents = oldSchoolGuideEvents ?? OldSchoolGuideEvents.instance,
        _remoteUserDataEvents = remoteUserDataEvents ?? RemoteUserDataEvents.instance;
 
-  final MediaBrowserDialect dialect;
-
   /// Read live so an endpoint failover lands on the next connect attempt.
   final String Function() baseUrl;
   final String accessToken;
@@ -67,8 +61,7 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   /// `UserDataChanged` land under the same user as the client's own.
   final String cacheServerId;
 
-  /// Runs before each connect on dialects that need it (Emby's
-  /// `POST /Sessions/Capabilities/Full`).
+  /// Runs before each connect (`POST /Sessions/Capabilities/Full`).
   final Future<void> Function()? registerCapabilities;
 
   final OldSchoolGuideEvents _oldSchoolGuideEvents;
@@ -82,22 +75,13 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   @override
   Uri buildUri() {
     final base = webSocketBase(baseUrl());
-    return base.replace(
-      path: '${base.path}${dialect.webSocketPath}',
-      queryParameters: {dialect.tokenQueryParam: accessToken, 'deviceId': deviceId},
-    );
+    return base.replace(path: '${base.path}/socket', queryParameters: {'ApiKey': accessToken, 'deviceId': deviceId});
   }
 
   @override
   Future<void> prepareConnection() async {
     final register = registerCapabilities;
     if (register == null) return;
-    if (dialect.requiresSessionCapabilitiesForLibraryEvents) {
-      // Without this Emby accepts the socket but never routes LibraryChanged
-      // to it. A failure fails the attempt into the normal retry path.
-      await register();
-      return;
-    }
     // Jellyfin routes library events either way; the capabilities only say
     // this session shows server messages, so a failure costs nothing more.
     try {

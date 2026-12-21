@@ -2129,6 +2129,7 @@
     "serverTimedOut": "El servidor no respondió a tiempo",
     "responseNotJson": "La respuesta del servidor no era un JSON válido",
     "responseMissingIdentity": "A la respuesta le falta un ID o el nombre del servidor. ¿Es este un servidor ${product}?",
+    "embyNotSupported": "Este es un servidor Emby. Plezy solo se conecta a servidores ${product}.",
     "probeFailed": "No se pudo conectar con el servidor: ${error}",
     "enterAtLeastOneUrl": "Introduce al menos una URL de servidor ${product}",
     "noReachableServer": "No se encontró ningún servidor ${product} accesible",

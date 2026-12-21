@@ -802,11 +802,8 @@ class DownloadManagerService {
     if (live != null) return live.backend;
     final row = await JellyfinCacheResolver(_database).findConnection(serverId);
     if (row == null) return null;
-    // Keep the persisted discriminator intact even though both MediaBrowser
-    // values dispatch to the same cache implementation.
     return switch (row.kind) {
       'jellyfin' => MediaBackend.jellyfin,
-      'emby' => MediaBackend.emby,
       _ => null,
     };
   }

@@ -2104,6 +2104,7 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Server vaxtında cavab vermədi';
 	@override String get responseNotJson => 'Server cavabı etibarlı JSON deyildi';
 	@override String responseMissingIdentity({required Object product}) => 'Cavabda ID və ya server adı yoxdur — bu, ${product} serveridir?';
+	@override String embyNotSupported({required Object product}) => 'Bu Emby serveridir. Plezy yalnız ${product} serverlərinə qoşulur.';
 	@override String probeFailed({required Object error}) => 'Serverə çatmaq olmadı: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Ən azı bir ${product} server URL-i daxil edin';
 	@override String noReachableServer({required Object product}) => 'Əlçatan ${product} serveri tapılmadı';
@@ -4753,6 +4754,7 @@ extension on TranslationsAz {
 			'addServer.serverTimedOut' => 'Server vaxtında cavab vermədi',
 			'addServer.responseNotJson' => 'Server cavabı etibarlı JSON deyildi',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'Cavabda ID və ya server adı yoxdur — bu, ${product} serveridir?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Bu Emby serveridir. Plezy yalnız ${product} serverlərinə qoşulur.',
 			'addServer.probeFailed' => ({required Object error}) => 'Serverə çatmaq olmadı: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Ən azı bir ${product} server URL-i daxil edin',
 			'addServer.noReachableServer' => ({required Object product}) => 'Əlçatan ${product} serveri tapılmadı',

@@ -27,9 +27,8 @@ import '../test_helpers/http_fixtures.dart';
 
 void main() {
   group('Search facets (local/plans/search-actors.md)', () {
-    test('Jellyfin offers search facets; Emby does not', () {
+    test('Jellyfin offers search facets', () {
       expect(ServerCapabilities.jellyfin.searchFacets, isTrue);
-      expect(ServerCapabilities.emby.searchFacets, isFalse);
     });
 
     test('actors: one /Persons request narrowed to actors, with photos', () async {

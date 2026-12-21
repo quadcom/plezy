@@ -2129,6 +2129,7 @@
     "serverTimedOut": "Сървърът не отговори навреме",
     "responseNotJson": "Отговорът на сървъра не беше валиден JSON",
     "responseMissingIdentity": "В отговора липсва ID или име на сървъра — това сървър на ${product} ли е?",
+    "embyNotSupported": "Това е сървър Emby. Plezy се свързва само със сървъри ${product}.",
     "probeFailed": "Сървърът не може да бъде достигнат: ${error}",
     "enterAtLeastOneUrl": "Въведете поне един URL на сървър на ${product}",
     "noReachableServer": "Не беше намерен достъпен сървър на ${product}",

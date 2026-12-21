@@ -5,7 +5,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/media/account_preferences.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/media/media_server_user_profile.dart';
 import 'package:plezy/media/search_scope.dart';
 import 'package:plezy/services/jellyfin_client.dart';
@@ -14,12 +13,9 @@ import 'package:plezy/services/media_browser_account_preferences_source.dart';
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
 
-MediaBrowserAccountPreferencesSource _source(
-  Future<http.Response> Function(http.Request request) handler, {
-  MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
-}) {
+MediaBrowserAccountPreferencesSource _source(Future<http.Response> Function(http.Request request) handler) {
   final client = JellyfinClient.forTesting(
-    connection: testJellyfinConnection(userId: 'user-1', dialect: dialect),
+    connection: testJellyfinConnection(userId: 'user-1'),
     httpClient: MockClient(handler),
   );
   addTearDown(client.close);
@@ -62,7 +58,6 @@ Future<http.Response> Function(http.Request) _accountHandler({
 Future<Map<String, dynamic>> _postBodyFor(
   AccountPreferencesPatch patch, {
   Map<String, dynamic> configuration = const {},
-  MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
 }) async {
   late Map<String, dynamic> posted;
   final source = _source(
@@ -70,7 +65,6 @@ Future<Map<String, dynamic>> _postBodyFor(
       configuration: configuration,
       onPost: (request) => posted = jsonDecode(request.body) as Map<String, dynamic>,
     ),
-    dialect: dialect,
   );
 
   await source.write(patch);
@@ -195,29 +189,26 @@ void main() {
       }
     });
 
-    test('configuration writes return authoritative server values on both dialects', () async {
-      for (final dialect in MediaBrowserDialect.values) {
-        String? writePath;
-        final source = _source((request) async {
-          if (request.method == 'GET') {
-            if (request.url.path.startsWith('/DisplayPreferences/')) return jsonResponse({'CustomPrefs': {}});
-            final expectedPath = dialect == MediaBrowserDialect.jellyfin ? '/Users/Me' : '/Users/user-1';
-            expect(request.url.path, expectedPath);
-            // The server retains its own normalized value, not the posted false.
-            return jsonResponse({
-              'Configuration': {'PlayDefaultAudioTrack': true},
-            });
-          }
-          expect(request.method, 'POST');
-          writePath = request.url.path;
-          return http.Response('', 204);
-        }, dialect: dialect);
+    test('configuration writes return authoritative server values', () async {
+      String? writePath;
+      final source = _source((request) async {
+        if (request.method == 'GET') {
+          if (request.url.path.startsWith('/DisplayPreferences/')) return jsonResponse({'CustomPrefs': {}});
+          expect(request.url.path, '/Users/Me');
+          // The server retains its own normalized value, not the posted false.
+          return jsonResponse({
+            'Configuration': {'PlayDefaultAudioTrack': true},
+          });
+        }
+        expect(request.method, 'POST');
+        writePath = request.url.path;
+        return http.Response('', 204);
+      });
 
-        final updated = await source.write(AccountPreferencesPatch.of(AccountPreferenceKey.autoSelectAudio, false));
+      final updated = await source.write(AccountPreferencesPatch.of(AccountPreferenceKey.autoSelectAudio, false));
 
-        expect(writePath, '/Users/user-1/Configuration', reason: dialect.name);
-        expect(updated.playDefaultAudioTrack, isTrue);
-      }
+      expect(writePath, '/Users/user-1/Configuration');
+      expect(updated.playDefaultAudioTrack, isTrue);
     });
 
     test('non-2xx write response propagates as a MediaServerHttpException', () async {
@@ -348,7 +339,6 @@ void main() {
 
     test('the Search in ticks are Jellyfin-only and never a UserConfiguration field', () async {
       expect(AccountPreferencesCapabilities.jellyfin.supports(AccountPreferenceKey.searchScope), isTrue);
-      expect(AccountPreferencesCapabilities.emby.supports(AccountPreferenceKey.searchScope), isFalse);
       expect(
         () => AccountPreferencesPatch.of(AccountPreferenceKey.searchScope, 'titles'),
         throwsArgumentError,
@@ -356,27 +346,11 @@ void main() {
       );
     });
 
-    test('Emby cannot store rewatching at all', () async {
-      final source = _source(_accountHandler(), dialect: MediaBrowserDialect.emby);
-
-      expect(source.capabilities, same(AccountPreferencesCapabilities.emby));
-      expect(source.capabilities.supports(AccountPreferenceKey.rewatchingInNextUp), isFalse);
-    });
-
-    test('only Jellyfin stores the remember-selections flags; Emby refuses without posting', () async {
-      var postCount = 0;
-      final emby = _source((request) async {
-        if (request.method == 'POST') postCount++;
-        return jsonResponse({'Configuration': <String, dynamic>{}});
-      }, dialect: MediaBrowserDialect.emby);
-
+    test('Jellyfin stores the remember-selections flags', () {
       const keys = [AccountPreferenceKey.rememberAudioSelections, AccountPreferenceKey.rememberSubtitleSelections];
       for (final key in keys) {
         expect(AccountPreferencesCapabilities.jellyfin.supports(key), isTrue, reason: key.name);
-        expect(emby.capabilities.supports(key), isFalse, reason: key.name);
-        await expectLater(emby.write(AccountPreferencesPatch.of(key, true)), throwsA(isA<UnsupportedError>()));
       }
-      expect(postCount, 0);
     });
   });
 }

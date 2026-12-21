@@ -2122,6 +2122,7 @@ class _Translations$addServer$ru extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Сервер не ответил вовремя';
 	@override String get responseNotJson => 'Ответ сервера не является допустимым JSON';
 	@override String responseMissingIdentity({required Object product}) => 'В ответе отсутствует идентификатор или имя сервера. Это точно сервер ${product}?';
+	@override String embyNotSupported({required Object product}) => 'Это сервер Emby. Plezy подключается только к серверам ${product}.';
 	@override String probeFailed({required Object error}) => 'Не удалось связаться с сервером: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Введите хотя бы один URL сервера ${product}';
 	@override String noReachableServer({required Object product}) => 'Не найдено ни одного доступного сервера ${product}';
@@ -4775,6 +4776,7 @@ extension on TranslationsRu {
 			'addServer.serverTimedOut' => 'Сервер не ответил вовремя',
 			'addServer.responseNotJson' => 'Ответ сервера не является допустимым JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'В ответе отсутствует идентификатор или имя сервера. Это точно сервер ${product}?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Это сервер Emby. Plezy подключается только к серверам ${product}.',
 			'addServer.probeFailed' => ({required Object error}) => 'Не удалось связаться с сервером: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Введите хотя бы один URL сервера ${product}',
 			'addServer.noReachableServer' => ({required Object product}) => 'Не найдено ни одного доступного сервера ${product}',

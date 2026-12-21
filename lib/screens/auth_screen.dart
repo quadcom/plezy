@@ -6,7 +6,6 @@ import '../i18n/strings.g.dart';
 import '../focus/focusable_button.dart';
 import '../focus/key_event_utils.dart';
 import '../media/media_backend.dart';
-import '../media/media_browser_dialect.dart';
 import '../navigation/profile_session_screen.dart';
 import '../utils/dev_login.dart';
 import '../utils/navigation_transitions.dart';
@@ -69,9 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
     if (!mounted) return;
     final added = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(
-        builder: (_) => AddJellyfinScreen(dialect: MediaBrowserDialect.jellyfin, devLogin: devLogin),
-      ),
+      MaterialPageRoute(builder: (_) => AddJellyfinScreen(devLogin: devLogin)),
     );
     if (!mounted || added != true) return;
     // The connection persisted and the manager registered the client; move
@@ -150,7 +147,6 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Widget _buildAuthBody() {
-    const dialect = MediaBrowserDialect.jellyfin;
     void connect() => unawaited(_connectToPlezyFin());
     return Column(
       mainAxisSize: .min,
@@ -164,7 +160,7 @@ class _AuthScreenState extends State<AuthScreen> {
             onPressed: connect,
             style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
             icon: const BackendBadge(backend: MediaBackend.jellyfin, size: 18),
-            label: Text(t.auth.connectToMediaBrowser(product: dialect.productName)),
+            label: Text(t.auth.connectToMediaBrowser(product: mediaServerProductName)),
           ),
         ),
         // Fork: dev-login test builds only; compiled out of public builds (local/plans/dev-login.md).

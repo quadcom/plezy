@@ -2129,6 +2129,7 @@
     "serverTimedOut": "A szerver nem válaszolt időben",
     "responseNotJson": "A szerver válasza nem érvényes JSON",
     "responseMissingIdentity": "A válaszból hiányzik az azonosító vagy a szerver neve – ez valóban ${product}-szerver?",
+    "embyNotSupported": "Ez egy Emby-szerver. A Plezy csak ${product}-szerverekhez csatlakozik.",
     "probeFailed": "Nem sikerült elérni a szervert: ${error}",
     "enterAtLeastOneUrl": "Adj meg legalább egy ${product}-szerverhez tartozó URL-t",
     "noReachableServer": "Nem található elérhető ${product}-szerver",

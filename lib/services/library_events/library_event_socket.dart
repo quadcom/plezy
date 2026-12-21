@@ -157,7 +157,7 @@ abstract class LibraryEventSocket implements LibraryEventChannel {
   /// attempt so failover-driven base-URL changes take effect on reconnect.
   Uri buildUri();
 
-  /// Runs before each connect attempt (e.g. Emby's capabilities
+  /// Runs before each connect attempt (e.g. session capabilities
   /// registration). A throw fails the attempt into the normal retry path.
   Future<void> prepareConnection() async {}
 

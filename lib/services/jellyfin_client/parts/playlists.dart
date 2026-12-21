@@ -26,12 +26,6 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
       return LibraryPage<MediaPlaylist>(items: const [], totalCount: 0, offset: offset);
     }
 
-    // Emby returns the entire item index when `/Items` carries a `MediaTypes`
-    // filter alongside `IncludeItemTypes=Playlist`, and never types a playlist
-    // DTO, so it lists every playlist and the requested type only decides how
-    // the results are labelled. See
-    // [MediaBrowserDialect.playlistsFilterByMediaType].
-    final filterByMediaType = dialect.playlistsFilterByMediaType;
     final labelType = requestedType.isEmpty ? 'video' : requestedType;
 
     final response = await _http.get(
@@ -40,13 +34,12 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
         'userId': connection.userId,
         'IncludeItemTypes': 'Playlist',
         'Recursive': 'true',
-        'MediaTypes': ?(filterByMediaType ? mediaType : null),
+        'MediaTypes': mediaType,
         'StartIndex': offset.toString(),
         'Limit': pageSize.toString(),
-        // `DateModified` carries the modification time on Emby, which leaves
-        // `DateLastSaved` null for playlists. Unlike the detail route, the list
-        // route honours `Fields` strictly, so the mapper's fallback is dead
-        // unless the field is requested here.
+        // `DateModified` backs the mapper's fallback when `DateLastSaved` is
+        // null. Unlike the detail route, the list route honours `Fields`
+        // strictly, so the fallback is dead unless the field is requested here.
         'Fields': 'Overview,DateCreated,DateLastSaved,DateModified,ChildCount,Tags',
         ...jellyfinImageQueryParameters,
       },
@@ -67,7 +60,7 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
     if (item == null) return null;
     return MediaPlaylist(
       id: item.id,
-      backend: dialect.backend,
+      backend: MediaBackend.jellyfin,
       title: item.title ?? t.playlists.playlist,
       summary: item.summary,
       playlistType: _playlistMediaType(item),
@@ -135,7 +128,7 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
 
   @override
   Future<bool> deletePlaylist(MediaPlaylist playlist) async {
-    // Both MediaBrowser dialects treat playlists as items — same delete endpoint.
+    // Jellyfin treats playlists as items — same delete endpoint.
     final response = await _http.delete('/Items/${_segment(playlist.id)}');
     throwIfHttpError(response);
     return true;
@@ -187,21 +180,19 @@ mixin _JellyfinPlaylistMethods on _JellyfinClientInternals {
     return true;
   }
 
-  /// [labelType] backs `MediaType` when the server omits it — always the case
-  /// on Emby, which leaves playlists untyped.
+  /// [labelType] backs `MediaType` when the server omits it.
   MediaPlaylist _playlistFromJson(Map<String, dynamic> json, {String labelType = 'video'}) {
     final id = json['Id'] as String? ?? '';
     return MediaPlaylist(
       id: id,
-      backend: dialect.backend,
+      backend: MediaBackend.jellyfin,
       title: json['Name'] as String? ?? t.playlists.playlist,
       summary: json['Overview'] as String?,
       playlistType: (json['MediaType'] as String?)?.toLowerCase() ?? labelType,
       leafCount: json['ChildCount'] as int?,
       addedAt: jellyfinIsoToEpochSeconds(json['DateCreated'] as String?),
-      // Emby leaves `DateLastSaved` null on a playlist and carries the
-      // timestamp in `DateModified`; the item and library mappers already use
-      // this same fallback.
+      // Falls back to `DateModified` when `DateLastSaved` is null; the item and
+      // library mappers use this same fallback.
       updatedAt: jellyfinIsoToEpochSeconds(json['DateLastSaved'] as String? ?? json['DateModified'] as String?),
       thumbPath: _absolutizeImagePath(_imageTagPath(id, json['ImageTags'])),
       serverId: serverId,

@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import '../i18n/strings.g.dart';
 
 import '../exceptions/media_server_exceptions.dart';
-import '../media/media_browser_dialect.dart';
+import '../media/media_backend.dart';
 import '../utils/endpoint_race.dart';
 import '../utils/log_redaction_manager.dart';
 import '../utils/media_server_http_client.dart';
@@ -22,11 +22,32 @@ class JellyfinServerInfo {
   /// Server's reported version string.
   final String version;
 
-  /// Dialect detected from public system info, or `null` when the response has
-  /// no trustworthy Jellyfin/Emby discriminator.
-  final MediaBrowserDialect? dialect;
+  /// True when the public system info positively identifies an Emby server,
+  /// which Plezy no longer supports — see [looksLikeEmby]. A response with no
+  /// trustworthy signal counts as Jellyfin.
+  final bool isEmby;
 
-  const JellyfinServerInfo({required this.serverName, required this.machineId, required this.version, this.dialect});
+  const JellyfinServerInfo({
+    required this.serverName,
+    required this.machineId,
+    required this.version,
+    this.isEmby = false,
+  });
+
+  /// Best-effort Emby detection from a `/System/Info/Public` body.
+  ///
+  /// Jellyfin reports `ProductName: "Jellyfin Server"`. Emby 4.9 omits
+  /// `ProductName` entirely but is the only one of the two that returns the
+  /// `RemoteAddresses` array.
+  static bool looksLikeEmby(Map<String, Object?> json) {
+    final productName = json['ProductName'];
+    if (productName is String && productName.isNotEmpty) {
+      final normalized = productName.toLowerCase();
+      if (normalized.contains('jellyfin')) return false;
+      if (normalized.contains('emby')) return true;
+    }
+    return json.containsKey('RemoteAddresses');
+  }
 }
 
 class JellyfinEndpointRaceResult {
@@ -107,9 +128,8 @@ class JellyfinEndpointUserInputCandidates {
 class JellyfinEndpointDiscovery {
   static const int defaultPort = 8096;
 
-  JellyfinEndpointDiscovery({this.dialect = MediaBrowserDialect.jellyfin, this._testHttpClientFactory});
+  JellyfinEndpointDiscovery({this._testHttpClientFactory});
 
-  final MediaBrowserDialect dialect;
   final http.Client Function()? _testHttpClientFactory;
 
   MediaServerHttpClient _buildHttpClient({required String baseUrl}) {
@@ -149,8 +169,8 @@ class JellyfinEndpointDiscovery {
       final name = data['ServerName'] ?? data['LocalAddress'];
       if (id is! String || name is! String) {
         throw MediaServerUrlException(
-          'Server response missing Id/ServerName — not a ${dialect.productName} server?',
-          display: t.addServer.responseMissingIdentity(product: dialect.productName),
+          'Server response missing Id/ServerName — not a $mediaServerProductName server?',
+          display: t.addServer.responseMissingIdentity(product: mediaServerProductName),
         );
       }
       return (
@@ -158,7 +178,7 @@ class JellyfinEndpointDiscovery {
           serverName: name,
           machineId: id,
           version: data['Version'] as String? ?? '',
-          dialect: MediaBrowserDialect.detectFromPublicSystemInfo(data),
+          isEmby: JellyfinServerInfo.looksLikeEmby(data),
         ),
         effectiveBaseUrl: effectiveBaseUrl,
       );
@@ -195,8 +215,8 @@ class JellyfinEndpointDiscovery {
     final urls = normalizeBaseUrls(baseUrls);
     if (urls.isEmpty) {
       throw MediaServerUrlException(
-        'Enter at least one ${dialect.productName} server URL',
-        display: t.addServer.enterAtLeastOneUrl(product: dialect.productName),
+        'Enter at least one $mediaServerProductName server URL',
+        display: t.addServer.enterAtLeastOneUrl(product: mediaServerProductName),
       );
     }
 
@@ -221,7 +241,7 @@ class JellyfinEndpointDiscovery {
     EndpointRaceSelection<JellyfinEndpointCandidate, JellyfinEndpointProbeResult>? bestSelection;
 
     await for (final selection in raceEndpointCandidates<JellyfinEndpointCandidate, JellyfinEndpointProbeResult>(
-      label: '${dialect.productName} server URL',
+      label: '$mediaServerProductName server URL',
       candidates: candidates,
       preferredUrl: preferred,
       urlOf: (candidate) => candidate.url,
@@ -255,8 +275,8 @@ class JellyfinEndpointDiscovery {
     final selected = bestSelection ?? firstSelection;
     if (selected == null || selected.result.serverInfo == null) {
       throw MediaServerUrlException(
-        'No reachable ${dialect.productName} server found',
-        display: t.addServer.noReachableServer(product: dialect.productName),
+        'No reachable $mediaServerProductName server found',
+        display: t.addServer.noReachableServer(product: mediaServerProductName),
       );
     }
 
@@ -282,8 +302,8 @@ class JellyfinEndpointDiscovery {
     final selectedInfo = selectedResult.serverInfo;
     if (selectedInfo == null) {
       throw MediaServerUrlException(
-        'No reachable ${dialect.productName} server found',
-        display: t.addServer.noReachableServer(product: dialect.productName),
+        'No reachable $mediaServerProductName server found',
+        display: t.addServer.noReachableServer(product: mediaServerProductName),
       );
     }
 
@@ -299,8 +319,8 @@ class JellyfinEndpointDiscovery {
           final info = candidate == null ? null : groupResults[candidate]?.serverInfo;
           if (info != null && info.machineId != expected) {
             throw MediaServerUrlException(
-              'The URLs point to different ${dialect.productName} servers',
-              display: t.addServer.urlsPointToDifferentServers(product: dialect.productName),
+              'The URLs point to different $mediaServerProductName servers',
+              display: t.addServer.urlsPointToDifferentServers(product: mediaServerProductName),
             );
           }
         }
@@ -311,8 +331,8 @@ class JellyfinEndpointDiscovery {
         final info = entry.value.serverInfo;
         if (info != null && info.machineId != expected) {
           throw MediaServerUrlException(
-            'The URLs point to different ${dialect.productName} servers',
-            display: t.addServer.urlsPointToDifferentServers(product: dialect.productName),
+            'The URLs point to different $mediaServerProductName servers',
+            display: t.addServer.urlsPointToDifferentServers(product: mediaServerProductName),
           );
         }
       }
@@ -320,8 +340,8 @@ class JellyfinEndpointDiscovery {
 
     if (selectedInfo.machineId != expected) {
       throw MediaServerUrlException(
-        'The URL does not match this ${dialect.productName} server',
-        display: t.addServer.urlDoesNotMatchServer(product: dialect.productName),
+        'The URL does not match this $mediaServerProductName server',
+        display: t.addServer.urlDoesNotMatchServer(product: mediaServerProductName),
       );
     }
 
@@ -448,8 +468,8 @@ class JellyfinEndpointDiscovery {
     }
     if (requestedBaseUri.host.toLowerCase() != effectiveUri.host.toLowerCase()) {
       throw MediaServerUrlException(
-        'Server redirected to a different host. Enter the final ${dialect.productName} URL directly',
-        display: t.addServer.redirectDifferentHost(product: dialect.productName),
+        'Server redirected to a different host. Enter the final $mediaServerProductName URL directly',
+        display: t.addServer.redirectDifferentHost(product: mediaServerProductName),
       );
     }
     if (requestedBaseUri.scheme.toLowerCase() == 'https' && effectiveScheme != 'https') {
@@ -462,8 +482,8 @@ class JellyfinEndpointDiscovery {
     const publicInfoPath = '/System/Info/Public';
     if (!effectiveUri.path.endsWith(publicInfoPath)) {
       throw MediaServerUrlException(
-        'Server redirected to an unsupported URL. Enter the final ${dialect.productName} URL directly',
-        display: t.addServer.redirectUnsupportedEnterFinal(product: dialect.productName),
+        'Server redirected to an unsupported URL. Enter the final $mediaServerProductName URL directly',
+        display: t.addServer.redirectUnsupportedEnterFinal(product: mediaServerProductName),
       );
     }
     final basePath = effectiveUri.path.substring(0, effectiveUri.path.length - publicInfoPath.length);
@@ -475,18 +495,16 @@ class JellyfinEndpointDiscovery {
 
   /// Expands a user-typed add/edit form entry into temporary probe candidates.
   /// These guesses are for discovery only; failed guesses should not be stored.
-  static List<String> expandInputToBaseUrls(
-    String input, {
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
-  }) => expandBaseUrlCandidates(input, guesses: _schemelessGuesses(dialect));
+  static List<String> expandInputToBaseUrls(String input) =>
+      expandBaseUrlCandidates(input, guesses: _schemelessGuesses);
 
   /// Ordered guesses for a schemeless entry: the default HTTP install port
   /// first (the overwhelmingly common LAN case), then TLS on the default port
-  /// and on the dialect's TLS ports, then plain HTTP on port 80.
-  static List<BaseUrlGuess> _schemelessGuesses(MediaBrowserDialect dialect) => [
+  /// and on the default port, then plain HTTP on port 80.
+  static const List<BaseUrlGuess> _schemelessGuesses = [
     (scheme: 'http', port: defaultPort),
     (scheme: 'https', port: null),
-    for (final port in dialect.httpsPortGuesses) (scheme: 'https', port: port),
+    (scheme: 'https', port: defaultPort),
     (scheme: 'http', port: null),
   ];
 
@@ -496,10 +514,7 @@ class JellyfinEndpointDiscovery {
     return raw.split(RegExp(r'[\n,]+')).map((url) => url.trim()).where((url) => url.isNotEmpty).toList(growable: false);
   }
 
-  static JellyfinEndpointUserInputCandidates buildUserInputCandidates(
-    Iterable<String> input, {
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
-  }) {
+  static JellyfinEndpointUserInputCandidates buildUserInputCandidates(Iterable<String> input) {
     final probeBaseUrls = <String>[];
     final explicitBaseUrls = <String>[];
     final validationBaseUrlGroups = <List<String>>[];
@@ -527,7 +542,7 @@ class JellyfinEndpointDiscovery {
         validationBaseUrlGroups.add([normalized]);
       } else {
         final group = <String>[];
-        for (final candidate in expandInputToBaseUrls(normalized, dialect: dialect)) {
+        for (final candidate in expandInputToBaseUrls(normalized)) {
           addProbe(candidate);
           group.add(candidate);
         }

@@ -913,6 +913,52 @@ class _AppDatabaseTestSuite {
           db = AppDatabase.forTesting(NativeDatabase.memory());
         }
       });
+      test('v27 migration drops Emby connections, their profile links and Emby download owners', () async {
+        await db.close();
+        final tempDir = await Directory.systemTemp.createTemp('plezy_db_v27_migration_test_');
+        final file = File('${tempDir.path}/plezy_downloads.db');
+        AppDatabase? seeded;
+        AppDatabase? reopened;
+
+        try {
+          // A v26 database still holding an Emby server beside a PlezyFin
+          // connection, both linked to one local profile.
+          seeded = AppDatabase.forTesting(NativeDatabase(file));
+          await seeded.select(seeded.connections).get();
+          await seeded.customStatement('PRAGMA foreign_keys = OFF');
+          for (final statement in [
+            "INSERT INTO connections (id, kind, display_name, config_json, created_at) "
+                "VALUES ('emby/u2', 'emby', 'Emby', '{}', 1), ('jf/u1', 'jellyfin', 'PlezyFin', '{}', 1)",
+            "INSERT INTO profiles (id, kind, display_name, config_json, created_at) "
+                "VALUES ('local-1', 'local', 'Adrian', '{}', 1)",
+            "INSERT INTO profile_connections (profile_id, connection_id, user_identifier) "
+                "VALUES ('local-1', 'jf/u1', 'u1'), ('local-1', 'emby/u2', 'u2')",
+            "INSERT INTO download_owners (profile_id, global_key, backend, created_at) "
+                "VALUES ('local-1', 'jf:movie-1', 'jellyfin', 1), ('local-1', 'emby:movie-2', 'emby', 1)",
+          ]) {
+            await seeded.customStatement(statement);
+          }
+          await seeded.customStatement('PRAGMA user_version = 26');
+          await seeded.close();
+          seeded = null;
+
+          reopened = AppDatabase.forTesting(NativeDatabase(file));
+          Future<List<String>> column(String sql, String name) async =>
+              (await reopened!.customSelect(sql).get()).map((row) => row.read<String>(name)).toList();
+
+          expect(await column('SELECT id FROM connections', 'id'), ['jf/u1']);
+          expect(await column('SELECT id FROM profiles', 'id'), ['local-1']);
+          expect(await column("SELECT profile_id || '>' || connection_id AS link FROM profile_connections", 'link'), [
+            'local-1>jf/u1',
+          ]);
+          expect(await column('SELECT global_key FROM download_owners', 'global_key'), ['jf:movie-1']);
+        } finally {
+          await reopened?.close();
+          await seeded?.close();
+          await tempDir.delete(recursive: true);
+          db = AppDatabase.forTesting(NativeDatabase.memory());
+        }
+      });
     });
 
     _registerLegacyDesktopMigrationTests();

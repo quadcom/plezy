@@ -538,7 +538,7 @@ class _RatingBottomSheetState extends State<RatingBottomSheet> {
     return () => nodes[index].requestFocus();
   }
 
-  String _backendLabel(MediaBackend backend) => backend.dialect!.productName;
+  String _backendLabel(MediaBackend backend) => mediaServerProductName;
 }
 
 const _serverKey = 'server';

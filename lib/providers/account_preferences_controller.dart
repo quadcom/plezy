@@ -151,8 +151,7 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
   /// flag on when it is off — the user opted in through the local
   /// Remember-track-selections toggle, and the server records and applies
   /// reported stream indexes only behind that flag. Returns whether the server
-  /// will remember; false without a request when the dialect cannot
-  /// ([MediaBrowserDialect.persistsTrackSelectionsViaAccountFlags]).
+  /// will remember.
   ///
   /// A flag already on is answered from the cache, so a session writes each
   /// account at most once per key. Failures propagate: the caller decides
@@ -162,7 +161,6 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
       key == AccountPreferenceKey.rememberAudioSelections || key == AccountPreferenceKey.rememberSubtitleSelections,
       'Not a track-selection memory flag: ${key.name}',
     );
-    if (!(ref.backend.dialect?.persistsTrackSelectionsViaAccountFlags ?? false)) return false;
     if ((await repository.load(ref))[key] == true) return true;
     appLogger.i('Turning ${key.name} on for ${ref.key}: the local track-selection memory needs it');
     final updated = await repository.update(ref, AccountPreferencesPatch.of(key, true));
@@ -398,7 +396,6 @@ class AccountPreferencesController extends ChangeNotifier with DisposableChangeN
     }
     switch (ref.backend) {
       case MediaBackend.jellyfin:
-      case MediaBackend.emby:
         final client = _serverManager?.getJellyfinClientByCompoundId(ref.connectionId);
         if (client is! JellyfinClient) return null;
         final connection = selected.connection;

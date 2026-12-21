@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import '../connection/connection.dart';
 import '../exceptions/media_server_exceptions.dart';
 import '../i18n/strings.g.dart';
-import '../media/media_browser_dialect.dart';
+import '../media/media_backend.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/media_server_timeouts.dart';
 import '../utils/log_redaction_manager.dart';
@@ -59,15 +59,12 @@ class JellyfinConnectionAuthService {
     required this.clientName,
     required this.clientVersion,
     required this.deviceName,
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
     @visibleForTesting this._testHttpClientFactory,
-  }) : dialect = dialect,
-       _endpointDiscovery = JellyfinEndpointDiscovery(dialect: dialect, testHttpClientFactory: _testHttpClientFactory);
+  }) : _endpointDiscovery = JellyfinEndpointDiscovery(testHttpClientFactory: _testHttpClientFactory);
 
   /// App identity sent in the `MediaBrowser` Authorization header. Jellyfin
-  /// and Emby use `Client`/`Device`/`DeviceId`/`Version` to populate the
-  /// device list in their admin UI and to issue tokens.
-  final MediaBrowserDialect dialect;
+  /// uses `Client`/`Device`/`DeviceId`/`Version` to populate the device list
+  /// in its admin UI and to issue tokens.
   final String clientName;
   final String clientVersion;
   final String deviceName;
@@ -93,6 +90,17 @@ class JellyfinConnectionAuthService {
   /// URL is unreachable or doesn't look like the selected media server.
   Future<JellyfinServerInfo> probe(String baseUrl) async {
     return _endpointDiscovery.probe(baseUrl);
+  }
+
+  /// Throws [MediaServerUrlException] when [info] identifies an Emby server.
+  /// Plezy connects to PlezyFin (Jellyfin) servers only, so the add-server
+  /// flow refuses Emby before any credentials are sent.
+  static void requireSupportedServer(JellyfinServerInfo info) {
+    if (!info.isEmby) return;
+    throw MediaServerUrlException(
+      'Emby servers are not supported',
+      display: t.addServer.embyNotSupported(product: mediaServerProductName),
+    );
   }
 
   Future<JellyfinEndpointRaceResult> raceEndpoints(
@@ -127,6 +135,7 @@ class JellyfinConnectionAuthService {
     final validDeviceId = requireJellyfinDeviceId(deviceId);
     final normalised = _normaliseBaseUrl(baseUrl);
     final info = serverInfo ?? await probe(normalised);
+    requireSupportedServer(info);
 
     final authHeader = buildJellyfinAuthHeader(
       clientName: clientName,
@@ -169,12 +178,11 @@ class JellyfinConnectionAuthService {
     }
   }
 
-  /// Whether [baseUrl] has Quick Connect enabled. Returns `false` without a
-  /// request for dialects that do not support it, and for any probe failure —
+  /// Whether [baseUrl] has Quick Connect enabled. Returns `false` for any
+  /// probe failure —
   /// Jellyfin <10.7 returns 404 on this path, and an offline server is
   /// functionally indistinguishable from QC-disabled for UI purposes.
   Future<bool> isQuickConnectEnabled(String baseUrl) async {
-    if (!dialect.supportsQuickConnect) return false;
     final normalised = _normaliseBaseUrl(baseUrl);
     final client = _buildHttpClient(baseUrl: normalised);
     try {
@@ -197,7 +205,6 @@ class JellyfinConnectionAuthService {
     required String baseUrl,
     required String deviceId,
   }) async {
-    _requireQuickConnectSupport();
     final validDeviceId = requireJellyfinDeviceId(deviceId);
     final normalised = _normaliseBaseUrl(baseUrl);
     final authHeader = buildJellyfinAuthHeader(
@@ -253,7 +260,8 @@ class JellyfinConnectionAuthService {
   /// in their Jellyfin web UI, then exchange the approved secret for a token
   /// and return a fully-formed [JellyfinConnection]. Returns `null` on
   /// cancel, timeout, or server-side secret expiry (404 mid-poll). Throws
-  /// [MediaServerAuthException] on auth failures or an unsupported dialect.
+  /// [MediaServerAuthException] on auth failures, and
+  /// [MediaServerUrlException] for an Emby server.
   Future<JellyfinConnection?> authenticateByQuickConnect({
     required String baseUrl,
     List<String>? baseUrls,
@@ -263,10 +271,10 @@ class JellyfinConnectionAuthService {
     Duration timeout = const Duration(minutes: 5),
     bool Function()? shouldCancel,
   }) async {
-    _requireQuickConnectSupport();
     final validDeviceId = requireJellyfinDeviceId(deviceId);
     final normalised = _normaliseBaseUrl(baseUrl);
     final info = serverInfo ?? await probe(normalised);
+    requireSupportedServer(info);
     LogRedactionManager.registerCustomValue(secret);
 
     final authHeader = buildJellyfinAuthHeader(
@@ -362,15 +370,6 @@ class JellyfinConnectionAuthService {
     }
   }
 
-  /// Emby 4.9.5 returns 404 for every `/QuickConnect/*` route. Emby Connect is
-  /// a separate account-level product and is not an authentication flow Plezy
-  /// implements.
-  void _requireQuickConnectSupport() {
-    if (!dialect.supportsQuickConnect) {
-      throw MediaServerAuthException('Quick Connect rejected by server', display: t.addServer.quickConnectRejected);
-    }
-  }
-
   /// Strip any trailing slash so subsequent path joins (`/Users/...`) don't
   /// produce double slashes. Delegates to [JellyfinEndpointDiscovery.normalizeBaseUrl].
   static String _normaliseBaseUrl(String input) => JellyfinEndpointDiscovery.normalizeBaseUrl(input);
@@ -457,7 +456,6 @@ class JellyfinConnectionAuthService {
       userName: userName,
       accessToken: accessToken,
       deviceId: deviceId,
-      dialect: info.dialect ?? dialect,
       isAdministrator: isAdministrator,
       primaryImageTag: primaryImageTag,
       createdAt: now,

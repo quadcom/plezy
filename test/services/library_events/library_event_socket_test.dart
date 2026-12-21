@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/services/server_messages.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/library_change_event.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/library_events/library_event_socket.dart';
 import 'package:plezy/services/library_events/media_browser_library_event_socket.dart';
 import 'package:plezy/services/library_events/old_school_guide_events.dart';
@@ -57,7 +56,7 @@ class _NotificationServer {
   }
 }
 
-/// LibraryChanged as captured from Jellyfin 10.11 / Emby 4.9.5.
+/// LibraryChanged as captured from Jellyfin 10.11.
 const _libraryChangedFrame = {
   'MessageType': 'LibraryChanged',
   'Data': {
@@ -99,7 +98,6 @@ void main() {
 
   MediaBrowserLibraryEventSocket mediaBrowserSocket(
     _NotificationServer server, {
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
     Future<void> Function()? registerCapabilities,
     OldSchoolGuideEvents? oldSchoolGuideEvents,
     RemoteUserDataEvents? remoteUserDataEvents,
@@ -107,7 +105,6 @@ void main() {
   }) => track(
     MediaBrowserLibraryEventSocket(
       serverId: ServerId('mb_1'),
-      dialect: dialect,
       baseUrl: () => server.baseUrl,
       accessToken: 'access-1',
       deviceId: 'device-1',
@@ -124,7 +121,6 @@ void main() {
     final mb = track(
       MediaBrowserLibraryEventSocket(
         serverId: ServerId('mb_1'),
-        dialect: MediaBrowserDialect.jellyfin,
         baseUrl: () => 'https://proxy.example/jellyfin',
         accessToken: 'access-1',
         deviceId: 'device-1',
@@ -143,7 +139,6 @@ void main() {
   }) => track(
     MediaBrowserLibraryEventSocket(
       serverId: ServerId('mb_1'),
-      dialect: MediaBrowserDialect.jellyfin,
       baseUrl: () => baseUrl,
       accessToken: 'access-1',
       deviceId: 'device-1',
@@ -451,7 +446,7 @@ void main() {
       expect(messages.single.timeout, const Duration(seconds: 15));
     });
 
-    test('connects to the dialect path and answers ForceKeepAlive', () async {
+    test('connects to the socket path and answers ForceKeepAlive', () async {
       final server = await startServer();
       final channel = mediaBrowserSocket(server);
       channel.start();
@@ -613,33 +608,18 @@ void main() {
       expect(events, isEmpty);
     });
 
-    test('Emby registers capabilities before every connect; Jellyfin too, for server messages', () async {
+    test('registers capabilities before every connect, for server messages', () async {
       final server = await startServer();
       var registrations = 0;
-      final emby = mediaBrowserSocket(
-        server,
-        dialect: MediaBrowserDialect.emby,
-        registerCapabilities: () async => registrations++,
-      );
-      emby.start();
+      final channel = mediaBrowserSocket(server, registerCapabilities: () async => registrations++);
+      channel.start();
       final first = await server.nextConnection();
+      // Says the session shows DisplayMessage (local/plans/new-copy-toast.md).
       expect(registrations, 1);
-      expect(server.requestUris.single.path, '/embywebsocket');
-      expect(server.requestUris.single.queryParameters, containsPair('api_key', 'access-1'));
-      expect(server.requestUris.single.queryParameters.containsKey('ApiKey'), isFalse);
 
       // A drop re-registers on the reconnect attempt.
       await first.close();
       await _waitFor(() => registrations >= 2);
-      emby.dispose();
-
-      final jellyfinServer = await startServer();
-      var jellyfinRegistrations = 0;
-      final jellyfin = mediaBrowserSocket(jellyfinServer, registerCapabilities: () async => jellyfinRegistrations++);
-      jellyfin.start();
-      await jellyfinServer.nextConnection();
-      // Says the session shows DisplayMessage (local/plans/new-copy-toast.md).
-      expect(jellyfinRegistrations, 1);
     });
 
     test('a failing registration on Jellyfin still connects at once', () async {
@@ -655,22 +635,6 @@ void main() {
       channel.start();
       await server.nextConnection();
       expect(registrations, 1);
-    });
-
-    test('a failing capabilities registration retries and then connects', () async {
-      final server = await startServer();
-      var registrations = 0;
-      final channel = mediaBrowserSocket(
-        server,
-        dialect: MediaBrowserDialect.emby,
-        registerCapabilities: () async {
-          registrations++;
-          if (registrations == 1) throw Exception('server busy');
-        },
-      );
-      channel.start();
-      await server.nextConnection();
-      expect(registrations, 2, reason: 'first attempt failed, retry connected');
     });
   });
 }

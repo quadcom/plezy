@@ -1,4 +1,3 @@
-import '../media/media_browser_dialect.dart';
 import '../media/ids.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
@@ -15,6 +14,7 @@ import '../utils/json_utils.dart';
 import '../utils/resolution_label.dart';
 import 'file_info_parser.dart';
 import 'jellyfin_display_metadata.dart';
+import '../media/media_backend.dart';
 
 Map<String, dynamic>? jellyfinFirstVideoStream(Object? streams) {
   if (streams is! List) return null;
@@ -182,16 +182,11 @@ class JellyfinMappers {
   /// empty-string id that breaks cache keys and image URLs (e.g.
   /// `/Items//Images/Primary`). Callers should filter nulls with
   /// `.whereType<MediaItem>()`.
-  ///
-  /// [dialect] stamps the produced item so downstream UI resolves the right
-  /// backend badge/label. Jellyfin and Emby DTOs are field-identical, so the
-  /// mapping itself is shared.
   static MediaItem? mediaItem(
     Map<String, dynamic> item, {
     required ServerId serverId,
     String? serverName,
     required JellyfinImageAbsolutizer? absolutizer,
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
   }) {
     final id = item['Id'] as String?;
     if (id == null || id.isEmpty) return null;
@@ -213,7 +208,6 @@ class JellyfinMappers {
         : <String>[seriesBackdropPath];
 
     final mapped = JellyfinMediaItem(
-      dialect: dialect,
       id: id,
       kind: kind,
       guid: id,
@@ -286,7 +280,7 @@ class JellyfinMappers {
       moods: null,
       roles: _actors(item['People']),
       mediaVersions: _mediaVersions(item['MediaSources']),
-      // Neither dialect sends a library field on an item DTO: `ParentId` is a
+      // Jellyfin sends no library field on an item DTO: `ParentId` is a
       // season or physical folder and `SeriesStudio` is a studio, never the
       // owning CollectionFolder. Library identity comes only from explicit
       // stamps — scoped search, the Ancestors lookup, caller passthrough.
@@ -310,7 +304,6 @@ class JellyfinMappers {
     Map<String, dynamic> view, {
     required ServerId serverId,
     String? serverName,
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
     bool hidden = false,
   }) {
     final id = view['Id'] as String?;
@@ -319,7 +312,7 @@ class JellyfinMappers {
     final type = view['Type'] as String?;
     return MediaLibrary(
       id: id,
-      backend: dialect.backend,
+      backend: MediaBackend.jellyfin,
       title: view['Name'] as String? ?? t.libraries.fallbackTitle,
       kind: _libraryKindFromCollectionType(collectionType, type),
       defaultBrowseKinds: _defaultBrowseKindsFromCollectionType(collectionType, type),
@@ -466,9 +459,8 @@ class JellyfinMappers {
   /// A `Genres`/`Tags` style list, falling back to its `…Items` name-pair
   /// sibling when the plain array is absent.
   ///
-  /// Emby never returns the plain `Tags` array on an item DTO — only
-  /// `TagItems` — whatever `Fields` the request asks for (measured on Emby
-  /// 4.9.5), so reading the plain key alone silently drops every tag.
+  /// Reading the plain key alone would silently drop every tag of a DTO that
+  /// carries only the name pairs.
   static List<String>? _stringListOrNamePairs(Object? plain, Object? namePairs) {
     final direct = stringListFromRaw(plain);
     if (direct != null && direct.isNotEmpty) return direct;

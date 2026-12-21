@@ -2096,6 +2096,7 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String get serverTimedOut => '伺服器未及時回應';
 	@override String get responseNotJson => '伺服器回應不是有效的 JSON';
 	@override String responseMissingIdentity({required Object product}) => '回應缺少 ID 或伺服器名稱——這是 ${product} 伺服器嗎？';
+	@override String embyNotSupported({required Object product}) => '這是 Emby 伺服器。Plezy 僅連線至 ${product} 伺服器。';
 	@override String probeFailed({required Object error}) => '無法連線至伺服器：${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => '請輸入至少一個 ${product} 伺服器 URL';
 	@override String noReachableServer({required Object product}) => '找不到可連線的 ${product} 伺服器';
@@ -4743,6 +4744,7 @@ extension on TranslationsZhHant {
 			'addServer.serverTimedOut' => '伺服器未及時回應',
 			'addServer.responseNotJson' => '伺服器回應不是有效的 JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => '回應缺少 ID 或伺服器名稱——這是 ${product} 伺服器嗎？',
+			'addServer.embyNotSupported' => ({required Object product}) => '這是 Emby 伺服器。Plezy 僅連線至 ${product} 伺服器。',
 			'addServer.probeFailed' => ({required Object error}) => '無法連線至伺服器：${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => '請輸入至少一個 ${product} 伺服器 URL',
 			'addServer.noReachableServer' => ({required Object product}) => '找不到可連線的 ${product} 伺服器',

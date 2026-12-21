@@ -10,7 +10,6 @@ import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/services/library_events/library_event_service.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/library_events/library_event_socket.dart';
 import 'package:plezy/services/library_events/media_browser_library_event_socket.dart';
 import 'package:plezy/services/library_events/old_school_guide_events.dart';
@@ -367,7 +366,6 @@ MediaBrowserLibraryEventSocket _pushSocket({
   required LibraryEventChannelFactory channelFactory,
 }) => MediaBrowserLibraryEventSocket(
   serverId: ServerId('server_1'),
-  dialect: MediaBrowserDialect.jellyfin,
   baseUrl: () => 'http://server.invalid',
   accessToken: 'token',
   deviceId: 'device',

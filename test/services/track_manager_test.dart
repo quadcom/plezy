@@ -1881,7 +1881,7 @@ void main() {
       expect(messages, isEmpty);
     });
 
-    test('an account that cannot remember picks (Emby) makes them session-only, said once', () async {
+    test('an account that cannot remember picks makes them session-only, said once', () async {
       await SettingsService.getInstance();
       final player = _FakePlayer(
         tracks: const Tracks(audio: playerAudio, subtitle: playerSubs),
@@ -1889,7 +1889,7 @@ void main() {
       final messages = <String>[];
       final mgr = _make(
         player: player,
-        metadata: testMediaItem(id: 'emby1', backend: MediaBackend.emby, kind: MediaKind.movie),
+        metadata: testMediaItem(id: 'jf1', backend: MediaBackend.jellyfin, kind: MediaKind.movie),
         mediaInfo: _mediaInfoWithSubtitles(),
         memoryEnabler: (_) async => false,
         showMessage: (message, {duration}) => messages.add(message),

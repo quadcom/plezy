@@ -5,7 +5,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_backend.dart';
-import '../../media/media_browser_dialect.dart';
 import '../../theme/mono_tokens.dart';
 import '../../profiles/profile.dart';
 import '../../widgets/backend_badge.dart';
@@ -31,18 +30,17 @@ class AddConnectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scoped = targetProfile != null;
-    const jellyfinDialect = MediaBrowserDialect.jellyfin;
     final options = <_BackendOption>[
       _BackendOption(
         backend: MediaBackend.jellyfin,
-        title: t.addServer.connectToMediaBrowserCard(product: jellyfinDialect.productName),
+        title: t.addServer.connectToMediaBrowserCard(product: mediaServerProductName),
         subtitle: scoped
             ? t.addServer.connectToMediaBrowserCardSubtitleScoped(
-                product: jellyfinDialect.productName,
+                product: mediaServerProductName,
                 name: targetProfile!.displayName,
               )
             : t.addServer.connectToMediaBrowserCardSubtitle,
-        builder: (_) => AddJellyfinScreen(targetProfile: targetProfile, dialect: jellyfinDialect),
+        builder: (_) => AddJellyfinScreen(targetProfile: targetProfile),
       ),
       if (scoped)
         _BackendOption(

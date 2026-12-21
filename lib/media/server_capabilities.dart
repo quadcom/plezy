@@ -15,7 +15,7 @@ class ServerCapabilities {
 
   /// Backend has a recording/DVR API wired in this app. Channel listing is
   /// gated by [liveTv]; this flag enables the additional recordings/scheduling
-  /// UI. Plex serves `/media/subscriptions`; Jellyfin and Emby adapt
+  /// UI. Plex serves `/media/subscriptions`; Jellyfin adapts
   /// `/LiveTv/Timers` + `/LiveTv/SeriesTimers`.
   final bool liveTvDvr;
 
@@ -55,7 +55,7 @@ class ServerCapabilities {
 
   /// Server pushes library-content change notifications over a websocket the
   /// app can subscribe to (#1646). Plex: `/:/websockets/notifications`
-  /// timeline entries; Jellyfin/Emby: `LibraryChanged` on the session socket.
+  /// timeline entries; Jellyfin: `LibraryChanged` on the session socket.
   /// Whether a *specific* server's socket is reachable (reverse proxies may
   /// not upgrade) is a runtime concern handled by [LibraryEventService]'s
   /// silent degradation.
@@ -103,33 +103,5 @@ class ServerCapabilities {
     instantMix: true,
     libraryChangeEvents: true,
     searchFacets: true,
-  );
-
-  /// Defaults for an Emby server.
-  ///
-  /// `continueWatchingRemoval` is the one flag where Emby is ahead of Jellyfin:
-  /// `POST /Users/{uid}/Items/{id}/HideFromResume` drops an item from Continue
-  /// Watching while keeping its resume position, and Jellyfin 10.11 has no
-  /// equivalent route.
-  ///
-  /// Scrub thumbnails take a different transport than Jellyfin's: Emby has no
-  /// `Trickplay` item field or sprite-sheet route, so the player loads a
-  /// Roku-format BIF from `/Videos/{id}/index.bif` instead — the same wire
-  /// format Plex serves, parsed by the same `BifThumbnailService`. Emby only
-  /// fills the endpoint once its own preview-extraction task has run; a server
-  /// that has not generated frames answers with a header-only BIF, which
-  /// parses to zero frames and keeps the seek-bar tooltip suppressed.
-  static const ServerCapabilities emby = ServerCapabilities(
-    liveTv: true,
-    liveTvDvr: true,
-    videoTranscoding: true,
-    numericUserRating: false,
-    userFavorites: true,
-    continueWatchingRemoval: true,
-    richMetadataEdit: true,
-    scrubThumbnails: true,
-    folderGrouping: true,
-    instantMix: true,
-    libraryChangeEvents: true,
   );
 }

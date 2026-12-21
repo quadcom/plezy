@@ -2095,6 +2095,7 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String get serverTimedOut => '服务器未及时响应';
 	@override String get responseNotJson => '服务器响应不是有效的 JSON';
 	@override String responseMissingIdentity({required Object product}) => '响应中缺少 ID 或服务器名称——这是 ${product} 服务器吗？';
+	@override String embyNotSupported({required Object product}) => '这是 Emby 服务器。Plezy 仅连接 ${product} 服务器。';
 	@override String probeFailed({required Object error}) => '无法连接到服务器：${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => '请输入至少一个 ${product} 服务器 URL';
 	@override String noReachableServer({required Object product}) => '未找到可连接的 ${product} 服务器';
@@ -4742,6 +4743,7 @@ extension on TranslationsZh {
 			'addServer.serverTimedOut' => '服务器未及时响应',
 			'addServer.responseNotJson' => '服务器响应不是有效的 JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => '响应中缺少 ID 或服务器名称——这是 ${product} 服务器吗？',
+			'addServer.embyNotSupported' => ({required Object product}) => '这是 Emby 服务器。Plezy 仅连接 ${product} 服务器。',
 			'addServer.probeFailed' => ({required Object error}) => '无法连接到服务器：${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => '请输入至少一个 ${product} 服务器 URL',
 			'addServer.noReachableServer' => ({required Object product}) => '未找到可连接的 ${product} 服务器',

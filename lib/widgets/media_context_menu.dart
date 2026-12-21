@@ -158,7 +158,7 @@ List<_MenuAction> _syncDownloadMenuActions({
 bool isMediaDeletionAllowed({required MediaBackend? itemBackend, required bool? resolvedItemPermission}) =>
     switch (itemBackend) {
       null => false,
-      MediaBackend.jellyfin || MediaBackend.emby => resolvedItemPermission == true,
+      MediaBackend.jellyfin => resolvedItemPermission == true,
     };
 
 /// A reusable wrapper widget that adds a context menu (long press / right click)
@@ -1073,7 +1073,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
 
   /// Quick-tag flow: load the editable draft, let the user toggle the 'label'
   /// field in [TagEditDialog] with server/recents suggestions, then save
-  /// through the adapter so Plex tag diffs and Emby name-pair writes apply.
+  /// through the adapter so its tag diffs apply.
   Future<void> _showQuickTagDialog(BuildContext context, MediaItem item) async {
     final client = _getMediaClientForItem();
     final profileId = context.read<ActiveProfileProvider>().activeId;

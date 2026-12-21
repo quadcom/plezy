@@ -4,13 +4,12 @@ mixin _JellyfinCollectionMethods on _JellyfinClientInternals {
   static const int _collectionsPageSize = 36;
 
   /// BoxSets live in a single server-wide collections folder, not under each
-  /// library. Both dialects discard `ParentId` for a BoxSet-only query —
-  /// Emby nulls it outright, Jellyfin does the same (10.11+ additionally
+  /// library. Jellyfin discards `ParentId` for a BoxSet-only query (10.11+ additionally
   /// scopes by linked-child ancestors only when the parent is a real
   /// library). The collections view is therefore only a gate, not a scope:
   /// servers where the virtual folder is missing, renamed, or recreated with
   /// a new id would list nothing while collections still exist (#2373).
-  /// Querying globally matches what the Emby/Jellyfin per-library Collections
+  /// Querying globally matches what Jellyfin's per-library Collections
   /// tabs actually return.
   @override
   Future<LibraryPage<MediaItem>> fetchCollectionsPage(

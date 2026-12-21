@@ -204,7 +204,6 @@ mixin _JellyfinImageDownloadMethods on _JellyfinClientInternals {
     return buildJellyfinDownloadConversionUrl(
       baseUrl: connection.baseUrl,
       accessToken: connection.accessToken,
-      tokenQueryParam: connection.dialect.tokenQueryParam,
       deviceId: connection.deviceId,
       itemId: itemId,
       playSessionId: 'plezy-download-${DateTime.now().microsecondsSinceEpoch}',

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/screens/settings/add_connection_screen.dart';
 import 'package:plezy/screens/settings/add_jellyfin_screen.dart';
@@ -45,12 +44,11 @@ void main() {
     return tester.widget<AddJellyfinScreen>(find.byType(AddJellyfinScreen));
   }
 
-  testWidgets('the PlezyFin card opens the Jellyfin dialect', (tester) async {
+  testWidgets('the PlezyFin card opens the add-server screen', (tester) async {
     await tester.pumpWidget(app(const AddConnectionScreen()));
     await tester.pumpAndSettle();
 
     final screen = await tapCard(tester, 'Connect to PlezyFin');
-    expect(screen.dialect, MediaBrowserDialect.jellyfin);
     expect(screen.targetProfile, isNull);
     expect(find.text('Add PlezyFin server'), findsOneWidget);
   });
@@ -64,7 +62,6 @@ void main() {
     expect(find.byType(FocusableWrapper), findsNWidgets(2));
 
     final screen = await tapCard(tester, 'Connect to PlezyFin');
-    expect(screen.dialect, MediaBrowserDialect.jellyfin);
     expect(screen.targetProfile?.id, target.id);
   });
 

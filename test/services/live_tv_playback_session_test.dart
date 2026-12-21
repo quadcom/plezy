@@ -16,16 +16,15 @@ import 'package:plezy/utils/media_server_timeouts.dart';
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
 
-/// Pins the [LiveTvPlaybackSession] lifecycle on the PlezyFin (Jellyfin) and
-/// Emby backends — the protocol that used to be hand-rolled inside the
+/// Pins the [LiveTvPlaybackSession] lifecycle on the PlezyFin (Jellyfin)
+/// backend — the protocol that used to be hand-rolled inside the
 /// player's live methods: tune → lazy stream URL, timeouts, and
 /// recover-with-degradation.
 void main() {
   for (final (connection, liveContainers) in [
     (testJellyfinConnection(), ['mp4', 'ts']),
-    (testEmbyConnection(), ['ts']),
   ]) {
-    test('${connection.dialect.productName} allows cold live tune and recovery beyond ten seconds', () {
+    test('PlezyFin allows cold live tune and recovery beyond ten seconds', () {
       fakeAsync((async) {
         var negotiations = 0;
         final client = JellyfinClient.forTesting(
@@ -78,50 +77,47 @@ void main() {
       });
     });
 
-    test(
-      '${connection.dialect.productName} stops waiting for a stuck live tune at thirty seconds without hanging up',
-      () {
-        fakeAsync((async) {
-          final transport = _HangingLiveTuneClient();
-          final client = JellyfinClient.forTesting(connection: connection, httpClient: transport);
-          try {
-            Object? failure;
-            unawaited(
-              client.liveTv
-                  .startPlayback('channel-1')
-                  .then<void>(
-                    (_) => fail('A stuck tuner must not start playback'),
-                    onError: (Object error) {
-                      failure = error;
-                    },
-                  ),
-            );
-            async.elapse(const Duration(seconds: 29));
-            expect(failure, isNull);
-            async.elapse(const Duration(seconds: 1));
-            expect(
-              failure,
-              isA<MediaServerHttpException>().having((e) => e.type, 'type', MediaServerHttpErrorType.connectionTimeout),
-            );
-            // The server opens the tuner whether or not we are still connected
-            // (#2394); hanging up would drop the only answer that names it.
-            expect(transport.aborted, isFalse);
-            async.elapse(MediaServerTimeouts.tuneTransport);
-            expect(transport.aborted, isTrue, reason: 'a dead connection is still bounded');
-            expect(transport.requests, 1, reason: 'a tune is never replayed');
-          } finally {
-            client.close();
-            async.flushMicrotasks();
-          }
-        });
-      },
-    );
+    test('PlezyFin stops waiting for a stuck live tune at thirty seconds without hanging up', () {
+      fakeAsync((async) {
+        final transport = _HangingLiveTuneClient();
+        final client = JellyfinClient.forTesting(connection: connection, httpClient: transport);
+        try {
+          Object? failure;
+          unawaited(
+            client.liveTv
+                .startPlayback('channel-1')
+                .then<void>(
+                  (_) => fail('A stuck tuner must not start playback'),
+                  onError: (Object error) {
+                    failure = error;
+                  },
+                ),
+          );
+          async.elapse(const Duration(seconds: 29));
+          expect(failure, isNull);
+          async.elapse(const Duration(seconds: 1));
+          expect(
+            failure,
+            isA<MediaServerHttpException>().having((e) => e.type, 'type', MediaServerHttpErrorType.connectionTimeout),
+          );
+          // The server opens the tuner whether or not we are still connected
+          // (#2394); hanging up would drop the only answer that names it.
+          expect(transport.aborted, isFalse);
+          async.elapse(MediaServerTimeouts.tuneTransport);
+          expect(transport.aborted, isTrue, reason: 'a dead connection is still bounded');
+          expect(transport.requests, 1, reason: 'a tune is never replayed');
+        } finally {
+          client.close();
+          async.flushMicrotasks();
+        }
+      });
+    });
 
     for (final (name, answerAfter, expectedCloses) in [
       ('closes the stream of a tune that answers after its caller gave up', const Duration(seconds: 45), ['live-1']),
       ('keeps the stream of a tune that answers in time', const Duration(seconds: 29), <String>[]),
     ]) {
-      test('${connection.dialect.productName} $name', () {
+      test('PlezyFin $name', () {
         fakeAsync((async) {
           final followUps = <Uri>[];
           final client = JellyfinClient.forTesting(
@@ -167,7 +163,7 @@ void main() {
       ('VOD opening a source', false, true),
       ('live metadata without opening a source', true, false),
     ]) {
-      test('${connection.dialect.productName} keeps the ten-second timeout for $name', () {
+      test('PlezyFin keeps the ten-second timeout for $name', () {
         fakeAsync((async) {
           final transport = _HangingLiveTuneClient();
           final client = JellyfinClient.forTesting(connection: connection, httpClient: transport);
@@ -198,7 +194,7 @@ void main() {
       });
     }
 
-    test('${connection.dialect.productName} scopes HLS containers to live tune and recovery, not VOD', () async {
+    test('PlezyFin scopes HLS containers to live tune and recovery, not VOD', () async {
       final negotiations = <Map<String, dynamic>>[];
       final client = JellyfinClient.forTesting(
         connection: connection,

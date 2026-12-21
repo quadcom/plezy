@@ -2324,6 +2324,7 @@
     "serverTimedOut": "The server did not respond in time",
     "responseNotJson": "The server response was not valid JSON",
     "responseMissingIdentity": "The response is missing an ID or server name — is this a ${product} server?",
+    "embyNotSupported": "This is an Emby server. Plezy connects to ${product} servers only.",
     "probeFailed": "Could not reach the server: ${error}",
     "enterAtLeastOneUrl": "Enter at least one ${product} server URL",
     "noReachableServer": "No reachable ${product} server was found",

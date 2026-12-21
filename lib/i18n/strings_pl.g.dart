@@ -2122,6 +2122,7 @@ class _Translations$addServer$pl extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Serwer nie odpowiedział w wymaganym czasie';
 	@override String get responseNotJson => 'Odpowiedź serwera ma nieprawidłowy format JSON';
 	@override String responseMissingIdentity({required Object product}) => 'W odpowiedzi brakuje identyfikatora lub nazwy serwera — czy to serwer ${product}?';
+	@override String embyNotSupported({required Object product}) => 'To jest serwer Emby. Plezy łączy się tylko z serwerami ${product}.';
 	@override String probeFailed({required Object error}) => 'Nie udało się połączyć z serwerem: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Wprowadź co najmniej jeden adres URL serwera ${product}';
 	@override String noReachableServer({required Object product}) => 'Nie znaleziono żadnego osiągalnego serwera ${product}';
@@ -4775,6 +4776,7 @@ extension on TranslationsPl {
 			'addServer.serverTimedOut' => 'Serwer nie odpowiedział w wymaganym czasie',
 			'addServer.responseNotJson' => 'Odpowiedź serwera ma nieprawidłowy format JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'W odpowiedzi brakuje identyfikatora lub nazwy serwera — czy to serwer ${product}?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'To jest serwer Emby. Plezy łączy się tylko z serwerami ${product}.',
 			'addServer.probeFailed' => ({required Object error}) => 'Nie udało się połączyć z serwerem: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Wprowadź co najmniej jeden adres URL serwera ${product}',
 			'addServer.noReachableServer' => ({required Object product}) => 'Nie znaleziono żadnego osiągalnego serwera ${product}',

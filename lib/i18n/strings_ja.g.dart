@@ -2095,6 +2095,7 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String get serverTimedOut => 'サーバーが時間内に応答しませんでした';
 	@override String get responseNotJson => 'サーバーのレスポンスが有効なJSONではありません';
 	@override String responseMissingIdentity({required Object product}) => 'レスポンスにIDまたはサーバー名がありません。これは${product}サーバーですか？';
+	@override String embyNotSupported({required Object product}) => 'これは Emby サーバーです。Plezy は ${product} サーバーにのみ接続します。';
 	@override String probeFailed({required Object error}) => 'サーバーに接続できませんでした: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => '${product}サーバーのURLを1つ以上入力してください';
 	@override String noReachableServer({required Object product}) => '接続可能な${product}サーバーが見つかりませんでした';
@@ -4742,6 +4743,7 @@ extension on TranslationsJa {
 			'addServer.serverTimedOut' => 'サーバーが時間内に応答しませんでした',
 			'addServer.responseNotJson' => 'サーバーのレスポンスが有効なJSONではありません',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'レスポンスにIDまたはサーバー名がありません。これは${product}サーバーですか？',
+			'addServer.embyNotSupported' => ({required Object product}) => 'これは Emby サーバーです。Plezy は ${product} サーバーにのみ接続します。',
 			'addServer.probeFailed' => ({required Object error}) => 'サーバーに接続できませんでした: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => '${product}サーバーのURLを1つ以上入力してください',
 			'addServer.noReachableServer' => ({required Object product}) => '接続可能な${product}サーバーが見つかりませんでした',

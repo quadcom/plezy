@@ -2118,6 +2118,7 @@
     "serverTimedOut": "서버가 제시간에 응답하지 않았습니다",
     "responseNotJson": "서버 응답이 유효한 JSON이 아닙니다",
     "responseMissingIdentity": "응답에 ID 또는 서버 이름이 없습니다. 이 서버가 ${product} 서버인가요?",
+    "embyNotSupported": "Emby 서버입니다. Plezy는 ${product} 서버에만 연결됩니다.",
     "probeFailed": "서버에 연결할 수 없습니다: ${error}",
     "enterAtLeastOneUrl": "${product} 서버 URL을 하나 이상 입력하세요",
     "noReachableServer": "연결 가능한 ${product} 서버를 찾을 수 없습니다",

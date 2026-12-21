@@ -311,8 +311,7 @@ class AccountPreferencesCapabilities {
   /// `SettingsService.rememberTrackSelections` toggle is the one opt-in, the
   /// only answer available for Plex, and the one the playback path reads. The
   /// server, though, records and applies the stream indexes Plezy reports
-  /// only while these flags are on
-  /// ([MediaBrowserDialect.persistsTrackSelectionsViaAccountFlags]), so
+  /// only while these flags are on, so
   /// `TrackManager` turns the flag for a picked track type on when the local
   /// toggle needs it. One direction only — nothing here turns them off — which
   /// is the rule for which side wins that a second switch would have lacked.
@@ -335,27 +334,6 @@ class AccountPreferencesCapabilities {
       AccountPreferenceKey.displayCollectionsView,
       AccountPreferenceKey.rewatchingInNextUp,
       AccountPreferenceKey.searchScope,
-    },
-    subtitleModes: _mediaBrowserSubtitleModes,
-  );
-
-  /// Emby: the same `UserConfiguration` field set, minus rewatching —
-  /// `/Shows/NextUp` has no `EnableRewatching` there
-  /// ([MediaBrowserDialect.supportsNextUpRewatching]) — and minus the remember
-  /// flags, whose effect on Emby playback defaults is unverified
-  /// ([MediaBrowserDialect.persistsTrackSelectionsViaAccountFlags]); storing
-  /// either would promise behaviour the server may not deliver. The search
-  /// ticks ([AccountPreferenceKey.searchScope]) stay on the device there: Emby
-  /// has no search-facet routes wired in Plezy.
-  static const emby = AccountPreferencesCapabilities(
-    supportedKeys: {
-      AccountPreferenceKey.preferredAudioLanguage,
-      AccountPreferenceKey.autoSelectAudio,
-      AccountPreferenceKey.preferredSubtitleLanguage,
-      AccountPreferenceKey.subtitleMode,
-      AccountPreferenceKey.displayMissingEpisodes,
-      AccountPreferenceKey.hidePlayedInLatest,
-      AccountPreferenceKey.displayCollectionsView,
     },
     subtitleModes: _mediaBrowserSubtitleModes,
   );

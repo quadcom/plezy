@@ -27,7 +27,7 @@ Set<String>? _myMediaExcludes(MediaServerResponse? response) {
 }
 
 /// Keys stored in the account's `DisplayPreferences` row rather than
-/// `UserConfiguration`, which has no field for either on any dialect.
+/// `UserConfiguration`, which has no field for either.
 const _displayPreferenceKeys = {AccountPreferenceKey.rewatchingInNextUp, AccountPreferenceKey.searchScope};
 
 /// Account preferences span two server stores: `UserConfiguration` for the
@@ -67,10 +67,7 @@ mixin _JellyfinAccountPreferencesMethods on _JellyfinClientInternals {
     AccountPreferencesPatch patch, {
     void Function()? checkCurrent,
   }) async {
-    (dialect == MediaBrowserDialect.emby
-            ? AccountPreferencesCapabilities.emby
-            : AccountPreferencesCapabilities.jellyfin)
-        .validate(patch);
+    AccountPreferencesCapabilities.jellyfin.validate(patch);
     checkCurrent?.call();
     final configurationPatch = AccountPreferencesPatch({
       for (final entry in patch.values.entries)

@@ -2104,6 +2104,7 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Server oʻz vaqtida javob bermadi';
 	@override String get responseNotJson => 'Server javobi yaroqli JSON emas';
 	@override String responseMissingIdentity({required Object product}) => 'Javobda ID yoki server nomi yoʻq — bu ${product} serverimi?';
+	@override String embyNotSupported({required Object product}) => 'Bu Emby serveri. Plezy faqat ${product} serverlariga ulanadi.';
 	@override String probeFailed({required Object error}) => 'Serverga ulanib boʻlmadi: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Kamida bitta ${product} server URL-ini kiriting';
 	@override String noReachableServer({required Object product}) => 'Ulanish mumkin boʻlgan ${product} serveri topilmadi';
@@ -4753,6 +4754,7 @@ extension on TranslationsUz {
 			'addServer.serverTimedOut' => 'Server oʻz vaqtida javob bermadi',
 			'addServer.responseNotJson' => 'Server javobi yaroqli JSON emas',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'Javobda ID yoki server nomi yoʻq — bu ${product} serverimi?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Bu Emby serveri. Plezy faqat ${product} serverlariga ulanadi.',
 			'addServer.probeFailed' => ({required Object error}) => 'Serverga ulanib boʻlmadi: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Kamida bitta ${product} server URL-ini kiriting',
 			'addServer.noReachableServer' => ({required Object product}) => 'Ulanish mumkin boʻlgan ${product} serveri topilmadi',

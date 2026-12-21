@@ -7,7 +7,6 @@ import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/account_preferences.dart';
 import 'package:plezy/media/account_ref.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/providers/account_preferences_controller.dart';
@@ -128,47 +127,23 @@ void main() {
       expect(jsonDecode(posts.last.body), containsPair('RememberSubtitleSelections', true));
     });
 
-    test('an Emby account cannot be asked to remember picks and is not written', () async {
+    test('local default selects its own preferences without reachable-account substitution', () async {
       final fixture = await _Fixture.local();
       addTearDown(fixture.dispose);
       await fixture.controller.ensureActiveLoaded();
-      final borrowed = testJellyfinConnection(dialect: MediaBrowserDialect.emby);
+      final borrowed = testJellyfinConnection();
       await fixture.bindBorrowed(borrowed);
       await pumpEventQueue();
-      var requests = 0;
-      fixture.registerBorrowedClient(
-        borrowed,
-        configuration: {'RememberAudioSelections': false},
-        onRequest: () => requests++,
-      );
-      final ref = AccountRef.mediaBrowser(backend: MediaBackend.emby, connectionId: borrowed.id);
-
-      expect(
-        await fixture.controller.ensureRemembersTrackSelections(ref, AccountPreferenceKey.rememberAudioSelections),
-        isFalse,
-      );
-      expect(requests, 0);
+      await fixture.controller.ensureActiveLoaded();
+      expect(fixture.controller.activePreferences, isNull);
+      fixture.registerBorrowedClient(borrowed, language: 'deu');
+      await fixture.controller.ensureActiveLoaded();
+      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
+      await fixture.stack.profileConnections.setDefault(fixture.stack.active.activeId!, _Fixture.selectedOwner.id);
+      await pumpEventQueue();
+      await fixture.controller.ensureActiveLoaded();
+      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
     });
-
-    for (final dialect in MediaBrowserDialect.values) {
-      test('local $dialect default selects its own preferences without reachable-account substitution', () async {
-        final fixture = await _Fixture.local();
-        addTearDown(fixture.dispose);
-        await fixture.controller.ensureActiveLoaded();
-        final borrowed = testJellyfinConnection(dialect: dialect);
-        await fixture.bindBorrowed(borrowed);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences, isNull);
-        fixture.registerBorrowedClient(borrowed, language: 'deu');
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
-        await fixture.stack.profileConnections.setDefault(fixture.stack.active.activeId!, _Fixture.selectedOwner.id);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
-      });
-    }
 
     test('an old load cannot repopulate preferences after A to B to A', () async {
       final fixture = await _Fixture.local();

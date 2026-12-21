@@ -16,6 +16,7 @@ import '../utils/app_logger.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'storage_service.dart';
+import '../media/media_backend.dart';
 
 /// Manages multiple media-server connections simultaneously.
 ///
@@ -83,7 +84,7 @@ class MultiServerManager {
   /// the public machine id as the server id.
   ///
   /// These private members retain their Jellyfin-era names because one
-  /// [JellyfinClient] implements both the Jellyfin and Emby dialects.
+  /// [JellyfinClient] talks to Jellyfin (PlezyFin) servers.
   final Map<String, JellyfinClient> _jellyfinByCompoundId = {};
   final Map<String, String> _activeJellyfinMachine = {};
   final Map<String, HealthStatus> _jellyfinHealthByCompoundId = {};
@@ -296,7 +297,7 @@ class MultiServerManager {
       var endpointSelectionValidated = false;
       if (connection.baseUrls.length > 1) {
         try {
-          final endpoint = await JellyfinEndpointDiscovery(dialect: connection.dialect).raceEndpoints(
+          final endpoint = await JellyfinEndpointDiscovery().raceEndpoints(
             connection.baseUrls,
             preferredUrl: connection.baseUrl,
             expectedMachineId: connection.serverMachineId,
@@ -313,7 +314,7 @@ class MultiServerManager {
           endpointSelectionValidated = true;
         } catch (e, st) {
           appLogger.w(
-            '${connection.dialect.productName} endpoint race failed; using only the stored active endpoint',
+            '$mediaServerProductName endpoint race failed; using only the stored active endpoint',
             error: e.runtimeType,
             stackTrace: st,
           );
@@ -366,7 +367,7 @@ class MultiServerManager {
       _applyHealth(ServerId(machineId), health);
 
       appLogger.i(
-        'Added ${resolvedConnection.dialect.productName} server: '
+        'Added $mediaServerProductName server: '
         '${resolvedConnection.serverName}${healthy ? '' : ' (unhealthy)'}',
       );
       if (_connectivitySubscription == null && healthy) {
@@ -375,7 +376,7 @@ class MultiServerManager {
       return healthy;
     } catch (e, stackTrace) {
       appLogger.e(
-        'Failed to add ${connection.dialect.productName} server ${connection.serverName}',
+        'Failed to add $mediaServerProductName server ${connection.serverName}',
         error: e,
         stackTrace: stackTrace,
       );
@@ -400,8 +401,7 @@ class MultiServerManager {
   /// precedes this check.
   @visibleForTesting
   static bool canReuseJellyfinClient({required JellyfinConnection live, required JellyfinConnection incoming}) {
-    return live.dialect == incoming.dialect &&
-        live.accessToken == incoming.accessToken &&
+    return live.accessToken == incoming.accessToken &&
         live.deviceId == incoming.deviceId &&
         setEquals(live.baseUrls.toSet(), incoming.baseUrls.toSet());
   }
@@ -668,7 +668,7 @@ class MultiServerManager {
     final expectedCompoundId = client.connection.id;
     try {
       appLogger.d(
-        'Attempting reconnection for ${client.connection.dialect.productName} server '
+        'Attempting reconnection for $mediaServerProductName server '
         '${client.connection.serverName}',
       );
       final status = await client.checkHealth();

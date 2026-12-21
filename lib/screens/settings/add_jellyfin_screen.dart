@@ -15,7 +15,6 @@ import '../../focus/focusable_button.dart';
 import '../../focus/focusable_text_field.dart';
 import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
-import '../../media/media_browser_dialect.dart';
 import '../../mixins/controller_disposer_mixin.dart';
 import '../../profiles/active_profile_binder.dart';
 import '../../profiles/active_profile_provider.dart';
@@ -38,12 +37,16 @@ import '../profile/profile_switch_screen.dart';
 import 'async_form_state_mixin.dart';
 import 'connection_persistence.dart';
 import 'quick_connect_flow_mixin.dart';
+import '../../media/media_backend.dart';
 
 /// Jellyfin server built into this build with `--dart-define=PLEZY_JELLYFIN_URL=<address>`, or empty.
 /// The quadcom fork sets it so the people it is shared with never need the
 /// address: the Jellyfin add-server screen starts on it and, where the QR code
 /// fits, goes straight to Quick Connect.
 const String builtInJellyfinUrl = String.fromEnvironment('PLEZY_JELLYFIN_URL');
+
+/// Placeholder host shown in the server URL field. A URL, so not localized.
+const _exampleBaseUrl = 'https://jellyfin.example.com';
 
 @visibleForTesting
 Future<String> resolveJellyfinClientVersion({Future<PackageInfo> Function()? packageInfoLoader}) async {
@@ -81,10 +84,10 @@ bool shouldPromptForJellyfinProfileSelection({
   return targetProfile == null && activeProfile == null && hasProfiles;
 }
 
-/// Three-step form to add a Jellyfin or Emby server:
-///   1. Probe URL candidates (`/System/Info/Public`).
-///   2. Username + password (`/Users/AuthenticateByName`) or Quick Connect
-///      when supported by the selected [dialect].
+/// Three-step form to add a PlezyFin (Jellyfin) server:
+///   1. Probe URL candidates (`/System/Info/Public`). An Emby server is
+///      refused here.
+///   2. Username + password (`/Users/AuthenticateByName`) or Quick Connect.
 ///   3. Persist via [ConnectionRegistry] and create a [ProfileConnection]
 ///      row binding the server to [targetProfile] (or the active profile,
 ///      if not provided). When the target *is* the active profile we also
@@ -95,10 +98,8 @@ class AddJellyfinScreen extends StatefulWidget {
   /// [ProfileConnection] row. When null, falls back to the currently active
   /// profile (typical for the global Connections screen entry point).
   final Profile? targetProfile;
-  final MediaBrowserDialect dialect;
 
-  /// Address filled in and probed as the screen opens, for the Jellyfin
-  /// dialect only. Defaults to [builtInJellyfinUrl]; empty means none.
+  /// Address filled in and probed as the screen opens. Defaults to [builtInJellyfinUrl]; empty means none.
   final String initialServerUrl;
 
   /// Fork: sign in on the initial server as the `plezy-dev` test user, without a person (dev-login test
@@ -110,7 +111,6 @@ class AddJellyfinScreen extends StatefulWidget {
   const AddJellyfinScreen({
     super.key,
     this.targetProfile,
-    this.dialect = MediaBrowserDialect.jellyfin,
     this.initialServerUrl = builtInJellyfinUrl,
     this.devLogin = false,
     @visibleForTesting this._authServiceFactory,
@@ -152,7 +152,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   void initState() {
     super.initState();
     unawaited(_discoverLocalServers());
-    final initialUrl = widget.dialect == MediaBrowserDialect.jellyfin ? widget.initialServerUrl.trim() : '';
+    final initialUrl = widget.initialServerUrl.trim();
     if (initialUrl.isNotEmpty) unawaited(_openOnInitialServer(initialUrl));
   }
 
@@ -180,7 +180,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   Future<List<JellyfinConnection>> _existingConnections() async {
     try {
       final all = await context.read<ConnectionRegistry>().list();
-      return all.whereType<JellyfinConnection>().where((c) => c.dialect == widget.dialect).toList();
+      return all.whereType<JellyfinConnection>().toList();
     } on ProviderNotFoundException {
       // No ConnectionRegistry in the tree (tests / isolated subtrees).
       return const [];
@@ -210,17 +210,13 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     final attemptId = ++_localDiscoveryAttemptId;
     try {
       final existing = (await _existingConnections()).map(
-        (c) =>
-            DiscoveredJellyfinServer(address: c.baseUrl, id: c.serverMachineId, name: c.serverName, dialect: c.dialect),
+        (c) => DiscoveredJellyfinServer(address: c.baseUrl, id: c.serverMachineId, name: c.serverName),
       );
 
       final factory = widget._localDiscoveryFactory;
       final lanServers = factory != null
           ? await factory()
-          : await JellyfinLanDiscoveryService().discover(
-              dialect: widget.dialect,
-              responseWindow: const Duration(milliseconds: 1300),
-            );
+          : await JellyfinLanDiscoveryService().discover(responseWindow: const Duration(milliseconds: 1300));
       if (!mounted || attemptId != _localDiscoveryAttemptId) return;
 
       // Deduplicate by machine ID
@@ -233,7 +229,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         _syncDiscoveredServerFocusNodes(servers);
       });
     } catch (e, st) {
-      appLogger.w('Add ${widget.dialect.productName} local discovery failed', error: e, stackTrace: st);
+      appLogger.w('Add $mediaServerProductName local discovery failed', error: e, stackTrace: st);
       if (!mounted || attemptId != _localDiscoveryAttemptId) return;
       setState(() => _isDiscoveringLocalServers = false);
     }
@@ -267,9 +263,9 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   /// as the screen opens; it goes straight to Quick Connect wherever the QR
   /// code shows, not only on TV.
   Future<void> _probe({bool fromInitialServer = false}) async {
-    final input = JellyfinEndpointDiscovery.buildUserInputCandidates(_enteredUrls(), dialect: widget.dialect);
+    final input = JellyfinEndpointDiscovery.buildUserInputCandidates(_enteredUrls());
     if (input.probeBaseUrls.isEmpty) {
-      setErrorText(t.addServer.enterMediaBrowserUrlError(product: widget.dialect.productName));
+      setErrorText(t.addServer.enterMediaBrowserUrlError(product: mediaServerProductName));
       return;
     }
     final autoStartQuickConnect = await runAsync<bool>(
@@ -288,10 +284,9 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           requestFocusAfterFrame(_urlFocus);
           return false;
         }
-        final serverDialect = endpoint.serverInfo.dialect ?? widget.dialect;
-        final qcEnabled = widget.dialect.supportsQuickConnect && serverDialect.supportsQuickConnect
-            ? await auth.isQuickConnectEnabled(endpoint.activeBaseUrl)
-            : false;
+        // An Emby server is refused before any sign-in is offered.
+        JellyfinConnectionAuthService.requireSupportedServer(endpoint.serverInfo);
+        final qcEnabled = await auth.isQuickConnectEnabled(endpoint.activeBaseUrl);
         if (!mounted) return false;
         setState(() {
           _serverEndpoint = endpoint;
@@ -347,7 +342,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
       },
       errorMapper: (e) {
         if (e is MediaServerAuthException) return e.display ?? e.message;
-        appLogger.e('Add ${widget.dialect.productName} failed', error: e);
+        appLogger.e('Add $mediaServerProductName failed', error: e);
         return t.addServer.signInFailed(error: e.toString());
       },
     );
@@ -357,7 +352,6 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     final info = _serverInfo;
     final endpoint = _serverEndpoint;
     if (info == null || endpoint == null) return;
-    if (!widget.dialect.supportsQuickConnect || !(info.dialect ?? widget.dialect).supportsQuickConnect) return;
     final attemptId = beginQuickConnectAttempt();
     await runAsync<void>(
       () async {
@@ -504,7 +498,6 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
       clientName: jellyfinClientName(identity),
       clientVersion: clientVersion,
       deviceName: jellyfinDeviceName(identity),
-      dialect: widget.dialect,
     );
   }
 
@@ -512,9 +505,9 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return FocusedScrollScaffold(
-      title: Text(t.addServer.addMediaBrowserTitle(product: widget.dialect.productName)),
+      title: Text(t.addServer.addMediaBrowserTitle(product: mediaServerProductName)),
       slivers: [
-        if (widget.dialect.supportsQuickConnect && quickConnectCode != null)
+        if (quickConnectCode != null)
           SliverFillRemaining(
             hasScrollBody: false,
             child: Padding(
@@ -577,7 +570,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         decoration: InputDecoration(
           labelText: t.addServer.serverUrls,
           // URL example — intentionally not localized.
-          hintText: widget.dialect.exampleBaseUrl,
+          hintText: _exampleBaseUrl,
           helperText: _serverInfo == null ? t.addServer.serverUrlsHelper : null,
           prefixIcon: const AppIcon(Symbols.link_rounded, fill: 1),
         ),
@@ -642,7 +635,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
             label: Text(t.addServer.signIn),
           ),
         ),
-        if (widget.dialect.supportsQuickConnect && _quickConnectEnabled) ...[
+        if (_quickConnectEnabled) ...[
           const SizedBox(height: 12),
           FocusableButton(
             focusNode: _quickConnectFocus,
@@ -677,7 +670,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
               children: [
                 Text(_serverInfo!.serverName, style: theme.textTheme.titleSmall),
                 Text(
-                  '${widget.dialect.productName} ${_serverInfo!.version}',
+                  '$mediaServerProductName ${_serverInfo!.version}',
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
                 ),
               ],
@@ -717,7 +710,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                t.addServer.searchingLocalMediaBrowserServers(product: widget.dialect.productName),
+                t.addServer.searchingLocalMediaBrowserServers(product: mediaServerProductName),
                 style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
               ),
             ),
@@ -730,10 +723,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     final tokensRef = tokens(context);
     return [
       const SizedBox(height: 16),
-      Text(
-        t.addServer.localMediaBrowserServers(product: widget.dialect.productName),
-        style: theme.textTheme.titleSmall,
-      ),
+      Text(t.addServer.localMediaBrowserServers(product: mediaServerProductName), style: theme.textTheme.titleSmall),
       const SizedBox(height: 8),
       for (final (i, server) in _localServers.indexed) ...[
         if (i > 0) SizedBox(height: tokensRef.groupGap),

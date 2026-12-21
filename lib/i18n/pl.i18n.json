@@ -2151,6 +2151,7 @@
     "serverTimedOut": "Serwer nie odpowiedział w wymaganym czasie",
     "responseNotJson": "Odpowiedź serwera ma nieprawidłowy format JSON",
     "responseMissingIdentity": "W odpowiedzi brakuje identyfikatora lub nazwy serwera — czy to serwer ${product}?",
+    "embyNotSupported": "To jest serwer Emby. Plezy łączy się tylko z serwerami ${product}.",
     "probeFailed": "Nie udało się połączyć z serwerem: ${error}",
     "enterAtLeastOneUrl": "Wprowadź co najmniej jeden adres URL serwera ${product}",
     "noReachableServer": "Nie znaleziono żadnego osiągalnego serwera ${product}",

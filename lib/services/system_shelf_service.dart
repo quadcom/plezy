@@ -311,7 +311,7 @@ class SystemShelfService {
     if (baseUrl.isEmpty || token.isEmpty) return null;
     return {
       'serverId': client.serverId,
-      'kind': connection.dialect.name,
+      'kind': connection.kind.id,
       'name': client.serverName ?? '',
       'baseUrl': baseUrl,
       'token': token,

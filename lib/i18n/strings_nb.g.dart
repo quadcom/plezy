@@ -2104,6 +2104,7 @@ class _Translations$addServer$nb extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Serveren svarte ikke i tide';
 	@override String get responseNotJson => 'Serversvaret var ikke gyldig JSON';
 	@override String responseMissingIdentity({required Object product}) => 'Svaret mangler en ID eller et servernavn – er dette en ${product}-server?';
+	@override String embyNotSupported({required Object product}) => 'Dette er en Emby-server. Plezy kobler bare til ${product}-servere.';
 	@override String probeFailed({required Object error}) => 'Kunne ikke nå serveren: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Angi minst én URL til en ${product}-server';
 	@override String noReachableServer({required Object product}) => 'Fant ingen tilgjengelig ${product}-server';
@@ -4753,6 +4754,7 @@ extension on TranslationsNb {
 			'addServer.serverTimedOut' => 'Serveren svarte ikke i tide',
 			'addServer.responseNotJson' => 'Serversvaret var ikke gyldig JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'Svaret mangler en ID eller et servernavn – er dette en ${product}-server?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Dette er en Emby-server. Plezy kobler bare til ${product}-servere.',
 			'addServer.probeFailed' => ({required Object error}) => 'Kunne ikke nå serveren: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Angi minst én URL til en ${product}-server',
 			'addServer.noReachableServer' => ({required Object product}) => 'Fant ingen tilgjengelig ${product}-server',

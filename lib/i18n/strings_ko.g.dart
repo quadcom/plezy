@@ -2095,6 +2095,7 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String get serverTimedOut => '서버가 제시간에 응답하지 않았습니다';
 	@override String get responseNotJson => '서버 응답이 유효한 JSON이 아닙니다';
 	@override String responseMissingIdentity({required Object product}) => '응답에 ID 또는 서버 이름이 없습니다. 이 서버가 ${product} 서버인가요?';
+	@override String embyNotSupported({required Object product}) => 'Emby 서버입니다. Plezy는 ${product} 서버에만 연결됩니다.';
 	@override String probeFailed({required Object error}) => '서버에 연결할 수 없습니다: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => '${product} 서버 URL을 하나 이상 입력하세요';
 	@override String noReachableServer({required Object product}) => '연결 가능한 ${product} 서버를 찾을 수 없습니다';
@@ -4742,6 +4743,7 @@ extension on TranslationsKo {
 			'addServer.serverTimedOut' => '서버가 제시간에 응답하지 않았습니다',
 			'addServer.responseNotJson' => '서버 응답이 유효한 JSON이 아닙니다',
 			'addServer.responseMissingIdentity' => ({required Object product}) => '응답에 ID 또는 서버 이름이 없습니다. 이 서버가 ${product} 서버인가요?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Emby 서버입니다. Plezy는 ${product} 서버에만 연결됩니다.',
 			'addServer.probeFailed' => ({required Object error}) => '서버에 연결할 수 없습니다: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => '${product} 서버 URL을 하나 이상 입력하세요',
 			'addServer.noReachableServer' => ({required Object product}) => '연결 가능한 ${product} 서버를 찾을 수 없습니다',

@@ -2129,6 +2129,7 @@
     "serverTimedOut": "Сервер уақытында жауап бермеді",
     "responseNotJson": "Сервер жауабы жарамды JSON болмады",
     "responseMissingIdentity": "Жауапта ID немесе сервер атауы жоқ — бұл ${product} сервері ме?",
+    "embyNotSupported": "Бұл Emby сервері. Plezy тек ${product} серверлеріне қосылады.",
     "probeFailed": "Серверге қосылу мүмкін болмады: ${error}",
     "enterAtLeastOneUrl": "Кемінде бір ${product} серверінің URL-ін енгізіңіз",
     "noReachableServer": "Қолжетімді ${product} сервері табылмады",

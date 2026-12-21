@@ -57,7 +57,7 @@ class ServerWriteGuard {
     '/playbackinfo', // Jellyfin: picks the stream (POST, a read)
     '/livestreams/', // Jellyfin: opens and closes a live stream (tuner)
     '/videos/activeencodings', // Jellyfin: stops a server transcode
-    '/sessions/capabilities', // Emby: needed for library change events; no user data
+    '/sessions/capabilities', // server messages on the session socket; no user data
     '/sessions/playing/ping', // Jellyfin: keeps a transcode alive; saves nothing
     '/users/authenticatebyname',
     '/users/authenticatewithquickconnect',

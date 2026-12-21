@@ -2104,6 +2104,7 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Сервер уақытында жауап бермеді';
 	@override String get responseNotJson => 'Сервер жауабы жарамды JSON болмады';
 	@override String responseMissingIdentity({required Object product}) => 'Жауапта ID немесе сервер атауы жоқ — бұл ${product} сервері ме?';
+	@override String embyNotSupported({required Object product}) => 'Бұл Emby сервері. Plezy тек ${product} серверлеріне қосылады.';
 	@override String probeFailed({required Object error}) => 'Серверге қосылу мүмкін болмады: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Кемінде бір ${product} серверінің URL-ін енгізіңіз';
 	@override String noReachableServer({required Object product}) => 'Қолжетімді ${product} сервері табылмады';
@@ -4753,6 +4754,7 @@ extension on TranslationsKk {
 			'addServer.serverTimedOut' => 'Сервер уақытында жауап бермеді',
 			'addServer.responseNotJson' => 'Сервер жауабы жарамды JSON болмады',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'Жауапта ID немесе сервер атауы жоқ — бұл ${product} сервері ме?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Бұл Emby сервері. Plezy тек ${product} серверлеріне қосылады.',
 			'addServer.probeFailed' => ({required Object error}) => 'Серверге қосылу мүмкін болмады: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Кемінде бір ${product} серверінің URL-ін енгізіңіз',
 			'addServer.noReachableServer' => ({required Object product}) => 'Қолжетімді ${product} сервері табылмады',

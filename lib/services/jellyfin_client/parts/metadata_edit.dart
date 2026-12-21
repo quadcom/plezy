@@ -20,14 +20,12 @@ mixin _JellyfinMetadataEditMethods on _JellyfinClientInternals {
   /// Server-wide values for a tag-like facet (`'Tags'`, `'Genres'`).
   ///
   /// Item DTOs carry no library id (`jellyfin_mappers` leaves
-  /// `MediaItem.libraryId` null), so the facet is read without `ParentId`:
-  /// Jellyfin answers the aggregate `/Items/Filters`, Emby the per-facet
-  /// route (`/Tags`, `/Genres`). Best-effort — failures return empty so a
+  /// `MediaItem.libraryId` null), so the facet is read without `ParentId`
+  /// from the aggregate `/Items/Filters`. Best-effort — failures return empty so a
   /// suggestion list never blocks editing.
   Future<List<String>> fetchTagFacetValues(String facet) async {
     if (isOfflineMode) return const [];
     try {
-      if (!dialect.supportsAggregateItemFilters) return await _fetchFilterFacet('/$facet', null);
       final response = await _http.get(
         '/Items/Filters',
         queryParameters: {'userId': connection.userId},
@@ -80,10 +78,9 @@ mixin _JellyfinMetadataEditMethods on _JellyfinClientInternals {
 
   /// Upload custom artwork for [itemId].
   ///
-  /// The body must be base64 **text**, not the raw bytes: both dialects reject
-  /// a binary body with HTTP 500 (Emby 4.9.5 says so explicitly — `The input is
-  /// not a valid Base-64 string` — and Jellyfin 10.11 answers a bare
-  /// `Error processing request.`), and both accept the encoded form with 204.
+  /// The body must be base64 **text**, not the raw bytes: Jellyfin 10.11
+  /// rejects a binary body with HTTP 500 (`Error processing request.`) and
+  /// accepts the encoded form with 204.
   /// The `Content-Type` still names the *image* type, which is how the server
   /// decides the on-disk extension.
   Future<bool> uploadItemImage(

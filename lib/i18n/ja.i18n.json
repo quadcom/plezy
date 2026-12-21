@@ -2118,6 +2118,7 @@
     "serverTimedOut": "サーバーが時間内に応答しませんでした",
     "responseNotJson": "サーバーのレスポンスが有効なJSONではありません",
     "responseMissingIdentity": "レスポンスにIDまたはサーバー名がありません。これは${product}サーバーですか？",
+    "embyNotSupported": "これは Emby サーバーです。Plezy は ${product} サーバーにのみ接続します。",
     "probeFailed": "サーバーに接続できませんでした: ${error}",
     "enterAtLeastOneUrl": "${product}サーバーのURLを1つ以上入力してください",
     "noReachableServer": "接続可能な${product}サーバーが見つかりませんでした",

@@ -12,7 +12,7 @@ const String _jfSeriesRuleKeyPrefix = 'series:';
 String? _stripRuleKeyPrefix(String key, String prefix) =>
     key.startsWith(prefix) && key.length > prefix.length ? key.substring(prefix.length) : null;
 
-/// MediaBrowser (Jellyfin/Emby) implementation of [LiveTvDvrSupport].
+/// Jellyfin implementation of [LiveTvDvrSupport].
 ///
 /// The neutral payload models are Plex wire shapes, so this adapter
 /// synthesizes them from the timer APIs:
@@ -28,13 +28,12 @@ String? _stripRuleKeyPrefix(String key, String prefix) =>
 ///   template-driven record-options sheet renders and round-trips them
 ///   without knowing the backend.
 ///
-/// Create/update POSTs answer 204 (200 on Emby) with an empty body — the
+/// Create/update POSTs answer 204 with an empty body — the
 /// created timer id is only observable through a re-fetch, which the
 /// recordings tab and guide badge refresh flows already do.
 ///
-/// Emby divergences are absorbed here: no `isActive`/`isScheduled` filters on
-/// `GET /LiveTv/Timers` (status is filtered client-side for both dialects)
-/// and `Completed` tombstones that Jellyfin never returns.
+/// `GET /LiveTv/Timers` is read without `isActive`/`isScheduled` filters;
+/// status is filtered client-side.
 class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
   final JellyfinClient _client;
   _JellyfinLiveTvDvrSupport(this._client);
@@ -58,7 +57,7 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
 
   @override
   Future<void> processRecordingRules() async {
-    throw UnsupportedError('${_client.dialect.productName} has no recording-rule re-evaluation endpoint');
+    throw UnsupportedError('$mediaServerProductName has no recording-rule re-evaluation endpoint');
   }
 
   @override
@@ -106,7 +105,7 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
       final data = response.data;
       return data is Map<String, dynamic> && data['IsSeries'] == true;
     } catch (e) {
-      appLogger.d('${_client.dialect.productName} program series probe failed', error: e);
+      appLogger.d('$mediaServerProductName program series probe failed', error: e);
       return false;
     }
   }
@@ -259,8 +258,8 @@ class _JellyfinLiveTvDvrSupport implements LiveTvDvrSupport {
 
   /// `GET /LiveTv/Timers` without status tombstones. Cancelled children of a
   /// series rule persist server-side as deliberate "skip this episode"
-  /// markers, and Emby can also return `Completed` rows; neither is a
-  /// scheduled recording.
+  /// markers, and `Completed` rows are dropped too; neither is a scheduled
+  /// recording.
   Future<List<Map<String, dynamic>>> _fetchActiveTimers() async {
     final response = await _client._http.get('/LiveTv/Timers');
     throwIfHttpError(response);

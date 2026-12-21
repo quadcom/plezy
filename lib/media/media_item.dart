@@ -7,7 +7,6 @@ import '../services/settings_service.dart' show EpisodePosterMode;
 import '../utils/global_key_utils.dart';
 import '../utils/json_utils.dart';
 import 'media_backend.dart';
-import 'media_browser_dialect.dart';
 import 'media_kind.dart';
 import 'media_role.dart';
 import 'media_version.dart';
@@ -25,9 +24,8 @@ const double _squareHeroAspectRatio = 1.39;
 /// playback. Concrete variants retain backend-only fields without forcing the
 /// rest of the app to traffic in Plex/Jellyfin DTOs.
 ///
-/// [JellyfinMediaItem] backs both MediaBrowser-family backends: Jellyfin and
-/// Emby return field-identical `BaseItemDto`s, so they share one variant and
-/// carry [JellyfinMediaItem.dialect] to tell them apart.
+/// [JellyfinMediaItem] is the one variant: items from a Jellyfin (PlezyFin)
+/// server.
 @Freezed(unionKey: 'backend', unionValueCase: FreezedUnionCase.none, equal: false, makeCollectionsUnmodifiable: false)
 sealed class MediaItem with _$MediaItem {
   const MediaItem._();
@@ -62,8 +60,7 @@ sealed class MediaItem with _$MediaItem {
     Map<String, Object?>? raw,
   }) {
     return switch (backend) {
-      MediaBackend.jellyfin || MediaBackend.emby => JellyfinMediaItem(
-        dialect: backend.dialect!,
+      MediaBackend.jellyfin => JellyfinMediaItem(
         id: id,
         kind: kind,
         title: title,
@@ -89,20 +86,11 @@ sealed class MediaItem with _$MediaItem {
     };
   }
 
-  /// Backend-tagged concrete subclass for items sourced from a MediaBrowser
-  /// server — Jellyfin or Emby, discriminated by [JellyfinMediaItem.dialect].
+  /// Backend-tagged concrete subclass for items sourced from a Jellyfin
+  /// server.
   @FreezedUnionValue('jellyfin')
   @JsonSerializable(includeIfNull: false, explicitToJson: true)
   const factory MediaItem.jellyfin({
-    /// Which MediaBrowser dialect produced this item.
-    ///
-    /// Not serialized on its own: [MediaItem.toJson] already writes the
-    /// resolved [backend] id under the union key, and [MediaItem.fromJson]
-    /// restores the dialect from it. Keeping one discriminator on the wire
-    /// avoids the two disagreeing on a stale cache row.
-    @JsonKey(includeToJson: false, includeFromJson: false)
-    @Default(MediaBrowserDialect.jellyfin)
-    MediaBrowserDialect dialect,
     @JsonKey(readValue: readStringField, defaultValue: '') required String id,
     @JsonKey(fromJson: _mediaKindFromJson, toJson: _mediaKindToJson) required MediaKind kind,
     String? guid,
@@ -172,23 +160,22 @@ sealed class MediaItem with _$MediaItem {
   }) = JellyfinMediaItem;
 
   MediaBackend get backend => switch (this) {
-    JellyfinMediaItem(:final dialect) => dialect.backend,
+    JellyfinMediaItem() => MediaBackend.jellyfin,
   };
 
   /// Restore a [MediaItem] from a [toJson] payload. A missing or legacy
-  /// (Plex) backend throws [FormatException]: Plex support is gone, and the
-  /// readers of cached rows drop a row that fails to decode.
+  /// (Plex, Emby) backend throws [FormatException]: that support is gone, and
+  /// the readers of cached rows drop a row that fails to decode.
   factory MediaItem.fromJson(Map<String, dynamic> json) {
     return switch (MediaBackend.tryParse(json['backend'] as String?)) {
       MediaBackend.jellyfin => _$JellyfinMediaItemFromJson(json),
-      MediaBackend.emby => _$JellyfinMediaItemFromJson(json).copyWith(dialect: MediaBrowserDialect.emby),
       null => throw FormatException('Unsupported media item backend: ${json['backend']}'),
     };
   }
 
   Map<String, dynamic> toJson() {
     return switch (this) {
-      final JellyfinMediaItem item => {'backend': item.dialect.backend.id, ..._$JellyfinMediaItemToJson(item)},
+      final JellyfinMediaItem item => {'backend': MediaBackend.jellyfin.id, ..._$JellyfinMediaItemToJson(item)},
     };
   }
 

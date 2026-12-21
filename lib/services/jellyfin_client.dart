@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
@@ -22,7 +21,6 @@ import '../media/media_filter.dart';
 import '../media/live_tv_support.dart';
 import '../media/lyrics.dart';
 import '../media/media_backend.dart';
-import '../media/media_browser_dialect.dart';
 import '../media/library_change_event.dart';
 import 'library_events/media_browser_library_event_socket.dart';
 import '../media/media_file_info.dart';
@@ -77,7 +75,6 @@ import '../media/download_resolution.dart';
 import '../media/media_trailer.dart';
 import '../media/server_prepared_downloads.dart';
 import 'api_cache.dart';
-import 'bif_thumbnail_service.dart';
 import 'download_artwork_helpers.dart';
 import 'jellyfin_api_cache.dart';
 import 'jellyfin_mappers.dart';
@@ -123,7 +120,6 @@ part 'jellyfin_client/parts/titles.dart';
 /// used by a single part stay declared in that part.
 mixin _JellyfinClientInternals on MediaServerCacheMixin {
   JellyfinConnection get connection;
-  MediaBrowserDialect get dialect;
   MediaBrowserPaths get paths;
   FailoverHttpClient get _http;
 
@@ -132,20 +128,13 @@ mixin _JellyfinClientInternals on MediaServerCacheMixin {
   /// the browse part on every Next Up request, so it is declared here.
   bool _rewatchingInNextUp = false;
 
-  /// Whether this server both understands the parameter and has it switched on
-  /// for this account.
-  bool get sendNextUpRewatching => _rewatchingInNextUp && dialect.supportsNextUpRewatching;
+  /// Whether the account has the parameter switched on.
+  bool get sendNextUpRewatching => _rewatchingInNextUp;
 
   MediaItem? _mapItem(Map<String, dynamic> json);
   List<MediaItem> _mapItems(Iterable<Map<String, dynamic>> items);
   String? _absolutizeImagePath(String? path);
 
-  /// Per-facet value listing shared by the browse part (library filters) and
-  /// the metadata-edit part (server-wide tag suggestions when [libraryId] is
-  /// null). Emby-only route shape; Jellyfin callers use `/Items/Filters`.
-  /// Throws [MediaServerHttpException] on any request failure — each caller
-  /// picks its own degradation.
-  Future<List<String>> _fetchFilterFacet(String endpoint, String? libraryId);
   Future<JellyfinPlaybackBundle?> fetchPlaybackBundle(
     String itemId, {
     int sourceIndex = 0,
@@ -192,80 +181,29 @@ mixin _JellyfinClientInternals on MediaServerCacheMixin {
   /// only its own call sites pass.
   Future<List<Map<String, dynamic>>> _safeFetchItemsArray(String path, Map<String, dynamic> queryParameters);
 
-  /// Row metadata Jellyfin volunteers on `/Items` list responses but Emby
-  /// withholds unless it is named in `Fields`.
-  ///
-  /// Measured on Emby 4.9.5 against a movie that carries them all: a row built
-  /// from [_baseBrowseFields] came back with no `ProductionYear`,
-  /// `OfficialRating`, `PremiereDate` or `DateCreated`, while the same query
-  /// naming them returned `2011`, `PG-13`, the premiere date and the library-add
-  /// time. Jellyfin 10.11 includes the first three in every row regardless.
-  /// Emby's *detail* route volunteers everything, so only list rows are
-  /// affected — but that is every card in the app, which would otherwise lose
-  /// its year and age-rating badge.
-  ///
-  /// `DateCreated` is load-bearing beyond display: it is the `addedAt` every
-  /// recency-ordered surface degrades to when a row has never been played.
-  ///
-  /// `UserDataLastPlayedDate` is the odd one out: it is not an `ItemFields`
-  /// member but an Emby-specific token, and it is the only way to get
-  /// `UserData.LastPlayedDate` onto a list row. Measured on Emby 4.9.5: the
-  /// played date is absent under `Fields=UserData`, `EnableUserData=true` and the
-  /// user-scoped `Ids=` form, and present only on the single-item detail route or
-  /// when this token is named. Jellyfin 10.11 volunteers the date on every row and
-  /// accepts the token without changing its responses, but since it is undocumented
-  /// there, only Emby is asked for it.
-  ///
-  /// Every row set needs it, not just the recency-ordered ones: a null played date
-  /// on a *watched* row makes [JellyfinApiCache.applyWatchState] stamp
-  /// `DateTime.now()`, so an offline watch-state pull over episode rows would
-  /// rewrite the cached play time of everything it touched.
-  static const _embyWithheldRowFields = [
-    'ProductionYear',
-    'OfficialRating',
-    'PremiereDate',
-    'DateCreated',
-    'UserDataLastPlayedDate',
-  ];
-
-  /// Append the fields this dialect withholds, skipping any the set already
-  /// names so Jellyfin's request strings stay byte-identical.
-  String _withDialectRowFields(String fields) {
-    if (dialect != MediaBrowserDialect.emby) return fields;
-    final present = fields.split(',').map((field) => field.trim()).toSet();
-    final missing = _embyWithheldRowFields.where((field) => !present.contains(field));
-    return missing.isEmpty ? fields : '$fields,${missing.join(',')}';
-  }
-
   /// Fork: asks browse and hub rows for `ProviderIds`, where PMB marks a Master
   /// Class course (`PmbMasterClass`), so a course opens on its own screen
   /// (`lib/media/media_course.dart`). Measured 2026-10-08 on 100-item pages of
   /// a 4,000-title library: no difference in response time.
-  /// Emby gets it too, so its row fields stay a superset of Jellyfin's.
   String _withCourseMarker(String fields) => '$fields,ProviderIds';
 
-  String get _browseFields => _withCourseMarker(_withDialectRowFields(_baseBrowseFields));
-  String get _hubRowFields => _withCourseMarker(_withDialectRowFields(_baseHubRowFields));
-  String get _episodeRowFields => _withDialectRowFields(_baseEpisodeRowFields);
-  String get _folderBrowseFields => _withDialectRowFields(_baseFolderBrowseFields);
-  String get _folderRowFields => _withDialectRowFields(_baseFolderRowFields);
-  String get _folderMediaFields => _withDialectRowFields(_baseFolderMediaFields);
-  String get _musicAlbumRowFields => _withDialectRowFields(_baseMusicAlbumRowFields);
-  String get _musicTrackRowFields => _withDialectRowFields(_baseMusicTrackRowFields);
-  String get _queueFields => _withDialectRowFields(_baseQueueFields);
+  String get _browseFields => _withCourseMarker(_baseBrowseFields);
+  String get _hubRowFields => _withCourseMarker(_baseHubRowFields);
+  String get _episodeRowFields => _baseEpisodeRowFields;
+  String get _folderBrowseFields => _baseFolderBrowseFields;
+  String get _folderRowFields => _baseFolderRowFields;
+  String get _folderMediaFields => _baseFolderMediaFields;
+  String get _musicAlbumRowFields => _baseMusicAlbumRowFields;
+  String get _musicTrackRowFields => _baseMusicTrackRowFields;
+  String get _queueFields => _baseQueueFields;
 }
 
-/// [MediaServerClient] over a MediaBrowser-family server — Jellyfin or Emby.
+/// [MediaServerClient] over a Jellyfin (PlezyFin) server.
 ///
 /// Constructs from a [JellyfinConnection] and a [MediaServerHttpClient] (the
 /// HTTP wrapper is backend-agnostic despite the name). Implements the full
 /// neutral interface: browse, watch state, playlist read, playback session
 /// reporting, and live TV via [LiveTvSupport].
-///
-/// Jellyfin forked from Emby 3.5.2 and the wire contract is still ~95% shared,
-/// so one client serves both. [dialect] selects the divergent routes (via
-/// [paths]) and the features that exist on only one side — see
-/// [MediaBrowserDialect].
 class JellyfinClient
     with
         MediaServerCacheMixin,
@@ -296,7 +234,7 @@ class JellyfinClient
         GracefullyCloseable {
   JellyfinClient._({required this._connection, required this._http, FavoriteChannelsRepository? favoritesRepository})
     : _favoritesRepository = favoritesRepository ?? const SharedPreferencesFavoriteChannelsRepository(),
-      _paths = MediaBrowserPaths(dialect: _connection.dialect, userId: _connection.userId);
+      _paths = MediaBrowserPaths(userId: _connection.userId);
 
   /// Build a fully-initialised [JellyfinClient]. Endpoint reachability is
   /// raced before construction by onboarding/profile binding; this factory
@@ -307,11 +245,7 @@ class JellyfinClient
   /// extension) does. Modern Jellyfin servers behind reverse proxies often
   /// reject requests that only carry the legacy `X-Emby-Token` header,
   /// returning 404 from the proxy or a routing-level handler instead of
-  /// 401. We send `X-Emby-Token` too for old Emby/Jellyfin builds.
-  ///
-  /// Emby accepts this header pair verbatim: it authored both the
-  /// `MediaBrowser` Authorization scheme and `X-Emby-Token`, so no dialect
-  /// branch is needed here (verified against Emby 4.9.5).
+  /// 401. We send `X-Emby-Token` too for old Jellyfin builds.
   static Future<JellyfinClient> create(
     JellyfinConnection connection, {
     FavoriteChannelsRepository? favoritesRepository,
@@ -321,7 +255,7 @@ class JellyfinClient
     // HTTP traffic. Orchestration logs contain no literals; this additionally
     // protects unavoidable network-layer diagnostics.
     _registerConnectionDiagnostics(connection);
-    final endpointDiscovery = JellyfinEndpointDiscovery(dialect: connection.dialect);
+    final endpointDiscovery = JellyfinEndpointDiscovery();
     String version = '1.0';
     try {
       final pkg = await PackageInfo.fromPlatform();
@@ -376,10 +310,7 @@ class JellyfinClient
     bool plezyFinRoutes = false,
   }) {
     _registerConnectionDiagnostics(connection);
-    final endpointDiscovery = JellyfinEndpointDiscovery(
-      dialect: connection.dialect,
-      testHttpClientFactory: endpointProbeHttpClientFactory,
-    );
+    final endpointDiscovery = JellyfinEndpointDiscovery(testHttpClientFactory: endpointProbeHttpClientFactory);
     late JellyfinClient client;
     final mediaHttp = FailoverHttpClient(
       baseUrl: connection.baseUrl,
@@ -405,13 +336,7 @@ class JellyfinClient
   @override
   JellyfinConnection get connection => _connection;
 
-  /// Which MediaBrowser dialect this server speaks. Fixed for the lifetime of
-  /// the client: an endpoint switch can move the base URL but never turns a
-  /// Jellyfin server into an Emby one.
-  @override
-  MediaBrowserDialect get dialect => _connection.dialect;
-
-  /// Route builders for the endpoints where the two dialects diverge.
+  /// Route builders for Jellyfin's user-scoped endpoints.
   @override
   MediaBrowserPaths get paths => _paths;
   final MediaBrowserPaths _paths;
@@ -465,13 +390,8 @@ class JellyfinClient
   String? _absolutizeImagePath(String? path) => _absolutizer.absolutize(path);
 
   @override
-  MediaItem? _mapItem(Map<String, dynamic> json) => JellyfinMappers.mediaItem(
-    json,
-    serverId: serverId,
-    serverName: serverName,
-    absolutizer: _absolutizer,
-    dialect: dialect,
-  );
+  MediaItem? _mapItem(Map<String, dynamic> json) =>
+      JellyfinMappers.mediaItem(json, serverId: serverId, serverName: serverName, absolutizer: _absolutizer);
 
   @override
   List<MediaItem> _mapItems(Iterable<Map<String, dynamic>> items) =>
@@ -490,36 +410,29 @@ class JellyfinClient
   String? get serverName => connection.serverName;
 
   @override
-  MediaBackend get backend => dialect.backend;
+  MediaBackend get backend => MediaBackend.jellyfin;
 
   @override
-  ServerCapabilities get capabilities => switch (dialect) {
-    MediaBrowserDialect.jellyfin => ServerCapabilities.jellyfin,
-    MediaBrowserDialect.emby => ServerCapabilities.emby,
-  };
+  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
 
-  /// Realtime library-change push on the dialect's session socket. Reads the
-  /// base URL live so endpoint failover lands on the channel's next
-  /// reconnect; Emby only routes `LibraryChanged` to sessions that registered
-  /// capabilities, so that dialect registers before each connect.
+  /// Realtime library-change push on the session socket. Reads the base URL
+  /// live so endpoint failover lands on the channel's next reconnect.
   /// [LibraryEventService] owns the returned channel's lifecycle.
   @override
   LibraryEventChannel? createLibraryEventChannel() {
     return MediaBrowserLibraryEventSocket(
       serverId: serverId,
-      dialect: dialect,
       baseUrl: () => _http.baseUrl,
       accessToken: connection.accessToken,
       deviceId: connection.deviceId,
       cacheServerId: scopedServerId,
-      // Emby needs it for library events; on every server it also says this
-      // session shows server messages (local/plans/new-copy-toast.md).
+      // Says this session shows server messages
+      // (local/plans/new-copy-toast.md).
       registerCapabilities: _registerSessionCapabilitiesForEvents,
     );
   }
 
-  /// `POST /Sessions/Capabilities/Full` with a minimal payload (verified 204
-  /// on Emby 4.9.5, after which the socket receives `LibraryChanged`).
+  /// `POST /Sessions/Capabilities/Full` with a minimal payload.
   /// `DisplayMessage`: the server may send on-screen messages, such as Media
   /// Bridge's "Upgrade Ready" (PLAN_PMB_91, local/plans/new-copy-toast.md).
   Future<void> _registerSessionCapabilitiesForEvents() async {
@@ -535,13 +448,13 @@ class JellyfinClient
     throwIfHttpError(response);
   }
 
-  /// Neither dialect exposes a per-server played-threshold pref, so we mirror
+  /// Jellyfin exposes no per-server played-threshold pref, so we mirror
   /// Plex's default of 90%.
   @override
   double get watchedThreshold => 0.9;
 
-  /// Both dialects mark an item played from `/Sessions/Playing/Stopped`
-  /// themselves (server `MaxResumePct`, default 90%), so the in-player
+  /// Jellyfin marks an item played from `/Sessions/Playing/Stopped`
+  /// itself (server `MaxResumePct`, default 90%), so the in-player
   /// auto-scrobble must not also POST the played route — that double-scrobbles
   /// via the Trakt plugin (#1287). Manual mark-watched still writes it.
   @override

@@ -153,7 +153,6 @@ void main() {
       final url = buildJellyfinDownloadConversionUrl(
         baseUrl: 'https://jf.example.test',
         accessToken: 'tok',
-        tokenQueryParam: 'api_key',
         deviceId: 'dev',
         itemId: 'item 1',
         playSessionId: 'plezy-download-1',
@@ -168,7 +167,7 @@ void main() {
       expect(Uri.parse(url).path, '/Videos/item%201/stream.mkv');
       final q = query(url);
       expect(q['Static'], 'false');
-      expect(q['api_key'], 'tok');
+      expect(q['ApiKey'], 'tok');
       expect(q['MediaSourceId'], 'src1');
       expect(q['VideoCodec'], 'h264');
       expect(q['VideoBitrate'], '3000000');
@@ -184,7 +183,6 @@ void main() {
         buildJellyfinDownloadConversionUrl(
           baseUrl: 'https://jf.example.test',
           accessToken: 'tok',
-          tokenQueryParam: 'api_key',
           deviceId: 'dev',
           itemId: 'item',
           playSessionId: 'p',

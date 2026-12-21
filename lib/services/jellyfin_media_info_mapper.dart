@@ -51,9 +51,9 @@ MediaSourceInfo jellyfinMediaSourceToMediaSourceInfo(
 
   final mediaSourceId = source['Id'] as String?;
   final trickplayByWidth = _parseTrickplayManifest(trickplay, mediaSourceId);
-  // BIF tooltip aspect from the video stream's dimensions — the same source
-  // `jellyfinDisplayCriteriaFromStream` reads. Only the Emby BIF path consumes
-  // this today; Jellyfin derives aspect from its tile manifest.
+  // Picture aspect from the video stream's dimensions — the same source
+  // `jellyfinDisplayCriteriaFromStream` reads. Scrub previews derive aspect
+  // from the trickplay tile manifest instead.
   final videoStream = parsedStreams.videoStream;
   final videoWidth = flexibleInt(videoStream?['Width']);
   final videoHeight = flexibleInt(videoStream?['Height']);

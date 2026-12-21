@@ -95,8 +95,8 @@ class ConnectionRegistry {
   /// Shared edit-screen/command validation. Probes public server identity only;
   /// preparing this value does not change the registry or active client.
   Future<JellyfinConnection> prepareMediaBrowserEndpoints(JellyfinConnection connection, List<String> urls) async {
-    final input = JellyfinEndpointDiscovery.buildUserInputCandidates(urls, dialect: connection.dialect);
-    final endpoint = await JellyfinEndpointDiscovery(dialect: connection.dialect).raceEndpoints(
+    final input = JellyfinEndpointDiscovery.buildUserInputCandidates(urls);
+    final endpoint = await JellyfinEndpointDiscovery().raceEndpoints(
       input.probeBaseUrls,
       preferredUrl: connection.baseUrl,
       expectedMachineId: connection.serverMachineId,
@@ -133,12 +133,11 @@ class ConnectionRegistry {
           ? null
           : DateTime.fromMillisecondsSinceEpoch(row.lastAuthenticatedAt!);
       final connection = switch (kind) {
-        MediaBackend.jellyfin || MediaBackend.emby => JellyfinConnection.fromConfigJson(
+        MediaBackend.jellyfin => JellyfinConnection.fromConfigJson(
           id: row.id,
           json: revealed.config,
           createdAt: createdAt,
           lastAuthenticatedAt: lastAuth,
-          dialect: kind.dialect!,
         ),
       };
       _decryptedConfigs[connection] = revealed.config;

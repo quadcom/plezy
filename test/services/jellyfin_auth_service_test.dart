@@ -8,7 +8,6 @@ import 'package:http/testing.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/jellyfin_auth_service.dart';
 import 'package:plezy/services/jellyfin_endpoint_discovery.dart';
 import 'package:plezy/utils/log_redaction_manager.dart';
@@ -22,15 +21,11 @@ http.Response _bareOk(String body) => http.Response(body, 200, headers: {'conten
 http.Response _status(int code, [Object? json]) =>
     http.Response(json == null ? '' : jsonEncode(json), code, headers: {'content-type': 'application/json'});
 
-JellyfinConnectionAuthService _service({
-  required _Handler handler,
-  MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
-}) {
+JellyfinConnectionAuthService _service({required _Handler handler}) {
   return JellyfinConnectionAuthService(
     clientName: 'Plezy',
     clientVersion: 'test',
     deviceName: 'TestDevice',
-    dialect: dialect,
     testHttpClientFactory: () => MockClient((req) async => handler(req)),
   );
 }
@@ -660,79 +655,21 @@ void main() {
     });
   });
 
-  group('Emby dialect', () {
-    test('checking Quick Connect support sends no unsupported Emby request', () async {
+  group('Emby servers are refused', () {
+    const embyPublicInfo = <String, Object?>{
+      'LocalAddresses': <String>[],
+      'RemoteAddresses': <String>[],
+      'ServerName': 'Emby Home',
+      'Version': '4.9.5.0',
+      'Id': 'emby-server',
+    };
+
+    test('password sign-in refuses a detected Emby server before sending credentials', () async {
       final paths = <String>[];
       final svc = _service(
-        dialect: MediaBrowserDialect.emby,
         handler: (req) {
           paths.add(req.url.path);
-          expect(req.url.path, isNot(startsWith('/QuickConnect/')));
-          return _status(404);
-        },
-      );
-
-      expect(await svc.isQuickConnectEnabled('https://emby.example.com'), isFalse);
-      expect(paths, isEmpty);
-    });
-
-    test('initiating Quick Connect rejects locally without an Emby request', () async {
-      final paths = <String>[];
-      final svc = _service(
-        dialect: MediaBrowserDialect.emby,
-        handler: (req) {
-          paths.add(req.url.path);
-          expect(req.url.path, isNot(startsWith('/QuickConnect/')));
-          return _status(404);
-        },
-      );
-
-      final error = await _captureError(
-        svc.initiateQuickConnect(baseUrl: 'https://emby.example.com', deviceId: 'dev-xyz'),
-      );
-
-      expect(
-        error,
-        isA<MediaServerAuthException>()
-            .having((exception) => exception.message, 'message', 'Quick Connect rejected by server')
-            .having((exception) => exception.statusCode, 'statusCode', isNull),
-      );
-      expect(paths, isEmpty);
-    });
-
-    test('authenticating by Quick Connect rejects locally without an Emby request', () async {
-      final paths = <String>[];
-      final svc = _service(
-        dialect: MediaBrowserDialect.emby,
-        handler: (req) {
-          paths.add(req.url.path);
-          expect(req.url.path, isNot(startsWith('/QuickConnect/')));
-          return _status(404);
-        },
-      );
-
-      final error = await _captureError(
-        svc.authenticateByQuickConnect(
-          baseUrl: 'https://emby.example.com',
-          secret: 'quick-secret',
-          deviceId: 'dev-xyz',
-        ),
-      );
-
-      expect(
-        error,
-        isA<MediaServerAuthException>()
-            .having((exception) => exception.message, 'message', 'Quick Connect rejected by server')
-            .having((exception) => exception.statusCode, 'statusCode', isNull),
-      );
-      expect(paths, isEmpty);
-    });
-
-    test('password authentication builds an Emby-persisted connection discriminator', () async {
-      final svc = _service(
-        dialect: MediaBrowserDialect.emby,
-        handler: (req) {
-          expect(req.url.path, '/Users/AuthenticateByName');
+          if (req.url.path == '/System/Info/Public') return _ok(embyPublicInfo);
           return _ok({
             'AccessToken': 'tok-new',
             'User': {'Id': 'user-7', 'Name': 'edde'},
@@ -740,92 +677,77 @@ void main() {
         },
       );
 
+      final error = await _captureError(
+        svc.authenticateByName(
+          baseUrl: 'https://server.example.com',
+          username: 'edde',
+          password: 'pw',
+          deviceId: 'dev-xyz',
+        ),
+      );
+
+      expect(
+        error,
+        isA<MediaServerUrlException>().having(
+          (exception) => exception.display,
+          'display',
+          'This is an Emby server. Plezy connects to PlezyFin servers only.',
+        ),
+      );
+      expect(paths, ['/System/Info/Public']);
+    });
+
+    test('Quick Connect sign-in refuses an Emby server before polling', () async {
+      final paths = <String>[];
+      final svc = _service(
+        handler: (req) {
+          paths.add(req.url.path);
+          return _status(404);
+        },
+      );
+
+      final error = await _captureError(
+        svc.authenticateByQuickConnect(
+          baseUrl: 'https://server.example.com',
+          secret: 'quick-secret',
+          deviceId: 'dev-xyz',
+          serverInfo: const JellyfinServerInfo(
+            serverName: 'Emby Home',
+            machineId: 'emby-server',
+            version: '4.9.5.0',
+            isEmby: true,
+          ),
+        ),
+      );
+
+      expect(error, isA<MediaServerUrlException>());
+      expect(paths, isEmpty);
+    });
+
+    test('a server with no Emby signal still signs in as Jellyfin', () async {
+      final svc = _service(
+        handler: (req) {
+          if (req.url.path == '/System/Info/Public') {
+            return _ok({'ServerName': 'Unknown Home', 'Id': 'unknown-server', 'Version': '4.9.5.0'});
+          }
+          if (req.url.path == '/Users/AuthenticateByName') {
+            return _ok({
+              'AccessToken': 'tok-new',
+              'User': {'Id': 'user-7', 'Name': 'edde'},
+            });
+          }
+          return _status(404);
+        },
+      );
+
       final connection = await svc.authenticateByName(
-        baseUrl: 'https://emby.example.com',
+        baseUrl: 'https://server.example.com',
         username: 'edde',
         password: 'pw',
         deviceId: 'dev-xyz',
-        serverInfo: _serverInfo,
       );
 
-      expect(connection.dialect, MediaBrowserDialect.emby);
-      expect(connection.kind, MediaBackend.emby);
-      expect(connection.kind.id, 'emby');
-    });
-
-    test('detected server dialect overrides the picker and an unknown response preserves it', () async {
-      Future<JellyfinConnection> authenticate(Map<String, Object?> publicInfo) {
-        final svc = _service(
-          handler: (req) {
-            if (req.url.path == '/System/Info/Public') return _ok(publicInfo);
-            if (req.url.path == '/Users/AuthenticateByName') {
-              return _ok({
-                'AccessToken': 'tok-new',
-                'User': {'Id': 'user-7', 'Name': 'edde'},
-              });
-            }
-            return _status(404);
-          },
-        );
-        return svc.authenticateByName(
-          baseUrl: 'https://server.example.com',
-          username: 'edde',
-          password: 'pw',
-          deviceId: 'dev-xyz',
-        );
-      }
-
-      final detected = await authenticate({
-        'LocalAddresses': <String>[],
-        'RemoteAddresses': <String>[],
-        'ServerName': 'Emby Home',
-        'Version': '4.9.5.0',
-        'Id': 'emby-server',
-      });
-      final unknown = await authenticate({'ServerName': 'Unknown Home', 'Id': 'unknown-server', 'Version': '4.9.5.0'});
-
-      expect(detected.dialect, MediaBrowserDialect.emby);
-      expect(detected.kind, MediaBackend.emby);
-      expect(unknown.dialect, MediaBrowserDialect.jellyfin);
-      expect(unknown.kind, MediaBackend.jellyfin);
-    });
-
-    test('password authentication remains wire-identical to Jellyfin', () async {
-      Future<List<(String, String, String)>> capture(MediaBrowserDialect dialect) async {
-        final requests = <(String, String, String)>[];
-        final svc = _service(
-          dialect: dialect,
-          handler: (req) {
-            final request = req as http.Request;
-            requests.add((request.method, request.url.path, request.body));
-            if (request.url.path == '/Users/AuthenticateByName') {
-              return _ok({
-                'AccessToken': 'tok-new',
-                'User': {'Id': 'user-7', 'Name': 'edde'},
-              });
-            }
-            return _status(404);
-          },
-        );
-        await svc.authenticateByName(
-          baseUrl: 'https://server.example.com',
-          username: 'edde',
-          password: 'pw',
-          deviceId: 'dev-xyz',
-          serverInfo: _serverInfo,
-        );
-        return requests;
-      }
-
-      final jellyfinRequests = await capture(MediaBrowserDialect.jellyfin);
-      final embyRequests = await capture(MediaBrowserDialect.emby);
-      final expected = <(String, String, String)>[
-        ('POST', '/Users/AuthenticateByName', '{"Username":"edde","Pw":"pw"}'),
-      ];
-
-      expect(jellyfinRequests, expected);
-      expect(embyRequests, expected);
-      expect(embyRequests, jellyfinRequests);
+      expect(connection.kind, MediaBackend.jellyfin);
     });
   });
 

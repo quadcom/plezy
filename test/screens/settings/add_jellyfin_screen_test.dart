@@ -12,7 +12,6 @@ import 'package:plezy/connection/connection_registry.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/profiles/active_profile_binder.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/profiles/profile.dart';
@@ -39,7 +38,11 @@ Profile _profile(String id) =>
 
 Widget _testApp(Widget home) => MaterialApp(theme: monoTheme(dark: true), home: home);
 
-JellyfinConnectionAuthService _jellyfinAuthService({bool quickConnectEnabled = false, Duration? initiateDelay}) {
+JellyfinConnectionAuthService _jellyfinAuthService({
+  bool quickConnectEnabled = false,
+  Duration? initiateDelay,
+  bool emby = false,
+}) {
   return JellyfinConnectionAuthService(
     clientName: 'Plezy',
     clientVersion: 'test',
@@ -48,7 +51,13 @@ JellyfinConnectionAuthService _jellyfinAuthService({bool quickConnectEnabled = f
       switch (request.url.path) {
         case '/System/Info/Public':
           return http.Response(
-            jsonEncode({'Id': 'srv-1', 'ServerName': 'Home', 'Version': '10.9.0'}),
+            jsonEncode({
+              'Id': 'srv-1',
+              'ServerName': 'Home',
+              'Version': emby ? '4.9.5.0' : '10.9.0',
+              // Emby 4.9 omits ProductName but sends RemoteAddresses.
+              if (emby) 'RemoteAddresses': <String>[],
+            }),
             200,
             headers: {'content-type': 'application/json'},
           );
@@ -404,12 +413,7 @@ void main() {
         child: _testApp(
           AddJellyfinScreen(
             localDiscoveryFactory: () async => [
-              DiscoveredJellyfinServer(
-                address: 'http://192.168.1.20:8096',
-                id: 'srv-1',
-                name: 'Home',
-                dialect: MediaBrowserDialect.jellyfin,
-              ),
+              DiscoveredJellyfinServer(address: 'http://192.168.1.20:8096', id: 'srv-1', name: 'Home'),
             ],
           ),
         ),
@@ -591,37 +595,28 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
   });
 
-  testWidgets('the Emby dialect renames the screen and never offers Quick Connect', (tester) async {
+  testWidgets('an Emby server is refused with a clear message before any sign-in', (tester) async {
     resetSharedPreferencesForTest();
-    // The same handler advertises Quick Connect as enabled. Emby has no
-    // /QuickConnect/* routes at all, so the affordance must be gated on the
-    // dialect rather than on what the server claims.
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
-          dialect: MediaBrowserDialect.emby,
-          authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true),
+          authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true, emby: true),
           localDiscoveryFactory: _noLocalServers,
         ),
       ),
     );
     await tester.pump();
 
-    expect(find.text('Add Emby server'), findsOneWidget);
-    expect(find.text('Add PlezyFin server'), findsNothing);
-    final urlField = tester.widget<TextField>(find.byType(TextField).first);
-    expect(urlField.decoration?.hintText, 'https://emby.example.com');
-
     await tester.enterText(find.byType(TextField).first, 'https://emby.example.com');
     await tester.testTextInput.receiveAction(TextInputAction.go);
     await tester.pumpAndSettle();
 
+    expect(find.text('This is an Emby server. Plezy connects to PlezyFin servers only.'), findsOneWidget);
     expect(find.text('Use Quick Connect'), findsNothing);
-    // The password form is still reachable — Emby's only sign-in path.
-    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Sign in'), findsNothing);
   });
 
-  testWidgets('the Jellyfin dialect still offers Quick Connect when the server has it', (tester) async {
+  testWidgets('a Jellyfin server still offers Quick Connect when it has it', (tester) async {
     resetSharedPreferencesForTest();
     await tester.pumpWidget(
       _testApp(
@@ -797,23 +792,6 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
   });
 
-  testWidgets('the Emby dialect ignores a built-in Jellyfin server', (tester) async {
-    resetSharedPreferencesForTest();
-    await tester.pumpWidget(
-      _testApp(
-        AddJellyfinScreen(
-          dialect: MediaBrowserDialect.emby,
-          initialServerUrl: 'https://jf.example.com',
-          authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true),
-          localDiscoveryFactory: _noLocalServers,
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(tester.widget<TextField>(find.byType(TextField).first).controller!.text, isEmpty);
-  });
-
   testWidgets('TV auto Quick Connect never opens the keyboard across the panel swap', (tester) async {
     resetSharedPreferencesForTest();
     TvDetectionService.debugSetAppleTVOverride(null);
@@ -832,12 +810,7 @@ void main() {
             authServiceFactory: () =>
                 _jellyfinAuthService(quickConnectEnabled: true, initiateDelay: const Duration(milliseconds: 50)),
             localDiscoveryFactory: () async => [
-              DiscoveredJellyfinServer(
-                address: 'http://192.168.1.20:8096',
-                id: 'srv-1',
-                name: 'Home',
-                dialect: MediaBrowserDialect.jellyfin,
-              ),
+              DiscoveredJellyfinServer(address: 'http://192.168.1.20:8096', id: 'srv-1', name: 'Home'),
             ],
           ),
         ),
@@ -888,12 +861,7 @@ void main() {
         AddJellyfinScreen(
           authServiceFactory: () => _jellyfinAuthService(),
           localDiscoveryFactory: () async => [
-            DiscoveredJellyfinServer(
-              address: 'http://192.168.1.20:8096',
-              id: 'srv-1',
-              name: 'Home',
-              dialect: MediaBrowserDialect.jellyfin,
-            ),
+            DiscoveredJellyfinServer(address: 'http://192.168.1.20:8096', id: 'srv-1', name: 'Home'),
           ],
         ),
       ),
@@ -916,18 +884,8 @@ void main() {
         child: _testApp(
           AddJellyfinScreen(
             localDiscoveryFactory: () async => [
-              DiscoveredJellyfinServer(
-                address: 'http://192.168.1.20:8096',
-                id: 'srv-1',
-                name: 'Home',
-                dialect: MediaBrowserDialect.jellyfin,
-              ),
-              DiscoveredJellyfinServer(
-                address: 'http://192.168.1.30:8096',
-                id: 'srv-2',
-                name: 'Office',
-                dialect: MediaBrowserDialect.jellyfin,
-              ),
+              DiscoveredJellyfinServer(address: 'http://192.168.1.20:8096', id: 'srv-1', name: 'Home'),
+              DiscoveredJellyfinServer(address: 'http://192.168.1.30:8096', id: 'srv-2', name: 'Office'),
             ],
           ),
         ),

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 
 /// Backend-agnostic [Connection] model tests pin config round-trips and derived
 /// kind/backend mappings; registry persistence is covered separately.
@@ -149,55 +148,27 @@ void main() {
     });
 
     test('kind and backend match Jellyfin', () {
-      expect(base.dialect, MediaBrowserDialect.jellyfin);
       expect(base.kind, MediaBackend.jellyfin);
       expect(base.backend, MediaBackend.jellyfin);
+      // The kind lives in the `connections.kind` column, never in the
+      // encrypted config payload.
+      expect(base.toConfigJson().containsKey('dialect'), isFalse);
     });
 
-    test('an Emby dialect drives kind, backend and the persisted discriminator', () {
-      final emby = base.copyWith(dialect: MediaBrowserDialect.emby);
-
-      expect(emby.kind, MediaBackend.emby);
-      expect(emby.kind.id, 'emby');
-      expect(emby.backend, MediaBackend.emby);
-      // The dialect lives in the `connections.kind` column, never in the
-      // encrypted config payload, so exactly one discriminator is on disk.
-      expect(emby.toConfigJson().containsKey('dialect'), isFalse);
-    });
-
-    test('fromConfigJson restores the dialect handed in by the registry', () {
-      final restored = JellyfinConnection.fromConfigJson(
-        id: 'srv-1/user-1',
-        json: base.toConfigJson(),
-        createdAt: base.createdAt,
-        dialect: MediaBrowserDialect.emby,
-      );
-
-      expect(restored.dialect, MediaBrowserDialect.emby);
-      expect(restored.kind, MediaBackend.emby);
-      expect(restored.accessToken, 'tok-abc');
-    });
-
-    test('fromConfigJson defaults to Jellyfin for rows written before Emby support', () {
+    test('fromConfigJson restores a Jellyfin connection', () {
       final restored = JellyfinConnection.fromConfigJson(
         id: 'legacy',
         json: const {'baseUrl': 'https://jellyfin.example.com'},
         createdAt: DateTime.utc(2026),
       );
 
-      expect(restored.dialect, MediaBrowserDialect.jellyfin);
       expect(restored.kind, MediaBackend.jellyfin);
     });
 
-    test('empty-payload serverName falls back to the dialect product name', () {
-      final emby = JellyfinConnection.fromConfigJson(
-        id: 'orphan',
-        json: const {},
-        createdAt: DateTime.utc(2026),
-        dialect: MediaBrowserDialect.emby,
-      );
+    test('empty-payload serverName falls back to the product name', () {
+      final orphan = JellyfinConnection.fromConfigJson(id: 'orphan', json: const {}, createdAt: DateTime.utc(2026));
 
-      expect(emby.serverName, 'Emby');
+      expect(orphan.serverName, 'PlezyFin');
     });
   });
 }

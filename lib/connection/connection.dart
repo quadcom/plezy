@@ -1,5 +1,4 @@
 import '../media/media_backend.dart';
-import '../media/media_browser_dialect.dart';
 import '../utils/json_utils.dart';
 import '../utils/url_utils.dart';
 
@@ -30,9 +29,7 @@ sealed class Connection {
   Map<String, Object?> toConfigJson();
 }
 
-/// A single-server connection to a MediaBrowser-family server — Jellyfin or its
-/// Emby ancestor. [dialect] selects which of the two wire dialects this
-/// connection speaks; every other field has the same meaning on both.
+/// A single-server connection to a Jellyfin (PlezyFin) server.
 class JellyfinConnection extends Connection {
   @override
   final String id;
@@ -42,10 +39,6 @@ class JellyfinConnection extends Connection {
 
   @override
   final DateTime? lastAuthenticatedAt;
-
-  /// Which MediaBrowser dialect this server speaks. Drives [kind], [backend]
-  /// and every route/capability delta in [JellyfinClient].
-  final MediaBrowserDialect dialect;
 
   /// Active server base URL, no trailing slash. e.g. `https://jellyfin.home.lan`.
   final String baseUrl;
@@ -60,7 +53,7 @@ class JellyfinConnection extends Connection {
   /// Server's machine identifier (System/Info `Id`).
   final String serverMachineId;
 
-  /// Authenticated user id. A UUID on Jellyfin, an opaque hex string on Emby.
+  /// Authenticated user id (a UUID).
   final String userId;
 
   final String userName;
@@ -94,7 +87,6 @@ class JellyfinConnection extends Connection {
     required this.userName,
     required this.accessToken,
     required this.deviceId,
-    this.dialect = MediaBrowserDialect.jellyfin,
     this.isAdministrator = false,
     this.primaryImageTag,
     required this.createdAt,
@@ -103,7 +95,7 @@ class JellyfinConnection extends Connection {
        baseUrls = _normalizeBaseUrls(baseUrl, baseUrls);
 
   @override
-  MediaBackend get kind => dialect.backend;
+  MediaBackend get kind => MediaBackend.jellyfin;
 
   @override
   String get displayName => '$userName · $serverName';
@@ -150,7 +142,6 @@ class JellyfinConnection extends Connection {
     String? userName,
     String? accessToken,
     String? deviceId,
-    MediaBrowserDialect? dialect,
     bool? isAdministrator,
     String? primaryImageTag,
 
@@ -172,7 +163,6 @@ class JellyfinConnection extends Connection {
       userName: userName ?? this.userName,
       accessToken: accessToken ?? this.accessToken,
       deviceId: deviceId ?? this.deviceId,
-      dialect: dialect ?? this.dialect,
       isAdministrator: isAdministrator ?? this.isAdministrator,
       primaryImageTag: clearPrimaryImageTag ? null : (primaryImageTag ?? this.primaryImageTag),
       createdAt: createdAt ?? this.createdAt,
@@ -180,9 +170,6 @@ class JellyfinConnection extends Connection {
     );
   }
 
-  /// The persisted payload deliberately omits [dialect]: the `connections.kind`
-  /// column is the authoritative, indexed discriminator and
-  /// [JellyfinConnection.fromConfigJson] receives it from there.
   @override
   Map<String, Object?> toConfigJson() {
     return {
@@ -204,7 +191,6 @@ class JellyfinConnection extends Connection {
     required Map<String, Object?> json,
     required DateTime createdAt,
     DateTime? lastAuthenticatedAt,
-    MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
   }) {
     final rawBaseUrls = json['baseUrls'];
     final baseUrls = rawBaseUrls is List ? rawBaseUrls.whereType<String>().toList(growable: false) : const <String>[];
@@ -216,8 +202,7 @@ class JellyfinConnection extends Connection {
       id: id,
       baseUrl: baseUrl,
       baseUrls: baseUrls,
-      dialect: dialect,
-      serverName: json['serverName'] as String? ?? dialect.productName,
+      serverName: json['serverName'] as String? ?? mediaServerProductName,
       serverMachineId: json['serverMachineId'] as String? ?? '',
       userId: json['userId'] as String? ?? '',
       userName: json['userName'] as String? ?? '',

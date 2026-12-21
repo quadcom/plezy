@@ -2104,6 +2104,7 @@ class _Translations$addServer$tr extends Translations$addServer$en {
 	@override String get serverTimedOut => 'Sunucu zamanında yanıt vermedi';
 	@override String get responseNotJson => 'Sunucu yanıtı geçerli bir JSON değildi';
 	@override String responseMissingIdentity({required Object product}) => 'Yanıtta kimlik veya sunucu adı eksik — bu bir ${product} sunucusu mu?';
+	@override String embyNotSupported({required Object product}) => 'Bu bir Emby sunucusu. Plezy yalnızca ${product} sunucularına bağlanır.';
 	@override String probeFailed({required Object error}) => 'Sunucuya ulaşılamadı: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'En az bir ${product} sunucu URL\'si girin';
 	@override String noReachableServer({required Object product}) => 'Ulaşılabilir ${product} sunucusu bulunamadı';
@@ -4753,6 +4754,7 @@ extension on TranslationsTr {
 			'addServer.serverTimedOut' => 'Sunucu zamanında yanıt vermedi',
 			'addServer.responseNotJson' => 'Sunucu yanıtı geçerli bir JSON değildi',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'Yanıtta kimlik veya sunucu adı eksik — bu bir ${product} sunucusu mu?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Bu bir Emby sunucusu. Plezy yalnızca ${product} sunucularına bağlanır.',
 			'addServer.probeFailed' => ({required Object error}) => 'Sunucuya ulaşılamadı: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'En az bir ${product} sunucu URL\'si girin',
 			'addServer.noReachableServer' => ({required Object product}) => 'Ulaşılabilir ${product} sunucusu bulunamadı',

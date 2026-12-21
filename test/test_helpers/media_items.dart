@@ -72,8 +72,7 @@ MediaItem testMediaItem({
   // union surface while the production `MediaItem()` factory only declares
   // the fields synthetic call sites actually use.
   return switch (backend) {
-    MediaBackend.jellyfin || MediaBackend.emby => MediaItem.jellyfin(
-      dialect: backend.dialect!,
+    MediaBackend.jellyfin => MediaItem.jellyfin(
       id: id,
       kind: kind,
       guid: guid,

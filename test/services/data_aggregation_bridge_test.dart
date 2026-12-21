@@ -273,69 +273,62 @@ void main() {
     return client;
   }
 
-  for (final backend in ['jellyfin', 'emby']) {
-    test('$backend offline expected-server misses expire and reveal copies after recovery', () async {
-      var requests = 0;
-      Future<http.Response> respond(http.Request request) async {
-        requests++;
-        return request.url.path.endsWith('/Ancestors')
-            ? _json(<Object>[])
-            : _json({
-                'Items': [
-                  {
-                    'Id': 'recovered',
-                    'Type': 'Movie',
-                    'Name': 'Recovered Movie',
-                    'ProviderIds': {'Tmdb': '42'},
-                  },
-                ],
-              });
-      }
+  test('offline expected-server misses expire and reveal copies after recovery', () async {
+    const backend = 'jellyfin';
+    var requests = 0;
+    Future<http.Response> respond(http.Request request) async {
+      requests++;
+      return request.url.path.endsWith('/Ancestors')
+          ? _json(<Object>[])
+          : _json({
+              'Items': [
+                {
+                  'Id': 'recovered',
+                  'Type': 'Movie',
+                  'Name': 'Recovered Movie',
+                  'ProviderIds': {'Tmdb': '42'},
+                },
+              ],
+            });
+    }
 
-      final MediaServerClient client = switch (backend) {
-        'emby' => testEmbyClient(
-          connection: testEmbyConnection(machineId: backend),
-          handler: respond,
-        ),
-        _ => testJellyfinClient(
-          connection: testJellyfinConnection(machineId: backend),
-          handler: respond,
-        ),
-      };
-      manager.debugRegisterClientForTesting(client, online: false);
-      final multiServer = MultiServerProvider(manager, service)
-        ..setExpectedVisibleServerIds({backend})
-        ..setVisibleServerIds({});
-      var now = DateTime.utc(2026, 7, 28);
-      final matcher = CatalogLibraryMatcher.withClock(multiServer, () => now);
-      addTearDown(() {
-        matcher.dispose();
-        multiServer.dispose();
-      });
-      const item = CatalogItem(
-        source: CatalogSourceId.trakt,
-        kind: MediaKind.movie,
-        title: 'Recovered Movie',
-        ids: CatalogItemIds(tmdb: 42),
-      );
-
-      final offline = await matcher.match(item);
-      expect(offline.items, isEmpty);
-      expect(offline.succeededServerIds, isEmpty);
-      expect(offline.unqueriedServerIds, {backend});
-      manager.debugRegisterClientForTesting(client);
-      now = now.add(CatalogLibraryMatcher.negativeTtl - const Duration(seconds: 1));
-      expect((await matcher.match(item)).unqueriedServerIds, {backend});
-      expect(requests, 0);
-
-      now = now.add(const Duration(seconds: 1));
-      final recovered = await matcher.match(item);
-      expect(recovered.items.single.id, 'recovered');
-      expect(recovered.items.single.serverId, backend);
-      expect(recovered.succeededServerIds, {backend});
-      expect(recovered.unqueriedServerIds, isEmpty);
+    final MediaServerClient client = testJellyfinClient(
+      connection: testJellyfinConnection(machineId: backend),
+      handler: respond,
+    );
+    manager.debugRegisterClientForTesting(client, online: false);
+    final multiServer = MultiServerProvider(manager, service)
+      ..setExpectedVisibleServerIds({backend})
+      ..setVisibleServerIds({});
+    var now = DateTime.utc(2026, 7, 28);
+    final matcher = CatalogLibraryMatcher.withClock(multiServer, () => now);
+    addTearDown(() {
+      matcher.dispose();
+      multiServer.dispose();
     });
-  }
+    const item = CatalogItem(
+      source: CatalogSourceId.trakt,
+      kind: MediaKind.movie,
+      title: 'Recovered Movie',
+      ids: CatalogItemIds(tmdb: 42),
+    );
+
+    final offline = await matcher.match(item);
+    expect(offline.items, isEmpty);
+    expect(offline.succeededServerIds, isEmpty);
+    expect(offline.unqueriedServerIds, {backend});
+    manager.debugRegisterClientForTesting(client);
+    now = now.add(CatalogLibraryMatcher.negativeTtl - const Duration(seconds: 1));
+    expect((await matcher.match(item)).unqueriedServerIds, {backend});
+    expect(requests, 0);
+
+    now = now.add(const Duration(seconds: 1));
+    final recovered = await matcher.match(item);
+    expect(recovered.items.single.id, 'recovered');
+    expect(recovered.items.single.serverId, backend);
+    expect(recovered.succeededServerIds, {backend});
+    expect(recovered.unqueriedServerIds, isEmpty);
+  });
 
   group('external-id query coverage', () {
     for (final query in [
@@ -350,7 +343,7 @@ void main() {
         name: 'external id and native title',
         ids: const ExternalIds(tmdb: 34523),
         titles: const ['銀河鉄道の夜'],
-        succeeded: {'jellyfin', 'emby'},
+        succeeded: {'jellyfin', 'second'},
         mediaBrowserPaths: ['/Items'],
       ),
       (
@@ -362,7 +355,7 @@ void main() {
       ),
     ]) {
       test('${query.name} counts only executed backend lookups as successful misses', () async {
-        final requests = <String, List<String>>{'jellyfin': [], 'emby': []};
+        final requests = <String, List<String>>{'jellyfin': [], 'second': []};
         final jellyfin = testJellyfinClient(
           connection: testJellyfinConnection(machineId: 'jellyfin'),
           handler: (request) async {
@@ -370,31 +363,31 @@ void main() {
             return _json({'Items': <Object>[]});
           },
         );
-        final emby = testEmbyClient(
-          connection: testEmbyConnection(machineId: 'emby'),
+        final second = testJellyfinClient(
+          connection: testJellyfinConnection(machineId: 'second'),
           handler: (request) async {
-            requests['emby']!.add(request.url.path);
+            requests['second']!.add(request.url.path);
             return _json({'Items': <Object>[]});
           },
         );
-        for (final client in <MediaServerClient>[jellyfin, emby]) {
+        for (final client in <MediaServerClient>[jellyfin, second]) {
           manager.debugRegisterClientForTesting(client);
         }
 
         final result = await service.findByExternalIdsAcrossServers(
           query.ids,
           kind: MediaKind.movie,
-          serverIds: {'jellyfin', 'emby'},
+          serverIds: {'jellyfin', 'second'},
           titles: query.titles,
         );
 
         expect(result.items, isEmpty);
         expect(result.succeededServerIds, query.succeeded);
-        expect(result.unqueriedServerIds, {'jellyfin', 'emby'}.difference(query.succeeded));
+        expect(result.unqueriedServerIds, {'jellyfin', 'second'}.difference(query.succeeded));
         expect(result.failedServerIds, isEmpty);
         expect(result.cancelledServerIds, isEmpty);
         expect(requests['jellyfin'], query.mediaBrowserPaths);
-        expect(requests['emby'], query.mediaBrowserPaths);
+        expect(requests['second'], query.mediaBrowserPaths);
       });
     }
 
@@ -405,8 +398,8 @@ void main() {
           connection: testJellyfinConnection(machineId: 'jellyfin'),
           handler: unexpected,
         ),
-        testEmbyClient(
-          connection: testEmbyConnection(machineId: 'emby'),
+        testJellyfinClient(
+          connection: testJellyfinConnection(machineId: 'second'),
           handler: unexpected,
         ),
       ];
@@ -417,11 +410,11 @@ void main() {
         const ExternalIds(tmdb: 42),
         kind: MediaKind.episode,
         titles: const ['Pilot'],
-        serverIds: {'jellyfin', 'emby'},
+        serverIds: {'jellyfin', 'second'},
       );
       expect(result.items, isEmpty);
       expect(result.succeededServerIds, isEmpty);
-      expect(result.unqueriedServerIds, {'jellyfin', 'emby'});
+      expect(result.unqueriedServerIds, {'jellyfin', 'second'});
       expect(result.failedServerIds, isEmpty);
       expect(result.cancelledServerIds, isEmpty);
     });
@@ -440,8 +433,8 @@ void main() {
         ),
       );
       manager.debugRegisterClientForTesting(
-        testEmbyClient(
-          connection: testEmbyConnection(machineId: 'miss'),
+        testJellyfinClient(
+          connection: testJellyfinConnection(machineId: 'miss'),
           handler: (_) async => _json({'Items': <Object>[]}),
         ),
       );

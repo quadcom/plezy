@@ -101,17 +101,6 @@ class JellyfinMetadataEditAdapter extends MetadataEditAdapter {
     }
     if (peopleChanged) dto['People'] = people;
 
-    // Emby ignores the plain `Genres`/`Tags` string lists on `POST /Items/{id}`
-    // and reads the `GenreItems`/`TagItems` name-pair arrays instead. The
-    // fetched DTO carries the *old* pairs, so mirroring unconditionally (not
-    // only when the field changed) is what keeps a save from silently
-    // reinstating the previous genres. See
-    // [MediaBrowserDialect.metadataWritesUseNamePairLists].
-    if (client.dialect.metadataWritesUseNamePairLists) {
-      dto['GenreItems'] = _toNamePairs(dto['Genres']);
-      dto['TagItems'] = _toNamePairs(dto['Tags']);
-    }
-
     final success = await client.updateMetadataItem(draft.sourceItem.id, dto);
     if (success) {
       draft.extras['raw'] = dto;
@@ -266,10 +255,9 @@ List<String> _nameList(Object? value) {
 /// Effective value of a `Genres`/`Tags` style field, preferring the plain string
 /// array and falling back to its `…Items` name-pair sibling.
 ///
-/// Emby never returns the plain `Tags` array at all — only `TagItems`, whatever
-/// `Fields` the request asks for (measured on Emby 4.9.5). Reading the plain key
-/// alone would show an empty tag editor for an item that has tags and, worse,
-/// write that emptiness back on the next save.
+/// Reading the plain key alone would show an empty tag editor for a DTO that
+/// carries only the name pairs and, worse, write that emptiness back on the
+/// next save.
 List<String> _namedStringList(Map<String, dynamic> dto, String key, String pairKey) {
   final plain = metadataStringList(dto[key]);
   return plain.isNotEmpty ? plain : _nameList(dto[pairKey]);
@@ -299,13 +287,6 @@ List<Map<String, dynamic>> _replaceNamePairs(List<Map<String, dynamic>> existing
   final used = <int>{};
   return names.map((name) => _preserveNamedMap(existing, used, name)).toList();
 }
-
-/// Project a `Genres`/`Tags` string list into the `[{'Name': …}]` shape Emby
-/// requires on write. The server assigns the `Id` for a new entry, so omitting
-/// it is correct — it resolves an existing tag by name and creates one when
-/// there is no match.
-List<Map<String, dynamic>> _toNamePairs(Object? names) =>
-    metadataStringList(names).map((name) => <String, dynamic>{'Name': name}).toList();
 
 Map<String, dynamic> _preserveNamedMap(
   List<Map<String, dynamic>> existing,

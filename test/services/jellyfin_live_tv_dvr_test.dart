@@ -398,13 +398,13 @@ void main() {
     });
   });
 
-  group('Emby dialect', () {
-    test('shares the adapter: capability on, same timer routes, client-side status filtering', () async {
+  group('timer status filtering', () {
+    test('capability on, plain timer route, client-side status filtering', () async {
       final captured = <Uri>[];
-      final client = testEmbyClient(
+      final client = testJellyfinClient(
         handler: (request) async {
           captured.add(request.url);
-          // Emby's QueryResult omits StartIndex; keep the envelope minimal.
+          // Keep the envelope minimal.
           return jsonResponse({
             'Items': [
               {'Id': 't-1', 'Name': 'Ep 1', 'Status': 'New'},
@@ -419,8 +419,8 @@ void main() {
       expect(client.capabilities.liveTvDvr, isTrue);
       final grabs = await client.liveTvDvr!.fetchScheduledRecordings();
 
-      // Status filtering happens client-side because Emby's GET /LiveTv/Timers
-      // has no isActive/isScheduled query params.
+      // Status filtering happens client-side: GET /LiveTv/Timers is sent
+      // without isActive/isScheduled query params.
       expect(captured.single.path, '/LiveTv/Timers');
       expect(captured.single.queryParameters, isEmpty);
       expect(grabs.single.operationKey, 'timer:t-1');

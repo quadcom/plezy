@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_stream.dart';
@@ -97,7 +96,7 @@ void main() {
       expect(item.serverName, 'Home');
     });
 
-    test('Emby dialect stamps backend and preserves opaque item and media source ids', () {
+    test('stamps the Jellyfin backend and preserves opaque item and media source ids', () {
       final item = JellyfinMappers.mediaItem(
         {
           'Id': '7330',
@@ -109,11 +108,10 @@ void main() {
         },
         serverId: ServerId(_serverId),
         absolutizer: null,
-        dialect: MediaBrowserDialect.emby,
       )!;
 
       expect(item.id, '7330');
-      expect(item.backend, MediaBackend.emby);
+      expect(item.backend, MediaBackend.jellyfin);
       expect(item.mediaVersions!.single.id, 'mediasource_7330');
       expect(item.mediaVersions!.single.parts.single.id, 'mediasource_7330');
     });
@@ -560,7 +558,7 @@ void main() {
     test('never derives library identity from ParentId, SeriesStudio, or ParentLibrary fields', () {
       // None of these are a library: ParentId resolves to a season or physical
       // folder, SeriesStudio is a studio, and ParentLibraryId/Name are not
-      // fields either dialect actually sends. Library identity comes only
+      // fields Jellyfin actually sends. Library identity comes only
       // from explicit stamps (scoped search, the Ancestors lookup).
       final item = JellyfinMappers.mediaItem(
         {
@@ -600,16 +598,6 @@ void main() {
         expect(lib.kind, entry.value, reason: 'CollectionType ${entry.key}');
         expect(lib.backend, MediaBackend.jellyfin);
       }
-    });
-
-    test('Emby dialect stamps the library backend', () {
-      final library = JellyfinMappers.library(
-        {'Id': 'view-movies', 'Name': 'Movies', 'CollectionType': 'movies'},
-        serverId: ServerId(_serverId),
-        dialect: MediaBrowserDialect.emby,
-      )!;
-
-      expect(library.backend, MediaBackend.emby);
     });
 
     test('maps content-type-less collection folders to a movie and show root browse', () {

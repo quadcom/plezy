@@ -2129,6 +2129,7 @@
     "serverTimedOut": "Server oʻz vaqtida javob bermadi",
     "responseNotJson": "Server javobi yaroqli JSON emas",
     "responseMissingIdentity": "Javobda ID yoki server nomi yoʻq — bu ${product} serverimi?",
+    "embyNotSupported": "Bu Emby serveri. Plezy faqat ${product} serverlariga ulanadi.",
     "probeFailed": "Serverga ulanib boʻlmadi: ${error}",
     "enterAtLeastOneUrl": "Kamida bitta ${product} server URL-ini kiriting",
     "noReachableServer": "Ulanish mumkin boʻlgan ${product} serveri topilmadi",

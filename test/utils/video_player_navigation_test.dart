@@ -104,12 +104,12 @@ void main() {
       title: 'Server B',
       serverId: 'server-b',
     );
-    final emby = testMediaItem(
+    final serverC = testMediaItem(
       id: '123',
-      backend: MediaBackend.emby,
+      backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
-      title: 'Emby',
-      serverId: 'emby-a',
+      title: 'Server C',
+      serverId: 'server-c',
     );
 
     VideoPlayerLaunchIdentity identity(
@@ -139,7 +139,7 @@ void main() {
       expect(guard.activeGlobalKey, 'server-a:123');
       expect(guard.blocks(target), isTrue);
       expect(guard.blocks(identity(serverB)), isFalse);
-      expect(guard.blocks(identity(emby)), isFalse);
+      expect(guard.blocks(identity(serverC)), isFalse);
       expect(guard.blocks(identity(serverA, mediaIndex: 1)), isFalse);
       expect(guard.blocks(identity(serverA, sourceId: 'source-b')), isFalse);
       expect(guard.blocks(identity(serverA, quality: TranscodeQualityPreset.p720_4mbps)), isFalse);
@@ -162,7 +162,7 @@ void main() {
       guard.activate(ownerB, replacement);
 
       expect(guard.clear(ownerA), isFalse);
-      expect(guard.update(ownerA, identity(emby)), isFalse);
+      expect(guard.update(ownerA, identity(serverC)), isFalse);
       expect(guard.blocks(replacement), isTrue);
 
       final beforeReload = guard.identityFor(ownerB);

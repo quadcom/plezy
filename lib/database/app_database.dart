@@ -366,7 +366,7 @@ class AppDatabase extends _$AppDatabase {
   static const FormatException _invalidRecoveryImage = FormatException('Invalid tvOS database recovery image');
 
   @override
-  int get schemaVersion => 26;
+  int get schemaVersion => 27;
 
   @override
   MigrationStrategy get migration {
@@ -777,6 +777,17 @@ class AppDatabase extends _$AppDatabase {
           await customStatement("DELETE FROM profiles WHERE kind = 'plex_home'");
           await customStatement('DELETE FROM profile_connections WHERE profile_id NOT IN (SELECT id FROM profiles)');
           await customStatement("DELETE FROM download_owners WHERE backend = 'plex'");
+        }
+        if (from < 27) {
+          // Emby support was removed (PlezyFin only). Drop any Emby servers and
+          // Emby download owners a device still holds. Foreign keys are off
+          // during migrations, so the join rows go by hand.
+          appLogger.i('Removing Emby connections (v27 migration)');
+          await customStatement("DELETE FROM connections WHERE kind = 'emby'");
+          await customStatement(
+            'DELETE FROM profile_connections WHERE connection_id NOT IN (SELECT id FROM connections)',
+          );
+          await customStatement("DELETE FROM download_owners WHERE backend = 'emby'");
         }
       },
     );

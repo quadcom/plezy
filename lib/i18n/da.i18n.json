@@ -2129,6 +2129,7 @@
     "serverTimedOut": "Serveren svarede ikke i tide",
     "responseNotJson": "Serversvaret var ikke gyldig JSON",
     "responseMissingIdentity": "Svaret mangler et ID eller servernavn – er dette en ${product}-server?",
+    "embyNotSupported": "Dette er en Emby-server. Plezy forbinder kun til ${product}-servere.",
     "probeFailed": "Kunne ikke nå serveren: ${error}",
     "enterAtLeastOneUrl": "Indtast mindst én URL til en ${product}-server",
     "noReachableServer": "Der blev ikke fundet nogen ${product}-server, som kunne nås",

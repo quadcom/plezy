@@ -2118,6 +2118,7 @@
     "serverTimedOut": "服务器未及时响应",
     "responseNotJson": "服务器响应不是有效的 JSON",
     "responseMissingIdentity": "响应中缺少 ID 或服务器名称——这是 ${product} 服务器吗？",
+    "embyNotSupported": "这是 Emby 服务器。Plezy 仅连接 ${product} 服务器。",
     "probeFailed": "无法连接到服务器：${error}",
     "enterAtLeastOneUrl": "请输入至少一个 ${product} 服务器 URL",
     "noReachableServer": "未找到可连接的 ${product} 服务器",

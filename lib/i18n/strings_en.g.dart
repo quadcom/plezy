@@ -5562,6 +5562,9 @@ class Translations$addServer$en {
 	/// en: 'The response is missing an ID or server name — is this a ${product} server?'
 	String responseMissingIdentity({required Object product}) => 'The response is missing an ID or server name — is this a ${product} server?';
 
+	/// en: 'This is an Emby server. Plezy connects to ${product} servers only.'
+	String embyNotSupported({required Object product}) => 'This is an Emby server. Plezy connects to ${product} servers only.';
+
 	/// en: 'Could not reach the server: ${error}'
 	String probeFailed({required Object error}) => 'Could not reach the server: ${error}';
 
@@ -9921,6 +9924,7 @@ extension on Translations {
 			'addServer.serverTimedOut' => 'The server did not respond in time',
 			'addServer.responseNotJson' => 'The server response was not valid JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'The response is missing an ID or server name — is this a ${product} server?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'This is an Emby server. Plezy connects to ${product} servers only.',
 			'addServer.probeFailed' => ({required Object error}) => 'Could not reach the server: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Enter at least one ${product} server URL',
 			'addServer.noReachableServer' => ({required Object product}) => 'No reachable ${product} server was found',

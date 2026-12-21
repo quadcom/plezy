@@ -4,7 +4,6 @@
 String buildJellyfinDirectStreamUrl({
   required String baseUrl,
   required String accessToken,
-  required String tokenQueryParam,
   required String deviceId,
   required String itemId,
   String mediaSegment = 'Videos',
@@ -17,7 +16,7 @@ String buildJellyfinDirectStreamUrl({
 }) {
   final params = <String, String>{
     'Static': 'true',
-    tokenQueryParam: accessToken,
+    'ApiKey': accessToken,
     'DeviceId': deviceId,
     'Container': ?container,
     'MediaSourceId': ?mediaSourceId,
@@ -47,14 +46,13 @@ String? _safeContainerExtension(String? container) {
 String buildJellyfinTrickplayTileUrl({
   required String baseUrl,
   required String accessToken,
-  required String tokenQueryParam,
   required String deviceId,
   required String itemId,
   required int width,
   required int sheetIndex,
   String? mediaSourceId,
 }) {
-  final params = <String, String>{tokenQueryParam: accessToken, 'DeviceId': deviceId, 'MediaSourceId': ?mediaSourceId};
+  final params = <String, String>{'ApiKey': accessToken, 'DeviceId': deviceId, 'MediaSourceId': ?mediaSourceId};
   final encodedItem = Uri.encodeComponent(itemId);
   return '$baseUrl/Videos/$encodedItem/Trickplay/$width/$sheetIndex.jpg?${_encodeQuery(params)}';
 }
@@ -73,7 +71,6 @@ String _encodeQuery(Map<String, String> params) =>
 String buildJellyfinDownloadConversionUrl({
   required String baseUrl,
   required String accessToken,
-  required String tokenQueryParam,
   required String deviceId,
   required String itemId,
   required String playSessionId,
@@ -89,7 +86,7 @@ String buildJellyfinDownloadConversionUrl({
 }) {
   final params = <String, String>{
     'Static': 'false',
-    tokenQueryParam: accessToken,
+    'ApiKey': accessToken,
     'DeviceId': deviceId,
     'MediaSourceId': ?mediaSourceId,
     'PlaySessionId': playSessionId,

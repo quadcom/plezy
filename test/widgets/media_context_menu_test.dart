@@ -148,15 +148,6 @@ void main() {
       expect(isMediaDeletionAllowed(itemBackend: MediaBackend.jellyfin, resolvedItemPermission: null), isFalse);
     });
 
-    test('Emby follows the server answer, not the admin bit', () {
-      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: false), isFalse);
-      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: true), isTrue);
-    });
-
-    test('Emby fails closed when the permission is unknown', () {
-      expect(isMediaDeletionAllowed(itemBackend: MediaBackend.emby, resolvedItemPermission: null), isFalse);
-    });
-
     test('an item with no backend marker is never deletable', () {
       expect(isMediaDeletionAllowed(itemBackend: null, resolvedItemPermission: true), isFalse);
     });

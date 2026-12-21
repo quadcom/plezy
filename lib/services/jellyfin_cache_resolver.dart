@@ -19,8 +19,7 @@ class JellyfinCacheResolver {
   static const _usersMarker = ':/Users/';
   static const _itemsMarker = '/Items/';
 
-  static Expression<bool> _mediaBrowserKind(GeneratedColumn<String> kind) =>
-      kind.equals('jellyfin') | kind.equals('emby');
+  static Expression<bool> _mediaBrowserKind(GeneratedColumn<String> kind) => kind.equals('jellyfin');
 
   Expression<bool> itemKeyPredicate(GeneratedColumn<String> column, String serverOrScopeId, String itemId) {
     final scope = _splitScope(serverOrScopeId);

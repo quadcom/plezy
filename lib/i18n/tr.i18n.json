@@ -2129,6 +2129,7 @@
     "serverTimedOut": "Sunucu zamanında yanıt vermedi",
     "responseNotJson": "Sunucu yanıtı geçerli bir JSON değildi",
     "responseMissingIdentity": "Yanıtta kimlik veya sunucu adı eksik — bu bir ${product} sunucusu mu?",
+    "embyNotSupported": "Bu bir Emby sunucusu. Plezy yalnızca ${product} sunucularına bağlanır.",
     "probeFailed": "Sunucuya ulaşılamadı: ${error}",
     "enterAtLeastOneUrl": "En az bir ${product} sunucu URL'si girin",
     "noReachableServer": "Ulaşılabilir ${product} sunucusu bulunamadı",

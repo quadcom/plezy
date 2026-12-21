@@ -2151,6 +2151,7 @@
     "serverTimedOut": "Сервер не ответил вовремя",
     "responseNotJson": "Ответ сервера не является допустимым JSON",
     "responseMissingIdentity": "В ответе отсутствует идентификатор или имя сервера. Это точно сервер ${product}?",
+    "embyNotSupported": "Это сервер Emby. Plezy подключается только к серверам ${product}.",
     "probeFailed": "Не удалось связаться с сервером: ${error}",
     "enterAtLeastOneUrl": "Введите хотя бы один URL сервера ${product}",
     "noReachableServer": "Не найдено ни одного доступного сервера ${product}",

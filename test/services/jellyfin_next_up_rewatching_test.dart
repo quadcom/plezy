@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/media/account_preferences.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/media_browser_account_preferences_source.dart';
 
@@ -53,9 +52,9 @@ class _Recorder {
   Iterable<Uri> get nextUpRequests => requests.where((uri) => uri.path == '/Shows/NextUp');
 }
 
-JellyfinClient _client(_Recorder recorder, {bool rewatchingStored = false, MediaBrowserDialect? dialect}) {
+JellyfinClient _client(_Recorder recorder, {bool rewatchingStored = false}) {
   final client = JellyfinClient.forTesting(
-    connection: testJellyfinConnection(userId: 'user-1', dialect: dialect ?? MediaBrowserDialect.jellyfin),
+    connection: testJellyfinConnection(userId: 'user-1'),
     httpClient: recorder.client(rewatchingStored: rewatchingStored),
   );
   addTearDown(client.close);
@@ -111,21 +110,6 @@ void main() {
       expect(recorder.nextUpRequests, isNotEmpty);
       for (final uri in recorder.nextUpRequests) {
         expect(uri.queryParameters['EnableRewatching'], 'true');
-      }
-    });
-
-    test('Emby never receives the parameter, even with the switch stored', () async {
-      final recorder = _Recorder();
-      final client = _client(recorder, rewatchingStored: true, dialect: MediaBrowserDialect.emby);
-
-      await MediaBrowserAccountPreferencesSource(client).read();
-      recorder.requests.clear();
-
-      await client.fetchItemWithOnDeck('series-1');
-
-      expect(recorder.nextUpRequests, isNotEmpty);
-      for (final uri in recorder.nextUpRequests) {
-        expect(uri.queryParameters.containsKey('EnableRewatching'), isFalse, reason: uri.toString());
       }
     });
   });

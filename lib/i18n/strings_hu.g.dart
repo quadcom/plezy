@@ -2104,6 +2104,7 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String get serverTimedOut => 'A szerver nem válaszolt időben';
 	@override String get responseNotJson => 'A szerver válasza nem érvényes JSON';
 	@override String responseMissingIdentity({required Object product}) => 'A válaszból hiányzik az azonosító vagy a szerver neve – ez valóban ${product}-szerver?';
+	@override String embyNotSupported({required Object product}) => 'Ez egy Emby-szerver. A Plezy csak ${product}-szerverekhez csatlakozik.';
 	@override String probeFailed({required Object error}) => 'Nem sikerült elérni a szervert: ${error}';
 	@override String enterAtLeastOneUrl({required Object product}) => 'Adj meg legalább egy ${product}-szerverhez tartozó URL-t';
 	@override String noReachableServer({required Object product}) => 'Nem található elérhető ${product}-szerver';
@@ -4753,6 +4754,7 @@ extension on TranslationsHu {
 			'addServer.serverTimedOut' => 'A szerver nem válaszolt időben',
 			'addServer.responseNotJson' => 'A szerver válasza nem érvényes JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'A válaszból hiányzik az azonosító vagy a szerver neve – ez valóban ${product}-szerver?',
+			'addServer.embyNotSupported' => ({required Object product}) => 'Ez egy Emby-szerver. A Plezy csak ${product}-szerverekhez csatlakozik.',
 			'addServer.probeFailed' => ({required Object error}) => 'Nem sikerült elérni a szervert: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Adj meg legalább egy ${product}-szerverhez tartozó URL-t',
 			'addServer.noReachableServer' => ({required Object product}) => 'Nem található elérhető ${product}-szerver',

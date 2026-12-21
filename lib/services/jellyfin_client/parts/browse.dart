@@ -186,10 +186,8 @@ const _episodeQueuePageSize = 200;
 /// improving (0.65s at 3, 0.56s at both 4 and 6).
 const _seriesLastPlayedConcurrency = 4;
 
-/// Ceiling on how many series [_attachSeriesLastPlayed] dates in one call and
-/// on how many series [_fetchRecentlyPlayedSeriesIds] returns — which also
-/// bounds the Emby Next Up shelf, since [_stampEmbyNextUpRows] drops rows the
-/// scan cannot vouch for. Sits just above `DiscoverProvider`'s 21-row
+/// Ceiling on how many series [_attachSeriesLastPlayed] dates in one call.
+/// Sits just above `DiscoverProvider`'s 21-row
 /// continue-watching probe so the home shelf is always fully dated, and caps
 /// the uncapped `count: null` shelf, whose Next Up half is limited only by how
 /// many series the user has started.
@@ -216,15 +214,6 @@ const _seriesLastPlayedBudget = Duration(seconds: 4);
 
 const _childrenPageSize = 500;
 const _pagedListPageSize = 200;
-
-/// Ceiling on the one dedicated-resume-route window that feeds every Emby
-/// playback shelf (see [_embyResumeWindowQuery]). The route cannot be
-/// server-filtered to either shelf half, so previews slice the split halves
-/// and the see-all surfaces page them in memory; this bounds that response.
-/// The rows arrive recency-ordered — the genuinely in-progress items plus one
-/// row per started series — so anything past a few hundred rows is old enough
-/// that the Next Up cutoff would drop it anyway.
-const _embyResumeWindowLimit = 300;
 
 const _playableDescendantTypes = 'Movie,Episode,Audio';
 // PhotoAlbum: a home-videos folder that also holds pictures, which Jellyfin
@@ -258,11 +247,10 @@ const _filtersTimeout = Duration(seconds: 8);
 const _detailFields =
     'Overview,Genres,People,Studios,ProductionLocations,Tags,Taglines,DateCreated,DateLastSaved,'
     'PremiereDate,RecursiveItemCount,ChildCount,MediaSources,OriginalTitle,SortName,'
-    // Chapters: both dialects return them at the item level; playback plucks
+    // Chapters: returned at the item level; playback plucks
     // `raw['Chapters']` and feeds the seek-bar tick UI.
     'Chapters,'
-    // Trickplay: Jellyfin's per-resolution sprite-sheet manifest. Emby 4.9.5
-    // tolerates this unknown field selection and never populates the field.
+    // Trickplay: Jellyfin's per-resolution sprite-sheet manifest.
     'Trickplay,'
     // ProviderIds carries Tmdb/Imdb/Tvdb keys — required for Trakt + the
     // unified tracker coordinator to scrobble MediaBrowser items without an
@@ -308,10 +296,8 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// not, so another client never mistakes one for a new library.
   List<String> get allViewIds => _allViewIds;
 
-  // Shared endpoints and query shapes follow the official Jellyfin SDK so
-  // Jellyfin requests remain unchanged. [MediaBrowserPaths] owns the measured
-  // route differences: Emby 4.9.5 requires the older user-scoped spellings,
-  // while the Jellyfin spellings remain unprefixed.
+  // Shared endpoints and query shapes follow the official Jellyfin SDK.
+  // [MediaBrowserPaths] owns the user-scoped route spellings.
 
   /// Views as of the last load, reused by scoped search.
   ///
@@ -384,7 +370,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       for (final view in items)
         if (view['Id'] is String && (view['Id'] as String).isNotEmpty) mediaBrowserIdKey(view['Id'] as String),
     ];
-    // Both MediaBrowser dialects surface collection (BoxSet) and playlist roots as
+    // Jellyfin surfaces collection (BoxSet) and playlist roots as
     // top-level views. We expose those as per-library tabs instead of
     // standalone library entries — matches the Plex shape and avoids
     // duplicating the same data in two navigation slots.
@@ -398,7 +384,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
             view,
             serverId: serverId,
             serverName: serverName,
-            dialect: dialect,
             hidden: view['Id'] is String && excludes!.contains(mediaBrowserIdKey(view['Id'] as String)),
           ),
         )
@@ -464,10 +449,8 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   }
 
   /// Jellyfin's `/Items/Filters` returns Genres / OfficialRatings / Tags /
-  /// Years in one call. Emby has no aggregate or official-rating route, so its
-  /// branch concurrently reads `/Genres`, `/Tags`, and `/Years`. The
-  /// unwatched/unplayed boolean remains synthetic because both dialects expose
-  /// it as an `/Items` query filter. Keys are translated to Plex's filter
+  /// Years in one call. The unwatched/unplayed boolean remains synthetic
+  /// because Jellyfin exposes it as an `/Items` query filter. Keys are translated to Plex's filter
   /// naming so a selection round-trips through the neutral clause model
   /// unchanged; the synthesised `MediaFilter.key` keeps the historic
   /// `jellyfin:` prefix so existing cached preferences remain valid.
@@ -562,11 +545,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   }
 
   Future<Map<String, dynamic>?> _safeFetchFilterPayload(String libraryId) async {
-    if (!dialect.supportsAggregateItemFilters) {
-      // Emby 4.9.5 returns 404 for `/Items/Filters`; its three facet routes below are verified 200.
-      return _safeFetchFilterFacets(libraryId);
-    }
-
     try {
       final response = await _http.get(
         '/Items/Filters',
@@ -581,56 +559,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       appLogger.w('JellyfinClient: /Items/Filters timed out (filters disabled)', error: e, stackTrace: st);
       return null;
     }
-  }
-
-  /// Reassemble the `/Items/Filters` payload from Emby's per-facet routes.
-  ///
-  /// Note the route spellings: Emby serves the ratings facet at
-  /// `/OfficialRatings`, not the `/Items/OfficialRatings` form its siblings
-  /// might suggest (that one 404s). Jellyfin has none of these four and answers
-  /// the aggregate route instead.
-  ///
-  /// Same failure policy as the Jellyfin aggregate above: a transient failure
-  /// leaves that facet empty, anything else (auth, 5xx, cancellation) throws
-  /// so a real outage does not look like a library with no genres.
-  Future<Map<String, dynamic>> _safeFetchFilterFacets(String libraryId) async {
-    Future<List<String>> facet(String endpoint) async {
-      try {
-        return await _fetchFilterFacet(endpoint, libraryId);
-      } on MediaServerHttpException catch (e, st) {
-        if (!e.isTransient) rethrow;
-        appLogger.w('MediaBrowserClient: $endpoint filter facet unreachable (facet empty)', error: e, stackTrace: st);
-        return const [];
-      }
-    }
-
-    final facets = await Future.wait([facet('/Genres'), facet('/OfficialRatings'), facet('/Tags'), facet('/Years')]);
-    return {'Genres': facets[0], 'OfficialRatings': facets[1], 'Tags': facets[2], 'Years': facets[3]};
-  }
-
-  @override
-  Future<List<String>> _fetchFilterFacet(String endpoint, String? libraryId) async {
-    final response = await _http.get(
-      endpoint,
-      // `Recursive=true` is required: without it Emby only considers the
-      // library view's direct children and every facet comes back empty
-      // (measured against Emby 4.9.5 — `/Years` returns 0 vs 15 rows).
-      // A null [libraryId] scopes the facet server-wide, which is what tag
-      // suggestions want: MediaBrowser item DTOs carry no library id.
-      queryParameters: {'UserId': connection.userId, 'ParentId': ?libraryId, 'Recursive': 'true'},
-    );
-    throwIfHttpError(response);
-    final data = response.data;
-    if (data is! Map<String, dynamic>) return const [];
-    final items = data['Items'];
-    if (items is! List) return const [];
-    final names = <String>[];
-    for (final item in items) {
-      if (item is! Map<String, dynamic>) continue;
-      final name = item['Name'];
-      if (name is String && name.isNotEmpty) names.add(name);
-    }
-    return names;
   }
 
   /// Jellyfin has no `/sorts` listing endpoint, so this returns a hardcoded
@@ -1679,7 +1607,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   }
 
   /// The owning CollectionFolder of one item, from `/Items/{id}/Ancestors` —
-  /// the only place either dialect names an item's library. Best-effort:
+  /// the only place Jellyfin names an item's library. Best-effort:
   /// failures and libraryless items (e.g. playlist-only rows) yield null.
   Future<({String? id, String? title})?> _libraryAncestor(String itemId) async {
     try {
@@ -1886,19 +1814,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
 
   @override
   Future<List<MediaItem>> fetchContinueWatching({int? count = 20}) async {
-    if (!dialect.resumeReturnsOnlyStartedItems) {
-      // Emby: both shelf halves ride the one hide-aware window request — see
-      // [_embyResumeWindowQuery].
-      final split = _splitEmbyResumeRows(
-        await _fetchItemsArray(paths.resumeItems, _embyResumeWindowQuery(), retry: _continueWatchingRetry),
-      );
-      return _mergeContinueWatchingAndNextUp(
-        resume: _mapItems(split.resume),
-        nextUp: _mapItems(await _stampEmbyNextUpRows(split.nextUp)),
-        limit: count,
-      );
-    }
-
     final results = await Future.wait([
       _withContinueWatchingPath(
         (path) => _fetchItemsArray(path, _resumeItemsQuery(limit: count), retry: _continueWatchingRetry),
@@ -2225,44 +2140,26 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       return [hub(recentSuffix, recentTitle, 'mixed', latest)].where((h) => h.items.isNotEmpty).toList();
     }
 
-    final Future<List<Map<String, dynamic>>> resumeRowsFuture;
-    final Future<List<Map<String, dynamic>>> nextUpRowsFuture;
-    if (dialect.resumeReturnsOnlyStartedItems) {
-      final resumeQuery = _resumeItemsQuery(limit: limit, parentId: parentId);
-      resumeRowsFuture = _withContinueWatchingPath(
-        (path) => path == paths.resumeItems
-            ? _safeFetchItemsArray(path, resumeQuery, retry: retry, diagnostics: diagnostics)
-            : _fetchItemsArray(path, resumeQuery, retry: retry),
-      );
-      nextUpRowsFuture = includeNextUp
-          ? _safeFetchItemsArray(
-              '/Shows/NextUp',
-              _nextUpQuery(limit: limit, parentId: parentId),
-              retry: retry,
-              diagnostics: diagnostics,
-            )
-          : Future.value(const <Map<String, dynamic>>[]);
-    } else {
-      // Emby: one hide-aware window request feeds both playback shelves — see
-      // [_embyResumeWindowQuery].
-      final splitFuture = _safeFetchItemsArray(
-        paths.resumeItems,
-        _embyResumeWindowQuery(parentId: parentId),
-        retry: retry,
-        diagnostics: diagnostics,
-      ).then(_splitEmbyResumeRows);
-      resumeRowsFuture = splitFuture.then((split) => split.resume);
-      nextUpRowsFuture = includeNextUp
-          ? splitFuture.then((split) => _stampEmbyNextUpRows(split.nextUp, parentId: parentId))
-          : Future.value(const <Map<String, dynamic>>[]);
-    }
+    final resumeQuery = _resumeItemsQuery(limit: limit, parentId: parentId);
+    final resumeRowsFuture = _withContinueWatchingPath(
+      (path) => path == paths.resumeItems
+          ? _safeFetchItemsArray(path, resumeQuery, retry: retry, diagnostics: diagnostics)
+          : _fetchItemsArray(path, resumeQuery, retry: retry),
+    );
+    final nextUpRowsFuture = includeNextUp
+        ? _safeFetchItemsArray(
+            '/Shows/NextUp',
+            _nextUpQuery(limit: limit, parentId: parentId),
+            retry: retry,
+            diagnostics: diagnostics,
+          )
+        : Future.value(const <Map<String, dynamic>>[]);
 
     final results = await Future.wait([latestFuture, resumeRowsFuture, nextUpRowsFuture]);
 
     return [
-      // The Emby halves are carved out of the shared window rather than capped by
-      // the request, so slice both to the requested preview size the way the
-      // server-side queries already do for Jellyfin.
+      // Slice both to the requested preview size, as the server-side queries
+      // already do.
       hub('continue', continueTitle, 'mixed', results[1].take(limit).toList(growable: false)),
       hub('nextup', nextUpTitle, 'episode', results[2].take(limit).toList(growable: false)),
       hub(recentSuffix, recentTitle, 'mixed', results.first),
@@ -2458,14 +2355,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
           abort: abort,
         );
       case 'continue':
-        if (!dialect.resumeReturnsOnlyStartedItems) {
-          // Emby: page the hide-aware window in memory — see [_embyResumeWindowQuery].
-          final resume = _splitEmbyResumeRows(
-            await _fetchItemsArray(paths.resumeItems, _embyResumeWindowQuery(parentId: parentId), abort: abort),
-          ).resume;
-          final window = resume.skip(offset).take(pageSize).toList(growable: false);
-          return LibraryPage<MediaItem>(items: _mapItems(window), totalCount: resume.length, offset: offset);
-        }
         // _safeFetchMediaPage rethrows, so a PlezyFin failure still falls back.
         return _withContinueWatchingPath(
           (path) => _safeFetchMediaPage(
@@ -2483,23 +2372,13 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
           ),
         );
       case 'nextup':
-        if (dialect.supportsGlobalNextUp) {
-          return _safeFetchMediaPage(
-            '/Shows/NextUp',
-            _nextUpQuery(limit: pageSize, parentId: parentId, start: offset, totalCount: true),
-            offset: offset,
-            requestedSize: pageSize,
-            abort: abort,
-          );
-        }
-        // Emby: the shelf is carved from the hide-aware window and paged in
-        // memory — see [_embyResumeWindowQuery].
-        final split = _splitEmbyResumeRows(
-          await _fetchItemsArray(paths.resumeItems, _embyResumeWindowQuery(parentId: parentId), abort: abort),
+        return _safeFetchMediaPage(
+          '/Shows/NextUp',
+          _nextUpQuery(limit: pageSize, parentId: parentId, start: offset, totalCount: true),
+          offset: offset,
+          requestedSize: pageSize,
+          abort: abort,
         );
-        final rows = await _stampEmbyNextUpRows(split.nextUp, parentId: parentId, abort: abort);
-        final window = rows.skip(offset).take(pageSize).toList(growable: false);
-        return LibraryPage<MediaItem>(items: _mapItems(window), totalCount: rows.length, offset: offset);
       case 'recentlyplayed':
       case 'mostplayed':
         return _safeFetchMediaPage(
@@ -2569,7 +2448,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     ].where((h) => h.items.isNotEmpty).toList();
   }
 
-  /// Both dialects expose local trailers separately from special features.
+  /// Jellyfin exposes local trailers separately from special features.
   /// Combine them into Plezy's existing extras row, but keep remote/YouTube
   /// trailers out of scope because they are external URLs, not playable items.
   @override
@@ -2681,26 +2560,10 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     ];
   }
 
-  /// Query for the one dedicated-resume-route window that feeds every Emby
-  /// playback shelf.
-  ///
-  /// Emby's route conflates the two shelves Plezy models separately: it returns
-  /// the genuinely in-progress items *and* one zero-position next episode per
-  /// started series, and no server-side filter separates them (measured on
-  /// 4.9.5: `Filters=IsResumable` changes nothing). It is nevertheless the only
-  /// listing that honours `HideFromResume` — `/Items?Filters=IsResumable` and
-  /// `/Shows/NextUp?SeriesId=` keep returning hidden rows, and no public filter
-  /// or `UserData` field exposes the flag — so reading anything else pins a
-  /// removed row to the shelf forever (#2003). The response is split by
-  /// [_splitEmbyResumeRows] instead: previews slice the halves and the see-all
-  /// surfaces page them in memory.
-  Map<String, String> _embyResumeWindowQuery({String? parentId}) =>
-      _resumeItemsQuery(limit: _embyResumeWindowLimit, parentId: parentId);
-
   String get _latestItemsPath => '/Users/${_segment(connection.userId)}/Items/Latest';
 
   /// Resume-route query behind the Continue Watching shelf, hub preview and
-  /// see-all page (and, via [_embyResumeWindowQuery], the Emby window).
+  /// see-all page.
   /// [start]/[totalCount] are the see-all paging extras; [videoOnly] adds the
   /// `MediaTypes` filter.
   Map<String, String> _resumeItemsQuery({
@@ -2769,157 +2632,6 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     'EnableTotalRecordCount': totalCount ? 'true' : 'false',
     ...jellyfinImageQueryParameters,
   };
-
-  /// Split one Emby resume-route window into the two shelves it conflates:
-  /// rows with progress are Continue Watching, zero-position episode rows are
-  /// each started series' Next Up entry. Both halves keep the server's
-  /// recency order.
-  ({List<Map<String, dynamic>> resume, List<Map<String, dynamic>> nextUp}) _splitEmbyResumeRows(
-    List<Map<String, dynamic>> rows,
-  ) {
-    final resume = <Map<String, dynamic>>[];
-    final nextUp = <Map<String, dynamic>>[];
-    for (final row in rows) {
-      final userData = row['UserData'];
-      final positionMs = jellyfinTicksToMs(userData is Map<String, dynamic> ? userData['PlaybackPositionTicks'] : null);
-      if (positionMs != null && positionMs > 0) {
-        resume.add(row);
-      } else if (row['Type'] == 'Episode') {
-        nextUp.add(row);
-      }
-    }
-    return (resume: resume, nextUp: nextUp);
-  }
-
-  /// Stamp Emby's zero-position Next Up rows with their series' newest play
-  /// date and apply the [_nextUpDateCutoff] window Jellyfin enforces
-  /// server-side.
-  ///
-  /// A Next Up episode has never been played, so its own `UserData` carries no
-  /// date and the shelf's recency sort would degrade to when the episode was
-  /// added to the library. The dates come from one recently-played-episodes
-  /// scan ([_fetchRecentlyPlayedSeriesIds]); a series the scan did not reach is
-  /// dropped, which keeps the shelf bounded to the series the scan can vouch
-  /// for — the same [_seriesLastPlayedLookupLimit] bound the shelf had when it
-  /// was reconstructed from per-series `/Shows/NextUp` lookups. A failed scan
-  /// therefore costs the Next Up half, never the resume half.
-  Future<List<Map<String, dynamic>>> _stampEmbyNextUpRows(
-    List<Map<String, dynamic>> rows, {
-    String? parentId,
-    AbortController? abort,
-  }) async {
-    if (rows.isEmpty) return rows;
-    final recentSeries = _withinNextUpCutoff(
-      await _fetchRecentlyPlayedSeriesIds(parentId: parentId, abort: abort),
-      _nextUpDateCutoff(),
-    );
-    final lastPlayedBySeries = {for (final (seriesId, lastPlayed) in recentSeries) seriesId: lastPlayed};
-    return [
-      for (final row in rows)
-        if (lastPlayedBySeries.containsKey(row['SeriesId']))
-          if (lastPlayedBySeries[row['SeriesId']] case final lastPlayed?)
-            {
-              ...row,
-              // Tolerant read: a dto whose `UserData` is absent or not an object
-              // still gets a date rather than raising past the shelf's guards.
-              'UserData': {
-                ...?(row['UserData'] is Map<String, dynamic> ? row['UserData'] as Map<String, dynamic> : null),
-                'LastPlayedDate': lastPlayed,
-              },
-            }
-          else
-            row,
-    ];
-  }
-
-  /// Drop series whose newest play predates [cutoff], the window Jellyfin's own
-  /// `/Shows/NextUp` applies through `NextUpDateCutoff`.
-  ///
-  /// Measured on Emby 4.9.5: nothing on the server applies the window — a
-  /// `NextUpDateCutoff` of 2030 still returned the row that a 2019 cutoff did,
-  /// while Jellyfin 10.11 returned nothing for a future cutoff. Without this the
-  /// Next Up shelf would resurrect series the user abandoned years ago that
-  /// Jellyfin hides.
-  ///
-  /// Filtered here rather than on the server because Emby has no played-date
-  /// filter for this scan: `MinDatePlayed` and `MinDateLastPlayed` are both
-  /// silently ignored (`TotalRecordCount` unchanged at 53 with a cutoff of 2030),
-  /// while `MinDateLastSaved`, `MinDateCreated` and `MinPremiereDate` do filter
-  /// but on unrelated dates. The scan's own cap therefore still counts rows
-  /// outside the window; that only shortens an already best-effort shelf.
-  ///
-  /// A series the server gave no date for is kept: the date is missing only when
-  /// the server withheld it, and an unfiltered row is a better failure than a
-  /// silently empty shelf.
-  List<(String, String?)> _withinNextUpCutoff(List<(String, String?)> series, String? cutoff) {
-    final threshold = cutoff == null ? null : DateTime.tryParse(cutoff);
-    if (threshold == null) return series;
-    return [
-      for (final entry in series)
-        if (entry.$2 == null || !(DateTime.tryParse(entry.$2!)?.isBefore(threshold) ?? false)) entry,
-    ];
-  }
-
-  /// Distinct series ids behind the user's most recently played episodes, newest
-  /// first, capped at [_seriesLastPlayedLookupLimit], each paired with that
-  /// series' newest play date.
-  ///
-  /// `Filters=IsPlayed` + `SortBy=DatePlayed` is the only library-wide recency
-  /// signal Emby exposes for series: a series dto carries neither a usable
-  /// `PlayCount` nor a `DatePlayed` sort key, so the episodes have to supply the
-  /// order. Because the rows arrive newest-first, the first row naming a series
-  /// *is* that series' newest play, so this one request yields both the cutoff
-  /// input and the timestamp each of [_stampEmbyNextUpRows]'s rows needs — no
-  /// per-series enrichment round trip.
-  Future<List<(String, String?)>> _fetchRecentlyPlayedSeriesIds({String? parentId, AbortController? abort}) async {
-    final rows = await _safeFetchItemsArray(
-      '/Items',
-      {
-        'userId': connection.userId,
-        'ParentId': ?parentId,
-        'Recursive': 'true',
-        'IncludeItemTypes': 'Episode',
-        'Filters': 'IsPlayed',
-        'SortBy': 'DatePlayed',
-        'SortOrder': 'Descending',
-        // Eight played episodes per shelf slot: enough that a few binged series
-        // near the top do not starve the rest. A user who watched more than this
-        // window inside a single series gets a shorter shelf, never a wrong one —
-        // the series they were last watching still ranks first, which is the
-        // ordering the shelf exists to show.
-        'Limit': (_seriesLastPlayedLookupLimit * 8).toString(),
-        'Fields': _withDialectRowFields('SeriesId'),
-        'EnableImages': 'false',
-        'EnableTotalRecordCount': 'false',
-      },
-      timeout: _seriesLastPlayedRequestTimeout,
-      abort: abort,
-      // Best-effort shelf: a timeout or 5xx here must not move the client's
-      // active endpoint, which is what every other hub leg also avoids.
-      //
-      // This [timeout] bounds a single request phase, not the scan: like every
-      // per-call timeout it applies to connect and receive independently, so a
-      // stalled endpoint costs at most two phases before the Next Up half
-      // degrades to empty.
-      //
-      // Deliberately *not* the hub retry policy: `_getItemsResponse` ignores
-      // `timeout` on the retried path, which would leave this request bounded
-      // only by the 15s home / 20s library hub deadline.
-      allowEndpointFailover: false,
-    );
-
-    // Insertion-ordered map: preserves the server's recency ordering, and keeps
-    // each series' first (newest) play date rather than a later, older one.
-    final lastPlayedBySeries = <String, String?>{};
-    for (final row in rows) {
-      final seriesId = row['SeriesId'];
-      if (seriesId is! String || seriesId.isEmpty || lastPlayedBySeries.containsKey(seriesId)) continue;
-      final userData = row['UserData'];
-      lastPlayedBySeries[seriesId] = userData is Map ? userData['LastPlayedDate'] as String? : null;
-      if (lastPlayedBySeries.length >= _seriesLastPlayedLookupLimit) break;
-    }
-    return [for (final entry in lastPlayedBySeries.entries) (entry.key, entry.value)];
-  }
 
   /// Newest `LastPlayedDate` across [seriesId]'s episodes, or null when the
   /// series has never been played — or when the lookup failed, in which case the
