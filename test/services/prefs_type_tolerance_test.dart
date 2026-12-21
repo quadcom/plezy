@@ -51,19 +51,15 @@ void main() {
     // explanation, so every credential family has to reach the repair prompt
     // instead of being dropped or mistaken for "not set".
 
-    test('the legacy Plex slot fails the storage step so the gate offers a repair', () async {
-      // `StorageService.onInit` primes log redaction from this slot, so an
-      // unreadable value fails a fatal gate step rather than being dropped.
+    test('a leftover Plex token is deleted at start-up, even when unreadable', () async {
+      // Plex support is gone, so the old slot is no longer a credential to
+      // protect: `StorageService.onInit` removes it without reading it.
       resetSharedPreferencesForTest(initialAsync: {legacyPlexTokenPref: 42});
 
-      await expectLater(
-        StorageService.getInstance(),
-        throwsA(isA<UnreadableSensitivePreferenceException>().having((e) => e.key, 'key', legacyPlexTokenPref)),
-      );
+      await StorageService.getInstance();
 
-      // Still present: only an explicit, consented repair may remove it.
       final prefs = await BaseSharedPreferencesService.sharedCache();
-      expect(prefs.containsKey(legacyPlexTokenPref), isTrue);
+      expect(prefs.containsKey(legacyPlexTokenPref), isFalse);
     });
 
     test('the gate classifies an unreadable credential as repairable', () async {
@@ -141,10 +137,10 @@ void main() {
     });
 
     test('a readable credential is returned untouched', () async {
-      resetSharedPreferencesForTest(initialAsync: {legacyPlexTokenPref: 'a-real-token'});
+      resetSharedPreferencesForTest(initialAsync: {companionRemotePairingsPref: 'a-real-pairing'});
       final storage = await StorageService.getInstance();
 
-      expect(storage.readNullableString(legacyPlexTokenPref), 'a-real-token');
+      expect(storage.readNullableString(companionRemotePairingsPref), 'a-real-pairing');
     });
   });
 }
