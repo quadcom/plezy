@@ -158,11 +158,11 @@ abstract class MediaServerClient {
   /// Pagination lives on [LibraryQuery.offset] / [LibraryQuery.limit].
   /// [libraryKind] disambiguates a Jellyfin "Shows" library so it returns
   /// Series rows rather than the recursive episode expansion the server
-  /// defaults to. Plex ignores it (the section id already pins the type).
+  /// defaults to.
   ///
   /// The library UI builds a neutral [LibraryQuery] at the call boundary via
-  /// `libraryQueryFromSelection`, and the Plex client translates it back to
-  /// wire params via [PlexLibraryQueryTranslator].
+  /// `libraryQueryFromSelection`, and the client translates it to wire params
+  /// via `JellyfinLibraryQueryTranslator`.
   Future<LibraryPage<MediaItem>> fetchLibraryPagedContent(
     String libraryId, {
     required LibraryQuery query,
@@ -623,13 +623,10 @@ abstract class MediaServerClient {
 
   /// Reverse lookup: find every library movie/show matching any of [ids].
   ///
-  /// Neither backend can filter by the external ids a modern item carries —
-  /// Plex's `guid=` sees only the primary guid (verified on PMS 1.43) and
-  /// Jellyfin dropped `anyProviderIdEquals` (silently ignored on 10.11.10) —
-  /// so both search by title and verify candidates against their exact
-  /// external ids. Title alone never produces a match. Plex does reach a
-  /// legacy-agent item by id, because that item's primary guid *is* the
-  /// external id ([ExternalIds.legacyPlexGuidPrefixes]).
+  /// The server cannot filter by external ids — Jellyfin dropped
+  /// `anyProviderIdEquals` (silently ignored on 10.11.10) — so it searches by
+  /// title and verifies candidates against their exact external ids. Title
+  /// alone never produces a match.
   ///
   /// One title can own several library items: a server with a 4K section and
   /// an HD section holds two rating keys for the same movie, and a library

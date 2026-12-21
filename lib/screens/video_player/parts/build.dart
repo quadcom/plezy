@@ -346,7 +346,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         hasFirstFrame: _firstFrame.uiReady,
                         controls: !showControls
                             ? null
-                            : (context) => PlexVideoControls(
+                            : (context) => PlayerVideoControls(
                                 player: player!,
                                 volumeController: _volumeController!,
                                 metadata: _currentMetadata,

@@ -2232,7 +2232,6 @@
     "invalidUrl": "Enter a server address like https://seerr.example.com",
     "quickConnectUnsupported": "This Seerr instance does not support Quick Connect. It needs Seerr 3.4 or newer.",
     "notInitialized": "This Seerr instance has not completed first-run setup",
-    "noPlexTokenForReauth": "No Plex token is available to sign in again",
     "noStoredCredentials": "No stored credentials are available to sign in again",
     "signInRejected": "Sign-in was rejected",
     "noSessionCookie": "Seerr did not issue a session cookie",

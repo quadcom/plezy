@@ -2022,7 +2022,6 @@ class _Translations$seerr$ja extends Translations$seerr$en {
 	@override String get invalidUrl => 'https://seerr.example.comのようなサーバーアドレスを入力してください';
 	@override String get quickConnectUnsupported => 'このSeerrインスタンスはQuick Connectに対応していません。Seerr 3.4以降が必要です。';
 	@override String get notInitialized => 'このSeerrインスタンスでは初回セットアップが完了していません';
-	@override String get noPlexTokenForReauth => '再サインインに使用できるPlexトークンがありません';
 	@override String get noStoredCredentials => '再サインインに使用できる保存済みの認証情報がありません';
 	@override String get signInRejected => 'サインインが拒否されました';
 	@override String get noSessionCookie => 'Seerrからセッションクッキーが発行されませんでした';
@@ -4665,7 +4664,6 @@ extension on TranslationsJa {
 			'seerr.invalidUrl' => 'https://seerr.example.comのようなサーバーアドレスを入力してください',
 			'seerr.quickConnectUnsupported' => 'このSeerrインスタンスはQuick Connectに対応していません。Seerr 3.4以降が必要です。',
 			'seerr.notInitialized' => 'このSeerrインスタンスでは初回セットアップが完了していません',
-			'seerr.noPlexTokenForReauth' => '再サインインに使用できるPlexトークンがありません',
 			'seerr.noStoredCredentials' => '再サインインに使用できる保存済みの認証情報がありません',
 			'seerr.signInRejected' => 'サインインが拒否されました',
 			'seerr.noSessionCookie' => 'Seerrからセッションクッキーが発行されませんでした',

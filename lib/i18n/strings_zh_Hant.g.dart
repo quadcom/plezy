@@ -2023,7 +2023,6 @@ class _Translations$seerr$zh_Hant extends Translations$seerr$zh {
 	@override String get invalidUrl => '請輸入伺服器位址，例如 https://seerr.example.com';
 	@override String get quickConnectUnsupported => '此 Seerr 執行個體不支援 Quick Connect。需要 Seerr 3.4 或更新版本。';
 	@override String get notInitialized => '此 Seerr 執行個體尚未完成首次執行設定';
-	@override String get noPlexTokenForReauth => '沒有可用於重新登入的 Plex 權杖';
 	@override String get noStoredCredentials => '沒有可用於重新登入的已儲存認證資訊';
 	@override String get signInRejected => '登入遭到拒絕';
 	@override String get noSessionCookie => 'Seerr 未發出工作階段 Cookie';
@@ -4666,7 +4665,6 @@ extension on TranslationsZhHant {
 			'seerr.invalidUrl' => '請輸入伺服器位址，例如 https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => '此 Seerr 執行個體不支援 Quick Connect。需要 Seerr 3.4 或更新版本。',
 			'seerr.notInitialized' => '此 Seerr 執行個體尚未完成首次執行設定',
-			'seerr.noPlexTokenForReauth' => '沒有可用於重新登入的 Plex 權杖',
 			'seerr.noStoredCredentials' => '沒有可用於重新登入的已儲存認證資訊',
 			'seerr.signInRejected' => '登入遭到拒絕',
 			'seerr.noSessionCookie' => 'Seerr 未發出工作階段 Cookie',

@@ -2026,7 +2026,6 @@
     "invalidUrl": "https://seerr.example.com과 같은 서버 주소를 입력하세요",
     "quickConnectUnsupported": "이 Seerr 인스턴스는 Quick Connect를 지원하지 않습니다. Seerr 3.4 이상이 필요합니다.",
     "notInitialized": "이 Seerr 인스턴스는 최초 실행 설정을 완료하지 않았습니다",
-    "noPlexTokenForReauth": "다시 로그인하는 데 사용할 수 있는 Plex 토큰이 없습니다",
     "noStoredCredentials": "다시 로그인하는 데 사용할 수 있는 저장된 인증 정보가 없습니다",
     "signInRejected": "로그인이 거부되었습니다",
     "noSessionCookie": "Seerr에서 세션 쿠키를 발급하지 않았습니다",

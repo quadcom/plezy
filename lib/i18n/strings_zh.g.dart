@@ -2022,7 +2022,6 @@ class Translations$seerr$zh extends Translations$seerr$en {
 	@override String get invalidUrl => '输入服务器地址，例如 https://seerr.example.com';
 	@override String get quickConnectUnsupported => '此 Seerr 实例不支持 Quick Connect。需要 Seerr 3.4 或更高版本。';
 	@override String get notInitialized => '此 Seerr 实例尚未完成首次运行设置';
-	@override String get noPlexTokenForReauth => '没有可用于重新登录的 Plex 令牌';
 	@override String get noStoredCredentials => '没有已保存的凭据可用于重新登录';
 	@override String get signInRejected => '登录被拒绝';
 	@override String get noSessionCookie => 'Seerr 未签发会话 Cookie';
@@ -4665,7 +4664,6 @@ extension on TranslationsZh {
 			'seerr.invalidUrl' => '输入服务器地址，例如 https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => '此 Seerr 实例不支持 Quick Connect。需要 Seerr 3.4 或更高版本。',
 			'seerr.notInitialized' => '此 Seerr 实例尚未完成首次运行设置',
-			'seerr.noPlexTokenForReauth' => '没有可用于重新登录的 Plex 令牌',
 			'seerr.noStoredCredentials' => '没有已保存的凭据可用于重新登录',
 			'seerr.signInRejected' => '登录被拒绝',
 			'seerr.noSessionCookie' => 'Seerr 未签发会话 Cookie',

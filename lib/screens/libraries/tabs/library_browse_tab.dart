@@ -18,7 +18,7 @@ import '../../../media/media_filter.dart';
 import '../../../media/media_sort.dart';
 import '../../../widgets/settings_builder.dart';
 import '../../../services/library_query_translator.dart';
-import '../../../services/plex_constants.dart';
+import '../../../services/media_type_codes.dart';
 import '../../../utils/error_message_utils.dart';
 import '../../../utils/app_logger.dart';
 import '../../../utils/grid_size_calculator.dart';
@@ -787,7 +787,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _notifyFiltersActive();
   }
 
-  /// Plex metadata type the active grouping browses, or null when the
+  /// [MediaTypeCode] the active grouping browses, or null when the
   /// grouping does not pin one.
   String? _browseTypeParam() {
     if (_selectedGrouping != 'all' && _selectedGrouping != 'folders') {
@@ -796,7 +796,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     }
     if (_selectedGrouping == 'all' && widget.library.isShared) {
       // Shared libraries: video content only (exclude library section entries).
-      return PlexMetadataType.videoCsv;
+      return MediaTypeCode.videoCsv;
     }
     return null;
   }
@@ -1622,7 +1622,6 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
     try {
       final result = await _alphaStrategy.loadCharacters(
-        filters: plexFilterQueryParameters(_selectedFilters),
         typeId: typeId.isNotEmpty ? int.tryParse(typeId) : null,
         descending: _isTitleSortDescending,
       );

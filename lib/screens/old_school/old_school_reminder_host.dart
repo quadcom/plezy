@@ -415,7 +415,7 @@ class _OldSchoolReminderHostState extends State<OldSchoolReminderHost> with Sing
               cornerStep(a, 9, 14, n, cornerSlideCurve),
               (CornerLayout.posterWidth + 24 + 40) * s,
               Image(
-                image: CachedNetworkImageProvider(posterUrl, cacheManager: PlexImageCacheManager.instance),
+                image: CachedNetworkImageProvider(posterUrl, cacheManager: MediaImageCacheManager.instance),
                 fit: BoxFit.cover,
                 frameBuilder: (context, child, frame, wasSync) =>
                     wasSync ? child : AnimatedOpacity(opacity: frame == null ? 0 : 1, duration: _fadeOut, child: child),

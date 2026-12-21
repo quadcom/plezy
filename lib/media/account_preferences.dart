@@ -128,62 +128,17 @@ enum AccountPreferenceValueKind {
   searchScope,
 }
 
-/// Which item types get a watched badge (Plex `watchedIndicator`).
-enum WatchedIndicatorScope {
-  none(0),
-  moviesAndShows(1),
-  movies(2),
-  shows(3);
+/// Which item types get a watched badge.
+enum WatchedIndicatorScope { none, moviesAndShows, movies, shows }
 
-  const WatchedIndicatorScope(this.plexValue);
-  final int plexValue;
+/// Whose ratings and reviews to surface.
+enum MediaReviewsVisibility { usersAndCritics, usersOnly, criticsOnly, nobody }
 
-  static WatchedIndicatorScope? fromPlexValue(int? value) =>
-      value == null ? null : WatchedIndicatorScope.values.where((v) => v.plexValue == value).firstOrNull;
-}
+/// SDH preference for subtitle searches.
+enum SubtitleAccessibilityPreference { preferNonSdh, preferSdh, onlySdh, onlyNonSdh }
 
-/// Whose ratings and reviews to surface (Plex `mediaReviewsVisibility`).
-enum MediaReviewsVisibility {
-  usersAndCritics(0),
-  usersOnly(1),
-  criticsOnly(2),
-  nobody(3);
-
-  const MediaReviewsVisibility(this.plexValue);
-  final int plexValue;
-
-  static MediaReviewsVisibility? fromPlexValue(int? value) =>
-      value == null ? null : MediaReviewsVisibility.values.where((v) => v.plexValue == value).firstOrNull;
-}
-
-/// SDH preference for subtitle searches (Plex `defaultSubtitleAccessibility`).
-enum SubtitleAccessibilityPreference {
-  preferNonSdh(0),
-  preferSdh(1),
-  onlySdh(2),
-  onlyNonSdh(3);
-
-  const SubtitleAccessibilityPreference(this.plexValue);
-  final int plexValue;
-
-  static SubtitleAccessibilityPreference? fromPlexValue(int? value) =>
-      value == null ? null : SubtitleAccessibilityPreference.values.where((v) => v.plexValue == value).firstOrNull;
-}
-
-/// Forced-subtitle preference for subtitle searches (Plex
-/// `defaultSubtitleForced`).
-enum ForcedSubtitlePreference {
-  preferNonForced(0),
-  preferForced(1),
-  onlyForced(2),
-  onlyNonForced(3);
-
-  const ForcedSubtitlePreference(this.plexValue);
-  final int plexValue;
-
-  static ForcedSubtitlePreference? fromPlexValue(int? value) =>
-      value == null ? null : ForcedSubtitlePreference.values.where((v) => v.plexValue == value).firstOrNull;
-}
+/// Forced-subtitle preference for subtitle searches.
+enum ForcedSubtitlePreference { preferNonForced, preferForced, onlyForced, onlyNonForced }
 
 /// A read snapshot of one account's server-stored preferences.
 ///

@@ -182,16 +182,6 @@ class SeerrAuthService {
     }
   }
 
-  /// `POST /auth/plex` with a Plex account token.
-  Future<SeerrSession> signInWithPlex({required String baseUrl, required String plexToken}) => _signIn(
-    baseUrl: baseUrl,
-    method: SeerrAuthMethod.plex,
-    path: '/auth/plex',
-    body: {'authToken': plexToken},
-    identifier: '',
-    secret: '',
-  );
-
   /// `POST /auth/jellyfin` with Jellyfin or Emby credentials.
   Future<SeerrSession> signInWithJellyfin({
     required String baseUrl,
@@ -337,22 +327,16 @@ class SeerrAuthService {
     );
   }
 
-  /// Silent re-login using the credentials carried by [session]
-  /// ([plexToken] for plex-method sessions). Returns the refreshed session.
-  Future<SeerrSession> reauth(SeerrSession session, {String? plexToken}) async {
+  /// Silent re-login using the credentials carried by [session]. Returns the
+  /// refreshed session.
+  Future<SeerrSession> reauth(SeerrSession session) async {
     final fresh = await switch (session.method) {
-      SeerrAuthMethod.plex when plexToken != null && plexToken.isNotEmpty => signInWithPlex(
-        baseUrl: session.baseUrl,
-        plexToken: plexToken,
-      ),
-      // No token RIGHT NOW is a degraded state (identity not hydrated yet,
-      // vault decrypt hiccup), not a server rejection — retryable, so it
-      // must not unlink the session. An empty stored secret below is the
-      // opposite: those credentials are gone for good, so re-linking is the
-      // only way forward and unlinking is honest.
+      // A legacy Plex session (saved by an older version) has nothing the app
+      // can sign in with any more. Same failure the app gave such a session
+      // before: unavailable rather than rejected, so it does not unlink.
       SeerrAuthMethod.plex => throw SeerrReauthUnavailableException(
-        'No Plex token available for silent re-auth',
-        display: t.seerr.noPlexTokenForReauth,
+        'Plex sign-in is no longer supported for silent re-auth',
+        display: t.seerr.noStoredCredentials,
       ),
       SeerrAuthMethod.jellyfin || SeerrAuthMethod.emby when session.secret.isNotEmpty => signInWithJellyfin(
         baseUrl: session.baseUrl,

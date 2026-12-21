@@ -154,21 +154,6 @@ void main() {
       expect(session.displayName, 'Alice');
     });
 
-    test('plex sign-in posts the token and stores no secret', () async {
-      late Map<String, dynamic> body;
-      final auth = SeerrAuthService(
-        httpClientFactory: () => _loginMock(
-          '/api/v1/auth/plex',
-          onLogin: (request) => body = jsonDecode(request.body) as Map<String, dynamic>,
-        ),
-      );
-      final session = await auth.signInWithPlex(baseUrl: 'https://seerr.example.com', plexToken: 'plex-token');
-      expect(body, {'authToken': 'plex-token'});
-      expect(session.method, SeerrAuthMethod.plex);
-      expect(session.secret, isEmpty);
-      expect(session.identifier, isEmpty);
-    });
-
     test('sign-in takes the user from auth/me, not from the login body', () async {
       // POST /auth/local selects only id/email/password/plexId, so the entity
       // it returns carries the class default `permissions: 0` and the email
@@ -345,33 +330,6 @@ void main() {
       expect(updated?.method, SeerrAuthMethod.jellyfin);
     });
 
-    test('plex re-auth pulls the live token from the supplier', () async {
-      var suppliedToken = false;
-      final mock = MockClient((request) async {
-        if (request.url.path == '/api/v1/auth/plex') {
-          expect(jsonDecode(request.body), {'authToken': 'live-token'});
-          return _json(_user(), headers: {'set-cookie': '${SeerrConstants.sessionCookieName}=fresh'});
-        }
-        final cookie = request.headers['Cookie'];
-        if (cookie != '${SeerrConstants.sessionCookieName}=fresh') return _sessionGone();
-        return _json(_user());
-      });
-      final client = SeerrClient(
-        _session(method: SeerrAuthMethod.plex, secret: ''),
-        onSessionInvalidated: () => fail('must not invalidate'),
-        plexTokenSupplier: () async {
-          suppliedToken = true;
-          return 'live-token';
-        },
-        authService: SeerrAuthService(httpClientFactory: () => mock),
-        httpClient: mock,
-      );
-      addTearDown(client.dispose);
-
-      await client.getMe();
-      expect(suppliedToken, isTrue);
-    });
-
     test('re-auth without stored credentials invalidates the session', () async {
       var invalidated = false;
       final mock = MockClient((request) async => _sessionGone());
@@ -387,50 +345,27 @@ void main() {
       expect(invalidated, isTrue);
     });
 
-    test('a transiently-unresolvable plex token errors WITHOUT unlinking the session', () async {
+    test('a legacy plex session errors WITHOUT unlinking and never posts to auth/plex', () async {
+      // Sessions saved by older versions may carry the plex method. The app
+      // can no longer sign in that way, so an expired cookie is unavailable
+      // (the user signs in again another way), not a rejected credential.
       var invalidated = false;
       var loginAttempts = 0;
       final mock = MockClient((request) async {
-        if (request.url.path == '/api/v1/auth/plex') loginAttempts++;
+        if (request.url.path.startsWith('/api/v1/auth/') && request.url.path != '/api/v1/auth/me') loginAttempts++;
         return _sessionGone();
       });
       final client = SeerrClient(
         _session(method: SeerrAuthMethod.plex, secret: ''),
         onSessionInvalidated: () => invalidated = true,
-        // Degraded launch: identity not resolvable right now.
-        plexTokenSupplier: () async => null,
         authService: SeerrAuthService(httpClientFactory: () => mock),
         httpClient: mock,
       );
       addTearDown(client.dispose);
 
       await expectLater(client.getMe(), throwsA(isA<SeerrReauthUnavailableException>()));
-      expect(invalidated, isFalse, reason: 'a retryable failure must not clear the stored session');
+      expect(invalidated, isFalse, reason: 'an unavailable re-auth must not clear the stored session');
       expect(loginAttempts, 0);
-
-      // Once the supplier recovers, the next expiry re-auths normally.
-      final recovering = SeerrClient(
-        _session(method: SeerrAuthMethod.plex, secret: ''),
-        onSessionInvalidated: () => invalidated = true,
-        plexTokenSupplier: () async => 'live-token',
-        authService: SeerrAuthService(
-          httpClientFactory: () => MockClient((request) async {
-            if (request.url.path == '/api/v1/auth/plex') {
-              return _json(_user(), headers: {'set-cookie': '${SeerrConstants.sessionCookieName}=fresh'});
-            }
-            return _json(_user());
-          }),
-        ),
-        httpClient: MockClient((request) async {
-          final cookie = request.headers['Cookie'];
-          if (cookie != '${SeerrConstants.sessionCookieName}=fresh') return _sessionGone();
-          return _json(_user());
-        }),
-      );
-      addTearDown(recovering.dispose);
-      final user = await recovering.getMe();
-      expect(user.id, 7);
-      expect(invalidated, isFalse);
     });
 
     test('403 re-auths once auth/me confirms the instance dropped the session', () async {
@@ -703,33 +638,6 @@ void main() {
       await oldRefresh;
       expect(client.session.cookie, 'fresh');
       expect(client.session.permissions, 0);
-    });
-
-    test('disposing during live-token resolution prevents login and session invalidation', () async {
-      final token = Completer<String?>();
-      final started = Completer<void>();
-      var requests = 0;
-      final mock = MockClient((request) async {
-        requests++;
-        return _sessionGone();
-      });
-      final client = SeerrClient(
-        _session(method: SeerrAuthMethod.plex),
-        onSessionInvalidated: () => fail('disposed binding must not invalidate'),
-        onSessionUpdated: (_) => fail('disposed binding must not publish'),
-        plexTokenSupplier: () {
-          started.complete();
-          return token.future;
-        },
-        authService: SeerrAuthService(httpClientFactory: () => mock),
-        httpClient: mock,
-      );
-      final result = expectLater(client.getMe(), throwsStateError);
-      await started.future;
-      client.dispose();
-      token.complete('new-profile-token');
-      await result;
-      expect(requests, 1);
     });
 
     test('same-user clients do not share another binding cookie or stored credentials', () async {
@@ -1171,7 +1079,7 @@ void main() {
         '/api/v1/movie/4',
         '/api/v1/tv/4',
       });
-      final expectedLanguage = LocaleSettings.currentLocale.plexLanguageCode;
+      final expectedLanguage = LocaleSettings.currentLocale.seerrLanguageCode;
       for (final url in urls) {
         expect(url.queryParameters['language'], expectedLanguage, reason: url.path);
       }
@@ -1340,6 +1248,13 @@ void main() {
       expect(decoded.displayName, 'Alice');
       expect(decoded.instanceLabel, 'Seerr');
       expect(decoded.product, SeerrProduct.unknown);
+    });
+
+    test('a legacy plex session saved by an older version still decodes', () {
+      final decoded = SeerrSession.decode(_session(method: SeerrAuthMethod.plex, secret: '').encode());
+      expect(decoded.method, SeerrAuthMethod.plex);
+      expect(decoded.cookie, 'old-cookie');
+      expect(decoded.userId, 7);
     });
 
     test('round-trips the product discriminator; legacy payloads decode as unknown', () {

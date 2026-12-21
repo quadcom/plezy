@@ -2031,7 +2031,6 @@ class _Translations$seerr$uz extends Translations$seerr$en {
 	@override String get invalidUrl => 'Server manzilini kiriting, masalan: https://seerr.example.com';
 	@override String get quickConnectUnsupported => 'Bu Seerr nusxasi Tezkor ulanishni qoʻllab-quvvatlamaydi. Buning uchun Seerr 3.4 yoki undan yangi versiya kerak.';
 	@override String get notInitialized => 'Bu Seerr nusxasining dastlabki sozlamasi yakunlanmagan';
-	@override String get noPlexTokenForReauth => 'Qayta kirish uchun Plex tokeni mavjud emas';
 	@override String get noStoredCredentials => 'Qayta kirish uchun saqlangan kirish maʼlumotlari mavjud emas';
 	@override String get signInRejected => 'Kirish rad etildi';
 	@override String get noSessionCookie => 'Seerr seans cookie-faylini bermadi';
@@ -4676,7 +4675,6 @@ extension on TranslationsUz {
 			'seerr.invalidUrl' => 'Server manzilini kiriting, masalan: https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => 'Bu Seerr nusxasi Tezkor ulanishni qoʻllab-quvvatlamaydi. Buning uchun Seerr 3.4 yoki undan yangi versiya kerak.',
 			'seerr.notInitialized' => 'Bu Seerr nusxasining dastlabki sozlamasi yakunlanmagan',
-			'seerr.noPlexTokenForReauth' => 'Qayta kirish uchun Plex tokeni mavjud emas',
 			'seerr.noStoredCredentials' => 'Qayta kirish uchun saqlangan kirish maʼlumotlari mavjud emas',
 			'seerr.signInRejected' => 'Kirish rad etildi',
 			'seerr.noSessionCookie' => 'Seerr seans cookie-faylini bermadi',

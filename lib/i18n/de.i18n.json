@@ -2037,7 +2037,6 @@
     "invalidUrl": "Gib eine Serveradresse ein, z. B. https://seerr.example.com",
     "quickConnectUnsupported": "Diese Seerr-Instanz unterstützt Quick Connect nicht. Dafür ist Seerr 3.4 oder neuer erforderlich.",
     "notInitialized": "Die Ersteinrichtung dieser Seerr-Instanz wurde noch nicht abgeschlossen",
-    "noPlexTokenForReauth": "Für die erneute Anmeldung ist kein Plex-Token verfügbar",
     "noStoredCredentials": "Für die erneute Anmeldung sind keine gespeicherten Anmeldedaten verfügbar",
     "signInRejected": "Die Anmeldung wurde abgelehnt",
     "noSessionCookie": "Seerr hat kein Sitzungscookie ausgestellt",

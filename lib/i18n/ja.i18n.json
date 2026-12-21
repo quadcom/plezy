@@ -2026,7 +2026,6 @@
     "invalidUrl": "https://seerr.example.comのようなサーバーアドレスを入力してください",
     "quickConnectUnsupported": "このSeerrインスタンスはQuick Connectに対応していません。Seerr 3.4以降が必要です。",
     "notInitialized": "このSeerrインスタンスでは初回セットアップが完了していません",
-    "noPlexTokenForReauth": "再サインインに使用できるPlexトークンがありません",
     "noStoredCredentials": "再サインインに使用できる保存済みの認証情報がありません",
     "signInRejected": "サインインが拒否されました",
     "noSessionCookie": "Seerrからセッションクッキーが発行されませんでした",

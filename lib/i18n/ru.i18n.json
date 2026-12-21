@@ -2059,7 +2059,6 @@
     "invalidUrl": "Введите адрес сервера, например https://seerr.example.com",
     "quickConnectUnsupported": "Этот экземпляр Seerr не поддерживает Quick Connect. Нужна версия Seerr 3.4 или новее.",
     "notInitialized": "Первоначальная настройка этого экземпляра Seerr не завершена",
-    "noPlexTokenForReauth": "Нет токена Plex для повторного входа",
     "noStoredCredentials": "Нет сохранённых учётных данных для повторного входа",
     "signInRejected": "Вход был отклонён",
     "noSessionCookie": "Seerr не выдал cookie-файл сеанса",

@@ -1,6 +1,6 @@
 part of '../video_controls.dart';
 
-extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
+extension _PlayerVideoControlsVisibilityMethods on _PlayerVideoControlsState {
   /// Called when hasFirstFrame changes - start auto-hide timer when first frame is ready
   void _onFirstFrameReady() {
     final hasFrame = widget.hasFirstFrame?.value ?? true;

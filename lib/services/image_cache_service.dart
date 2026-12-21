@@ -26,17 +26,15 @@ Future<void> closeArtworkHttpClientGracefully({Duration drainTimeout = const Dur
   return _artworkHttpClient.closeGracefully(drainTimeout: drainTimeout);
 }
 
-/// Shared cache manager for media-server image artwork. Used for both Plex and
-/// Jellyfin artwork (the class name predates Jellyfin support — it's
-/// backend-neutral).
+/// Shared cache manager for media-server image artwork.
 ///
 /// Artwork rails are the widest fan-out in the app, so the wrapper below keeps
 /// it bounded — weak TV devices must not decode a whole rail at once — while
 /// the shared platform client supplies the connection pool it fans out over.
-class PlexImageCacheManager extends ce_cache.DefaultCacheManager {
-  static final PlexImageCacheManager instance = PlexImageCacheManager._();
+class MediaImageCacheManager extends ce_cache.DefaultCacheManager {
+  static final MediaImageCacheManager instance = MediaImageCacheManager._();
 
-  PlexImageCacheManager._()
+  MediaImageCacheManager._()
     : super(
         stalePeriod: const Duration(days: 14),
         maxNrOfCacheObjects: 3000,

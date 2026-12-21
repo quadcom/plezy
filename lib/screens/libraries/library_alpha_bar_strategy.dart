@@ -24,7 +24,6 @@ abstract class LibraryAlphaBarStrategy {
   /// Returns the new helper plus the synthesised character list — the caller
   /// stores both in widget state.
   Future<({List<LibraryFirstCharacter> chars, AlphaJumpHelper helper})> loadCharacters({
-    required Map<String, dynamic> filters,
     required int? typeId,
     required bool descending,
   });
@@ -104,7 +103,6 @@ class MediaBrowserAlphaBarStrategy implements LibraryAlphaBarStrategy {
 
   @override
   Future<({List<LibraryFirstCharacter> chars, AlphaJumpHelper helper})> loadCharacters({
-    required Map<String, dynamic> filters,
     required int? typeId,
     required bool descending,
   }) async {

@@ -2037,7 +2037,6 @@
     "invalidUrl": "Voer een serveradres in, zoals https://seerr.example.com",
     "quickConnectUnsupported": "Deze Seerr-instantie ondersteunt Quick Connect niet. Hiervoor is Seerr 3.4 of nieuwer nodig.",
     "notInitialized": "De eerste configuratie van deze Seerr-instantie is niet voltooid",
-    "noPlexTokenForReauth": "Er is geen Plex-token beschikbaar om opnieuw in te loggen",
     "noStoredCredentials": "Er zijn geen opgeslagen inloggegevens beschikbaar om opnieuw in te loggen",
     "signInRejected": "Inloggen is geweigerd",
     "noSessionCookie": "Seerr heeft geen sessiecookie verstrekt",

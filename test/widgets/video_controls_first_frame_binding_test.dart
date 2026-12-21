@@ -88,7 +88,7 @@ void main() {
   testWidgets('unmounted controls no longer listen to the first-frame gate', (tester) async {
     await tester.pumpWidget(
       shell(
-        PlexVideoControls(
+        PlayerVideoControls(
           player: player,
           volumeController: volume,
           metadata: testMediaItem(id: 'gate'),

@@ -91,7 +91,7 @@ void main() {
             body: SizedBox(
               width: 800,
               height: 600,
-              child: PlexVideoControls(
+              child: PlayerVideoControls(
                 player: player,
                 volumeController: volume,
                 metadata: metadata,

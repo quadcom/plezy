@@ -1,6 +1,6 @@
 part of '../video_controls.dart';
 
-extension _PlexVideoControlsKeyEventMethods on _PlexVideoControlsState {
+extension _PlayerVideoControlsKeyEventMethods on _PlayerVideoControlsState {
   Future<void> _initKeyboardService() async {
     _keyboardService = await KeyboardShortcutsService.getInstance();
   }

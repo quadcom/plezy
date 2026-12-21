@@ -562,7 +562,7 @@ class _OldSchoolGuideViewState extends State<OldSchoolGuideView> {
             padding: const EdgeInsets.only(left: 4),
             child: Image(
               key: ValueKey(url),
-              image: CachedNetworkImageProvider(url, cacheManager: PlexImageCacheManager.instance),
+              image: CachedNetworkImageProvider(url, cacheManager: MediaImageCacheManager.instance),
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -662,7 +662,7 @@ class _OldSchoolGuideViewState extends State<OldSchoolGuideView> {
                 ? Align(alignment: Alignment.centerLeft, child: _titleText(theme, entry, channel))
                 : Image(
                     key: ValueKey(logoUrl),
-                    image: CachedNetworkImageProvider(logoUrl, cacheManager: PlexImageCacheManager.instance),
+                    image: CachedNetworkImageProvider(logoUrl, cacheManager: MediaImageCacheManager.instance),
                     alignment: Alignment.centerLeft,
                     fit: BoxFit.contain,
                     errorBuilder: (_, _, _) =>
@@ -1150,7 +1150,7 @@ class _ChannelCell extends StatelessWidget {
         : Image(
             image: CachedNetworkImageProvider(
               controller.client.oldSchoolLogoUrl(channel, width: (logoWidth * dpr).round()),
-              cacheManager: PlexImageCacheManager.instance,
+              cacheManager: MediaImageCacheManager.instance,
             ),
             width: logoWidth,
             height: 32,

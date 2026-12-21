@@ -403,7 +403,7 @@ class DevActions {
         PaintingBinding.instance.imageCache
           ..clear()
           ..clearLiveImages();
-        await PlexImageCacheManager.instance.emptyCache();
+        await MediaImageCacheManager.instance.emptyCache();
         return 'image cache emptied';
       },
     ),

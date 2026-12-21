@@ -11,7 +11,7 @@ import 'jellyfin_client.dart';
 import 'scrub_preview_source.dart';
 
 /// Builds the [ImageProvider] used to paint a sprite-sheet URL. Production uses
-/// [CachedNetworkImageProvider] backed by [PlexImageCacheManager]; tests inject
+/// [CachedNetworkImageProvider] backed by [MediaImageCacheManager]; tests inject
 /// a stub to avoid touching path_provider / platform channels.
 typedef TrickplaySheetImageBuilder = ImageProvider Function(String url);
 
@@ -19,15 +19,15 @@ typedef TrickplaySheetImageBuilder = ImageProvider Function(String url);
 typedef TrickplaySheetCacheWarmer = Future<void> Function(String url);
 
 ImageProvider _defaultSheetImageBuilder(String url) =>
-    CachedNetworkImageProvider(url, cacheManager: PlexImageCacheManager.instance);
+    CachedNetworkImageProvider(url, cacheManager: MediaImageCacheManager.instance);
 
-Future<void> _defaultSheetCacheWarmer(String url) => PlexImageCacheManager.instance.getFileStream(url).drain<void>();
+Future<void> _defaultSheetCacheWarmer(String url) => MediaImageCacheManager.instance.getFileStream(url).drain<void>();
 
 /// Jellyfin sprite-sheet scrub thumbnails. Picks the best width from the
 /// per-source manifest at construction, then computes
 /// `(thumbnailIndex → sheetIndex, tileX, tileY)` on each [getFrame] call.
 ///
-/// Sheets are loaded lazily via [PlexImageCacheManager], so the second hover
+/// Sheets are loaded lazily via [MediaImageCacheManager], so the second hover
 /// over the same sheet hits the cache. Adjacent sheets are pre-fetched in
 /// the direction of motion to keep fast scrubs smooth.
 class JellyfinTrickplayService implements ScrubPreviewSource {
@@ -60,7 +60,7 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
   /// largest available otherwise). Returns `null` when [manifest] is empty.
   ///
   /// [sheetImageBuilder] defaults to [CachedNetworkImageProvider] backed by
-  /// [PlexImageCacheManager]. [sheetCacheWarmer] defaults to a disk-only cache
+  /// [MediaImageCacheManager]. [sheetCacheWarmer] defaults to a disk-only cache
   /// warm. Supplying a custom image builder without a warmer disables prefetch
   /// so the existing platform-free test seam remains sufficient.
   static JellyfinTrickplayService? create({

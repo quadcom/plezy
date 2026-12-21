@@ -98,7 +98,7 @@ class CredentialVault {
     final token = tokenKey == null ? null : copy[tokenKey];
     if (token is String) copy[tokenKey!] = await protect(token);
     if (kind == 'plex') {
-      copy['servers'] = await _protectPlexServers(copy['servers']);
+      copy['servers'] = await _protectLegacyPlexServers(copy['servers']);
     }
     return copy;
   }
@@ -119,7 +119,7 @@ class CredentialVault {
       copy[tokenKey!] = revealed ?? '';
     }
     if (kind == 'plex') {
-      final result = await _revealPlexServers(copy['servers']);
+      final result = await _revealLegacyPlexServers(copy['servers']);
       copy['servers'] = result.servers;
       migrated = migrated || result.migrated;
     }
@@ -135,7 +135,7 @@ class CredentialVault {
     _ => null,
   };
 
-  static Future<Object?> _protectPlexServers(Object? rawServers) async {
+  static Future<Object?> _protectLegacyPlexServers(Object? rawServers) async {
     if (rawServers is! List) return rawServers;
     final servers = <Object?>[];
     for (final raw in rawServers) {
@@ -151,7 +151,7 @@ class CredentialVault {
     return servers;
   }
 
-  static Future<({Object? servers, bool migrated})> _revealPlexServers(Object? rawServers) async {
+  static Future<({Object? servers, bool migrated})> _revealLegacyPlexServers(Object? rawServers) async {
     if (rawServers is! List) return (servers: rawServers, migrated: false);
     var migrated = false;
     final servers = <Object?>[];

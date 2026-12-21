@@ -203,7 +203,7 @@ class _OldSchoolProgrammeDialogState extends State<OldSchoolProgrammeDialog> {
         children: [
           if (backdropUrl != null)
             Image(
-              image: CachedNetworkImageProvider(backdropUrl, cacheManager: PlexImageCacheManager.instance),
+              image: CachedNetworkImageProvider(backdropUrl, cacheManager: MediaImageCacheManager.instance),
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -226,7 +226,7 @@ class _OldSchoolProgrammeDialogState extends State<OldSchoolProgrammeDialog> {
               child: Image(
                 image: CachedNetworkImageProvider(
                   widget.controller.client.oldSchoolLogoUrl(widget.channel, width: ((narrow ? 56 : 80) * dpr).round()),
-                  cacheManager: PlexImageCacheManager.instance,
+                  cacheManager: MediaImageCacheManager.instance,
                 ),
                 fit: BoxFit.contain,
                 alignment: Alignment.topRight,
@@ -254,7 +254,7 @@ class _OldSchoolProgrammeDialogState extends State<OldSchoolProgrammeDialog> {
                   boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 18, offset: Offset(0, 6))],
                 ),
                 child: Image(
-                  image: CachedNetworkImageProvider(posterUrl, cacheManager: PlexImageCacheManager.instance),
+                  image: CachedNetworkImageProvider(posterUrl, cacheManager: MediaImageCacheManager.instance),
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),

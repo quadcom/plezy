@@ -63,7 +63,7 @@ class IptvBanner extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Image(
-              image: CachedNetworkImageProvider(logoUrl, cacheManager: PlexImageCacheManager.instance),
+              image: CachedNetworkImageProvider(logoUrl, cacheManager: MediaImageCacheManager.instance),
               fit: BoxFit.contain,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),

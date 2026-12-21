@@ -111,7 +111,7 @@ void main() {
 
       await tester.pumpWidget(
         shell(
-          PlexVideoControls(
+          PlayerVideoControls(
             player: player,
             volumeController: volume,
             metadata: testMediaItem(id: 'auto-hide'),

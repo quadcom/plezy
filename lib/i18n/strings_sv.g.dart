@@ -2031,7 +2031,6 @@ class _Translations$seerr$sv extends Translations$seerr$en {
 	@override String get invalidUrl => 'Ange en serveradress, t.ex. https://seerr.example.com';
 	@override String get quickConnectUnsupported => 'Den här Seerr-instansen stöder inte Quick Connect. Den kräver Seerr 3.4 eller nyare.';
 	@override String get notInitialized => 'Den här Seerr-instansen har inte slutfört den inledande konfigurationen';
-	@override String get noPlexTokenForReauth => 'Det finns ingen Plex-token tillgänglig för att logga in igen';
 	@override String get noStoredCredentials => 'Det finns inga sparade inloggningsuppgifter för att logga in igen';
 	@override String get signInRejected => 'Inloggningen avvisades';
 	@override String get noSessionCookie => 'Seerr skapade ingen sessionscookie';
@@ -4676,7 +4675,6 @@ extension on TranslationsSv {
 			'seerr.invalidUrl' => 'Ange en serveradress, t.ex. https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => 'Den här Seerr-instansen stöder inte Quick Connect. Den kräver Seerr 3.4 eller nyare.',
 			'seerr.notInitialized' => 'Den här Seerr-instansen har inte slutfört den inledande konfigurationen',
-			'seerr.noPlexTokenForReauth' => 'Det finns ingen Plex-token tillgänglig för att logga in igen',
 			'seerr.noStoredCredentials' => 'Det finns inga sparade inloggningsuppgifter för att logga in igen',
 			'seerr.signInRejected' => 'Inloggningen avvisades',
 			'seerr.noSessionCookie' => 'Seerr skapade ingen sessionscookie',

@@ -2031,7 +2031,6 @@ class _Translations$seerr$pt extends Translations$seerr$en {
 	@override String get invalidUrl => 'Insira um endereço de servidor como https://seerr.example.com';
 	@override String get quickConnectUnsupported => 'Esta instância do Seerr não oferece suporte a Quick Connect. Ela precisa do Seerr 3.4 ou mais recente.';
 	@override String get notInitialized => 'Esta instância do Seerr não concluiu a configuração inicial';
-	@override String get noPlexTokenForReauth => 'Nenhum token do Plex está disponível para entrar novamente';
 	@override String get noStoredCredentials => 'Nenhuma credencial armazenada está disponível para entrar novamente';
 	@override String get signInRejected => 'A entrada foi rejeitada';
 	@override String get noSessionCookie => 'O Seerr não forneceu um cookie de sessão';
@@ -4676,7 +4675,6 @@ extension on TranslationsPt {
 			'seerr.invalidUrl' => 'Insira um endereço de servidor como https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => 'Esta instância do Seerr não oferece suporte a Quick Connect. Ela precisa do Seerr 3.4 ou mais recente.',
 			'seerr.notInitialized' => 'Esta instância do Seerr não concluiu a configuração inicial',
-			'seerr.noPlexTokenForReauth' => 'Nenhum token do Plex está disponível para entrar novamente',
 			'seerr.noStoredCredentials' => 'Nenhuma credencial armazenada está disponível para entrar novamente',
 			'seerr.signInRejected' => 'A entrada foi rejeitada',
 			'seerr.noSessionCookie' => 'O Seerr não forneceu um cookie de sessão',

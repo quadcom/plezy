@@ -643,7 +643,7 @@ class _IptvGuideViewState extends State<IptvGuideView> {
           else
             Image(
               key: ValueKey(pictureUrl),
-              image: CachedNetworkImageProvider(pictureUrl, cacheManager: PlexImageCacheManager.instance),
+              image: CachedNetworkImageProvider(pictureUrl, cacheManager: MediaImageCacheManager.instance),
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               errorBuilder: (_, _, _) => wash,
@@ -1368,7 +1368,7 @@ class _ChannelCell extends StatelessWidget {
     final logo = logoUrl == null
         ? blank
         : Image(
-            image: CachedNetworkImageProvider(logoUrl, cacheManager: PlexImageCacheManager.instance),
+            image: CachedNetworkImageProvider(logoUrl, cacheManager: MediaImageCacheManager.instance),
             width: logoWidth,
             height: logoHeight,
             fit: BoxFit.contain,
@@ -1488,7 +1488,7 @@ class _LogoChip extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(color: tk.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(6)),
       child: Image(
-        image: CachedNetworkImageProvider(url, cacheManager: PlexImageCacheManager.instance),
+        image: CachedNetworkImageProvider(url, cacheManager: MediaImageCacheManager.instance),
         fit: BoxFit.contain,
         errorBuilder: (_, _, _) => const SizedBox.shrink(),
       ),
@@ -1554,7 +1554,7 @@ class _ColourWash extends StatelessWidget {
             child: ImageFiltered(
               imageFilter: ui.ImageFilter.blur(sigmaX: 60, sigmaY: 60, tileMode: TileMode.decal),
               child: Image(
-                image: CachedNetworkImageProvider(url, cacheManager: PlexImageCacheManager.instance),
+                image: CachedNetworkImageProvider(url, cacheManager: MediaImageCacheManager.instance),
                 fit: BoxFit.fill,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),

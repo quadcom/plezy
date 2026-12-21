@@ -19,7 +19,7 @@ Widget _logo(OldSchoolController controller, OldSchoolChannel channel, double wi
   return Image(
     image: CachedNetworkImageProvider(
       controller.client.oldSchoolLogoUrl(channel, width: (width * dpr).round()),
-      cacheManager: PlexImageCacheManager.instance,
+      cacheManager: MediaImageCacheManager.instance,
     ),
     width: width,
     fit: BoxFit.contain,
@@ -143,7 +143,7 @@ class OldSchoolStandbyCover extends StatelessWidget {
                 width: (size.width * dpr).round(),
                 height: (size.height * dpr).round(),
               ),
-              cacheManager: PlexImageCacheManager.instance,
+              cacheManager: MediaImageCacheManager.instance,
             ),
             width: size.width,
             height: size.height,
@@ -260,7 +260,7 @@ Widget _poster(OldSchoolController controller, String itemId, String tag, double
         width: (CornerLayout.posterWidth * scale * dpr).round(),
         height: (CornerLayout.posterHeight * scale * dpr).round(),
       ),
-      cacheManager: PlexImageCacheManager.instance,
+      cacheManager: MediaImageCacheManager.instance,
     ),
     fit: BoxFit.cover,
     errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -828,7 +828,7 @@ class _OldSchoolPreRollCardState extends State<OldSchoolPreRollCard> with Single
                   Image(
                     image: CachedNetworkImageProvider(
                       widget.controller.client.oldSchoolLogoUrl(widget.channel, width: (logoHeight * 2 * dpr).round()),
-                      cacheManager: PlexImageCacheManager.instance,
+                      cacheManager: MediaImageCacheManager.instance,
                     ),
                     height: logoHeight,
                     fit: BoxFit.contain,

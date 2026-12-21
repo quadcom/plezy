@@ -2031,7 +2031,6 @@ class _Translations$seerr$kk extends Translations$seerr$en {
 	@override String get invalidUrl => 'Сервер мекенжайын енгізіңіз, мысалы: https://seerr.example.com';
 	@override String get quickConnectUnsupported => 'Бұл Seerr данасы Жылдам қосылуды қолдамайды. Оған Seerr 3.4 немесе одан жаңарақ нұсқа қажет.';
 	@override String get notInitialized => 'Бұл Seerr данасының бастапқы баптауы аяқталмаған';
-	@override String get noPlexTokenForReauth => 'Қайта кіру үшін Plex токені қолжетімді емес';
 	@override String get noStoredCredentials => 'Қайта кіру үшін сақталған тіркелгі деректері жоқ';
 	@override String get signInRejected => 'Кіру қабылданбады';
 	@override String get noSessionCookie => 'Seerr сеанс cookie файлын бермеді';
@@ -4676,7 +4675,6 @@ extension on TranslationsKk {
 			'seerr.invalidUrl' => 'Сервер мекенжайын енгізіңіз, мысалы: https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => 'Бұл Seerr данасы Жылдам қосылуды қолдамайды. Оған Seerr 3.4 немесе одан жаңарақ нұсқа қажет.',
 			'seerr.notInitialized' => 'Бұл Seerr данасының бастапқы баптауы аяқталмаған',
-			'seerr.noPlexTokenForReauth' => 'Қайта кіру үшін Plex токені қолжетімді емес',
 			'seerr.noStoredCredentials' => 'Қайта кіру үшін сақталған тіркелгі деректері жоқ',
 			'seerr.signInRejected' => 'Кіру қабылданбады',
 			'seerr.noSessionCookie' => 'Seerr сеанс cookie файлын бермеді',

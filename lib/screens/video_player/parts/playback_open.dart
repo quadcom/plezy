@@ -1100,7 +1100,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
         final selectedAudio = TrackSelectionService(
           profileSettings: getProfileSettings(),
           metadata: metadata,
-          plexMediaInfo: result.mediaInfo,
+          serverMediaInfo: result.mediaInfo,
         ).selectAudioTrack(PlaybackSubtitleResolver.audioTracksForSource(result.mediaInfo), preferredAudioTrack)?.track;
         final hint = OpenTrackHint.resolve(
           mediaInfo: result.mediaInfo,

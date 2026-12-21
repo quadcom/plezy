@@ -2037,7 +2037,6 @@
     "invalidUrl": "https://seerr.example.com gibi bir sunucu adresi girin",
     "quickConnectUnsupported": "Bu Seerr örneği Quick Connect'i desteklemiyor. Seerr 3.4 veya daha yenisini gerektiriyor.",
     "notInitialized": "Bu Seerr örneği ilk çalıştırma kurulumunu tamamlamadı",
-    "noPlexTokenForReauth": "Yeniden giriş yapmak için kullanılabilir Plex belirteci yok",
     "noStoredCredentials": "Yeniden giriş yapmak için kullanılabilir kayıtlı kimlik bilgisi yok",
     "signInRejected": "Giriş reddedildi",
     "noSessionCookie": "Seerr bir oturum çerezi oluşturmadı",

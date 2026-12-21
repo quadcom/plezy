@@ -2031,7 +2031,6 @@ class _Translations$seerr$bg extends Translations$seerr$en {
 	@override String get invalidUrl => 'Въведете адрес на сървър като https://seerr.example.com';
 	@override String get quickConnectUnsupported => 'Тази Seerr инстанция не поддържа Quick Connect. Изисква се Seerr 3.4 или по-нова версия.';
 	@override String get notInitialized => 'Тази инстанция на Seerr не е завършила първоначалната настройка';
-	@override String get noPlexTokenForReauth => 'Няма наличен Plex токен за повторен вход';
 	@override String get noStoredCredentials => 'Няма запазени данни за повторен вход';
 	@override String get signInRejected => 'Входът беше отхвърлен';
 	@override String get noSessionCookie => 'Seerr не издаде бисквитка за сесията';
@@ -4676,7 +4675,6 @@ extension on TranslationsBg {
 			'seerr.invalidUrl' => 'Въведете адрес на сървър като https://seerr.example.com',
 			'seerr.quickConnectUnsupported' => 'Тази Seerr инстанция не поддържа Quick Connect. Изисква се Seerr 3.4 или по-нова версия.',
 			'seerr.notInitialized' => 'Тази инстанция на Seerr не е завършила първоначалната настройка',
-			'seerr.noPlexTokenForReauth' => 'Няма наличен Plex токен за повторен вход',
 			'seerr.noStoredCredentials' => 'Няма запазени данни за повторен вход',
 			'seerr.signInRejected' => 'Входът беше отхвърлен',
 			'seerr.noSessionCookie' => 'Seerr не издаде бисквитка за сесията',

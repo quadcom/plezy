@@ -13,7 +13,7 @@ import '../../media/media_server_client.dart';
 import '../../mixins/controller_disposer_mixin.dart';
 import '../../models/livetv_program.dart';
 import '../../models/media_subscription.dart';
-import '../../services/plex_constants.dart';
+import '../../services/media_type_codes.dart';
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/dialogs.dart';
@@ -126,8 +126,8 @@ class _RecordOptionsContentState extends State<_RecordOptionsContent> {
   /// Library kind a recording of [_entry]'s type lands in, or null when no
   /// sensible mapping exists (no picker shown).
   MediaKind? get _entryLibraryKind => switch (_entry.type) {
-    PlexMetadataType.movie => MediaKind.movie,
-    PlexMetadataType.show || PlexMetadataType.season || PlexMetadataType.episode => MediaKind.show,
+    MediaTypeCode.movie => MediaKind.movie,
+    MediaTypeCode.show || MediaTypeCode.season || MediaTypeCode.episode => MediaKind.show,
     _ => null,
   };
 
