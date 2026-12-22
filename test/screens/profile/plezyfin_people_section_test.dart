@@ -86,6 +86,13 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpAndSettle();
 }
 
+/// Answers the "Switch to `name`?" question every switch now asks first.
+Future<void> _confirmSwitch(WidgetTester tester, String name) async {
+  expect(find.text(t.plezyfinPeople.confirmSwitchTitle(name: name)), findsOneWidget);
+  await tester.tap(find.text(t.plezyfinPeople.confirmSwitchAction));
+  await tester.pumpAndSettle();
+}
+
 Future<void> _enterPin(WidgetTester tester, String pin) async {
   await tester.enterText(find.byType(TextField), pin);
   await tester.pumpAndSettle();
@@ -130,6 +137,8 @@ void main() {
     expect(find.text(t.plezyfinPeople.title(server: 'PlezyFin')), findsOneWidget);
     await tester.tap(find.text('Guest'));
     await tester.pumpAndSettle();
+    expect(backend.calls.where((c) => c.startsWith('switch')), isEmpty, reason: 'never one tap');
+    await _confirmSwitch(tester, 'Guest');
 
     expect(find.byType(PinEntryDialog), findsNothing);
     expect(backend.calls, contains('switch guest -'));
@@ -153,6 +162,7 @@ void main() {
 
     await tester.tap(find.text('Kid'));
     await tester.pumpAndSettle();
+    await _confirmSwitch(tester, 'Kid');
     expect(find.byType(PinEntryDialog), findsOneWidget);
     await _enterPin(tester, '0000');
 
@@ -195,6 +205,7 @@ void main() {
 
     await tester.tap(find.text('Boss'));
     await tester.pumpAndSettle();
+    await _confirmSwitch(tester, 'Boss');
     expect(find.text(t.plezyfinPeople.adminNeedsPin), findsOneWidget);
     expect(applied, isEmpty);
   });
@@ -220,7 +231,47 @@ void main() {
 
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
+    await _confirmSwitch(tester, 'Guest');
     expect(applied.single.userId, 'guest');
+  });
+
+  testWidgets('Cancel on the question switches nothing', (tester) async {
+    final backend = _FakeBackend([_adrian, _guest]);
+    final applied = <PlezyFinSwitchResult>[];
+    await _pump(tester, section(backend, applied: applied));
+
+    await tester.tap(find.text('Guest'));
+    await tester.pumpAndSettle();
+    expect(find.text(t.plezyfinPeople.confirmSwitchTitle(name: 'Guest')), findsOneWidget);
+    await tester.tap(find.text(t.common.cancel));
+    await tester.pumpAndSettle();
+
+    expect(backend.calls.where((c) => c.startsWith('switch')), isEmpty);
+    expect(applied, isEmpty);
+  });
+
+  testWidgets('an administrator without a PIN must set one before switching away', (tester) async {
+    const adminNoPin = PlezyFinPickPerson(id: 'adrian', name: 'Adrian', isAdministrator: true, isCurrent: true);
+    final backend = _FakeBackend([adminNoPin, _guest]);
+    final applied = <PlezyFinSwitchResult>[];
+    await _pump(tester, section(backend, applied: applied));
+
+    await tester.tap(find.text('Guest'));
+    await tester.pumpAndSettle();
+    expect(find.text(t.plezyfinPeople.setPinFirstTitle), findsOneWidget);
+    expect(find.text(t.plezyfinPeople.confirmSwitchTitle(name: 'Guest')), findsNothing);
+    await tester.tap(find.text(t.common.cancel));
+    await tester.pumpAndSettle();
+    expect(backend.calls.where((c) => c.startsWith('switch')), isEmpty);
+    expect(applied, isEmpty);
+
+    // "Set PIN" opens the PIN row on its own page; still no switch.
+    await tester.tap(find.text('Guest'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.plezyfinPeople.setPinAction));
+    await tester.pumpAndSettle();
+    expect(find.byType(PlezyFinPinPage), findsOneWidget);
+    expect(backend.calls.where((c) => c.startsWith('switch')), isEmpty);
   });
 
   group('PlezyFin PIN row', () {

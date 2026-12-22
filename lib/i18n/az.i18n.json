@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Kimsə sizi ortaq ekranda seçəndə soruşulur.",
     "currentPinTitle": "Cari PIN",
     "pinSaved": "PIN yadda saxlanıldı",
-    "pinRemoved": "PIN silindi"
+    "pinRemoved": "PIN silindi",
+    "confirmSwitchTitle": "${name} hesabına keçilsin?",
+    "confirmSwitchMessage": "Bu Plezy profili PlezyFin-ə ${name} kimi daxil olacaq. Buradan geri keçə bilərsiniz.",
+    "confirmSwitchAction": "Keç",
+    "setPinFirstTitle": "Əvvəlcə PIN təyin edin",
+    "setPinFirstMessage": "Siz PlezyFin PIN-i olmayan administratorsunuz. Sonra ${name} hesabına qayıda bilmək üçün əvvəlcə PIN təyin edin.",
+    "setPinAction": "PIN təyin et"
   }
 }

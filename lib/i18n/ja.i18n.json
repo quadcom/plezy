@@ -2224,6 +2224,12 @@
     "pinSectionHint": "共有画面で誰かがあなたを選んだときに入力を求めます。",
     "currentPinTitle": "現在の PIN",
     "pinSaved": "PIN を保存しました",
-    "pinRemoved": "PIN を削除しました"
+    "pinRemoved": "PIN を削除しました",
+    "confirmSwitchTitle": "${name} に切り替えますか？",
+    "confirmSwitchMessage": "この Plezy プロフィールは ${name} として PlezyFin にサインインします。ここから元に戻せます。",
+    "confirmSwitchAction": "切り替え",
+    "setPinFirstTitle": "先に PIN を設定してください",
+    "setPinFirstMessage": "PlezyFin の PIN がない管理者です。後で ${name} に戻れるよう、先に PIN を設定してください。",
+    "setPinAction": "PIN を設定"
   }
 }

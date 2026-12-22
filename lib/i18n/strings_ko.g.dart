@@ -2231,6 +2231,12 @@ class _Translations$plezyfinPeople$ko extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => '현재 PIN';
 	@override String get pinSaved => 'PIN을 저장했습니다';
 	@override String get pinRemoved => 'PIN을 삭제했습니다';
+	@override String confirmSwitchTitle({required Object name}) => '${name}(으)로 전환할까요?';
+	@override String confirmSwitchMessage({required Object name}) => '이 Plezy 프로필은 ${name}(으)로 PlezyFin에 로그인됩니다. 여기에서 다시 전환할 수 있습니다.';
+	@override String get confirmSwitchAction => '전환';
+	@override String get setPinFirstTitle => '먼저 PIN을 설정하세요';
+	@override String setPinFirstMessage({required Object name}) => 'PlezyFin PIN이 없는 관리자입니다. 나중에 ${name}(으)로 돌아올 수 있도록 먼저 PIN을 설정하세요.';
+	@override String get setPinAction => 'PIN 설정';
 }
 
 // Path: common.ratingSource
@@ -4949,6 +4955,12 @@ extension on TranslationsKo {
 			'plezyfinPeople.currentPinTitle' => '현재 PIN',
 			'plezyfinPeople.pinSaved' => 'PIN을 저장했습니다',
 			'plezyfinPeople.pinRemoved' => 'PIN을 삭제했습니다',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => '${name}(으)로 전환할까요?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => '이 Plezy 프로필은 ${name}(으)로 PlezyFin에 로그인됩니다. 여기에서 다시 전환할 수 있습니다.',
+			'plezyfinPeople.confirmSwitchAction' => '전환',
+			'plezyfinPeople.setPinFirstTitle' => '먼저 PIN을 설정하세요',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'PlezyFin PIN이 없는 관리자입니다. 나중에 ${name}(으)로 돌아올 수 있도록 먼저 PIN을 설정하세요.',
+			'plezyfinPeople.setPinAction' => 'PIN 설정',
 			_ => null,
 		};
 	}

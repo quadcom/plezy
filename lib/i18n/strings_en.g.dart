@@ -6335,6 +6335,24 @@ class Translations$plezyfinPeople$en {
 
 	/// en: 'PIN removed'
 	String get pinRemoved => 'PIN removed';
+
+	/// en: 'Switch to ${name}?'
+	String confirmSwitchTitle({required Object name}) => 'Switch to ${name}?';
+
+	/// en: 'This Plezy profile will be signed in to PlezyFin as ${name}. You can switch back here.'
+	String confirmSwitchMessage({required Object name}) => 'This Plezy profile will be signed in to PlezyFin as ${name}. You can switch back here.';
+
+	/// en: 'Switch'
+	String get confirmSwitchAction => 'Switch';
+
+	/// en: 'Set your PIN first'
+	String get setPinFirstTitle => 'Set your PIN first';
+
+	/// en: 'You're an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.'
+	String setPinFirstMessage({required Object name}) => 'You\'re an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.';
+
+	/// en: 'Set PIN'
+	String get setPinAction => 'Set PIN';
 }
 
 // Path: common.ratingSource
@@ -10449,6 +10467,12 @@ extension on Translations {
 			'plezyfinPeople.currentPinTitle' => 'Current PIN',
 			'plezyfinPeople.pinSaved' => 'PIN saved',
 			'plezyfinPeople.pinRemoved' => 'PIN removed',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Switch to ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'This Plezy profile will be signed in to PlezyFin as ${name}. You can switch back here.',
+			'plezyfinPeople.confirmSwitchAction' => 'Switch',
+			'plezyfinPeople.setPinFirstTitle' => 'Set your PIN first',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'You\'re an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.',
+			'plezyfinPeople.setPinAction' => 'Set PIN',
 			_ => null,
 		};
 	}

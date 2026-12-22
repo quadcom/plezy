@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$uz extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Joriy PIN';
 	@override String get pinSaved => 'PIN saqlandi';
 	@override String get pinRemoved => 'PIN olib tashlandi';
+	@override String confirmSwitchTitle({required Object name}) => '${name} hisobiga o\'tilsinmi?';
+	@override String confirmSwitchMessage({required Object name}) => 'Bu Plezy profili PlezyFin\'ga ${name} sifatida kiradi. Bu yerdan qaytib o\'tishingiz mumkin.';
+	@override String get confirmSwitchAction => 'O\'tish';
+	@override String get setPinFirstTitle => 'Avval PIN o\'rnating';
+	@override String setPinFirstMessage({required Object name}) => 'Siz PlezyFin PIN-kodi yo\'q administratorsiz. Keyinroq ${name} hisobiga qaytish uchun avval PIN o\'rnating.';
+	@override String get setPinAction => 'PIN o\'rnatish';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsUz {
 			'plezyfinPeople.currentPinTitle' => 'Joriy PIN',
 			'plezyfinPeople.pinSaved' => 'PIN saqlandi',
 			'plezyfinPeople.pinRemoved' => 'PIN olib tashlandi',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => '${name} hisobiga o\'tilsinmi?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Bu Plezy profili PlezyFin\'ga ${name} sifatida kiradi. Bu yerdan qaytib o\'tishingiz mumkin.',
+			'plezyfinPeople.confirmSwitchAction' => 'O\'tish',
+			'plezyfinPeople.setPinFirstTitle' => 'Avval PIN o\'rnating',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Siz PlezyFin PIN-kodi yo\'q administratorsiz. Keyinroq ${name} hisobiga qaytish uchun avval PIN o\'rnating.',
+			'plezyfinPeople.setPinAction' => 'PIN o\'rnatish',
 			_ => null,
 		};
 	}

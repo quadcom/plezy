@@ -2254,6 +2254,12 @@
     "pinSectionHint": "Запрашивается, когда кто-то выбирает вас на общем экране.",
     "currentPinTitle": "Текущий PIN",
     "pinSaved": "PIN сохранён",
-    "pinRemoved": "PIN удалён"
+    "pinRemoved": "PIN удалён",
+    "confirmSwitchTitle": "Переключиться на ${name}?",
+    "confirmSwitchMessage": "Этот профиль Plezy войдёт в PlezyFin как ${name}. Вернуться можно здесь.",
+    "confirmSwitchAction": "Переключить",
+    "setPinFirstTitle": "Сначала задайте PIN",
+    "setPinFirstMessage": "Вы администратор без PIN-кода PlezyFin. Сначала задайте его, чтобы потом вернуться к ${name}.",
+    "setPinAction": "Задать PIN"
   }
 }

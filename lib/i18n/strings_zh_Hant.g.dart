@@ -2232,6 +2232,12 @@ class _Translations$plezyfinPeople$zh_Hant extends Translations$plezyfinPeople$z
 	@override String get currentPinTitle => '目前的 PIN';
 	@override String get pinSaved => 'PIN 已儲存';
 	@override String get pinRemoved => 'PIN 已移除';
+	@override String confirmSwitchTitle({required Object name}) => '要切換到 ${name} 嗎？';
+	@override String confirmSwitchMessage({required Object name}) => '此 Plezy 設定檔將以 ${name} 的身分登入 PlezyFin。你可以在這裡切換回來。';
+	@override String get confirmSwitchAction => '切換';
+	@override String get setPinFirstTitle => '請先設定 PIN';
+	@override String setPinFirstMessage({required Object name}) => '你是沒有 PlezyFin PIN 的管理員。請先設定 PIN，之後才能切換回 ${name}。';
+	@override String get setPinAction => '設定 PIN';
 }
 
 // Path: common.ratingSource
@@ -4950,6 +4956,12 @@ extension on TranslationsZhHant {
 			'plezyfinPeople.currentPinTitle' => '目前的 PIN',
 			'plezyfinPeople.pinSaved' => 'PIN 已儲存',
 			'plezyfinPeople.pinRemoved' => 'PIN 已移除',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => '要切換到 ${name} 嗎？',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => '此 Plezy 設定檔將以 ${name} 的身分登入 PlezyFin。你可以在這裡切換回來。',
+			'plezyfinPeople.confirmSwitchAction' => '切換',
+			'plezyfinPeople.setPinFirstTitle' => '請先設定 PIN',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => '你是沒有 PlezyFin PIN 的管理員。請先設定 PIN，之後才能切換回 ${name}。',
+			'plezyfinPeople.setPinAction' => '設定 PIN',
 			_ => null,
 		};
 	}

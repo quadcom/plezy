@@ -2224,6 +2224,12 @@
     "pinSectionHint": "有人在共享屏幕上选择你时会要求输入。",
     "currentPinTitle": "当前 PIN",
     "pinSaved": "PIN 已保存",
-    "pinRemoved": "PIN 已移除"
+    "pinRemoved": "PIN 已移除",
+    "confirmSwitchTitle": "要切换到 ${name} 吗？",
+    "confirmSwitchMessage": "此 Plezy 配置文件将以 ${name} 的身份登录 PlezyFin。你可以在这里切换回来。",
+    "confirmSwitchAction": "切换",
+    "setPinFirstTitle": "请先设置 PIN",
+    "setPinFirstMessage": "你是没有 PlezyFin PIN 的管理员。请先设置 PIN，之后才能切换回 ${name}。",
+    "setPinAction": "设置 PIN"
   }
 }

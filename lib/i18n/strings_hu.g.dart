@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$hu extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Jelenlegi PIN-kód';
 	@override String get pinSaved => 'PIN-kód mentve';
 	@override String get pinRemoved => 'PIN-kód eltávolítva';
+	@override String confirmSwitchTitle({required Object name}) => 'Váltás erre: ${name}?';
+	@override String confirmSwitchMessage({required Object name}) => 'Ez a Plezy-profil ${name} néven jelentkezik be a PlezyFinbe. Innen visszaválthatsz.';
+	@override String get confirmSwitchAction => 'Váltás';
+	@override String get setPinFirstTitle => 'Előbb állíts be PIN-kódot';
+	@override String setPinFirstMessage({required Object name}) => 'Rendszergazda vagy PlezyFin PIN-kód nélkül. Előbb állíts be egyet, hogy később visszaválthass erre: ${name}.';
+	@override String get setPinAction => 'PIN beállítása';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsHu {
 			'plezyfinPeople.currentPinTitle' => 'Jelenlegi PIN-kód',
 			'plezyfinPeople.pinSaved' => 'PIN-kód mentve',
 			'plezyfinPeople.pinRemoved' => 'PIN-kód eltávolítva',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Váltás erre: ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Ez a Plezy-profil ${name} néven jelentkezik be a PlezyFinbe. Innen visszaválthatsz.',
+			'plezyfinPeople.confirmSwitchAction' => 'Váltás',
+			'plezyfinPeople.setPinFirstTitle' => 'Előbb állíts be PIN-kódot',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Rendszergazda vagy PlezyFin PIN-kód nélkül. Előbb állíts be egyet, hogy később visszaválthass erre: ${name}.',
+			'plezyfinPeople.setPinAction' => 'PIN beállítása',
 			_ => null,
 		};
 	}

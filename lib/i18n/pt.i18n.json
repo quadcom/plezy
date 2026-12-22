@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Pedido quando alguém escolhe você numa tela compartilhada.",
     "currentPinTitle": "PIN atual",
     "pinSaved": "PIN salvo",
-    "pinRemoved": "PIN removido"
+    "pinRemoved": "PIN removido",
+    "confirmSwitchTitle": "Mudar para ${name}?",
+    "confirmSwitchMessage": "Este perfil do Plezy entrará no PlezyFin como ${name}. Você pode voltar aqui.",
+    "confirmSwitchAction": "Mudar",
+    "setPinFirstTitle": "Defina seu PIN primeiro",
+    "setPinFirstMessage": "Você é administrador sem PIN do PlezyFin. Defina um primeiro para poder voltar para ${name} depois.",
+    "setPinAction": "Definir PIN"
   }
 }

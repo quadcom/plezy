@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Akkor kérdezi, amikor valaki kiválaszt egy közös képernyőn.",
     "currentPinTitle": "Jelenlegi PIN-kód",
     "pinSaved": "PIN-kód mentve",
-    "pinRemoved": "PIN-kód eltávolítva"
+    "pinRemoved": "PIN-kód eltávolítva",
+    "confirmSwitchTitle": "Váltás erre: ${name}?",
+    "confirmSwitchMessage": "Ez a Plezy-profil ${name} néven jelentkezik be a PlezyFinbe. Innen visszaválthatsz.",
+    "confirmSwitchAction": "Váltás",
+    "setPinFirstTitle": "Előbb állíts be PIN-kódot",
+    "setPinFirstMessage": "Rendszergazda vagy PlezyFin PIN-kód nélkül. Előbb állíts be egyet, hogy később visszaválthass erre: ${name}.",
+    "setPinAction": "PIN beállítása"
   }
 }

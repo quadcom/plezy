@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$kk extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Ағымдағы PIN';
 	@override String get pinSaved => 'PIN сақталды';
 	@override String get pinRemoved => 'PIN жойылды';
+	@override String confirmSwitchTitle({required Object name}) => '${name} тіркелгісіне ауысу керек пе?';
+	@override String confirmSwitchMessage({required Object name}) => 'Бұл Plezy профилі PlezyFin жүйесіне ${name} ретінде кіреді. Осы жерден кері ауыса аласыз.';
+	@override String get confirmSwitchAction => 'Ауысу';
+	@override String get setPinFirstTitle => 'Алдымен PIN орнатыңыз';
+	@override String setPinFirstMessage({required Object name}) => 'Сіз PlezyFin PIN коды жоқ әкімшісіз. Кейін ${name} тіркелгісіне қайта ауыса алу үшін алдымен PIN орнатыңыз.';
+	@override String get setPinAction => 'PIN орнату';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsKk {
 			'plezyfinPeople.currentPinTitle' => 'Ағымдағы PIN',
 			'plezyfinPeople.pinSaved' => 'PIN сақталды',
 			'plezyfinPeople.pinRemoved' => 'PIN жойылды',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => '${name} тіркелгісіне ауысу керек пе?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Бұл Plezy профилі PlezyFin жүйесіне ${name} ретінде кіреді. Осы жерден кері ауыса аласыз.',
+			'plezyfinPeople.confirmSwitchAction' => 'Ауысу',
+			'plezyfinPeople.setPinFirstTitle' => 'Алдымен PIN орнатыңыз',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Сіз PlezyFin PIN коды жоқ әкімшісіз. Кейін ${name} тіркелгісіне қайта ауыса алу үшін алдымен PIN орнатыңыз.',
+			'plezyfinPeople.setPinAction' => 'PIN орнату',
 			_ => null,
 		};
 	}

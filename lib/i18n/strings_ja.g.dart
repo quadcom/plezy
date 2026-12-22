@@ -2231,6 +2231,12 @@ class _Translations$plezyfinPeople$ja extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => '現在の PIN';
 	@override String get pinSaved => 'PIN を保存しました';
 	@override String get pinRemoved => 'PIN を削除しました';
+	@override String confirmSwitchTitle({required Object name}) => '${name} に切り替えますか？';
+	@override String confirmSwitchMessage({required Object name}) => 'この Plezy プロフィールは ${name} として PlezyFin にサインインします。ここから元に戻せます。';
+	@override String get confirmSwitchAction => '切り替え';
+	@override String get setPinFirstTitle => '先に PIN を設定してください';
+	@override String setPinFirstMessage({required Object name}) => 'PlezyFin の PIN がない管理者です。後で ${name} に戻れるよう、先に PIN を設定してください。';
+	@override String get setPinAction => 'PIN を設定';
 }
 
 // Path: common.ratingSource
@@ -4949,6 +4955,12 @@ extension on TranslationsJa {
 			'plezyfinPeople.currentPinTitle' => '現在の PIN',
 			'plezyfinPeople.pinSaved' => 'PIN を保存しました',
 			'plezyfinPeople.pinRemoved' => 'PIN を削除しました',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => '${name} に切り替えますか？',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'この Plezy プロフィールは ${name} として PlezyFin にサインインします。ここから元に戻せます。',
+			'plezyfinPeople.confirmSwitchAction' => '切り替え',
+			'plezyfinPeople.setPinFirstTitle' => '先に PIN を設定してください',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'PlezyFin の PIN がない管理者です。後で ${name} に戻れるよう、先に PIN を設定してください。',
+			'plezyfinPeople.setPinAction' => 'PIN を設定',
 			_ => null,
 		};
 	}

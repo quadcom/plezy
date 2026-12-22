@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$nl extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Huidige pincode';
 	@override String get pinSaved => 'Pincode opgeslagen';
 	@override String get pinRemoved => 'Pincode verwijderd';
+	@override String confirmSwitchTitle({required Object name}) => 'Overschakelen naar ${name}?';
+	@override String confirmSwitchMessage({required Object name}) => 'Dit Plezy-profiel wordt bij PlezyFin aangemeld als ${name}. Je kunt hier terugschakelen.';
+	@override String get confirmSwitchAction => 'Overschakelen';
+	@override String get setPinFirstTitle => 'Stel eerst je pincode in';
+	@override String setPinFirstMessage({required Object name}) => 'Je bent beheerder zonder PlezyFin-pincode. Stel er eerst een in, zodat je later kunt terugschakelen naar ${name}.';
+	@override String get setPinAction => 'Pincode instellen';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsNl {
 			'plezyfinPeople.currentPinTitle' => 'Huidige pincode',
 			'plezyfinPeople.pinSaved' => 'Pincode opgeslagen',
 			'plezyfinPeople.pinRemoved' => 'Pincode verwijderd',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Overschakelen naar ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Dit Plezy-profiel wordt bij PlezyFin aangemeld als ${name}. Je kunt hier terugschakelen.',
+			'plezyfinPeople.confirmSwitchAction' => 'Overschakelen',
+			'plezyfinPeople.setPinFirstTitle' => 'Stel eerst je pincode in',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Je bent beheerder zonder PlezyFin-pincode. Stel er eerst een in, zodat je later kunt terugschakelen naar ${name}.',
+			'plezyfinPeople.setPinAction' => 'Pincode instellen',
 			_ => null,
 		};
 	}

@@ -19,9 +19,12 @@ import '../../services/multi_server_manager.dart';
 import '../../services/storage_service.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
+import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/settings_page.dart';
 import 'pin_entry_dialog.dart';
+import 'plezyfin_pin_section.dart';
 
 /// The PlezyFin "People" calls the picker and the PIN row need. [JellyfinPlezyFinPeopleBackend] talks to the
 /// server; tests pass a fake.
@@ -217,6 +220,7 @@ class _PlezyFinPeopleSectionState extends State<PlezyFinPeopleSection> with Moun
       showErrorSnackBar(context, plezyFinLockedText(person.lockedUntil));
       return;
     }
+    if (!await _confirmSwitch(person) || !mounted) return;
     String? pinError;
     while (true) {
       if (!mounted) return;
@@ -253,6 +257,34 @@ class _PlezyFinPeopleSectionState extends State<PlezyFinPeopleSection> with Moun
         _setBusy(false);
       }
     }
+  }
+
+  /// A switch signs this profile's current PlezyFin account out at once, so it is never one tap. An administrator
+  /// without a PIN can't be switched back to (the server refuses it), so they set a PIN before leaving.
+  Future<bool> _confirmSwitch(PlezyFinPickPerson person) async {
+    PlezyFinPickPerson? current;
+    for (final p in _people) {
+      if (p.isCurrent) current = p;
+    }
+    if (current != null && current.isAdministrator && !current.hasPin) {
+      final setPin = await showConfirmDialog(
+        context,
+        title: t.plezyfinPeople.setPinFirstTitle,
+        message: t.plezyfinPeople.setPinFirstMessage(name: current.name),
+        confirmText: t.plezyfinPeople.setPinAction,
+      );
+      if (setPin && mounted) {
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PlezyFinPinPage(backend: _backend)));
+        if (mounted) await _load();
+      }
+      return false;
+    }
+    return showConfirmDialog(
+      context,
+      title: t.plezyfinPeople.confirmSwitchTitle(name: person.name),
+      message: t.plezyfinPeople.confirmSwitchMessage(name: person.name),
+      confirmText: t.plezyfinPeople.confirmSwitchAction,
+    );
   }
 
   FocusNode _focusNode(PlezyFinPickPerson person) =>
@@ -298,6 +330,23 @@ class _PlezyFinPeopleSectionState extends State<PlezyFinPeopleSection> with Moun
             ),
         ],
       ),
+    );
+  }
+}
+
+/// The PIN row on its own page, opened when an administrator must set a PIN before switching away.
+class PlezyFinPinPage extends StatelessWidget {
+  const PlezyFinPinPage({super.key, this.backend});
+
+  /// Test hook; production resolves it from the active profile.
+  final PlezyFinPeopleBackend? backend;
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsPage(
+      title: Text(t.plezyfinPeople.pinSectionTitle),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      children: [PlezyFinPinSection(backend: backend)],
     );
   }
 }

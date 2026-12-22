@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Efterfrågas när någon väljer dig på en delad skärm.",
     "currentPinTitle": "Nuvarande PIN",
     "pinSaved": "PIN sparad",
-    "pinRemoved": "PIN borttagen"
+    "pinRemoved": "PIN borttagen",
+    "confirmSwitchTitle": "Byta till ${name}?",
+    "confirmSwitchMessage": "Den här Plezy-profilen loggas in på PlezyFin som ${name}. Du kan byta tillbaka här.",
+    "confirmSwitchAction": "Byt",
+    "setPinFirstTitle": "Ange din PIN först",
+    "setPinFirstMessage": "Du är administratör utan PlezyFin-PIN. Ange en först så att du kan byta tillbaka till ${name} senare.",
+    "setPinAction": "Ange PIN"
   }
 }

@@ -2567,6 +2567,12 @@
     "pinSectionHint": "Asked when someone picks you on a shared screen.",
     "currentPinTitle": "Current PIN",
     "pinSaved": "PIN saved",
-    "pinRemoved": "PIN removed"
+    "pinRemoved": "PIN removed",
+    "confirmSwitchTitle": "Switch to ${name}?",
+    "confirmSwitchMessage": "This Plezy profile will be signed in to PlezyFin as ${name}. You can switch back here.",
+    "confirmSwitchAction": "Switch",
+    "setPinFirstTitle": "Set your PIN first",
+    "setPinFirstMessage": "You're an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.",
+    "setPinAction": "Set PIN"
   }
 }

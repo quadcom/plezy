@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$bg extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Текущ ПИН';
 	@override String get pinSaved => 'ПИНът е запазен';
 	@override String get pinRemoved => 'ПИНът е премахнат';
+	@override String confirmSwitchTitle({required Object name}) => 'Превключване към ${name}?';
+	@override String confirmSwitchMessage({required Object name}) => 'Този профил в Plezy ще влезе в PlezyFin като ${name}. Можете да превключите обратно оттук.';
+	@override String get confirmSwitchAction => 'Превключи';
+	@override String get setPinFirstTitle => 'Първо задайте ПИН';
+	@override String setPinFirstMessage({required Object name}) => 'Вие сте администратор без ПИН за PlezyFin. Първо задайте такъв, за да можете по-късно да превключите обратно към ${name}.';
+	@override String get setPinAction => 'Задай ПИН';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsBg {
 			'plezyfinPeople.currentPinTitle' => 'Текущ ПИН',
 			'plezyfinPeople.pinSaved' => 'ПИНът е запазен',
 			'plezyfinPeople.pinRemoved' => 'ПИНът е премахнат',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Превключване към ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Този профил в Plezy ще влезе в PlezyFin като ${name}. Можете да превключите обратно оттук.',
+			'plezyfinPeople.confirmSwitchAction' => 'Превключи',
+			'plezyfinPeople.setPinFirstTitle' => 'Първо задайте ПИН',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Вие сте администратор без ПИН за PlezyFin. Първо задайте такъв, за да можете по-късно да превключите обратно към ${name}.',
+			'plezyfinPeople.setPinAction' => 'Задай ПИН',
 			_ => null,
 		};
 	}

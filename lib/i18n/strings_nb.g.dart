@@ -2239,6 +2239,12 @@ class _Translations$plezyfinPeople$nb extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Nåværende PIN';
 	@override String get pinSaved => 'PIN lagret';
 	@override String get pinRemoved => 'PIN fjernet';
+	@override String confirmSwitchTitle({required Object name}) => 'Bytte til ${name}?';
+	@override String confirmSwitchMessage({required Object name}) => 'Denne Plezy-profilen blir logget inn på PlezyFin som ${name}. Du kan bytte tilbake her.';
+	@override String get confirmSwitchAction => 'Bytt';
+	@override String get setPinFirstTitle => 'Velg PIN først';
+	@override String setPinFirstMessage({required Object name}) => 'Du er administrator uten PlezyFin-PIN. Velg en først, så du kan bytte tilbake til ${name} senere.';
+	@override String get setPinAction => 'Velg PIN';
 }
 
 // Path: common.ratingSource
@@ -4959,6 +4965,12 @@ extension on TranslationsNb {
 			'plezyfinPeople.currentPinTitle' => 'Nåværende PIN',
 			'plezyfinPeople.pinSaved' => 'PIN lagret',
 			'plezyfinPeople.pinRemoved' => 'PIN fjernet',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Bytte til ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Denne Plezy-profilen blir logget inn på PlezyFin som ${name}. Du kan bytte tilbake her.',
+			'plezyfinPeople.confirmSwitchAction' => 'Bytt',
+			'plezyfinPeople.setPinFirstTitle' => 'Velg PIN først',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Du er administrator uten PlezyFin-PIN. Velg en først, så du kan bytte tilbake til ${name} senere.',
+			'plezyfinPeople.setPinAction' => 'Velg PIN',
 			_ => null,
 		};
 	}

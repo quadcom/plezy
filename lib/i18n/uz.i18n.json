@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Kimdir sizni umumiy ekranda tanlaganda so‘raladi.",
     "currentPinTitle": "Joriy PIN",
     "pinSaved": "PIN saqlandi",
-    "pinRemoved": "PIN olib tashlandi"
+    "pinRemoved": "PIN olib tashlandi",
+    "confirmSwitchTitle": "${name} hisobiga o'tilsinmi?",
+    "confirmSwitchMessage": "Bu Plezy profili PlezyFin'ga ${name} sifatida kiradi. Bu yerdan qaytib o'tishingiz mumkin.",
+    "confirmSwitchAction": "O'tish",
+    "setPinFirstTitle": "Avval PIN o'rnating",
+    "setPinFirstMessage": "Siz PlezyFin PIN-kodi yo'q administratorsiz. Keyinroq ${name} hisobiga qaytish uchun avval PIN o'rnating.",
+    "setPinAction": "PIN o'rnatish"
   }
 }

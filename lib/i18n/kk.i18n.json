@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Біреу сізді ортақ экранда таңдағанда сұралады.",
     "currentPinTitle": "Ағымдағы PIN",
     "pinSaved": "PIN сақталды",
-    "pinRemoved": "PIN жойылды"
+    "pinRemoved": "PIN жойылды",
+    "confirmSwitchTitle": "${name} тіркелгісіне ауысу керек пе?",
+    "confirmSwitchMessage": "Бұл Plezy профилі PlezyFin жүйесіне ${name} ретінде кіреді. Осы жерден кері ауыса аласыз.",
+    "confirmSwitchAction": "Ауысу",
+    "setPinFirstTitle": "Алдымен PIN орнатыңыз",
+    "setPinFirstMessage": "Сіз PlezyFin PIN коды жоқ әкімшісіз. Кейін ${name} тіркелгісіне қайта ауыса алу үшін алдымен PIN орнатыңыз.",
+    "setPinAction": "PIN орнату"
   }
 }

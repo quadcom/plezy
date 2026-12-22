@@ -2224,6 +2224,12 @@
     "pinSectionHint": "有人在共用螢幕上選擇你時會要求輸入。",
     "currentPinTitle": "目前的 PIN",
     "pinSaved": "PIN 已儲存",
-    "pinRemoved": "PIN 已移除"
+    "pinRemoved": "PIN 已移除",
+    "confirmSwitchTitle": "要切換到 ${name} 嗎？",
+    "confirmSwitchMessage": "此 Plezy 設定檔將以 ${name} 的身分登入 PlezyFin。你可以在這裡切換回來。",
+    "confirmSwitchAction": "切換",
+    "setPinFirstTitle": "請先設定 PIN",
+    "setPinFirstMessage": "你是沒有 PlezyFin PIN 的管理員。請先設定 PIN，之後才能切換回 ${name}。",
+    "setPinAction": "設定 PIN"
   }
 }

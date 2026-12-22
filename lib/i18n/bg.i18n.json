@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Иска се, когато някой ви избере на общ екран.",
     "currentPinTitle": "Текущ ПИН",
     "pinSaved": "ПИНът е запазен",
-    "pinRemoved": "ПИНът е премахнат"
+    "pinRemoved": "ПИНът е премахнат",
+    "confirmSwitchTitle": "Превключване към ${name}?",
+    "confirmSwitchMessage": "Този профил в Plezy ще влезе в PlezyFin като ${name}. Можете да превключите обратно оттук.",
+    "confirmSwitchAction": "Превключи",
+    "setPinFirstTitle": "Първо задайте ПИН",
+    "setPinFirstMessage": "Вие сте администратор без ПИН за PlezyFin. Първо задайте такъв, за да можете по-късно да превключите обратно към ${name}.",
+    "setPinAction": "Задай ПИН"
   }
 }

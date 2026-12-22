@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Biri sizi ortak bir ekranda seçtiğinde sorulur.",
     "currentPinTitle": "Mevcut PIN",
     "pinSaved": "PIN kaydedildi",
-    "pinRemoved": "PIN kaldırıldı"
+    "pinRemoved": "PIN kaldırıldı",
+    "confirmSwitchTitle": "${name} hesabına geçilsin mi?",
+    "confirmSwitchMessage": "Bu Plezy profili PlezyFin'e ${name} olarak giriş yapacak. Buradan geri geçebilirsiniz.",
+    "confirmSwitchAction": "Geç",
+    "setPinFirstTitle": "Önce PIN belirleyin",
+    "setPinFirstMessage": "PlezyFin PIN'i olmayan bir yöneticisiniz. Daha sonra ${name} hesabına geri dönebilmek için önce bir PIN belirleyin.",
+    "setPinAction": "PIN belirle"
   }
 }

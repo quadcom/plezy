@@ -2234,6 +2234,12 @@
     "pinSectionHint": "Gevraagd als iemand jou kiest op een gedeeld scherm.",
     "currentPinTitle": "Huidige pincode",
     "pinSaved": "Pincode opgeslagen",
-    "pinRemoved": "Pincode verwijderd"
+    "pinRemoved": "Pincode verwijderd",
+    "confirmSwitchTitle": "Overschakelen naar ${name}?",
+    "confirmSwitchMessage": "Dit Plezy-profiel wordt bij PlezyFin aangemeld als ${name}. Je kunt hier terugschakelen.",
+    "confirmSwitchAction": "Overschakelen",
+    "setPinFirstTitle": "Stel eerst je pincode in",
+    "setPinFirstMessage": "Je bent beheerder zonder PlezyFin-pincode. Stel er eerst een in, zodat je later kunt terugschakelen naar ${name}.",
+    "setPinAction": "Pincode instellen"
   }
 }

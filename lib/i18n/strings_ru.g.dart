@@ -2255,6 +2255,12 @@ class _Translations$plezyfinPeople$ru extends Translations$plezyfinPeople$en {
 	@override String get currentPinTitle => 'Текущий PIN';
 	@override String get pinSaved => 'PIN сохранён';
 	@override String get pinRemoved => 'PIN удалён';
+	@override String confirmSwitchTitle({required Object name}) => 'Переключиться на ${name}?';
+	@override String confirmSwitchMessage({required Object name}) => 'Этот профиль Plezy войдёт в PlezyFin как ${name}. Вернуться можно здесь.';
+	@override String get confirmSwitchAction => 'Переключить';
+	@override String get setPinFirstTitle => 'Сначала задайте PIN';
+	@override String setPinFirstMessage({required Object name}) => 'Вы администратор без PIN-кода PlezyFin. Сначала задайте его, чтобы потом вернуться к ${name}.';
+	@override String get setPinAction => 'Задать PIN';
 }
 
 // Path: common.ratingSource
@@ -4979,6 +4985,12 @@ extension on TranslationsRu {
 			'plezyfinPeople.currentPinTitle' => 'Текущий PIN',
 			'plezyfinPeople.pinSaved' => 'PIN сохранён',
 			'plezyfinPeople.pinRemoved' => 'PIN удалён',
+			'plezyfinPeople.confirmSwitchTitle' => ({required Object name}) => 'Переключиться на ${name}?',
+			'plezyfinPeople.confirmSwitchMessage' => ({required Object name}) => 'Этот профиль Plezy войдёт в PlezyFin как ${name}. Вернуться можно здесь.',
+			'plezyfinPeople.confirmSwitchAction' => 'Переключить',
+			'plezyfinPeople.setPinFirstTitle' => 'Сначала задайте PIN',
+			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'Вы администратор без PIN-кода PlezyFin. Сначала задайте его, чтобы потом вернуться к ${name}.',
+			'plezyfinPeople.setPinAction' => 'Задать PIN',
 			_ => null,
 		};
 	}
