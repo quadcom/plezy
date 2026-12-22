@@ -35,12 +35,6 @@ class MediaServerAuthException extends MediaServerException {
   const MediaServerAuthException(super.message, {this.statusCode, super.display});
 }
 
-/// Auth polling reached a terminal server-side expiry/rejection state before
-/// the user completed the external sign-in flow.
-class MediaServerPinExpiredException extends MediaServerAuthException {
-  const MediaServerPinExpiredException({super.display}) : super('PIN expired before sign-in');
-}
-
 /// HTTP transport / non-2xx errors. Carries the status code (when known),
 /// the parsed response body, and the originating URI so callers can log
 /// useful diagnostics. The Jellyfin client routes its HTTP failures

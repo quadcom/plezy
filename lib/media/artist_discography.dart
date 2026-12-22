@@ -13,21 +13,3 @@ class ArtistDiscographyGroup {
 
   const ArtistDiscographyGroup({required this.kind, required this.items});
 }
-
-/// Partitions [albums] into ordered discography sections using the per-album
-/// [kindOf] classification. Album order is preserved within each section,
-/// sections appear in [DiscographyGroupKind] declaration order, and empty
-/// sections are dropped.
-List<ArtistDiscographyGroup> buildArtistDiscographyGroups(
-  List<MediaItem> albums,
-  DiscographyGroupKind Function(MediaItem album) kindOf,
-) {
-  final buckets = {for (final kind in DiscographyGroupKind.values) kind: <MediaItem>[]};
-  for (final album in albums) {
-    buckets[kindOf(album)]!.add(album);
-  }
-  return [
-    for (final kind in DiscographyGroupKind.values)
-      if (buckets[kind]!.isNotEmpty) ArtistDiscographyGroup(kind: kind, items: buckets[kind]!),
-  ];
-}

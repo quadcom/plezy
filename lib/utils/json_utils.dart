@@ -7,8 +7,6 @@ int? flexibleInt(Object? v) => switch (v) {
   _ => null,
 };
 
-int flexibleIntOrZero(Object? v) => flexibleInt(v) ?? 0;
-
 String stringOrEmpty(Object? v) => (v ?? '').toString();
 
 /// Parse a value that may be [bool], [int] (0/1), or [String] ('1'/'true'/'false') to [bool].
@@ -105,23 +103,6 @@ List<String>? flexibleStringList(Object? v) {
   final result = [
     for (final e in list)
       if (e is String) e,
-  ];
-  return result.isEmpty ? null : result;
-}
-
-/// Coerce a comma-separated String ("en,sv"), a bare String, a List of
-/// Strings, or null into `List<String>?`, for list fields a server may send
-/// as CSV strings instead of arrays (#1488) — this tolerates both shapes. Parts are trimmed and empties
-/// dropped; an empty result (or null input) yields `null`. CSV-splitting
-/// sibling of [flexibleStringList], kept separate so that caller's strings
-/// (Fribb IMDb ids) stay verbatim.
-List<String>? flexibleCsvStringList(Object? v) {
-  final strings = flexibleStringList(v);
-  if (strings == null) return null;
-  final result = [
-    for (final s in strings)
-      for (final part in s.split(','))
-        if (part.trim().isNotEmpty) part.trim(),
   ];
   return result.isEmpty ? null : result;
 }

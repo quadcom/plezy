@@ -33,14 +33,6 @@ void main() {
     });
   });
 
-  test('flexibleIntOrZero defaults unsupported values to zero', () {
-    expect(flexibleIntOrZero(3.9), 3);
-    expect(flexibleIntOrZero('42'), 42);
-    expect(flexibleIntOrZero(null), 0);
-    expect(flexibleIntOrZero('bad'), 0);
-    expect(flexibleIntOrZero(true), 0);
-  });
-
   test('stringOrEmpty stringifies values and defaults null', () {
     expect(stringOrEmpty('value'), 'value');
     expect(stringOrEmpty(42), '42');
@@ -195,36 +187,6 @@ void main() {
 
     test('returns null when no element is a string', () {
       expect(flexibleStringList(<dynamic>[1, 2, 3]), isNull);
-    });
-  });
-
-  group('flexibleCsvStringList', () {
-    test('passes a list of strings through', () {
-      expect(flexibleCsvStringList(<dynamic>['en', 'sv']), ['en', 'sv']);
-    });
-
-    test('wraps a bare string in a list', () {
-      expect(flexibleCsvStringList('en'), ['en']);
-    });
-
-    test('splits a CSV string', () {
-      expect(flexibleCsvStringList('en,sv'), ['en', 'sv']);
-    });
-
-    test('trims parts and drops empties', () {
-      expect(flexibleCsvStringList('en, sv , ,fr'), ['en', 'sv', 'fr']);
-      expect(flexibleCsvStringList(','), isNull);
-      expect(flexibleCsvStringList(''), isNull);
-    });
-
-    test('splits CSV inside list elements and drops non-strings', () {
-      expect(flexibleCsvStringList(<dynamic>['en,sv', 'fr']), ['en', 'sv', 'fr']);
-      expect(flexibleCsvStringList(<dynamic>[1, 'en']), ['en']);
-    });
-
-    test('returns null for null and empty input', () {
-      expect(flexibleCsvStringList(null), isNull);
-      expect(flexibleCsvStringList(<dynamic>[]), isNull);
     });
   });
 
