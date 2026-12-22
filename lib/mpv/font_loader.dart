@@ -64,7 +64,16 @@ class SubtitleFontLoader {
   /// renders as nothing, until the app is restarted. So a cached result is
   /// trusted only while every font file is still there at its full length;
   /// otherwise the extraction runs again.
+  /// Test seam: when set, [loadSubtitleFont] answers with this instead of
+  /// touching the disk. Player tests set it (test/test_helpers/subtitle_fonts.dart)
+  /// because the real unpack is 17 MB of file work outside the fake clock,
+  /// which made start-up waits flaky (PLAN_SHA_96). Always null in the app.
+  @visibleForTesting
+  static Future<String?> Function()? debugLoadOverride;
+
   static Future<String?> loadSubtitleFont() async {
+    final override = debugLoadOverride;
+    if (override != null) return override();
     final cached = _cachedFontDir;
     if (cached != null) {
       final dir = await cached;
@@ -85,11 +94,12 @@ class SubtitleFontLoader {
     }
   }
 
-  /// Forget the resolved directory so the next [loadSubtitleFont] re-runs the
-  /// extraction against the current temp directory.
+  /// Forget the resolved directory (and any [debugLoadOverride]) so the next
+  /// [loadSubtitleFont] re-runs the extraction against the current temp directory.
   @visibleForTesting
   static void resetForTesting() {
     _cachedFontDir = null;
+    debugLoadOverride = null;
   }
 
   static Future<String?> _loadSubtitleFontOnce() async {

@@ -41,6 +41,7 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// The initial open, accepted by the backend and then failed the way a bad
 /// stream URL fails: `loadfile` succeeds and mpv ends the file with
@@ -61,6 +62,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('playback_open_failure_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await installHdrStartupHarness();
     DownloadStorageService.resetForTesting();
     await DownloadStorageService.instance.initialize(SettingsService.instance);

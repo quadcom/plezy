@@ -36,6 +36,7 @@ import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// PLAN_PFN_91 (local/plans/force-convert-quality-pick.md): a quality picked in
 /// the player's own menu, other than Original, asks the server to convert the
@@ -56,6 +57,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('quality_pick_force_conversion_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
   });

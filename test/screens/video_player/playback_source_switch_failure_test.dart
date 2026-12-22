@@ -35,6 +35,7 @@ import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// An in-place quality switch commits its replacement session on the
 /// `loadfile` reply, before mpv has tried the URL, so the transcode that then
@@ -57,6 +58,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('playback_source_switch_failure_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
   });

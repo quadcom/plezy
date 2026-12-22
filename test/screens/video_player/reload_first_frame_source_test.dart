@@ -43,6 +43,7 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// An in-place reload resets the first-frame latch before `loadfile`, while
 /// the outgoing file is still mpv's active source. A `playback-restart` of
@@ -65,6 +66,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('reload_first_frame_source_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await installHdrStartupHarness();
     DownloadStorageService.resetForTesting();
     await DownloadStorageService.instance.initialize(SettingsService.instance);

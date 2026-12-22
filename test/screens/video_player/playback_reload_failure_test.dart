@@ -44,6 +44,7 @@ import '../../test_helpers/prefs.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
 import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// Exercises source reloads through the screen while the room remains live.
 /// Music-session arbitration holds native creation so a deterministic player
@@ -63,6 +64,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('playback_reload_failure_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
   });

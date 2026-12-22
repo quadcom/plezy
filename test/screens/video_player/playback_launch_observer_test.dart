@@ -37,6 +37,7 @@ import '../../test_helpers/prefs.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// The launch receipt an automation caller polls (`playback.status`) and
 /// stops through (`playback.stop`) must keep describing the session across
@@ -58,6 +59,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('playback_launch_observer_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
   });

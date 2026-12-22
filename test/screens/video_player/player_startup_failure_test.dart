@@ -36,6 +36,7 @@ import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// The initial playback start, failed by a server that answers the stream with
 /// an error the way the original report described: mpv ends the file with
@@ -54,6 +55,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('player_startup_failure_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     // Forces the Linux video plane, which is the only thing that lets a
     // headless test reach `initialize` and therefore the start flow at all.
     await installHdrStartupHarness();

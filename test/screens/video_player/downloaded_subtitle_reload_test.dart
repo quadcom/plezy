@@ -39,6 +39,7 @@ import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// local/plans/subtitle-download-fixes.md part 2: a subtitle file downloaded
 /// mid-play is missing from (or, on Jellyfin, shifted in) the catalog the
@@ -59,6 +60,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('downloaded_subtitle_reload_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
   });

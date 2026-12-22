@@ -42,6 +42,7 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
+import '../../test_helpers/subtitle_fonts.dart';
 
 /// The persisted ambient-lighting setting used to be restored right after
 /// `loadfile` was issued, when mpv had not decoded anything: `dwidth`/`dheight`
@@ -64,6 +65,7 @@ void main() {
     tmpRoot = await Directory.systemTemp.createTemp('ambient_lighting_startup_test_');
     previousPathProvider = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProvider(tmpRoot);
+    installFakeSubtitleFonts();
     await installHdrStartupHarness();
     await SettingsService.instance.write(SettingsService.ambientLighting, true);
     DownloadStorageService.resetForTesting();
