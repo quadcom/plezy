@@ -1444,6 +1444,7 @@ class _Translations$liveTv$tr extends Translations$liveTv$en {
 	@override String get lateNight => 'Gece Geç Saatler';
 	@override String get watchChannel => 'Kanalı İzle';
 	@override String get favorites => 'Favoriler';
+	@override String get watchlist => 'İzleme Listesi';
 	@override String get reorderFavorites => 'Favorileri Yeniden Sırala';
 	@override String get noFavoriteChannels => 'Favori kanal yok';
 	@override String get noFavoriteChannelsHint => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.';
@@ -4340,6 +4341,7 @@ extension on TranslationsTr {
 			'liveTv.lateNight' => 'Gece Geç Saatler',
 			'liveTv.watchChannel' => 'Kanalı İzle',
 			'liveTv.favorites' => 'Favoriler',
+			'liveTv.watchlist' => 'İzleme Listesi',
 			'liveTv.reorderFavorites' => 'Favorileri Yeniden Sırala',
 			'liveTv.noFavoriteChannels' => 'Favori kanal yok',
 			'liveTv.noFavoriteChannelsHint' => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.',
@@ -4622,9 +4624,9 @@ extension on TranslationsTr {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Veri Tasarrufu açık; bu, mobil veride arka plan indirmelerini engeller. Wi-Fi üzerinde indirmeler yine de çalışır.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arka plandayken indirmeler tekrar tekrar durdu. Plezy\'nin pil veya arka plan kullanım ayarlarını kontrol edin.',
 			'downloads.backgroundWarning.openSettings' => 'Ayarları aç',
-			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özel yardım',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özel yardım',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Cihazınıza yönelik adımlara bakın veya sorun sürerse Ayarlar › Günlükleri Görüntüle bölümünden bir günlük gönderin.',
 			'downloads.backgroundWarning.dialogTitle' => 'İndirmeler tamamlanmayabilir',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Yine de indir',
@@ -5136,9 +5138,9 @@ extension on TranslationsTr {
 			'calibration.aimDim' => 'Çok az ışık: ölçer ekrana bakıyor mu?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Alan ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} dk kaldı',
-			'calibration.backCancels' => 'Geri = iptal',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Geri = iptal',
 			'calibration.patchWhite' => 'Beyaz',
 			'calibration.patchBlack' => 'Siyah',
 			'calibration.patchGrey' => ({required Object percent}) => 'Gri %${percent}',

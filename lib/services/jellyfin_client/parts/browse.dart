@@ -2274,6 +2274,30 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       final dot = rest.lastIndexOf('.');
       if (dot > 0) parentId = rest.substring(0, dot);
     }
+    if (hubId == plezyFinWatchlistHubId) {
+      // Entries whose title is not on the server have no item to show; they are removed from the web.
+      final response = await _http.get(
+        '/PlezyFin/Watchlist',
+        queryParameters: {
+          'startIndex': offset.toString(),
+          'limit': effectiveLimit,
+          'fields': _hubRowFields,
+          ...jellyfinImageQueryParameters,
+        },
+        abort: abort,
+      );
+      throwIfHttpError(response);
+      final page = PlezyFinWatchlistPage.fromJson(response.data, mapItem: _mapItem);
+      final items = [for (final entry in page.entries) ?entry.item];
+      // Skipped entries must not leave the grid waiting for items that never come.
+      final skipped = page.entries.length - items.length;
+      final lastPage = page.entries.length < pageSize;
+      return LibraryPage<MediaItem>(
+        items: items,
+        totalCount: lastPage ? offset + items.length : page.totalCount - skipped,
+        offset: offset,
+      );
+    }
     if (hubId == jellyfinFavoritesHubId) {
       return _safeFetchMediaPage(
         '/Items',

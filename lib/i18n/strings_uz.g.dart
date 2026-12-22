@@ -1444,6 +1444,7 @@ class _Translations$liveTv$uz extends Translations$liveTv$en {
 	@override String get lateNight => 'Tunda';
 	@override String get watchChannel => 'Kanalni tomosha qilish';
 	@override String get favorites => 'Tanlanganlar';
+	@override String get watchlist => 'Tomosha roʻyxati';
 	@override String get reorderFavorites => 'Tanlanganlarni tartiblash';
 	@override String get noFavoriteChannels => 'Sevimli kanallar yoʻq';
 	@override String get noFavoriteChannelsHint => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.';
@@ -4340,6 +4341,7 @@ extension on TranslationsUz {
 			'liveTv.lateNight' => 'Tunda',
 			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
 			'liveTv.favorites' => 'Tanlanganlar',
+			'liveTv.watchlist' => 'Tomosha roʻyxati',
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanallar yoʻq',
 			'liveTv.noFavoriteChannelsHint' => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.',
@@ -4622,9 +4624,9 @@ extension on TranslationsUz {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Trafik tejash yoqilgan, bu mobil internetda fondagi yuklamalarni bloklaydi. Wi-Fi orqali yuklamalar ishlashi kerak.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy fonda boʻlganida yuklamalar bir necha marta toʻxtadi. Plezy-ning batareya yoki fondagi foydalanish sozlamalarini tekshiring.',
 			'downloads.backgroundWarning.openSettings' => 'Sozlamalarni ochish',
-			'downloads.backgroundWarning.stillNotWorking' => 'Qurilmaga oid yordam',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Qurilmaga oid yordam',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Qurilmangiz uchun qadamlarni koʻring yoki muammo davom etsa Sozlamalar › Jurnallarni koʻrish boʻlimidan jurnal yuboring.',
 			'downloads.backgroundWarning.dialogTitle' => 'Yuklamalar tugamasligi mumkin',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Baribir yuklash',
@@ -5136,9 +5138,9 @@ extension on TranslationsUz {
 			'calibration.aimDim' => 'Juda kam yorug‘lik: o‘lchagich ekranga qaratilganmi?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Maydon ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} daq qoldi',
-			'calibration.backCancels' => 'Orqaga = bekor',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Orqaga = bekor',
 			'calibration.patchWhite' => 'Oq',
 			'calibration.patchBlack' => 'Qora',
 			'calibration.patchGrey' => ({required Object percent}) => 'Kulrang ${percent}%',

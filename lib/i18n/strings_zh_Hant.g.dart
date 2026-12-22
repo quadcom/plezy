@@ -1437,6 +1437,7 @@ class _Translations$liveTv$zh_Hant extends Translations$liveTv$zh {
 	@override String get lateNight => '深夜';
 	@override String get watchChannel => '觀看頻道';
 	@override String get favorites => '最愛';
+	@override String get watchlist => '待看清單';
 	@override String get reorderFavorites => '重新排序最愛頻道';
 	@override String get noFavoriteChannels => '沒有最愛頻道';
 	@override String get noFavoriteChannelsHint => '顯示所有頻道，然後長按頻道即可將其加入最愛。';
@@ -4330,6 +4331,7 @@ extension on TranslationsZhHant {
 			'liveTv.lateNight' => '深夜',
 			'liveTv.watchChannel' => '觀看頻道',
 			'liveTv.favorites' => '最愛',
+			'liveTv.watchlist' => '待看清單',
 			'liveTv.reorderFavorites' => '重新排序最愛頻道',
 			'liveTv.noFavoriteChannels' => '沒有最愛頻道',
 			'liveTv.noFavoriteChannelsHint' => '顯示所有頻道，然後長按頻道即可將其加入最愛。',
@@ -4612,9 +4614,9 @@ extension on TranslationsZhHant {
 			'downloads.backgroundWarning.reasonDataSaver' => '已開啟數據節省模式，因此系統會封鎖使用行動數據的背景下載。透過 Wi-Fi 下載應仍可正常執行。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy 在背景執行時，下載屢次停止。請檢查 Plezy 的電池用量或背景使用設定。',
 			'downloads.backgroundWarning.openSettings' => '開啟設定',
-			'downloads.backgroundWarning.stillNotWorking' => '裝置專屬說明',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => '裝置專屬說明',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '查看適用於你裝置的步驟；若問題持續發生，也可從設定 › 查看日誌傳送日誌。',
 			'downloads.backgroundWarning.dialogTitle' => '下載可能無法完成',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => '仍要下載',
@@ -5126,9 +5128,9 @@ extension on TranslationsZhHant {
 			'calibration.aimDim' => '光線很少：校色器是否對準螢幕？',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '色塊 ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '剩餘約 ${minutes} 分鐘',
-			'calibration.backCancels' => '返回 = 取消',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => '返回 = 取消',
 			'calibration.patchWhite' => '白',
 			'calibration.patchBlack' => '黑',
 			'calibration.patchGrey' => ({required Object percent}) => '灰 ${percent}%',

@@ -64,6 +64,10 @@ mixin CatalogWatchlistMachinery {
     return _watchlistLoad.run(_loadWatchlistSnapshot);
   }
 
+  /// Read the snapshot again, for a source whose list also changes elsewhere (PlezyFin's, edited on the web) when a
+  /// screen showing it opens. The old snapshot answers until the new one is in; a failed read keeps it.
+  Future<void> reloadWatchlist() => _watchlistLoad.run(_loadWatchlistSnapshot);
+
   Future<void> _loadWatchlistSnapshot() async {
     try {
       final map = <String, Set<String>>{};

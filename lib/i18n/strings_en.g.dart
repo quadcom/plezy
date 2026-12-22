@@ -3663,6 +3663,9 @@ class Translations$navigation$en {
 
 	/// en: 'Favorites'
 	String get favorites => 'Favorites';
+
+	/// en: 'Watchlist'
+	String get watchlist => 'Watchlist';
 }
 
 // Path: explore
@@ -9673,6 +9676,7 @@ extension on Translations {
 			'navigation.liveTv' => 'Live TV',
 			'navigation.explore' => 'Explore',
 			'navigation.favorites' => 'Favorites',
+			'navigation.watchlist' => 'Watchlist',
 			'explore.title' => 'Explore',
 			'explore.selectSource' => 'Select source',
 			'explore.rows.watchlist' => 'Watchlist',
@@ -9928,9 +9932,9 @@ extension on Translations {
 			'playlists.deleted' => 'Playlist deleted',
 			'playlists.itemRemoved' => 'Removed from playlist',
 			'playlists.errorDeleting' => 'Failed to delete playlist',
-			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			_ => null,
 		} ?? switch (path) {
+			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
 			'music.goToAlbum' => 'Go to album',
 			'music.goToArtist' => 'Go to artist',
@@ -10442,9 +10446,9 @@ extension on Translations {
 			'services.disconnectConfirm' => ({required Object service}) => 'Disconnect ${service}?',
 			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy will stop updating ${service}. Reconnect any time.',
 			'services.connectFailed' => ({required Object service}) => 'Couldn\'t connect to ${service}. Try again.',
-			'services.names.mal' => 'MyAnimeList',
 			_ => null,
 		} ?? switch (path) {
+			'services.names.mal' => 'MyAnimeList',
 			'services.names.anilist' => 'AniList',
 			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',

@@ -269,6 +269,7 @@ class JellyfinMappers {
       rating: (item['CommunityRating'] as num?)?.toDouble(),
       ratings: _ratingSources(item, kind),
       isFavorite: _userData(item)?['IsFavorite'] as bool?,
+      isOnWatchlist: _userData(item)?['IsOnWatchlist'] as bool?,
       genres: _stringListOrNamePairs(item['Genres'], item['GenreItems']),
       directors: _peopleByType(item['People'], 'Director'),
       writers: _peopleByType(item['People'], 'Writer'),

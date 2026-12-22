@@ -1444,6 +1444,7 @@ class _Translations$liveTv$bg extends Translations$liveTv$en {
 	@override String get lateNight => 'Късно вечер';
 	@override String get watchChannel => 'Гледай канал';
 	@override String get favorites => 'Любими';
+	@override String get watchlist => 'Списък за гледане';
 	@override String get reorderFavorites => 'Пренареди любимите';
 	@override String get noFavoriteChannels => 'Няма любими канали';
 	@override String get noFavoriteChannelsHint => 'Покажете всички канали, след което натиснете и задръжте канал, за да го добавите към любимите си.';
@@ -4340,6 +4341,7 @@ extension on TranslationsBg {
 			'liveTv.lateNight' => 'Късно вечер',
 			'liveTv.watchChannel' => 'Гледай канал',
 			'liveTv.favorites' => 'Любими',
+			'liveTv.watchlist' => 'Списък за гледане',
 			'liveTv.reorderFavorites' => 'Пренареди любимите',
 			'liveTv.noFavoriteChannels' => 'Няма любими канали',
 			'liveTv.noFavoriteChannelsHint' => 'Покажете всички канали, след което натиснете и задръжте канал, за да го добавите към любимите си.',
@@ -4622,9 +4624,9 @@ extension on TranslationsBg {
 			'downloads.backgroundWarning.reasonDataSaver' => '„Икономия на данни“ е включена и блокира изтеглянията във фонов режим през мобилни данни. Изтеглянията би трябвало да продължат през Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Изтеглянията спираха многократно, докато Plezy беше във фонов режим. Проверете настройките за батерията или работата на Plezy във фонов режим.',
 			'downloads.backgroundWarning.openSettings' => 'Отвори настройките',
-			'downloads.backgroundWarning.stillNotWorking' => 'Помощ за конкретното устройство',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Помощ за конкретното устройство',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Вижте стъпките за устройството си или изпратете лог от Настройки › Виж логовете, ако проблемът продължи.',
 			'downloads.backgroundWarning.dialogTitle' => 'Изтеглянията може да не завършат',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Изтегли въпреки това',
@@ -5136,9 +5138,9 @@ extension on TranslationsBg {
 			'calibration.aimDim' => 'Много малко светлина: уредът насочен ли е към екрана?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Поле ${index} от ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'остават ~${minutes} мин',
-			'calibration.backCancels' => 'Назад = отказ',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Назад = отказ',
 			'calibration.patchWhite' => 'Бяло',
 			'calibration.patchBlack' => 'Черно',
 			'calibration.patchGrey' => ({required Object percent}) => 'Сиво ${percent}%',

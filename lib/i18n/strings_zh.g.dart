@@ -1436,6 +1436,7 @@ class Translations$liveTv$zh extends Translations$liveTv$en {
 	@override String get lateNight => '深夜';
 	@override String get watchChannel => '观看频道';
 	@override String get favorites => '收藏';
+	@override String get watchlist => '想看列表';
 	@override String get reorderFavorites => '重新排序收藏';
 	@override String get noFavoriteChannels => '没有收藏的频道';
 	@override String get noFavoriteChannelsHint => '显示所有频道，然后长按某个频道将其加入收藏。';
@@ -4329,6 +4330,7 @@ extension on TranslationsZh {
 			'liveTv.lateNight' => '深夜',
 			'liveTv.watchChannel' => '观看频道',
 			'liveTv.favorites' => '收藏',
+			'liveTv.watchlist' => '想看列表',
 			'liveTv.reorderFavorites' => '重新排序收藏',
 			'liveTv.noFavoriteChannels' => '没有收藏的频道',
 			'liveTv.noFavoriteChannelsHint' => '显示所有频道，然后长按某个频道将其加入收藏。',
@@ -4611,9 +4613,9 @@ extension on TranslationsZh {
 			'downloads.backgroundWarning.reasonDataSaver' => '流量节省程序已开启，会阻止使用移动数据进行后台下载。使用 Wi-Fi 时下载应仍可进行。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy 在后台时，下载曾多次停止。请检查 Plezy 的电池用量或后台使用设置。',
 			'downloads.backgroundWarning.openSettings' => '打开设置',
-			'downloads.backgroundWarning.stillNotWorking' => '设备专属帮助',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => '设备专属帮助',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '查看适用于你设备的操作步骤；如果问题仍然存在，请通过设置 › 查看日志发送日志。',
 			'downloads.backgroundWarning.dialogTitle' => '下载可能无法完成',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => '仍要下载',
@@ -5125,9 +5127,9 @@ extension on TranslationsZh {
 			'calibration.aimDim' => '光线很少：校色仪是否对准屏幕？',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '色块 ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '剩余约 ${minutes} 分钟',
-			'calibration.backCancels' => '返回 = 取消',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => '返回 = 取消',
 			'calibration.patchWhite' => '白',
 			'calibration.patchBlack' => '黑',
 			'calibration.patchGrey' => ({required Object percent}) => '灰 ${percent}%',

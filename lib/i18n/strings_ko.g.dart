@@ -1436,6 +1436,7 @@ class _Translations$liveTv$ko extends Translations$liveTv$en {
 	@override String get lateNight => '심야 방송';
 	@override String get watchChannel => '채널 시청';
 	@override String get favorites => '즐겨찾기';
+	@override String get watchlist => '관심 목록';
 	@override String get reorderFavorites => '즐겨찾기 순서 변경';
 	@override String get noFavoriteChannels => '즐겨찾기 채널 없음';
 	@override String get noFavoriteChannelsHint => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.';
@@ -4329,6 +4330,7 @@ extension on TranslationsKo {
 			'liveTv.lateNight' => '심야 방송',
 			'liveTv.watchChannel' => '채널 시청',
 			'liveTv.favorites' => '즐겨찾기',
+			'liveTv.watchlist' => '관심 목록',
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
 			'liveTv.noFavoriteChannels' => '즐겨찾기 채널 없음',
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
@@ -4611,9 +4613,9 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.reasonDataSaver' => '데이터 절약 모드가 켜져 있어 모바일 데이터로 백그라운드 다운로드를 할 수 없습니다. Wi-Fi에서는 계속 다운로드할 수 있습니다.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy가 백그라운드에 있을 때 다운로드가 반복해서 중지되었습니다. Plezy의 배터리 또는 백그라운드 사용 설정을 확인하세요.',
 			'downloads.backgroundWarning.openSettings' => '설정 열기',
-			'downloads.backgroundWarning.stillNotWorking' => '기기별 도움말',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => '기기별 도움말',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '기기에 맞는 단계를 확인하세요. 문제가 계속되면 설정 › 로그 보기에서 로그를 보내 주세요.',
 			'downloads.backgroundWarning.dialogTitle' => '다운로드가 완료되지 않을 수 있음',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => '그래도 다운로드',
@@ -5125,9 +5127,9 @@ extension on TranslationsKo {
 			'calibration.aimDim' => '빛이 매우 적습니다: 측정기가 화면을 향하고 있나요?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '패치 ${index}/${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '약 ${minutes}분 남음',
-			'calibration.backCancels' => '뒤로 = 취소',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => '뒤로 = 취소',
 			'calibration.patchWhite' => '흰색',
 			'calibration.patchBlack' => '검은색',
 			'calibration.patchGrey' => ({required Object percent}) => '회색 ${percent}%',

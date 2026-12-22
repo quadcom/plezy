@@ -1413,6 +1413,7 @@
     "lateNight": "深夜",
     "watchChannel": "观看频道",
     "favorites": "收藏",
+    "watchlist": "想看列表",
     "reorderFavorites": "重新排序收藏",
     "noFavoriteChannels": "没有收藏的频道",
     "noFavoriteChannelsHint": "显示所有频道，然后长按某个频道将其加入收藏。",

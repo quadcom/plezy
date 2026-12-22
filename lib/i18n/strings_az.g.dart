@@ -1444,6 +1444,7 @@ class _Translations$liveTv$az extends Translations$liveTv$en {
 	@override String get lateNight => 'Gecə vaxtı';
 	@override String get watchChannel => 'Kanala bax';
 	@override String get favorites => 'Sevimlilər';
+	@override String get watchlist => 'İzləmə siyahısı';
 	@override String get reorderFavorites => 'Sevimliləri yenidən sırala';
 	@override String get noFavoriteChannels => 'Sevimli kanal yoxdur';
 	@override String get noFavoriteChannelsHint => 'Bütün kanalları göstərin, sonra kanalı sevimlilərə əlavə etmək üçün üzərinə uzun basın.';
@@ -4340,6 +4341,7 @@ extension on TranslationsAz {
 			'liveTv.lateNight' => 'Gecə vaxtı',
 			'liveTv.watchChannel' => 'Kanala bax',
 			'liveTv.favorites' => 'Sevimlilər',
+			'liveTv.watchlist' => 'İzləmə siyahısı',
 			'liveTv.reorderFavorites' => 'Sevimliləri yenidən sırala',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanal yoxdur',
 			'liveTv.noFavoriteChannelsHint' => 'Bütün kanalları göstərin, sonra kanalı sevimlilərə əlavə etmək üçün üzərinə uzun basın.',
@@ -4622,9 +4624,9 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Data Saver aktivdir və bu, mobil internetdə arxa fon yükləmələrini bloklayır. Wi-Fi ilə yükləmələr işləməlidir.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arxa fonda olarkən yükləmələr dəfələrlə dayandı. Plezy-nin batareya və ya arxa fon istifadəsi tənzimləmələrini yoxlayın.',
 			'downloads.backgroundWarning.openSettings' => 'Tənzimləmələri aç',
-			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özəl kömək',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özəl kömək',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Cihazınız üçün addımlara baxın və ya problem davam edərsə Tənzimləmələr › Jurnallara bax bölməsindən jurnal göndərin.',
 			'downloads.backgroundWarning.dialogTitle' => 'Yükləmələr tamamlanmaya bilər',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Yenə də yüklə',
@@ -5136,9 +5138,9 @@ extension on TranslationsAz {
 			'calibration.aimDim' => 'Çox az işıq: ölçən ekrana yönəlibmi?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Sahə ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} dəq qalıb',
-			'calibration.backCancels' => 'Geri = ləğv',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Geri = ləğv',
 			'calibration.patchWhite' => 'Ağ',
 			'calibration.patchBlack' => 'Qara',
 			'calibration.patchGrey' => ({required Object percent}) => 'Boz ${percent}%',

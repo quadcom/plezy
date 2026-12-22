@@ -1444,6 +1444,7 @@ class _Translations$liveTv$hu extends Translations$liveTv$en {
 	@override String get lateNight => 'Éjszaka';
 	@override String get watchChannel => 'Csatorna nézése';
 	@override String get favorites => 'Kedvencek';
+	@override String get watchlist => 'Néznivalók listája';
 	@override String get reorderFavorites => 'Kedvencek rendezése';
 	@override String get noFavoriteChannels => 'Nincsenek kedvenc csatornák';
 	@override String get noFavoriteChannelsHint => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.';
@@ -4340,6 +4341,7 @@ extension on TranslationsHu {
 			'liveTv.lateNight' => 'Éjszaka',
 			'liveTv.watchChannel' => 'Csatorna nézése',
 			'liveTv.favorites' => 'Kedvencek',
+			'liveTv.watchlist' => 'Néznivalók listája',
 			'liveTv.reorderFavorites' => 'Kedvencek rendezése',
 			'liveTv.noFavoriteChannels' => 'Nincsenek kedvenc csatornák',
 			'liveTv.noFavoriteChannelsHint' => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.',
@@ -4622,9 +4624,9 @@ extension on TranslationsHu {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Az Adatforgalom-csökkentő be van kapcsolva, ezért mobiladat-kapcsolaton nem működnek a háttérbeli letöltések. Wi-Fi-n továbbra is működniük kell.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'A letöltések többször leálltak, miközben a Plezy a háttérben futott. Ellenőrizd a Plezy akkumulátor- vagy háttérhasználati beállításait.',
 			'downloads.backgroundWarning.openSettings' => 'Beállítások megnyitása',
-			'downloads.backgroundWarning.stillNotWorking' => 'Eszközspecifikus segítség',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Eszközspecifikus segítség',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Nézd meg az eszközödhöz tartozó lépéseket, vagy ha a probléma továbbra is fennáll, küldj naplót a Beállítások › Naplók megtekintése menüből.',
 			'downloads.backgroundWarning.dialogTitle' => 'A letöltések nem biztos, hogy befejeződnek',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Letöltés mégis',
@@ -5136,9 +5138,9 @@ extension on TranslationsHu {
 			'calibration.aimDim' => 'Nagyon kevés fény: a vászonra mutat a mérő?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '${index}. mező / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'még ~${minutes} perc',
-			'calibration.backCancels' => 'Vissza = mégse',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Vissza = mégse',
 			'calibration.patchWhite' => 'Fehér',
 			'calibration.patchBlack' => 'Fekete',
 			'calibration.patchGrey' => ({required Object percent}) => 'Szürke ${percent}%',

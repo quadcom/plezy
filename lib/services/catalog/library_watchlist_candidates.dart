@@ -1,9 +1,12 @@
+import '../../i18n/strings.g.dart';
 import '../../media/media_item.dart';
 import '../../media/media_kind.dart';
 import '../../media/media_server_client.dart';
 import '../../models/catalog/catalog_item.dart';
+import '../../models/plezyfin_watchlist.dart';
 import '../../utils/app_logger.dart';
 import 'catalog_source.dart';
+import 'plezyfin_catalog_source.dart';
 
 /// A watchlist-capable catalog source paired with a library item's ids in
 /// that source's terms (see [resolveWatchlistCandidates]).
@@ -29,7 +32,10 @@ Future<List<WatchlistCandidate>> resolveWatchlistCandidates({
   final candidates = <WatchlistCandidate>[];
   for (final source in sources) {
     try {
-      final resolved = await source.resolveItemIds(item.kind, ids);
+      final resolved = switch (source) {
+        final ServerItemWatchlistSource serverItemSource => await serverItemSource.resolveServerItemIds(item, ids),
+        _ => await source.resolveItemIds(item.kind, ids),
+      };
       if (resolved != null) candidates.add((source: source, ids: resolved));
     } catch (e, stackTrace) {
       appLogger.d('Watchlist external-id resolution failed for ${source.id.name}', error: e, stackTrace: stackTrace);
@@ -61,3 +67,8 @@ Future<bool> mutateWatchlistMembership(MediaKind kind, WatchlistCandidate candid
     _watchlistMutationsInFlight.remove(key);
   }
 }
+
+/// What to tell the user when a watchlist change failed: PlezyFin's own sentence when it refused one (a season, or a
+/// title with no TMDb/TVDb/IMDb id), else the general message.
+String watchlistFailureMessage(Object error) =>
+    error is PlezyFinWatchlistException ? error.message : t.explore.watchlistUpdateFailed;

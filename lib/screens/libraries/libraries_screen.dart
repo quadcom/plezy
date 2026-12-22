@@ -688,6 +688,9 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   /// The hidden-libraries entry in the phone drop-down; no library key starts with `#`.
   static const _hiddenLibrariesEntry = '#hidden-libraries';
 
+  /// The PlezyFin watchlist page in the phone drop-down (PLAN_PFN_94); no library key starts with `#`.
+  static const _watchlistEntry = '#plezyfin-watchlist';
+
   /// An account entry (Continue Watching, Next Up, Favourites) in the phone
   /// drop-down; no library key starts with `#`.
   static String _entryValue(LayoutEntry entry) => '#entry:${entry.id}';
@@ -745,6 +748,9 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       onSelected: (libraryGlobalKey) {
         if (libraryGlobalKey == _hiddenLibrariesEntry) {
           _showFoldedLibraries(foldedLibraries);
+        } else if (libraryGlobalKey == _watchlistEntry) {
+          final client = context.read<HiddenLibrariesProvider>().accountClient;
+          if (client != null) openPlezyFinWatchlist(context, client);
         } else if (_layoutEntryFor(libraryGlobalKey) case final entry?) {
           _openEntry(entry);
         } else {
@@ -756,8 +762,11 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       entriesBuilder: (context) {
         final shownEntries = _buildGroupedLibraryMenuItems(visibleLibraries, groupByServer: groupByServer);
         final foldedCount = foldedLibraries.length + _foldedLayoutEntries().length;
+        final hasAccount = context.read<HiddenLibrariesProvider>().accountClient != null;
         return [
           ..._withEntries(shownEntries, visibleLibraries),
+          if (hasAccount)
+            AppMenuItem<String>(value: _watchlistEntry, icon: Symbols.bookmark_rounded, label: t.navigation.watchlist),
           if (foldedCount > 0) ...[
             const AppMenuDivider<String>(),
             AppMenuItem<String>(

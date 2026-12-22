@@ -1444,6 +1444,7 @@ class _Translations$liveTv$kk extends Translations$liveTv$en {
 	@override String get lateNight => 'Түнде';
 	@override String get watchChannel => 'Арнаны көру';
 	@override String get favorites => 'Таңдаулылар';
+	@override String get watchlist => 'Көру тізімі';
 	@override String get reorderFavorites => 'Таңдаулыларды қайта реттеу';
 	@override String get noFavoriteChannels => 'Таңдаулы арналар жоқ';
 	@override String get noFavoriteChannelsHint => 'Барлық арнаны көрсетіп, таңдаулыларға қосу үшін арнаны ұзақ басып тұрыңыз.';
@@ -4340,6 +4341,7 @@ extension on TranslationsKk {
 			'liveTv.lateNight' => 'Түнде',
 			'liveTv.watchChannel' => 'Арнаны көру',
 			'liveTv.favorites' => 'Таңдаулылар',
+			'liveTv.watchlist' => 'Көру тізімі',
 			'liveTv.reorderFavorites' => 'Таңдаулыларды қайта реттеу',
 			'liveTv.noFavoriteChannels' => 'Таңдаулы арналар жоқ',
 			'liveTv.noFavoriteChannelsHint' => 'Барлық арнаны көрсетіп, таңдаулыларға қосу үшін арнаны ұзақ басып тұрыңыз.',
@@ -4622,9 +4624,9 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Трафикті үнемдеу қосулы, бұл мобильді деректер арқылы фондық жүктеулерді бұғаттайды. Wi-Fi арқылы жүктеулер жұмыс істеуі тиіс.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy фонда тұрғанда жүктеулер бірнеше рет тоқтады. Plezy-дің батарея немесе фондық пайдалану баптауларын тексеріңіз.',
 			'downloads.backgroundWarning.openSettings' => 'Баптауларды ашу',
-			'downloads.backgroundWarning.stillNotWorking' => 'Құрылғыға арналған көмек',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Құрылғыға арналған көмек',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Құрылғыңызға арналған қадамдарды қараңыз немесе мәселе жалғасса Баптаулар › Журналдарды көру бөлімінен журнал жіберіңіз.',
 			'downloads.backgroundWarning.dialogTitle' => 'Жүктеулер аяқталмауы мүмкін',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Сонда да жүктеу',
@@ -5136,9 +5138,9 @@ extension on TranslationsKk {
 			'calibration.aimDim' => 'Жарық өте аз: өлшегіш экранға бағытталған ба?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Өріс ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} мин қалды',
-			'calibration.backCancels' => 'Артқа = бас тарту',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Артқа = бас тарту',
 			'calibration.patchWhite' => 'Ақ',
 			'calibration.patchBlack' => 'Қара',
 			'calibration.patchGrey' => ({required Object percent}) => 'Сұр ${percent}%',

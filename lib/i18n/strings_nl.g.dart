@@ -1444,6 +1444,7 @@ class _Translations$liveTv$nl extends Translations$liveTv$en {
 	@override String get lateNight => 'Late avond';
 	@override String get watchChannel => 'Kanaal bekijken';
 	@override String get favorites => 'Favorieten';
+	@override String get watchlist => 'Kijklijst';
 	@override String get reorderFavorites => 'Favorieten herordenen';
 	@override String get noFavoriteChannels => 'Geen favoriete zenders';
 	@override String get noFavoriteChannelsHint => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.';
@@ -4340,6 +4341,7 @@ extension on TranslationsNl {
 			'liveTv.lateNight' => 'Late avond',
 			'liveTv.watchChannel' => 'Kanaal bekijken',
 			'liveTv.favorites' => 'Favorieten',
+			'liveTv.watchlist' => 'Kijklijst',
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
 			'liveTv.noFavoriteChannels' => 'Geen favoriete zenders',
 			'liveTv.noFavoriteChannelsHint' => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.',
@@ -4622,9 +4624,9 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing is ingeschakeld en blokkeert downloads op de achtergrond via mobiele data. Via Wi-Fi zouden downloads nog wel moeten werken.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads zijn herhaaldelijk gestopt terwijl Plezy op de achtergrond draaide. Controleer de instellingen voor het batterij- of achtergrondgebruik van Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Instellingen openen',
-			'downloads.backgroundWarning.stillNotWorking' => 'Apparaatspecifieke hulp',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Apparaatspecifieke hulp',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Bekijk de stappen voor je apparaat of stuur een logbestand vanuit Instellingen › Logbestanden bekijken als het probleem aanhoudt.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads worden mogelijk niet voltooid',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Toch downloaden',
@@ -5136,9 +5138,9 @@ extension on TranslationsNl {
 			'calibration.aimDim' => 'Heel weinig licht: wijst de meter naar het scherm?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Vlak ${index} van ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'nog ~${minutes} min',
-			'calibration.backCancels' => 'Terug = annuleren',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Terug = annuleren',
 			'calibration.patchWhite' => 'Wit',
 			'calibration.patchBlack' => 'Zwart',
 			'calibration.patchGrey' => ({required Object percent}) => 'Grijs ${percent}%',

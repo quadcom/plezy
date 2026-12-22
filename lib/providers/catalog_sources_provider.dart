@@ -8,15 +8,18 @@ import '../media/media_server_client.dart';
 import '../mixins/disposable_change_notifier_mixin.dart';
 import '../models/catalog/catalog_item.dart';
 import '../profiles/profile.dart';
+import 'multi_server_provider.dart';
 import '../services/base_shared_preferences_service.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
 import '../services/catalog/catalog_source.dart';
 import '../services/catalog/anilist_catalog_source.dart';
 import '../services/catalog/mdblist_catalog_source.dart';
 import '../services/catalog/mal_catalog_source.dart';
+import '../services/catalog/plezyfin_catalog_source.dart';
 import '../services/catalog/seerr_catalog_source.dart';
 import '../services/catalog/simkl_catalog_source.dart';
 import '../services/catalog/trakt_catalog_source.dart';
+import '../services/jellyfin_client.dart';
 import '../services/trackers/future_coalescer.dart';
 import '../services/seerr/seerr_client.dart';
 import '../services/trackers/anilist/anilist_client.dart';
@@ -72,6 +75,12 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
     MdblistCatalogSource.new,
   );
   final _CatalogSourceBinding<SeerrClient, SeerrCatalogSource> _seerr = _CatalogSourceBinding(SeerrCatalogSource.new);
+
+  /// PlezyFin's own watchlist (PLAN_PFN_94): there whenever the PlezyFin server is online. Kept out of
+  /// [connectedSources], so it never shows on or decides the Explore tab; it heads [watchlistCapableSources].
+  final _CatalogSourceBinding<JellyfinClient, PlezyFinCatalogSource> _plezyfin = _CatalogSourceBinding(
+    (client) => PlezyFinCatalogSource(JellyfinWatchlistApi(client)),
+  );
   int _profileBindingGeneration = 0;
   static const String _activeSourceBaseKey = 'catalog_active_source';
   CatalogSourceId? _preferredSourceId;
@@ -101,6 +110,9 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   /// [CatalogSource] interface.
   SeerrCatalogSource? get seerrSource => _seerr.source;
 
+  /// The PlezyFin watchlist source, for its Watchlist page.
+  PlezyFinCatalogSource? get plezyFinSource => _plezyfin.source;
+
   /// The source whose rows the Explore tab shows: the user's persisted pick
   /// when it is still connected, otherwise the first connected source.
   CatalogSource? get activeSource {
@@ -111,12 +123,15 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   /// The source backing watchlist membership/mutation surfaces (media-detail
   /// action). Independent of [activeSource] so switching the Explore tab to a
   /// watchlist-less source (e.g. a future Seerr) keeps the action alive.
-  CatalogSource? get watchlistCapableSource => connectedSources.firstWhereOrNull((s) => s.supportsWatchlist);
+  CatalogSource? get watchlistCapableSource => watchlistCapableSources.firstOrNull;
 
   /// All connected sources whose watchlist can be read and mutated, for
   /// surfaces that offer a choice (media-detail bookmark with several
   /// providers connected).
-  List<CatalogSource> get watchlistCapableSources => [...connectedSources.where((source) => source.supportsWatchlist)];
+  List<CatalogSource> get watchlistCapableSources => [
+    ?_plezyfin.source,
+    ...connectedSources.where((source) => source.supportsWatchlist),
+  ];
 
   /// The watchlist source catalog-item surfaces (detail screen, card menu)
   /// must bind to: the item's OWN source — a MAL card toggles the MAL Plan to
@@ -125,7 +140,7 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   /// another provider's list. The fallback exists only for items whose
   /// source got disconnected mid-session.
   CatalogSource? watchlistSourceFor(CatalogItem item) {
-    final own = connectedSources.firstWhereOrNull((s) => s.id == item.source);
+    final own = [?_plezyfin.source, ...connectedSources].firstWhereOrNull((s) => s.id == item.source);
     if (own != null) return own.supportsWatchlist ? own : null;
     return watchlistCapableSource;
   }
@@ -201,8 +216,9 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
 
   /// Proxy-provider update hook: rebuild a source when its catalog client
   /// was rebound (connect/disconnect/profile switch).
-  void update(TrackersProvider trackers, SeerrAccountProvider seerr) {
+  void update(TrackersProvider trackers, SeerrAccountProvider seerr, [MultiServerProvider? servers]) {
     var changed = false;
+    changed = _plezyfin.update(_plezyFinClient(servers)) || changed;
     changed = _trakt.update(trackers.traktCatalogClient) || changed;
     changed = _mal.update(trackers.malCatalogClient) || changed;
     changed = _anilist.update(trackers.anilistCatalogClient) || changed;
@@ -215,8 +231,18 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
     }
   }
 
+  /// The online PlezyFin server's client (Plezy talks to one PlezyFin server).
+  static JellyfinClient? _plezyFinClient(MultiServerProvider? servers) {
+    if (servers == null) return null;
+    for (final client in servers.serverManager.onlineClients.values) {
+      if (client is JellyfinClient) return client;
+    }
+    return null;
+  }
+
   @override
   void dispose() {
+    _plezyfin.dispose();
     _trakt.dispose();
     _mal.dispose();
     _anilist.dispose();

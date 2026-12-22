@@ -134,6 +134,9 @@ sealed class MediaItem with _$MediaItem {
     /// Jellyfin exposes no per-source array, so this is at most two entries.
     @JsonKey(fromJson: _mediaItemRatingsFromJson) List<MediaRatingSource>? ratings,
     bool? isFavorite,
+
+    /// PlezyFin's `UserData.IsOnWatchlist` (films and shows; PLAN_PFN_94). Null on other servers.
+    bool? isOnWatchlist,
     @JsonKey(fromJson: _mediaItemStringList) List<String>? genres,
     @JsonKey(fromJson: _mediaItemStringList) List<String>? directors,
     @JsonKey(fromJson: _mediaItemStringList) List<String>? writers,

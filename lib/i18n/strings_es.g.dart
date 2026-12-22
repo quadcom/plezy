@@ -1444,6 +1444,7 @@ class _Translations$liveTv$es extends Translations$liveTv$en {
 	@override String get lateNight => 'Trasnoche';
 	@override String get watchChannel => 'Ver canal';
 	@override String get favorites => 'Favoritos';
+	@override String get watchlist => 'Lista de seguimiento';
 	@override String get reorderFavorites => 'Reordenar favoritos';
 	@override String get noFavoriteChannels => 'No hay canales favoritos';
 	@override String get noFavoriteChannelsHint => 'Muestra todos los canales y mantén pulsado uno para añadirlo a tus favoritos.';
@@ -4340,6 +4341,7 @@ extension on TranslationsEs {
 			'liveTv.lateNight' => 'Trasnoche',
 			'liveTv.watchChannel' => 'Ver canal',
 			'liveTv.favorites' => 'Favoritos',
+			'liveTv.watchlist' => 'Lista de seguimiento',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
 			'liveTv.noFavoriteChannels' => 'No hay canales favoritos',
 			'liveTv.noFavoriteChannelsHint' => 'Muestra todos los canales y mantén pulsado uno para añadirlo a tus favoritos.',
@@ -4622,9 +4624,9 @@ extension on TranslationsEs {
 			'downloads.backgroundWarning.reasonDataSaver' => 'El Ahorro de datos está activado y bloquea las descargas en segundo plano con datos móviles. Las descargas deberían seguir funcionando con Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Las descargas se detuvieron repetidamente mientras Plezy estaba en segundo plano. Revisa la configuración de batería o de uso en segundo plano de Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir configuración',
-			'downloads.backgroundWarning.stillNotWorking' => 'Ayuda específica para tu dispositivo',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Ayuda específica para tu dispositivo',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Consulta los pasos para tu dispositivo o envía un registro desde Configuración › Ver registros si el problema continúa.',
 			'downloads.backgroundWarning.dialogTitle' => 'Es posible que las descargas no finalicen',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Descargar de todos modos',
@@ -5136,9 +5138,9 @@ extension on TranslationsEs {
 			'calibration.aimDim' => 'Muy poca luz: ¿el medidor apunta a la pantalla?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Parche ${index} de ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min restantes',
-			'calibration.backCancels' => 'Atrás = cancelar',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Atrás = cancelar',
 			'calibration.patchWhite' => 'Blanco',
 			'calibration.patchBlack' => 'Negro',
 			'calibration.patchGrey' => ({required Object percent}) => 'Gris ${percent}%',

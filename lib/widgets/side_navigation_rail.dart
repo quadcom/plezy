@@ -73,6 +73,16 @@ final class _EntryRow extends _LibraryNavRow {
   const _EntryRow({required super.section, required this.entry, this.client});
 }
 
+/// The rail builders shadow the strings' `t` with the theme tokens.
+String _watchlistTitle() => t.navigation.watchlist;
+
+/// The PlezyFin watchlist page (PLAN_PFN_94), right after Favourites.
+final class _WatchlistRow extends _LibraryNavRow {
+  final JellyfinClient client;
+
+  const _WatchlistRow({required super.section, required this.client});
+}
+
 /// SELECT activates the rail row, RIGHT hands off to the content area.
 KeyEventResult _handleRailItemKey(KeyEvent event, {required VoidCallback onSelect, VoidCallback? onNavigateRight}) {
   if (event is! KeyDownEvent) return KeyEventResult.ignored;
@@ -677,6 +687,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     _LibraryServerHeaderRow(:final section, :final serverId) => _serverHeaderFocusKey(section, ServerId(serverId)),
     _LibraryItemRow(:final section, :final library) => _libraryItemFocusKey(section, library),
     _EntryRow(:final section, :final entry) => '$_kLibraryItemPrefix:${section.name}:${entry.id}',
+    _WatchlistRow(:final section) => '$_kLibraryItemPrefix:${section.name}:plezyfin-watchlist',
   };
 
   Iterable<String> _focusKeysForLibraryRows(List<_LibraryNavRow> rows) => rows.map(_focusKeyForLibraryRow);
@@ -986,6 +997,13 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
             }
           }
           visibleRows.insert(at, _EntryRow(section: _LibraryNavSection.visible, entry: entry, client: accountClient));
+        }
+        if (accountClient != null) {
+          final favoritesAt = visibleRows.indexWhere((row) => row is _EntryRow && row.entry == LayoutEntry.favorites);
+          visibleRows.insert(
+            favoritesAt < 0 ? visibleRows.length : favoritesAt + 1,
+            _WatchlistRow(section: _LibraryNavSection.visible, client: accountClient),
+          );
         }
         final foldedEntries = hiddenLibrariesProvider
             .withEntries(const [], LibraryState.folded)
@@ -1444,6 +1462,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
             showServerName: showServerName,
           ),
           _EntryRow() => _buildEntryItem(row, t),
+          _WatchlistRow() => _buildWatchlistItem(row, t),
         };
       }).toList(),
     );
@@ -1572,6 +1591,25 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
       ),
       isSelected: false,
       onTap: () => openLayoutEntry(context, row.entry, client: row.client),
+      focusNode: _focusTracker.get(_focusKeyForLibraryRow(row)),
+      iconSize: 18,
+      expandedHeight: 40,
+      suppressSelectedBackground: widget.isSidebarFocused,
+      onNavigateRight: widget.onNavigateToContent,
+    );
+  }
+
+  Widget _buildWatchlistItem(_WatchlistRow row, dynamic t) {
+    return NavigationRailItem(
+      icon: Symbols.bookmark_rounded,
+      selectedIcon: Symbols.bookmark_rounded,
+      label: Text(
+        _watchlistTitle(),
+        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400, color: t.textMuted),
+        overflow: .ellipsis,
+      ),
+      isSelected: false,
+      onTap: () => openPlezyFinWatchlist(context, row.client),
       focusNode: _focusTracker.get(_focusKeyForLibraryRow(row)),
       iconSize: 18,
       expandedHeight: 40,

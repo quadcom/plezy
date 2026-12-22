@@ -170,10 +170,11 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                   return provider;
                 },
               ),
-              ChangeNotifierProxyProvider3<
+              ChangeNotifierProxyProvider4<
                 TrackersProvider,
                 SeerrAccountProvider,
                 ActiveProfileProvider,
+                MultiServerProvider,
                 CatalogSourcesProvider
               >(
                 create: (context) {
@@ -185,9 +186,9 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                   );
                   return provider;
                 },
-                update: (context, trackers, seerr, activeProfile, previous) {
+                update: (context, trackers, seerr, activeProfile, servers, previous) {
                   final provider = previous ?? _createCatalogSourcesProvider(context);
-                  provider.update(trackers, seerr);
+                  provider.update(trackers, seerr, servers);
                   return provider;
                 },
               ),

@@ -1444,6 +1444,7 @@ class _Translations$liveTv$sv extends Translations$liveTv$en {
 	@override String get lateNight => 'Sen kväll';
 	@override String get watchChannel => 'Titta på kanal';
 	@override String get favorites => 'Favoriter';
+	@override String get watchlist => 'Bevakningslista';
 	@override String get reorderFavorites => 'Ordna om favoriter';
 	@override String get noFavoriteChannels => 'Inga favoritkanaler';
 	@override String get noFavoriteChannelsHint => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.';
@@ -4340,6 +4341,7 @@ extension on TranslationsSv {
 			'liveTv.lateNight' => 'Sen kväll',
 			'liveTv.watchChannel' => 'Titta på kanal',
 			'liveTv.favorites' => 'Favoriter',
+			'liveTv.watchlist' => 'Bevakningslista',
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
 			'liveTv.noFavoriteChannels' => 'Inga favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.',
@@ -4622,9 +4624,9 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing är aktiverad, vilket blockerar bakgrundsnedladdningar via mobildata. Nedladdningar bör fortfarande fungera via Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Nedladdningar stoppades upprepade gånger när Plezy kördes i bakgrunden. Kontrollera Plezys inställningar för batteri- eller bakgrundsanvändning.',
 			'downloads.backgroundWarning.openSettings' => 'Öppna inställningar',
-			'downloads.backgroundWarning.stillNotWorking' => 'Enhetsspecifik hjälp',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Enhetsspecifik hjälp',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se anvisningar för din enhet eller skicka en logg från Inställningar › Visa loggar om problemet kvarstår.',
 			'downloads.backgroundWarning.dialogTitle' => 'Nedladdningar kanske inte slutförs',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Ladda ned ändå',
@@ -5136,9 +5138,9 @@ extension on TranslationsSv {
 			'calibration.aimDim' => 'Mycket lite ljus: pekar mätaren mot skärmen?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Fält ${index} av ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min kvar',
-			'calibration.backCancels' => 'Tillbaka = avbryt',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Tillbaka = avbryt',
 			'calibration.patchWhite' => 'Vitt',
 			'calibration.patchBlack' => 'Svart',
 			'calibration.patchGrey' => ({required Object percent}) => 'Grått ${percent}%',

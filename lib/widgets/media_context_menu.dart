@@ -975,7 +975,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       showSuccessSnackBar(context, add ? t.explore.addedToWatchlist : t.explore.removedFromWatchlist);
     } catch (e, st) {
       appLogger.w('Watchlist update failed', error: e, stackTrace: st);
-      if (context.mounted) showErrorSnackBar(context, t.explore.watchlistUpdateFailed);
+      if (context.mounted) showErrorSnackBar(context, watchlistFailureMessage(e));
     }
   }
 

@@ -1444,6 +1444,7 @@ class _Translations$liveTv$pt extends Translations$liveTv$en {
 	@override String get lateNight => 'Madrugada';
 	@override String get watchChannel => 'Assistir ao canal';
 	@override String get favorites => 'Favoritos';
+	@override String get watchlist => 'Lista para assistir';
 	@override String get reorderFavorites => 'Reordenar favoritos';
 	@override String get noFavoriteChannels => 'Nenhum canal favorito';
 	@override String get noFavoriteChannelsHint => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.';
@@ -4340,6 +4341,7 @@ extension on TranslationsPt {
 			'liveTv.lateNight' => 'Madrugada',
 			'liveTv.watchChannel' => 'Assistir ao canal',
 			'liveTv.favorites' => 'Favoritos',
+			'liveTv.watchlist' => 'Lista para assistir',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
 			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			'liveTv.noFavoriteChannelsHint' => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.',
@@ -4622,9 +4624,9 @@ extension on TranslationsPt {
 			'downloads.backgroundWarning.reasonDataSaver' => 'A Economia de dados está ativada e bloqueia downloads em segundo plano usando dados móveis. Os downloads ainda devem funcionar no Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Os downloads foram interrompidos várias vezes enquanto o Plezy estava em segundo plano. Verifique as configurações de bateria ou uso em segundo plano do Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir configurações',
-			'downloads.backgroundWarning.stillNotWorking' => 'Ajuda específica para o dispositivo',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Ajuda específica para o dispositivo',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Veja as instruções para seu dispositivo ou, se o problema persistir, envie um log em Configurações › Ver Logs.',
 			'downloads.backgroundWarning.dialogTitle' => 'Os downloads podem não ser concluídos',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Baixar mesmo assim',
@@ -5136,9 +5138,9 @@ extension on TranslationsPt {
 			'calibration.aimDim' => 'Muito pouca luz: o medidor aponta para o ecrã?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Padrão ${index} de ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min restantes',
-			'calibration.backCancels' => 'Voltar = cancelar',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Voltar = cancelar',
 			'calibration.patchWhite' => 'Branco',
 			'calibration.patchBlack' => 'Preto',
 			'calibration.patchGrey' => ({required Object percent}) => 'Cinzento ${percent}%',

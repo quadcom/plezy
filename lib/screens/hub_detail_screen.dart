@@ -231,7 +231,9 @@ class _HubDetailScreenState extends State<HubDetailScreen>
 
   bool _shouldUsePaginatedLoader(MediaServerClient client) =>
       client.backend.usesMediaBrowserApi &&
-      (widget.hub.id.endsWith('.recent') || widget.hub.id == jellyfinFavoritesHubId);
+      (widget.hub.id.endsWith('.recent') ||
+          widget.hub.id == jellyfinFavoritesHubId ||
+          widget.hub.id == plezyFinWatchlistHubId);
 
   @override
   Future<LibraryPage<MediaItem>> fetchPage(int start, int size, AbortController? abort) async {

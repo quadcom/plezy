@@ -1436,6 +1436,7 @@ class _Translations$liveTv$ja extends Translations$liveTv$en {
 	@override String get lateNight => '夜更け';
 	@override String get watchChannel => 'チャンネルを視聴';
 	@override String get favorites => 'お気に入り';
+	@override String get watchlist => 'ウォッチリスト';
 	@override String get reorderFavorites => 'お気に入りを並べ替え';
 	@override String get noFavoriteChannels => 'お気に入りのチャンネルがありません';
 	@override String get noFavoriteChannelsHint => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。';
@@ -4329,6 +4330,7 @@ extension on TranslationsJa {
 			'liveTv.lateNight' => '夜更け',
 			'liveTv.watchChannel' => 'チャンネルを視聴',
 			'liveTv.favorites' => 'お気に入り',
+			'liveTv.watchlist' => 'ウォッチリスト',
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
 			'liveTv.noFavoriteChannels' => 'お気に入りのチャンネルがありません',
 			'liveTv.noFavoriteChannelsHint' => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。',
@@ -4611,9 +4613,9 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.reasonDataSaver' => 'データセーバーがオンのため、モバイルデータ通信ではバックグラウンドダウンロードがブロックされます。Wi-Fiでは引き続きダウンロードできるはずです。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezyがバックグラウンドで動作中に、ダウンロードが繰り返し停止しました。Plezyのバッテリー使用量またはバックグラウンド使用の設定を確認してください。',
 			'downloads.backgroundWarning.openSettings' => '設定を開く',
-			'downloads.backgroundWarning.stillNotWorking' => '端末別のヘルプ',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => '端末別のヘルプ',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'お使いの端末向けの手順を確認してください。問題が続く場合は、設定 › ログを表示 からログを送信してください。',
 			'downloads.backgroundWarning.dialogTitle' => 'ダウンロードが完了しない可能性があります',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'このままダウンロード',
@@ -5125,9 +5127,9 @@ extension on TranslationsJa {
 			'calibration.aimDim' => '光が非常に少ない：測色器は画面を向いていますか？',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'パッチ ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '残り約 ${minutes} 分',
-			'calibration.backCancels' => '戻る = キャンセル',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => '戻る = キャンセル',
 			'calibration.patchWhite' => '白',
 			'calibration.patchBlack' => '黒',
 			'calibration.patchGrey' => ({required Object percent}) => 'グレー ${percent}%',

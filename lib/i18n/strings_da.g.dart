@@ -1444,6 +1444,7 @@ class _Translations$liveTv$da extends Translations$liveTv$en {
 	@override String get lateNight => 'Sen aften';
 	@override String get watchChannel => 'Se kanal';
 	@override String get favorites => 'Favoritter';
+	@override String get watchlist => 'Ønskeliste';
 	@override String get reorderFavorites => 'Omarranger favoritter';
 	@override String get noFavoriteChannels => 'Ingen favoritkanaler';
 	@override String get noFavoriteChannelsHint => 'Vis alle kanaler, og tryk derefter længe på en kanal for at føje den til dine favoritter.';
@@ -4340,6 +4341,7 @@ extension on TranslationsDa {
 			'liveTv.lateNight' => 'Sen aften',
 			'liveTv.watchChannel' => 'Se kanal',
 			'liveTv.favorites' => 'Favoritter',
+			'liveTv.watchlist' => 'Ønskeliste',
 			'liveTv.reorderFavorites' => 'Omarranger favoritter',
 			'liveTv.noFavoriteChannels' => 'Ingen favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og tryk derefter længe på en kanal for at føje den til dine favoritter.',
@@ -4622,9 +4624,9 @@ extension on TranslationsDa {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Datasparefunktionen er slået til, hvilket blokerer downloads i baggrunden via mobildata. Downloads bør stadig køre på Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads stoppede gentagne gange, mens Plezy var i baggrunden. Tjek Plezys indstillinger for batteriforbrug eller baggrundsaktivitet.',
 			'downloads.backgroundWarning.openSettings' => 'Åbn indstillinger',
-			'downloads.backgroundWarning.stillNotWorking' => 'Enhedsspecifik hjælp',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Enhedsspecifik hjælp',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se vejledningen til din enhed, eller send en logfil fra Indstillinger › Vis logfiler, hvis problemet fortsætter.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads bliver muligvis ikke færdige',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Download alligevel',
@@ -5136,9 +5138,9 @@ extension on TranslationsDa {
 			'calibration.aimDim' => 'Meget lidt lys: peger måleren mod skærmen?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Felt ${index} af ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min tilbage',
-			'calibration.backCancels' => 'Tilbage = annuller',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Tilbage = annuller',
 			'calibration.patchWhite' => 'Hvid',
 			'calibration.patchBlack' => 'Sort',
 			'calibration.patchGrey' => ({required Object percent}) => 'Grå ${percent}%',

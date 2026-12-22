@@ -412,6 +412,12 @@ void main() {
       // Continue Watching and Next Up are listed like libraries too.
       expect(find.text(t.discover.continueWatching), findsOneWidget);
       expect(find.text(t.discover.nextUp), findsOneWidget);
+      // The PlezyFin watchlist (PLAN_PFN_94) follows Favourites.
+      expect(find.text(t.navigation.watchlist), findsOneWidget);
+      final favoritesY = tester.getTopLeft(find.text(t.navigation.favorites)).dy;
+      final watchlistY = tester.getTopLeft(find.text(t.navigation.watchlist)).dy;
+      expect(watchlistY, greaterThan(favoritesY));
+      expect(watchlistY, lessThan(tester.getTopLeft(find.text(t.libraries.hiddenLibrariesCount(count: 1))).dy));
     });
 
     testWidgets('a folded entry counts in the Hidden libraries row', (tester) async {
@@ -421,6 +427,8 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text(t.navigation.favorites), findsNothing);
       expect(find.text(t.libraries.hiddenLibrariesCount(count: 2)), findsOneWidget);
+      // Folding Favourites does not take the watchlist away.
+      expect(find.text(t.navigation.watchlist), findsOneWidget);
     });
   });
 

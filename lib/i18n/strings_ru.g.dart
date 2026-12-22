@@ -1460,6 +1460,7 @@ class _Translations$liveTv$ru extends Translations$liveTv$en {
 	@override String get lateNight => 'Поздний вечер';
 	@override String get watchChannel => 'Смотреть канал';
 	@override String get favorites => 'Избранное';
+	@override String get watchlist => 'Список для просмотра';
 	@override String get reorderFavorites => 'Изменить порядок избранного';
 	@override String get noFavoriteChannels => 'Нет избранных каналов';
 	@override String get noFavoriteChannelsHint => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.';
@@ -4362,6 +4363,7 @@ extension on TranslationsRu {
 			'liveTv.lateNight' => 'Поздний вечер',
 			'liveTv.watchChannel' => 'Смотреть канал',
 			'liveTv.favorites' => 'Избранное',
+			'liveTv.watchlist' => 'Список для просмотра',
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
 			'liveTv.noFavoriteChannels' => 'Нет избранных каналов',
 			'liveTv.noFavoriteChannelsHint' => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.',
@@ -4644,9 +4646,9 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Экономия трафика включена, поэтому фоновые загрузки через мобильную сеть заблокированы. Загрузки по Wi-Fi должны работать.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Загрузки неоднократно останавливались, пока Plezy работал в фоне. Проверьте настройки расхода заряда батареи или фоновой работы для Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Открыть настройки',
-			'downloads.backgroundWarning.stillNotWorking' => 'Помощь для вашего устройства',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.stillNotWorking' => 'Помощь для вашего устройства',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Посмотрите инструкции для своего устройства. Если проблема не исчезнет, отправьте лог через Настройки › Просмотр логов.',
 			'downloads.backgroundWarning.dialogTitle' => 'Загрузки могут не завершиться',
 			'downloads.backgroundWarning.dialogDownloadAnyway' => 'Всё равно скачать',
@@ -5158,9 +5160,9 @@ extension on TranslationsRu {
 			'calibration.aimDim' => 'Очень мало света: колориметр направлен на экран?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Поле ${index} из ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'осталось ~${minutes} мин',
-			'calibration.backCancels' => 'Назад = отмена',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.backCancels' => 'Назад = отмена',
 			'calibration.patchWhite' => 'Белый',
 			'calibration.patchBlack' => 'Черный',
 			'calibration.patchGrey' => ({required Object percent}) => 'Серый ${percent}%',

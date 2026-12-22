@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,6 +7,7 @@ import '../i18n/strings.g.dart';
 import '../media/library_layout.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
+import '../providers/catalog_sources_provider.dart';
 import '../providers/discover_provider.dart';
 import '../screens/hub_detail_screen.dart';
 import '../services/jellyfin_client.dart';
@@ -20,6 +23,30 @@ void openAccountFavorites(BuildContext context, JellyfinClient client) {
           id: jellyfinFavoritesHubId,
           identifier: jellyfinFavoritesHubId,
           title: t.navigation.favorites,
+          type: 'mixed',
+          items: const [],
+          more: true,
+          serverId: client.serverId,
+          serverName: client.serverName,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Open the PlezyFin watchlist (PLAN_PFN_94): its films and shows newest first, as a See All list. Reading the page
+/// also refreshes what the watchlist buttons know, since the server pushes no changes.
+void openPlezyFinWatchlist(BuildContext context, JellyfinClient client) {
+  final source = context.read<CatalogSourcesProvider?>()?.plezyFinSource;
+  if (source != null) unawaited(source.reloadWatchlist());
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => HubDetailScreen(
+        hub: MediaHub(
+          id: plezyFinWatchlistHubId,
+          identifier: plezyFinWatchlistHubId,
+          title: t.navigation.watchlist,
           type: 'mixed',
           items: const [],
           more: true,

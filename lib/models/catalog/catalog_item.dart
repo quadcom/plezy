@@ -7,7 +7,7 @@ import 'catalog_cast_member.dart';
 import 'catalog_metadata.dart';
 
 /// External catalog providers that can back the Explore tab.
-enum CatalogSourceId { trakt, mal, anilist, simkl, seerr, mdblist }
+enum CatalogSourceId { trakt, mal, anilist, simkl, seerr, mdblist, plezyfin }
 
 /// Normalized airing/production status across providers (Trakt `status`,
 /// MAL `status`). Null when unknown or uninteresting (released movies).
@@ -26,7 +26,21 @@ class CatalogItemIds {
   final int? tmdb;
   final int? tvdb;
 
-  const CatalogItemIds({this.trakt, this.slug, this.mal, this.anilist, this.simkl, this.imdb, this.tmdb, this.tvdb});
+  /// The library item's id on the PlezyFin server, for its own watchlist (which adds by item id). Not an identity:
+  /// left out of every key, [hasAny] and JSON.
+  final String? serverItemId;
+
+  const CatalogItemIds({
+    this.trakt,
+    this.slug,
+    this.mal,
+    this.anilist,
+    this.simkl,
+    this.imdb,
+    this.tmdb,
+    this.tvdb,
+    this.serverItemId,
+  });
 
   factory CatalogItemIds.fromExternal(ExternalIds ids) =>
       CatalogItemIds(imdb: ids.imdb, tmdb: ids.tmdb, tvdb: ids.tvdb);
@@ -103,6 +117,7 @@ class CatalogItemIds {
     imdb: imdb ?? other.imdb,
     tmdb: tmdb ?? other.tmdb,
     tvdb: tvdb ?? other.tvdb,
+    serverItemId: serverItemId ?? other.serverItemId,
   );
 
   Map<String, Object?> toJson() => {

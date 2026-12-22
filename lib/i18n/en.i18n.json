@@ -1394,7 +1394,8 @@
     "downloads": "Downloads",
     "liveTv": "Live TV",
     "explore": "Explore",
-    "favorites": "Favorites"
+    "favorites": "Favorites",
+    "watchlist": "Watchlist"
   },
   "explore": {
     "title": "Explore",
