@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Jellyfin에서 Quick Connect를 열고 이 코드를 입력하세요.",
     "quickConnectWaiting": "승인 대기 중…",
     "quickConnectCancel": "취소",
-    "quickConnectExpired": "Quick Connect가 만료되었습니다. 다시 시도하세요.",
-    "localDataRecoveryRequired": "Plezy에서 로컬 로그인 정보와 대기 중인 재생 데이터를 안전하게 복구하지 못했습니다. 다시 로그인해 주세요."
+    "quickConnectExpired": "Quick Connect가 만료되었습니다. 다시 시도하세요."
   },
   "common": {
     "cancel": "취소",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "비디오 터널링을 사용합니다. HDR 재생 시 검은 화면이 보이거나 움직임이 끊기면 비활성화하세요.",
     "audioPassthrough": "오디오 패스스루",
     "audioPassthroughDescription": "Dolby/DTS 오디오를 재인코딩 없이 리시버나 TV로 전송하여 서라운드 사운드를 유지합니다. 소리가 나지 않으면 비활성화하세요.",
-    "audioPassthroughDescriptionAppleTv": "Dolby Digital Plus(Atmos 포함)에 Apple의 기본 Dolby 디코더를 사용합니다. DTS와 TrueHD는 계속 멀티채널 PCM으로 재생됩니다. 소리가 나지 않으면 비활성화하세요.",
     "audioPassthroughOverriddenByNormalization": "음량 정규화가 켜져 있는 동안 꺼짐",
     "audioDownmix": "스테레오로 다운믹스",
     "audioDownmixDescription": "서라운드 오디오를 스테레오 스피커나 헤드폰용 2채널로 믹스합니다",
@@ -1848,10 +1846,6 @@
     "hdrToneMappingFailed": "HDR 톤 매핑을 변경할 수 없습니다. 이전 모드가 계속 적용됩니다.",
     "audioOutput": "오디오 출력",
     "performanceOverlay": "성능 오버레이",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "서라운드",
-    "audioOutputSpatial": "공간 음향",
     "audioOutputStereo": "스테레오",
     "audioNormalization": "음량 정규화",
     "audioNormalizationDisablesPassthrough": "오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다",

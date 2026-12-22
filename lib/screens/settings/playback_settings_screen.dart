@@ -48,7 +48,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
         final exoActive = Platform.isAndroid && svc.read(SettingsService.useExoPlayer);
         final downmixOn = svc.read(SettingsService.audioDownmix);
         final showDisplaySwitchDelay =
-            PlatformDetector.isAppleTV() ||
             (Platform.isWindows &&
                 (svc.read(SettingsService.matchRefreshRate) || svc.read(SettingsService.matchDynamicRange))) ||
             (Platform.isAndroid &&
@@ -543,8 +542,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
         title: t.settings.audioPassthrough,
         subtitle: normalizationOn
             ? t.settings.audioPassthroughOverriddenByNormalization
-            : PlatformDetector.isAppleTV()
-            ? t.settings.audioPassthroughDescriptionAppleTv
             : t.settings.audioPassthroughDescription,
         enabled: !normalizationOn,
       );

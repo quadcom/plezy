@@ -67,23 +67,21 @@ AndroidTvFeatureDetection detectAndroidTvFromSystemFeatures(Iterable<String> fea
 /// Android display that offers a floating window over other apps.
 bool pictureInPictureAllowed({
   required bool hostSupportsPictureInPicture,
-  required bool isAppleTv,
   required bool isTv,
   required bool isAutomotive,
   bool isPassengerScreen = false,
-}) => hostSupportsPictureInPicture && !isAppleTv && !isTv && (!isAutomotive || isPassengerScreen);
+}) => hostSupportsPictureInPicture && !isTv && (!isAutomotive || isPassengerScreen);
 
-/// Service for detecting if the app is running on Android TV or Apple TV.
+/// Service for detecting if the app is running on Android TV.
 class TvDetectionService {
   static final AsyncSingleton<TvDetectionService> _singleton = AsyncSingleton();
   @visibleForTesting
   static set debugDetectionGate(Future<void>? value) => _singleton.debugGate = value;
-  static bool? _debugAppleTVOverride;
+  static bool? _debugTvOverride;
   static bool? _debugAutomotiveOverride;
   static bool _passengerScreen = false;
   bool _detected = false;
   bool _forceTv = false;
-  bool _isAppleTV = false;
   bool _isAutomotive = false;
   bool _isNvidiaShield = false;
   bool _initialized = false;
@@ -95,8 +93,6 @@ class TvDetectionService {
   /// Pass [forceTv] to combine a user override with the system-feature check.
   static Future<TvDetectionService> getInstance({bool forceTv = false}) =>
       _singleton.getInstance(TvDetectionService._, (instance) => instance._detect(forceTv));
-
-  static const bool _tvosBuild = bool.fromEnvironment('TVOS_BUILD');
 
   Future<void> _detect(bool forceTv) async {
     if (_initialized) return;
@@ -112,30 +108,10 @@ class TvDetectionService {
       try {
         _isNvidiaShield = (await deviceInfo.androidInfo).model.toUpperCase().contains('SHIELD');
       } catch (_) {}
-    } else if (Platform.isIOS) {
-      if (_tvosBuild) {
-        _isAppleTV = true;
-        _detected = true;
-        _detectionReasons = const ['tvos_build'];
-      } else {
-        final iosInfo = await deviceInfo.iosInfo;
-        final sysName = iosInfo.systemName.toLowerCase();
-        _isAppleTV =
-            sysName == 'tvos' ||
-            sysName.contains('appletv') ||
-            iosInfo.model.toLowerCase().contains('appletv') ||
-            iosInfo.utsname.machine.toLowerCase().contains('appletv');
-        _detected = _isAppleTV;
-        _detectionReasons = _isAppleTV ? const ['apple_tv'] : const [];
-      }
     }
     _forceTv = forceTv;
     _initialized = true;
   }
-
-  /// True when running on Apple TV (tvOS). False for all other platforms
-  /// including force-TV on non-tvOS devices.
-  bool get isAppleTV => _isAppleTV;
 
   bool get isTV => _detected || _forceTv;
 
@@ -189,10 +165,7 @@ class TvDetectionService {
   ///
   /// App code goes through the [PlatformDetector] facade ([PlatformDetector.isTV]
   /// and siblings); these raw accessors exist for the facade and tests.
-  static bool isTVSync() => _debugAppleTVOverride ?? _singleton.instance?.isTV ?? false;
-
-  /// Synchronous Apple TV check (returns false if not initialized or not tvOS).
-  static bool isAppleTVSync() => _debugAppleTVOverride ?? (_tvosBuild || _singleton.instance?._isAppleTV == true);
+  static bool isTVSync() => _debugTvOverride ?? _singleton.instance?.isTV ?? false;
 
   /// Synchronous Android Automotive OS check (false before initialization).
   static bool isAutomotiveSync() => _debugAutomotiveOverride ?? _singleton.instance?._isAutomotive ?? false;
@@ -208,8 +181,8 @@ class TvDetectionService {
   static void setPassengerScreenSync(bool value) => _passengerScreen = value;
 
   @visibleForTesting
-  static void debugSetAppleTVOverride(bool? value) {
-    _debugAppleTVOverride = value;
+  static void debugSetTvOverride(bool? value) {
+    _debugTvOverride = value;
   }
 
   @visibleForTesting
@@ -220,7 +193,7 @@ class TvDetectionService {
   @visibleForTesting
   static void debugReset() {
     _singleton.debugReset();
-    _debugAppleTVOverride = null;
+    _debugTvOverride = null;
     _debugAutomotiveOverride = null;
     _passengerScreen = false;
   }
@@ -234,10 +207,6 @@ class TvDetectionService {
 class PlatformDetector {
   static bool isTV() {
     return TvDetectionService.isTVSync();
-  }
-
-  static bool isAppleTV() {
-    return TvDetectionService.isAppleTVSync();
   }
 
   /// True on Android Automotive OS head units.
@@ -279,7 +248,7 @@ class PlatformDetector {
   }
 
   /// Detects if running on a mobile platform (iOS or Android).
-  /// Excludes TV platforms (Android TV / Apple TV) even though the underlying
+  /// Excludes TV platforms (Android TV) even though the underlying
   /// OS is iOS or Android.
   /// Uses Theme for consistent platform detection across the app.
   static bool isMobile(BuildContext context) {
@@ -288,7 +257,7 @@ class PlatformDetector {
     return platform == TargetPlatform.iOS || platform == TargetPlatform.android;
   }
 
-  /// True for iPhone/iPad-style iOS navigation. Excludes tvOS and forced-TV
+  /// True for iPhone/iPad-style iOS navigation. Excludes forced-TV
   /// modes, where route back gestures conflict with D-pad navigation.
   static bool isHandheldIOS(BuildContext context) {
     return !isTV() && Theme.of(context).platform == TargetPlatform.iOS;
@@ -308,8 +277,8 @@ class PlatformDetector {
 
   static bool? _debugIsDesktopOSOverride;
 
-  /// Test-only: override [isDesktopOS] so device simulations (Android TV /
-  /// Apple TV) don't inherit the test host's real platform.
+  /// Test-only: override [isDesktopOS] so device simulations (Android TV)
+  /// don't inherit the test host's real platform.
   @visibleForTesting
   static void debugSetIsDesktopOSOverride(bool? value) {
     _debugIsDesktopOSOverride = value;
@@ -339,26 +308,21 @@ class PlatformDetector {
   }
 
   static bool supportsExternalPlayers() {
-    if (isAppleTV()) return false;
     return Platform.isAndroid || Platform.isIOS || Platform.isMacOS || Platform.isLinux || Platform.isWindows;
   }
 
   static bool supportsAudioPassthrough() {
-    // Apple TV hands AC3/EAC3 access units to the native sample-buffer audio
-    // renderer; unsupported streams and renderer failures fall back to PCM.
-    //
     // macOS is deliberately excluded: its only audio output is CoreAudio
     // (macos/Runner/MpvPlayer/MpvPlayerCore.swift), where forcing audio-spdif
     // redirects to coreaudio_exclusive. That needs a device advertising IEC61937
     // bitstream substreams — which Mac setups essentially never have — and with a
     // restricted ao list mpv has no PCM fallback, so a failed AO init stalls
     // playback with no audio at all (#1964).
-    return isAppleTV() || Platform.isWindows || Platform.isLinux || (Platform.isAndroid && isTV());
+    return Platform.isWindows || Platform.isLinux || (Platform.isAndroid && isTV());
   }
 
   static bool supportsPictureInPicture() => pictureInPictureAllowed(
     hostSupportsPictureInPicture: Platform.isAndroid || Platform.isIOS || Platform.isMacOS,
-    isAppleTv: isAppleTV(),
     isTv: isTV(),
     isAutomotive: isAutomotive(),
     isPassengerScreen: isPassengerScreen(),

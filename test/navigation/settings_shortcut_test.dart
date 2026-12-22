@@ -72,12 +72,12 @@ void main() {
     // Pin the form-factor gates the chord reads rather than inheriting the
     // test host; the target platform comes from each test's variant.
     PlatformDetector.debugSetIsDesktopOSOverride(true);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
   });
 
   tearDown(() {
     PlatformDetector.debugSetIsDesktopOSOverride(null);
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   testWidgets('the platform chord opens settings from a content route', (tester) async {
@@ -168,7 +168,7 @@ void main() {
   }, variant: macOSOnly);
 
   testWidgets('a TV host ignores the chord', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     final harness = await _pumpShortcut(tester);
 
     await _sendChord(tester, LogicalKeyboardKey.metaLeft);

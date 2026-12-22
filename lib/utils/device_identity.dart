@@ -62,9 +62,6 @@ class DeviceIdentityService {
       }
       if (Platform.isIOS) {
         final iosInfo = await deviceInfo.iosInfo;
-        if (PlatformDetector.isAppleTV()) {
-          return DeviceIdentity(platform: 'tvOS', deviceModel: 'Apple TV', deviceName: iosInfo.name, isTv: true);
-        }
         return DeviceIdentity(platform: 'iOS', deviceModel: iosInfo.model, deviceName: iosInfo.name, isTv: isTv);
       }
       if (Platform.isMacOS) {

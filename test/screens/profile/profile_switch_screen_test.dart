@@ -152,10 +152,10 @@ void main() {
   });
 
   testWidgets('keeps the focused tile highlighted when the list re-sorts after first paint', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
     addTearDown(() {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
     });
 

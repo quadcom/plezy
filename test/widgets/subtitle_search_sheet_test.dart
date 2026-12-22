@@ -42,12 +42,12 @@ void main() {
       // The 720 assertion below is the desktop-window ceiling, so pin both
       // gates it reads rather than inheriting the host OS.
       PlatformDetector.debugSetIsDesktopOSOverride(true);
-      TvDetectionService.debugSetAppleTVOverride(false);
+      TvDetectionService.debugSetTvOverride(false);
     });
 
     tearDown(() {
       PlatformDetector.debugSetIsDesktopOSOverride(null);
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
     });
 
     testWidgets('search body keeps a stable height so the focused field cannot slide', (tester) async {

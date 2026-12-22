@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../database/app_database.dart';
 import '../i18n/strings.g.dart';
 import '../focus/focusable_button.dart';
 import '../focus/key_event_utils.dart';
@@ -13,24 +11,16 @@ import '../widgets/backend_badge.dart';
 import 'settings/add_jellyfin_screen.dart';
 
 class AuthScreen extends StatefulWidget {
-  const AuthScreen({
-    super.key,
-    this.initialErrorMessage,
-    this.initializeServices = true,
-    this.databaseRecoveryRequired = false,
-  });
+  const AuthScreen({super.key, this.initialErrorMessage, this.initializeServices = true});
 
   final String? initialErrorMessage;
   final bool initializeServices;
-  final bool databaseRecoveryRequired;
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
 
 class _AuthScreenState extends State<AuthScreen> {
   String? _errorMessage;
-  Future<void>? _recoveryAcknowledgement;
-  bool _recoveryAcknowledged = false;
 
   @override
   void initState() {
@@ -44,27 +34,9 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
-  Future<bool> _prepareDatabaseRecoveryForSignIn() async {
-    if (!widget.databaseRecoveryRequired || _recoveryAcknowledged) return true;
-    final acknowledgement = _recoveryAcknowledgement ??= context
-        .read<AppDatabase>()
-        .acknowledgeTvosDatabaseRecoveryRequired();
-    try {
-      await acknowledgement;
-      _recoveryAcknowledged = true;
-      if (mounted) setState(() => _errorMessage = null);
-      return mounted;
-    } catch (_) {
-      _recoveryAcknowledgement = null;
-      if (mounted) setState(() => _errorMessage = t.auth.localDataRecoveryRequired);
-      return false;
-    }
-  }
-
   /// PlezyFin is the only server Plezy signs in to (Adrian, 2026-10-31: "No
   /// plex, no Emby"). Plex and Emby sign-in live on the `plex-legacy` branch.
   Future<void> _connectToPlezyFin({bool devLogin = false}) async {
-    if (!await _prepareDatabaseRecoveryForSignIn()) return;
     if (!mounted) return;
     final added = await Navigator.push<bool>(
       context,

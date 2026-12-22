@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Otwórz Quick Connect w Jellyfin i wpisz ten kod.",
     "quickConnectWaiting": "Oczekiwanie na zatwierdzenie…",
     "quickConnectCancel": "Anuluj",
-    "quickConnectExpired": "Quick Connect wygasł. Spróbuj ponownie.",
-    "localDataRecoveryRequired": "Plezy nie mogło bezpiecznie odzyskać lokalnych danych logowania ani oczekujących danych odtwarzania. Zaloguj się ponownie."
+    "quickConnectExpired": "Quick Connect wygasł. Spróbuj ponownie."
   },
   "common": {
     "cancel": "Anuluj",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Użyj tunelowania wideo. Wyłącz, jeśli HDR pokazuje czarny obraz lub ruch się zacina.",
     "audioPassthrough": "Przekazywanie dźwięku",
     "audioPassthroughDescription": "Przesyłaj dźwięk Dolby/DTS do amplitunera lub telewizora bez ponownego kodowania, zachowując dźwięk przestrzenny. Wyłącz tę opcję, jeśli nie słychać dźwięku.",
-    "audioPassthroughDescriptionAppleTv": "Używaj natywnego dekodera Dolby firmy Apple dla Dolby Digital Plus, w tym Atmos. DTS i TrueHD nadal będą odtwarzane jako wielokanałowy dźwięk PCM. Wyłącz tę opcję, jeśli nie słychać dźwięku.",
     "audioPassthroughOverriddenByNormalization": "Wyłączone, gdy włączona jest normalizacja głośności",
     "audioDownmix": "Miksowanie do stereo",
     "audioDownmixDescription": "Miksuje dźwięk przestrzenny do dwóch kanałów dla głośników stereo lub słuchawek",
@@ -1881,10 +1879,6 @@
     "hdrToneMappingFailed": "Nie udało się zmienić mapowania tonów HDR — poprzedni tryb nadal jest aktywny.",
     "audioOutput": "Wyjście audio",
     "performanceOverlay": "Nakładka wydajności",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Przestrzenny",
-    "audioOutputSpatial": "Dźwięk przestrzenny",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalizacja głośności",
     "audioNormalizationDisablesPassthrough": "Dekoduje dźwięk do PCM; przekazywanie jest wyłączone, gdy ta opcja jest włączona",

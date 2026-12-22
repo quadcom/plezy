@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Abra o Quick Connect no Jellyfin e insira este código.",
     "quickConnectWaiting": "Aguardando aprovação…",
     "quickConnectCancel": "Cancelar",
-    "quickConnectExpired": "Quick Connect expirou. Tente novamente.",
-    "localDataRecoveryRequired": "O Plezy não conseguiu recuperar com segurança os dados locais de acesso e de reproduções pendentes. Entre novamente."
+    "quickConnectExpired": "Quick Connect expirou. Tente novamente."
   },
   "common": {
     "cancel": "Cancelar",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Usar o tunelamento de vídeo. Desative se o vídeo ficar preto ao reproduzir em HDR ou o movimento travar.",
     "audioPassthrough": "Passagem direta de áudio",
     "audioPassthroughDescription": "Enviar o áudio Dolby/DTS ao receptor ou à TV sem recodificação, preservando o som surround. Desative se não houver som.",
-    "audioPassthroughDescriptionAppleTv": "Usar o decodificador Dolby nativo da Apple para Dolby Digital Plus, incluindo Atmos. DTS e TrueHD continuam sendo reproduzidos como PCM multicanal. Desative se não houver som.",
     "audioPassthroughOverriddenByNormalization": "Desativada enquanto a normalização de intensidade sonora estiver ativa",
     "audioDownmix": "Conversão para estéreo",
     "audioDownmixDescription": "Converter o áudio surround em dois canais para alto-falantes estéreo ou fones de ouvido",
@@ -1859,10 +1857,6 @@
     "hdrToneMappingFailed": "Não foi possível alterar o mapeamento de tons HDR — o modo anterior continua ativo.",
     "audioOutput": "Saída de áudio",
     "performanceOverlay": "Painel de desempenho",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Surround",
-    "audioOutputSpatial": "Áudio espacial",
     "audioOutputStereo": "Estéreo",
     "audioNormalization": "Normalizar intensidade sonora",
     "audioNormalizationDisablesPassthrough": "Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa",

@@ -108,8 +108,8 @@ void main() {
   });
 
   testWidgets('retry accepts an empty current page and returns keyboard focus to library chrome', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    TvDetectionService.debugSetTvOverride(true);
+    addTearDown(() => TvDetectionService.debugSetTvOverride(null));
     final emptyPage = Completer<LibraryPage<MediaItem>>();
     final clientA = _BrowseClient('server-a', 'Library A')
       ..pageResponses.add(() => Future<LibraryPage<MediaItem>>.error(StateError('temporary browse failure')))

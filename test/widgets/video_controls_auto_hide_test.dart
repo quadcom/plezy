@@ -53,7 +53,7 @@ void main() {
 
       // A non-Apple TV: the forced-TV override is the only way to get one,
       // since the Apple override sets both isTV and isAppleTV.
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       await TvDetectionService.getInstance(forceTv: true);
       TvDetectionService.setForceTVSync(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);

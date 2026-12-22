@@ -23,7 +23,6 @@ import 'package:provider/provider.dart';
 import 'package:window_manager/window_manager.dart';
 import '../i18n/strings.g.dart';
 import '../services/app_exit_service.dart';
-import '../services/tvos_system_navigation_service.dart';
 import '../services/update_service.dart';
 import '../utils/app_logger.dart';
 import '../widgets/auth_error_banner.dart';
@@ -262,25 +261,6 @@ List<NavigationTab> mainScreenBottomNavigationTabs({
     if (tab.id != NavigationTabId.settings) return true;
     return isOffline || currentTab == NavigationTabId.settings;
   }).toList();
-}
-
-@visibleForTesting
-bool shouldPassTvosMenuToSystem({
-  required bool isAppleTV,
-  required bool isShowingProfileSelection,
-  required bool isOverlaySheetOpen,
-  required bool isRouteCurrent,
-  required bool isSidebarFocused,
-  required bool hasVisibleTabs,
-  required bool isCurrentTabRoot,
-}) {
-  return isAppleTV &&
-      isSidebarFocused &&
-      !isShowingProfileSelection &&
-      !isOverlaySheetOpen &&
-      isRouteCurrent &&
-      hasVisibleTabs &&
-      isCurrentTabRoot;
 }
 
 @visibleForTesting
@@ -633,8 +613,6 @@ class _MainScreenState extends State<MainScreen>
         _contentFocusScope.requestFocus();
       }
 
-      _updateTvosMenuPassthrough();
-
       // Check for updates on startup
       unawaited(_checkForUpdatesOnStartup());
     });
@@ -829,14 +807,12 @@ class _MainScreenState extends State<MainScreen>
   /// passthrough for as long as it is up.
   Future<void> _pushProfileSelection() async {
     _isShowingProfileSelection = true;
-    _setTvosMenuPassthrough(false);
     await Navigator.of(
       context,
       rootNavigator: true,
     ).push(MaterialPageRoute(builder: (context) => const ProfileSwitchScreen(requireSelection: true)));
     if (!mounted) return;
     _isShowingProfileSelection = false;
-    _updateTvosMenuPassthrough();
   }
 
   Future<void> _checkForUpdatesOnStartup() async {
@@ -900,9 +876,9 @@ class _MainScreenState extends State<MainScreen>
     }
   }
 
-  /// Set up launcher shelf deep link handling for Android TV and tvOS taps.
+  /// Set up launcher shelf deep link handling for Android TV taps.
   void _setupSystemShelfDeepLink() {
-    if (!Platform.isAndroid && !PlatformDetector.isAppleTV()) return;
+    if (!Platform.isAndroid) return;
 
     final systemShelf = SystemShelfService();
 
@@ -1319,7 +1295,6 @@ class _MainScreenState extends State<MainScreen>
     _sidebarFocusScope.dispose();
     _contentFocusScope.removeListener(_syncSidebarFocusWithContent);
     _contentFocusScope.dispose();
-    _setTvosMenuPassthrough(false);
 
     // Clean up only callbacks still owned by this screen. A replacement
     // MainScreen may already have installed its callbacks this frame.
@@ -1537,7 +1512,6 @@ class _MainScreenState extends State<MainScreen>
       _mountedTabs.add(nextTab);
       _screens = _buildScreens(_isOffline);
     });
-    _updateTvosMenuPassthrough();
 
     if (restoreContentFocus) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1633,7 +1607,6 @@ class _MainScreenState extends State<MainScreen>
         _onScreen<FocusableTab>(currentTab, (screen) => screen.focusActiveTabIfReady());
       });
     }
-    _updateTvosMenuPassthrough();
 
     // Refresh sidebar focus after rebuilding navigation
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1662,7 +1635,6 @@ class _MainScreenState extends State<MainScreen>
     // and overwrites lastFocusedKey (e.g. to the Libraries toggle button).
     final targetKey = _sideNavKey.currentState?.lastFocusedKey;
     setState(() => _isSidebarFocused = true);
-    _updateTvosMenuPassthrough();
     _sidebarFocusScope.requestFocus();
     // Focus the active item after the focus scope has focus
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1672,7 +1644,6 @@ class _MainScreenState extends State<MainScreen>
 
   void _focusContent({bool restorePreviousFocus = true}) {
     setState(() => _isSidebarFocused = false);
-    _updateTvosMenuPassthrough();
     if (restorePreviousFocus) {
       _contentFocusScope.requestFocus();
     }
@@ -1691,13 +1662,11 @@ class _MainScreenState extends State<MainScreen>
   void _syncSidebarFocusWithContent() {
     if (!mounted || !_isSidebarFocused || !_contentFocusScope.hasFocus) return;
     setState(() => _isSidebarFocused = false);
-    _updateTvosMenuPassthrough();
   }
 
   void _handleOverlaySheetOpenChanged(bool open) {
     if (_isOverlaySheetOpen == open) return;
     _isOverlaySheetOpen = open;
-    _updateTvosMenuPassthrough();
   }
 
   double _sideNavigationWidth(BuildContext context, {required bool alwaysExpanded}) {
@@ -1705,29 +1674,6 @@ class _MainScreenState extends State<MainScreen>
     return isExpanded
         ? SideNavigationRailState.expandedWidth
         : SideNavigationRailState.collapsedWidthForContext(context);
-  }
-
-  bool get _shouldPassTvosMenuToSystem {
-    final tabs = _getVisibleTabs(_isOffline);
-    return shouldPassTvosMenuToSystem(
-      isAppleTV: PlatformDetector.isAppleTV(),
-      isShowingProfileSelection: _isShowingProfileSelection,
-      isOverlaySheetOpen: _isOverlaySheetOpen,
-      isRouteCurrent: ModalRoute.of(context)?.isCurrent == true,
-      isSidebarFocused: _isSidebarFocused,
-      hasVisibleTabs: tabs.isNotEmpty,
-      isCurrentTabRoot: tabs.isNotEmpty && _currentTab == tabs.first.id,
-    );
-  }
-
-  void _setTvosMenuPassthrough(bool enabled) {
-    if (!PlatformDetector.isAppleTV()) return;
-    unawaited(TvosSystemNavigationService.setMenuPassthroughEnabled(enabled));
-  }
-
-  void _updateTvosMenuPassthrough() {
-    if (!mounted) return;
-    _setTvosMenuPassthrough(_shouldPassTvosMenuToSystem);
   }
 
   /// Suppress stray back events after a child route pops.
@@ -1746,20 +1692,6 @@ class _MainScreenState extends State<MainScreen>
       // already has focus, so no post-frame deferral is needed.
       _sideNavKey.currentState?.focusHomeItem();
       _lastBackPressAt = null;
-      return KeyEventResult.handled;
-    }
-
-    // The tvOS engine normally passes root Menu presses through to UIKit. If a
-    // stale event still reaches Flutter, avoid showing an exit prompt that
-    // cannot be honored app-side. Log it: a Menu swallowed here with the
-    // picker up or focus off this route is how #2239 read as a dead remote.
-    if (PlatformDetector.isAppleTV()) {
-      _lastBackPressAt = null;
-      appLogger.d(
-        'tvOS Menu reached MainScreen at the home root: '
-        'passthrough=$_shouldPassTvosMenuToSystem picker=$_isShowingProfileSelection '
-        'focus=${FocusManager.instance.primaryFocus?.debugLabel}',
-      );
       return KeyEventResult.handled;
     }
 
@@ -1789,20 +1721,6 @@ class _MainScreenState extends State<MainScreen>
     if (!event.logicalKey.isBackKey) return KeyEventResult.ignored;
 
     if (BackKeyUpSuppressor.consumeIfSuppressed(event)) {
-      return KeyEventResult.handled;
-    }
-
-    // AppleTV: KeyDown does the work, KeyUp is consumed silently. See the
-    // matching comment in handleBackKeyAction for why the suppressor pattern
-    // doesn't fit here.
-    if (PlatformDetector.isAppleTV() && event is KeyDownEvent) {
-      final result = _handleMainBack();
-      if (result == KeyEventResult.handled) {
-        BackKeyCoordinator.markHandled();
-      }
-      return result;
-    }
-    if (PlatformDetector.isAppleTV() && event is KeyUpEvent) {
       return KeyEventResult.handled;
     }
 
@@ -1921,7 +1839,6 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void didPushNext() {
-    _setTvosMenuPassthrough(false);
     // A pushed detail route covers the bottom bar — drop the mini-player to
     // the true (safe-area) bottom while it's hidden.
     _miniPlayerInsets?.setNavBarSuspended(true);
@@ -1943,7 +1860,6 @@ class _MainScreenState extends State<MainScreen>
     });
 
     // Called when returning to this route from a child route (e.g., from video player)
-    _updateTvosMenuPassthrough();
     _miniPlayerInsets?.setNavBarSuspended(false);
     if (_currentTab == NavigationTabId.discover) {
       _onScreen<TabVisibilityAware>(NavigationTabId.discover, (screen) => screen.onTabShown());
@@ -2023,7 +1939,6 @@ class _MainScreenState extends State<MainScreen>
         _autoSwitchedToDownloads = false;
       }
     });
-    _updateTvosMenuPassthrough();
 
     if (previousTab != tab) {
       // The previous tab is necessarily mounted because it was current.

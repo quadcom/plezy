@@ -52,11 +52,11 @@ void main() {
   setUpAll(() => initializeDateFormatting('en'));
   setUp(() {
     LocaleSettings.setLocaleSync(AppLocale.en);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
   });
   tearDown(() {
     SelectKeyUpSuppressor.clearSuppression();
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   test('SELECT hold survives equivalent fresh guide objects and opens details once', () {

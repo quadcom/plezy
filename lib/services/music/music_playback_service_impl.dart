@@ -97,15 +97,14 @@ class MusicPlaybackServiceImpl extends MusicPlaybackService with WidgetsBindingO
        _queue = MusicQueueController(random: queueRandom),
        _volumePersistenceWriter = volumePersistenceWriter ?? _writePersistedVolume {
     _coordinator.registerMusicSession(stopAndDispose: _stopForVideoClaim);
-    // tvOS has no background-audio session in v1, so it pauses on
-    // backgrounding. A car keeps observing the lifecycle only as the fallback
+    // A car keeps observing the lifecycle only as the fallback
     // authority for vehicles that cannot report UX restrictions; where the
     // vehicle does report them, [_onCarRestrictionsChanged] is what starts and
     // stops audio, so a parked driver can leave the app and keep listening.
     // A session store additionally needs the lifecycle everywhere: the
     // backgrounding states are the position-flush accelerator, since mobile
     // offers no termination hook (#2148).
-    if (PlatformDetector.isAppleTV() || PlatformDetector.isAutomotive() || _sessionStore != null) {
+    if (PlatformDetector.isAutomotive() || _sessionStore != null) {
       _observesLifecycle = true;
       WidgetsBinding.instance.addObserver(this);
     }
@@ -1279,12 +1278,6 @@ class MusicPlaybackServiceImpl extends MusicPlaybackService with WidgetsBindingO
     if (PlatformDetector.isAutomotive()) {
       _applyCarPlaybackRestrictions();
       return;
-    }
-    if (PlatformDetector.isAppleTV() &&
-        (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) &&
-        isPlaying) {
-      appLogger.d('App backgrounded on Apple TV — pausing music playback');
-      unawaited(pause());
     }
   }
 

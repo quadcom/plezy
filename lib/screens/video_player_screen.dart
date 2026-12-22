@@ -52,7 +52,6 @@ import '../services/car_ux_restrictions_service.dart';
 import '../services/driver_distraction.dart';
 import '../services/discord_rpc_service.dart';
 import '../services/episode_navigation_service.dart';
-import '../services/apple_tv_remote_touch_service.dart';
 import '../services/media_controls_manager.dart';
 import '../services/playback_coordinator.dart';
 import '../services/music/music_playback_service.dart';
@@ -849,7 +848,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   /// Media-controls listeners created once per attempt by [_initializeServices].
   final List<StreamSubscription<dynamic>> _mediaControlSubscriptions = [];
-  StreamSubscription<AppleTvRemotePlayPauseAction>? _appleTvPlayPauseSubscription;
   TrackManager? _trackManager;
 
   /// Seconds-bounded read-ahead for network direct play (see [ReadAheadRamp]).
@@ -862,9 +860,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// [_playerStreamSubscriptions]), [_tearDownFailedPlayerAttempt] (rollback:
   /// player streams plus the [_mediaControlSubscriptions] created in
   /// [_initializeServices]), and the screen's `dispose`. The initState-owned
-  /// `_sleepTimerSubscription` and `_appleTvPlayPauseSubscription` are
-  /// deliberately excluded: cancelling them on a re-wire or rollback would
-  /// kill the sleep-timer prompt and the Apple TV remote for the rest of the
+  /// `_sleepTimerSubscription` is deliberately excluded: cancelling it on a
+  /// re-wire or rollback would kill the sleep-timer prompt for the rest of the
   /// screen's life.
   List<Future<void>> _cancelPlayerStreamSubscriptions({required bool includeMediaControls}) {
     final subscriptions = List<StreamSubscription<dynamic>>.of(_playerStreamSubscriptions);
@@ -1519,7 +1516,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     }
 
     _companionRemote.bind();
-    _setupAppleTvRemotePlaybackActions();
 
     _sleepTimerSubscription = SleepTimerService().onPrompt.listen((_) {
       if (mounted) _showStillWatchingDialog();
@@ -2539,11 +2535,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     SleepTimerService().unbindPlayback(this);
 
     // Teardown scope: every subscription the screen ever owns, including the
-    // initState-owned sleep-timer and Apple TV ones that the rollback path
+    // initState-owned sleep-timer one that the rollback path
     // must leave alive. The open is aborted here, before the player below
     // closes its streams, so no startup waiter outlives it.
     _cancelPlayerStreamSubscriptions(includeMediaControls: true);
-    _appleTvPlayPauseSubscription?.cancel();
     _sleepTimerSubscription?.cancel();
     // Before the track manager is disposed, not after: its own dispose
     // invalidates the pending selection too, and running the abort second
@@ -2695,25 +2690,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       focusNode: _screenFocusNode,
       playerReady: _isPlayerInitialized && player != null && _firstFrame.uiReady.value,
       isCurrentRoute: ModalRoute.of(context)?.isCurrent ?? true,
-      isAppleTV: PlatformDetector.isAppleTV(),
     );
     return false;
-  }
-
-  void _setupAppleTvRemotePlaybackActions() {
-    if (!PlatformDetector.isAppleTV()) return;
-
-    _appleTvPlayPauseSubscription = AppleTvRemoteTouchService.instance.playPauseActions.listen((action) {
-      unawaited(_handleAppleTvRemotePlayPause(action));
-    });
-  }
-
-  Future<void> _handleAppleTvRemotePlayPause(AppleTvRemotePlayPauseAction action) async {
-    appLogger.d(
-      'Apple TV remote play/pause received source=${action.source}'
-      '${action.detail == null ? '' : ' detail=${action.detail}'}',
-    );
-    await _remoteTransport(TransportCommand.toggle, source: 'Apple TV remote');
   }
 
   /// Announce an *accepted user transport command* with a centred transient disc.
@@ -3033,8 +3011,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _detachPipStateListener();
     _clearAutoPipEnteringCallback();
     final cancellations = _cancelPlayerStreamSubscriptions(includeMediaControls: true);
-    final remoteCancellation = _appleTvPlayPauseSubscription?.cancel();
-    if (remoteCancellation != null) cancellations.add(remoteCancellation);
     final sleepCancellation = _sleepTimerSubscription?.cancel();
     if (sleepCancellation != null) cancellations.add(sleepCancellation);
 
@@ -3087,7 +3063,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       canRequestFocus: isCurrentRoute,
       onKeyEvent: (node, event) {
         if (!isCurrentRoute) return KeyEventResult.ignored;
-        final navigationKey = classifyPlayerNavigationKey(event, isAppleTV: PlatformDetector.isAppleTV());
+        final navigationKey = classifyPlayerNavigationKey(event);
         if (navigationKey != PlayerNavigationKey.none) {
           if (navigationKey != PlayerNavigationKey.home && PlatformDetector.isTV() && event is KeyDownEvent) {
             BackKeyCoordinator.markHandled();
@@ -3122,11 +3098,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         // chrome and leaks to the (possibly stale/suspended) Android
         // MediaSession (#1375). Gated to TV-style nav: on desktop the global
         // HardwareKeyboard handler already acts (handlers don't stop focus
-        // dispatch), and Apple TV delivers play/pause via its native bridge.
+        // dispatch).
         // The chrome deliberately stays down; _remoteTransport announces the
         // accepted command with a centred transient disc instead (#1676).
         final transportCommand = classifyTransportKey(event.logicalKey);
-        if (videoPlayerNavigationPreference() && !PlatformDetector.isAppleTV() && transportCommand != null) {
+        if (videoPlayerNavigationPreference() && transportCommand != null) {
           if (event is KeyDownEvent) {
             unawaited(_remoteTransport(transportCommand, source: 'Hardware media key'));
           }

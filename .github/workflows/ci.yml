@@ -343,12 +343,6 @@ jobs:
             simulator_runtime: ""
             simulator_platform: ""
             static_destination: platform=macOS
-          - platform: tvOS
-            project_directory: tvos
-            workspace: tvos/Runner.xcworkspace
-            simulator_runtime: tvOS
-            simulator_platform: tvOS
-            static_destination: ""
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -367,7 +361,6 @@ jobs:
         run: flutter pub get --enforce-lockfile --no-example
 
       - name: Record committed CocoaPods lockfile
-        if: matrix.platform != 'tvOS'
         env:
           PODFILE_LOCK: ${{ matrix.project_directory }}/Podfile.lock
         run: |
@@ -382,28 +375,12 @@ jobs:
         if: matrix.platform == 'macOS'
         run: flutter build macos --config-only --debug --no-pub
 
-      - name: Prepare tvOS Flutter engine
-        if: matrix.platform == 'tvOS'
-        run: tvos/scripts/fetch_engine.sh
-
       - name: Verify Flutter configuration preserved CocoaPods lockfile
-        if: matrix.platform != 'tvOS'
         run: shasum -a 256 --check "$RUNNER_TEMP/plezy-podfile-lock.sha256"
 
       - name: Install locked CocoaPods dependencies
-        if: matrix.platform != 'tvOS'
         working-directory: ${{ matrix.project_directory }}
         run: pod install --deployment
-
-      - name: Install tvOS CocoaPods dependencies
-        if: matrix.platform == 'tvOS'
-        run: tvos/scripts/pod_install.sh
-
-      - name: Verify tvOS project wiring
-        if: matrix.platform == 'tvOS'
-        run: |
-          ruby tvos/scripts/test_wire_mpv.rb
-          ruby tvos/scripts/test_wire_top_shelf.rb
 
       - name: Select Apple test destination
         env:

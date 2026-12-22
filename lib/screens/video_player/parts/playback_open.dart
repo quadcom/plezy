@@ -244,12 +244,10 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // needsDecoderRefreshAfterDisplaySwitch is how this file distinguishes
     // the two Android backends (true = the mpv core).
     final isAndroidMpv = currentPlayer.needsDecoderRefreshAfterDisplaySwitch;
-    if (isAndroidMpv || PlatformDetector.isAppleTV()) {
+    if (isAndroidMpv) {
       final plan = _FrameRateStartupPlan(fps: null);
       final matchingEnabled = _matchesFrameRate(settingsService) || _matchesResolution(settingsService);
-      // Apple TV matching is a system setting (AVDisplayManager); the gate
-      // only exists to keep playback from running through the HDMI blank.
-      plan.needsFirstFrameSwitch = hasVideoUrl && (!isAndroidMpv || matchingEnabled);
+      plan.needsFirstFrameSwitch = hasVideoUrl && matchingEnabled;
       return plan;
     }
 
@@ -412,35 +410,27 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // requests against the player mid-measurement.
     await _withWatchTogetherDetached(startupHold: watchTogetherStartupHold, () async {
       try {
-        if (PlatformDetector.isAppleTV()) {
-          // The decoded stream's criteria already went to AVDisplayManager
-          // natively; only the mode switch it may have started is waited out.
-          await currentPlayer.awaitDisplayModeSwitch(
-            extraDelayMs: settingsService.read(SettingsService.displaySwitchDelay) * 1000,
+        await holdResumedClock();
+        final measurement = await _measurePresentedFormat(currentPlayer);
+        if (!isCurrent()) return;
+        final target = _displayTargetFor(settingsService, measurement.output);
+        var switched = false;
+        if (target != null) {
+          switched = await _switchDisplayToTarget(
+            currentPlayer: currentPlayer,
+            settingsService: settingsService,
+            target: target,
+            reason: 'first-frame display switch',
+            refreshPosition: measurement.windowStart,
           );
-        } else {
-          await holdResumedClock();
-          final measurement = await _measurePresentedFormat(currentPlayer);
-          if (!isCurrent()) return;
-          final target = _displayTargetFor(settingsService, measurement.output);
-          var switched = false;
-          if (target != null) {
-            switched = await _switchDisplayToTarget(
-              currentPlayer: currentPlayer,
-              settingsService: settingsService,
-              target: target,
-              reason: 'first-frame display switch',
-              refreshPosition: measurement.windowStart,
-            );
-          }
-          // The switch's decoder refresh seeks back to the window start; with
-          // no switch, playback would otherwise begin the stepped frames in.
-          if (!switched && measurement.windowStart != null && !widget.isLive && isCurrent()) {
-            await _refreshAndroidMpvDecoderAfterFrameRateSwitch(
-              reason: 'measurement window rewind',
-              targetPosition: measurement.windowStart,
-            );
-          }
+        }
+        // The switch's decoder refresh seeks back to the window start; with
+        // no switch, playback would otherwise begin the stepped frames in.
+        if (!switched && measurement.windowStart != null && !widget.isLive && isCurrent()) {
+          await _refreshAndroidMpvDecoderAfterFrameRateSwitch(
+            reason: 'measurement window rewind',
+            targetPosition: measurement.windowStart,
+          );
         }
       } catch (e) {
         appLogger.w('Failed to negotiate the display at the first frame', error: e);

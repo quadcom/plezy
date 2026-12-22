@@ -71,7 +71,7 @@ void main() {
     settings = await SettingsService.getInstance();
 
     // Desktop with a pointer: the configuration the report came from.
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(true);
 
     database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -89,7 +89,7 @@ void main() {
   });
 
   tearDown(() async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     TvDetectionService.setForceTVSync(false);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     hasFirstFrame.dispose();
@@ -129,7 +129,7 @@ void main() {
                 if (event is KeyUpEvent && event.logicalKey.isBackKey) {
                   screenBackDispositions.add(
                     resolvePlayerBackDisposition(
-                      navigationKey: classifyPlayerNavigationKey(event, isAppleTV: PlatformDetector.isAppleTV()),
+                      navigationKey: classifyPlayerNavigationKey(event),
                       contentStripVisible: chrome.contentStripVisible,
                       controlsVisible: chrome.controlsVisible,
                       physicalEscapeExitsFullscreen: false,
@@ -377,7 +377,7 @@ void main() {
 
   group('startup on a television', () {
     setUp(() async {
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
       await setNavigationEnabled(true);
     });
@@ -570,12 +570,10 @@ void main() {
 
   // Android TV is the platform the report came from, and it is materially
   // different: the marker autofocuses the button, so the key is dispatched
-  // from the button's node upward rather than from the surface. The forced-TV
-  // override is the only way to get a non-Apple TV, since the Apple override
-  // sets both isTV and isAppleTV.
+  // from the button's node upward rather than from the surface.
   group('declining a skip prompt on Android TV', () {
     setUp(() async {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       await TvDetectionService.getInstance(forceTv: true);
       TvDetectionService.setForceTVSync(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
@@ -604,7 +602,7 @@ void main() {
 
   group('skip intro on a television', () {
     setUp(() async {
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
       await setNavigationEnabled(true);
     });

@@ -561,11 +561,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           return;
         }
 
-        if (PlatformDetector.isAppleTV() && _isPlaybackMediaControlEvent(event)) {
-          appLogger.d('Media control: ${event.runtimeType} ignored on Apple TV; using native remote bridge');
-          return;
-        }
-
         mediaControlRouter.route(event);
       }),
     );
@@ -773,9 +768,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
       event is AudioInterruptionEndedEvent ||
       event is AudioRouteOldDeviceUnavailableEvent ||
       event is AudioRouteNewDeviceAvailableEvent;
-
-  bool _isPlaybackMediaControlEvent(Object event) =>
-      event is PlayEvent || event is PauseEvent || event is TogglePlayPauseEvent;
 
   Future<void> _handleAppleAudioSessionEvent(Object event) async {
     if (!Platform.isIOS || PlatformDetector.isTV()) return;

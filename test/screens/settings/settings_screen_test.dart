@@ -62,7 +62,7 @@ void main() {
     DownloadStorageService.resetForTesting();
     temporaryDirectory = await Directory.systemTemp.createTemp('plezy_settings_screen_test_');
     PathProviderPlatform.instance = FakePathProvider(temporaryDirectory);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
     directoryPicker = _FakeDirectoryPicker();
     FilePickerService.setDelegateForTesting(directoryPicker);
@@ -70,7 +70,7 @@ void main() {
   });
 
   tearDown(() async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     DownloadStorageService.resetForTesting();
     FilePickerService.setDelegateForTesting(null);

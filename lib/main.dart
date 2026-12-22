@@ -3,7 +3,6 @@ import 'dart:io' show Directory, Platform, ProcessInfo;
 import 'dart:ui' show AppExitResponse;
 import 'package:flutter/foundation.dart';
 // ignore: depend_on_referenced_packages
-import 'package:shared_preferences_foundation/shared_preferences_foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as material show ThemeMode;
 import 'package:material_symbols_icons/symbols.dart';
@@ -44,7 +43,6 @@ import 'widgets/settings_builder.dart';
 import 'utils/dev_login.dart';
 import 'utils/platform_detector.dart';
 import 'utils/pointer_scroll_axis.dart';
-import 'services/apple_tv_remote_touch_service.dart';
 import 'services/discord_rpc_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -74,7 +72,6 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'services/jellyfin_api_cache.dart';
 import 'database/app_database.dart';
 import 'database/download_operations.dart';
-import 'database/tvos_database_recovery_store.dart';
 import 'screens/video_player_screen.dart';
 import 'screens/old_school/old_school_reminder_host.dart';
 import 'widgets/receiver_volume_badge.dart';
@@ -129,17 +126,6 @@ void _absorbZeroOffsetPointerEvent(PointerEvent event) {
   }
 }
 
-/// Register platform plugin stores manually for tvOS. Flutter's tool
-/// doesn't support tvOS so it never generates a plugin registrant for it.
-/// Each plugin whose iOS Swift implementation is tvOS-compatible must be
-/// wired here; the Swift side (GeneratedPluginRegistrant.m / AppDelegate)
-/// also needs to call the plugin's Swift register(with:) to attach its
-/// message channels.
-void _registerTvosPlatformPlugins() {
-  if (!Platform.isIOS) return; // tvOS reports as iOS via dart:io.
-  SharedPreferencesFoundation.registerWith();
-}
-
 void main() {
   StartupTimeline.start();
   final binding = PlezyWidgetsBinding.ensureInitialized();
@@ -152,11 +138,6 @@ void main() {
   // accessibility service cannot read it (launcher hooks, key remappers).
   AssistiveTechnologyService.instance.ensureStarted();
   _installZeroOffsetPointerGuard(); // Workaround for iPadOS 26.1+ modal dismissal bug
-
-  // On tvOS, Flutter's generated plugin registrant doesn't run (no tvOS
-  // target in Flutter's tool), so register platform stores manually for
-  // the plugins we use.
-  _registerTvosPlatformPlugins();
   _bootstrapApp();
 }
 
@@ -189,7 +170,6 @@ void _bootstrapApp() {
         settings: dependencies.settings,
         storage: dependencies.storage,
         appDatabase: dependencies.appDatabase,
-        databaseRecoveryOutcome: dependencies.databaseRecoveryOutcome,
       ),
       discard: (dependencies) => dependencies.appDatabase.close(),
       onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
@@ -880,17 +860,11 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
 }
 
 class _StartupDependencies {
-  const _StartupDependencies({
-    required this.settings,
-    required this.storage,
-    required this.appDatabase,
-    required this.databaseRecoveryOutcome,
-  });
+  const _StartupDependencies({required this.settings, required this.storage, required this.appDatabase});
 
   final SettingsService settings;
   final StorageService storage;
   final AppDatabase appDatabase;
-  final TvosDatabaseRecoveryOutcome databaseRecoveryOutcome;
 }
 
 @visibleForTesting
@@ -983,7 +957,7 @@ Future<_StartupDependencies> _initializeStartup(SettingsService settings) async 
     final databaseBootstrap = await _gatePhase(
       StartupPhase.database,
       () => openAppDatabaseWithDownloadRecovery(
-        openDatabase: () => AppDatabase.open(isTvos: PlatformDetector.isAppleTV()),
+        openDatabase: AppDatabase.open,
         recoverNativeDownloads: DownloadManagerService.discardInterruptedNativeDownloadsAfterStorageFailure,
         storageFullMessage: t.downloads.storageFull,
       ),
@@ -996,12 +970,7 @@ Future<_StartupDependencies> _initializeStartup(SettingsService settings) async 
 
     markStartupPhase('image-cache');
 
-    return _StartupDependencies(
-      settings: settings,
-      storage: storage,
-      appDatabase: databaseBootstrap.database,
-      databaseRecoveryOutcome: databaseBootstrap.recoveryOutcome,
-    );
+    return _StartupDependencies(settings: settings, storage: storage, appDatabase: databaseBootstrap.database);
   } catch (_) {
     await openedDatabase?.close();
     rethrow;
@@ -1056,7 +1025,6 @@ void _startNonessentialInitialization(SettingsService settings) {
 
   bestEffort('Gamepad', () {
     GamepadService.instance.start();
-    if (PlatformDetector.isAppleTV()) AppleTvRemoteTouchService.instance.start();
   });
 
   if (PlatformDetector.isDesktopOS()) {
@@ -1257,15 +1225,8 @@ class MainApp extends StatefulWidget {
   final SettingsService settings;
   final StorageService storage;
   final AppDatabase appDatabase;
-  final TvosDatabaseRecoveryOutcome databaseRecoveryOutcome;
 
-  const MainApp({
-    super.key,
-    required this.settings,
-    required this.storage,
-    required this.appDatabase,
-    required this.databaseRecoveryOutcome,
-  });
+  const MainApp({super.key, required this.settings, required this.storage, required this.appDatabase});
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -1771,7 +1732,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
         // profile-scoped session in ProfileSessionScreen.
         ChangeNotifierProvider(create: (context) => ShaderProvider()),
       ],
-      child: _AppShell(databaseRecoveryOutcome: widget.databaseRecoveryOutcome),
+      child: const _AppShell(),
     );
   }
 }
@@ -1781,9 +1742,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
 /// [ProfileSessionScreen], not here, so root auth/PIN/global dialogs survive a
 /// profile switch.
 class _AppShell extends StatelessWidget {
-  const _AppShell({required this.databaseRecoveryOutcome});
-
-  final TvosDatabaseRecoveryOutcome databaseRecoveryOutcome;
+  const _AppShell();
 
   @override
   Widget build(BuildContext context) {
@@ -1815,7 +1774,7 @@ class _AppShell extends StatelessWidget {
                     themeMode: themeProvider.materialThemeMode,
                     navigatorKey: rootNavigatorKey,
                     navigatorObservers: [BackKeySuppressorObserver()],
-                    home: SetupScreen(databaseRecoveryOutcome: databaseRecoveryOutcome),
+                    home: const SetupScreen(),
                     // Siri Remote select + gamepad A report as
                     // LogicalKeyboardKey.{select,gameButtonA} which aren't
                     // in Flutter's default shortcut set — Material-level
@@ -1882,26 +1841,18 @@ Widget rootShell(Widget? child) {
   );
 }
 
-/// Apple TV receives a full-HD logical surface, while Android Automotive can
-/// report a very low display density. Both make otherwise comfortable controls
-/// physically too small, so render through a smaller, self-consistent logical
+/// Android Automotive can report a very low display density, which makes
+/// otherwise comfortable controls physically too small, so render through a smaller, self-consistent logical
 /// viewport and scale the result back to the physical surface.
 class FormFactorScale extends StatelessWidget {
   final Widget? child;
   const FormFactorScale({super.key, required this.child});
-
-  static const double _appleTvScale = 2.0;
 
   @override
   Widget build(BuildContext context) {
     final child = this.child;
     if (child == null) return const SizedBox.shrink();
 
-    // Keep the existing Apple TV path independent of settings so its 2×
-    // behavior and overscan handling remain unchanged.
-    if (PlatformDetector.isAppleTV()) {
-      return _scaledSurface(child: child, scale: _appleTvScale, zeroInsets: true);
-    }
     if (!PlatformDetector.isAutomotive()) return child;
 
     // Car system bars can sit on the left or right, are opaque, and may be
@@ -1960,23 +1911,8 @@ class FormFactorScale extends StatelessWidget {
   }
 }
 
-@visibleForTesting
-bool shouldBypassSetupForDatabaseRecovery(TvosDatabaseRecoveryOutcome outcome) {
-  return outcome == TvosDatabaseRecoveryOutcome.recoveryRequired;
-}
-
 class SetupScreen extends StatefulWidget {
-  const SetupScreen({
-    super.key,
-    required this.databaseRecoveryOutcome,
-    this.initializeAuthServices = true,
-    this.debugRecoveryRequiredRouter,
-  });
-
-  final TvosDatabaseRecoveryOutcome databaseRecoveryOutcome;
-  final bool initializeAuthServices;
-  @visibleForTesting
-  final FutureOr<void> Function(BuildContext context, String message)? debugRecoveryRequiredRouter;
+  const SetupScreen({super.key});
 
   @override
   State<SetupScreen> createState() => _SetupScreenState();
@@ -2013,31 +1949,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
   }
 
   Future<void> _loadSavedCredentials() async {
-    if (shouldBypassSetupForDatabaseRecovery(widget.databaseRecoveryOutcome)) {
-      final message = t.auth.localDataRecoveryRequired;
-      final debugRouter = widget.debugRecoveryRequiredRouter;
-      if (debugRouter != null) {
-        await Future.sync(() => debugRouter(context, message));
-        return;
-      }
-      await Future<void>.delayed(Duration.zero);
-      if (mounted) {
-        unawaited(
-          Navigator.pushReplacement(
-            context,
-            fadeRoute(
-              AuthScreen(
-                initialErrorMessage: message,
-                initializeServices: widget.initializeAuthServices,
-                databaseRecoveryRequired: true,
-              ),
-            ),
-          ),
-        );
-      }
-      return;
-    }
-
     _setStatus(t.common.checkingNetwork);
 
     final storage = await StorageService.getInstance();

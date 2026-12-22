@@ -75,9 +75,11 @@ void main() {
   setUp(() {
     // Fork: these cover upstream's season tabs and per-season TV rows, so the
     // fork's season pages (on by default) are turned off here.
-    resetSharedPreferencesForTest(initialAsync: {'fork_season_pages': false});
+    // Downloads off: these TV cases cover the page without its download
+    // button (they ran on the old Apple TV override, which had no downloads).
+    resetSharedPreferencesForTest(initialAsync: {'fork_season_pages': false, 'enable_downloads': false});
     SettingsService.resetForTesting();
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     // The "TV detail" tests cover the TV's own item page, which stays for a TV
     // window the big-screen page doesn't cover; 1080p TVs use the big page
     // (local/plans/tv-movie-page.md, see "TV big-screen layout" below).
@@ -86,7 +88,7 @@ void main() {
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     DetailBigScreenLayout.debugTvKeepsOwnLayout = false;
   });
 
@@ -1682,9 +1684,12 @@ void main() {
       ThemeData? theme,
       bool bigTv = false,
     }) async {
-      TvDetectionService.debugSetAppleTVOverride(bigTv);
+      TvDetectionService.debugSetTvOverride(bigTv);
       if (bigTv) DetailBigScreenLayout.debugTvKeepsOwnLayout = false;
-      await SettingsService.getInstance();
+      final settings = await SettingsService.getInstance();
+      // The phone page shows its download options; the big-TV page is covered
+      // without them (the file-wide setUp turns downloads off).
+      await settings.write(SettingsService.enableDownloads, !bigTv);
       tester.view.physicalSize = bigTv ? const Size(1920, 1080) : const Size(1100, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);

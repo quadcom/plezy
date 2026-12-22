@@ -68,7 +68,6 @@ body:
         - Windows
         - macOS
         - Android TV
-        - tvOS
         - Linux
     validations:
       required: true

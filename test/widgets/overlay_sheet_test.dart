@@ -105,10 +105,10 @@ void main() {
     addTearDown(tester.view.reset);
     // Pin both gates the ceiling reads, not just the OS one.
     PlatformDetector.debugSetIsDesktopOSOverride(true);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     addTearDown(() {
       PlatformDetector.debugSetIsDesktopOSOverride(null);
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
     });
 
     // 1440p desktop: 75% would be 1080px, which reads as a wall of list.
@@ -140,10 +140,10 @@ void main() {
     // Wide enough for the 700px width cap, but not a window the user can drag
     // taller, so the absolute ceiling must not apply.
     PlatformDetector.debugSetIsDesktopOSOverride(false);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     addTearDown(() {
       PlatformDetector.debugSetIsDesktopOSOverride(null);
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
     });
     tester.view.physicalSize = const Size(1024, 1366);
     tester.view.devicePixelRatio = 1.0;
@@ -163,10 +163,10 @@ void main() {
   });
 
   testWidgets('TV keeps the full 75% height — the ceiling is for resizable windows', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     PlatformDetector.debugSetIsDesktopOSOverride(true);
     addTearDown(() {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
     });
     tester.view.physicalSize = const Size(1920, 1080);
@@ -187,10 +187,10 @@ void main() {
 
   testWidgets('the hostless modal fallback inherits the same sizing rules', (tester) async {
     PlatformDetector.debugSetIsDesktopOSOverride(true);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     addTearDown(() {
       PlatformDetector.debugSetIsDesktopOSOverride(null);
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
     });
     tester.view.physicalSize = const Size(2560, 1440);
     tester.view.devicePixelRatio = 1.0;
@@ -746,8 +746,8 @@ void main() {
     testWidgets('system back does not duplicate a handled TV key Back on an open sheet', (tester) async {
       // The dedup is TV-only, so the override has to be on for this to be the
       // TV contract rather than an accidental cross-platform assertion.
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      TvDetectionService.debugSetTvOverride(true);
+      addTearDown(() => TvDetectionService.debugSetTvOverride(null));
       var backs = 0;
       await pushHost(tester, canPop: false, onSystemBack: () => backs++);
       await tester.tap(find.text('Open'));
@@ -788,8 +788,8 @@ void main() {
       // TV-only: the dedup this exercises is skipped on touch platforms, so
       // without the override the pop would never consult the marker and the
       // post-frame expiry would go untested.
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      TvDetectionService.debugSetTvOverride(true);
+      addTearDown(() => TvDetectionService.debugSetTvOverride(null));
       var backs = 0;
       await pushHost(tester, canPop: false, onSystemBack: () => backs++);
       await tester.tap(find.text('Open'));

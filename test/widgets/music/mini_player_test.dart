@@ -143,7 +143,7 @@ void main() {
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   Widget wrap({
@@ -481,7 +481,7 @@ void main() {
   });
 
   testWidgets('never renders on TV', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     final service = _FakeMusicService(track: _track);
     final observer = MusicUiRouteObserver();
 

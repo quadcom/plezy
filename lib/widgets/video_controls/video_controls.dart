@@ -465,15 +465,10 @@ PlayerBackDisposition resolvePlayerBackDisposition({
 /// are surrendered: a synthesized dpad/gamepad/companion press has no caret,
 /// and [LogicalKeyboardKey.browserHome] is a dedicated navigation key with no
 /// editing role at all.
-PlayerNavigationKey classifyPlayerNavigationKey(
-  KeyEvent event, {
-  required bool isAppleTV,
-  bool? hasModifiers,
-  bool? textEditingActive,
-}) {
+PlayerNavigationKey classifyPlayerNavigationKey(KeyEvent event, {bool? hasModifiers, bool? textEditingActive}) {
   final key = event.logicalKey;
   if (key == LogicalKeyboardKey.escape) {
-    return event.isPhysicalKeyboardEvent && !isAppleTV ? PlayerNavigationKey.physicalEscape : PlayerNavigationKey.back;
+    return event.isPhysicalKeyboardEvent ? PlayerNavigationKey.physicalEscape : PlayerNavigationKey.back;
   }
   if (key.isBackKey) return PlayerNavigationKey.back;
 
@@ -504,10 +499,9 @@ bool primePlayerNavigationFocusForEvent(
   required FocusNode focusNode,
   required bool playerReady,
   required bool isCurrentRoute,
-  required bool isAppleTV,
 }) {
   if (!isCurrentRoute || playerReady || event is! KeyDownEvent) return false;
-  if (classifyPlayerNavigationKey(event, isAppleTV: isAppleTV) == PlayerNavigationKey.none) {
+  if (classifyPlayerNavigationKey(event) == PlayerNavigationKey.none) {
     return false;
   }
   focusNode.requestFocus();

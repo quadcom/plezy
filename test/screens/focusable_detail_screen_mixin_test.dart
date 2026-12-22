@@ -14,12 +14,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     BackKeyCoordinator.clear();
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     BackKeyCoordinator.clear();
   });
 
@@ -92,7 +92,7 @@ void main() {
   });
 
   testWidgets('actor surface D-pad Back closes its hosted sheet, then actor can pop with no actions', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _pushDetailSurface(tester, surfaceName: 'actor', hasActions: false);
 
     await tester.tap(find.text('Open actor sheet'));

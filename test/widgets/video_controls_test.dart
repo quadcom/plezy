@@ -311,33 +311,16 @@ void main() {
   group('classifyPlayerNavigationKey', () {
     test('reserves only physical keyboard Escape for fullscreen', () {
       expect(
-        classifyPlayerNavigationKey(
-          _navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.keyboard),
-          isAppleTV: false,
-        ),
+        classifyPlayerNavigationKey(_navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.keyboard)),
         PlayerNavigationKey.physicalEscape,
       );
       expect(
-        classifyPlayerNavigationKey(
-          _navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.gamepad),
-          isAppleTV: false,
-        ),
+        classifyPlayerNavigationKey(_navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.gamepad)),
         PlayerNavigationKey.back,
       );
       expect(
         classifyPlayerNavigationKey(
           _navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.directionalPad),
-          isAppleTV: false,
-        ),
-        PlayerNavigationKey.back,
-      );
-    });
-
-    test('treats tvOS keyboard Escape as semantic Back', () {
-      expect(
-        classifyPlayerNavigationKey(
-          _navigationKeyDown(LogicalKeyboardKey.escape, ui.KeyEventDeviceType.keyboard),
-          isAppleTV: true,
         ),
         PlayerNavigationKey.back,
       );
@@ -346,7 +329,7 @@ void main() {
     test('recognizes controller and browser Back keys', () {
       for (final key in [LogicalKeyboardKey.gameButtonB, LogicalKeyboardKey.goBack, LogicalKeyboardKey.browserBack]) {
         expect(
-          classifyPlayerNavigationKey(_navigationKeyDown(key, ui.KeyEventDeviceType.gamepad), isAppleTV: false),
+          classifyPlayerNavigationKey(_navigationKeyDown(key, ui.KeyEventDeviceType.gamepad)),
           PlayerNavigationKey.back,
         );
       }
@@ -355,18 +338,14 @@ void main() {
     test('recognizes only bare physical Backspace as player Back', () {
       final event = _navigationKeyDown(LogicalKeyboardKey.backspace, ui.KeyEventDeviceType.keyboard);
 
-      expect(classifyPlayerNavigationKey(event, isAppleTV: false, hasModifiers: false), PlayerNavigationKey.back);
-      expect(classifyPlayerNavigationKey(event, isAppleTV: false, hasModifiers: true), PlayerNavigationKey.none);
+      expect(classifyPlayerNavigationKey(event, hasModifiers: false), PlayerNavigationKey.back);
+      expect(classifyPlayerNavigationKey(event, hasModifiers: true), PlayerNavigationKey.none);
     });
 
     test('recognizes bare keyboard and browser Home', () {
       for (final key in [LogicalKeyboardKey.home, LogicalKeyboardKey.browserHome]) {
         expect(
-          classifyPlayerNavigationKey(
-            _navigationKeyDown(key, ui.KeyEventDeviceType.keyboard),
-            isAppleTV: false,
-            hasModifiers: false,
-          ),
+          classifyPlayerNavigationKey(_navigationKeyDown(key, ui.KeyEventDeviceType.keyboard), hasModifiers: false),
           PlayerNavigationKey.home,
         );
       }
@@ -376,11 +355,11 @@ void main() {
       final event = _navigationKeyDown(LogicalKeyboardKey.backspace, ui.KeyEventDeviceType.keyboard);
 
       expect(
-        classifyPlayerNavigationKey(event, isAppleTV: false, hasModifiers: false, textEditingActive: true),
+        classifyPlayerNavigationKey(event, hasModifiers: false, textEditingActive: true),
         PlayerNavigationKey.none,
       );
       expect(
-        classifyPlayerNavigationKey(event, isAppleTV: false, hasModifiers: false, textEditingActive: false),
+        classifyPlayerNavigationKey(event, hasModifiers: false, textEditingActive: false),
         PlayerNavigationKey.back,
       );
     });
@@ -389,7 +368,6 @@ void main() {
       expect(
         classifyPlayerNavigationKey(
           _navigationKeyDown(LogicalKeyboardKey.home, ui.KeyEventDeviceType.keyboard),
-          isAppleTV: false,
           hasModifiers: false,
           textEditingActive: true,
         ),
@@ -399,7 +377,6 @@ void main() {
       expect(
         classifyPlayerNavigationKey(
           _navigationKeyDown(LogicalKeyboardKey.browserHome, ui.KeyEventDeviceType.keyboard),
-          isAppleTV: false,
           hasModifiers: false,
           textEditingActive: true,
         ),
@@ -412,7 +389,6 @@ void main() {
         expect(
           classifyPlayerNavigationKey(
             _navigationKeyDown(LogicalKeyboardKey.home, deviceType),
-            isAppleTV: false,
             hasModifiers: false,
             textEditingActive: true,
           ),
@@ -485,7 +461,6 @@ void main() {
         focusNode: playerFocus,
         playerReady: false,
         isCurrentRoute: true,
-        isAppleTV: false,
       );
       await tester.pump();
 
@@ -517,7 +492,6 @@ void main() {
         focusNode: playerFocus,
         playerReady: true,
         isCurrentRoute: true,
-        isAppleTV: false,
       );
       await tester.pump();
 
@@ -549,7 +523,6 @@ void main() {
         focusNode: playerFocus,
         playerReady: false,
         isCurrentRoute: false,
-        isAppleTV: false,
       );
       await tester.pump();
 
@@ -592,7 +565,7 @@ void main() {
           home: Focus(
             autofocus: true,
             onKeyEvent: (_, event) {
-              final navigationKey = classifyPlayerNavigationKey(event, isAppleTV: false);
+              final navigationKey = classifyPlayerNavigationKey(event);
               return handlePlayerNavigationKeyAction(event, navigationKey, () => coordinator.handle(navigationKey));
             },
             child: const SizedBox.expand(),
@@ -870,7 +843,7 @@ void main() {
       var globalEvents = 0;
       var exits = 0;
       bool globalHandler(KeyEvent event) {
-        if (classifyPlayerNavigationKey(event, isAppleTV: false) != PlayerNavigationKey.none) {
+        if (classifyPlayerNavigationKey(event) != PlayerNavigationKey.none) {
           globalEvents++;
         }
         return false;
@@ -2376,16 +2349,16 @@ void main() {
       );
     }
 
-    tearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    tearDown(() => TvDetectionService.debugSetTvOverride(null));
 
     testWidgets('shows on phones and desktops', (tester) async {
-      TvDetectionService.debugSetAppleTVOverride(false);
+      TvDetectionService.debugSetTvOverride(false);
       await pumpHeader(tester);
       expect(find.byType(AppBarBackButton), findsOneWidget);
     });
 
     testWidgets('is gone on TVs (the remote has Back)', (tester) async {
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       await pumpHeader(tester);
       expect(find.byType(AppBarBackButton), findsNothing);
     });

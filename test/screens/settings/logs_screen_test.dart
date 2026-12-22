@@ -306,10 +306,10 @@ void main() {
 
     testWidgets('the desktop page refresh shortcut reloads the focused log selection', (tester) async {
       PlatformDetector.debugSetIsDesktopOSOverride(true);
-      TvDetectionService.debugSetAppleTVOverride(false);
+      TvDetectionService.debugSetTvOverride(false);
       addTearDown(() {
         PlatformDetector.debugSetIsDesktopOSOverride(null);
-        TvDetectionService.debugSetAppleTVOverride(null);
+        TvDetectionService.debugSetTvOverride(null);
       });
 
       await pumpLogs(tester);
@@ -498,7 +498,7 @@ void main() {
     // under `flutter test`, which is what selects the Android text-editing
     // shortcuts. Not a TV: TVs show no on-screen back button (2026-11-21).
     setUp(() async {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       TvDetectionService.setForceTVSync(false);
       PackageInfo.setMockInitialValues(
         appName: 'Plezy',
@@ -510,7 +510,7 @@ void main() {
     });
 
     tearDown(() {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       TvDetectionService.setForceTVSync(false);
     });
 
@@ -551,7 +551,7 @@ void main() {
     });
 
     testWidgets('TV shows no app-bar back button', (tester) async {
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       await tester.pumpWidget(
         TranslationProvider(
           child: InputModeTracker(

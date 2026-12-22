@@ -118,14 +118,15 @@ void main() {
   });
 
   testWidgets('audio passthrough is held off and inactive while loudness normalization is on', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    TvDetectionService.debugSetTvOverride(true);
+    addTearDown(() => TvDetectionService.debugSetTvOverride(null));
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(1000, 1400);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
     final settings = SettingsService.instance;
+    await settings.write(SettingsService.audioPassthrough, true);
     await settings.write(SettingsService.audioNormalization, true);
     expect(settings.read(SettingsService.audioPassthrough), isTrue);
 

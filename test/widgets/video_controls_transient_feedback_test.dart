@@ -58,7 +58,7 @@ void main() {
 
       // Android TV: PlatformDetector.isTV() drives both the directional-seek
       // branch and the videoPlayerNavigationEnabled default.
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
 
       database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -71,7 +71,7 @@ void main() {
     });
 
     tearDown(() async {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
       volume.dispose();
       playbackState.dispose();
@@ -968,7 +968,7 @@ void main() {
       await settings.write(SettingsService.seekTimeLarge, 30);
       await settings.write(SettingsService.videoPlayerNavigationEnabled, false);
 
-      TvDetectionService.debugSetAppleTVOverride(false);
+      TvDetectionService.debugSetTvOverride(false);
       PlatformDetector.debugSetIsDesktopOSOverride(true);
 
       database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -981,7 +981,7 @@ void main() {
     });
 
     tearDown(() async {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
       volume.dispose();
       playbackState.dispose();

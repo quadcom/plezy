@@ -83,10 +83,10 @@ void main() {
   });
 
   testWidgets('non-desktop TV path has no cursor shield and remains pointer-reachable', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
     addTearDown(() {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
     });
     var taps = 0;

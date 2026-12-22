@@ -61,12 +61,12 @@ void main() {
   setUp(() {
     resetSharedPreferencesForTest();
     SettingsService.resetForTesting();
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     LocaleSettings.setLocaleSync(AppLocale.en);
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   testWidgets('TV tab focus returns to discover browse rail instead of reload action', (tester) async {
@@ -562,7 +562,7 @@ void main() {
   });
 
   testWidgets('non-TV hero keeps indicators visible in keyboard mode and fades to solid bg', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     await SettingsService.getInstance();
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(1280, 720);
@@ -700,7 +700,7 @@ void main() {
   // Adrian, 2026-10-09: Continue Watching and Next Up are two rows, each one
   // switched and styled on its own in Home sections.
   testWidgets('Continue Watching and Next Up are separate rows that follow Home sections', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     await SettingsService.getInstance();
     await SettingsService.instance.write(SettingsService.showHeroSection, false);
     tester.view.devicePixelRatio = 1.0;
@@ -1060,7 +1060,7 @@ Future<_GatedDiscover> _pumpGatedDiscover(WidgetTester tester) async {
 /// Mounts [DiscoverScreen] in the smallest graph both layout branches need, so
 /// one test can compare the TV and non-TV chrome without rebuilding it twice.
 Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv}) async {
-  TvDetectionService.debugSetAppleTVOverride(isTv);
+  TvDetectionService.debugSetTvOverride(isTv);
   await SettingsService.getInstance();
   tester.view.devicePixelRatio = 1.0;
   tester.view.physicalSize = const Size(1280, 720);

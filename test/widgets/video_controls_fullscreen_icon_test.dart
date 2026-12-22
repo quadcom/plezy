@@ -57,7 +57,7 @@ void main() {
     SettingsService.resetForTesting();
     final settings = await SettingsService.getInstance();
 
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(true);
 
     // Neither platform side exists under the test binding: the desktop branch of
@@ -93,7 +93,7 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(macWindowChannel, null);
     // The manager is a singleton; hand it back windowed.
     FullscreenStateManager().setFullscreen(false);
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     hasFirstFrame.dispose();
     volume.dispose();

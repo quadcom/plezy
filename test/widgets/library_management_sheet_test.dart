@@ -186,7 +186,7 @@ void main() {
   setUp(() {
     resetSharedPreferencesForTest();
     LocaleSettings.setLocaleSync(AppLocale.en);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     TvDetectionService.setForceTVSync(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
     database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -194,7 +194,7 @@ void main() {
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     TvDetectionService.setForceTVSync(false);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     FocusManager.instance.highlightStrategy = FocusHighlightStrategy.automatic;
@@ -226,7 +226,7 @@ void main() {
   }
 
   testWidgets('the D-pad cursor stays on screen while walking a long library list', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     // Shield-class TV output: 1080p at a 2.0 ratio.
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 2.0;
@@ -292,7 +292,7 @@ void main() {
   });
 
   testWidgets('on the TV a picked-up library moves past a header into the next section', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _pumpLibraryManagementLauncher(tester);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);

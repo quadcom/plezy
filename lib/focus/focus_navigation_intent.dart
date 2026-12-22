@@ -36,8 +36,8 @@ class DirectionalShortcutFocusNode extends FocusNode {
 /// A [FocusNode] for a locked-focus row: the node spans the whole row while
 /// its owner steps an internal selection index between the row's items.
 ///
-/// Swipe-step pricing follows the focused *item's* geometry (see
-/// `AppleTvRemoteTouchService`), and for a locked-focus row the node's own
+/// Swipe-step pricing follows the focused *item's* geometry, and for a
+/// locked-focus row the node's own
 /// rect is the row — screen-wide — which would price a swipe step at the
 /// travel cap and make the row feel dead. The owner instead vends the
 /// selected item's global rect here; a null return (item not built yet,

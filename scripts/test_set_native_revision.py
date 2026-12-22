@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Behavior tests for scripts/set_native_revision.sh.
 
-The script moves ten pin sites at once and promises all-or-nothing: either
+The script moves seven pin sites at once and promises all-or-nothing: either
 every Apple requirement, every SwiftPM lock, and mpv-build.lock.json move to
 the new commit together, or nothing is written. These tests drive the real
 script end to end against a synthetic Plezy tree and a real (temporary) git
@@ -168,7 +168,7 @@ class SetNativeRevisionTest(unittest.TestCase):
         scripts = self.root / "scripts"
         scripts.mkdir(parents=True)
         shutil.copy2(SCRIPT, scripts / SCRIPT.name)
-        for platform in ("ios", "macos", "tvos"):
+        for platform in ("ios", "macos"):
             base = self.root / platform
             (base / "Runner.xcodeproj").mkdir(parents=True)
             self._pbxproj(platform).write_text(
@@ -202,7 +202,7 @@ class SetNativeRevisionTest(unittest.TestCase):
 
     def _pin_sites(self) -> list[Path]:
         sites = []
-        for platform in ("ios", "macos", "tvos"):
+        for platform in ("ios", "macos"):
             sites.append(self._pbxproj(platform))
             sites.extend(self._resolved(platform))
         return sites
@@ -292,9 +292,9 @@ class SetNativeRevisionTest(unittest.TestCase):
     # ---- the pin moves as one unit ----------------------------------------
 
     def _assert_pinned(self, commit: str, url: str = NEW_URL) -> None:
-        """All nine Apple sites name url@commit with coherent names/identities."""
+        """All six Apple sites name url@commit with coherent names/identities."""
         name = url.rsplit("/", 1)[-1]
-        for platform in ("ios", "macos", "tvos"):
+        for platform in ("ios", "macos"):
             pbxproj = self._pbxproj(platform).read_text(encoding="utf-8")
             self.assertIn(f"revision = {commit};", pbxproj)
             self.assertIn(f'repositoryURL = "{url}";', pbxproj)
@@ -322,14 +322,14 @@ class SetNativeRevisionTest(unittest.TestCase):
     def test_the_flip_rewrites_every_pin_site_and_derives_the_lock(self) -> None:
         # The tree starts at the pre-flip edde746/MPVKit pin; a run against the
         # unified repo must move URL, identity, comments, and revision at all
-        # nine Apple sites and derive the lock's repo from the source used.
+        # six Apple sites and derive the lock's repo from the source used.
         repo, commit = self._make_mpv_build()
 
         result = self._run(commit, "--repo", str(repo))
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self._assert_pinned(commit)
-        for platform in ("ios", "macos", "tvos"):
+        for platform in ("ios", "macos"):
             pbxproj = self._pbxproj(platform).read_text(encoding="utf-8")
             self.assertNotIn(OLD_SHA, pbxproj)
             self.assertNotIn(OLD_URL, pbxproj)
@@ -461,7 +461,7 @@ class SetNativeRevisionTest(unittest.TestCase):
 
     def test_an_ambiguous_edit_aborts_before_any_write(self) -> None:
         repo, commit = self._make_mpv_build()
-        pbxproj = self._pbxproj("tvos")
+        pbxproj = self._pbxproj("macos")
         content = pbxproj.read_text(encoding="utf-8")
         anchor = '/* XCRemoteSwiftPackageReference "MPVKit" */ = {'
         duplicated = content.replace(

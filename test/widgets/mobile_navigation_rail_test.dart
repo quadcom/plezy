@@ -214,8 +214,8 @@ void main() {
     });
 
     testWidgets('TV keeps its own sidebar', (tester) async {
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      TvDetectionService.debugSetTvOverride(true);
+      addTearDown(() => TvDetectionService.debugSetTvOverride(null));
       expect(await evaluate(tester, size: const Size(1080, 600)), isFalse);
     });
   });

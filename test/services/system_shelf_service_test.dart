@@ -13,7 +13,6 @@ import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/system_shelf_service.dart';
 
-import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/media_items.dart';
 
 class _ShelfClient implements MediaServerClient {
@@ -212,50 +211,10 @@ void main() {
     serverName: 'Server',
   );
 
-  test('tvOS target walks the season/series/own poster chain at 600x900 and skips the spoiler override', () async {
+  test('shelf keeps 640x360 episode thumbnails and the spoiler-safe override', () async {
     messenger.setMockMethodCallHandler(channel, (call) async => true);
     final client = _ShelfClient();
-    final service = SystemShelfService.forTesting(
-      channel: channel,
-      isSupported: () async => true,
-      isTvosTarget: () => true,
-    );
-    service.beginProfileSession('owner-a');
-
-    expect(
-      await service.syncFromContinueWatching(
-        'owner-a',
-        [
-          shelfEpisode(parentThumbPath: '/season-poster', grandparentThumbPath: '/series-poster'),
-          shelfEpisode(grandparentThumbPath: '/series-poster'),
-          shelfEpisode(),
-        ],
-        (_) => client,
-        // Unwatched episodes would take the spoiler-safe art on Android;
-        // posters cannot spoil, so tvOS must ignore the flag entirely.
-        hideSpoilers: true,
-      ),
-      isTrue,
-    );
-
-    expect(client.thumbnailRequests.map((request) => request.path), [
-      '/season-poster',
-      '/series-poster',
-      '/episode-still',
-    ]);
-    for (final request in client.thumbnailRequests) {
-      expect((request.width, request.height), (600, 900));
-    }
-  });
-
-  test('non-tvOS target keeps 640x360 episode thumbnails and the spoiler-safe override', () async {
-    messenger.setMockMethodCallHandler(channel, (call) async => true);
-    final client = _ShelfClient();
-    final service = SystemShelfService.forTesting(
-      channel: channel,
-      isSupported: () async => true,
-      isTvosTarget: () => false,
-    );
+    final service = SystemShelfService.forTesting(channel: channel, isSupported: () async => true);
     service.beginProfileSession('owner-a');
     final episode = shelfEpisode(parentThumbPath: '/season-poster', grandparentThumbPath: '/series-poster');
 
@@ -266,85 +225,5 @@ void main() {
     for (final request in client.thumbnailRequests) {
       expect((request.width, request.height), (640, 360));
     }
-  });
-
-  test('updateSources publishes per-kind descriptors and skips unusable clients', () async {
-    final calls = <MethodCall>[];
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      calls.add(call);
-      return true;
-    });
-    final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => true);
-    service.beginProfileSession('owner-a');
-
-    final jellyfin = testJellyfinClient(
-      connection: testJellyfinConnection(
-        machineId: 'jf-1',
-        userId: 'user-7',
-        serverName: 'Jellyfin Server',
-        baseUrl: 'https://jf.example.com',
-        accessToken: 'jf-token',
-      ),
-    );
-    final second = testJellyfinClient(
-      connection: testJellyfinConnection(machineId: 'jf-3', userId: 'second-user', accessToken: 'second-token'),
-    );
-    final tokenlessJellyfin = testJellyfinClient(
-      connection: testJellyfinConnection(machineId: 'jf-2', accessToken: ''),
-    );
-    final unknownBackend = _ShelfClient();
-
-    expect(await service.syncServerSources('owner-a', [jellyfin, second, tokenlessJellyfin, unknownBackend]), isTrue);
-
-    expect(calls.single.method, 'updateSources');
-    final envelope = calls.single.arguments as Map;
-    expect(envelope['schemaVersion'], 3);
-    expect(envelope['ownerId'], 'owner-a');
-    expect(envelope['generation'], 1);
-    expect(envelope['maxItems'], 20);
-    expect(envelope['sectionTitle'], 'Continue Watching');
-    final servers = (envelope['servers'] as List).cast<Map>();
-    expect(servers, hasLength(2));
-    expect(servers[0], {
-      'serverId': 'jf-1',
-      'kind': 'jellyfin',
-      'name': 'Jellyfin Server',
-      'baseUrl': 'https://jf.example.com',
-      'token': 'jf-token',
-      'userId': 'user-7',
-    });
-    expect(servers[1]['kind'], 'jellyfin');
-    expect(servers[1]['userId'], 'second-user');
-    expect(servers[1]['token'], 'second-token');
-  });
-
-  test('syncServerSources is a no-op off tvOS', () async {
-    var nativeCalls = 0;
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      nativeCalls++;
-      return true;
-    });
-    final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => false);
-    service.beginProfileSession('owner-a');
-
-    expect(await service.syncServerSources('owner-a', [testJellyfinClient()]), isFalse);
-    expect(nativeCalls, 0);
-  });
-
-  test('sources built for an invalidated owner are never dispatched', () async {
-    final calls = <MethodCall>[];
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      calls.add(call);
-      return true;
-    });
-    final service = SystemShelfService.forTesting(channel: channel, isTvosTarget: () => true);
-    service.beginProfileSession('owner-a');
-
-    final pending = service.syncServerSources('owner-a', [testJellyfinClient()]);
-    final ended = service.endProfileSession('owner-a');
-
-    expect(await pending, isFalse);
-    await ended;
-    expect(calls.map((call) => call.method), ['clear']);
   });
 }

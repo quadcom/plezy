@@ -25,11 +25,11 @@ void main() {
     SettingsService.resetForTesting();
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.seekTimeSmall, 10);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   testWidgets('an arrow is left to the playback shortcuts when player navigation is off', (tester) async {

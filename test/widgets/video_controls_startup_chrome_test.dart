@@ -49,7 +49,7 @@ void main() {
       SettingsService.resetForTesting();
       final settings = await SettingsService.getInstance();
 
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
 
       database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -65,7 +65,7 @@ void main() {
     });
 
     tearDown(() async {
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
       hasFirstFrame.dispose();
       screenFocusNode.dispose();

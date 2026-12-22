@@ -10,8 +10,7 @@
     "quickConnectScanInstructions": "Scan the QR code with a phone signed in to PlezyFin, or open Quick Connect in PlezyFin and enter this code.",
     "quickConnectWaiting": "Waiting for approval…",
     "quickConnectCancel": "Cancel",
-    "quickConnectExpired": "Quick Connect expired. Try again.",
-    "localDataRecoveryRequired": "Plezy could not safely recover local sign-in and pending playback data. Please sign in again."
+    "quickConnectExpired": "Quick Connect expired. Try again."
   },
   "common": {
     "cancel": "Cancel",
@@ -367,7 +366,6 @@
     "tunneledPlaybackDescription": "Use video tunneling. Disable if HDR playback shows black video or motion stutters.",
     "audioPassthrough": "Audio Passthrough",
     "audioPassthroughDescription": "Send Dolby/DTS audio to your receiver or TV without re-encoding, preserving surround sound. Turn off if you have no sound.",
-    "audioPassthroughDescriptionAppleTv": "Use Apple's native Dolby decoder for Dolby Digital Plus, including Atmos. DTS and TrueHD still play as multichannel PCM. Turn off if you have no sound.",
     "audioPassthroughOverriddenByNormalization": "Off while loudness normalization is on",
     "audioDownmix": "Downmix to Stereo",
     "audioDownmixDescription": "Mix surround audio down to two channels for stereo speakers or headphones",
@@ -2054,10 +2052,6 @@
     "hdrToneMappingFailed": "Couldn't change HDR tone mapping — the previous mode is still active.",
     "audioOutput": "Audio Output",
     "performanceOverlay": "Performance Overlay",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Surround",
-    "audioOutputSpatial": "Spatial Audio",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalize Loudness",
     "audioNormalizationDisablesPassthrough": "Decodes audio to PCM; passthrough is off while this is on",

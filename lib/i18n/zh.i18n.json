@@ -9,8 +9,7 @@
     "quickConnectInstructions": "在 Jellyfin 中打开 Quick Connect 并输入此代码。",
     "quickConnectWaiting": "等待批准…",
     "quickConnectCancel": "取消",
-    "quickConnectExpired": "Quick Connect 已过期。请重试。",
-    "localDataRecoveryRequired": "Plezy 无法安全恢复本地登录状态和待处理的播放数据。请重新登录。"
+    "quickConnectExpired": "Quick Connect 已过期。请重试。"
   },
   "common": {
     "cancel": "取消",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "使用视频隧道模式。若播放 HDR 内容时出现黑屏或画面卡顿，请将其关闭。",
     "audioPassthrough": "音频直通",
     "audioPassthroughDescription": "将 Dolby/DTS 音频不经重新编码直接发送到功放或电视，保留环绕声。如果没有声音，请关闭。",
-    "audioPassthroughDescriptionAppleTv": "对 Dolby Digital Plus（含 Atmos）使用 Apple 原生 Dolby 解码器。DTS 和 TrueHD 仍以多声道 PCM 播放。如果没有声音，请关闭。",
     "audioPassthroughOverriddenByNormalization": "响度标准化开启时停用",
     "audioDownmix": "下混为立体声",
     "audioDownmixDescription": "将环绕声混合为双声道，适用于立体声音箱或耳机",
@@ -1848,10 +1846,6 @@
     "hdrToneMappingFailed": "无法更改 HDR 色调映射——仍在使用之前的模式。",
     "audioOutput": "音频输出",
     "performanceOverlay": "性能监控",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "环绕声",
-    "audioOutputSpatial": "空间音频",
     "audioOutputStereo": "立体声",
     "audioNormalization": "响度标准化",
     "audioNormalizationDisablesPassthrough": "将音频解码为 PCM；开启时直通关闭",

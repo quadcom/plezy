@@ -9,8 +9,7 @@
     "quickConnectInstructions": "JellyfinでQuick Connectを開き、このコードを入力してください。",
     "quickConnectWaiting": "承認を待っています…",
     "quickConnectCancel": "キャンセル",
-    "quickConnectExpired": "Quick Connectの有効期限が切れました。もう一度お試しください。",
-    "localDataRecoveryRequired": "ローカルのサインイン情報と保留中の再生データを安全に復元できませんでした。もう一度サインインしてください。"
+    "quickConnectExpired": "Quick Connectの有効期限が切れました。もう一度お試しください。"
   },
   "common": {
     "cancel": "キャンセル",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "動画トンネリングを使用します。HDR再生で画面が黒くなる場合や動きがカクつく場合は無効にしてください。",
     "audioPassthrough": "オーディオパススルー",
     "audioPassthroughDescription": "Dolby/DTS音声を再エンコードせずにレシーバーやテレビに送り、サラウンドを維持します。音が出ない場合は無効にしてください。",
-    "audioPassthroughDescriptionAppleTv": "Dolby Atmosを含むDolby Digital PlusにはApple標準のDolbyデコーダーを使用します。DTSとTrueHDは引き続きマルチチャンネルPCMで再生されます。音が出ない場合は無効にしてください。",
     "audioPassthroughOverriddenByNormalization": "ラウドネス正規化がオンの間はオフ",
     "audioDownmix": "ステレオにダウンミックス",
     "audioDownmixDescription": "サラウンド音声をステレオスピーカーやヘッドホン用に2チャンネルへミックスします",
@@ -1848,10 +1846,6 @@
     "hdrToneMappingFailed": "HDRトーンマッピングを変更できませんでした。以前のモードが引き続き有効です。",
     "audioOutput": "音声出力",
     "performanceOverlay": "パフォーマンスオーバーレイ",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "サラウンド",
-    "audioOutputSpatial": "空間オーディオ",
     "audioOutputStereo": "ステレオ",
     "audioNormalization": "ラウドネス正規化",
     "audioNormalizationDisablesPassthrough": "音声をPCMにデコードします。オンの間はパススルーがオフになります",

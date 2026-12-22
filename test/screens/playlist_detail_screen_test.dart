@@ -54,12 +54,12 @@ void main() {
     resetSharedPreferencesForTest();
     SettingsService.resetForTesting();
     LocaleSettings.setLocaleSync(AppLocale.en);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     BackKeyCoordinator.clear();
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     BackKeyCoordinator.clear();
   });
 
@@ -220,7 +220,7 @@ void main() {
   testWidgets('playlist adaptive sheet stays in-tree and system or D-pad Back closes it before the route', (
     tester,
   ) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     final harness = await _createHarness(_mediaItems(2));
     await _pushPlaylistRoute(tester, harness);
 

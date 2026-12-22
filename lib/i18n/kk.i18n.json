@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Jellyfin-де Жылдам қосылуды ашып, осы кодты енгізіңіз.",
     "quickConnectWaiting": "Растау күтілуде…",
     "quickConnectCancel": "Бас тарту",
-    "quickConnectExpired": "Жылдам қосылу мерзімі өтті. Қайтадан байқап көріңіз.",
-    "localDataRecoveryRequired": "Plezy жергілікті кіру мәліметтерін қалпына келтіре алмады. Қайтадан кіріңіз."
+    "quickConnectExpired": "Жылдам қосылу мерзімі өтті. Қайтадан байқап көріңіз."
   },
   "common": {
     "cancel": "Бас тарту",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Видео туннельдеуді пайдалану. HDR ойнатқанда қара экран көрінсе немесе қозғалыс кідірсе, өшіріңіз.",
     "audioPassthrough": "Дыбысты тікелей өткізу (Passthrough)",
     "audioPassthroughDescription": "Dolby/DTS дыбысын қайта кодтамай, көлемдік дыбысты сақтап ресиверге немесе теледидарға жіберу. Дыбыс болмаса, өшіріңіз.",
-    "audioPassthroughDescriptionAppleTv": "Dolby Digital Plus, соның ішінде Atmos үшін Apple-дың өз Dolby декодерін пайдалану. DTS және TrueHD бұрынғыша көпарналы PCM ретінде ойнатылады. Дыбыс болмаса, өшіріңіз.",
     "audioPassthroughOverriddenByNormalization": "Дыбыс деңгейін нормалау қосулы кезде өшірулі",
     "audioDownmix": "Стереоға түрлендіру (Downmix)",
     "audioDownmixDescription": "Көп арналы дыбысты стерео динамиктер үшін екі арнаға төмендету",
@@ -1859,10 +1857,6 @@
     "hdrToneMappingFailed": "HDR тондарын түрлендіруді өзгерту мүмкін болмады — алдыңғы режим әлі де белсенді.",
     "audioOutput": "Аудио шығысы",
     "performanceOverlay": "Өнімділік панелі",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Көлемді дыбыс",
-    "audioOutputSpatial": "Кеңістіктік дыбыс",
     "audioOutputStereo": "Стерео",
     "audioNormalization": "Дыбыс деңгейін нормалау",
     "audioNormalizationDisablesPassthrough": "Дыбысты PCM-ге декодтайды; бұл қосулы кезде тікелей өткізу өшірулі",

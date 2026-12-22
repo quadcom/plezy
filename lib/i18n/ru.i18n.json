@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Откройте Quick Connect в Jellyfin и введите этот код.",
     "quickConnectWaiting": "Ожидание подтверждения…",
     "quickConnectCancel": "Отмена",
-    "quickConnectExpired": "Срок действия Quick Connect истёк. Попробуйте снова.",
-    "localDataRecoveryRequired": "Plezy не удалось безопасно восстановить данные локального входа и несинхронизированные данные о воспроизведении. Войдите снова."
+    "quickConnectExpired": "Срок действия Quick Connect истёк. Попробуйте снова."
   },
   "common": {
     "cancel": "Отмена",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Использовать видеотуннелирование. Отключите, если при воспроизведении HDR отображается чёрный экран или движение прерывается.",
     "audioPassthrough": "Сквозной вывод аудио",
     "audioPassthroughDescription": "Передавать звук Dolby/DTS на ресивер или телевизор без перекодирования, сохраняя объёмный звук. Отключите, если нет звука.",
-    "audioPassthroughDescriptionAppleTv": "Использовать встроенный декодер Dolby от Apple для Dolby Digital Plus, включая Atmos. DTS и TrueHD по-прежнему воспроизводятся как многоканальный PCM. Отключите, если звук отсутствует.",
     "audioPassthroughOverriddenByNormalization": "Отключено при включённой нормализации громкости",
     "audioDownmix": "Микширование в стерео",
     "audioDownmixDescription": "Микширует объёмный звук в два канала для стереодинамиков или наушников",
@@ -1881,10 +1879,6 @@
     "hdrToneMappingFailed": "Не удалось изменить тональное отображение HDR — предыдущий режим по-прежнему активен.",
     "audioOutput": "Аудиовыход",
     "performanceOverlay": "Оверлей производительности",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Объёмный звук",
-    "audioOutputSpatial": "Пространственное аудио",
     "audioOutputStereo": "Стерео",
     "audioNormalization": "Нормализация громкости",
     "audioNormalizationDisablesPassthrough": "Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена",

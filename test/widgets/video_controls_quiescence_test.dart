@@ -48,7 +48,7 @@ void main() {
       SettingsService.resetForTesting();
       final settings = await SettingsService.getInstance();
 
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
       PlatformDetector.debugSetIsDesktopOSOverride(false);
 
       database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -63,7 +63,7 @@ void main() {
 
     tearDown(() async {
       LinuxKeepAlive.debugIsLinuxOverride = null;
-      TvDetectionService.debugSetAppleTVOverride(null);
+      TvDetectionService.debugSetTvOverride(null);
       PlatformDetector.debugSetIsDesktopOSOverride(null);
       volume.dispose();
       playbackState.dispose();

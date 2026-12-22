@@ -370,7 +370,7 @@ class _UseExternalPlayerPref extends Pref<bool> {
 class _AudioPassthroughPref extends Pref<bool> {
   const _AudioPassthroughPref() : super('audio_passthrough');
   @override
-  bool get resolvedDefault => PlatformDetector.isAppleTV() || (Platform.isAndroid && PlatformDetector.isTV());
+  bool get resolvedDefault => Platform.isAndroid && PlatformDetector.isTV();
 
   @override
   bool readFrom(BaseSharedPreferencesService svc) {

@@ -972,7 +972,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
   // answers them, so the "Not in your library" row shows.
   List<Map<String, Object?>>? outsideTitles,
 }) async {
-  TvDetectionService.debugSetAppleTVOverride(true);
+  TvDetectionService.debugSetTvOverride(true);
   tester.view.devicePixelRatio = 1.0;
   tester.view.physicalSize = const Size(1280, 720);
   addTearDown(() {
@@ -1119,7 +1119,7 @@ void _resetGlobalTestState() {
   SelectKeyUpSuppressor.clearSuppression();
   BackKeyUpSuppressor.clearSuppression();
   BackKeyCoordinator.clear();
-  TvDetectionService.debugSetAppleTVOverride(null);
+  TvDetectionService.debugSetTvOverride(null);
   TvDetectionService.setForceTVSync(false);
   SettingsService.resetForTesting();
 }

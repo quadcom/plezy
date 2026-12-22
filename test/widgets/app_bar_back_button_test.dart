@@ -63,8 +63,8 @@ void main() {
   });
 
   group('on a TV', () {
-    setUp(() => TvDetectionService.debugSetAppleTVOverride(true));
-    tearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    setUp(() => TvDetectionService.debugSetTvOverride(true));
+    tearDown(() => TvDetectionService.debugSetTvOverride(null));
 
     testWidgets('builds nothing: the remote has its own Back key', (tester) async {
       final focusNode = FocusNode(debugLabel: 'back_button_tv');

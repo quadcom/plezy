@@ -97,10 +97,10 @@ void main() {
   setUp(() {
     resetSharedPreferencesForTest();
     LocaleSettings.setLocaleSync(AppLocale.en);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
   });
 
-  tearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+  tearDown(() => TvDetectionService.debugSetTvOverride(null));
 
   Widget section(_FakeBackend backend, {List<PlezyFinSwitchResult>? applied, VoidCallback? onSwitched}) =>
       PlezyFinPeopleSection(

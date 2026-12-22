@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Jellyfin'de Hızlı Bağlantı'yı açın ve bu kodu girin.",
     "quickConnectWaiting": "Onay bekleniyor…",
     "quickConnectCancel": "İptal",
-    "quickConnectExpired": "Hızlı Bağlantı süresi doldu. Tekrar deneyin.",
-    "localDataRecoveryRequired": "Plezy yerel giriş ve bekleyen oynatma verilerini güvenli bir şekilde kurtaramadı. Lütfen tekrar giriş yapın."
+    "quickConnectExpired": "Hızlı Bağlantı süresi doldu. Tekrar deneyin."
   },
   "common": {
     "cancel": "İptal",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Video tünellemeyi kullan. HDR oynatmada siyah ekran görünüyorsa veya hareket takılıyorsa devre dışı bırakın.",
     "audioPassthrough": "Ses Doğrudan Geçişi (Passthrough)",
     "audioPassthroughDescription": "Dolby/DTS sesleri yeniden kodlamadan alıcınıza veya TV'nize göndererek çevreleyen sesi korur. Ses gelmiyorsa kapatın.",
-    "audioPassthroughDescriptionAppleTv": "Atmos dahil Dolby Digital Plus için Apple'ın yerel Dolby çözücüsünü kullanın. DTS ve TrueHD yine çok kanallı PCM olarak oynatılır. Ses gelmiyorsa kapatın.",
     "audioPassthroughOverriddenByNormalization": "Ses normalleştirme açıkken kapalıdır",
     "audioDownmix": "Stereo'ya Dönüştür (Downmix)",
     "audioDownmixDescription": "Çevreleyen sesi stereo hoparlörler veya kulaklıklar için iki kanala dönüştürür",
@@ -1859,10 +1857,6 @@
     "hdrToneMappingFailed": "HDR ton eşleme değiştirilemedi — önceki mod hâlâ etkin.",
     "audioOutput": "Ses Çıkışı",
     "performanceOverlay": "Performans Katmanı",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Çevreleyen Ses",
-    "audioOutputSpatial": "Uzamsal Ses",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Ses Yüksekliğini Normalleştir",
     "audioNormalizationDisablesPassthrough": "Sesi PCM'e çözer; bu açıkken doğrudan geçiş kapalıdır",

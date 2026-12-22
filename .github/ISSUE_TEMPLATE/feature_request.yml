@@ -56,7 +56,6 @@ body:
         - Windows
         - macOS
         - Android TV
-        - tvOS
         - Linux
         - All platforms
     validations:

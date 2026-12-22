@@ -51,7 +51,7 @@ void main() {
 
     // Phone layout: the touch pointer pipeline and the post-frame device
     // adjustment hook are wired only when isMobile(context) && !isTV().
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
 
     adjustmentCalls = <MethodCall>[];
@@ -84,7 +84,7 @@ void main() {
 
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(adjustmentChannel, null);
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     volume.dispose();
     playbackState.dispose();

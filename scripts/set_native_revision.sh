@@ -10,14 +10,13 @@
 # release upstream, and the pin names the exact bytes we ship on every
 # platform, not just Apple.
 #
-# Ten tracked files carry that pin and must move together:
+# Seven tracked files carry that pin and must move together:
 #   <p>/Runner.xcodeproj/project.pbxproj                                  the requirement
 #   <p>/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/...      the SwiftPM lock
 #   <p>/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved           Xcode's duplicate lock
-# for p in ios, macos, tvos, plus the root mpv-build.lock.json. The duplicate
+# for p in ios and macos, plus the root mpv-build.lock.json. The duplicate
 # SwiftPM locks are not redundant to us: scripts/checks/check_apple_spm_locks.py
-# fails the build when a pair drifts, and tvos/scripts/test_wire_mpv.rb asserts
-# all ten sites name one commit.
+# fails the build when a pair drifts.
 #
 # mpv-build.lock.json is how the non-Apple platforms consume the same pin.
 # JSON cannot carry comments, so its schema lives here:
@@ -25,7 +24,7 @@
 #   {
 #     "formatVersion": 1,
 #     "repo": "edde746/mpv-build",         the GitHub repo the commit lives in
-#     "commit": "<full-40-char-sha>",       must equal the nine Apple pin sites
+#     "commit": "<full-40-char-sha>",       must equal the six Apple pin sites
 #     "artifacts": {                        one entry per published non-apple group
 #       "<group>": {                        android | linux | windows
 #         "key": "<12-hex>",               the group's content-address key
@@ -229,7 +228,7 @@ fetch_manifest versions.json
 PROJECTS=()
 LOCKS=()
 MISSING=()
-for platform in ios macos tvos; do
+for platform in ios macos; do
   PROJECTS+=("$platform/Runner.xcodeproj/project.pbxproj")
   LOCKS+=("$platform/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved")
   LOCKS+=("$platform/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved")
@@ -251,7 +250,7 @@ MPV_BUILD_REVISION="$REVISION" MPV_BUILD_MANIFEST_DIR="$MANIFEST_DIR" MPV_BUILD_
 """Rewrite the native requirement, SwiftPM pins, and mpv-build.lock.json.
 
 Every file is parsed and rewritten in memory first; nothing is written unless
-all nine Apple edits are unambiguous and the lock can be derived completely,
+all six Apple edits are unambiguous and the lock can be derived completely,
 so a malformed file can never leave the pin half-moved. When the target repo
 differs from the one the pin sites carry, the pbxproj repositoryURL and its
 package-name comments, the Package.resolved location, and the identity SwiftPM

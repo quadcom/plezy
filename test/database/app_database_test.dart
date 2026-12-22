@@ -7,11 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/database/download_operations.dart';
-import 'package:plezy/database/tvos_database_recovery_store.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/models/download_models.dart';
-import 'package:plezy/services/base_shared_preferences_service.dart';
-import 'package:plezy/services/credential_vault.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../test_helpers/download_fixtures.dart';
@@ -148,14 +145,8 @@ class _AppDatabaseTestSuite {
         try {
           await wal.writeAsBytes([1, 2, 3]);
           await shm.writeAsBytes([4, 5, 6]);
-          final prefs = await BaseSharedPreferencesService.sharedCache();
 
-          final bootstrap = await AppDatabase.open(
-            isTvos: false,
-            databaseFile: file,
-            preferences: prefs,
-            executorFactory: (_) => NativeDatabase.memory(),
-          );
+          final bootstrap = await AppDatabase.open(databaseFile: file, executorFactory: (_) => NativeDatabase.memory());
           opened = bootstrap.database;
 
           expect(await wal.exists(), isFalse);
@@ -182,14 +173,8 @@ class _AppDatabaseTestSuite {
           await file.writeAsBytes([0x50, 0x4c, 0x45, 0x5a, 0x59]);
           await wal.writeAsBytes([1, 2, 3]);
           await shm.writeAsBytes([4, 5, 6]);
-          final prefs = await BaseSharedPreferencesService.sharedCache();
 
-          final bootstrap = await AppDatabase.open(
-            isTvos: false,
-            databaseFile: file,
-            preferences: prefs,
-            executorFactory: (_) => NativeDatabase.memory(),
-          );
+          final bootstrap = await AppDatabase.open(databaseFile: file, executorFactory: (_) => NativeDatabase.memory());
           opened = bootstrap.database;
 
           expect(await wal.readAsBytes(), [1, 2, 3]);
@@ -336,101 +321,7 @@ class _AppDatabaseTestSuite {
           db = AppDatabase.forTesting(NativeDatabase.memory());
         }
       });
-      test('tvOS protects legacy connection and profile tokens before the first recovery snapshot', () async {
-        await db.close();
-        resetSharedPreferencesForTest();
-        CredentialVault.resetKeyForTesting();
-        final tempDir = await Directory.systemTemp.createTemp('plezy_db_credential_recovery_test_');
-        final file = File('${tempDir.path}/plezy_downloads.db');
-        final prefs = await BaseSharedPreferencesService.sharedCache();
-        AppDatabase? seeded;
-        AppDatabase? opened;
-        const serverToken = 'legacy-server-token-canary';
-        const profileToken = 'legacy-profile-token-canary';
 
-        Future<void> expectProtectedConfig(String configJson) async {
-          final config = jsonDecode(configJson) as Map<String, dynamic>;
-          final protectedServerToken = config['accessToken'] as String;
-          expect(CredentialVault.isProtected(protectedServerToken), isTrue);
-          expect(await CredentialVault.reveal(protectedServerToken), serverToken);
-        }
-
-        try {
-          seeded = AppDatabase.forTesting(NativeDatabase(file));
-          await seeded.select(seeded.connections).get();
-          await seeded
-              .into(seeded.connections)
-              .insert(
-                ConnectionsCompanion.insert(
-                  id: 'jellyfin-connection',
-                  kind: 'jellyfin',
-                  displayName: 'Legacy PlezyFin',
-                  configJson: jsonEncode({
-                    'baseUrl': 'https://jellyfin.example',
-                    'serverName': 'PlezyFin',
-                    'serverMachineId': 'jellyfin-server',
-                    'userId': 'jellyfin-user',
-                    'userName': 'User',
-                    'accessToken': serverToken,
-                    'deviceId': 'device',
-                  }),
-                  createdAt: 1000,
-                ),
-              );
-          await seeded
-              .into(seeded.profiles)
-              .insert(
-                ProfilesCompanion.insert(
-                  id: 'profile-a',
-                  kind: 'local',
-                  displayName: 'Profile A',
-                  configJson: '{}',
-                  createdAt: 1000,
-                ),
-              );
-          await seeded
-              .into(seeded.profileConnections)
-              .insert(
-                ProfileConnectionsCompanion.insert(
-                  profileId: 'profile-a',
-                  connectionId: 'jellyfin-connection',
-                  userToken: const Value(profileToken),
-                  userIdentifier: 'jellyfin-user',
-                ),
-              );
-          await seeded.close();
-          seeded = null;
-
-          final bootstrap = await AppDatabase.open(isTvos: true, databaseFile: file, preferences: prefs);
-          opened = bootstrap.database;
-          expect(bootstrap.recoveryOutcome, TvosDatabaseRecoveryOutcome.adoptedExistingDatabase);
-
-          final connectionRow = await opened.select(opened.connections).getSingle();
-          final profileConnectionRow = await opened.select(opened.profileConnections).getSingle();
-          await expectProtectedConfig(connectionRow.configJson);
-          expect(CredentialVault.isProtected(profileConnectionRow.userToken), isTrue);
-          expect(await CredentialVault.reveal(profileConnectionRow.userToken), profileToken);
-
-          final identityRaw = prefs.getString(TvosDatabaseRecoveryStore.identityKey);
-          expect(identityRaw, isNotNull);
-          expect(identityRaw, isNot(contains(serverToken)));
-          expect(identityRaw, isNot(contains(profileToken)));
-          final envelope = jsonDecode(identityRaw!) as Map<String, dynamic>;
-          final recoveryRows = envelope['rows'] as Map<String, dynamic>;
-          final snapshotConnection = (recoveryRows['connections'] as List).single as Map<String, dynamic>;
-          final snapshotJoin = (recoveryRows['profileConnections'] as List).single as Map<String, dynamic>;
-          await expectProtectedConfig(snapshotConnection['configJson'] as String);
-          final snapshotProfileToken = snapshotJoin['userToken'] as String;
-          expect(CredentialVault.isProtected(snapshotProfileToken), isTrue);
-          expect(await CredentialVault.reveal(snapshotProfileToken), profileToken);
-        } finally {
-          await opened?.close();
-          await seeded?.close();
-          CredentialVault.resetKeyForTesting();
-          await tempDir.delete(recursive: true);
-          db = AppDatabase.forTesting(NativeDatabase.memory());
-        }
-      });
       test('v18 migration preserves v17 downloads and adds nullable SAF roots', () async {
         await db.close();
         final tempDir = await Directory.systemTemp.createTemp('plezy_db_v18_migration_test_');
@@ -626,12 +517,9 @@ class _AppDatabaseTestSuite {
           seeded = null;
 
           resetSharedPreferencesForTest();
-          final prefs = await BaseSharedPreferencesService.sharedCache();
           final openTracker = _EnsureOpenTrackingInterceptor();
           final bootstrap = await AppDatabase.open(
-            isTvos: false,
             databaseFile: file,
-            preferences: prefs,
             executorFactory: (databaseFile) => NativeDatabase(databaseFile).interceptWith(openTracker),
           );
           reopened = bootstrap.database;

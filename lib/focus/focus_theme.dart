@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/device_performance.dart';
 import '../theme/mono_tokens.dart';
-import '../utils/platform_detector.dart';
 
 class FocusTheme {
   FocusTheme._();
@@ -39,8 +38,7 @@ class FocusTheme {
   /// focus border on every press and reads as input lag next to the launcher.
   /// Successive presses (including hold-repeats) retarget the animation from
   /// wherever the row currently is, so a fast series still glides continuously.
-  static Duration navigationScrollDuration() =>
-      PlatformDetector.isAppleTV() ? const Duration(milliseconds: 500) : const Duration(milliseconds: 150);
+  static Duration navigationScrollDuration() => const Duration(milliseconds: 150);
 
   /// [radii] overrides [borderRadius] when per-corner radii are needed
   /// (M3E grouped cards: large outer / small inner corners).

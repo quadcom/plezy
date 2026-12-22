@@ -76,8 +76,8 @@ Future<void> _pumpRatingSheet(
   // is the same on every machine running the suite.
   PlatformDetector.debugSetIsDesktopOSOverride(true);
   addTearDown(() => PlatformDetector.debugSetIsDesktopOSOverride(null));
-  TvDetectionService.debugSetAppleTVOverride(false);
-  addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+  TvDetectionService.debugSetTvOverride(false);
+  addTearDown(() => TvDetectionService.debugSetTvOverride(null));
 
   final resolvedItem = item ?? testMediaItem(id: 'item-1', serverId: 'server-1', serverName: 'Living Room');
 

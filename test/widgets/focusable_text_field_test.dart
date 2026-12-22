@@ -13,7 +13,7 @@ import 'package:plezy/utils/platform_detector.dart';
 
 void main() {
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     TvDetectionService.setForceTVSync(false);
     GamepadService.debugNativeTextInputFocusHandler = null;
     // TV back tests arm the suppressor on KeyDown; a test ending mid-press
@@ -144,7 +144,7 @@ void main() {
   });
 
   testWidgets('hidden TV text field does not auto-open virtual keyboard', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _setTvSurfaceSize(tester);
     final controller = TextEditingController(text: 'query');
     final fieldFocusNode = FocusNode(debugLabel: 'hidden_search_field');
@@ -181,7 +181,7 @@ void main() {
   });
 
   testWidgets('TV virtual keyboard closes when its owning field unmounts', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _setTvSurfaceSize(tester);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'search_field');
@@ -217,7 +217,7 @@ void main() {
   });
 
   testWidgets('TV virtual keyboard does not immediately reopen after dismissal', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _setTvSurfaceSize(tester);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'search_field');
@@ -247,8 +247,8 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
   });
 
-  testWidgets('Apple TV automatic single-line input uses the platform field', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV automatic single-line input uses the platform field', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_name_field');
     addTearDown(controller.dispose);
@@ -270,8 +270,8 @@ void main() {
     expect(find.byKey(const Key('tv_virtual_keyboard_panel')), findsNothing);
   });
 
-  testWidgets('Apple TV native Done deactivates input before D-pad navigation', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV native Done deactivates input before D-pad navigation', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final nextFocusNode = FocusNode(debugLabel: 'save_button');
@@ -317,8 +317,8 @@ void main() {
     expect(find.byKey(const Key('tv_virtual_keyboard_panel')), findsNothing);
   });
 
-  testWidgets('Apple TV native Go submits once and deactivates input', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV native Go submits once and deactivates input', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController(text: 'https://jellyfin.example.com');
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final submissions = <String>[];
@@ -355,8 +355,8 @@ void main() {
     expect(submissions, ['https://jellyfin.example.com']);
   });
 
-  testWidgets('Apple TV native submit fires both onEditingComplete and onSubmitted', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV native submit fires both onEditingComplete and onSubmitted', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController(text: 'https://jellyfin.example.com');
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final submissions = <String>[];
@@ -393,60 +393,8 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isTrue);
   });
 
-  testWidgets('Apple TV keeps field focus when the platform dismisses the keyboard', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    final controller = TextEditingController();
-    final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
-    final nextFocusNode = FocusNode(debugLabel: 'save_button');
-    addTearDown(controller.dispose);
-    addTearDown(fieldFocusNode.dispose);
-    addTearDown(nextFocusNode.dispose);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Column(
-            children: [
-              FocusableTextField(
-                controller: controller,
-                focusNode: fieldFocusNode,
-                onNavigateDown: nextFocusNode.requestFocus,
-              ),
-              FilledButton(focusNode: nextFocusNode, onPressed: () {}, child: const Text('Save')),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    fieldFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    await _raiseNativeInput(tester);
-    expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isFalse);
-
-    // UIKit dismissing the tvOS keyboard closes the connection with no
-    // performAction; EditableText.connectionClosed then unfocuses the field.
-    tester.testTextInput.log.clear();
-    tester.testTextInput.closeConnection();
-    await tester.pumpAndSettle();
-
-    expect(fieldFocusNode.hasPrimaryFocus, isTrue, reason: 'dismissal must not strand focus');
-    expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isTrue);
-    final afterDismissal = tester.testTextInput.log.map((call) => call.method);
-    expect(afterDismissal, isNot(contains('TextInput.setClient')));
-    expect(afterDismissal, isNot(contains('TextInput.show')));
-
-    // The field is still usable: Select raises input again, D-pad still leaves.
-    await _raiseNativeInput(tester);
-    expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isFalse);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pumpAndSettle();
-    expect(nextFocusNode.hasPrimaryFocus, isTrue);
-  });
-
-  testWidgets('Apple TV dismissal does not steal focus from a scope claimed meanwhile', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV dismissal does not steal focus from a scope claimed meanwhile', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final rivalScope = FocusScopeNode(debugLabel: 'rival_sheet_scope');
@@ -483,66 +431,8 @@ void main() {
     expect(fieldFocusNode.hasPrimaryFocus, isFalse, reason: 'must not steal focus from the rival scope');
   });
 
-  testWidgets('Apple TV first focus opens once, dismissal and refocus stay closed, Select reopens', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    final controller = TextEditingController();
-    final fieldFocusNode = FocusNode(debugLabel: 'native_field');
-    final otherFocusNode = FocusNode(debugLabel: 'next_button');
-    addTearDown(controller.dispose);
-    addTearDown(fieldFocusNode.dispose);
-    addTearDown(otherFocusNode.dispose);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Column(
-            children: [
-              // Defaulted: exercises `automatic` opening only on first focus.
-              FocusableTextField(controller: controller, focusNode: fieldFocusNode),
-              Focus(focusNode: otherFocusNode, child: const SizedBox.shrink()),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    bool readOnly() => tester.widget<TextField>(find.byType(TextField)).readOnly;
-    List<String> drain() {
-      final methods = tester.testTextInput.log.map((call) => call.method).toList();
-      tester.testTextInput.log.clear();
-      return methods;
-    }
-
-    // 1. First focus raises input once.
-    drain();
-    fieldFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    expect(readOnly(), isFalse, reason: 'first focus should open');
-    expect(drain().where((m) => m == 'TextInput.show'), hasLength(1));
-
-    // 2. UIKit dismissal keeps focus and does not reopen.
-    tester.testTextInput.closeConnection();
-    await tester.pumpAndSettle();
-    expect(fieldFocusNode.hasPrimaryFocus, isTrue, reason: 'dismissal must not strand focus');
-    expect(readOnly(), isTrue);
-    expect(drain(), isNot(contains('TextInput.show')));
-
-    // 3. Navigating away and back stays closed.
-    otherFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    drain();
-    fieldFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    expect(readOnly(), isTrue, reason: 'refocus must not reopen');
-    expect(drain(), isNot(contains('TextInput.show')));
-
-    // 4. Select always reopens.
-    await _raiseNativeInput(tester);
-    expect(readOnly(), isFalse);
-  });
-
-  testWidgets('Apple TV controller closes native input without losing field focus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV controller closes native input without losing field focus', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final textInputController = TvTextInputController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_search_field');
@@ -573,8 +463,8 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isTrue);
   });
 
-  testWidgets('Apple TV navigation resumes after native keyboard dismissal', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV navigation resumes after native keyboard dismissal', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final nextFocusNode = FocusNode(debugLabel: 'save_button');
@@ -612,8 +502,8 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isTrue);
   });
 
-  testWidgets('Apple TV Menu dismissal does not also invoke app back', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV Menu dismissal does not also invoke app back', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     var backCount = 0;
@@ -647,8 +537,8 @@ void main() {
     expect(backCount, 1);
   });
 
-  testWidgets('Apple TV Select reopens native input after dismissal', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV Select reopens native input after dismissal', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     addTearDown(controller.dispose);
@@ -678,8 +568,8 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isFalse);
   });
 
-  testWidgets('Apple TV after-first-focus waits for explicit Select', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV after-first-focus waits for explicit Select', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     addTearDown(controller.dispose);
@@ -708,8 +598,8 @@ void main() {
     expect(find.byKey(const Key('tv_virtual_keyboard_panel')), findsNothing);
   });
 
-  testWidgets('Apple TV after-first-focus auto-opens on refocus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+  testWidgets('TV after-first-focus auto-opens on refocus', (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'native_url_field');
     final otherFocusNode = FocusNode(debugLabel: 'next_button');
@@ -744,51 +634,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isFalse);
-  });
-
-  testWidgets('Apple TV automatic auto-open fires once, then stays closed on every refocus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    final controller = TextEditingController();
-    final fieldFocusNode = FocusNode(debugLabel: 'native_field');
-    final otherFocusNode = FocusNode(debugLabel: 'next_button');
-    addTearDown(controller.dispose);
-    addTearDown(fieldFocusNode.dispose);
-    addTearDown(otherFocusNode.dispose);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Column(
-            children: [
-              // No tvTextInputAutoOpenBehavior: exercises the `automatic`
-              // default, which opens only on first focus on native tvOS.
-              FocusableTextField(controller: controller, focusNode: fieldFocusNode),
-              Focus(focusNode: otherFocusNode, child: const SizedBox.shrink()),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    bool readOnly() => tester.widget<TextField>(find.byType(TextField)).readOnly;
-
-    fieldFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    expect(readOnly(), isFalse, reason: 'first focus should raise input');
-
-    // Every later entry stays closed. Reopening on every focus entry is what
-    // made D-pad traversal of a form unusable; `afterFirstFocus` would also
-    // reopen from entry 2 onwards.
-    for (var entry = 2; entry <= 4; entry++) {
-      otherFocusNode.requestFocus();
-      await tester.pumpAndSettle();
-      fieldFocusNode.requestFocus();
-      await tester.pumpAndSettle();
-      expect(readOnly(), isTrue, reason: 'focus entry $entry must not raise the system keyboard');
-    }
-
-    await _raiseNativeInput(tester);
-    expect(readOnly(), isFalse);
   });
 
   group('Android TV native IME visibility', () {
@@ -1033,7 +878,7 @@ void main() {
   });
 
   testWidgets('Android TV native keyboard done uses D-pad navigation', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1073,7 +918,7 @@ void main() {
   });
 
   testWidgets('Android TV automatic single-line input uses the platform field', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1099,7 +944,7 @@ void main() {
   });
 
   testWidgets('Android TV automatic multiline input uses the platform field', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1130,7 +975,7 @@ void main() {
   });
 
   testWidgets('Android TV after-first-focus skips initial auto-open and opens on refocus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     await _setTvSurfaceSize(tester);
@@ -1177,7 +1022,7 @@ void main() {
   });
 
   testWidgets('Android TV after-first-focus opens on explicit select', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     await _setTvSurfaceSize(tester);
@@ -1212,7 +1057,7 @@ void main() {
   });
 
   testWidgets('Android TV dismissed-keyboard remote keys navigate, reopen, and consume back', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1302,7 +1147,7 @@ void main() {
   testWidgets('Android TV back that closes a native session claims the whole press even without onBack', (
     tester,
   ) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     addTearDown(BackKeyCoordinator.clear);
@@ -1360,7 +1205,7 @@ void main() {
   testWidgets('Android TV back that moves focus off the field cannot double-fire on the orphaned KeyUp', (
     tester,
   ) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     addTearDown(BackKeyCoordinator.clear);
@@ -1426,7 +1271,7 @@ void main() {
   });
 
   testWidgets('Android TV stale back suppression never swallows the next press', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     addTearDown(BackKeyCoordinator.clear);
@@ -1484,7 +1329,7 @@ void main() {
   });
 
   testWidgets('Android TV platform focus hint tracks activation, not focus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     const channel = MethodChannel('com.plezy/text_input');
@@ -1545,7 +1390,7 @@ void main() {
   });
 
   testWidgets('Android TV native text input focus is reported to platform', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     const channel = MethodChannel('com.plezy/text_input');
@@ -1604,7 +1449,7 @@ void main() {
   });
 
   testWidgets('Android TV physical keyboard text keys edit the TV field', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1643,7 +1488,7 @@ void main() {
   });
 
   testWidgets('Android TV physical keyboard backspace deletes existing text from end', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController(text: 'query');
@@ -1681,7 +1526,7 @@ void main() {
     // `isPhysicalKeyboardEnter` matched select+keyboard and routed through
     // `_submitTextInput`, which silently triggered form submit on every
     // dpad center press (e.g. immediate validation error on empty fields).
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _setTvSurfaceSize(tester);
     final controller = TextEditingController(text: 'query');
     final fieldFocusNode = FocusNode(debugLabel: 'search_field');
@@ -1712,7 +1557,7 @@ void main() {
   });
 
   testWidgets('tvOS text field handles physical keyboard text editing through virtual keyboard', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _setTvSurfaceSize(tester);
     final controller = TextEditingController();
     final fieldFocusNode = FocusNode(debugLabel: 'search_field');
@@ -1768,7 +1613,7 @@ void main() {
   });
 
   testWidgets('TV hardware input replaces a reversed text selection', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     final controller = TextEditingController(text: 'ab')
       ..selection = const TextSelection(baseOffset: 2, extentOffset: 0);
     final fieldFocusNode = FocusNode(debugLabel: 'selection_field');
@@ -1797,7 +1642,7 @@ void main() {
   });
 
   testWidgets('TV hardware caret and deletion stay on grapheme boundaries', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     final controller = TextEditingController();
@@ -1877,7 +1722,7 @@ void main() {
   });
 
   testWidgets('grapheme deletion preserves formatter and callback ordering', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     const grapheme = '👨‍👩‍👧‍👦';
@@ -1921,7 +1766,7 @@ void main() {
     expect(changes, ['AB']);
   });
   testWidgets('TV keyboard done resolves callbacks against the latest field widget', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     await _setTvSurfaceSize(tester);
@@ -1970,7 +1815,7 @@ void main() {
   });
 
   testWidgets('TV keyboard done prefers the latest onSubmitted over navigation', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     await _setTvSurfaceSize(tester);
@@ -2022,7 +1867,7 @@ void main() {
   });
 
   testWidgets('TV keyboard stays closed when done keeps field focus', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     await TvDetectionService.getInstance(forceTv: true);
     TvDetectionService.setForceTVSync(true);
     await _setTvSurfaceSize(tester);
@@ -2060,35 +1905,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('tv_virtual_keyboard_panel')), findsOneWidget);
-  });
-
-  testWidgets('tvOS keyboard enter inserts newline for multiline text field', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(true);
-    final controller = TextEditingController(text: 'a');
-    final fieldFocusNode = FocusNode(debugLabel: 'notes_field');
-    addTearDown(controller.dispose);
-    addTearDown(fieldFocusNode.dispose);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: FocusableTextField(
-            controller: controller,
-            focusNode: fieldFocusNode,
-            keyboardType: TextInputType.multiline,
-            maxLines: 2,
-          ),
-        ),
-      ),
-    );
-
-    fieldFocusNode.requestFocus();
-    await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
-
-    expect(controller.text, 'a\n');
-    expect(find.byType(Dialog), findsNothing);
   });
 }
 

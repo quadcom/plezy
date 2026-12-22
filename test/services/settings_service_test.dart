@@ -18,7 +18,7 @@ void main() {
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     TvDetectionService.debugSetAutomotiveOverride(null);
   });
 
@@ -309,12 +309,12 @@ void main() {
   });
 
   group('SettingsService platform gates', () {
-    test('audio passthrough stays available on Apple TV and non-macOS desktop, never macOS', () {
+    test('audio passthrough stays available on TV and non-macOS desktop, never macOS', () {
       // Platform.is* is unmockable, so the desktop expectation follows the
       // test host: hidden on a macOS host (#1964), available elsewhere.
       expect(PlatformDetector.supportsAudioPassthrough(), Platform.isMacOS ? isFalse : isTrue);
 
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
 
       expect(PlatformDetector.supportsAudioPassthrough(), isTrue);
     });
@@ -332,30 +332,11 @@ void main() {
       expect(settings.read(SettingsService.audioPassthrough), isFalse);
     });
 
-    test('audio passthrough defaults on for Apple TV until the viewer turns it off (#1300)', () async {
-      final settings = await SettingsService.getInstance();
-      TvDetectionService.debugSetAppleTVOverride(true);
-
-      expect(settings.read(SettingsService.audioPassthrough), isTrue);
-
-      await settings.write(SettingsService.audioPassthrough, false);
-      expect(settings.read(SettingsService.audioPassthrough), isFalse);
-    });
-
-    test('forces external player off on Apple TV even when stored enabled', () async {
-      final settings = await SettingsService.getInstance();
-      await settings.write(SettingsService.useExternalPlayer, true);
-
-      TvDetectionService.debugSetAppleTVOverride(true);
-
-      expect(settings.read(SettingsService.useExternalPlayer), isFalse);
-    });
-
-    test('forces auto PiP off on Apple TV even when stored enabled', () async {
+    test('forces auto PiP off on TV even when stored enabled', () async {
       final settings = await SettingsService.getInstance();
       await settings.write(SettingsService.autoPip, true);
 
-      TvDetectionService.debugSetAppleTVOverride(true);
+      TvDetectionService.debugSetTvOverride(true);
 
       expect(settings.read(SettingsService.autoPip), isFalse);
     });

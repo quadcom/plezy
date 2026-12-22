@@ -54,19 +54,17 @@ class GeneralSettingsScreen extends StatelessWidget {
           ],
         ),
 
-        // Apple TV never offers downloads, so there is nothing to switch off.
-        if (!PlatformDetector.isAppleTV())
-          SettingsGroup(
-            title: t.navigation.downloads,
-            children: [
-              SettingSwitchTile(
-                pref: SettingsService.enableDownloads,
-                icon: Symbols.download_rounded,
-                title: t.settings.enableDownloads,
-                subtitle: t.settings.enableDownloadsDescription,
-              ),
-            ],
-          ),
+        SettingsGroup(
+          title: t.navigation.downloads,
+          children: [
+            SettingSwitchTile(
+              pref: SettingsService.enableDownloads,
+              icon: Symbols.download_rounded,
+              title: t.settings.enableDownloads,
+              subtitle: t.settings.enableDownloadsDescription,
+            ),
+          ],
+        ),
 
         if (PlatformDetector.isDesktopOS())
           SettingsGroup(

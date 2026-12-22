@@ -51,7 +51,7 @@ void main() {
     await settings.write(SettingsService.seekTimeSmall, 10);
 
     // Phone layout: the skip zones only exist when PlatformDetector.isMobile.
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
 
     database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -64,7 +64,7 @@ void main() {
   });
 
   tearDown(() async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     volume.dispose();
     playbackState.dispose();

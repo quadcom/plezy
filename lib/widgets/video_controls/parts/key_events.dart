@@ -175,7 +175,7 @@ extension _PlayerVideoControlsKeyEventMethods on _PlayerVideoControlsState {
 
     // Native key events also continue through the focus tree after global
     // handlers run. Player navigation must only mutate state there.
-    if (classifyPlayerNavigationKey(event, isAppleTV: PlatformDetector.isAppleTV()) != PlayerNavigationKey.none) {
+    if (classifyPlayerNavigationKey(event) != PlayerNavigationKey.none) {
       return false;
     }
 
@@ -210,7 +210,7 @@ extension _PlayerVideoControlsKeyEventMethods on _PlayerVideoControlsState {
   }
 
   KeyEventResult _handleControlsKeyEvent(KeyEvent event, bool isMobile) {
-    final navigationKey = classifyPlayerNavigationKey(event, isAppleTV: PlatformDetector.isAppleTV());
+    final navigationKey = classifyPlayerNavigationKey(event);
     final navigationResult = _handleLocalPlayerNavigationKeyEvent(event, navigationKey, isMobile);
     if (navigationResult != KeyEventResult.ignored) {
       return navigationResult;

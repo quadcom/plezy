@@ -715,8 +715,7 @@ void main() {
   group('MediaContextMenu actions', () {
     testWidgets('audio playlist play and shuffle actions use music playback', (tester) async {
       LocaleSettings.setLocaleSync(AppLocale.en);
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      await _tvWithoutDownloads();
 
       final tracks = [
         testMediaItem(
@@ -826,8 +825,7 @@ void main() {
 
     testWidgets('Jellyfin video playlist context Play exposes cancellable loading', (tester) async {
       LocaleSettings.setLocaleSync(AppLocale.en);
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      await _tvWithoutDownloads();
 
       final client = _AudioPlaylistClient([
         testMediaItem(
@@ -901,8 +899,7 @@ void main() {
 
     testWidgets('file info client resolution failure shows an error without popping another route', (tester) async {
       LocaleSettings.setLocaleSync(AppLocale.en);
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      await _tvWithoutDownloads();
 
       final manager = MultiServerManager();
       final multiServerProvider = testMultiServerProvider(manager);
@@ -958,8 +955,7 @@ void main() {
 
     testWidgets('file info spinner is dismissed when the launching card unmounts mid-fetch', (tester) async {
       LocaleSettings.setLocaleSync(AppLocale.en);
-      TvDetectionService.debugSetAppleTVOverride(true);
-      addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+      await _tvWithoutDownloads();
 
       // Gate the item detail fetch so the launching card can be unmounted
       // while getFileInfo is still pending.
@@ -1411,8 +1407,7 @@ Future<GlobalKey<MediaContextMenuState>> _pumpMovieMenu(
   Widget Function(Widget menu)? wrapMenu,
 }) async {
   LocaleSettings.setLocaleSync(AppLocale.en);
-  TvDetectionService.debugSetAppleTVOverride(true);
-  addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+  await _tvWithoutDownloads();
 
   final client = testJellyfinClient(handler: (_) async => http.Response('not found', 404));
   final manager = MultiServerManager()..debugRegisterJellyfinClientForTesting(client);
@@ -1584,8 +1579,7 @@ Future<GlobalKey<MediaContextMenuState>> _pumpJellyfinItemMenu(
   bool onPushedRoute = false,
 }) async {
   LocaleSettings.setLocaleSync(AppLocale.en);
-  TvDetectionService.debugSetAppleTVOverride(true);
-  addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+  await _tvWithoutDownloads();
 
   final client = JellyfinClient.forTesting(
     connection: testJellyfinConnection(isAdministrator: isAdministrator),
@@ -1975,8 +1969,7 @@ _pumpWatchlistMenu(
   Map<String, String> providerIds = const {},
 }) async {
   LocaleSettings.setLocaleSync(AppLocale.en);
-  TvDetectionService.debugSetAppleTVOverride(true);
-  addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+  await _tvWithoutDownloads();
 
   final db = AppDatabase.forTesting(NativeDatabase.memory());
   JellyfinApiCache.initialize(db);
@@ -2034,4 +2027,21 @@ _pumpWatchlistMenu(
     ),
   );
   return (menuKey: menuKey, item: item, catalogSources: catalogSources);
+}
+
+/// TV form factor with downloads off. These menus were covered on the old Apple
+/// TV override, which never offered downloads, so their trees carry no
+/// DownloadProvider.
+Future<void> _tvWithoutDownloads() async {
+  TvDetectionService.debugSetTvOverride(true);
+  addTearDown(() => TvDetectionService.debugSetTvOverride(null));
+  final existing = SettingsService.instanceOrNull;
+  if (existing == null) {
+    resetSharedPreferencesForTest(initialAsync: {'enable_downloads': false});
+    await SettingsService.getInstance();
+    return;
+  }
+  final before = existing.read(SettingsService.enableDownloads);
+  await existing.write(SettingsService.enableDownloads, false);
+  addTearDown(() => existing.write(SettingsService.enableDownloads, before));
 }

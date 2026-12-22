@@ -48,12 +48,12 @@ Future<void> _pumpHandler(WidgetTester tester, KeyEventResult Function(KeyEvent 
 void main() {
   setUp(() {
     PlatformDetector.debugSetIsDesktopOSOverride(true);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
   });
 
   tearDown(() {
     PlatformDetector.debugSetIsDesktopOSOverride(null);
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
   });
 
   testWidgets('the exact platform chord invokes once and key repeat does not refresh again', (tester) async {
@@ -84,7 +84,7 @@ void main() {
     await _sendChord(tester, _platformModifier());
 
     PlatformDetector.debugSetIsDesktopOSOverride(true);
-    TvDetectionService.debugSetAppleTVOverride(true);
+    TvDetectionService.debugSetTvOverride(true);
     await _sendChord(tester, _platformModifier());
 
     expect(refreshes, 0);

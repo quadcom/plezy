@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Öffne Quick Connect in Jellyfin und gib diesen Code ein.",
     "quickConnectWaiting": "Warte auf Bestätigung…",
     "quickConnectCancel": "Abbrechen",
-    "quickConnectExpired": "Quick Connect ist abgelaufen. Versuche es erneut.",
-    "localDataRecoveryRequired": "Plezy konnte lokale Anmeldedaten und ausstehende Wiedergabedaten nicht sicher wiederherstellen. Bitte melde dich erneut an."
+    "quickConnectExpired": "Quick Connect ist abgelaufen. Versuche es erneut."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Video-Tunneling verwenden. Deaktivieren, wenn HDR-Wiedergabe schwarzes Video zeigt oder Bewegungen ruckeln.",
     "audioPassthrough": "Audio-Durchleitung",
     "audioPassthroughDescription": "Dolby/DTS-Audio ohne Neukodierung an deinen Receiver oder Fernseher senden und Surround-Sound erhalten. Deaktivieren, wenn kein Ton zu hören ist.",
-    "audioPassthroughDescriptionAppleTv": "Apples nativen Dolby-Decoder für Dolby Digital Plus einschließlich Atmos verwenden. DTS und TrueHD werden weiterhin als Mehrkanal-PCM wiedergegeben. Deaktivieren, wenn kein Ton zu hören ist.",
     "audioPassthroughOverriddenByNormalization": "Aus, solange die Lautstärkenormalisierung aktiv ist",
     "audioDownmix": "Auf Stereo heruntermischen",
     "audioDownmixDescription": "Surround-Ton für Stereolautsprecher oder Kopfhörer auf zwei Kanäle heruntermischen",
@@ -1859,10 +1857,6 @@
     "hdrToneMappingFailed": "Das HDR-Tone-Mapping konnte nicht geändert werden – der vorherige Modus ist weiterhin aktiv.",
     "audioOutput": "Audioausgabe",
     "performanceOverlay": "Leistungsanzeige",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Surround",
-    "audioOutputSpatial": "Räumliches Audio",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Lautstärke normalisieren",
     "audioNormalizationDisablesPassthrough": "Dekodiert Audio zu PCM; Durchleitung ist aus, solange dies aktiv ist",

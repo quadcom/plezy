@@ -55,7 +55,7 @@ void main() {
 
     // Phone layout: the touch pointer pipeline is wired only when
     // PlatformDetector.isMobile(context) && !PlatformDetector.isTV().
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(false);
 
     database = AppDatabase.forTesting(NativeDatabase.memory());
@@ -70,7 +70,7 @@ void main() {
   });
 
   tearDown(() async {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     volume.dispose();
     playbackState.dispose();

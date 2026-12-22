@@ -123,12 +123,12 @@ void main() {
 
   setUp(() {
     LocaleSettings.setLocaleSync(AppLocale.en);
-    TvDetectionService.debugSetAppleTVOverride(false);
+    TvDetectionService.debugSetTvOverride(false);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
   });
 
   tearDown(() {
-    TvDetectionService.debugSetAppleTVOverride(null);
+    TvDetectionService.debugSetTvOverride(null);
     PlatformDetector.debugSetIsDesktopOSOverride(null);
   });
 
@@ -138,7 +138,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    TvDetectionService.debugSetAppleTVOverride(isTv);
+    TvDetectionService.debugSetTvOverride(isTv);
     PlatformDetector.debugSetIsDesktopOSOverride(!isTv);
 
     addTearDown(service.dispose);

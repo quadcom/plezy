@@ -224,7 +224,7 @@ class AgentSettingsCommands {
       case 'match_refresh_rate' || 'match_dynamic_range':
         if (!Platform.isWindows) return 'This display matching setting is Windows-only.';
       case 'display_switch_delay':
-        if (!PlatformDetector.isAppleTV() && !Platform.isWindows && !Platform.isAndroid) {
+        if (!Platform.isWindows && !Platform.isAndroid) {
           return 'Display switching delay is unavailable on this platform.';
         }
       case 'enable_hdr':
@@ -255,12 +255,6 @@ class AgentSettingsCommands {
         if (mobile) return 'Mobile playback uses touch gestures instead.';
       case 'download_location':
         if (Platform.isIOS) return 'Apple sandbox download location selection is not supported by the current app.';
-      case 'download_on_wifi_only' ||
-          'auto_remove_watched_downloads' ||
-          'download_include_specials' ||
-          'download_quality_preset' ||
-          'download_audio_format':
-        if (PlatformDetector.isAppleTV()) return 'Downloads are unavailable on Apple TV.';
     }
     return null;
   }

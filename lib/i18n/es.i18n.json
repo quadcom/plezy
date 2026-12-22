@@ -9,8 +9,7 @@
     "quickConnectInstructions": "Abre Quick Connect en Jellyfin e introduce este código.",
     "quickConnectWaiting": "Esperando aprobación…",
     "quickConnectCancel": "Cancelar",
-    "quickConnectExpired": "Quick Connect caducó. Inténtalo de nuevo.",
-    "localDataRecoveryRequired": "Plezy no pudo recuperar de forma segura los datos locales de inicio de sesión ni la reproducción pendiente. Vuelve a iniciar sesión."
+    "quickConnectExpired": "Quick Connect caducó. Inténtalo de nuevo."
   },
   "common": {
     "cancel": "Cancelar",
@@ -325,7 +324,6 @@
     "tunneledPlaybackDescription": "Usar tunelización de video. Desactívala si HDR muestra video negro o el movimiento se entrecorta.",
     "audioPassthrough": "Transferencia directa de audio",
     "audioPassthroughDescription": "Envía el audio Dolby/DTS a tu receptor o TV sin recodificar, conservando el sonido envolvente. Desactívala si no tienes sonido.",
-    "audioPassthroughDescriptionAppleTv": "Usa el decodificador Dolby nativo de Apple para Dolby Digital Plus, incluido Atmos. DTS y TrueHD se siguen reproduciendo como PCM multicanal. Desactívalo si no tienes sonido.",
     "audioPassthroughOverriddenByNormalization": "Desactivada mientras la normalización de volumen esté activada",
     "audioDownmix": "Mezclar a estéreo",
     "audioDownmixDescription": "Mezcla el sonido envolvente a dos canales para altavoces estéreo o auriculares",
@@ -1859,10 +1857,6 @@
     "hdrToneMappingFailed": "No se pudo cambiar el mapeo de tonos HDR; el modo anterior sigue activo.",
     "audioOutput": "Salida de audio",
     "performanceOverlay": "Indicador de rendimiento",
-    "audioOutputDolbyAtmos": "Dolby Atmos",
-    "audioOutputDolbyAudio": "Dolby Audio",
-    "audioOutputSurround": "Envolvente",
-    "audioOutputSpatial": "Audio espacial",
     "audioOutputStereo": "Estéreo",
     "audioNormalization": "Normalizar volumen",
     "audioNormalizationDisablesPassthrough": "Decodifica el audio a PCM; la transferencia directa está desactivada mientras esta opción esté activa",
