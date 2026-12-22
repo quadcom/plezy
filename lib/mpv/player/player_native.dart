@@ -499,6 +499,16 @@ class PlayerNative extends PlayerBase {
       appLogger.w('MPV: pre-open playback defaults not applied', error: e);
     }
 
+    // The OS names this app's audio session / stream after mpv's media-title
+    // (Windows WASAPI, PulseAudio/PipeWire), which otherwise falls back to the
+    // file name: for a stream, the URL with its ApiKey. Own try so a refusal
+    // never skips the defaults above.
+    try {
+      await setProperty('force-media-title', media.title ?? 'Plezy');
+    } catch (e) {
+      appLogger.w('MPV: media title not applied', error: e);
+    }
+
     // Convert content:// URIs to fdclose:// for MPV on Android (SAF SD card
     // downloads). The immediate `loadfile replace` consumes the fd, so no
     // claim tracking is needed here (unlike setNext).

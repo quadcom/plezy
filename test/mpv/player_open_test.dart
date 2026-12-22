@@ -1528,6 +1528,45 @@ void main() {
         },
       );
     });
+
+    for (final (label, media, expected) in [
+      (
+        'its title',
+        Media('https://example.test/a.mkv?ApiKey=secret', title: 'Show - S01E02 - Name'),
+        'Show - S01E02 - Name',
+      ),
+      ('Plezy without one', Media('https://example.test/b.mkv?ApiKey=secret'), 'Plezy'),
+    ]) {
+      test('MPV names the media $label before loadfile, never the stream URL', () async {
+        final calls = <MethodCall>[];
+        await withMockPlayerChannels(
+          methodChannelName: 'com.plezy/mpv_player',
+          eventChannelName: 'com.plezy/mpv_player/events',
+          methodHandler: (call) {
+            calls.add(call);
+            if (call.method == 'initialize') return Future.value(true);
+            return Future.value(null);
+          },
+          testBody: () async {
+            final player = PlayerNative();
+            try {
+              await player.open(media);
+              final titleIndex = calls.indexWhere(
+                (c) => c.method == 'setProperty' && (c.arguments as Map)['name'] == 'force-media-title',
+              );
+              final loadIndex = calls.indexWhere(
+                (c) => c.method == 'command' && (c.arguments as Map)['args'][0] == 'loadfile',
+              );
+              expect(titleIndex, isNonNegative);
+              expect(loadIndex, greaterThan(titleIndex));
+              expect((calls[titleIndex].arguments as Map)['value'], expected);
+            } finally {
+              await player.dispose();
+            }
+          },
+        );
+      });
+    }
   });
 }
 

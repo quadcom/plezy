@@ -280,7 +280,11 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
     _live.streamGeneration++;
     // An IPTV feed goes to an outside server and gets exactly the headers
     // its playlist asked for (plan 61).
-    final media = Media(streamUrl, headers: headers ?? const {'Accept-Language': 'en'});
+    final media = Media(
+      streamUrl,
+      headers: headers ?? const {'Accept-Language': 'en'},
+      title: _live.channelName?.trim().isNotEmpty == true ? _live.channelName!.trim() : mpvFallbackMediaTitle,
+    );
     final playNow = play ?? automotivePlaybackAllowedNow();
     if (targetEpoch == null || player is! PlayerNative) {
       if (applyOptions) await _setLiveStreamOptions(player);

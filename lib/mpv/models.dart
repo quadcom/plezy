@@ -196,5 +196,8 @@ sealed class PlayerLog with _$PlayerLog {
 
 @freezed
 sealed class Media with _$Media {
-  const factory Media(String uri, {Map<String, String>? headers, Duration? start}) = _Media;
+  /// [title] is the plain name mpv reports as `media-title` (and so the name
+  /// the OS shows for the audio session). Without it mpv falls back to the
+  /// file name, which for a stream is the URL with its access key.
+  const factory Media(String uri, {Map<String, String>? headers, Duration? start, String? title}) = _Media;
 }

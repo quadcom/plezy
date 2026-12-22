@@ -32,6 +32,7 @@ import '../services/live_seek_accumulator.dart';
 import '../services/jellyfin_client.dart';
 import '../media/account_preferences.dart';
 import '../media/account_ref.dart';
+import '../utils/mpv_media_title.dart';
 import '../utils/session_identifier.dart';
 import '../database/app_database.dart';
 import '../media/media_version.dart';

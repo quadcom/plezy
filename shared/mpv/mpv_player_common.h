@@ -467,6 +467,9 @@ inline void ApplyCommonStartupOptions(mpv_handle* mpv, bool audio_only) {
   // it. mpv gates loading the builtin script on this option at mpv_initialize
   // time, so it has to be set here rather than from Dart.
   mpv_set_option_string(mpv, "ytdl", "no");
+  // The app name PulseAudio/PipeWire show for the stream (mpv's default is
+  // "mpv"). The per-file name comes from force-media-title, set from Dart.
+  mpv_set_option_string(mpv, "audio-client-name", "Plezy");
 }
 
 // kGiveUp is not a reload: the null-fallback budget is spent, the AO is still
