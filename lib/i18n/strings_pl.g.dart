@@ -2158,6 +2158,9 @@ class _Translations$pictureTuning$pl extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Zachowaj dla tego filmu';
 	@override String get discard => 'Odrzuć';
 	@override String get okResetsHint => 'OK na liczbie przywraca wartość domyślną';
+	@override String get mostUseful => 'Najbardziej przydatne';
+	@override String get advanced => 'Zaawansowane';
+	@override late final _Translations$pictureTuning$help$pl help = _Translations$pictureTuning$help$pl._(_root);
 }
 
 // Path: calibration
@@ -2237,6 +2240,7 @@ class _Translations$calibration$pl extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrację zapisano w „${name}”';
 	@override String stopped({required Object error}) => 'Kalibracja przerwana: ${error}';
 	@override String get noModel => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.';
+	@override late final _Translations$calibration$checklist$pl checklist = _Translations$calibration$checklist$pl._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2965,6 +2969,74 @@ class _Translations$pictureTuning$rows$pl extends Translations$pictureTuning$row
 	@override String get contrast => 'Kontrast';
 	@override String get saturation => 'Nasycenie';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$pl extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Twoje zapisane wyglądy. Lewo lub prawo przełącza; pokazany jest używany dla każdego filmu tego rodzaju.';
+	@override String get targetPeak => 'Jak jasna jest biel twojego ekranu, w nitach. Światła HDR są dopasowane poniżej. Kalibracja to ustawia; inaczej zacznij od auto.';
+	@override String get targetContrast => 'Kontrast twojego ekranu (biel podzielona przez czerń). Pomaga ciemnym scenom zachować detale. Kalibracja to ustawia; inaczej zostaw auto.';
+	@override String get targetPrim => 'Zakres kolorów wysyłany przez Plezy. Dopasuj do Color Space projektora (BT.709 lub BT.2020); ustawiaj tylko, gdy się różnią.';
+	@override String get targetTrc => 'Krzywa gamma wysyłana przez Plezy. Dopasuj do Gamma Correction projektora; 2.4 lub BT.1886 pasuje do ciemnego pokoju.';
+	@override String get toneMapping => 'Jak jasność HDR jest ściskana do tego, co ekran może pokazać. Spline (auto) to dobry start; bt.2446a wygląda trochę jaśniej.';
+	@override String get toneMappingParam => 'Dostraja wybraną krzywą; efekt zależy od krzywej. Zostaw default, chyba że krzywa prawie pasuje.';
+	@override String get hdrComputePeak => 'Mierzy, jak jasna jest naprawdę każda scena, by nie ściskać ciemnych filmów bez potrzeby. Yes zwykle wygląda lepiej i kosztuje trochę GPU.';
+	@override String get hdrPeakPercentile => 'Pomija najjaśniejsze punkty przy pomiarze, by jedna lampa nie przyciemniła całego obrazu. 99.995 to dobry start.';
+	@override String get hdrPeakDecayRate => 'Jak szybko zmierzona jasność podąża za filmem. Wyżej jest płynniej, ale wolniej; około 20 to dobry start.';
+	@override String get hdrSceneThresholdLow => 'Zmiany jasności mniejsze niż ta wartość (w dB) są śledzone powoli. Niżej reaguje szybciej; domyślnie 1.';
+	@override String get hdrSceneThresholdHigh => 'Zmiany większe niż ta wartość (w dB) liczą się jako zmiana sceny i są śledzone od razu. Domyślnie 3.';
+	@override String get hdrContrastRecovery => 'Przywraca drobne detale spłaszczone przez tone mapping w jasnych miejscach. 0 to wyłączone; spróbuj 0.3. Za wysoko wygląda na przeostrzone.';
+	@override String get hdrContrastSmoothness => 'Jak szeroki obszar obejmuje odzyskiwanie kontrastu. Wyżej jest łagodniej; domyślnie 3.5.';
+	@override String get gamutMappingMode => 'Co dzieje się z kolorami bogatszymi, niż ekran może pokazać. Perceptual (auto) zachowuje naturalność; warn zaznacza obszary poza zakresem.';
+	@override String get deband => 'Wygładza pasma kolorów, paski na niebie i w cieniach. Włącz, jeśli widzisz pasma; kosztuje trochę GPU.';
+	@override String get debandIterations => 'Ile przejść wykonuje debanding. Więcej to mocniej i wolniej; 1 do 4 wystarczy.';
+	@override String get debandThreshold => 'Jak silny jest debanding. Za wysoko rozmywa detale; 48 to zwykły start.';
+	@override String get brightness => 'Rozjaśnia lub przyciemnia ciemne części obrazu. Najpierw ustaw czerń w projektorze, a tego używaj do drobnych poprawek; 0 jest neutralne.';
+	@override String get contrast => 'Zwiększa lub zmniejsza różnicę między ciemnym a jasnym. Tylko małe zmiany; 0 jest neutralne.';
+	@override String get saturation => 'Jak mocne są kolory. 0 jest neutralne; zmieniaj małymi krokami.';
+	@override String get gamma => 'Rozjaśnia lub przyciemnia półtony bez ruszania czerni i bieli. 0 jest neutralne.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$pl extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Naciśnij OK, aby zaznaczyć każdy punkt. Plezy to zapamięta, więc następnym razem wystarczy jedno naciśnięcie.';
+	@override String get groupProjector => 'Projektor';
+	@override String get groupRoom => 'Pokój i Plezy';
+	@override String get meterTitle => 'Podłącz miernik i zamknij wszystkie aplikacje X-Rite lub Calibrite';
+	@override String get meterWhy => 'Tylko jeden program naraz może używać miernika.';
+	@override String meterFound({required Object name}) => 'Znaleziono: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Sprawdź ponownie najpierw pobierze ArgyllCMS (${mb} MB)';
+	@override String get checkAgain => 'Sprawdź ponownie';
+	@override String get tripodWhy => 'Miernik powinien widzieć ekran tak jak ty. Trzymaj go poza wiązką światła, by nie rzucał cienia.';
+	@override String get warmWhy => 'Jasność i kolor dryfują, gdy laser się nagrzewa.';
+	@override String get presetTitle => 'Wybierz tryb obrazu, w którym oglądasz filmy';
+	@override String get presetWhy => 'Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry start.';
+	@override String get dynamicTitle => 'Przyciemnianie lasera wyłączone';
+	@override String get dynamicWhy => 'Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.';
+	@override String get enhancersTitle => 'Ulepszacze obrazu wyłączone';
+	@override String get enhancersWhy => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.';
+	@override String get colourTempTitle => 'Temperatura barwowa D65';
+	@override String get colourTempWhy => 'D65 to biel, dla której robi się filmy.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'Muszą pasować do celu, który wybierzesz dalej. Zmień je, jeśli wybierzesz inny cel.';
+	@override String get darkWhy => 'Światło padające na ekran sprawia, że czerń mierzy się za jasno.';
+	@override String hdrTitle({required Object state}) => 'Wyjście HDR w Plezy: ${state}';
+	@override String get hdrWhy => 'Mierz z tym samym ustawieniem, z którym grają filmy. Zmień w Ustawienia › Odtwarzanie wideo.';
+	@override String get hdrOn => 'włączone';
+	@override String get hdrOff => 'wyłączone';
+	@override String ticked({required Object done, required Object count}) => '${done} z ${count} gotowe';
+	@override String get continueAction => 'Dalej';
+	@override String sonyMenu({required Object path}) => 'Menu Sony: ${path}';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -4909,6 +4981,30 @@ extension on TranslationsPl {
 			'pictureTuning.keepForFilm' => 'Zachowaj dla tego filmu',
 			'pictureTuning.discard' => 'Odrzuć',
 			'pictureTuning.okResetsHint' => 'OK na liczbie przywraca wartość domyślną',
+			'pictureTuning.mostUseful' => 'Najbardziej przydatne',
+			'pictureTuning.advanced' => 'Zaawansowane',
+			'pictureTuning.help.preset' => 'Twoje zapisane wyglądy. Lewo lub prawo przełącza; pokazany jest używany dla każdego filmu tego rodzaju.',
+			'pictureTuning.help.targetPeak' => 'Jak jasna jest biel twojego ekranu, w nitach. Światła HDR są dopasowane poniżej. Kalibracja to ustawia; inaczej zacznij od auto.',
+			'pictureTuning.help.targetContrast' => 'Kontrast twojego ekranu (biel podzielona przez czerń). Pomaga ciemnym scenom zachować detale. Kalibracja to ustawia; inaczej zostaw auto.',
+			'pictureTuning.help.targetPrim' => 'Zakres kolorów wysyłany przez Plezy. Dopasuj do Color Space projektora (BT.709 lub BT.2020); ustawiaj tylko, gdy się różnią.',
+			'pictureTuning.help.targetTrc' => 'Krzywa gamma wysyłana przez Plezy. Dopasuj do Gamma Correction projektora; 2.4 lub BT.1886 pasuje do ciemnego pokoju.',
+			'pictureTuning.help.toneMapping' => 'Jak jasność HDR jest ściskana do tego, co ekran może pokazać. Spline (auto) to dobry start; bt.2446a wygląda trochę jaśniej.',
+			'pictureTuning.help.toneMappingParam' => 'Dostraja wybraną krzywą; efekt zależy od krzywej. Zostaw default, chyba że krzywa prawie pasuje.',
+			'pictureTuning.help.hdrComputePeak' => 'Mierzy, jak jasna jest naprawdę każda scena, by nie ściskać ciemnych filmów bez potrzeby. Yes zwykle wygląda lepiej i kosztuje trochę GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Pomija najjaśniejsze punkty przy pomiarze, by jedna lampa nie przyciemniła całego obrazu. 99.995 to dobry start.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'Jak szybko zmierzona jasność podąża za filmem. Wyżej jest płynniej, ale wolniej; około 20 to dobry start.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Zmiany jasności mniejsze niż ta wartość (w dB) są śledzone powoli. Niżej reaguje szybciej; domyślnie 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Zmiany większe niż ta wartość (w dB) liczą się jako zmiana sceny i są śledzone od razu. Domyślnie 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Przywraca drobne detale spłaszczone przez tone mapping w jasnych miejscach. 0 to wyłączone; spróbuj 0.3. Za wysoko wygląda na przeostrzone.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Jak szeroki obszar obejmuje odzyskiwanie kontrastu. Wyżej jest łagodniej; domyślnie 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Co dzieje się z kolorami bogatszymi, niż ekran może pokazać. Perceptual (auto) zachowuje naturalność; warn zaznacza obszary poza zakresem.',
+			'pictureTuning.help.deband' => 'Wygładza pasma kolorów, paski na niebie i w cieniach. Włącz, jeśli widzisz pasma; kosztuje trochę GPU.',
+			'pictureTuning.help.debandIterations' => 'Ile przejść wykonuje debanding. Więcej to mocniej i wolniej; 1 do 4 wystarczy.',
+			'pictureTuning.help.debandThreshold' => 'Jak silny jest debanding. Za wysoko rozmywa detale; 48 to zwykły start.',
+			'pictureTuning.help.brightness' => 'Rozjaśnia lub przyciemnia ciemne części obrazu. Najpierw ustaw czerń w projektorze, a tego używaj do drobnych poprawek; 0 jest neutralne.',
+			'pictureTuning.help.contrast' => 'Zwiększa lub zmniejsza różnicę między ciemnym a jasnym. Tylko małe zmiany; 0 jest neutralne.',
+			'pictureTuning.help.saturation' => 'Jak mocne są kolory. 0 jest neutralne; zmieniaj małymi krokami.',
+			'pictureTuning.help.gamma' => 'Rozjaśnia lub przyciemnia półtony bez ruszania czerni i bieli. 0 jest neutralne.',
 			'calibration.settingTitle' => 'Kalibruj projektor',
 			'calibration.settingDescription' => 'Zmierz ekran miernikiem USB i popraw obraz',
 			'calibration.calibrate' => 'Kalibruj',
@@ -4979,6 +5075,36 @@ extension on TranslationsPl {
 			'calibration.saved' => ({required Object name}) => 'Kalibrację zapisano w „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibracja przerwana: ${error}',
 			'calibration.noModel' => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.',
+			'calibration.checklist.subtitle' => 'Naciśnij OK, aby zaznaczyć każdy punkt. Plezy to zapamięta, więc następnym razem wystarczy jedno naciśnięcie.',
+			'calibration.checklist.groupProjector' => 'Projektor',
+			'calibration.checklist.groupRoom' => 'Pokój i Plezy',
+			'calibration.checklist.meterTitle' => 'Podłącz miernik i zamknij wszystkie aplikacje X-Rite lub Calibrite',
+			'calibration.checklist.meterWhy' => 'Tylko jeden program naraz może używać miernika.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Znaleziono: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Sprawdź ponownie najpierw pobierze ArgyllCMS (${mb} MB)',
+			'calibration.checklist.checkAgain' => 'Sprawdź ponownie',
+			'calibration.checklist.tripodWhy' => 'Miernik powinien widzieć ekran tak jak ty. Trzymaj go poza wiązką światła, by nie rzucał cienia.',
+			'calibration.checklist.warmWhy' => 'Jasność i kolor dryfują, gdy laser się nagrzewa.',
+			'calibration.checklist.presetTitle' => 'Wybierz tryb obrazu, w którym oglądasz filmy',
+			'calibration.checklist.presetWhy' => 'Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry start.',
+			'calibration.checklist.dynamicTitle' => 'Przyciemnianie lasera wyłączone',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.',
+			'calibration.checklist.enhancersTitle' => 'Ulepszacze obrazu wyłączone',
+			'calibration.checklist.enhancersWhy' => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.',
+			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',
+			'calibration.checklist.colourTempWhy' => 'D65 to biel, dla której robi się filmy.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Muszą pasować do celu, który wybierzesz dalej. Zmień je, jeśli wybierzesz inny cel.',
+			'calibration.checklist.darkWhy' => 'Światło padające na ekran sprawia, że czerń mierzy się za jasno.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Wyjście HDR w Plezy: ${state}',
+			'calibration.checklist.hdrWhy' => 'Mierz z tym samym ustawieniem, z którym grają filmy. Zmień w Ustawienia › Odtwarzanie wideo.',
+			'calibration.checklist.hdrOn' => 'włączone',
+			'calibration.checklist.hdrOff' => 'wyłączone',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} z ${count} gotowe',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Dalej',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Osoby na ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zablokowane do ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Na razie zablokowane. Spróbuj później.',

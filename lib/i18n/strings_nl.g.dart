@@ -2142,6 +2142,9 @@ class _Translations$pictureTuning$nl extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Houden voor deze film';
 	@override String get discard => 'Verwerpen';
 	@override String get okResetsHint => 'OK op een getal zet het terug naar de standaard';
+	@override String get mostUseful => 'Meest nuttig';
+	@override String get advanced => 'Geavanceerd';
+	@override late final _Translations$pictureTuning$help$nl help = _Translations$pictureTuning$help$nl._(_root);
 }
 
 // Path: calibration
@@ -2221,6 +2224,7 @@ class _Translations$calibration$nl extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’';
 	@override String stopped({required Object error}) => 'Kalibratie gestopt: ${error}';
 	@override String get noModel => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.';
+	@override late final _Translations$calibration$checklist$nl checklist = _Translations$calibration$checklist$nl._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2945,6 +2949,74 @@ class _Translations$pictureTuning$rows$nl extends Translations$pictureTuning$row
 	@override String get contrast => 'Contrast';
 	@override String get saturation => 'Verzadiging';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$nl extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Je opgeslagen looks. Links of rechts wisselt; de getoonde geldt voor elke film van deze soort.';
+	@override String get targetPeak => 'Hoe helder het wit van je scherm is, in nits. HDR-hooglichten worden eronder ingepast. Kalibratie stelt dit in; begin anders met auto.';
+	@override String get targetContrast => 'Het contrast van je scherm (wit gedeeld door zwart). Het helpt donkere scènes schaduwdetail te houden. Kalibratie stelt dit in; laat het anders op auto.';
+	@override String get targetPrim => 'Het kleurbereik dat Plezy stuurt. Laat het overeenkomen met de Color Space van de projector (BT.709 of BT.2020); alleen instellen als ze verschillen.';
+	@override String get targetTrc => 'De gammacurve die Plezy stuurt. Laat hem overeenkomen met de Gamma Correction van de projector; 2.4 of BT.1886 past bij een donkere kamer.';
+	@override String get toneMapping => 'Hoe HDR-helderheid wordt samengeperst tot wat je scherm kan tonen. Spline (auto) is een goed begin; bt.2446a oogt iets helderder.';
+	@override String get toneMappingParam => 'Verfijnt de gekozen curve; het effect hangt af van de curve. Laat op default tenzij een curve bijna klopt.';
+	@override String get hdrComputePeak => 'Meet hoe helder elke scène echt is, zodat donkere films niet onnodig worden samengeperst. Yes ziet er meestal beter uit en kost wat GPU.';
+	@override String get hdrPeakPercentile => 'Negeert de helderste puntjes bij het meten, zodat één lamp niet het hele beeld dimt. 99.995 is een goed begin.';
+	@override String get hdrPeakDecayRate => 'Hoe snel de gemeten helderheid de film volgt. Hoger is rustiger maar trager; ongeveer 20 is een goed begin.';
+	@override String get hdrSceneThresholdLow => 'Helderheidswijzigingen kleiner dan dit (in dB) worden langzaam gevolgd. Lager reageert eerder; standaard 1.';
+	@override String get hdrSceneThresholdHigh => 'Wijzigingen groter dan dit (in dB) tellen als scènewissel en worden meteen gevolgd. Standaard 3.';
+	@override String get hdrContrastRecovery => 'Haalt fijn detail terug dat tone mapping in heldere delen vlak maakt. 0 is uit; probeer 0.3. Te hoog oogt overscherp.';
+	@override String get hdrContrastSmoothness => 'Hoe groot het gebied is waarover contrastherstel werkt. Hoger is zachter; standaard 3.5.';
+	@override String get gamutMappingMode => 'Wat er gebeurt met kleuren die rijker zijn dan je scherm kan tonen. Perceptual (auto) houdt ze natuurlijk; warn markeert delen buiten bereik.';
+	@override String get deband => 'Maakt kleurbanding glad, de strepen in luchten en schaduwen. Zet aan als je banden ziet; kost wat GPU.';
+	@override String get debandIterations => 'Hoeveel rondes debanding doet. Meer is sterker en trager; 1 tot 4 is genoeg.';
+	@override String get debandThreshold => 'Hoe sterk debanding is. Te hoog vervaagt fijn detail; 48 is het gebruikelijke begin.';
+	@override String get brightness => 'Maakt de donkere delen van het beeld lichter of donkerder. Stel zwart eerst op de projector in en gebruik dit voor kleine aanpassingen; 0 is neutraal.';
+	@override String get contrast => 'Vergroot of verkleint het verschil tussen donker en licht. Alleen kleine stappen; 0 is neutraal.';
+	@override String get saturation => 'Hoe sterk kleuren ogen. 0 is neutraal; wijzig in kleine stappen.';
+	@override String get gamma => 'Maakt middentonen lichter of donkerder zonder zwart of wit te verschuiven. 0 is neutraal.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$nl extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Druk op OK om elk punt af te vinken. Plezy onthoudt het: de volgende keer is één druk genoeg.';
+	@override String get groupProjector => 'Projector';
+	@override String get groupRoom => 'Kamer en Plezy';
+	@override String get meterTitle => 'Sluit de meter aan en sluit alle X-Rite- of Calibrite-apps';
+	@override String get meterWhy => 'Maar één programma tegelijk kan de meter gebruiken.';
+	@override String meterFound({required Object name}) => 'Gevonden: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Opnieuw controleren downloadt eerst ArgyllCMS (${mb} MB)';
+	@override String get checkAgain => 'Opnieuw controleren';
+	@override String get tripodWhy => 'De meter moet het scherm zien zoals jij. Houd hem uit de lichtbundel zodat hij geen schaduw werpt.';
+	@override String get warmWhy => 'Helderheid en kleur verlopen terwijl de laser opwarmt.';
+	@override String get presetTitle => 'Kies de beeldmodus waarin je films kijkt';
+	@override String get presetWhy => 'Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin.';
+	@override String get dynamicTitle => 'Laserdimming uit';
+	@override String get dynamicWhy => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.';
+	@override String get enhancersTitle => 'Beeldverbeteraars uit';
+	@override String get enhancersWhy => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.';
+	@override String get colourTempTitle => 'Kleurtemperatuur D65';
+	@override String get colourTempWhy => 'D65 is het wit waarvoor films gemaakt worden.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'Deze moeten passen bij het doel dat je hierna kiest. Wijzig ze als je een ander doel kiest.';
+	@override String get darkWhy => 'Licht op het scherm laat zwart te licht meten.';
+	@override String hdrTitle({required Object state}) => 'HDR-uitvoer van Plezy: ${state}';
+	@override String get hdrWhy => 'Meet met dezelfde instelling waarmee films spelen. Wijzig in Instellingen › Videoweergave.';
+	@override String get hdrOn => 'aan';
+	@override String get hdrOff => 'uit';
+	@override String ticked({required Object done, required Object count}) => '${done} van ${count} klaar';
+	@override String get continueAction => 'Doorgaan';
+	@override String sonyMenu({required Object path}) => 'Sony-menu: ${path}';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -4889,6 +4961,30 @@ extension on TranslationsNl {
 			'pictureTuning.keepForFilm' => 'Houden voor deze film',
 			'pictureTuning.discard' => 'Verwerpen',
 			'pictureTuning.okResetsHint' => 'OK op een getal zet het terug naar de standaard',
+			'pictureTuning.mostUseful' => 'Meest nuttig',
+			'pictureTuning.advanced' => 'Geavanceerd',
+			'pictureTuning.help.preset' => 'Je opgeslagen looks. Links of rechts wisselt; de getoonde geldt voor elke film van deze soort.',
+			'pictureTuning.help.targetPeak' => 'Hoe helder het wit van je scherm is, in nits. HDR-hooglichten worden eronder ingepast. Kalibratie stelt dit in; begin anders met auto.',
+			'pictureTuning.help.targetContrast' => 'Het contrast van je scherm (wit gedeeld door zwart). Het helpt donkere scènes schaduwdetail te houden. Kalibratie stelt dit in; laat het anders op auto.',
+			'pictureTuning.help.targetPrim' => 'Het kleurbereik dat Plezy stuurt. Laat het overeenkomen met de Color Space van de projector (BT.709 of BT.2020); alleen instellen als ze verschillen.',
+			'pictureTuning.help.targetTrc' => 'De gammacurve die Plezy stuurt. Laat hem overeenkomen met de Gamma Correction van de projector; 2.4 of BT.1886 past bij een donkere kamer.',
+			'pictureTuning.help.toneMapping' => 'Hoe HDR-helderheid wordt samengeperst tot wat je scherm kan tonen. Spline (auto) is een goed begin; bt.2446a oogt iets helderder.',
+			'pictureTuning.help.toneMappingParam' => 'Verfijnt de gekozen curve; het effect hangt af van de curve. Laat op default tenzij een curve bijna klopt.',
+			'pictureTuning.help.hdrComputePeak' => 'Meet hoe helder elke scène echt is, zodat donkere films niet onnodig worden samengeperst. Yes ziet er meestal beter uit en kost wat GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Negeert de helderste puntjes bij het meten, zodat één lamp niet het hele beeld dimt. 99.995 is een goed begin.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'Hoe snel de gemeten helderheid de film volgt. Hoger is rustiger maar trager; ongeveer 20 is een goed begin.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Helderheidswijzigingen kleiner dan dit (in dB) worden langzaam gevolgd. Lager reageert eerder; standaard 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Wijzigingen groter dan dit (in dB) tellen als scènewissel en worden meteen gevolgd. Standaard 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Haalt fijn detail terug dat tone mapping in heldere delen vlak maakt. 0 is uit; probeer 0.3. Te hoog oogt overscherp.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Hoe groot het gebied is waarover contrastherstel werkt. Hoger is zachter; standaard 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Wat er gebeurt met kleuren die rijker zijn dan je scherm kan tonen. Perceptual (auto) houdt ze natuurlijk; warn markeert delen buiten bereik.',
+			'pictureTuning.help.deband' => 'Maakt kleurbanding glad, de strepen in luchten en schaduwen. Zet aan als je banden ziet; kost wat GPU.',
+			'pictureTuning.help.debandIterations' => 'Hoeveel rondes debanding doet. Meer is sterker en trager; 1 tot 4 is genoeg.',
+			'pictureTuning.help.debandThreshold' => 'Hoe sterk debanding is. Te hoog vervaagt fijn detail; 48 is het gebruikelijke begin.',
+			'pictureTuning.help.brightness' => 'Maakt de donkere delen van het beeld lichter of donkerder. Stel zwart eerst op de projector in en gebruik dit voor kleine aanpassingen; 0 is neutraal.',
+			'pictureTuning.help.contrast' => 'Vergroot of verkleint het verschil tussen donker en licht. Alleen kleine stappen; 0 is neutraal.',
+			'pictureTuning.help.saturation' => 'Hoe sterk kleuren ogen. 0 is neutraal; wijzig in kleine stappen.',
+			'pictureTuning.help.gamma' => 'Maakt middentonen lichter of donkerder zonder zwart of wit te verschuiven. 0 is neutraal.',
 			'calibration.settingTitle' => 'Projector kalibreren',
 			'calibration.settingDescription' => 'Meet het scherm met een USB-meter en corrigeer het beeld',
 			'calibration.calibrate' => 'Kalibreren',
@@ -4959,6 +5055,36 @@ extension on TranslationsNl {
 			'calibration.saved' => ({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’',
 			'calibration.stopped' => ({required Object error}) => 'Kalibratie gestopt: ${error}',
 			'calibration.noModel' => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.',
+			'calibration.checklist.subtitle' => 'Druk op OK om elk punt af te vinken. Plezy onthoudt het: de volgende keer is één druk genoeg.',
+			'calibration.checklist.groupProjector' => 'Projector',
+			'calibration.checklist.groupRoom' => 'Kamer en Plezy',
+			'calibration.checklist.meterTitle' => 'Sluit de meter aan en sluit alle X-Rite- of Calibrite-apps',
+			'calibration.checklist.meterWhy' => 'Maar één programma tegelijk kan de meter gebruiken.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Gevonden: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Opnieuw controleren downloadt eerst ArgyllCMS (${mb} MB)',
+			'calibration.checklist.checkAgain' => 'Opnieuw controleren',
+			'calibration.checklist.tripodWhy' => 'De meter moet het scherm zien zoals jij. Houd hem uit de lichtbundel zodat hij geen schaduw werpt.',
+			'calibration.checklist.warmWhy' => 'Helderheid en kleur verlopen terwijl de laser opwarmt.',
+			'calibration.checklist.presetTitle' => 'Kies de beeldmodus waarin je films kijkt',
+			'calibration.checklist.presetWhy' => 'Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin.',
+			'calibration.checklist.dynamicTitle' => 'Laserdimming uit',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.',
+			'calibration.checklist.enhancersTitle' => 'Beeldverbeteraars uit',
+			'calibration.checklist.enhancersWhy' => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.',
+			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
+			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Deze moeten passen bij het doel dat je hierna kiest. Wijzig ze als je een ander doel kiest.',
+			'calibration.checklist.darkWhy' => 'Licht op het scherm laat zwart te licht meten.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-uitvoer van Plezy: ${state}',
+			'calibration.checklist.hdrWhy' => 'Meet met dezelfde instelling waarmee films spelen. Wijzig in Instellingen › Videoweergave.',
+			'calibration.checklist.hdrOn' => 'aan',
+			'calibration.checklist.hdrOff' => 'uit',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} van ${count} klaar',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Doorgaan',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen op ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Vergrendeld tot ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Voorlopig vergrendeld. Probeer het later opnieuw.',

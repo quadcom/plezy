@@ -14,10 +14,11 @@ import '../../services/calibration/calibration_store.dart';
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/snackbar_helper.dart';
+import 'calibration_checklist.dart';
 import 'calibration_environment.dart';
 import 'calibration_widgets.dart';
 
-enum _Stage { setup, running, result }
+enum _Stage { checklist, setup, running, result }
 
 enum _Phase { install, aim, measure, verify }
 
@@ -44,7 +45,8 @@ class CalibrationScreen extends StatefulWidget {
 class _CalibrationScreenState extends State<CalibrationScreen> {
   late final CalibrationEnvironment _env = widget.environment ?? AppCalibrationEnvironment();
 
-  _Stage _stage = _Stage.setup;
+  _Stage _stage = _Stage.checklist;
+  bool _checkingMeter = false;
   _Phase _phase = _Phase.measure;
 
   // Set-up choices.
@@ -101,6 +103,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
 
   @override
   void dispose() {
+    _runningFocus.dispose();
     _runner?.cancel();
     final stage = _patchStage;
     if (stage != null) unawaited(stage.close());
@@ -129,6 +132,58 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _searching = false;
       _meterIndex = 0;
     });
+  }
+
+  /// The checklist's Check again: downloads ArgyllCMS first when it isn't
+  /// there yet, then looks for meters.
+  Future<void> _checkMeter() async {
+    if (_checkingMeter) return;
+    setState(() {
+      _checkingMeter = true;
+      _error = null;
+    });
+    try {
+      if (_toolReady != true) {
+        await _env.installTool((progress) {
+          if (mounted) setState(() => _installProgress = progress);
+        });
+        if (!mounted) return;
+        setState(() {
+          _toolReady = true;
+          _installProgress = null;
+        });
+      }
+      await _findMeters();
+    } catch (e) {
+      appLogger.w('Calibration: meter check failed', error: e);
+      if (mounted) setState(() => _error = t.calibration.stopped(error: e.toString()));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _checkingMeter = false;
+          _installProgress = null;
+        });
+      }
+    }
+  }
+
+  bool get _meterFound => _meters.isNotEmpty || _simulatedAllowed;
+
+  String get _meterStatus {
+    final c = t.calibration.checklist;
+    if (_error case final error?) return error;
+    final progress = _installProgress;
+    if (progress != null) return t.calibration.toolDownloading(percent: (progress * 100).round());
+    if (_searching || _toolReady == null) return t.calibration.meterSearching;
+    if (_meters.isNotEmpty) return c.meterFound(name: _meters.first.name);
+    if (_simulatedAllowed) return c.meterFound(name: t.calibration.meterSimulated);
+    if (_toolReady == false) return c.meterToolFirst(mb: ArgyllRelease.megabytes);
+    return t.calibration.meterNone;
+  }
+
+  Future<void> _finishChecklist() async {
+    await SettingsService.instance.write(SettingsService.calibrationChecklistDone, true);
+    if (mounted) setState(() => _stage = _Stage.setup);
   }
 
   // ---- running ----
@@ -330,19 +385,63 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (mounted) Navigator.of(context).pop();
   }
 
+  /// Back on set-up returns to the checklist. Only a press that began here
+  /// counts: the release of the Back that cancelled a run lands here too.
+  bool _setupBackArmed = false;
+
+  KeyEventResult _onSetupKey(FocusNode _, KeyEvent event) {
+    if (!event.logicalKey.isBackKey) return KeyEventResult.ignored;
+    if (event is KeyDownEvent) {
+      _setupBackArmed = true;
+    } else if (event is KeyUpEvent && _setupBackArmed) {
+      _setupBackArmed = false;
+      setState(() => _stage = _Stage.checklist);
+    }
+    return KeyEventResult.handled;
+  }
+
   // ---- views ----
+
+  /// Holds focus while measuring, so Back reaches the cancel handler however
+  /// the run was started (a tap leaves nothing focused).
+  final FocusNode _runningFocus = FocusNode(debugLabel: 'CalibrationRunning');
+  _Stage? _builtStage;
 
   @override
   Widget build(BuildContext context) {
     final running = _stage == _Stage.running;
+    if (running && _builtStage != _Stage.running) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _stage == _Stage.running) _runningFocus.requestFocus();
+      });
+    }
+    _builtStage = _stage;
     return PopScope(
-      canPop: !running,
+      // Back on set-up returns to the checklist; while measuring it cancels.
+      canPop: _stage == _Stage.checklist || _stage == _Stage.result,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && running) _cancelRun();
+        if (didPop) return;
+        if (running) {
+          _cancelRun();
+        } else if (_stage == _Stage.setup) {
+          setState(() => _stage = _Stage.checklist);
+        }
       },
       child: Scaffold(
         backgroundColor: running ? Colors.black : const Color(0xFF0E0F12),
         body: switch (_stage) {
+          _Stage.checklist => CalibrationChecklist(
+            meterStatus: _meterStatus,
+            meterFound: _meterFound,
+            checkingMeter: _checkingMeter,
+            onCheckMeter: () => unawaited(_checkMeter()),
+            primaries: _primaries,
+            gamma: _gamma,
+            hdrOutput: SettingsService.instance.read(SettingsService.enableHDR),
+            doneBefore: SettingsService.instance.read(SettingsService.calibrationChecklistDone),
+            onContinue: () => unawaited(_finishChecklist()),
+            onCancel: () => Navigator.of(context).pop(),
+          ),
           _Stage.setup => _buildSetup(context),
           _Stage.running => _buildRunning(context),
           _Stage.result => _buildResult(context),
@@ -375,105 +474,111 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       false => t.calibration.toolMissing(mb: ArgyllRelease.megabytes),
       null => t.calibration.meterSearching,
     };
-    return FocusTraversalGroup(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(80, 72, 80, 40),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    t.calibration.title,
-                    style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600, color: calText),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(t.calibration.subtitle, style: const TextStyle(fontSize: 20, color: calDim)),
-                  const SizedBox(height: 32),
-                  CalibrationRow(
-                    autofocus: true,
-                    label: t.calibration.meter,
-                    value: meterText,
-                    onStep: choices.length > 1
-                        ? (d) => setState(() => _meterIndex = (_meterIndex + d) % choices.length)
-                        : null,
-                  ),
-                  CalibrationRow(label: t.calibration.correction, value: t.calibration.correctionDefault),
-                  CalibrationRow(
-                    label: t.pictureTuning.rows.targetPrim,
-                    value: _primaries.mpvName.toUpperCase(),
-                    onStep: (d) => setState(() => _primaries = _cycle(CalibrationPrimaries.values, _primaries, d)),
-                  ),
-                  CalibrationRow(
-                    label: t.pictureTuning.rows.targetTrc,
-                    value: _gamma.mpvName,
-                    onStep: (d) => setState(() => _gamma = _cycle(CalibrationGamma.values, _gamma, d)),
-                  ),
-                  CalibrationRow(
-                    label: t.calibration.patchSet,
-                    value: _setLabel(_set),
-                    onStep: (d) => setState(() => _set = _set == PatchSet.quick ? PatchSet.full : PatchSet.quick),
-                  ),
-                  const SizedBox(height: 36),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      CalibrationButton(label: t.calibration.start, onPressed: () => unawaited(_start())),
-                      if (_toolReady == true)
-                        CalibrationButton(label: t.calibration.findMeters, onPressed: () => unawaited(_findMeters())),
-                      CalibrationButton(label: t.calibration.cancel, onPressed: () => Navigator.of(context).maybePop()),
+    // Back on set-up returns to the checklist (auto-calibration.md Amendment 1).
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onKeyEvent: _onSetupKey,
+      child: FocusTraversalGroup(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(80, 72, 80, 40),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.calibration.title,
+                      style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600, color: calText),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(t.calibration.subtitle, style: const TextStyle(fontSize: 20, color: calDim)),
+                    const SizedBox(height: 32),
+                    CalibrationRow(
+                      autofocus: true,
+                      label: t.calibration.meter,
+                      value: meterText,
+                      onStep: choices.length > 1
+                          ? (d) => setState(() => _meterIndex = (_meterIndex + d) % choices.length)
+                          : null,
+                    ),
+                    CalibrationRow(label: t.calibration.correction, value: t.calibration.correctionDefault),
+                    CalibrationRow(
+                      label: t.pictureTuning.rows.targetPrim,
+                      value: _primaries.mpvName.toUpperCase(),
+                      onStep: (d) => setState(() => _primaries = _cycle(CalibrationPrimaries.values, _primaries, d)),
+                    ),
+                    CalibrationRow(
+                      label: t.pictureTuning.rows.targetTrc,
+                      value: _gamma.mpvName,
+                      onStep: (d) => setState(() => _gamma = _cycle(CalibrationGamma.values, _gamma, d)),
+                    ),
+                    CalibrationRow(
+                      label: t.calibration.patchSet,
+                      value: _setLabel(_set),
+                      onStep: (d) => setState(() => _set = _set == PatchSet.quick ? PatchSet.full : PatchSet.quick),
+                    ),
+                    const SizedBox(height: 36),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        CalibrationButton(label: t.calibration.start, onPressed: () => unawaited(_start())),
+                        if (_toolReady == true)
+                          CalibrationButton(label: t.calibration.findMeters, onPressed: () => unawaited(_findMeters())),
+                        CalibrationButton(label: t.calibration.cancel, onPressed: () => Navigator.of(context).pop()),
+                      ],
+                    ),
+                    if (_error case final error?) ...[
+                      const SizedBox(height: 24),
+                      Text(error, style: const TextStyle(fontSize: 19, color: calAmber)),
                     ],
-                  ),
-                  if (_error case final error?) ...[
-                    const SizedBox(height: 24),
-                    Text(error, style: const TextStyle(fontSize: 19, color: calAmber)),
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          Container(
-            width: 560,
-            color: calPanel,
-            padding: const EdgeInsets.fromLTRB(48, 72, 48, 40),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    t.calibration.beforeYouStart,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
-                  ),
-                  const SizedBox(height: 14),
-                  CalibrationTip(text: t.calibration.tipTripod),
-                  CalibrationTip(text: t.calibration.tipDark),
-                  CalibrationTip(text: t.calibration.tipWarm, warn: true),
-                  CalibrationTip(text: t.calibration.tipProjector, warn: true),
-                  CalibrationTip(text: toolLine, warn: _toolReady != true),
-                  const SizedBox(height: 32),
-                  Text(
-                    t.calibration.lastCalibration,
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    last == null
-                        ? t.calibration.noneYet
-                        : t.calibration.lastSummary(
-                            date: last.date.toLocal().toIso8601String().substring(0, 10),
-                            deltaE: last.averageError.toStringAsFixed(1),
-                            nits: last.white.round(),
-                          ),
-                    style: const TextStyle(fontSize: 19, color: calDim),
-                  ),
-                ],
+            Container(
+              width: 560,
+              color: calPanel,
+              padding: const EdgeInsets.fromLTRB(48, 72, 48, 40),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.calibration.beforeYouStart,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
+                    ),
+                    const SizedBox(height: 14),
+                    CalibrationTip(text: t.calibration.tipTripod),
+                    CalibrationTip(text: t.calibration.tipDark),
+                    CalibrationTip(text: t.calibration.tipWarm, warn: true),
+                    CalibrationTip(text: t.calibration.tipProjector, warn: true),
+                    CalibrationTip(text: toolLine, warn: _toolReady != true),
+                    const SizedBox(height: 32),
+                    Text(
+                      t.calibration.lastCalibration,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      last == null
+                          ? t.calibration.noneYet
+                          : t.calibration.lastSummary(
+                              date: last.date.toLocal().toIso8601String().substring(0, 10),
+                              deltaE: last.averageError.toStringAsFixed(1),
+                              nits: last.white.round(),
+                            ),
+                      style: const TextStyle(fontSize: 19, color: calDim),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -520,6 +625,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         : t.calibration.aimPassed(percent: aim.windowPercent);
     const style = TextStyle(fontSize: 17, color: Color(0xFF8A8F99));
     return Focus(
+      focusNode: _runningFocus,
       autofocus: true,
       onKeyEvent: (_, event) {
         if (event is KeyDownEvent && event.logicalKey.isBackKey) {

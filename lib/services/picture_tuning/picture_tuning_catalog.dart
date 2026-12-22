@@ -263,6 +263,29 @@ final List<PictureTuningRow> pictureTuningRows = List.unmodifiable([
     ),
 ]);
 
+/// The rows most people need (tone-map-tuner.md Amendment 1), shown first under
+/// "Most useful"; the rest sit under "Advanced" in their groups.
+const Set<String> pictureTuningMostUseful = {
+  'target-peak',
+  'target-contrast',
+  'tone-mapping',
+  'hdr-compute-peak',
+  'deband',
+  'brightness',
+  'contrast',
+  'saturation',
+  'gamma',
+};
+
+/// The rows in the order the panel shows them: "Most useful" first, then the
+/// rest, each part keeping the catalogue's order.
+List<PictureTuningRow> get pictureTuningRowsInPanelOrder => [
+  for (final row in pictureTuningRows)
+    if (pictureTuningMostUseful.contains(row.property)) row,
+  for (final row in pictureTuningRows)
+    if (!pictureTuningMostUseful.contains(row.property)) row,
+];
+
 /// Every property the tuner may write, plus the curve view it toggles.
 /// mpv's `target-lut`: the calibration's correction LUT (PLAN_SHA_95). Not a
 /// row (there is nothing to step through); calibration writes it into a preset.

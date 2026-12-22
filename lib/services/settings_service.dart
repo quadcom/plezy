@@ -935,6 +935,11 @@ class SettingsService extends BaseSharedPreferencesService {
     decode: CalibrationSummary.fromJson,
   );
 
+  /// The calibration's "Before you start" checklist was finished once
+  /// (auto-calibration.md Amendment 1): later runs open with every item ticked
+  /// and Continue focused, so one press carries on. Device-local.
+  static const calibrationChecklistDone = BoolPref('calibration_checklist_done');
+
   static const playbackBufferTier = EnumPref<PlaybackBufferTier>(
     'playback_buffer_tier',
     values: PlaybackBufferTier.values,
@@ -1530,6 +1535,7 @@ class SettingsService extends BaseSharedPreferencesService {
     advancedPicture,
     pictureTuningPresets,
     lastCalibration,
+    calibrationChecklistDone,
   ];
 
   /// Settings that "Reset All Settings" actually resets.

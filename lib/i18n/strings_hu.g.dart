@@ -2142,6 +2142,9 @@ class _Translations$pictureTuning$hu extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Megtartás ehhez a filmhez';
 	@override String get discard => 'Elvetés';
 	@override String get okResetsHint => 'Az OK egy számon visszaállítja az alapértékre';
+	@override String get mostUseful => 'Leghasznosabb';
+	@override String get advanced => 'Haladó';
+	@override late final _Translations$pictureTuning$help$hu help = _Translations$pictureTuning$help$hu._(_root);
 }
 
 // Path: calibration
@@ -2221,6 +2224,7 @@ class _Translations$calibration$hu extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrálás mentve ide: „${name}”';
 	@override String stopped({required Object error}) => 'Kalibrálás leállt: ${error}';
 	@override String get noModel => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.';
+	@override late final _Translations$calibration$checklist$hu checklist = _Translations$calibration$checklist$hu._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2945,6 +2949,74 @@ class _Translations$pictureTuning$rows$hu extends Translations$pictureTuning$row
 	@override String get contrast => 'Kontraszt';
 	@override String get saturation => 'Telítettség';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$hu extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'A mentett megjelenéseid. Balra vagy jobbra vált; a látható mindenféle ilyen filmhez érvényes.';
+	@override String get targetPeak => 'Milyen fényes a vásznad fehérje, nitben. A HDR csúcsfényeket ez alá illeszti. A kalibrálás beállítja; különben kezdd auto-val.';
+	@override String get targetContrast => 'A vásznad kontrasztja (fehér osztva feketével). Segít a sötét jeleneteknek megtartani a részleteket. A kalibrálás beállítja; különben hagyd auto-n.';
+	@override String get targetPrim => 'A Plezy által küldött színtartomány. Igazítsd a projektor Color Space beállításához (BT.709 vagy BT.2020); csak akkor állítsd, ha eltérnek.';
+	@override String get targetTrc => 'A Plezy által küldött gammagörbe. Igazítsd a projektor Gamma Correction értékéhez; sötét szobához 2.4 vagy BT.1886 illik.';
+	@override String get toneMapping => 'Hogyan préseli a HDR fényerőt abba, amit a vásznad mutatni tud. A Spline (auto) jó kezdés; a bt.2446a kicsit világosabb.';
+	@override String get toneMappingParam => 'A választott görbe finomhangolása; a hatás a görbétől függ. Hagyd default-on, hacsak egy görbe nem majdnem jó.';
+	@override String get hdrComputePeak => 'Méri, milyen fényes valójában minden jelenet, így a sötét filmeket nem préseli feleslegesen. A Yes általában jobb, kevés GPU-t használ.';
+	@override String get hdrPeakPercentile => 'Méréskor figyelmen kívül hagyja a legfényesebb pontokat, hogy egy lámpa ne sötétítse az egész képet. 99.995 jó kezdés.';
+	@override String get hdrPeakDecayRate => 'Milyen gyorsan követi a mért fényerő a filmet. Magasabb simább, de lassabb; kb. 20 jó kezdés.';
+	@override String get hdrSceneThresholdLow => 'Az ennél kisebb (dB-ben mért) fényerő-változásokat lassan követi. Alacsonyabb hamarabb reagál; alapérték 1.';
+	@override String get hdrSceneThresholdHigh => 'Az ennél nagyobb (dB) változások jelenetváltásnak számítanak, és azonnal követi őket. Alapérték 3.';
+	@override String get hdrContrastRecovery => 'Visszahozza a finom részleteket, amelyeket a tone mapping a világos részeken ellapít. 0 = ki; próbáld 0.3-mal. Túl magas túlélesnek tűnik.';
+	@override String get hdrContrastSmoothness => 'Mekkora területen hat a kontraszt-visszaállítás. Magasabb lágyabb; alapérték 3.5.';
+	@override String get gamutMappingMode => 'Mi történik a vásznad által mutathatónál gazdagabb színekkel. A Perceptual (auto) természetesen tartja őket; a warn jelöli a tartományon kívüli részeket.';
+	@override String get deband => 'Elsimítja a színsávosodást, a csíkokat az égen és az árnyékokban. Kapcsold be, ha sávokat látsz; kevés GPU-t használ.';
+	@override String get debandIterations => 'Hány menetet végez a debanding. Több erősebb és lassabb; 1–4 elég.';
+	@override String get debandThreshold => 'Milyen erős a debanding. Túl magasan elmossa a részleteket; 48 a szokásos kezdés.';
+	@override String get brightness => 'Világosítja vagy sötétíti a kép sötét részeit. Előbb a projektoron állítsd be a feketét, ezt csak apró javításra használd; 0 semleges.';
+	@override String get contrast => 'Növeli vagy csökkenti a sötét és világos közti különbséget. Csak kis változtatások; 0 semleges.';
+	@override String get saturation => 'Milyen erősek a színek. 0 semleges; kis lépésekben változtasd.';
+	@override String get gamma => 'A középtónusokat világosítja vagy sötétíti a fekete és a fehér mozgatása nélkül. 0 semleges.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$hu extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Nyomj OK-t minden pont kipipálásához. A Plezy megjegyzi, így legközelebb egy gombnyomás elég.';
+	@override String get groupProjector => 'Projektor';
+	@override String get groupRoom => 'Szoba és Plezy';
+	@override String get meterTitle => 'Csatlakoztasd a mérőt, és zárd be az X-Rite vagy Calibrite appokat';
+	@override String get meterWhy => 'Egyszerre csak egy program használhatja a mérőt.';
+	@override String meterFound({required Object name}) => 'Megtalálva: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Az Újraellenőrzés előbb letölti az ArgyllCMS-t (${mb} MB)';
+	@override String get checkAgain => 'Újraellenőrzés';
+	@override String get tripodWhy => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.';
+	@override String get warmWhy => 'A fényerő és a szín elmászik, amíg a lézer bemelegszik.';
+	@override String get presetTitle => 'Válaszd azt a képmódot, amelyben filmet nézel';
+	@override String get presetWhy => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.';
+	@override String get dynamicTitle => 'Lézertompítás ki';
+	@override String get dynamicWhy => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.';
+	@override String get enhancersTitle => 'Képjavítók ki';
+	@override String get enhancersWhy => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.';
+	@override String get colourTempTitle => 'Színhőmérséklet D65';
+	@override String get colourTempWhy => 'A D65 az a fehér, amelyre a filmek készülnek.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'Egyezniük kell a következőnek választott céllal. Változtasd meg őket, ha más célt választasz.';
+	@override String get darkWhy => 'A vászonra eső fény miatt a fekete túl világosnak mérődik.';
+	@override String hdrTitle({required Object state}) => 'A Plezy HDR kimenete: ${state}';
+	@override String get hdrWhy => 'Ugyanazzal a beállítással mérj, amellyel a filmek mennek. Módosítás: Beállítások › Videólejátszás.';
+	@override String get hdrOn => 'be';
+	@override String get hdrOff => 'ki';
+	@override String ticked({required Object done, required Object count}) => '${done}/${count} kész';
+	@override String get continueAction => 'Tovább';
+	@override String sonyMenu({required Object path}) => 'Sony menü: ${path}';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -4889,6 +4961,30 @@ extension on TranslationsHu {
 			'pictureTuning.keepForFilm' => 'Megtartás ehhez a filmhez',
 			'pictureTuning.discard' => 'Elvetés',
 			'pictureTuning.okResetsHint' => 'Az OK egy számon visszaállítja az alapértékre',
+			'pictureTuning.mostUseful' => 'Leghasznosabb',
+			'pictureTuning.advanced' => 'Haladó',
+			'pictureTuning.help.preset' => 'A mentett megjelenéseid. Balra vagy jobbra vált; a látható mindenféle ilyen filmhez érvényes.',
+			'pictureTuning.help.targetPeak' => 'Milyen fényes a vásznad fehérje, nitben. A HDR csúcsfényeket ez alá illeszti. A kalibrálás beállítja; különben kezdd auto-val.',
+			'pictureTuning.help.targetContrast' => 'A vásznad kontrasztja (fehér osztva feketével). Segít a sötét jeleneteknek megtartani a részleteket. A kalibrálás beállítja; különben hagyd auto-n.',
+			'pictureTuning.help.targetPrim' => 'A Plezy által küldött színtartomány. Igazítsd a projektor Color Space beállításához (BT.709 vagy BT.2020); csak akkor állítsd, ha eltérnek.',
+			'pictureTuning.help.targetTrc' => 'A Plezy által küldött gammagörbe. Igazítsd a projektor Gamma Correction értékéhez; sötét szobához 2.4 vagy BT.1886 illik.',
+			'pictureTuning.help.toneMapping' => 'Hogyan préseli a HDR fényerőt abba, amit a vásznad mutatni tud. A Spline (auto) jó kezdés; a bt.2446a kicsit világosabb.',
+			'pictureTuning.help.toneMappingParam' => 'A választott görbe finomhangolása; a hatás a görbétől függ. Hagyd default-on, hacsak egy görbe nem majdnem jó.',
+			'pictureTuning.help.hdrComputePeak' => 'Méri, milyen fényes valójában minden jelenet, így a sötét filmeket nem préseli feleslegesen. A Yes általában jobb, kevés GPU-t használ.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Méréskor figyelmen kívül hagyja a legfényesebb pontokat, hogy egy lámpa ne sötétítse az egész képet. 99.995 jó kezdés.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'Milyen gyorsan követi a mért fényerő a filmet. Magasabb simább, de lassabb; kb. 20 jó kezdés.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Az ennél kisebb (dB-ben mért) fényerő-változásokat lassan követi. Alacsonyabb hamarabb reagál; alapérték 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Az ennél nagyobb (dB) változások jelenetváltásnak számítanak, és azonnal követi őket. Alapérték 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Visszahozza a finom részleteket, amelyeket a tone mapping a világos részeken ellapít. 0 = ki; próbáld 0.3-mal. Túl magas túlélesnek tűnik.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Mekkora területen hat a kontraszt-visszaállítás. Magasabb lágyabb; alapérték 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Mi történik a vásznad által mutathatónál gazdagabb színekkel. A Perceptual (auto) természetesen tartja őket; a warn jelöli a tartományon kívüli részeket.',
+			'pictureTuning.help.deband' => 'Elsimítja a színsávosodást, a csíkokat az égen és az árnyékokban. Kapcsold be, ha sávokat látsz; kevés GPU-t használ.',
+			'pictureTuning.help.debandIterations' => 'Hány menetet végez a debanding. Több erősebb és lassabb; 1–4 elég.',
+			'pictureTuning.help.debandThreshold' => 'Milyen erős a debanding. Túl magasan elmossa a részleteket; 48 a szokásos kezdés.',
+			'pictureTuning.help.brightness' => 'Világosítja vagy sötétíti a kép sötét részeit. Előbb a projektoron állítsd be a feketét, ezt csak apró javításra használd; 0 semleges.',
+			'pictureTuning.help.contrast' => 'Növeli vagy csökkenti a sötét és világos közti különbséget. Csak kis változtatások; 0 semleges.',
+			'pictureTuning.help.saturation' => 'Milyen erősek a színek. 0 semleges; kis lépésekben változtasd.',
+			'pictureTuning.help.gamma' => 'A középtónusokat világosítja vagy sötétíti a fekete és a fehér mozgatása nélkül. 0 semleges.',
 			'calibration.settingTitle' => 'Projektor kalibrálása',
 			'calibration.settingDescription' => 'A vászon mérése USB-mérővel és a kép javítása',
 			'calibration.calibrate' => 'Kalibrálás',
@@ -4959,6 +5055,36 @@ extension on TranslationsHu {
 			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
 			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',
+			'calibration.checklist.subtitle' => 'Nyomj OK-t minden pont kipipálásához. A Plezy megjegyzi, így legközelebb egy gombnyomás elég.',
+			'calibration.checklist.groupProjector' => 'Projektor',
+			'calibration.checklist.groupRoom' => 'Szoba és Plezy',
+			'calibration.checklist.meterTitle' => 'Csatlakoztasd a mérőt, és zárd be az X-Rite vagy Calibrite appokat',
+			'calibration.checklist.meterWhy' => 'Egyszerre csak egy program használhatja a mérőt.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Megtalálva: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Az Újraellenőrzés előbb letölti az ArgyllCMS-t (${mb} MB)',
+			'calibration.checklist.checkAgain' => 'Újraellenőrzés',
+			'calibration.checklist.tripodWhy' => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.',
+			'calibration.checklist.warmWhy' => 'A fényerő és a szín elmászik, amíg a lézer bemelegszik.',
+			'calibration.checklist.presetTitle' => 'Válaszd azt a képmódot, amelyben filmet nézel',
+			'calibration.checklist.presetWhy' => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.',
+			'calibration.checklist.dynamicTitle' => 'Lézertompítás ki',
+			'calibration.checklist.dynamicWhy' => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.',
+			'calibration.checklist.enhancersTitle' => 'Képjavítók ki',
+			'calibration.checklist.enhancersWhy' => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.',
+			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
+			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Egyezniük kell a következőnek választott céllal. Változtasd meg őket, ha más célt választasz.',
+			'calibration.checklist.darkWhy' => 'A vászonra eső fény miatt a fekete túl világosnak mérődik.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'A Plezy HDR kimenete: ${state}',
+			'calibration.checklist.hdrWhy' => 'Ugyanazzal a beállítással mérj, amellyel a filmek mennek. Módosítás: Beállítások › Videólejátszás.',
+			'calibration.checklist.hdrOn' => 'be',
+			'calibration.checklist.hdrOff' => 'ki',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done}/${count} kész',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Tovább',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menü: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zárolva eddig: ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Egyelőre zárolva. Próbáld újra később.',

@@ -75,6 +75,13 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   String? _videoFacts;
   String? _masteringFacts;
 
+  /// The row whose help shows at the panel's foot: the focused (or hovered)
+  /// one; the preset row's until something else is picked.
+  String _helpProperty = 'preset';
+
+  @visibleForTesting
+  String get helpProperty => _helpProperty;
+
   final FocusNode _firstRowFocus = FocusNode(debugLabel: 'PictureTuningFirstRow');
   final FocusNode _firstConfirmFocus = FocusNode(debugLabel: 'PictureTuningConfirm');
 
@@ -364,6 +371,43 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     };
   }
 
+  /// The help line for [property] ("preset" for the preset row): what it
+  /// changes on screen, when to touch it and a safe start (Amendment 1).
+  @visibleForTesting
+  static String helpText(String property) {
+    final help = t.pictureTuning.help;
+    return switch (property) {
+      'preset' => help.preset,
+      'target-peak' => help.targetPeak,
+      'target-contrast' => help.targetContrast,
+      'target-prim' => help.targetPrim,
+      'target-trc' => help.targetTrc,
+      'tone-mapping' => help.toneMapping,
+      'tone-mapping-param' => help.toneMappingParam,
+      'hdr-compute-peak' => help.hdrComputePeak,
+      'hdr-peak-percentile' => help.hdrPeakPercentile,
+      'hdr-peak-decay-rate' => help.hdrPeakDecayRate,
+      'hdr-scene-threshold-low' => help.hdrSceneThresholdLow,
+      'hdr-scene-threshold-high' => help.hdrSceneThresholdHigh,
+      'hdr-contrast-recovery' => help.hdrContrastRecovery,
+      'hdr-contrast-smoothness' => help.hdrContrastSmoothness,
+      'gamut-mapping-mode' => help.gamutMappingMode,
+      'deband' => help.deband,
+      'deband-iterations' => help.debandIterations,
+      'deband-threshold' => help.debandThreshold,
+      'brightness' => help.brightness,
+      'contrast' => help.contrast,
+      'saturation' => help.saturation,
+      'gamma' => help.gamma,
+      _ => '',
+    };
+  }
+
+  void _showHelp(String property) {
+    if (_helpProperty == property || !mounted) return;
+    setState(() => _helpProperty = property);
+  }
+
   String _valueText(PictureTuningRow row) {
     final value = _edits[row.property];
     if (value != null) return formatPictureTuningValue(row, value);
@@ -392,13 +436,23 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
         changed: false,
         onStep: (delta) => unawaited(_stepPreset(delta)),
         onActivate: () => unawaited(_stepPreset(1)),
+        onHighlight: () => _showHelp('preset'),
       ),
     );
+    rows.add(_GroupHeader(label: t.pictureTuning.mostUseful));
+    var advancedStarted = false;
     PictureTuningGroup? group;
-    for (final row in pictureTuningRows) {
-      if (row.group != group) {
-        group = row.group;
-        rows.add(_GroupHeader(label: groupLabel(row.group)));
+    for (final row in pictureTuningRowsInPanelOrder) {
+      final mostUseful = pictureTuningMostUseful.contains(row.property);
+      if (!mostUseful) {
+        if (!advancedStarted) {
+          advancedStarted = true;
+          rows.add(_GroupHeader(label: t.pictureTuning.advanced, top: 20));
+        }
+        if (row.group != group) {
+          group = row.group;
+          rows.add(_GroupHeader(label: groupLabel(row.group), minor: true));
+        }
       }
       rows.add(
         _TunerRow(
@@ -409,6 +463,7 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
           changed: _edits[row.property] != saved[row.property],
           onStep: (delta) => unawaited(stepRow(row, delta)),
           onActivate: () => unawaited(activateRow(row)),
+          onHighlight: () => _showHelp(row.property),
         ),
       );
     }
@@ -449,6 +504,16 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
                 child: FocusTraversalGroup(
                   child: ListView(padding: const EdgeInsets.symmetric(vertical: 6), children: rows),
                 ),
+              ),
+              Container(
+                key: const ValueKey('picture-tuning-help'),
+                constraints: const BoxConstraints(minHeight: 64),
+                padding: const EdgeInsets.fromLTRB(22, 10, 22, 8),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: _line)),
+                ),
+                alignment: Alignment.topLeft,
+                child: Text(helpText(_helpProperty), style: const TextStyle(color: _text, fontSize: 14, height: 1.35)),
               ),
               if (_gpuMs != null && _budgetMs != null) _GpuLine(usedMs: _gpuMs!, budgetMs: _budgetMs!),
               if (_tooHeavy)
@@ -577,14 +642,24 @@ class _Meta extends StatelessWidget {
 }
 
 class _GroupHeader extends StatelessWidget {
-  const _GroupHeader({required this.label});
+  const _GroupHeader({required this.label, this.minor = false, this.top = 12});
 
   final String label;
 
+  /// A group inside "Advanced": smaller and indented.
+  final bool minor;
+  final double top;
+
   @override
   Widget build(BuildContext context) {
+    if (minor) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(30, 8, 22, 2),
+        child: Text(label, style: const TextStyle(color: _dim, fontSize: 12)),
+      );
+    }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 12, 22, 4),
+      padding: EdgeInsets.fromLTRB(22, top, 22, 4),
       child: Text(label.toUpperCase(), style: const TextStyle(color: _dim, fontSize: 12, letterSpacing: 1)),
     );
   }
@@ -603,6 +678,7 @@ class _TunerRow extends StatefulWidget {
     this.dimValue = false,
     this.focusNode,
     this.autofocus = false,
+    this.onHighlight,
   });
 
   final String label;
@@ -613,6 +689,9 @@ class _TunerRow extends StatefulWidget {
   final VoidCallback onActivate;
   final FocusNode? focusNode;
   final bool autofocus;
+
+  /// Focus or mouse hover reached the row: the panel shows its help.
+  final VoidCallback? onHighlight;
 
   @override
   State<_TunerRow> createState() => _TunerRowState();
@@ -642,55 +721,61 @@ class _TunerRowState extends State<_TunerRow> {
       focusNode: widget.focusNode,
       autofocus: widget.autofocus,
       onKeyEvent: _onKey,
-      onFocusChange: (focused) => setState(() => _focused = focused),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onActivate,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
-          decoration: BoxDecoration(
-            color: _focused ? const Color(0x1FFFFFFF) : null,
-            border: Border(left: BorderSide(color: _focused ? Colors.white : Colors.transparent, width: 4)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: widget.label,
-                    children: [
-                      if (widget.changed)
-                        const TextSpan(
-                          text: ' •',
-                          style: TextStyle(color: _amber),
-                        ),
-                    ],
+      onFocusChange: (focused) {
+        setState(() => _focused = focused);
+        if (focused) widget.onHighlight?.call();
+      },
+      child: MouseRegion(
+        onEnter: (_) => widget.onHighlight?.call(),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onActivate,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
+            decoration: BoxDecoration(
+              color: _focused ? const Color(0x1FFFFFFF) : null,
+              border: Border(left: BorderSide(color: _focused ? Colors.white : Colors.transparent, width: 4)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      text: widget.label,
+                      children: [
+                        if (widget.changed)
+                          const TextSpan(
+                            text: ' •',
+                            style: TextStyle(color: _amber),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              GestureDetector(
-                onTap: () => widget.onStep(-1),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text('‹', style: TextStyle(color: arrowColor, fontSize: 18)),
+                GestureDetector(
+                  onTap: () => widget.onStep(-1),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text('‹', style: TextStyle(color: arrowColor, fontSize: 18)),
+                  ),
                 ),
-              ),
-              ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 110),
-                child: Text(
-                  widget.value,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(color: widget.dimValue ? _dim : _text),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 110),
+                  child: Text(
+                    widget.value,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(color: widget.dimValue ? _dim : _text),
+                  ),
                 ),
-              ),
-              GestureDetector(
-                onTap: () => widget.onStep(1),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text('›', style: TextStyle(color: arrowColor, fontSize: 18)),
+                GestureDetector(
+                  onTap: () => widget.onStep(1),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text('›', style: TextStyle(color: arrowColor, fontSize: 18)),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

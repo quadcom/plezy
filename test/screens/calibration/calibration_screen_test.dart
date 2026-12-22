@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/screens/calibration/calibration_checklist.dart';
 import 'package:plezy/screens/calibration/calibration_environment.dart';
 import 'package:plezy/screens/calibration/calibration_screen.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
@@ -55,7 +56,7 @@ void main() {
     settings = await SettingsService.getInstance();
   });
 
-  Future<void> open(WidgetTester tester, _FakeEnvironment env) async {
+  Future<void> open(WidgetTester tester, _FakeEnvironment env, {bool pastChecklist = true}) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -74,6 +75,10 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
+    if (pastChecklist) {
+      await tester.tap(find.text(t.calibration.checklist.continueAction));
+      await tester.pumpAndSettle();
+    }
   }
 
   Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
@@ -126,6 +131,64 @@ void main() {
     await pumpUntilFound(tester, find.text(t.calibration.title));
     expect(env.saved, isEmpty);
     expect(settings.read(SettingsService.lastCalibration), isNull);
+  });
+
+  group('Before you start checklist', () {
+    testWidgets('opens first, ticks with OK, and Continue goes on to set-up', (tester) async {
+      await open(tester, _FakeEnvironment(), pastChecklist: false);
+      expect(find.text(t.calibration.beforeYouStart), findsOneWidget);
+      expect(find.text(t.calibration.checklist.dynamicTitle), findsOneWidget);
+      expect(find.textContaining('Dynamic Control › Off'), findsOneWidget);
+      // The simulated meter counts as found, so the meter item starts ticked.
+      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked, {CalibrationChecklistItem.meter});
+
+      // The meter row has focus; OK unticks it, OK again ticks it back.
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(state.ticked, isEmpty);
+      await tester.ensureVisible(find.text(t.calibration.checklist.dynamicTitle));
+      await tester.tap(find.text(t.calibration.checklist.dynamicTitle));
+      await tester.pump();
+      expect(state.ticked, {CalibrationChecklistItem.dynamicControl});
+      expect(find.text(t.calibration.checklist.ticked(done: 1, count: 10)), findsOneWidget);
+
+      await tester.tap(find.text(t.calibration.checklist.continueAction));
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.title), findsOneWidget);
+      expect(settings.read(SettingsService.calibrationChecklistDone), isTrue);
+
+      // Back on set-up returns to the checklist.
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.checklist.dynamicTitle), findsOneWidget);
+    });
+
+    testWidgets('once done, it opens fully ticked and one OK carries on', (tester) async {
+      await settings.write(SettingsService.calibrationChecklistDone, true);
+      await open(tester, _FakeEnvironment(), pastChecklist: false);
+      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked, hasLength(CalibrationChecklistItem.values.length));
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.title), findsOneWidget);
+    });
+
+    testWidgets('Check again downloads ArgyllCMS first, then looks for meters', (tester) async {
+      final env = _FakeEnvironment(installed: false);
+      await open(tester, env, pastChecklist: false);
+      await tester.tap(find.text(t.calibration.checklist.checkAgain));
+      await tester.pumpAndSettle();
+      expect(env.installed, isTrue);
+    });
+
+    testWidgets('names the Sony colour space and gamma of the last target', (tester) async {
+      await open(tester, _FakeEnvironment(), pastChecklist: false);
+      expect(find.text(t.calibration.checklist.spaceTitle(space: 'BT.709', gamma: '2.4')), findsOneWidget);
+      expect(CalibrationChecklist.sonyGamma(CalibrationGamma.gamma22), '2.2');
+      expect(CalibrationChecklist.sonyGamma(CalibrationGamma.bt1886), '2.4');
+      expect(CalibrationChecklist.sonyColourSpace(CalibrationPrimaries.bt2020), 'BT.2020');
+    });
   });
 
   testWidgets('Discard on the result deletes the LUT and saves nothing', (tester) async {

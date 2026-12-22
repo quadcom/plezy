@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/services/picture_tuning/picture_tuning_catalog.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_controller.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
 import 'package:plezy/services/settings_service.dart';
@@ -78,6 +79,31 @@ void main() {
     expect(find.text('Default · auto'), findsWidgets);
     // No calibration until plan 95 passes a callback.
     expect(find.text('Calibrate…'), findsNothing);
+  });
+
+  testWidgets('the focused row\'s help shows at the foot; most useful rows come first', (tester) async {
+    await open(tester);
+    final state = tester.state<PictureTuningPanelState>(find.byType(PictureTuningPanel));
+    expect(state.helpProperty, 'preset');
+    expect(find.text(t.pictureTuning.help.preset), findsOneWidget);
+
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(state.helpProperty, 'target-peak');
+    expect(find.text(t.pictureTuning.help.targetPeak), findsOneWidget);
+    expect(find.text(t.pictureTuning.help.preset), findsNothing);
+
+    expect(find.text(t.pictureTuning.mostUseful.toUpperCase()), findsOneWidget);
+    expect(find.text(t.pictureTuning.advanced.toUpperCase()), findsOneWidget);
+    // "Most useful" lists tone mapping before the advanced target-prim row.
+    final toneY = tester.getTopLeft(find.text(t.pictureTuning.rows.toneMapping)).dy;
+    final primY = tester.getTopLeft(find.text(t.pictureTuning.rows.targetPrim)).dy;
+    expect(toneY, lessThan(primY));
+  });
+
+  testWidgets('every row has help text', (tester) async {
+    for (final property in ['preset', for (final row in pictureTuningRows) row.property]) {
+      expect(PictureTuningPanelState.helpText(property), isNotEmpty, reason: property);
+    }
   });
 
   testWidgets('down picks the next row and right changes it live', (tester) async {

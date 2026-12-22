@@ -2142,6 +2142,9 @@ class _Translations$pictureTuning$es extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Conservar para esta película';
 	@override String get discard => 'Descartar';
 	@override String get okResetsHint => 'OK sobre un número lo devuelve al valor predeterminado';
+	@override String get mostUseful => 'Más útiles';
+	@override String get advanced => 'Avanzado';
+	@override late final _Translations$pictureTuning$help$es help = _Translations$pictureTuning$help$es._(_root);
 }
 
 // Path: calibration
@@ -2221,6 +2224,7 @@ class _Translations$calibration$es extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Calibración guardada en «${name}»';
 	@override String stopped({required Object error}) => 'Calibración detenida: ${error}';
 	@override String get noModel => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.';
+	@override late final _Translations$calibration$checklist$es checklist = _Translations$calibration$checklist$es._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2945,6 +2949,74 @@ class _Translations$pictureTuning$rows$es extends Translations$pictureTuning$row
 	@override String get contrast => 'Contraste';
 	@override String get saturation => 'Saturación';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$es extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Tus ajustes guardados. Izquierda o derecha cambia entre ellos; el que se muestra se usa en todas las películas de este tipo.';
+	@override String get targetPeak => 'Lo brillante que es el blanco de tu pantalla, en nits. Las luces HDR se ajustan por debajo. La calibración lo fija; si no, empieza con auto.';
+	@override String get targetContrast => 'El contraste de tu pantalla (blanco dividido entre negro). Ayuda a que las escenas oscuras conserven detalle. La calibración lo fija; si no, deja auto.';
+	@override String get targetPrim => 'La gama de colores que envía Plezy. Iguálala al Color Space del proyector (BT.709 o BT.2020); déjala sin fijar salvo que difieran.';
+	@override String get targetTrc => 'La curva gamma que envía Plezy. Iguálala al Gamma Correction del proyector; 2.4 o BT.1886 va bien en una sala oscura.';
+	@override String get toneMapping => 'Cómo se comprime el brillo HDR a lo que tu pantalla puede mostrar. Spline (auto) es un buen comienzo; bt.2446a se ve algo más brillante.';
+	@override String get toneMappingParam => 'Ajusta finamente la curva elegida; el efecto depende de la curva. Déjalo en default salvo que una curva casi encaje.';
+	@override String get hdrComputePeak => 'Mide el brillo real de cada escena para no comprimir películas oscuras sin motivo. Yes suele verse mejor y usa algo de GPU.';
+	@override String get hdrPeakPercentile => 'Ignora los puntos más brillantes al medir una escena, para que una lámpara no oscurezca toda la imagen. 99.995 es un buen comienzo.';
+	@override String get hdrPeakDecayRate => 'La rapidez con que el brillo medido sigue a la película. Más alto es más suave pero más lento; unos 20 es buen comienzo.';
+	@override String get hdrSceneThresholdLow => 'Los cambios de brillo menores que esto (en dB) se siguen despacio. Más bajo reacciona antes; por defecto 1.';
+	@override String get hdrSceneThresholdHigh => 'Los cambios mayores que esto (en dB) cuentan como cambio de escena y se siguen al instante. Por defecto 3.';
+	@override String get hdrContrastRecovery => 'Recupera el detalle fino que el tone mapping aplana en zonas claras. 0 es apagado; prueba 0.3. Demasiado alto parece sobreenfocado.';
+	@override String get hdrContrastSmoothness => 'Lo amplia que es la zona en la que actúa la recuperación de contraste. Más alto es más suave; por defecto 3.5.';
+	@override String get gamutMappingMode => 'Qué pasa con los colores más intensos de lo que tu pantalla puede mostrar. Perceptual (auto) los mantiene naturales; warn marca las zonas fuera de gama.';
+	@override String get deband => 'Suaviza las bandas de color, las rayas en cielos y sombras. Actívalo si ves bandas; usa algo de GPU.';
+	@override String get debandIterations => 'Cuántas pasadas hace el debanding. Más es más fuerte y más lento; de 1 a 4 basta.';
+	@override String get debandThreshold => 'La fuerza del debanding. Demasiado alto difumina el detalle; 48 es el inicio habitual.';
+	@override String get brightness => 'Sube o baja las partes oscuras de la imagen. Ajusta primero el negro en el proyector y usa esto para retoques pequeños; 0 es neutro.';
+	@override String get contrast => 'Amplía o reduce la distancia entre oscuro y claro. Solo cambios pequeños; 0 es neutro.';
+	@override String get saturation => 'Lo intensos que se ven los colores. 0 es neutro; cambia en pasos pequeños.';
+	@override String get gamma => 'Aclara u oscurece los tonos medios sin mover el negro ni el blanco. 0 es neutro.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$es extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Pulsa OK para marcar cada punto. Plezy lo recuerda: la próxima vez basta con una pulsación.';
+	@override String get groupProjector => 'Proyector';
+	@override String get groupRoom => 'Sala y Plezy';
+	@override String get meterTitle => 'Conecta el medidor y cierra cualquier app de X-Rite o Calibrite';
+	@override String get meterWhy => 'Solo un programa puede usar el medidor a la vez.';
+	@override String meterFound({required Object name}) => 'Encontrado: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Comprobar de nuevo descarga primero ArgyllCMS (${mb} MB)';
+	@override String get checkAgain => 'Comprobar de nuevo';
+	@override String get tripodWhy => 'El medidor debe ver la pantalla como tú. Mantenlo fuera del haz para que no haga sombra.';
+	@override String get warmWhy => 'El brillo y el color varían mientras el láser se calienta.';
+	@override String get presetTitle => 'Elige el modo de imagen en el que ves películas';
+	@override String get presetWhy => 'Una calibración solo vale para el modo en que se midió. Reference es un buen comienzo.';
+	@override String get dynamicTitle => 'Atenuación del láser apagada';
+	@override String get dynamicWhy => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.';
+	@override String get enhancersTitle => 'Mejoras de imagen apagadas';
+	@override String get enhancersWhy => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.';
+	@override String get colourTempTitle => 'Temperatura de color D65';
+	@override String get colourTempWhy => 'D65 es el blanco para el que se hacen las películas.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Espacio de color ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'Deben coincidir con el objetivo que elijas a continuación. Cámbialos si eliges otro objetivo.';
+	@override String get darkWhy => 'La luz sobre la pantalla hace que el negro se mida demasiado claro.';
+	@override String hdrTitle({required Object state}) => 'Salida HDR de Plezy: ${state}';
+	@override String get hdrWhy => 'Mide con el mismo ajuste con el que se reproducen las películas. Cámbialo en Ajustes › Reproducción de vídeo.';
+	@override String get hdrOn => 'activada';
+	@override String get hdrOff => 'desactivada';
+	@override String ticked({required Object done, required Object count}) => '${done} de ${count} hechos';
+	@override String get continueAction => 'Continuar';
+	@override String sonyMenu({required Object path}) => 'Menú Sony: ${path}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -4889,6 +4961,30 @@ extension on TranslationsEs {
 			'pictureTuning.keepForFilm' => 'Conservar para esta película',
 			'pictureTuning.discard' => 'Descartar',
 			'pictureTuning.okResetsHint' => 'OK sobre un número lo devuelve al valor predeterminado',
+			'pictureTuning.mostUseful' => 'Más útiles',
+			'pictureTuning.advanced' => 'Avanzado',
+			'pictureTuning.help.preset' => 'Tus ajustes guardados. Izquierda o derecha cambia entre ellos; el que se muestra se usa en todas las películas de este tipo.',
+			'pictureTuning.help.targetPeak' => 'Lo brillante que es el blanco de tu pantalla, en nits. Las luces HDR se ajustan por debajo. La calibración lo fija; si no, empieza con auto.',
+			'pictureTuning.help.targetContrast' => 'El contraste de tu pantalla (blanco dividido entre negro). Ayuda a que las escenas oscuras conserven detalle. La calibración lo fija; si no, deja auto.',
+			'pictureTuning.help.targetPrim' => 'La gama de colores que envía Plezy. Iguálala al Color Space del proyector (BT.709 o BT.2020); déjala sin fijar salvo que difieran.',
+			'pictureTuning.help.targetTrc' => 'La curva gamma que envía Plezy. Iguálala al Gamma Correction del proyector; 2.4 o BT.1886 va bien en una sala oscura.',
+			'pictureTuning.help.toneMapping' => 'Cómo se comprime el brillo HDR a lo que tu pantalla puede mostrar. Spline (auto) es un buen comienzo; bt.2446a se ve algo más brillante.',
+			'pictureTuning.help.toneMappingParam' => 'Ajusta finamente la curva elegida; el efecto depende de la curva. Déjalo en default salvo que una curva casi encaje.',
+			'pictureTuning.help.hdrComputePeak' => 'Mide el brillo real de cada escena para no comprimir películas oscuras sin motivo. Yes suele verse mejor y usa algo de GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Ignora los puntos más brillantes al medir una escena, para que una lámpara no oscurezca toda la imagen. 99.995 es un buen comienzo.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'La rapidez con que el brillo medido sigue a la película. Más alto es más suave pero más lento; unos 20 es buen comienzo.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Los cambios de brillo menores que esto (en dB) se siguen despacio. Más bajo reacciona antes; por defecto 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Los cambios mayores que esto (en dB) cuentan como cambio de escena y se siguen al instante. Por defecto 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Recupera el detalle fino que el tone mapping aplana en zonas claras. 0 es apagado; prueba 0.3. Demasiado alto parece sobreenfocado.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Lo amplia que es la zona en la que actúa la recuperación de contraste. Más alto es más suave; por defecto 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Qué pasa con los colores más intensos de lo que tu pantalla puede mostrar. Perceptual (auto) los mantiene naturales; warn marca las zonas fuera de gama.',
+			'pictureTuning.help.deband' => 'Suaviza las bandas de color, las rayas en cielos y sombras. Actívalo si ves bandas; usa algo de GPU.',
+			'pictureTuning.help.debandIterations' => 'Cuántas pasadas hace el debanding. Más es más fuerte y más lento; de 1 a 4 basta.',
+			'pictureTuning.help.debandThreshold' => 'La fuerza del debanding. Demasiado alto difumina el detalle; 48 es el inicio habitual.',
+			'pictureTuning.help.brightness' => 'Sube o baja las partes oscuras de la imagen. Ajusta primero el negro en el proyector y usa esto para retoques pequeños; 0 es neutro.',
+			'pictureTuning.help.contrast' => 'Amplía o reduce la distancia entre oscuro y claro. Solo cambios pequeños; 0 es neutro.',
+			'pictureTuning.help.saturation' => 'Lo intensos que se ven los colores. 0 es neutro; cambia en pasos pequeños.',
+			'pictureTuning.help.gamma' => 'Aclara u oscurece los tonos medios sin mover el negro ni el blanco. 0 es neutro.',
 			'calibration.settingTitle' => 'Calibrar proyector',
 			'calibration.settingDescription' => 'Mide la pantalla con un medidor USB y corrige la imagen',
 			'calibration.calibrate' => 'Calibrar',
@@ -4959,6 +5055,36 @@ extension on TranslationsEs {
 			'calibration.saved' => ({required Object name}) => 'Calibración guardada en «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Calibración detenida: ${error}',
 			'calibration.noModel' => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.',
+			'calibration.checklist.subtitle' => 'Pulsa OK para marcar cada punto. Plezy lo recuerda: la próxima vez basta con una pulsación.',
+			'calibration.checklist.groupProjector' => 'Proyector',
+			'calibration.checklist.groupRoom' => 'Sala y Plezy',
+			'calibration.checklist.meterTitle' => 'Conecta el medidor y cierra cualquier app de X-Rite o Calibrite',
+			'calibration.checklist.meterWhy' => 'Solo un programa puede usar el medidor a la vez.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Encontrado: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Comprobar de nuevo descarga primero ArgyllCMS (${mb} MB)',
+			'calibration.checklist.checkAgain' => 'Comprobar de nuevo',
+			'calibration.checklist.tripodWhy' => 'El medidor debe ver la pantalla como tú. Mantenlo fuera del haz para que no haga sombra.',
+			'calibration.checklist.warmWhy' => 'El brillo y el color varían mientras el láser se calienta.',
+			'calibration.checklist.presetTitle' => 'Elige el modo de imagen en el que ves películas',
+			'calibration.checklist.presetWhy' => 'Una calibración solo vale para el modo en que se midió. Reference es un buen comienzo.',
+			'calibration.checklist.dynamicTitle' => 'Atenuación del láser apagada',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.',
+			'calibration.checklist.enhancersTitle' => 'Mejoras de imagen apagadas',
+			'calibration.checklist.enhancersWhy' => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.',
+			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',
+			'calibration.checklist.colourTempWhy' => 'D65 es el blanco para el que se hacen las películas.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espacio de color ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Deben coincidir con el objetivo que elijas a continuación. Cámbialos si eliges otro objetivo.',
+			'calibration.checklist.darkWhy' => 'La luz sobre la pantalla hace que el negro se mida demasiado claro.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Salida HDR de Plezy: ${state}',
+			'calibration.checklist.hdrWhy' => 'Mide con el mismo ajuste con el que se reproducen las películas. Cámbialo en Ajustes › Reproducción de vídeo.',
+			'calibration.checklist.hdrOn' => 'activada',
+			'calibration.checklist.hdrOff' => 'desactivada',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} hechos',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Continuar',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menú Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personas en ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloqueado hasta las ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloqueado por ahora. Inténtalo más tarde.',

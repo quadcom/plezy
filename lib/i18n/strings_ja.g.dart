@@ -2134,6 +2134,9 @@ class _Translations$pictureTuning$ja extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'この作品だけ残す';
 	@override String get discard => '破棄';
 	@override String get okResetsHint => '数値で OK を押すと既定に戻ります';
+	@override String get mostUseful => 'よく使う設定';
+	@override String get advanced => '詳細設定';
+	@override late final _Translations$pictureTuning$help$ja help = _Translations$pictureTuning$help$ja._(_root);
 }
 
 // Path: calibration
@@ -2213,6 +2216,7 @@ class _Translations$calibration$ja extends Translations$calibration$en {
 	@override String saved({required Object name}) => '校正を「${name}」に保存しました';
 	@override String stopped({required Object error}) => '校正を中止しました：${error}';
 	@override String get noModel => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。';
+	@override late final _Translations$calibration$checklist$ja checklist = _Translations$calibration$checklist$ja._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2935,6 +2939,74 @@ class _Translations$pictureTuning$rows$ja extends Translations$pictureTuning$row
 	@override String get contrast => 'コントラスト';
 	@override String get saturation => '彩度';
 	@override String get gamma => 'ガンマ';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$ja extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => '保存した画質プリセットです。左右で切り替え、表示中のものがこの種類のすべての映画に使われます。';
+	@override String get targetPeak => 'スクリーンの白の明るさ（nit）です。HDR のハイライトはこの下に収められます。キャリブレーションで設定されます。それ以外は auto から始めてください。';
+	@override String get targetContrast => 'スクリーンのコントラスト（白÷黒）です。暗いシーンの影の細部を保つのに役立ちます。キャリブレーションで設定されます。それ以外は auto のままに。';
+	@override String get targetPrim => 'Plezy が送る色域です。プロジェクターの Color Space（BT.709 または BT.2020）に合わせます。違う場合だけ設定してください。';
+	@override String get targetTrc => 'Plezy が送るガンマカーブです。プロジェクターの Gamma Correction に合わせます。暗い部屋なら 2.4 か BT.1886 が合います。';
+	@override String get toneMapping => 'HDR の明るさをスクリーンで表示できる範囲に収める方法です。Spline（auto）から始めるのがおすすめ。bt.2446a は少し明るく見えます。';
+	@override String get toneMappingParam => '選んだカーブの微調整です。効果はカーブによって異なります。ほぼ合っているカーブがない限り default のままに。';
+	@override String get hdrComputePeak => '各シーンの実際の明るさを測り、暗い映画を無駄に圧縮しないようにします。Yes の方がたいてい良く見え、GPU を少し使います。';
+	@override String get hdrPeakPercentile => 'シーンを測るとき最も明るい点を無視し、1 つのランプで画面全体が暗くならないようにします。99.995 から始めるのがおすすめ。';
+	@override String get hdrPeakDecayRate => '測った明るさが映画に追従する速さです。高いほど滑らかですが遅くなります。20 前後から始めるのがおすすめ。';
+	@override String get hdrSceneThresholdLow => 'これより小さい明るさの変化（dB）はゆっくり追従します。低いほど早く反応します。既定は 1。';
+	@override String get hdrSceneThresholdHigh => 'これより大きい変化（dB）はシーンの切り替わりとみなされ、すぐに追従します。既定は 3。';
+	@override String get hdrContrastRecovery => 'トーンマッピングで明るい部分が平坦になった細部を取り戻します。0 はオフ。0.3 から試してください。高すぎるとシャープすぎに見えます。';
+	@override String get hdrContrastSmoothness => 'コントラスト回復が働く範囲の広さです。高いほど柔らかくなります。既定は 3.5。';
+	@override String get gamutMappingMode => 'スクリーンで表示できないほど鮮やかな色の扱い方です。Perceptual（auto）は自然に保ち、warn は範囲外の部分を示します。';
+	@override String get deband => '空や影に出る色の縞（バンディング）をなめらかにします。縞が見えたらオンに。GPU を少し使います。';
+	@override String get debandIterations => 'デバンディングの処理回数です。多いほど強く遅くなります。1～4 で十分です。';
+	@override String get debandThreshold => 'デバンディングの強さです。高すぎると細部がぼやけます。通常は 48 から。';
+	@override String get brightness => '画像の暗い部分を明るく・暗くします。まず黒をプロジェクターで合わせ、これは小さな調整にだけ使ってください。0 が基準です。';
+	@override String get contrast => '暗い部分と明るい部分の差を広げたり狭めたりします。小さな変更だけに。0 が基準です。';
+	@override String get saturation => '色の濃さです。0 が基準。少しずつ変えてください。';
+	@override String get gamma => '黒と白を動かさずに中間調を明るく・暗くします。0 が基準です。';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$ja extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'OK を押して各項目にチェックを付けます。Plezy が覚えるので、次回は 1 回押すだけで進めます。';
+	@override String get groupProjector => 'プロジェクター';
+	@override String get groupRoom => '部屋と Plezy';
+	@override String get meterTitle => 'メーターを接続し、X-Rite や Calibrite のアプリを閉じる';
+	@override String get meterWhy => 'メーターを同時に使えるのは 1 つのプログラムだけです。';
+	@override String meterFound({required Object name}) => '見つかりました：${name}';
+	@override String meterToolFirst({required Object mb}) => '「再確認」でまず ArgyllCMS（${mb} MB）をダウンロードします';
+	@override String get checkAgain => '再確認';
+	@override String get tripodWhy => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。';
+	@override String get warmWhy => 'レーザーが温まる間は明るさと色がずれます。';
+	@override String get presetTitle => '映画を観る画質モードを選ぶ';
+	@override String get presetWhy => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。';
+	@override String get dynamicTitle => 'レーザー調光をオフ';
+	@override String get dynamicWhy => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。';
+	@override String get enhancersTitle => '画質補正をオフ';
+	@override String get enhancersWhy => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。';
+	@override String get colourTempTitle => '色温度 D65';
+	@override String get colourTempWhy => 'D65 は映画が作られる基準の白です。';
+	@override String spaceTitle({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}';
+	@override String get spaceWhy => '次に選ぶターゲットと一致させる必要があります。別のターゲットを選ぶ場合は変更してください。';
+	@override String get darkWhy => 'スクリーンに光が当たると、黒が明るすぎて測定されます。';
+	@override String hdrTitle({required Object state}) => 'Plezy の HDR 出力：${state}';
+	@override String get hdrWhy => '映画を再生するときと同じ設定で測定してください。設定 › 動画再生 で変更できます。';
+	@override String get hdrOn => 'オン';
+	@override String get hdrOff => 'オフ';
+	@override String ticked({required Object count, required Object done}) => '${count} 項目中 ${done} 完了';
+	@override String get continueAction => '続ける';
+	@override String sonyMenu({required Object path}) => 'Sony メニュー：${path}';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -4879,6 +4951,30 @@ extension on TranslationsJa {
 			'pictureTuning.keepForFilm' => 'この作品だけ残す',
 			'pictureTuning.discard' => '破棄',
 			'pictureTuning.okResetsHint' => '数値で OK を押すと既定に戻ります',
+			'pictureTuning.mostUseful' => 'よく使う設定',
+			'pictureTuning.advanced' => '詳細設定',
+			'pictureTuning.help.preset' => '保存した画質プリセットです。左右で切り替え、表示中のものがこの種類のすべての映画に使われます。',
+			'pictureTuning.help.targetPeak' => 'スクリーンの白の明るさ（nit）です。HDR のハイライトはこの下に収められます。キャリブレーションで設定されます。それ以外は auto から始めてください。',
+			'pictureTuning.help.targetContrast' => 'スクリーンのコントラスト（白÷黒）です。暗いシーンの影の細部を保つのに役立ちます。キャリブレーションで設定されます。それ以外は auto のままに。',
+			'pictureTuning.help.targetPrim' => 'Plezy が送る色域です。プロジェクターの Color Space（BT.709 または BT.2020）に合わせます。違う場合だけ設定してください。',
+			'pictureTuning.help.targetTrc' => 'Plezy が送るガンマカーブです。プロジェクターの Gamma Correction に合わせます。暗い部屋なら 2.4 か BT.1886 が合います。',
+			'pictureTuning.help.toneMapping' => 'HDR の明るさをスクリーンで表示できる範囲に収める方法です。Spline（auto）から始めるのがおすすめ。bt.2446a は少し明るく見えます。',
+			'pictureTuning.help.toneMappingParam' => '選んだカーブの微調整です。効果はカーブによって異なります。ほぼ合っているカーブがない限り default のままに。',
+			'pictureTuning.help.hdrComputePeak' => '各シーンの実際の明るさを測り、暗い映画を無駄に圧縮しないようにします。Yes の方がたいてい良く見え、GPU を少し使います。',
+			'pictureTuning.help.hdrPeakPercentile' => 'シーンを測るとき最も明るい点を無視し、1 つのランプで画面全体が暗くならないようにします。99.995 から始めるのがおすすめ。',
+			'pictureTuning.help.hdrPeakDecayRate' => '測った明るさが映画に追従する速さです。高いほど滑らかですが遅くなります。20 前後から始めるのがおすすめ。',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'これより小さい明るさの変化（dB）はゆっくり追従します。低いほど早く反応します。既定は 1。',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'これより大きい変化（dB）はシーンの切り替わりとみなされ、すぐに追従します。既定は 3。',
+			'pictureTuning.help.hdrContrastRecovery' => 'トーンマッピングで明るい部分が平坦になった細部を取り戻します。0 はオフ。0.3 から試してください。高すぎるとシャープすぎに見えます。',
+			'pictureTuning.help.hdrContrastSmoothness' => 'コントラスト回復が働く範囲の広さです。高いほど柔らかくなります。既定は 3.5。',
+			'pictureTuning.help.gamutMappingMode' => 'スクリーンで表示できないほど鮮やかな色の扱い方です。Perceptual（auto）は自然に保ち、warn は範囲外の部分を示します。',
+			'pictureTuning.help.deband' => '空や影に出る色の縞（バンディング）をなめらかにします。縞が見えたらオンに。GPU を少し使います。',
+			'pictureTuning.help.debandIterations' => 'デバンディングの処理回数です。多いほど強く遅くなります。1～4 で十分です。',
+			'pictureTuning.help.debandThreshold' => 'デバンディングの強さです。高すぎると細部がぼやけます。通常は 48 から。',
+			'pictureTuning.help.brightness' => '画像の暗い部分を明るく・暗くします。まず黒をプロジェクターで合わせ、これは小さな調整にだけ使ってください。0 が基準です。',
+			'pictureTuning.help.contrast' => '暗い部分と明るい部分の差を広げたり狭めたりします。小さな変更だけに。0 が基準です。',
+			'pictureTuning.help.saturation' => '色の濃さです。0 が基準。少しずつ変えてください。',
+			'pictureTuning.help.gamma' => '黒と白を動かさずに中間調を明るく・暗くします。0 が基準です。',
 			'calibration.settingTitle' => 'プロジェクターを校正',
 			'calibration.settingDescription' => 'USB 測色器で画面を測定して映像を補正します',
 			'calibration.calibrate' => '校正',
@@ -4949,6 +5045,36 @@ extension on TranslationsJa {
 			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
 			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
 			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',
+			'calibration.checklist.subtitle' => 'OK を押して各項目にチェックを付けます。Plezy が覚えるので、次回は 1 回押すだけで進めます。',
+			'calibration.checklist.groupProjector' => 'プロジェクター',
+			'calibration.checklist.groupRoom' => '部屋と Plezy',
+			'calibration.checklist.meterTitle' => 'メーターを接続し、X-Rite や Calibrite のアプリを閉じる',
+			'calibration.checklist.meterWhy' => 'メーターを同時に使えるのは 1 つのプログラムだけです。',
+			'calibration.checklist.meterFound' => ({required Object name}) => '見つかりました：${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「再確認」でまず ArgyllCMS（${mb} MB）をダウンロードします',
+			'calibration.checklist.checkAgain' => '再確認',
+			'calibration.checklist.tripodWhy' => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。',
+			'calibration.checklist.warmWhy' => 'レーザーが温まる間は明るさと色がずれます。',
+			'calibration.checklist.presetTitle' => '映画を観る画質モードを選ぶ',
+			'calibration.checklist.presetWhy' => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。',
+			'calibration.checklist.dynamicTitle' => 'レーザー調光をオフ',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。',
+			'calibration.checklist.enhancersTitle' => '画質補正をオフ',
+			'calibration.checklist.enhancersWhy' => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。',
+			'calibration.checklist.colourTempTitle' => '色温度 D65',
+			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',
+			'calibration.checklist.spaceWhy' => '次に選ぶターゲットと一致させる必要があります。別のターゲットを選ぶ場合は変更してください。',
+			'calibration.checklist.darkWhy' => 'スクリーンに光が当たると、黒が明るすぎて測定されます。',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy の HDR 出力：${state}',
+			'calibration.checklist.hdrWhy' => '映画を再生するときと同じ設定で測定してください。設定 › 動画再生 で変更できます。',
+			'calibration.checklist.hdrOn' => 'オン',
+			'calibration.checklist.hdrOff' => 'オフ',
+			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} 項目中 ${done} 完了',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => '続ける',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony メニュー：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} までロック中',
 			'plezyfinPeople.lockedNoTime' => '現在ロックされています。後でもう一度お試しください。',

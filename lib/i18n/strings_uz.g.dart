@@ -2142,6 +2142,9 @@ class _Translations$pictureTuning$uz extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Bu film uchun qoldirish';
 	@override String get discard => 'Bekor qilish';
 	@override String get okResetsHint => 'Raqamda OK uni standartga qaytaradi';
+	@override String get mostUseful => 'Eng foydali';
+	@override String get advanced => 'Kengaytirilgan';
+	@override late final _Translations$pictureTuning$help$uz help = _Translations$pictureTuning$help$uz._(_root);
 }
 
 // Path: calibration
@@ -2221,6 +2224,7 @@ class _Translations$calibration$uz extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrlash “${name}” ga saqlandi';
 	@override String stopped({required Object error}) => 'Kalibrlash to‘xtadi: ${error}';
 	@override String get noModel => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.';
+	@override late final _Translations$calibration$checklist$uz checklist = _Translations$calibration$checklist$uz._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2945,6 +2949,74 @@ class _Translations$pictureTuning$rows$uz extends Translations$pictureTuning$row
 	@override String get contrast => 'Kontrast';
 	@override String get saturation => 'To\'yinganlik';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$uz extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Saqlangan ko\'rinishlaringiz. Chap yoki o\'ng almashtiradi; ko\'rsatilgani shu turdagi barcha filmlarga ishlatiladi.';
+	@override String get targetPeak => 'Ekraningiz oqining yorqinligi, nitda. HDR yorqin joylari shuning ostiga sig\'diriladi. Kalibrlash buni o\'rnatadi; aks holda auto bilan boshlang.';
+	@override String get targetContrast => 'Ekraningiz kontrasti (oq bo\'linsin qoraga). Qorong\'i sahnalarga soya tafsilotini saqlashga yordam beradi. Kalibrlash o\'rnatadi; aks holda auto qoldiring.';
+	@override String get targetPrim => 'Plezy yuboradigan rang diapazoni. Proyektorning Color Space sozlamasiga moslang (BT.709 yoki BT.2020); faqat farq qilsa o\'rnating.';
+	@override String get targetTrc => 'Plezy yuboradigan gamma egri chizig\'i. Proyektorning Gamma Correction sozlamasiga moslang; qorong\'i xonaga 2.4 yoki BT.1886 mos.';
+	@override String get toneMapping => 'HDR yorqinligi ekran ko\'rsata oladigan oraliqqa qanday siqiladi. Spline (auto) yaxshi boshlanish; bt.2446a biroz yorqinroq ko\'rinadi.';
+	@override String get toneMappingParam => 'Tanlangan egri chiziqni nozik sozlaydi; ta\'siri egri chiziqqa bog\'liq. Egri deyarli mos bo\'lmasa, default qoldiring.';
+	@override String get hdrComputePeak => 'Har bir sahna aslida qanchalik yorqinligini o\'lchaydi, shunda qorong\'i filmlar behuda siqilmaydi. Yes odatda yaxshiroq, biroz GPU sarflaydi.';
+	@override String get hdrPeakPercentile => 'O\'lchashda eng yorqin nuqtalarni e\'tiborga olmaydi, shunda bitta chiroq butun tasvirni qoraytirmaydi. 99.995 yaxshi boshlanish.';
+	@override String get hdrPeakDecayRate => 'O\'lchangan yorqinlik filmga qanchalik tez ergashadi. Yuqori silliqroq, lekin sekinroq; taxminan 20 yaxshi boshlanish.';
+	@override String get hdrSceneThresholdLow => 'Bundan kichik (dB) yorqinlik o\'zgarishlari sekin kuzatiladi. Pastroq tezroq javob beradi; standart 1.';
+	@override String get hdrSceneThresholdHigh => 'Bundan katta (dB) o\'zgarishlar sahna almashuvi sanaladi va darhol kuzatiladi. Standart 3.';
+	@override String get hdrContrastRecovery => 'Tone mapping yorqin joylarda tekislagan mayda tafsilotlarni qaytaradi. 0 o\'chiq; 0.3 sinab ko\'ring. Juda yuqori haddan tashqari keskin ko\'rinadi.';
+	@override String get hdrContrastSmoothness => 'Kontrastni tiklash qanchalik keng hududda ishlaydi. Yuqori yumshoqroq; standart 3.5.';
+	@override String get gamutMappingMode => 'Ekran ko\'rsata oladigandan to\'yinganroq ranglarga nima bo\'ladi. Perceptual (auto) tabiiy saqlaydi; warn diapazondan tashqari joylarni belgilaydi.';
+	@override String get deband => 'Osmon va soyalardagi rang chiziqlarini silliqlaydi. Chiziq ko\'rsangiz yoqing; biroz GPU sarflaydi.';
+	@override String get debandIterations => 'Debanding necha marta o\'tadi. Ko\'proq kuchliroq va sekinroq; 1–4 yetarli.';
+	@override String get debandThreshold => 'Debanding kuchi. Juda yuqori tafsilotni xiralashtiradi; odatda 48 dan boshlanadi.';
+	@override String get brightness => 'Tasvirning qorong\'i qismlarini yoritadi yoki qoraytiradi. Avval qorani proyektorda sozlang, buni kichik tuzatishlar uchun ishlating; 0 neytral.';
+	@override String get contrast => 'Qorong\'i va yorug\' orasidagi farqni oshiradi yoki kamaytiradi. Faqat kichik o\'zgarishlar; 0 neytral.';
+	@override String get saturation => 'Ranglar qanchalik kuchli ko\'rinishi. 0 neytral; kichik qadamlar bilan o\'zgartiring.';
+	@override String get gamma => 'Qora va oqni siljitmasdan o\'rta tonlarni yoritadi yoki qoraytiradi. 0 neytral.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$uz extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Har bir bandni belgilash uchun OK bosing. Plezy eslab qoladi, keyingi safar bitta bosish yetadi.';
+	@override String get groupProjector => 'Proyektor';
+	@override String get groupRoom => 'Xona va Plezy';
+	@override String get meterTitle => 'O\'lchagichni ulang va X-Rite yoki Calibrite ilovalarini yoping';
+	@override String get meterWhy => 'O\'lchagichdan bir vaqtda faqat bitta dastur foydalana oladi.';
+	@override String meterFound({required Object name}) => 'Topildi: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Qayta tekshirish avval ArgyllCMS (${mb} MB) ni yuklab oladi';
+	@override String get checkAgain => 'Qayta tekshirish';
+	@override String get tripodWhy => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.';
+	@override String get warmWhy => 'Lazer qizib borayotganda yorqinlik va rang siljiydi.';
+	@override String get presetTitle => 'Film ko\'radigan tasvir rejimini tanlang';
+	@override String get presetWhy => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.';
+	@override String get dynamicTitle => 'Lazer xiralashtirish o\'chiq';
+	@override String get dynamicWhy => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.';
+	@override String get enhancersTitle => 'Tasvir yaxshilagichlari o\'chiq';
+	@override String get enhancersWhy => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.';
+	@override String get colourTempTitle => 'Rang harorati D65';
+	@override String get colourTempWhy => 'D65 filmlar uchun mo\'ljallangan oq rang.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'Keyin tanlaydigan maqsadga mos bo\'lishi kerak. Boshqa maqsad tanlasangiz, o\'zgartiring.';
+	@override String get darkWhy => 'Ekranga tushgan yorug\'lik qorani juda och o\'lchatadi.';
+	@override String hdrTitle({required Object state}) => 'Plezy HDR chiqishi: ${state}';
+	@override String get hdrWhy => 'Filmlar ijro etiladigan sozlama bilan o\'lchang. Sozlamalar › Video ijro bo\'limida o\'zgartiriladi.';
+	@override String get hdrOn => 'yoqiq';
+	@override String get hdrOff => 'o\'chiq';
+	@override String ticked({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor';
+	@override String get continueAction => 'Davom etish';
+	@override String sonyMenu({required Object path}) => 'Sony menyusi: ${path}';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -4889,6 +4961,30 @@ extension on TranslationsUz {
 			'pictureTuning.keepForFilm' => 'Bu film uchun qoldirish',
 			'pictureTuning.discard' => 'Bekor qilish',
 			'pictureTuning.okResetsHint' => 'Raqamda OK uni standartga qaytaradi',
+			'pictureTuning.mostUseful' => 'Eng foydali',
+			'pictureTuning.advanced' => 'Kengaytirilgan',
+			'pictureTuning.help.preset' => 'Saqlangan ko\'rinishlaringiz. Chap yoki o\'ng almashtiradi; ko\'rsatilgani shu turdagi barcha filmlarga ishlatiladi.',
+			'pictureTuning.help.targetPeak' => 'Ekraningiz oqining yorqinligi, nitda. HDR yorqin joylari shuning ostiga sig\'diriladi. Kalibrlash buni o\'rnatadi; aks holda auto bilan boshlang.',
+			'pictureTuning.help.targetContrast' => 'Ekraningiz kontrasti (oq bo\'linsin qoraga). Qorong\'i sahnalarga soya tafsilotini saqlashga yordam beradi. Kalibrlash o\'rnatadi; aks holda auto qoldiring.',
+			'pictureTuning.help.targetPrim' => 'Plezy yuboradigan rang diapazoni. Proyektorning Color Space sozlamasiga moslang (BT.709 yoki BT.2020); faqat farq qilsa o\'rnating.',
+			'pictureTuning.help.targetTrc' => 'Plezy yuboradigan gamma egri chizig\'i. Proyektorning Gamma Correction sozlamasiga moslang; qorong\'i xonaga 2.4 yoki BT.1886 mos.',
+			'pictureTuning.help.toneMapping' => 'HDR yorqinligi ekran ko\'rsata oladigan oraliqqa qanday siqiladi. Spline (auto) yaxshi boshlanish; bt.2446a biroz yorqinroq ko\'rinadi.',
+			'pictureTuning.help.toneMappingParam' => 'Tanlangan egri chiziqni nozik sozlaydi; ta\'siri egri chiziqqa bog\'liq. Egri deyarli mos bo\'lmasa, default qoldiring.',
+			'pictureTuning.help.hdrComputePeak' => 'Har bir sahna aslida qanchalik yorqinligini o\'lchaydi, shunda qorong\'i filmlar behuda siqilmaydi. Yes odatda yaxshiroq, biroz GPU sarflaydi.',
+			'pictureTuning.help.hdrPeakPercentile' => 'O\'lchashda eng yorqin nuqtalarni e\'tiborga olmaydi, shunda bitta chiroq butun tasvirni qoraytirmaydi. 99.995 yaxshi boshlanish.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'O\'lchangan yorqinlik filmga qanchalik tez ergashadi. Yuqori silliqroq, lekin sekinroq; taxminan 20 yaxshi boshlanish.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Bundan kichik (dB) yorqinlik o\'zgarishlari sekin kuzatiladi. Pastroq tezroq javob beradi; standart 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Bundan katta (dB) o\'zgarishlar sahna almashuvi sanaladi va darhol kuzatiladi. Standart 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Tone mapping yorqin joylarda tekislagan mayda tafsilotlarni qaytaradi. 0 o\'chiq; 0.3 sinab ko\'ring. Juda yuqori haddan tashqari keskin ko\'rinadi.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Kontrastni tiklash qanchalik keng hududda ishlaydi. Yuqori yumshoqroq; standart 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Ekran ko\'rsata oladigandan to\'yinganroq ranglarga nima bo\'ladi. Perceptual (auto) tabiiy saqlaydi; warn diapazondan tashqari joylarni belgilaydi.',
+			'pictureTuning.help.deband' => 'Osmon va soyalardagi rang chiziqlarini silliqlaydi. Chiziq ko\'rsangiz yoqing; biroz GPU sarflaydi.',
+			'pictureTuning.help.debandIterations' => 'Debanding necha marta o\'tadi. Ko\'proq kuchliroq va sekinroq; 1–4 yetarli.',
+			'pictureTuning.help.debandThreshold' => 'Debanding kuchi. Juda yuqori tafsilotni xiralashtiradi; odatda 48 dan boshlanadi.',
+			'pictureTuning.help.brightness' => 'Tasvirning qorong\'i qismlarini yoritadi yoki qoraytiradi. Avval qorani proyektorda sozlang, buni kichik tuzatishlar uchun ishlating; 0 neytral.',
+			'pictureTuning.help.contrast' => 'Qorong\'i va yorug\' orasidagi farqni oshiradi yoki kamaytiradi. Faqat kichik o\'zgarishlar; 0 neytral.',
+			'pictureTuning.help.saturation' => 'Ranglar qanchalik kuchli ko\'rinishi. 0 neytral; kichik qadamlar bilan o\'zgartiring.',
+			'pictureTuning.help.gamma' => 'Qora va oqni siljitmasdan o\'rta tonlarni yoritadi yoki qoraytiradi. 0 neytral.',
 			'calibration.settingTitle' => 'Proyektorni kalibrlash',
 			'calibration.settingDescription' => 'Ekranni USB o‘lchagich bilan o‘lchash va tasvirni tuzatish',
 			'calibration.calibrate' => 'Kalibrlash',
@@ -4959,6 +5055,36 @@ extension on TranslationsUz {
 			'calibration.saved' => ({required Object name}) => 'Kalibrlash “${name}” ga saqlandi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrlash to‘xtadi: ${error}',
 			'calibration.noModel' => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.',
+			'calibration.checklist.subtitle' => 'Har bir bandni belgilash uchun OK bosing. Plezy eslab qoladi, keyingi safar bitta bosish yetadi.',
+			'calibration.checklist.groupProjector' => 'Proyektor',
+			'calibration.checklist.groupRoom' => 'Xona va Plezy',
+			'calibration.checklist.meterTitle' => 'O\'lchagichni ulang va X-Rite yoki Calibrite ilovalarini yoping',
+			'calibration.checklist.meterWhy' => 'O\'lchagichdan bir vaqtda faqat bitta dastur foydalana oladi.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Topildi: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Qayta tekshirish avval ArgyllCMS (${mb} MB) ni yuklab oladi',
+			'calibration.checklist.checkAgain' => 'Qayta tekshirish',
+			'calibration.checklist.tripodWhy' => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.',
+			'calibration.checklist.warmWhy' => 'Lazer qizib borayotganda yorqinlik va rang siljiydi.',
+			'calibration.checklist.presetTitle' => 'Film ko\'radigan tasvir rejimini tanlang',
+			'calibration.checklist.presetWhy' => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.',
+			'calibration.checklist.dynamicTitle' => 'Lazer xiralashtirish o\'chiq',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.',
+			'calibration.checklist.enhancersTitle' => 'Tasvir yaxshilagichlari o\'chiq',
+			'calibration.checklist.enhancersWhy' => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.',
+			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
+			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Keyin tanlaydigan maqsadga mos bo\'lishi kerak. Boshqa maqsad tanlasangiz, o\'zgartiring.',
+			'calibration.checklist.darkWhy' => 'Ekranga tushgan yorug\'lik qorani juda och o\'lchatadi.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR chiqishi: ${state}',
+			'calibration.checklist.hdrWhy' => 'Filmlar ijro etiladigan sozlama bilan o\'lchang. Sozlamalar › Video ijro bo\'limida o\'zgartiriladi.',
+			'calibration.checklist.hdrOn' => 'yoqiq',
+			'calibration.checklist.hdrOff' => 'o\'chiq',
+			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Davom etish',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusi: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} dagi odamlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} gacha qulflangan',
 			'plezyfinPeople.lockedNoTime' => 'Hozircha qulflangan. Keyinroq urinib ko‘ring.',

@@ -2142,6 +2142,9 @@ class _Translations$pictureTuning$da extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Behold til denne film';
 	@override String get discard => 'Kassér';
 	@override String get okResetsHint => 'OK på et tal sætter det tilbage til standard';
+	@override String get mostUseful => 'Mest nyttige';
+	@override String get advanced => 'Avanceret';
+	@override late final _Translations$pictureTuning$help$da help = _Translations$pictureTuning$help$da._(_root);
 }
 
 // Path: calibration
@@ -2221,6 +2224,7 @@ class _Translations$calibration$da extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrering gemt i “${name}”';
 	@override String stopped({required Object error}) => 'Kalibrering stoppet: ${error}';
 	@override String get noModel => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.';
+	@override late final _Translations$calibration$checklist$da checklist = _Translations$calibration$checklist$da._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2945,6 +2949,74 @@ class _Translations$pictureTuning$rows$da extends Translations$pictureTuning$row
 	@override String get contrast => 'Kontrast';
 	@override String get saturation => 'Mætning';
 	@override String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$da extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Dine gemte looks. Venstre eller højre skifter; den viste bruges til alle film af denne slags.';
+	@override String get targetPeak => 'Hvor lys din skærms hvide er, i nits. HDR-højlys tilpasses under den. Kalibreringen sætter den; ellers start med auto.';
+	@override String get targetContrast => 'Skærmens kontrast (hvid delt med sort). Den hjælper mørke scener med at bevare detaljer. Kalibreringen sætter den; ellers lad auto stå.';
+	@override String get targetPrim => 'Det farveområde Plezy sender. Match projektorens Color Space (BT.709 eller BT.2020); sæt det kun, hvis de er forskellige.';
+	@override String get targetTrc => 'Den gammakurve Plezy sender. Match projektorens Gamma Correction; 2.4 eller BT.1886 passer til et mørkt rum.';
+	@override String get toneMapping => 'Hvordan HDR-lysstyrke presses ind i det, skærmen kan vise. Spline (auto) er en god start; bt.2446a ser lidt lysere ud.';
+	@override String get toneMappingParam => 'Finjusterer den valgte kurve; virkningen afhænger af kurven. Lad den stå på default, medmindre en kurve næsten passer.';
+	@override String get hdrComputePeak => 'Måler hvor lys hver scene reelt er, så mørke film ikke presses unødigt. Yes ser oftest bedre ud og koster lidt GPU.';
+	@override String get hdrPeakPercentile => 'Ignorerer de lyseste prikker ved måling, så én lampe ikke mørkner hele billedet. 99.995 er en god start.';
+	@override String get hdrPeakDecayRate => 'Hvor hurtigt den målte lysstyrke følger filmen. Højere er roligere men langsommere; omkring 20 er en god start.';
+	@override String get hdrSceneThresholdLow => 'Lysændringer mindre end dette (i dB) følges langsomt. Lavere reagerer før; standard er 1.';
+	@override String get hdrSceneThresholdHigh => 'Ændringer større end dette (i dB) tæller som sceneskift og følges straks. Standard er 3.';
+	@override String get hdrContrastRecovery => 'Henter fine detaljer tilbage, som tone mapping gør flade i lyse områder. 0 er fra; prøv 0.3. For højt ser overskærpet ud.';
+	@override String get hdrContrastSmoothness => 'Hvor stort et område kontrastgendannelsen virker over. Højere er blødere; standard er 3.5.';
+	@override String get gamutMappingMode => 'Hvad der sker med farver, der er stærkere end skærmen kan vise. Perceptual (auto) holder dem naturlige; warn markerer områder udenfor.';
+	@override String get deband => 'Udglatter farvebånd, striberne i himmel og skygger. Slå til, hvis du ser bånd; koster lidt GPU.';
+	@override String get debandIterations => 'Hvor mange gennemløb debanding laver. Flere er stærkere og langsommere; 1 til 4 er nok.';
+	@override String get debandThreshold => 'Hvor stærk debanding er. For højt slører fine detaljer; 48 er den sædvanlige start.';
+	@override String get brightness => 'Hæver eller sænker billedets mørke dele. Indstil sort på projektoren først, og brug dette til små justeringer; 0 er neutral.';
+	@override String get contrast => 'Øger eller mindsker afstanden mellem mørkt og lyst. Kun små ændringer; 0 er neutral.';
+	@override String get saturation => 'Hvor stærke farverne ser ud. 0 er neutral; ændr i små trin.';
+	@override String get gamma => 'Gør mellemtoner lysere eller mørkere uden at flytte sort eller hvid. 0 er neutral.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$da extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Tryk OK for at sætte flueben ved hvert punkt. Plezy husker det, så næste gang er ét tryk nok.';
+	@override String get groupProjector => 'Projektor';
+	@override String get groupRoom => 'Rum og Plezy';
+	@override String get meterTitle => 'Tilslut måleren og luk alle X-Rite- eller Calibrite-apps';
+	@override String get meterWhy => 'Kun ét program ad gangen kan bruge måleren.';
+	@override String meterFound({required Object name}) => 'Fundet: ${name}';
+	@override String meterToolFirst({required Object mb}) => 'Tjek igen henter først ArgyllCMS (${mb} MB)';
+	@override String get checkAgain => 'Tjek igen';
+	@override String get tripodWhy => 'Måleren skal se skærmen, som du gør. Hold den uden for lysstrålen, så den ikke kaster skygge.';
+	@override String get warmWhy => 'Lysstyrke og farve driver, mens laseren bliver varm.';
+	@override String get presetTitle => 'Vælg den billedtilstand, du ser film i';
+	@override String get presetWhy => 'En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start.';
+	@override String get dynamicTitle => 'Laserdæmpning fra';
+	@override String get dynamicWhy => 'Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.';
+	@override String get enhancersTitle => 'Billedforbedringer fra';
+	@override String get enhancersWhy => 'De ændrer testfelterne, så Plezy ville rette det forkerte.';
+	@override String get colourTempTitle => 'Farvetemperatur D65';
+	@override String get colourTempWhy => 'D65 er den hvide, film laves til.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Farverum ${space}, gamma ${gamma}';
+	@override String get spaceWhy => 'De skal passe til det mål, du vælger bagefter. Ændr dem, hvis du vælger et andet mål.';
+	@override String get darkWhy => 'Lys på skærmen får sort til at måle for lyst.';
+	@override String hdrTitle({required Object state}) => 'Plezys HDR-output: ${state}';
+	@override String get hdrWhy => 'Mål med den samme indstilling, som film afspilles med. Ændr den under Indstillinger › Videoafspilning.';
+	@override String get hdrOn => 'til';
+	@override String get hdrOff => 'fra';
+	@override String ticked({required Object done, required Object count}) => '${done} af ${count} klaret';
+	@override String get continueAction => 'Fortsæt';
+	@override String sonyMenu({required Object path}) => 'Sony-menu: ${path}';
 }
 
 /// The flat map containing all translations for locale <da>.
@@ -4889,6 +4961,30 @@ extension on TranslationsDa {
 			'pictureTuning.keepForFilm' => 'Behold til denne film',
 			'pictureTuning.discard' => 'Kassér',
 			'pictureTuning.okResetsHint' => 'OK på et tal sætter det tilbage til standard',
+			'pictureTuning.mostUseful' => 'Mest nyttige',
+			'pictureTuning.advanced' => 'Avanceret',
+			'pictureTuning.help.preset' => 'Dine gemte looks. Venstre eller højre skifter; den viste bruges til alle film af denne slags.',
+			'pictureTuning.help.targetPeak' => 'Hvor lys din skærms hvide er, i nits. HDR-højlys tilpasses under den. Kalibreringen sætter den; ellers start med auto.',
+			'pictureTuning.help.targetContrast' => 'Skærmens kontrast (hvid delt med sort). Den hjælper mørke scener med at bevare detaljer. Kalibreringen sætter den; ellers lad auto stå.',
+			'pictureTuning.help.targetPrim' => 'Det farveområde Plezy sender. Match projektorens Color Space (BT.709 eller BT.2020); sæt det kun, hvis de er forskellige.',
+			'pictureTuning.help.targetTrc' => 'Den gammakurve Plezy sender. Match projektorens Gamma Correction; 2.4 eller BT.1886 passer til et mørkt rum.',
+			'pictureTuning.help.toneMapping' => 'Hvordan HDR-lysstyrke presses ind i det, skærmen kan vise. Spline (auto) er en god start; bt.2446a ser lidt lysere ud.',
+			'pictureTuning.help.toneMappingParam' => 'Finjusterer den valgte kurve; virkningen afhænger af kurven. Lad den stå på default, medmindre en kurve næsten passer.',
+			'pictureTuning.help.hdrComputePeak' => 'Måler hvor lys hver scene reelt er, så mørke film ikke presses unødigt. Yes ser oftest bedre ud og koster lidt GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Ignorerer de lyseste prikker ved måling, så én lampe ikke mørkner hele billedet. 99.995 er en god start.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'Hvor hurtigt den målte lysstyrke følger filmen. Højere er roligere men langsommere; omkring 20 er en god start.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Lysændringer mindre end dette (i dB) følges langsomt. Lavere reagerer før; standard er 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Ændringer større end dette (i dB) tæller som sceneskift og følges straks. Standard er 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Henter fine detaljer tilbage, som tone mapping gør flade i lyse områder. 0 er fra; prøv 0.3. For højt ser overskærpet ud.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Hvor stort et område kontrastgendannelsen virker over. Højere er blødere; standard er 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Hvad der sker med farver, der er stærkere end skærmen kan vise. Perceptual (auto) holder dem naturlige; warn markerer områder udenfor.',
+			'pictureTuning.help.deband' => 'Udglatter farvebånd, striberne i himmel og skygger. Slå til, hvis du ser bånd; koster lidt GPU.',
+			'pictureTuning.help.debandIterations' => 'Hvor mange gennemløb debanding laver. Flere er stærkere og langsommere; 1 til 4 er nok.',
+			'pictureTuning.help.debandThreshold' => 'Hvor stærk debanding er. For højt slører fine detaljer; 48 er den sædvanlige start.',
+			'pictureTuning.help.brightness' => 'Hæver eller sænker billedets mørke dele. Indstil sort på projektoren først, og brug dette til små justeringer; 0 er neutral.',
+			'pictureTuning.help.contrast' => 'Øger eller mindsker afstanden mellem mørkt og lyst. Kun små ændringer; 0 er neutral.',
+			'pictureTuning.help.saturation' => 'Hvor stærke farverne ser ud. 0 er neutral; ændr i små trin.',
+			'pictureTuning.help.gamma' => 'Gør mellemtoner lysere eller mørkere uden at flytte sort eller hvid. 0 er neutral.',
 			'calibration.settingTitle' => 'Kalibrer projektor',
 			'calibration.settingDescription' => 'Mål skærmen med en USB-måler og ret billedet',
 			'calibration.calibrate' => 'Kalibrer',
@@ -4959,6 +5055,36 @@ extension on TranslationsDa {
 			'calibration.saved' => ({required Object name}) => 'Kalibrering gemt i “${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
 			'calibration.noModel' => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.',
+			'calibration.checklist.subtitle' => 'Tryk OK for at sætte flueben ved hvert punkt. Plezy husker det, så næste gang er ét tryk nok.',
+			'calibration.checklist.groupProjector' => 'Projektor',
+			'calibration.checklist.groupRoom' => 'Rum og Plezy',
+			'calibration.checklist.meterTitle' => 'Tilslut måleren og luk alle X-Rite- eller Calibrite-apps',
+			'calibration.checklist.meterWhy' => 'Kun ét program ad gangen kan bruge måleren.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Fundet: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Tjek igen henter først ArgyllCMS (${mb} MB)',
+			'calibration.checklist.checkAgain' => 'Tjek igen',
+			'calibration.checklist.tripodWhy' => 'Måleren skal se skærmen, som du gør. Hold den uden for lysstrålen, så den ikke kaster skygge.',
+			'calibration.checklist.warmWhy' => 'Lysstyrke og farve driver, mens laseren bliver varm.',
+			'calibration.checklist.presetTitle' => 'Vælg den billedtilstand, du ser film i',
+			'calibration.checklist.presetWhy' => 'En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start.',
+			'calibration.checklist.dynamicTitle' => 'Laserdæmpning fra',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.',
+			'calibration.checklist.enhancersTitle' => 'Billedforbedringer fra',
+			'calibration.checklist.enhancersWhy' => 'De ændrer testfelterne, så Plezy ville rette det forkerte.',
+			'calibration.checklist.colourTempTitle' => 'Farvetemperatur D65',
+			'calibration.checklist.colourTempWhy' => 'D65 er den hvide, film laves til.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Farverum ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'De skal passe til det mål, du vælger bagefter. Ændr dem, hvis du vælger et andet mål.',
+			'calibration.checklist.darkWhy' => 'Lys på skærmen får sort til at måle for lyst.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-output: ${state}',
+			'calibration.checklist.hdrWhy' => 'Mål med den samme indstilling, som film afspilles med. Ændr den under Indstillinger › Videoafspilning.',
+			'calibration.checklist.hdrOn' => 'til',
+			'calibration.checklist.hdrOff' => 'fra',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} af ${count} klaret',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Fortsæt',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Låst indtil ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Låst for nu. Prøv igen senere.',

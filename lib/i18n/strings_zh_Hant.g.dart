@@ -2135,6 +2135,9 @@ class _Translations$pictureTuning$zh_Hant extends Translations$pictureTuning$zh 
 	@override String get keepForFilm => '僅此片保留';
 	@override String get discard => '捨棄';
 	@override String get okResetsHint => '在數值上按 OK 可恢復預設';
+	@override String get mostUseful => '最常用';
+	@override String get advanced => '進階';
+	@override late final _Translations$pictureTuning$help$zh_Hant help = _Translations$pictureTuning$help$zh_Hant._(_root);
 }
 
 // Path: calibration
@@ -2214,6 +2217,7 @@ class _Translations$calibration$zh_Hant extends Translations$calibration$zh {
 	@override String saved({required Object name}) => '校正已儲存到「${name}」';
 	@override String stopped({required Object error}) => '校正已停止：${error}';
 	@override String get noModel => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。';
+	@override late final _Translations$calibration$checklist$zh_Hant checklist = _Translations$calibration$checklist$zh_Hant._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2936,6 +2940,74 @@ class _Translations$pictureTuning$rows$zh_Hant extends Translations$pictureTunin
 	@override String get contrast => '對比';
 	@override String get saturation => '飽和度';
 	@override String get gamma => '伽瑪';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$zh_Hant extends Translations$pictureTuning$help$zh {
+	_Translations$pictureTuning$help$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => '你儲存的畫面預設。左右切換；顯示的那個會用於這類的所有影片。';
+	@override String get targetPeak => '螢幕白色的亮度（尼特）。HDR 高光會壓在這之下。校正會設定它；否則從 auto 開始。';
+	@override String get targetContrast => '螢幕的對比度（白除以黑）。幫助暗場保留陰影細節。校正會設定它；否則保持 auto。';
+	@override String get targetPrim => 'Plezy 輸出的色域。與投影機的 Color Space（BT.709 或 BT.2020）一致；只有不同時才設定。';
+	@override String get targetTrc => 'Plezy 輸出的伽瑪曲線。與投影機的 Gamma Correction 一致；暗室適合 2.4 或 BT.1886。';
+	@override String get toneMapping => '如何把 HDR 亮度壓縮到螢幕能顯示的範圍。Spline（auto）是不錯的起點；bt.2446a 看起來稍亮。';
+	@override String get toneMappingParam => '微調所選曲線；效果取決於曲線。除非某條曲線幾乎合適，否則保持 default。';
+	@override String get hdrComputePeak => '測量每個場景的真實亮度，避免暗片被無謂壓縮。Yes 通常更好看，會佔用少量 GPU。';
+	@override String get hdrPeakPercentile => '測量場景時忽略最亮的小點，免得一盞燈讓整個畫面變暗。99.995 是不錯的起點。';
+	@override String get hdrPeakDecayRate => '測得的亮度跟隨影片的速度。越高越平滑但越慢；20 左右是不錯的起點。';
+	@override String get hdrSceneThresholdLow => '小於此值（dB）的亮度變化會緩慢跟隨。越低反應越快；預設 1。';
+	@override String get hdrSceneThresholdHigh => '大於此值（dB）的變化視為場景切換並立即跟隨。預設 3。';
+	@override String get hdrContrastRecovery => '找回色調映射在亮部壓平的細節。0 為關閉；可試 0.3。太高會顯得過度銳化。';
+	@override String get hdrContrastSmoothness => '對比度恢復作用的範圍大小。越高越柔和；預設 3.5。';
+	@override String get gamutMappingMode => '超出螢幕顯示能力的鮮豔顏色如何處理。Perceptual（auto）保持自然；warn 會標出超出範圍的區域。';
+	@override String get deband => '平滑天空和陰影中的色帶條紋。看到色帶時開啟；會佔用少量 GPU。';
+	@override String get debandIterations => '去色帶處理的次數。越多越強越慢；1 到 4 足夠。';
+	@override String get debandThreshold => '去色帶的強度。太高會模糊細節；通常從 48 開始。';
+	@override String get brightness => '提亮或壓暗畫面的暗部。先在投影機上調好黑色，這裡只做小幅修正；0 為中性。';
+	@override String get contrast => '拉大或縮小暗部與亮部的差距。只做小幅調整；0 為中性。';
+	@override String get saturation => '顏色的濃淡。0 為中性；小步調整。';
+	@override String get gamma => '在不改變黑和白的情況下提亮或壓暗中間調。0 為中性。';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$zh_Hant extends Translations$calibration$checklist$zh {
+	_Translations$calibration$checklist$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => '按 OK 勾選每一項。Plezy 會記住，下次按一下即可繼續。';
+	@override String get groupProjector => '投影機';
+	@override String get groupRoom => '房間與 Plezy';
+	@override String get meterTitle => '接上校色器並關閉所有 X-Rite 或 Calibrite 應用程式';
+	@override String get meterWhy => '同一時間只有一個程式能使用校色器。';
+	@override String meterFound({required Object name}) => '已找到：${name}';
+	@override String meterToolFirst({required Object mb}) => '「重新檢查」會先下載 ArgyllCMS（${mb} MB）';
+	@override String get checkAgain => '重新檢查';
+	@override String get tripodWhy => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。';
+	@override String get warmWhy => '雷射預熱期間亮度和顏色會漂移。';
+	@override String get presetTitle => '選擇你看電影用的畫面模式';
+	@override String get presetWhy => '校正只適用於測量時的模式。Reference 是不錯的起點。';
+	@override String get dynamicTitle => '關閉雷射調光';
+	@override String get dynamicWhy => 'Dynamic Control 會自行改變亮度，測量結果會出錯。';
+	@override String get enhancersTitle => '關閉畫面增強';
+	@override String get enhancersWhy => '它們會改變測試色塊，Plezy 會校正錯的東西。';
+	@override String get colourTempTitle => '色溫 D65';
+	@override String get colourTempWhy => 'D65 是電影製作所用的白色。';
+	@override String spaceTitle({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}';
+	@override String get spaceWhy => '必須與你接下來選擇的目標一致。如果選擇其他目標，請更改。';
+	@override String get darkWhy => '照在螢幕上的光會讓黑色測得過亮。';
+	@override String hdrTitle({required Object state}) => 'Plezy 的 HDR 輸出：${state}';
+	@override String get hdrWhy => '使用與播放電影相同的設定測量。可在 設定 › 影片播放 中更改。';
+	@override String get hdrOn => '開';
+	@override String get hdrOff => '關';
+	@override String ticked({required Object done, required Object count}) => '已完成 ${done}/${count}';
+	@override String get continueAction => '繼續';
+	@override String sonyMenu({required Object path}) => 'Sony 選單：${path}';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -4880,6 +4952,30 @@ extension on TranslationsZhHant {
 			'pictureTuning.keepForFilm' => '僅此片保留',
 			'pictureTuning.discard' => '捨棄',
 			'pictureTuning.okResetsHint' => '在數值上按 OK 可恢復預設',
+			'pictureTuning.mostUseful' => '最常用',
+			'pictureTuning.advanced' => '進階',
+			'pictureTuning.help.preset' => '你儲存的畫面預設。左右切換；顯示的那個會用於這類的所有影片。',
+			'pictureTuning.help.targetPeak' => '螢幕白色的亮度（尼特）。HDR 高光會壓在這之下。校正會設定它；否則從 auto 開始。',
+			'pictureTuning.help.targetContrast' => '螢幕的對比度（白除以黑）。幫助暗場保留陰影細節。校正會設定它；否則保持 auto。',
+			'pictureTuning.help.targetPrim' => 'Plezy 輸出的色域。與投影機的 Color Space（BT.709 或 BT.2020）一致；只有不同時才設定。',
+			'pictureTuning.help.targetTrc' => 'Plezy 輸出的伽瑪曲線。與投影機的 Gamma Correction 一致；暗室適合 2.4 或 BT.1886。',
+			'pictureTuning.help.toneMapping' => '如何把 HDR 亮度壓縮到螢幕能顯示的範圍。Spline（auto）是不錯的起點；bt.2446a 看起來稍亮。',
+			'pictureTuning.help.toneMappingParam' => '微調所選曲線；效果取決於曲線。除非某條曲線幾乎合適，否則保持 default。',
+			'pictureTuning.help.hdrComputePeak' => '測量每個場景的真實亮度，避免暗片被無謂壓縮。Yes 通常更好看，會佔用少量 GPU。',
+			'pictureTuning.help.hdrPeakPercentile' => '測量場景時忽略最亮的小點，免得一盞燈讓整個畫面變暗。99.995 是不錯的起點。',
+			'pictureTuning.help.hdrPeakDecayRate' => '測得的亮度跟隨影片的速度。越高越平滑但越慢；20 左右是不錯的起點。',
+			'pictureTuning.help.hdrSceneThresholdLow' => '小於此值（dB）的亮度變化會緩慢跟隨。越低反應越快；預設 1。',
+			'pictureTuning.help.hdrSceneThresholdHigh' => '大於此值（dB）的變化視為場景切換並立即跟隨。預設 3。',
+			'pictureTuning.help.hdrContrastRecovery' => '找回色調映射在亮部壓平的細節。0 為關閉；可試 0.3。太高會顯得過度銳化。',
+			'pictureTuning.help.hdrContrastSmoothness' => '對比度恢復作用的範圍大小。越高越柔和；預設 3.5。',
+			'pictureTuning.help.gamutMappingMode' => '超出螢幕顯示能力的鮮豔顏色如何處理。Perceptual（auto）保持自然；warn 會標出超出範圍的區域。',
+			'pictureTuning.help.deband' => '平滑天空和陰影中的色帶條紋。看到色帶時開啟；會佔用少量 GPU。',
+			'pictureTuning.help.debandIterations' => '去色帶處理的次數。越多越強越慢；1 到 4 足夠。',
+			'pictureTuning.help.debandThreshold' => '去色帶的強度。太高會模糊細節；通常從 48 開始。',
+			'pictureTuning.help.brightness' => '提亮或壓暗畫面的暗部。先在投影機上調好黑色，這裡只做小幅修正；0 為中性。',
+			'pictureTuning.help.contrast' => '拉大或縮小暗部與亮部的差距。只做小幅調整；0 為中性。',
+			'pictureTuning.help.saturation' => '顏色的濃淡。0 為中性；小步調整。',
+			'pictureTuning.help.gamma' => '在不改變黑和白的情況下提亮或壓暗中間調。0 為中性。',
 			'calibration.settingTitle' => '校正投影機',
 			'calibration.settingDescription' => '用 USB 校色器量測螢幕並校正畫面',
 			'calibration.calibrate' => '校正',
@@ -4950,6 +5046,36 @@ extension on TranslationsZhHant {
 			'calibration.saved' => ({required Object name}) => '校正已儲存到「${name}」',
 			'calibration.stopped' => ({required Object error}) => '校正已停止：${error}',
 			'calibration.noModel' => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。',
+			'calibration.checklist.subtitle' => '按 OK 勾選每一項。Plezy 會記住，下次按一下即可繼續。',
+			'calibration.checklist.groupProjector' => '投影機',
+			'calibration.checklist.groupRoom' => '房間與 Plezy',
+			'calibration.checklist.meterTitle' => '接上校色器並關閉所有 X-Rite 或 Calibrite 應用程式',
+			'calibration.checklist.meterWhy' => '同一時間只有一個程式能使用校色器。',
+			'calibration.checklist.meterFound' => ({required Object name}) => '已找到：${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「重新檢查」會先下載 ArgyllCMS（${mb} MB）',
+			'calibration.checklist.checkAgain' => '重新檢查',
+			'calibration.checklist.tripodWhy' => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。',
+			'calibration.checklist.warmWhy' => '雷射預熱期間亮度和顏色會漂移。',
+			'calibration.checklist.presetTitle' => '選擇你看電影用的畫面模式',
+			'calibration.checklist.presetWhy' => '校正只適用於測量時的模式。Reference 是不錯的起點。',
+			'calibration.checklist.dynamicTitle' => '關閉雷射調光',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control 會自行改變亮度，測量結果會出錯。',
+			'calibration.checklist.enhancersTitle' => '關閉畫面增強',
+			'calibration.checklist.enhancersWhy' => '它們會改變測試色塊，Plezy 會校正錯的東西。',
+			'calibration.checklist.colourTempTitle' => '色溫 D65',
+			'calibration.checklist.colourTempWhy' => 'D65 是電影製作所用的白色。',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}',
+			'calibration.checklist.spaceWhy' => '必須與你接下來選擇的目標一致。如果選擇其他目標，請更改。',
+			'calibration.checklist.darkWhy' => '照在螢幕上的光會讓黑色測得過亮。',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 輸出：${state}',
+			'calibration.checklist.hdrWhy' => '使用與播放電影相同的設定測量。可在 設定 › 影片播放 中更改。',
+			'calibration.checklist.hdrOn' => '開',
+			'calibration.checklist.hdrOff' => '關',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => '繼續',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 選單：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的使用者',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '鎖定至 ${time}',
 			'plezyfinPeople.lockedNoTime' => '暫時已鎖定，請稍後再試。',

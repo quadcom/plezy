@@ -6080,6 +6080,14 @@ class Translations$pictureTuning$en {
 
 	/// en: 'OK on a number puts it back to the default'
 	String get okResetsHint => 'OK on a number puts it back to the default';
+
+	/// en: 'Most useful'
+	String get mostUseful => 'Most useful';
+
+	/// en: 'Advanced'
+	String get advanced => 'Advanced';
+
+	late final Translations$pictureTuning$help$en help = Translations$pictureTuning$help$en.internal(_root);
 }
 
 // Path: calibration
@@ -6299,6 +6307,8 @@ class Translations$calibration$en {
 
 	/// en: 'The readings can't describe the screen. Check where the meter points and try again.'
 	String get noModel => 'The readings can\'t describe the screen. Check where the meter points and try again.';
+
+	late final Translations$calibration$checklist$en checklist = Translations$calibration$checklist$en.internal(_root);
 }
 
 // Path: plezyfinPeople
@@ -8120,6 +8130,174 @@ class Translations$pictureTuning$rows$en {
 
 	/// en: 'Gamma'
 	String get gamma => 'Gamma';
+}
+
+// Path: pictureTuning.help
+class Translations$pictureTuning$help$en {
+	Translations$pictureTuning$help$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your saved looks. Left or right switches between them; the one shown is used for every film of this kind.'
+	String get preset => 'Your saved looks. Left or right switches between them; the one shown is used for every film of this kind.';
+
+	/// en: 'How bright your screen's white is, in nits. HDR highlights are fitted under it. Calibration sets it; otherwise start with auto.'
+	String get targetPeak => 'How bright your screen\'s white is, in nits. HDR highlights are fitted under it. Calibration sets it; otherwise start with auto.';
+
+	/// en: 'Your screen's contrast (white divided by black). It helps dark scenes keep shadow detail. Calibration sets it; otherwise leave auto.'
+	String get targetContrast => 'Your screen\'s contrast (white divided by black). It helps dark scenes keep shadow detail. Calibration sets it; otherwise leave auto.';
+
+	/// en: 'The colour range Plezy sends. Match the projector's Color Space (BT.709 or BT.2020); leave it unset unless they differ.'
+	String get targetPrim => 'The colour range Plezy sends. Match the projector\'s Color Space (BT.709 or BT.2020); leave it unset unless they differ.';
+
+	/// en: 'The gamma curve Plezy sends. Match the projector's Gamma Correction; 2.4 or BT.1886 suits a dark room.'
+	String get targetTrc => 'The gamma curve Plezy sends. Match the projector\'s Gamma Correction; 2.4 or BT.1886 suits a dark room.';
+
+	/// en: 'How HDR brightness is squeezed into what your screen can show. Spline (auto) is a good start; bt.2446a looks a little brighter.'
+	String get toneMapping => 'How HDR brightness is squeezed into what your screen can show. Spline (auto) is a good start; bt.2446a looks a little brighter.';
+
+	/// en: 'Fine-tunes the chosen curve; what it does depends on the curve. Leave it at default unless a curve is almost right.'
+	String get toneMappingParam => 'Fine-tunes the chosen curve; what it does depends on the curve. Leave it at default unless a curve is almost right.';
+
+	/// en: 'Measures how bright each scene really is, so dim films aren't squeezed for nothing. Yes usually looks better and costs a little GPU.'
+	String get hdrComputePeak => 'Measures how bright each scene really is, so dim films aren\'t squeezed for nothing. Yes usually looks better and costs a little GPU.';
+
+	/// en: 'Ignores the brightest specks when measuring a scene, so one lamp doesn't dim the whole picture. 99.995 is a good start.'
+	String get hdrPeakPercentile => 'Ignores the brightest specks when measuring a scene, so one lamp doesn\'t dim the whole picture. 99.995 is a good start.';
+
+	/// en: 'How quickly the measured brightness follows the film. Higher is smoother but slower; about 20 is a good start.'
+	String get hdrPeakDecayRate => 'How quickly the measured brightness follows the film. Higher is smoother but slower; about 20 is a good start.';
+
+	/// en: 'Brightness changes smaller than this (in dB) are followed slowly. Lower reacts sooner; the default is 1.'
+	String get hdrSceneThresholdLow => 'Brightness changes smaller than this (in dB) are followed slowly. Lower reacts sooner; the default is 1.';
+
+	/// en: 'Brightness changes bigger than this (in dB) count as a scene cut and are followed at once. The default is 3.'
+	String get hdrSceneThresholdHigh => 'Brightness changes bigger than this (in dB) count as a scene cut and are followed at once. The default is 3.';
+
+	/// en: 'Brings back fine detail that tone mapping flattens in bright areas. 0 is off; try 0.3. Too high looks over-sharpened.'
+	String get hdrContrastRecovery => 'Brings back fine detail that tone mapping flattens in bright areas. 0 is off; try 0.3. Too high looks over-sharpened.';
+
+	/// en: 'How wide an area contrast recovery works over. Higher is softer; the default is 3.5.'
+	String get hdrContrastSmoothness => 'How wide an area contrast recovery works over. Higher is softer; the default is 3.5.';
+
+	/// en: 'What happens to colours richer than your screen can show. Perceptual (auto) keeps them natural; warn marks the areas out of range.'
+	String get gamutMappingMode => 'What happens to colours richer than your screen can show. Perceptual (auto) keeps them natural; warn marks the areas out of range.';
+
+	/// en: 'Smooths colour banding, the stripes you sometimes see in skies and shadows. Turn it on if you see bands; it costs a little GPU.'
+	String get deband => 'Smooths colour banding, the stripes you sometimes see in skies and shadows. Turn it on if you see bands; it costs a little GPU.';
+
+	/// en: 'How many passes debanding makes. More is stronger and slower; 1 to 4 is plenty.'
+	String get debandIterations => 'How many passes debanding makes. More is stronger and slower; 1 to 4 is plenty.';
+
+	/// en: 'How strong debanding is. Too high blurs fine detail; 48 is the usual start.'
+	String get debandThreshold => 'How strong debanding is. Too high blurs fine detail; 48 is the usual start.';
+
+	/// en: 'Lifts or lowers the dark parts of the picture. Set black on the projector first and use this for small touches; 0 is neutral.'
+	String get brightness => 'Lifts or lowers the dark parts of the picture. Set black on the projector first and use this for small touches; 0 is neutral.';
+
+	/// en: 'Widens or narrows the gap between dark and bright. Keep changes small; 0 is neutral.'
+	String get contrast => 'Widens or narrows the gap between dark and bright. Keep changes small; 0 is neutral.';
+
+	/// en: 'How strong colours look. 0 is neutral; change it in small steps.'
+	String get saturation => 'How strong colours look. 0 is neutral; change it in small steps.';
+
+	/// en: 'Makes mid-tones lighter or darker without moving black or white. 0 is neutral.'
+	String get gamma => 'Makes mid-tones lighter or darker without moving black or white. 0 is neutral.';
+}
+
+// Path: calibration.checklist
+class Translations$calibration$checklist$en {
+	Translations$calibration$checklist$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Press OK to tick each item. Plezy remembers, so next time one press carries on.'
+	String get subtitle => 'Press OK to tick each item. Plezy remembers, so next time one press carries on.';
+
+	/// en: 'Projector'
+	String get groupProjector => 'Projector';
+
+	/// en: 'Room and Plezy'
+	String get groupRoom => 'Room and Plezy';
+
+	/// en: 'Plug in the meter and close any X-Rite or Calibrite app'
+	String get meterTitle => 'Plug in the meter and close any X-Rite or Calibrite app';
+
+	/// en: 'Only one program can use the meter at a time.'
+	String get meterWhy => 'Only one program can use the meter at a time.';
+
+	/// en: 'Found: ${name}'
+	String meterFound({required Object name}) => 'Found: ${name}';
+
+	/// en: 'Check again downloads ArgyllCMS (${mb} MB) first'
+	String meterToolFirst({required Object mb}) => 'Check again downloads ArgyllCMS (${mb} MB) first';
+
+	/// en: 'Check again'
+	String get checkAgain => 'Check again';
+
+	/// en: 'The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.'
+	String get tripodWhy => 'The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.';
+
+	/// en: 'Brightness and colour drift while the laser warms up.'
+	String get warmWhy => 'Brightness and colour drift while the laser warms up.';
+
+	/// en: 'Pick the picture mode you watch films in'
+	String get presetTitle => 'Pick the picture mode you watch films in';
+
+	/// en: 'A calibration only fits the mode it was measured in. Reference is a good start.'
+	String get presetWhy => 'A calibration only fits the mode it was measured in. Reference is a good start.';
+
+	/// en: 'Laser dimming off'
+	String get dynamicTitle => 'Laser dimming off';
+
+	/// en: 'Dynamic Control changes the brightness by itself, so the readings would be wrong.'
+	String get dynamicWhy => 'Dynamic Control changes the brightness by itself, so the readings would be wrong.';
+
+	/// en: 'Picture enhancers off'
+	String get enhancersTitle => 'Picture enhancers off';
+
+	/// en: 'They change the test patches, so Plezy would correct the wrong thing.'
+	String get enhancersWhy => 'They change the test patches, so Plezy would correct the wrong thing.';
+
+	/// en: 'Colour temperature D65'
+	String get colourTempTitle => 'Colour temperature D65';
+
+	/// en: 'D65 is the white that films are made for.'
+	String get colourTempWhy => 'D65 is the white that films are made for.';
+
+	/// en: 'Colour space ${space}, gamma ${gamma}'
+	String spaceTitle({required Object space, required Object gamma}) => 'Colour space ${space}, gamma ${gamma}';
+
+	/// en: 'These must match the target you pick next. Change them if you pick a different target.'
+	String get spaceWhy => 'These must match the target you pick next. Change them if you pick a different target.';
+
+	/// en: 'Light falling on the screen makes black read too bright.'
+	String get darkWhy => 'Light falling on the screen makes black read too bright.';
+
+	/// en: 'Plezy's HDR output: ${state}'
+	String hdrTitle({required Object state}) => 'Plezy\'s HDR output: ${state}';
+
+	/// en: 'Measure with the same setting films play with. Change it in Settings › Video playback.'
+	String get hdrWhy => 'Measure with the same setting films play with. Change it in Settings › Video playback.';
+
+	/// en: 'on'
+	String get hdrOn => 'on';
+
+	/// en: 'off'
+	String get hdrOff => 'off';
+
+	/// en: '${done} of ${count} done'
+	String ticked({required Object done, required Object count}) => '${done} of ${count} done';
+
+	/// en: 'Continue'
+	String get continueAction => 'Continue';
+
+	/// en: 'Sony menu: ${path}'
+	String sonyMenu({required Object path}) => 'Sony menu: ${path}';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10397,6 +10575,30 @@ extension on Translations {
 			'pictureTuning.keepForFilm' => 'Keep for this film',
 			'pictureTuning.discard' => 'Discard',
 			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default',
+			'pictureTuning.mostUseful' => 'Most useful',
+			'pictureTuning.advanced' => 'Advanced',
+			'pictureTuning.help.preset' => 'Your saved looks. Left or right switches between them; the one shown is used for every film of this kind.',
+			'pictureTuning.help.targetPeak' => 'How bright your screen\'s white is, in nits. HDR highlights are fitted under it. Calibration sets it; otherwise start with auto.',
+			'pictureTuning.help.targetContrast' => 'Your screen\'s contrast (white divided by black). It helps dark scenes keep shadow detail. Calibration sets it; otherwise leave auto.',
+			'pictureTuning.help.targetPrim' => 'The colour range Plezy sends. Match the projector\'s Color Space (BT.709 or BT.2020); leave it unset unless they differ.',
+			'pictureTuning.help.targetTrc' => 'The gamma curve Plezy sends. Match the projector\'s Gamma Correction; 2.4 or BT.1886 suits a dark room.',
+			'pictureTuning.help.toneMapping' => 'How HDR brightness is squeezed into what your screen can show. Spline (auto) is a good start; bt.2446a looks a little brighter.',
+			'pictureTuning.help.toneMappingParam' => 'Fine-tunes the chosen curve; what it does depends on the curve. Leave it at default unless a curve is almost right.',
+			'pictureTuning.help.hdrComputePeak' => 'Measures how bright each scene really is, so dim films aren\'t squeezed for nothing. Yes usually looks better and costs a little GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Ignores the brightest specks when measuring a scene, so one lamp doesn\'t dim the whole picture. 99.995 is a good start.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'How quickly the measured brightness follows the film. Higher is smoother but slower; about 20 is a good start.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Brightness changes smaller than this (in dB) are followed slowly. Lower reacts sooner; the default is 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Brightness changes bigger than this (in dB) count as a scene cut and are followed at once. The default is 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Brings back fine detail that tone mapping flattens in bright areas. 0 is off; try 0.3. Too high looks over-sharpened.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'How wide an area contrast recovery works over. Higher is softer; the default is 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'What happens to colours richer than your screen can show. Perceptual (auto) keeps them natural; warn marks the areas out of range.',
+			'pictureTuning.help.deband' => 'Smooths colour banding, the stripes you sometimes see in skies and shadows. Turn it on if you see bands; it costs a little GPU.',
+			'pictureTuning.help.debandIterations' => 'How many passes debanding makes. More is stronger and slower; 1 to 4 is plenty.',
+			'pictureTuning.help.debandThreshold' => 'How strong debanding is. Too high blurs fine detail; 48 is the usual start.',
+			'pictureTuning.help.brightness' => 'Lifts or lowers the dark parts of the picture. Set black on the projector first and use this for small touches; 0 is neutral.',
+			'pictureTuning.help.contrast' => 'Widens or narrows the gap between dark and bright. Keep changes small; 0 is neutral.',
+			'pictureTuning.help.saturation' => 'How strong colours look. 0 is neutral; change it in small steps.',
+			'pictureTuning.help.gamma' => 'Makes mid-tones lighter or darker without moving black or white. 0 is neutral.',
 			'calibration.settingTitle' => 'Calibrate projector',
 			'calibration.settingDescription' => 'Measure the screen with a USB meter and correct the picture',
 			'calibration.calibrate' => 'Calibrate',
@@ -10467,6 +10669,34 @@ extension on Translations {
 			'calibration.saved' => ({required Object name}) => 'Calibration saved to “${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Calibration stopped: ${error}',
 			'calibration.noModel' => 'The readings can\'t describe the screen. Check where the meter points and try again.',
+			'calibration.checklist.subtitle' => 'Press OK to tick each item. Plezy remembers, so next time one press carries on.',
+			'calibration.checklist.groupProjector' => 'Projector',
+			'calibration.checklist.groupRoom' => 'Room and Plezy',
+			'calibration.checklist.meterTitle' => 'Plug in the meter and close any X-Rite or Calibrite app',
+			'calibration.checklist.meterWhy' => 'Only one program can use the meter at a time.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Found: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Check again downloads ArgyllCMS (${mb} MB) first',
+			'calibration.checklist.checkAgain' => 'Check again',
+			'calibration.checklist.tripodWhy' => 'The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.',
+			'calibration.checklist.warmWhy' => 'Brightness and colour drift while the laser warms up.',
+			'calibration.checklist.presetTitle' => 'Pick the picture mode you watch films in',
+			'calibration.checklist.presetWhy' => 'A calibration only fits the mode it was measured in. Reference is a good start.',
+			'calibration.checklist.dynamicTitle' => 'Laser dimming off',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control changes the brightness by itself, so the readings would be wrong.',
+			'calibration.checklist.enhancersTitle' => 'Picture enhancers off',
+			'calibration.checklist.enhancersWhy' => 'They change the test patches, so Plezy would correct the wrong thing.',
+			'calibration.checklist.colourTempTitle' => 'Colour temperature D65',
+			'calibration.checklist.colourTempWhy' => 'D65 is the white that films are made for.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Colour space ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceWhy' => 'These must match the target you pick next. Change them if you pick a different target.',
+			'calibration.checklist.darkWhy' => 'Light falling on the screen makes black read too bright.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy\'s HDR output: ${state}',
+			'calibration.checklist.hdrWhy' => 'Measure with the same setting films play with. Change it in Settings › Video playback.',
+			'calibration.checklist.hdrOn' => 'on',
+			'calibration.checklist.hdrOff' => 'off',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} of ${count} done',
+			'calibration.checklist.continueAction' => 'Continue',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'People on ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Locked until ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Locked for now. Try again later.',

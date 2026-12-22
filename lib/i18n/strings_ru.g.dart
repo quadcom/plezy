@@ -2158,6 +2158,9 @@ class _Translations$pictureTuning$ru extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Оставить для этого фильма';
 	@override String get discard => 'Отменить';
 	@override String get okResetsHint => 'OK на числе возвращает значение по умолчанию';
+	@override String get mostUseful => 'Самое полезное';
+	@override String get advanced => 'Дополнительно';
+	@override late final _Translations$pictureTuning$help$ru help = _Translations$pictureTuning$help$ru._(_root);
 }
 
 // Path: calibration
@@ -2237,6 +2240,7 @@ class _Translations$calibration$ru extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Калибровка сохранена в «${name}»';
 	@override String stopped({required Object error}) => 'Калибровка остановлена: ${error}';
 	@override String get noModel => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.';
+	@override late final _Translations$calibration$checklist$ru checklist = _Translations$calibration$checklist$ru._(_root);
 }
 
 // Path: plezyfinPeople
@@ -2965,6 +2969,74 @@ class _Translations$pictureTuning$rows$ru extends Translations$pictureTuning$row
 	@override String get contrast => 'Контраст';
 	@override String get saturation => 'Насыщенность';
 	@override String get gamma => 'Гамма';
+}
+
+// Path: pictureTuning.help
+class _Translations$pictureTuning$help$ru extends Translations$pictureTuning$help$en {
+	_Translations$pictureTuning$help$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get preset => 'Ваши сохранённые профили. Влево или вправо — переключение; показанный используется для всех фильмов этого типа.';
+	@override String get targetPeak => 'Насколько ярок белый на вашем экране, в нитах. Блики HDR вписываются ниже. Калибровка задаёт это; иначе начните с auto.';
+	@override String get targetContrast => 'Контраст вашего экрана (белый, делённый на чёрный). Помогает тёмным сценам сохранить детали в тенях. Калибровка задаёт это; иначе оставьте auto.';
+	@override String get targetPrim => 'Цветовой охват, который отправляет Plezy. Совместите с Color Space проектора (BT.709 или BT.2020); задавайте, только если они различаются.';
+	@override String get targetTrc => 'Гамма-кривая, которую отправляет Plezy. Совместите с Gamma Correction проектора; 2.4 или BT.1886 подходит для тёмной комнаты.';
+	@override String get toneMapping => 'Как яркость HDR сжимается до того, что может показать экран. Spline (auto) — хорошее начало; bt.2446a выглядит чуть ярче.';
+	@override String get toneMappingParam => 'Тонкая настройка выбранной кривой; действие зависит от кривой. Оставьте default, если кривая почти подходит.';
+	@override String get hdrComputePeak => 'Измеряет реальную яркость каждой сцены, чтобы тёмные фильмы не сжимались зря. Yes обычно выглядит лучше и немного нагружает GPU.';
+	@override String get hdrPeakPercentile => 'Не учитывает самые яркие точки при измерении, чтобы одна лампа не затемняла всю картинку. 99.995 — хорошее начало.';
+	@override String get hdrPeakDecayRate => 'Как быстро измеренная яркость следует за фильмом. Выше — плавнее, но медленнее; около 20 — хорошее начало.';
+	@override String get hdrSceneThresholdLow => 'Изменения яркости меньше этого значения (в дБ) отслеживаются медленно. Ниже — реагирует раньше; по умолчанию 1.';
+	@override String get hdrSceneThresholdHigh => 'Изменения больше этого значения (в дБ) считаются сменой сцены и учитываются сразу. По умолчанию 3.';
+	@override String get hdrContrastRecovery => 'Возвращает мелкие детали, которые тональная компрессия сглаживает в светлых местах. 0 — выкл.; попробуйте 0.3. Слишком много выглядит пересвеченным по резкости.';
+	@override String get hdrContrastSmoothness => 'Насколько широкую область охватывает восстановление контраста. Выше — мягче; по умолчанию 3.5.';
+	@override String get gamutMappingMode => 'Что происходит с цветами насыщеннее, чем может показать экран. Perceptual (auto) сохраняет естественность; warn отмечает области вне охвата.';
+	@override String get deband => 'Сглаживает цветовые полосы в небе и тенях. Включите, если видите полосы; немного нагружает GPU.';
+	@override String get debandIterations => 'Сколько проходов делает дебандинг. Больше — сильнее и медленнее; 1–4 достаточно.';
+	@override String get debandThreshold => 'Сила дебандинга. Слишком высокая размывает мелкие детали; обычно начинают с 48.';
+	@override String get brightness => 'Поднимает или опускает тёмные части изображения. Сначала настройте чёрный на проекторе, а это используйте для мелких правок; 0 — нейтрально.';
+	@override String get contrast => 'Увеличивает или уменьшает разницу между тёмным и светлым. Только небольшие изменения; 0 — нейтрально.';
+	@override String get saturation => 'Насколько насыщенны цвета. 0 — нейтрально; меняйте мелкими шагами.';
+	@override String get gamma => 'Делает средние тона светлее или темнее, не сдвигая чёрный и белый. 0 — нейтрально.';
+}
+
+// Path: calibration.checklist
+class _Translations$calibration$checklist$ru extends Translations$calibration$checklist$en {
+	_Translations$calibration$checklist$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get subtitle => 'Нажимайте OK, чтобы отметить каждый пункт. Plezy запомнит, и в следующий раз хватит одного нажатия.';
+	@override String get groupProjector => 'Проектор';
+	@override String get groupRoom => 'Комната и Plezy';
+	@override String get meterTitle => 'Подключите измеритель и закройте приложения X-Rite или Calibrite';
+	@override String get meterWhy => 'Измеритель может использовать только одна программа одновременно.';
+	@override String meterFound({required Object name}) => 'Найдено: ${name}';
+	@override String meterToolFirst({required Object mb}) => '«Проверить снова» сначала скачает ArgyllCMS (${mb} МБ)';
+	@override String get checkAgain => 'Проверить снова';
+	@override String get tripodWhy => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.';
+	@override String get warmWhy => 'Яркость и цвет меняются, пока лазер прогревается.';
+	@override String get presetTitle => 'Выберите режим изображения, в котором смотрите фильмы';
+	@override String get presetWhy => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.';
+	@override String get dynamicTitle => 'Затемнение лазера выключено';
+	@override String get dynamicWhy => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.';
+	@override String get enhancersTitle => 'Улучшения изображения выключены';
+	@override String get enhancersWhy => 'Они меняют тестовые поля, и Plezy исправил бы не то.';
+	@override String get colourTempTitle => 'Цветовая температура D65';
+	@override String get colourTempWhy => 'D65 — это белый, под который делают фильмы.';
+	@override String spaceTitle({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}';
+	@override String get spaceWhy => 'Они должны совпадать с целью, которую вы выберете дальше. Измените их, если выберете другую цель.';
+	@override String get darkWhy => 'Свет на экране делает чёрный при замере слишком светлым.';
+	@override String hdrTitle({required Object state}) => 'HDR-вывод Plezy: ${state}';
+	@override String get hdrWhy => 'Измеряйте с той же настройкой, с которой идут фильмы. Меняется в Настройки › Воспроизведение видео.';
+	@override String get hdrOn => 'вкл.';
+	@override String get hdrOff => 'выкл.';
+	@override String ticked({required Object done, required Object count}) => 'Готово ${done} из ${count}';
+	@override String get continueAction => 'Продолжить';
+	@override String sonyMenu({required Object path}) => 'Меню Sony: ${path}';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -4909,6 +4981,30 @@ extension on TranslationsRu {
 			'pictureTuning.keepForFilm' => 'Оставить для этого фильма',
 			'pictureTuning.discard' => 'Отменить',
 			'pictureTuning.okResetsHint' => 'OK на числе возвращает значение по умолчанию',
+			'pictureTuning.mostUseful' => 'Самое полезное',
+			'pictureTuning.advanced' => 'Дополнительно',
+			'pictureTuning.help.preset' => 'Ваши сохранённые профили. Влево или вправо — переключение; показанный используется для всех фильмов этого типа.',
+			'pictureTuning.help.targetPeak' => 'Насколько ярок белый на вашем экране, в нитах. Блики HDR вписываются ниже. Калибровка задаёт это; иначе начните с auto.',
+			'pictureTuning.help.targetContrast' => 'Контраст вашего экрана (белый, делённый на чёрный). Помогает тёмным сценам сохранить детали в тенях. Калибровка задаёт это; иначе оставьте auto.',
+			'pictureTuning.help.targetPrim' => 'Цветовой охват, который отправляет Plezy. Совместите с Color Space проектора (BT.709 или BT.2020); задавайте, только если они различаются.',
+			'pictureTuning.help.targetTrc' => 'Гамма-кривая, которую отправляет Plezy. Совместите с Gamma Correction проектора; 2.4 или BT.1886 подходит для тёмной комнаты.',
+			'pictureTuning.help.toneMapping' => 'Как яркость HDR сжимается до того, что может показать экран. Spline (auto) — хорошее начало; bt.2446a выглядит чуть ярче.',
+			'pictureTuning.help.toneMappingParam' => 'Тонкая настройка выбранной кривой; действие зависит от кривой. Оставьте default, если кривая почти подходит.',
+			'pictureTuning.help.hdrComputePeak' => 'Измеряет реальную яркость каждой сцены, чтобы тёмные фильмы не сжимались зря. Yes обычно выглядит лучше и немного нагружает GPU.',
+			'pictureTuning.help.hdrPeakPercentile' => 'Не учитывает самые яркие точки при измерении, чтобы одна лампа не затемняла всю картинку. 99.995 — хорошее начало.',
+			'pictureTuning.help.hdrPeakDecayRate' => 'Как быстро измеренная яркость следует за фильмом. Выше — плавнее, но медленнее; около 20 — хорошее начало.',
+			'pictureTuning.help.hdrSceneThresholdLow' => 'Изменения яркости меньше этого значения (в дБ) отслеживаются медленно. Ниже — реагирует раньше; по умолчанию 1.',
+			'pictureTuning.help.hdrSceneThresholdHigh' => 'Изменения больше этого значения (в дБ) считаются сменой сцены и учитываются сразу. По умолчанию 3.',
+			'pictureTuning.help.hdrContrastRecovery' => 'Возвращает мелкие детали, которые тональная компрессия сглаживает в светлых местах. 0 — выкл.; попробуйте 0.3. Слишком много выглядит пересвеченным по резкости.',
+			'pictureTuning.help.hdrContrastSmoothness' => 'Насколько широкую область охватывает восстановление контраста. Выше — мягче; по умолчанию 3.5.',
+			'pictureTuning.help.gamutMappingMode' => 'Что происходит с цветами насыщеннее, чем может показать экран. Perceptual (auto) сохраняет естественность; warn отмечает области вне охвата.',
+			'pictureTuning.help.deband' => 'Сглаживает цветовые полосы в небе и тенях. Включите, если видите полосы; немного нагружает GPU.',
+			'pictureTuning.help.debandIterations' => 'Сколько проходов делает дебандинг. Больше — сильнее и медленнее; 1–4 достаточно.',
+			'pictureTuning.help.debandThreshold' => 'Сила дебандинга. Слишком высокая размывает мелкие детали; обычно начинают с 48.',
+			'pictureTuning.help.brightness' => 'Поднимает или опускает тёмные части изображения. Сначала настройте чёрный на проекторе, а это используйте для мелких правок; 0 — нейтрально.',
+			'pictureTuning.help.contrast' => 'Увеличивает или уменьшает разницу между тёмным и светлым. Только небольшие изменения; 0 — нейтрально.',
+			'pictureTuning.help.saturation' => 'Насколько насыщенны цвета. 0 — нейтрально; меняйте мелкими шагами.',
+			'pictureTuning.help.gamma' => 'Делает средние тона светлее или темнее, не сдвигая чёрный и белый. 0 — нейтрально.',
 			'calibration.settingTitle' => 'Калибровка проектора',
 			'calibration.settingDescription' => 'Измерить экран USB-колориметром и исправить изображение',
 			'calibration.calibrate' => 'Калибровка',
@@ -4979,6 +5075,36 @@ extension on TranslationsRu {
 			'calibration.saved' => ({required Object name}) => 'Калибровка сохранена в «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Калибровка остановлена: ${error}',
 			'calibration.noModel' => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.',
+			'calibration.checklist.subtitle' => 'Нажимайте OK, чтобы отметить каждый пункт. Plezy запомнит, и в следующий раз хватит одного нажатия.',
+			'calibration.checklist.groupProjector' => 'Проектор',
+			'calibration.checklist.groupRoom' => 'Комната и Plezy',
+			'calibration.checklist.meterTitle' => 'Подключите измеритель и закройте приложения X-Rite или Calibrite',
+			'calibration.checklist.meterWhy' => 'Измеритель может использовать только одна программа одновременно.',
+			'calibration.checklist.meterFound' => ({required Object name}) => 'Найдено: ${name}',
+			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '«Проверить снова» сначала скачает ArgyllCMS (${mb} МБ)',
+			'calibration.checklist.checkAgain' => 'Проверить снова',
+			'calibration.checklist.tripodWhy' => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.',
+			'calibration.checklist.warmWhy' => 'Яркость и цвет меняются, пока лазер прогревается.',
+			'calibration.checklist.presetTitle' => 'Выберите режим изображения, в котором смотрите фильмы',
+			'calibration.checklist.presetWhy' => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.',
+			'calibration.checklist.dynamicTitle' => 'Затемнение лазера выключено',
+			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.',
+			'calibration.checklist.enhancersTitle' => 'Улучшения изображения выключены',
+			'calibration.checklist.enhancersWhy' => 'Они меняют тестовые поля, и Plezy исправил бы не то.',
+			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
+			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',
+			'calibration.checklist.spaceWhy' => 'Они должны совпадать с целью, которую вы выберете дальше. Измените их, если выберете другую цель.',
+			'calibration.checklist.darkWhy' => 'Свет на экране делает чёрный при замере слишком светлым.',
+			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-вывод Plezy: ${state}',
+			'calibration.checklist.hdrWhy' => 'Измеряйте с той же настройкой, с которой идут фильмы. Меняется в Настройки › Воспроизведение видео.',
+			'calibration.checklist.hdrOn' => 'вкл.',
+			'calibration.checklist.hdrOff' => 'выкл.',
+			'calibration.checklist.ticked' => ({required Object done, required Object count}) => 'Готово ${done} из ${count}',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.checklist.continueAction' => 'Продолжить',
+			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Меню Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Люди на ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заблокировано до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Пока заблокировано. Попробуйте позже.',
