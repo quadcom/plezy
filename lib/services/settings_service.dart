@@ -20,6 +20,7 @@ import 'base_shared_preferences_service.dart';
 import 'sensitive_prefs.dart';
 import 'device_performance.dart';
 import 'shortcut_action.dart';
+import 'calibration/calibration_store.dart';
 import 'picture_tuning/picture_tuning_presets.dart';
 export 'base_shared_preferences_service.dart'
     show
@@ -937,6 +938,15 @@ class SettingsService extends BaseSharedPreferencesService {
     decode: PictureTuningPresets.fromJson,
   );
 
+  /// The last projector calibration (PLAN_SHA_95), for the set-up screen's
+  /// "Last calibration" line. Device-local, like the presets it wrote into.
+  static final lastCalibration = JsonPref<CalibrationSummary?>(
+    'last_calibration',
+    defaultValue: null,
+    encode: (v) => json.encode(v?.toJson()),
+    decode: CalibrationSummary.fromJson,
+  );
+
   static const playbackBufferTier = EnumPref<PlaybackBufferTier>(
     'playback_buffer_tier',
     values: PlaybackBufferTier.values,
@@ -1563,6 +1573,7 @@ class SettingsService extends BaseSharedPreferencesService {
     receiverPort,
     advancedPicture,
     pictureTuningPresets,
+    lastCalibration,
   ];
 
   /// Settings that "Reset All Settings" actually resets.

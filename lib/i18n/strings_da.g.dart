@@ -90,6 +90,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$da remoteVoice = _Translations$remoteVoice$da._(_root);
 	@override late final _Translations$receiverVolume$da receiverVolume = _Translations$receiverVolume$da._(_root);
 	@override late final _Translations$pictureTuning$da pictureTuning = _Translations$pictureTuning$da._(_root);
+	@override late final _Translations$calibration$da calibration = _Translations$calibration$da._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$da extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Behold til denne film';
 	@override String get discard => 'Kassér';
 	@override String get okResetsHint => 'OK på et tal sætter det tilbage til standard';
+}
+
+// Path: calibration
+class _Translations$calibration$da extends Translations$calibration$en {
+	_Translations$calibration$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Kalibrer projektor';
+	@override String get settingDescription => 'Mål skærmen med en USB-måler og ret billedet';
+	@override String get calibrate => 'Kalibrer';
+	@override String get title => 'Kalibrer billedet';
+	@override String get subtitle => 'Plezy viser testfelter gennem filmvejen og aflæser din måler.';
+	@override String get meter => 'Måler';
+	@override String get meterSearching => 'Søger efter målere…';
+	@override String get meterNone => 'Ingen måler fundet';
+	@override String get meterAfterDownload => 'Findes, når ArgyllCMS er hentet';
+	@override String get meterSimulated => 'Simuleret måler (udvikler)';
+	@override String get correction => 'Korrektion';
+	@override String get correctionDefault => 'Målerens standard';
+	@override String get patchSet => 'Testfelter';
+	@override String get setQuick => 'Hurtig';
+	@override String get setFull => 'Fuld';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} felter · ~${minutes} min';
+	@override String get start => 'Start';
+	@override String get findMeters => 'Find målere';
+	@override String get cancel => 'Annuller';
+	@override String get beforeYouStart => 'Før du starter';
+	@override String get tipTripod => 'Måler på stativ ved hovedpladsen, rettet mod skærmens midte';
+	@override String get tipDark => 'Mørkt rum';
+	@override String get tipWarm => 'Projektoren tændt i mindst 30 minutter';
+	@override String get tipProjector => 'På projektoren: billedforbedringer og Dynamic Control (laserdæmpning) slået fra';
+	@override String get toolReady => 'ArgyllCMS klar';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS hentes fra argyllcms.com (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'Henter ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => 'Seneste kalibrering';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · gns. ΔE ${deltaE} · hvid ${nits} nits';
+	@override String get noneYet => 'Ingen endnu';
+	@override String get aimChecking => 'Sigtekontrol: finder feltstørrelse…';
+	@override String aimPassed({required Object percent}) => 'Sigtekontrol bestået · feltstørrelse ${percent}%';
+	@override String get aimUnsteady => 'Målingerne svinger: tjek stativet';
+	@override String get aimDim => 'Meget lidt lys: peger måleren mod skærmen?';
+	@override String patchOf({required Object index, required Object count}) => 'Felt ${index} af ${count}';
+	@override String timeLeft({required Object minutes}) => '~${minutes} min tilbage';
+	@override String get backCancels => 'Tilbage = annuller';
+	@override String get patchWhite => 'Hvid';
+	@override String get patchBlack => 'Sort';
+	@override String patchGrey({required Object percent}) => 'Grå ${percent}%';
+	@override String patchRed({required Object percent}) => 'Rød ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Grøn ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Blå ${percent}%';
+	@override String get patchCyan => 'Cyan';
+	@override String get patchMagenta => 'Magenta';
+	@override String get patchYellow => 'Gul';
+	@override String patchColour({required Object index}) => 'Farve ${index}';
+	@override String get resultTitle => 'Kalibrering færdig';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} felter · ${minutes} min';
+	@override String get greyError => 'Gråtonefejl (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Målt';
+	@override String get before => 'før';
+	@override String get after => 'efter';
+	@override String get afterPending => 'efter: tryk på Kontrollér';
+	@override String get white => 'Hvid';
+	@override String get black => 'Sort';
+	@override String get contrast => 'Kontrast';
+	@override String get avgGreys => 'Gns. ΔE grå';
+	@override String get avgColours => 'Gns. ΔE farver';
+	@override String get maxError => 'Maks. ΔE';
+	@override String goesInto({required Object name}) => 'Gemmes i forudindstillingen “${name}”';
+	@override String get lutFile => 'Korrektions-LUT';
+	@override String nits({required Object value}) => '${value} nits';
+	@override String get use => 'Brug denne kalibrering';
+	@override String get verify => 'Kontrollér';
+	@override String get discard => 'Kassér';
+	@override String saved({required Object name}) => 'Kalibrering gemt i “${name}”';
+	@override String stopped({required Object error}) => 'Kalibrering stoppet: ${error}';
+	@override String get noModel => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsDa {
 			'pictureTuning.keepForFilm' => 'Behold til denne film',
 			'pictureTuning.discard' => 'Kassér',
 			'pictureTuning.okResetsHint' => 'OK på et tal sætter det tilbage til standard',
+			'calibration.settingTitle' => 'Kalibrer projektor',
+			'calibration.settingDescription' => 'Mål skærmen med en USB-måler og ret billedet',
+			'calibration.calibrate' => 'Kalibrer',
+			'calibration.title' => 'Kalibrer billedet',
+			'calibration.subtitle' => 'Plezy viser testfelter gennem filmvejen og aflæser din måler.',
+			'calibration.meter' => 'Måler',
+			'calibration.meterSearching' => 'Søger efter målere…',
+			'calibration.meterNone' => 'Ingen måler fundet',
+			'calibration.meterAfterDownload' => 'Findes, når ArgyllCMS er hentet',
+			'calibration.meterSimulated' => 'Simuleret måler (udvikler)',
+			'calibration.correction' => 'Korrektion',
+			'calibration.correctionDefault' => 'Målerens standard',
+			'calibration.patchSet' => 'Testfelter',
+			'calibration.setQuick' => 'Hurtig',
+			'calibration.setFull' => 'Fuld',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} felter · ~${minutes} min',
+			'calibration.start' => 'Start',
+			'calibration.findMeters' => 'Find målere',
+			'calibration.cancel' => 'Annuller',
+			'calibration.beforeYouStart' => 'Før du starter',
+			'calibration.tipTripod' => 'Måler på stativ ved hovedpladsen, rettet mod skærmens midte',
+			'calibration.tipDark' => 'Mørkt rum',
+			'calibration.tipWarm' => 'Projektoren tændt i mindst 30 minutter',
+			'calibration.tipProjector' => 'På projektoren: billedforbedringer og Dynamic Control (laserdæmpning) slået fra',
+			'calibration.toolReady' => 'ArgyllCMS klar',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS hentes fra argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Henter ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Seneste kalibrering',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · gns. ΔE ${deltaE} · hvid ${nits} nits',
+			'calibration.noneYet' => 'Ingen endnu',
+			'calibration.aimChecking' => 'Sigtekontrol: finder feltstørrelse…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Sigtekontrol bestået · feltstørrelse ${percent}%',
+			'calibration.aimUnsteady' => 'Målingerne svinger: tjek stativet',
+			'calibration.aimDim' => 'Meget lidt lys: peger måleren mod skærmen?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Felt ${index} af ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min tilbage',
+			'calibration.backCancels' => 'Tilbage = annuller',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Hvid',
+			'calibration.patchBlack' => 'Sort',
+			'calibration.patchGrey' => ({required Object percent}) => 'Grå ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Rød ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Grøn ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Blå ${percent}%',
+			'calibration.patchCyan' => 'Cyan',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Gul',
+			'calibration.patchColour' => ({required Object index}) => 'Farve ${index}',
+			'calibration.resultTitle' => 'Kalibrering færdig',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} felter · ${minutes} min',
+			'calibration.greyError' => 'Gråtonefejl (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Målt',
+			'calibration.before' => 'før',
+			'calibration.after' => 'efter',
+			'calibration.afterPending' => 'efter: tryk på Kontrollér',
+			'calibration.white' => 'Hvid',
+			'calibration.black' => 'Sort',
+			'calibration.contrast' => 'Kontrast',
+			'calibration.avgGreys' => 'Gns. ΔE grå',
+			'calibration.avgColours' => 'Gns. ΔE farver',
+			'calibration.maxError' => 'Maks. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Gemmes i forudindstillingen “${name}”',
+			'calibration.lutFile' => 'Korrektions-LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nits',
+			'calibration.use' => 'Brug denne kalibrering',
+			'calibration.verify' => 'Kontrollér',
+			'calibration.discard' => 'Kassér',
+			'calibration.saved' => ({required Object name}) => 'Kalibrering gemt i “${name}”',
+			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
+			'calibration.noModel' => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.',
 			_ => null,
 		};
 	}

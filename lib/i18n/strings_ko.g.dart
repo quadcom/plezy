@@ -90,6 +90,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$ko remoteVoice = _Translations$remoteVoice$ko._(_root);
 	@override late final _Translations$receiverVolume$ko receiverVolume = _Translations$receiverVolume$ko._(_root);
 	@override late final _Translations$pictureTuning$ko pictureTuning = _Translations$pictureTuning$ko._(_root);
+	@override late final _Translations$calibration$ko calibration = _Translations$calibration$ko._(_root);
 }
 
 // Path: app
@@ -2212,6 +2213,85 @@ class _Translations$pictureTuning$ko extends Translations$pictureTuning$en {
 	@override String get keepForFilm => '이 영화에만 유지';
 	@override String get discard => '취소';
 	@override String get okResetsHint => '숫자에서 OK를 누르면 기본값으로 돌아갑니다';
+}
+
+// Path: calibration
+class _Translations$calibration$ko extends Translations$calibration$en {
+	_Translations$calibration$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => '프로젝터 보정';
+	@override String get settingDescription => 'USB 측정기로 화면을 측정하고 영상을 보정합니다';
+	@override String get calibrate => '보정';
+	@override String get title => '영상 보정';
+	@override String get subtitle => 'Plezy가 영화와 같은 경로로 테스트 패치를 표시하고 측정기를 읽습니다.';
+	@override String get meter => '측정기';
+	@override String get meterSearching => '측정기 찾는 중…';
+	@override String get meterNone => '측정기를 찾을 수 없음';
+	@override String get meterAfterDownload => 'ArgyllCMS를 내려받은 뒤 표시됨';
+	@override String get meterSimulated => '시뮬레이션 측정기(개발자)';
+	@override String get correction => '보정 방식';
+	@override String get correctionDefault => '측정기 기본값';
+	@override String get patchSet => '패치 세트';
+	@override String get setQuick => '빠르게';
+	@override String get setFull => '전체';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · 패치 ${count}개 · 약 ${minutes}분';
+	@override String get start => '시작';
+	@override String get findMeters => '측정기 찾기';
+	@override String get cancel => '취소';
+	@override String get beforeYouStart => '시작하기 전에';
+	@override String get tipTripod => '측정기를 주 좌석의 삼각대에 두고 화면 중앙을 향하게';
+	@override String get tipDark => '방을 어둡게';
+	@override String get tipWarm => '프로젝터를 30분 이상 켜 두기';
+	@override String get tipProjector => '프로젝터: 화질 향상 기능과 Dynamic Control(레이저 디밍) 끄기';
+	@override String get toolReady => 'ArgyllCMS 준비됨';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS를 argyllcms.com에서 내려받습니다(${mb}MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS 내려받는 중… ${percent}%';
+	@override String get lastCalibration => '마지막 보정';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 평균 ΔE ${deltaE} · 흰색 ${nits}니트';
+	@override String get noneYet => '아직 없음';
+	@override String get aimChecking => '조준 확인: 패치 크기 찾는 중…';
+	@override String aimPassed({required Object percent}) => '조준 확인 완료 · 패치 크기 ${percent}%';
+	@override String get aimUnsteady => '측정값이 흔들립니다: 삼각대를 확인하세요';
+	@override String get aimDim => '빛이 매우 적습니다: 측정기가 화면을 향하고 있나요?';
+	@override String patchOf({required Object index, required Object count}) => '패치 ${index}/${count}';
+	@override String timeLeft({required Object minutes}) => '약 ${minutes}분 남음';
+	@override String get backCancels => '뒤로 = 취소';
+	@override String get patchWhite => '흰색';
+	@override String get patchBlack => '검은색';
+	@override String patchGrey({required Object percent}) => '회색 ${percent}%';
+	@override String patchRed({required Object percent}) => '빨강 ${percent}%';
+	@override String patchGreen({required Object percent}) => '초록 ${percent}%';
+	@override String patchBlue({required Object percent}) => '파랑 ${percent}%';
+	@override String get patchCyan => '청록';
+	@override String get patchMagenta => '자홍';
+	@override String get patchYellow => '노랑';
+	@override String patchColour({required Object index}) => '색 ${index}';
+	@override String get resultTitle => '보정 완료';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · 패치 ${count}개 · ${minutes}분';
+	@override String get greyError => '그레이스케일 오차(ΔE)';
+	@override String get gammaChart => '감마';
+	@override String get measured => '측정값';
+	@override String get before => '이전';
+	@override String get after => '이후';
+	@override String get afterPending => '이후: 확인을 누르세요';
+	@override String get white => '흰색';
+	@override String get black => '검은색';
+	@override String get contrast => '명암비';
+	@override String get avgGreys => '평균 ΔE 회색';
+	@override String get avgColours => '평균 ΔE 색상';
+	@override String get maxError => '최대 ΔE';
+	@override String goesInto({required Object name}) => '프리셋 “${name}”에 저장됨';
+	@override String get lutFile => '보정 LUT';
+	@override String nits({required Object value}) => '${value}니트';
+	@override String get use => '이 보정 사용';
+	@override String get verify => '확인';
+	@override String get discard => '버리기';
+	@override String saved({required Object name}) => '보정을 “${name}”에 저장했습니다';
+	@override String stopped({required Object error}) => '보정이 중단됨: ${error}';
+	@override String get noModel => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.';
 }
 
 // Path: common.ratingSource
@@ -5009,6 +5089,78 @@ extension on TranslationsKo {
 			'pictureTuning.keepForFilm' => '이 영화에만 유지',
 			'pictureTuning.discard' => '취소',
 			'pictureTuning.okResetsHint' => '숫자에서 OK를 누르면 기본값으로 돌아갑니다',
+			'calibration.settingTitle' => '프로젝터 보정',
+			'calibration.settingDescription' => 'USB 측정기로 화면을 측정하고 영상을 보정합니다',
+			'calibration.calibrate' => '보정',
+			'calibration.title' => '영상 보정',
+			'calibration.subtitle' => 'Plezy가 영화와 같은 경로로 테스트 패치를 표시하고 측정기를 읽습니다.',
+			'calibration.meter' => '측정기',
+			'calibration.meterSearching' => '측정기 찾는 중…',
+			'calibration.meterNone' => '측정기를 찾을 수 없음',
+			'calibration.meterAfterDownload' => 'ArgyllCMS를 내려받은 뒤 표시됨',
+			'calibration.meterSimulated' => '시뮬레이션 측정기(개발자)',
+			'calibration.correction' => '보정 방식',
+			'calibration.correctionDefault' => '측정기 기본값',
+			'calibration.patchSet' => '패치 세트',
+			'calibration.setQuick' => '빠르게',
+			'calibration.setFull' => '전체',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · 패치 ${count}개 · 약 ${minutes}분',
+			'calibration.start' => '시작',
+			'calibration.findMeters' => '측정기 찾기',
+			'calibration.cancel' => '취소',
+			'calibration.beforeYouStart' => '시작하기 전에',
+			'calibration.tipTripod' => '측정기를 주 좌석의 삼각대에 두고 화면 중앙을 향하게',
+			'calibration.tipDark' => '방을 어둡게',
+			'calibration.tipWarm' => '프로젝터를 30분 이상 켜 두기',
+			'calibration.tipProjector' => '프로젝터: 화질 향상 기능과 Dynamic Control(레이저 디밍) 끄기',
+			'calibration.toolReady' => 'ArgyllCMS 준비됨',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS를 argyllcms.com에서 내려받습니다(${mb}MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS 내려받는 중… ${percent}%',
+			'calibration.lastCalibration' => '마지막 보정',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 평균 ΔE ${deltaE} · 흰색 ${nits}니트',
+			'calibration.noneYet' => '아직 없음',
+			'calibration.aimChecking' => '조준 확인: 패치 크기 찾는 중…',
+			'calibration.aimPassed' => ({required Object percent}) => '조준 확인 완료 · 패치 크기 ${percent}%',
+			'calibration.aimUnsteady' => '측정값이 흔들립니다: 삼각대를 확인하세요',
+			'calibration.aimDim' => '빛이 매우 적습니다: 측정기가 화면을 향하고 있나요?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => '패치 ${index}/${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '약 ${minutes}분 남음',
+			'calibration.backCancels' => '뒤로 = 취소',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => '흰색',
+			'calibration.patchBlack' => '검은색',
+			'calibration.patchGrey' => ({required Object percent}) => '회색 ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => '빨강 ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => '초록 ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => '파랑 ${percent}%',
+			'calibration.patchCyan' => '청록',
+			'calibration.patchMagenta' => '자홍',
+			'calibration.patchYellow' => '노랑',
+			'calibration.patchColour' => ({required Object index}) => '색 ${index}',
+			'calibration.resultTitle' => '보정 완료',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · 패치 ${count}개 · ${minutes}분',
+			'calibration.greyError' => '그레이스케일 오차(ΔE)',
+			'calibration.gammaChart' => '감마',
+			'calibration.measured' => '측정값',
+			'calibration.before' => '이전',
+			'calibration.after' => '이후',
+			'calibration.afterPending' => '이후: 확인을 누르세요',
+			'calibration.white' => '흰색',
+			'calibration.black' => '검은색',
+			'calibration.contrast' => '명암비',
+			'calibration.avgGreys' => '평균 ΔE 회색',
+			'calibration.avgColours' => '평균 ΔE 색상',
+			'calibration.maxError' => '최대 ΔE',
+			'calibration.goesInto' => ({required Object name}) => '프리셋 “${name}”에 저장됨',
+			'calibration.lutFile' => '보정 LUT',
+			'calibration.nits' => ({required Object value}) => '${value}니트',
+			'calibration.use' => '이 보정 사용',
+			'calibration.verify' => '확인',
+			'calibration.discard' => '버리기',
+			'calibration.saved' => ({required Object name}) => '보정을 “${name}”에 저장했습니다',
+			'calibration.stopped' => ({required Object error}) => '보정이 중단됨: ${error}',
+			'calibration.noModel' => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.',
 			_ => null,
 		};
 	}

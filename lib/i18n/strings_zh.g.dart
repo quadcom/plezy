@@ -90,6 +90,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$remoteVoice$zh remoteVoice = Translations$remoteVoice$zh.internal(_root);
 	@override late final Translations$receiverVolume$zh receiverVolume = Translations$receiverVolume$zh.internal(_root);
 	@override late final Translations$pictureTuning$zh pictureTuning = Translations$pictureTuning$zh.internal(_root);
+	@override late final Translations$calibration$zh calibration = Translations$calibration$zh.internal(_root);
 }
 
 // Path: app
@@ -2212,6 +2213,85 @@ class Translations$pictureTuning$zh extends Translations$pictureTuning$en {
 	@override String get keepForFilm => '仅本片保留';
 	@override String get discard => '放弃';
 	@override String get okResetsHint => '在数值上按 OK 可恢复默认';
+}
+
+// Path: calibration
+class Translations$calibration$zh extends Translations$calibration$en {
+	Translations$calibration$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => '校准投影仪';
+	@override String get settingDescription => '用 USB 校色仪测量屏幕并校正画面';
+	@override String get calibrate => '校准';
+	@override String get title => '校准画面';
+	@override String get subtitle => 'Plezy 通过影片的显示路径显示测试色块，并读取你的校色仪。';
+	@override String get meter => '校色仪';
+	@override String get meterSearching => '正在查找校色仪…';
+	@override String get meterNone => '未找到校色仪';
+	@override String get meterAfterDownload => '下载 ArgyllCMS 后可检测';
+	@override String get meterSimulated => '模拟校色仪（开发者）';
+	@override String get correction => '校正';
+	@override String get correctionDefault => '校色仪默认';
+	@override String get patchSet => '色块组';
+	@override String get setQuick => '快速';
+	@override String get setFull => '完整';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} 个色块 · 约 ${minutes} 分钟';
+	@override String get start => '开始';
+	@override String get findMeters => '查找校色仪';
+	@override String get cancel => '取消';
+	@override String get beforeYouStart => '开始之前';
+	@override String get tipTripod => '校色仪放在主座位的三脚架上，对准屏幕中心';
+	@override String get tipDark => '房间保持黑暗';
+	@override String get tipWarm => '投影仪已开启至少 30 分钟';
+	@override String get tipProjector => '投影仪上：关闭画质增强和 Dynamic Control（激光调光）';
+	@override String get toolReady => 'ArgyllCMS 已就绪';
+	@override String toolMissing({required Object mb}) => '将从 argyllcms.com 下载 ArgyllCMS（${mb} MB）';
+	@override String toolDownloading({required Object percent}) => '正在下载 ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => '上次校准';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白色 ${nits} 尼特';
+	@override String get noneYet => '暂无';
+	@override String get aimChecking => '对准检查：正在确定色块大小…';
+	@override String aimPassed({required Object percent}) => '对准检查通过 · 色块大小 ${percent}%';
+	@override String get aimUnsteady => '读数不稳定：请检查三脚架';
+	@override String get aimDim => '光线很少：校色仪是否对准屏幕？';
+	@override String patchOf({required Object index, required Object count}) => '色块 ${index} / ${count}';
+	@override String timeLeft({required Object minutes}) => '剩余约 ${minutes} 分钟';
+	@override String get backCancels => '返回 = 取消';
+	@override String get patchWhite => '白';
+	@override String get patchBlack => '黑';
+	@override String patchGrey({required Object percent}) => '灰 ${percent}%';
+	@override String patchRed({required Object percent}) => '红 ${percent}%';
+	@override String patchGreen({required Object percent}) => '绿 ${percent}%';
+	@override String patchBlue({required Object percent}) => '蓝 ${percent}%';
+	@override String get patchCyan => '青';
+	@override String get patchMagenta => '品红';
+	@override String get patchYellow => '黄';
+	@override String patchColour({required Object index}) => '颜色 ${index}';
+	@override String get resultTitle => '校准完成';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} 个色块 · ${minutes} 分钟';
+	@override String get greyError => '灰阶误差（ΔE）';
+	@override String get gammaChart => '伽马';
+	@override String get measured => '测量值';
+	@override String get before => '之前';
+	@override String get after => '之后';
+	@override String get afterPending => '之后：请按验证';
+	@override String get white => '白';
+	@override String get black => '黑';
+	@override String get contrast => '对比度';
+	@override String get avgGreys => '平均 ΔE 灰阶';
+	@override String get avgColours => '平均 ΔE 颜色';
+	@override String get maxError => '最大 ΔE';
+	@override String goesInto({required Object name}) => '写入预设“${name}”';
+	@override String get lutFile => '校正 LUT';
+	@override String nits({required Object value}) => '${value} 尼特';
+	@override String get use => '使用此校准';
+	@override String get verify => '验证';
+	@override String get discard => '放弃';
+	@override String saved({required Object name}) => '校准已保存到“${name}”';
+	@override String stopped({required Object error}) => '校准已停止：${error}';
+	@override String get noModel => '读数无法描述屏幕。请检查校色仪的朝向后重试。';
 }
 
 // Path: common.ratingSource
@@ -5009,6 +5089,78 @@ extension on TranslationsZh {
 			'pictureTuning.keepForFilm' => '仅本片保留',
 			'pictureTuning.discard' => '放弃',
 			'pictureTuning.okResetsHint' => '在数值上按 OK 可恢复默认',
+			'calibration.settingTitle' => '校准投影仪',
+			'calibration.settingDescription' => '用 USB 校色仪测量屏幕并校正画面',
+			'calibration.calibrate' => '校准',
+			'calibration.title' => '校准画面',
+			'calibration.subtitle' => 'Plezy 通过影片的显示路径显示测试色块，并读取你的校色仪。',
+			'calibration.meter' => '校色仪',
+			'calibration.meterSearching' => '正在查找校色仪…',
+			'calibration.meterNone' => '未找到校色仪',
+			'calibration.meterAfterDownload' => '下载 ArgyllCMS 后可检测',
+			'calibration.meterSimulated' => '模拟校色仪（开发者）',
+			'calibration.correction' => '校正',
+			'calibration.correctionDefault' => '校色仪默认',
+			'calibration.patchSet' => '色块组',
+			'calibration.setQuick' => '快速',
+			'calibration.setFull' => '完整',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} 个色块 · 约 ${minutes} 分钟',
+			'calibration.start' => '开始',
+			'calibration.findMeters' => '查找校色仪',
+			'calibration.cancel' => '取消',
+			'calibration.beforeYouStart' => '开始之前',
+			'calibration.tipTripod' => '校色仪放在主座位的三脚架上，对准屏幕中心',
+			'calibration.tipDark' => '房间保持黑暗',
+			'calibration.tipWarm' => '投影仪已开启至少 30 分钟',
+			'calibration.tipProjector' => '投影仪上：关闭画质增强和 Dynamic Control（激光调光）',
+			'calibration.toolReady' => 'ArgyllCMS 已就绪',
+			'calibration.toolMissing' => ({required Object mb}) => '将从 argyllcms.com 下载 ArgyllCMS（${mb} MB）',
+			'calibration.toolDownloading' => ({required Object percent}) => '正在下载 ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => '上次校准',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白色 ${nits} 尼特',
+			'calibration.noneYet' => '暂无',
+			'calibration.aimChecking' => '对准检查：正在确定色块大小…',
+			'calibration.aimPassed' => ({required Object percent}) => '对准检查通过 · 色块大小 ${percent}%',
+			'calibration.aimUnsteady' => '读数不稳定：请检查三脚架',
+			'calibration.aimDim' => '光线很少：校色仪是否对准屏幕？',
+			'calibration.patchOf' => ({required Object index, required Object count}) => '色块 ${index} / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '剩余约 ${minutes} 分钟',
+			'calibration.backCancels' => '返回 = 取消',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => '白',
+			'calibration.patchBlack' => '黑',
+			'calibration.patchGrey' => ({required Object percent}) => '灰 ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => '红 ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => '绿 ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => '蓝 ${percent}%',
+			'calibration.patchCyan' => '青',
+			'calibration.patchMagenta' => '品红',
+			'calibration.patchYellow' => '黄',
+			'calibration.patchColour' => ({required Object index}) => '颜色 ${index}',
+			'calibration.resultTitle' => '校准完成',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} 个色块 · ${minutes} 分钟',
+			'calibration.greyError' => '灰阶误差（ΔE）',
+			'calibration.gammaChart' => '伽马',
+			'calibration.measured' => '测量值',
+			'calibration.before' => '之前',
+			'calibration.after' => '之后',
+			'calibration.afterPending' => '之后：请按验证',
+			'calibration.white' => '白',
+			'calibration.black' => '黑',
+			'calibration.contrast' => '对比度',
+			'calibration.avgGreys' => '平均 ΔE 灰阶',
+			'calibration.avgColours' => '平均 ΔE 颜色',
+			'calibration.maxError' => '最大 ΔE',
+			'calibration.goesInto' => ({required Object name}) => '写入预设“${name}”',
+			'calibration.lutFile' => '校正 LUT',
+			'calibration.nits' => ({required Object value}) => '${value} 尼特',
+			'calibration.use' => '使用此校准',
+			'calibration.verify' => '验证',
+			'calibration.discard' => '放弃',
+			'calibration.saved' => ({required Object name}) => '校准已保存到“${name}”',
+			'calibration.stopped' => ({required Object error}) => '校准已停止：${error}',
+			'calibration.noModel' => '读数无法描述屏幕。请检查校色仪的朝向后重试。',
 			_ => null,
 		};
 	}

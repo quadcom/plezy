@@ -10,6 +10,7 @@ import '../../models/player_setting_scope.dart';
 import '../../utils/quality_preset_labels.dart';
 import '../../services/settings_service.dart';
 import '../../utils/platform_detector.dart';
+import '../calibration/calibration_screen.dart';
 import '../video_player/video_mini_player.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_builder.dart';
@@ -40,6 +41,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
         SettingsService.oldSchoolFilmRate,
         SettingsService.oldSchoolMatchSourceOnBar,
         SettingsService.audioDownmix,
+        SettingsService.advancedPicture,
       ],
       builder: (context) {
         final svc = SettingsService.instance;
@@ -80,6 +82,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
                 if (Platform.isWindows) _matchRefreshRateTile(),
                 if (Platform.isWindows) _matchDynamicRangeTile(),
                 if (Platform.isWindows) _advancedPictureTile(),
+                if (Platform.isWindows && svc.read(SettingsService.advancedPicture)) _calibrateTile(context),
                 if (showDisplaySwitchDelay) _displaySwitchDelayTile(),
                 if (Platform.isAndroid) _dvConversionModeTile(),
                 // mpv-only (#2149): ExoPlayer has no filter chain, so the
@@ -511,6 +514,13 @@ class PlaybackSettingsScreen extends StatelessWidget {
     icon: Symbols.tune_rounded,
     title: t.pictureTuning.settingTitle,
     subtitle: t.pictureTuning.settingDescription,
+  );
+
+  Widget _calibrateTile(BuildContext context) => SettingNavigationTile(
+    icon: Symbols.straighten_rounded,
+    title: t.calibration.settingTitle,
+    subtitle: t.calibration.settingDescription,
+    onTap: () => Navigator.of(context).push(CalibrationScreen.route()),
   );
 
   Widget _deinterlaceTile() => SettingSwitchTile(

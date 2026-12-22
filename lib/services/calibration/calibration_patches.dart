@@ -1,0 +1,201 @@
+/// Test patches for projector calibration (PLAN_SHA_95) and the PNG files mpv
+/// shows them from.
+library;
+
+import 'dart:io' show ZLibCodec;
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+enum PatchKind { white, black, grey, red, green, blue, cyan, magenta, yellow, redRamp, greenRamp, blueRamp, colour }
+
+/// One patch: what to show (signal 0..1 per channel, already on 8-bit steps so
+/// the number we compute with is exactly what reaches the screen).
+class CalibrationPatch {
+  final String id;
+  final PatchKind kind;
+
+  /// 0..100 for greys and ramps; the ColorChecker number for colours.
+  final int level;
+  final List<int> codes;
+
+  const CalibrationPatch(this.id, this.kind, this.level, this.codes);
+
+  List<double> get rgb => [for (final c in codes) c / 255];
+
+  bool get isGrey => kind == PatchKind.grey || kind == PatchKind.white || kind == PatchKind.black;
+
+  bool get isColour =>
+      kind == PatchKind.colour ||
+      kind == PatchKind.red ||
+      kind == PatchKind.green ||
+      kind == PatchKind.blue ||
+      kind == PatchKind.cyan ||
+      kind == PatchKind.magenta ||
+      kind == PatchKind.yellow;
+}
+
+int _code(double v) => (v.clamp(0.0, 1.0) * 255).round();
+
+CalibrationPatch _grey(int percent) {
+  final c = _code(percent / 100);
+  final kind = percent >= 100
+      ? PatchKind.white
+      : percent <= 0
+      ? PatchKind.black
+      : PatchKind.grey;
+  return CalibrationPatch('grey$percent', kind, percent, [c, c, c]);
+}
+
+CalibrationPatch _ramp(PatchKind kind, int percent) {
+  final c = _code(percent / 100);
+  final codes = switch (kind) {
+    PatchKind.redRamp => [c, 0, 0],
+    PatchKind.greenRamp => [0, c, 0],
+    _ => [0, 0, c],
+  };
+  return CalibrationPatch('${kind.name}$percent', kind, percent, codes);
+}
+
+const List<CalibrationPatch> _fullColours = [
+  CalibrationPatch('red', PatchKind.red, 100, [255, 0, 0]),
+  CalibrationPatch('green', PatchKind.green, 100, [0, 255, 0]),
+  CalibrationPatch('blue', PatchKind.blue, 100, [0, 0, 255]),
+  CalibrationPatch('cyan', PatchKind.cyan, 100, [0, 255, 255]),
+  CalibrationPatch('magenta', PatchKind.magenta, 100, [255, 0, 255]),
+  CalibrationPatch('yellow', PatchKind.yellow, 100, [255, 255, 0]),
+];
+
+/// The first 18 ColorChecker colours as 8-bit video values (approximate; used
+/// to report colour errors, not to build the correction).
+const List<List<int>> _checker = [
+  [115, 82, 68],
+  [194, 150, 130],
+  [98, 122, 157],
+  [87, 108, 67],
+  [133, 128, 177],
+  [103, 189, 170],
+  [214, 126, 44],
+  [80, 91, 166],
+  [193, 90, 99],
+  [94, 60, 108],
+  [157, 188, 64],
+  [224, 163, 46],
+  [56, 61, 150],
+  [70, 148, 73],
+  [175, 54, 60],
+  [231, 199, 31],
+  [187, 86, 149],
+  [8, 133, 161],
+];
+
+List<CalibrationPatch> get _checkerPatches => [
+  for (var i = 0; i < _checker.length; i++) CalibrationPatch('checker${i + 1}', PatchKind.colour, i + 1, _checker[i]),
+];
+
+enum PatchSet {
+  /// Greys and primaries: about 3 minutes.
+  quick,
+
+  /// Greys every 5%, a ramp per channel and the colour checker.
+  full,
+
+  /// Run with the correction on, to show the "after" numbers.
+  verify;
+
+  List<CalibrationPatch> get patches {
+    switch (this) {
+      case PatchSet.quick:
+        return [_grey(100), _grey(0), for (var p = 10; p <= 90; p += 10) _grey(p), ..._fullColours];
+      case PatchSet.full:
+        return [
+          _grey(100),
+          _grey(0),
+          for (var p = 5; p <= 95; p += 5) _grey(p),
+          for (final kind in const [PatchKind.redRamp, PatchKind.greenRamp, PatchKind.blueRamp])
+            for (var p = 10; p <= 90; p += 10) _ramp(kind, p),
+          ..._fullColours,
+          ..._checkerPatches,
+        ];
+      case PatchSet.verify:
+        return [_grey(100), _grey(0), for (var p = 10; p <= 90; p += 10) _grey(p), ..._fullColours, ..._checkerPatches];
+    }
+  }
+
+  /// Rough length, for the set-up screen: the meter is slower on dark patches.
+  Duration get estimate => Duration(seconds: (patches.length * 5.5).round() + 40);
+}
+
+/// Window sizes the aim check tries, as a share of the screen's area.
+const List<int> aimWindowSizes = [10, 18, 25, 50, 100];
+
+/// A [width] x [height] PNG: black, with a centred window of [codes] covering
+/// [windowPercent] of the area.
+Uint8List encodePatchPng({
+  required List<int> codes,
+  required double windowPercent,
+  int width = 1920,
+  int height = 1080,
+}) {
+  final side = math.sqrt(windowPercent.clamp(1, 100) / 100);
+  final ww = (width * side).round();
+  final wh = (height * side).round();
+  final x0 = (width - ww) ~/ 2;
+  final y0 = (height - wh) ~/ 2;
+
+  final stride = width * 3 + 1;
+  final raw = Uint8List(stride * height);
+  for (var y = 0; y < height; y++) {
+    final row = y * stride;
+    raw[row] = 0; // filter: none
+    if (y < y0 || y >= y0 + wh) continue;
+    for (var x = x0; x < x0 + ww; x++) {
+      final o = row + 1 + x * 3;
+      raw[o] = codes[0];
+      raw[o + 1] = codes[1];
+      raw[o + 2] = codes[2];
+    }
+  }
+
+  final out = BytesBuilder(copy: false)..add(const [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+  final ihdr = ByteData(13)
+    ..setUint32(0, width)
+    ..setUint32(4, height)
+    ..setUint8(8, 8) // bit depth
+    ..setUint8(9, 2) // RGB
+    ..setUint8(10, 0)
+    ..setUint8(11, 0)
+    ..setUint8(12, 0);
+  _chunk(out, 'IHDR', ihdr.buffer.asUint8List());
+  _chunk(out, 'IDAT', Uint8List.fromList(ZLibCodec(level: 6).encode(raw)));
+  _chunk(out, 'IEND', Uint8List(0));
+  return out.toBytes();
+}
+
+void _chunk(BytesBuilder out, String type, Uint8List data) {
+  final typeBytes = Uint8List.fromList(type.codeUnits);
+  final len = ByteData(4)..setUint32(0, data.length);
+  out
+    ..add(len.buffer.asUint8List())
+    ..add(typeBytes)
+    ..add(data);
+  var crc = _crcUpdate(0xFFFFFFFF, typeBytes);
+  crc = _crcUpdate(crc, data) ^ 0xFFFFFFFF;
+  final crcBytes = ByteData(4)..setUint32(0, crc);
+  out.add(crcBytes.buffer.asUint8List());
+}
+
+final List<int> _crcTable = List<int>.generate(256, (n) {
+  var c = n;
+  for (var k = 0; k < 8; k++) {
+    c = (c & 1) != 0 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+  }
+  return c;
+});
+
+int _crcUpdate(int crc, List<int> bytes) {
+  var c = crc;
+  for (final b in bytes) {
+    c = _crcTable[(c ^ b) & 0xFF] ^ (c >>> 8);
+  }
+  return c;
+}

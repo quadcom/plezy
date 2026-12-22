@@ -129,9 +129,9 @@ class PictureTuningController {
   Future<void> _captureBaseline() async {
     if (_baselineCaptured) return;
     _baselineCaptured = true;
-    for (final row in pictureTuningRows) {
-      final value = await _read(row.property);
-      if (value != null) _baseline[row.property] = value;
+    for (final property in pictureTuningAppliedProperties) {
+      final value = await _read(property);
+      if (value != null) _baseline[property] = value;
     }
   }
 
@@ -144,8 +144,7 @@ class PictureTuningController {
     await _captureBaseline();
     final previous = _live;
     final next = <String, String>{};
-    for (final row in pictureTuningRows) {
-      final property = row.property;
+    for (final property in pictureTuningAppliedProperties) {
       final value = values[property];
       if (value != null) {
         next[property] = value;

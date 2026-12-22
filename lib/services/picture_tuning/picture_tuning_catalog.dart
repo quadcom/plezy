@@ -264,7 +264,18 @@ final List<PictureTuningRow> pictureTuningRows = List.unmodifiable([
 ]);
 
 /// Every property the tuner may write, plus the curve view it toggles.
-final Set<String> pictureTuningProperties = {for (final row in pictureTuningRows) row.property};
+/// mpv's `target-lut`: the calibration's correction LUT (PLAN_SHA_95). Not a
+/// row (there is nothing to step through); calibration writes it into a preset.
+const String calibrationLutProperty = 'target-lut';
+
+/// Every property a preset may hold and the tuner writes to mpv: the rows plus
+/// the calibration LUT.
+final List<String> pictureTuningAppliedProperties = List.unmodifiable([
+  for (final row in pictureTuningRows) row.property,
+  calibrationLutProperty,
+]);
+
+final Set<String> pictureTuningProperties = {...pictureTuningAppliedProperties};
 
 /// Draws the live tone curve over the picture (the panel's "Show curve").
 const String toneMappingVisualizeProperty = 'tone-mapping-visualize';

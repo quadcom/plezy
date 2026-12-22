@@ -97,6 +97,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$remoteVoice$en remoteVoice = Translations$remoteVoice$en.internal(_root);
 	late final Translations$receiverVolume$en receiverVolume = Translations$receiverVolume$en.internal(_root);
 	late final Translations$pictureTuning$en pictureTuning = Translations$pictureTuning$en.internal(_root);
+	late final Translations$calibration$en calibration = Translations$calibration$en.internal(_root);
 }
 
 // Path: app
@@ -6268,6 +6269,225 @@ class Translations$pictureTuning$en {
 	String get okResetsHint => 'OK on a number puts it back to the default';
 }
 
+// Path: calibration
+class Translations$calibration$en {
+	Translations$calibration$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Calibrate projector'
+	String get settingTitle => 'Calibrate projector';
+
+	/// en: 'Measure the screen with a USB meter and correct the picture'
+	String get settingDescription => 'Measure the screen with a USB meter and correct the picture';
+
+	/// en: 'Calibrate'
+	String get calibrate => 'Calibrate';
+
+	/// en: 'Calibrate the picture'
+	String get title => 'Calibrate the picture';
+
+	/// en: 'Plezy shows test patches through the film path and reads your meter.'
+	String get subtitle => 'Plezy shows test patches through the film path and reads your meter.';
+
+	/// en: 'Meter'
+	String get meter => 'Meter';
+
+	/// en: 'Looking for meters…'
+	String get meterSearching => 'Looking for meters…';
+
+	/// en: 'No meter found'
+	String get meterNone => 'No meter found';
+
+	/// en: 'Found once ArgyllCMS is downloaded'
+	String get meterAfterDownload => 'Found once ArgyllCMS is downloaded';
+
+	/// en: 'Simulated meter (developer)'
+	String get meterSimulated => 'Simulated meter (developer)';
+
+	/// en: 'Correction'
+	String get correction => 'Correction';
+
+	/// en: 'Meter default'
+	String get correctionDefault => 'Meter default';
+
+	/// en: 'Patch set'
+	String get patchSet => 'Patch set';
+
+	/// en: 'Quick'
+	String get setQuick => 'Quick';
+
+	/// en: 'Full'
+	String get setFull => 'Full';
+
+	/// en: '${name} · ${count} patches · ~${minutes} min'
+	String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min';
+
+	/// en: 'Start'
+	String get start => 'Start';
+
+	/// en: 'Find meters'
+	String get findMeters => 'Find meters';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Before you start'
+	String get beforeYouStart => 'Before you start';
+
+	/// en: 'Meter on a tripod at your main seat, pointed at the screen centre'
+	String get tipTripod => 'Meter on a tripod at your main seat, pointed at the screen centre';
+
+	/// en: 'Room dark'
+	String get tipDark => 'Room dark';
+
+	/// en: 'Projector on for at least 30 minutes'
+	String get tipWarm => 'Projector on for at least 30 minutes';
+
+	/// en: 'On the projector: picture enhancers and Dynamic Control (laser dimming) off'
+	String get tipProjector => 'On the projector: picture enhancers and Dynamic Control (laser dimming) off';
+
+	/// en: 'ArgyllCMS ready'
+	String get toolReady => 'ArgyllCMS ready';
+
+	/// en: 'ArgyllCMS will be downloaded from argyllcms.com (${mb} MB)'
+	String toolMissing({required Object mb}) => 'ArgyllCMS will be downloaded from argyllcms.com (${mb} MB)';
+
+	/// en: 'Downloading ArgyllCMS… ${percent}%'
+	String toolDownloading({required Object percent}) => 'Downloading ArgyllCMS… ${percent}%';
+
+	/// en: 'Last calibration'
+	String get lastCalibration => 'Last calibration';
+
+	/// en: '${date} · avg ΔE ${deltaE} · white ${nits} nits'
+	String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · avg ΔE ${deltaE} · white ${nits} nits';
+
+	/// en: 'None yet'
+	String get noneYet => 'None yet';
+
+	/// en: 'Aim check: finding the patch size…'
+	String get aimChecking => 'Aim check: finding the patch size…';
+
+	/// en: 'Aim check passed · patch size ${percent}%'
+	String aimPassed({required Object percent}) => 'Aim check passed · patch size ${percent}%';
+
+	/// en: 'Readings move around: check the tripod'
+	String get aimUnsteady => 'Readings move around: check the tripod';
+
+	/// en: 'Very little light: is the meter pointed at the screen?'
+	String get aimDim => 'Very little light: is the meter pointed at the screen?';
+
+	/// en: 'Patch ${index} of ${count}'
+	String patchOf({required Object index, required Object count}) => 'Patch ${index} of ${count}';
+
+	/// en: '~${minutes} min left'
+	String timeLeft({required Object minutes}) => '~${minutes} min left';
+
+	/// en: 'Back = cancel'
+	String get backCancels => 'Back = cancel';
+
+	/// en: 'White'
+	String get patchWhite => 'White';
+
+	/// en: 'Black'
+	String get patchBlack => 'Black';
+
+	/// en: 'Grey ${percent}%'
+	String patchGrey({required Object percent}) => 'Grey ${percent}%';
+
+	/// en: 'Red ${percent}%'
+	String patchRed({required Object percent}) => 'Red ${percent}%';
+
+	/// en: 'Green ${percent}%'
+	String patchGreen({required Object percent}) => 'Green ${percent}%';
+
+	/// en: 'Blue ${percent}%'
+	String patchBlue({required Object percent}) => 'Blue ${percent}%';
+
+	/// en: 'Cyan'
+	String get patchCyan => 'Cyan';
+
+	/// en: 'Magenta'
+	String get patchMagenta => 'Magenta';
+
+	/// en: 'Yellow'
+	String get patchYellow => 'Yellow';
+
+	/// en: 'Colour ${index}'
+	String patchColour({required Object index}) => 'Colour ${index}';
+
+	/// en: 'Calibration done'
+	String get resultTitle => 'Calibration done';
+
+	/// en: '${meter} · ${target} · ${count} patches · ${minutes} min'
+	String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} patches · ${minutes} min';
+
+	/// en: 'Grey scale error (ΔE)'
+	String get greyError => 'Grey scale error (ΔE)';
+
+	/// en: 'Gamma'
+	String get gammaChart => 'Gamma';
+
+	/// en: 'Measured'
+	String get measured => 'Measured';
+
+	/// en: 'before'
+	String get before => 'before';
+
+	/// en: 'after'
+	String get after => 'after';
+
+	/// en: 'after: press Verify'
+	String get afterPending => 'after: press Verify';
+
+	/// en: 'White'
+	String get white => 'White';
+
+	/// en: 'Black'
+	String get black => 'Black';
+
+	/// en: 'Contrast'
+	String get contrast => 'Contrast';
+
+	/// en: 'Avg ΔE greys'
+	String get avgGreys => 'Avg ΔE greys';
+
+	/// en: 'Avg ΔE colours'
+	String get avgColours => 'Avg ΔE colours';
+
+	/// en: 'Max ΔE'
+	String get maxError => 'Max ΔE';
+
+	/// en: 'Goes into preset “${name}”'
+	String goesInto({required Object name}) => 'Goes into preset “${name}”';
+
+	/// en: 'Correction LUT'
+	String get lutFile => 'Correction LUT';
+
+	/// en: '${value} nits'
+	String nits({required Object value}) => '${value} nits';
+
+	/// en: 'Use this calibration'
+	String get use => 'Use this calibration';
+
+	/// en: 'Verify'
+	String get verify => 'Verify';
+
+	/// en: 'Discard'
+	String get discard => 'Discard';
+
+	/// en: 'Calibration saved to “${name}”'
+	String saved({required Object name}) => 'Calibration saved to “${name}”';
+
+	/// en: 'Calibration stopped: ${error}'
+	String stopped({required Object error}) => 'Calibration stopped: ${error}';
+
+	/// en: 'The readings can't describe the screen. Check where the meter points and try again.'
+	String get noModel => 'The readings can\'t describe the screen. Check where the meter points and try again.';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -10519,6 +10739,76 @@ extension on Translations {
 			'pictureTuning.keepForFilm' => 'Keep for this film',
 			'pictureTuning.discard' => 'Discard',
 			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default',
+			'calibration.settingTitle' => 'Calibrate projector',
+			'calibration.settingDescription' => 'Measure the screen with a USB meter and correct the picture',
+			'calibration.calibrate' => 'Calibrate',
+			'calibration.title' => 'Calibrate the picture',
+			'calibration.subtitle' => 'Plezy shows test patches through the film path and reads your meter.',
+			'calibration.meter' => 'Meter',
+			'calibration.meterSearching' => 'Looking for meters…',
+			'calibration.meterNone' => 'No meter found',
+			'calibration.meterAfterDownload' => 'Found once ArgyllCMS is downloaded',
+			'calibration.meterSimulated' => 'Simulated meter (developer)',
+			'calibration.correction' => 'Correction',
+			'calibration.correctionDefault' => 'Meter default',
+			'calibration.patchSet' => 'Patch set',
+			'calibration.setQuick' => 'Quick',
+			'calibration.setFull' => 'Full',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min',
+			'calibration.start' => 'Start',
+			'calibration.findMeters' => 'Find meters',
+			'calibration.cancel' => 'Cancel',
+			'calibration.beforeYouStart' => 'Before you start',
+			'calibration.tipTripod' => 'Meter on a tripod at your main seat, pointed at the screen centre',
+			'calibration.tipDark' => 'Room dark',
+			'calibration.tipWarm' => 'Projector on for at least 30 minutes',
+			'calibration.tipProjector' => 'On the projector: picture enhancers and Dynamic Control (laser dimming) off',
+			'calibration.toolReady' => 'ArgyllCMS ready',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS will be downloaded from argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Downloading ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Last calibration',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · avg ΔE ${deltaE} · white ${nits} nits',
+			'calibration.noneYet' => 'None yet',
+			'calibration.aimChecking' => 'Aim check: finding the patch size…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Aim check passed · patch size ${percent}%',
+			'calibration.aimUnsteady' => 'Readings move around: check the tripod',
+			'calibration.aimDim' => 'Very little light: is the meter pointed at the screen?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Patch ${index} of ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min left',
+			'calibration.backCancels' => 'Back = cancel',
+			'calibration.patchWhite' => 'White',
+			'calibration.patchBlack' => 'Black',
+			'calibration.patchGrey' => ({required Object percent}) => 'Grey ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Red ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Green ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Blue ${percent}%',
+			'calibration.patchCyan' => 'Cyan',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Yellow',
+			'calibration.patchColour' => ({required Object index}) => 'Colour ${index}',
+			'calibration.resultTitle' => 'Calibration done',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} patches · ${minutes} min',
+			'calibration.greyError' => 'Grey scale error (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Measured',
+			'calibration.before' => 'before',
+			'calibration.after' => 'after',
+			'calibration.afterPending' => 'after: press Verify',
+			'calibration.white' => 'White',
+			'calibration.black' => 'Black',
+			'calibration.contrast' => 'Contrast',
+			'calibration.avgGreys' => 'Avg ΔE greys',
+			'calibration.avgColours' => 'Avg ΔE colours',
+			'calibration.maxError' => 'Max ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Goes into preset “${name}”',
+			'calibration.lutFile' => 'Correction LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nits',
+			'calibration.use' => 'Use this calibration',
+			'calibration.verify' => 'Verify',
+			'calibration.discard' => 'Discard',
+			'calibration.saved' => ({required Object name}) => 'Calibration saved to “${name}”',
+			'calibration.stopped' => ({required Object error}) => 'Calibration stopped: ${error}',
+			'calibration.noModel' => 'The readings can\'t describe the screen. Check where the meter points and try again.',
 			_ => null,
 		};
 	}

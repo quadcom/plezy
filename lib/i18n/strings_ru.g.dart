@@ -90,6 +90,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$ru remoteVoice = _Translations$remoteVoice$ru._(_root);
 	@override late final _Translations$receiverVolume$ru receiverVolume = _Translations$receiverVolume$ru._(_root);
 	@override late final _Translations$pictureTuning$ru pictureTuning = _Translations$pictureTuning$ru._(_root);
+	@override late final _Translations$calibration$ru calibration = _Translations$calibration$ru._(_root);
 }
 
 // Path: app
@@ -2239,6 +2240,85 @@ class _Translations$pictureTuning$ru extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Оставить для этого фильма';
 	@override String get discard => 'Отменить';
 	@override String get okResetsHint => 'OK на числе возвращает значение по умолчанию';
+}
+
+// Path: calibration
+class _Translations$calibration$ru extends Translations$calibration$en {
+	_Translations$calibration$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Калибровка проектора';
+	@override String get settingDescription => 'Измерить экран USB-колориметром и исправить изображение';
+	@override String get calibrate => 'Калибровка';
+	@override String get title => 'Калибровка изображения';
+	@override String get subtitle => 'Plezy показывает тестовые поля через путь фильмов и считывает ваш колориметр.';
+	@override String get meter => 'Колориметр';
+	@override String get meterSearching => 'Поиск колориметров…';
+	@override String get meterNone => 'Колориметр не найден';
+	@override String get meterAfterDownload => 'Появится после загрузки ArgyllCMS';
+	@override String get meterSimulated => 'Имитация колориметра (разработчик)';
+	@override String get correction => 'Коррекция';
+	@override String get correctionDefault => 'По умолчанию прибора';
+	@override String get patchSet => 'Набор полей';
+	@override String get setQuick => 'Быстрый';
+	@override String get setFull => 'Полный';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} полей · ~${minutes} мин';
+	@override String get start => 'Начать';
+	@override String get findMeters => 'Найти колориметры';
+	@override String get cancel => 'Отмена';
+	@override String get beforeYouStart => 'Перед началом';
+	@override String get tipTripod => 'Колориметр на штативе у главного места, направлен в центр экрана';
+	@override String get tipDark => 'Темная комната';
+	@override String get tipWarm => 'Проектор включен не менее 30 минут';
+	@override String get tipProjector => 'На проекторе: улучшения изображения и Dynamic Control (лазерное затемнение) выключены';
+	@override String get toolReady => 'ArgyllCMS готов';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS будет загружен с argyllcms.com (${mb} МБ)';
+	@override String toolDownloading({required Object percent}) => 'Загрузка ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => 'Последняя калибровка';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · белый ${nits} нит';
+	@override String get noneYet => 'Пока нет';
+	@override String get aimChecking => 'Проверка наведения: подбор размера поля…';
+	@override String aimPassed({required Object percent}) => 'Наведение в порядке · размер поля ${percent}%';
+	@override String get aimUnsteady => 'Показания скачут: проверьте штатив';
+	@override String get aimDim => 'Очень мало света: колориметр направлен на экран?';
+	@override String patchOf({required Object index, required Object count}) => 'Поле ${index} из ${count}';
+	@override String timeLeft({required Object minutes}) => 'осталось ~${minutes} мин';
+	@override String get backCancels => 'Назад = отмена';
+	@override String get patchWhite => 'Белый';
+	@override String get patchBlack => 'Черный';
+	@override String patchGrey({required Object percent}) => 'Серый ${percent}%';
+	@override String patchRed({required Object percent}) => 'Красный ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Зеленый ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Синий ${percent}%';
+	@override String get patchCyan => 'Голубой';
+	@override String get patchMagenta => 'Пурпурный';
+	@override String get patchYellow => 'Желтый';
+	@override String patchColour({required Object index}) => 'Цвет ${index}';
+	@override String get resultTitle => 'Калибровка завершена';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} полей · ${minutes} мин';
+	@override String get greyError => 'Ошибка серой шкалы (ΔE)';
+	@override String get gammaChart => 'Гамма';
+	@override String get measured => 'Измерено';
+	@override String get before => 'до';
+	@override String get after => 'после';
+	@override String get afterPending => 'после: нажмите «Проверить»';
+	@override String get white => 'Белый';
+	@override String get black => 'Черный';
+	@override String get contrast => 'Контраст';
+	@override String get avgGreys => 'Ср. ΔE серых';
+	@override String get avgColours => 'Ср. ΔE цветов';
+	@override String get maxError => 'Макс. ΔE';
+	@override String goesInto({required Object name}) => 'Попадет в пресет «${name}»';
+	@override String get lutFile => 'LUT коррекции';
+	@override String nits({required Object value}) => '${value} нит';
+	@override String get use => 'Использовать эту калибровку';
+	@override String get verify => 'Проверить';
+	@override String get discard => 'Отбросить';
+	@override String saved({required Object name}) => 'Калибровка сохранена в «${name}»';
+	@override String stopped({required Object error}) => 'Калибровка остановлена: ${error}';
+	@override String get noModel => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.';
 }
 
 // Path: common.ratingSource
@@ -5042,6 +5122,78 @@ extension on TranslationsRu {
 			'pictureTuning.keepForFilm' => 'Оставить для этого фильма',
 			'pictureTuning.discard' => 'Отменить',
 			'pictureTuning.okResetsHint' => 'OK на числе возвращает значение по умолчанию',
+			'calibration.settingTitle' => 'Калибровка проектора',
+			'calibration.settingDescription' => 'Измерить экран USB-колориметром и исправить изображение',
+			'calibration.calibrate' => 'Калибровка',
+			'calibration.title' => 'Калибровка изображения',
+			'calibration.subtitle' => 'Plezy показывает тестовые поля через путь фильмов и считывает ваш колориметр.',
+			'calibration.meter' => 'Колориметр',
+			'calibration.meterSearching' => 'Поиск колориметров…',
+			'calibration.meterNone' => 'Колориметр не найден',
+			'calibration.meterAfterDownload' => 'Появится после загрузки ArgyllCMS',
+			'calibration.meterSimulated' => 'Имитация колориметра (разработчик)',
+			'calibration.correction' => 'Коррекция',
+			'calibration.correctionDefault' => 'По умолчанию прибора',
+			'calibration.patchSet' => 'Набор полей',
+			'calibration.setQuick' => 'Быстрый',
+			'calibration.setFull' => 'Полный',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} полей · ~${minutes} мин',
+			'calibration.start' => 'Начать',
+			'calibration.findMeters' => 'Найти колориметры',
+			'calibration.cancel' => 'Отмена',
+			'calibration.beforeYouStart' => 'Перед началом',
+			'calibration.tipTripod' => 'Колориметр на штативе у главного места, направлен в центр экрана',
+			'calibration.tipDark' => 'Темная комната',
+			'calibration.tipWarm' => 'Проектор включен не менее 30 минут',
+			'calibration.tipProjector' => 'На проекторе: улучшения изображения и Dynamic Control (лазерное затемнение) выключены',
+			'calibration.toolReady' => 'ArgyllCMS готов',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS будет загружен с argyllcms.com (${mb} МБ)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Загрузка ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Последняя калибровка',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · белый ${nits} нит',
+			'calibration.noneYet' => 'Пока нет',
+			'calibration.aimChecking' => 'Проверка наведения: подбор размера поля…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Наведение в порядке · размер поля ${percent}%',
+			'calibration.aimUnsteady' => 'Показания скачут: проверьте штатив',
+			'calibration.aimDim' => 'Очень мало света: колориметр направлен на экран?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Поле ${index} из ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'осталось ~${minutes} мин',
+			'calibration.backCancels' => 'Назад = отмена',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Белый',
+			'calibration.patchBlack' => 'Черный',
+			'calibration.patchGrey' => ({required Object percent}) => 'Серый ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Красный ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Зеленый ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Синий ${percent}%',
+			'calibration.patchCyan' => 'Голубой',
+			'calibration.patchMagenta' => 'Пурпурный',
+			'calibration.patchYellow' => 'Желтый',
+			'calibration.patchColour' => ({required Object index}) => 'Цвет ${index}',
+			'calibration.resultTitle' => 'Калибровка завершена',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} полей · ${minutes} мин',
+			'calibration.greyError' => 'Ошибка серой шкалы (ΔE)',
+			'calibration.gammaChart' => 'Гамма',
+			'calibration.measured' => 'Измерено',
+			'calibration.before' => 'до',
+			'calibration.after' => 'после',
+			'calibration.afterPending' => 'после: нажмите «Проверить»',
+			'calibration.white' => 'Белый',
+			'calibration.black' => 'Черный',
+			'calibration.contrast' => 'Контраст',
+			'calibration.avgGreys' => 'Ср. ΔE серых',
+			'calibration.avgColours' => 'Ср. ΔE цветов',
+			'calibration.maxError' => 'Макс. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Попадет в пресет «${name}»',
+			'calibration.lutFile' => 'LUT коррекции',
+			'calibration.nits' => ({required Object value}) => '${value} нит',
+			'calibration.use' => 'Использовать эту калибровку',
+			'calibration.verify' => 'Проверить',
+			'calibration.discard' => 'Отбросить',
+			'calibration.saved' => ({required Object name}) => 'Калибровка сохранена в «${name}»',
+			'calibration.stopped' => ({required Object error}) => 'Калибровка остановлена: ${error}',
+			'calibration.noModel' => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.',
 			_ => null,
 		};
 	}

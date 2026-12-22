@@ -90,6 +90,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$ja remoteVoice = _Translations$remoteVoice$ja._(_root);
 	@override late final _Translations$receiverVolume$ja receiverVolume = _Translations$receiverVolume$ja._(_root);
 	@override late final _Translations$pictureTuning$ja pictureTuning = _Translations$pictureTuning$ja._(_root);
+	@override late final _Translations$calibration$ja calibration = _Translations$calibration$ja._(_root);
 }
 
 // Path: app
@@ -2212,6 +2213,85 @@ class _Translations$pictureTuning$ja extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'この作品だけ残す';
 	@override String get discard => '破棄';
 	@override String get okResetsHint => '数値で OK を押すと既定に戻ります';
+}
+
+// Path: calibration
+class _Translations$calibration$ja extends Translations$calibration$en {
+	_Translations$calibration$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'プロジェクターを校正';
+	@override String get settingDescription => 'USB 測色器で画面を測定して映像を補正します';
+	@override String get calibrate => '校正';
+	@override String get title => '映像を校正';
+	@override String get subtitle => 'Plezy が映画と同じ経路でテストパッチを表示し、測色器を読み取ります。';
+	@override String get meter => '測色器';
+	@override String get meterSearching => '測色器を検索中…';
+	@override String get meterNone => '測色器が見つかりません';
+	@override String get meterAfterDownload => 'ArgyllCMS のダウンロード後に検出されます';
+	@override String get meterSimulated => 'シミュレーション測色器（開発者）';
+	@override String get correction => '補正';
+	@override String get correctionDefault => '測色器の既定';
+	@override String get patchSet => 'パッチセット';
+	@override String get setQuick => 'クイック';
+	@override String get setFull => 'フル';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} パッチ · 約 ${minutes} 分';
+	@override String get start => '開始';
+	@override String get findMeters => '測色器を検索';
+	@override String get cancel => 'キャンセル';
+	@override String get beforeYouStart => '始める前に';
+	@override String get tipTripod => '測色器をメインの席で三脚に載せ、画面中央に向ける';
+	@override String get tipDark => '部屋を暗くする';
+	@override String get tipWarm => 'プロジェクターを 30 分以上点灯';
+	@override String get tipProjector => 'プロジェクター側：画質補正と Dynamic Control（レーザー調光）をオフ';
+	@override String get toolReady => 'ArgyllCMS 準備完了';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS を argyllcms.com からダウンロードします（${mb} MB）';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS をダウンロード中… ${percent}%';
+	@override String get lastCalibration => '前回の校正';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit';
+	@override String get noneYet => 'まだありません';
+	@override String get aimChecking => '照準チェック：パッチサイズを調べています…';
+	@override String aimPassed({required Object percent}) => '照準 OK · パッチサイズ ${percent}%';
+	@override String get aimUnsteady => '測定値が安定しません：三脚を確認してください';
+	@override String get aimDim => '光が非常に少ない：測色器は画面を向いていますか？';
+	@override String patchOf({required Object index, required Object count}) => 'パッチ ${index} / ${count}';
+	@override String timeLeft({required Object minutes}) => '残り約 ${minutes} 分';
+	@override String get backCancels => '戻る = キャンセル';
+	@override String get patchWhite => '白';
+	@override String get patchBlack => '黒';
+	@override String patchGrey({required Object percent}) => 'グレー ${percent}%';
+	@override String patchRed({required Object percent}) => '赤 ${percent}%';
+	@override String patchGreen({required Object percent}) => '緑 ${percent}%';
+	@override String patchBlue({required Object percent}) => '青 ${percent}%';
+	@override String get patchCyan => 'シアン';
+	@override String get patchMagenta => 'マゼンタ';
+	@override String get patchYellow => '黄';
+	@override String patchColour({required Object index}) => '色 ${index}';
+	@override String get resultTitle => '校正完了';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} パッチ · ${minutes} 分';
+	@override String get greyError => 'グレースケール誤差（ΔE）';
+	@override String get gammaChart => 'ガンマ';
+	@override String get measured => '測定値';
+	@override String get before => '前';
+	@override String get after => '後';
+	@override String get afterPending => '後：検証を押してください';
+	@override String get white => '白';
+	@override String get black => '黒';
+	@override String get contrast => 'コントラスト';
+	@override String get avgGreys => '平均 ΔE（グレー）';
+	@override String get avgColours => '平均 ΔE（色）';
+	@override String get maxError => '最大 ΔE';
+	@override String goesInto({required Object name}) => 'プリセット「${name}」に保存';
+	@override String get lutFile => '補正 LUT';
+	@override String nits({required Object value}) => '${value} nit';
+	@override String get use => 'この校正を使う';
+	@override String get verify => '検証';
+	@override String get discard => '破棄';
+	@override String saved({required Object name}) => '校正を「${name}」に保存しました';
+	@override String stopped({required Object error}) => '校正を中止しました：${error}';
+	@override String get noModel => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。';
 }
 
 // Path: common.ratingSource
@@ -5009,6 +5089,78 @@ extension on TranslationsJa {
 			'pictureTuning.keepForFilm' => 'この作品だけ残す',
 			'pictureTuning.discard' => '破棄',
 			'pictureTuning.okResetsHint' => '数値で OK を押すと既定に戻ります',
+			'calibration.settingTitle' => 'プロジェクターを校正',
+			'calibration.settingDescription' => 'USB 測色器で画面を測定して映像を補正します',
+			'calibration.calibrate' => '校正',
+			'calibration.title' => '映像を校正',
+			'calibration.subtitle' => 'Plezy が映画と同じ経路でテストパッチを表示し、測色器を読み取ります。',
+			'calibration.meter' => '測色器',
+			'calibration.meterSearching' => '測色器を検索中…',
+			'calibration.meterNone' => '測色器が見つかりません',
+			'calibration.meterAfterDownload' => 'ArgyllCMS のダウンロード後に検出されます',
+			'calibration.meterSimulated' => 'シミュレーション測色器（開発者）',
+			'calibration.correction' => '補正',
+			'calibration.correctionDefault' => '測色器の既定',
+			'calibration.patchSet' => 'パッチセット',
+			'calibration.setQuick' => 'クイック',
+			'calibration.setFull' => 'フル',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} パッチ · 約 ${minutes} 分',
+			'calibration.start' => '開始',
+			'calibration.findMeters' => '測色器を検索',
+			'calibration.cancel' => 'キャンセル',
+			'calibration.beforeYouStart' => '始める前に',
+			'calibration.tipTripod' => '測色器をメインの席で三脚に載せ、画面中央に向ける',
+			'calibration.tipDark' => '部屋を暗くする',
+			'calibration.tipWarm' => 'プロジェクターを 30 分以上点灯',
+			'calibration.tipProjector' => 'プロジェクター側：画質補正と Dynamic Control（レーザー調光）をオフ',
+			'calibration.toolReady' => 'ArgyllCMS 準備完了',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS を argyllcms.com からダウンロードします（${mb} MB）',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS をダウンロード中… ${percent}%',
+			'calibration.lastCalibration' => '前回の校正',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit',
+			'calibration.noneYet' => 'まだありません',
+			'calibration.aimChecking' => '照準チェック：パッチサイズを調べています…',
+			'calibration.aimPassed' => ({required Object percent}) => '照準 OK · パッチサイズ ${percent}%',
+			'calibration.aimUnsteady' => '測定値が安定しません：三脚を確認してください',
+			'calibration.aimDim' => '光が非常に少ない：測色器は画面を向いていますか？',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'パッチ ${index} / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '残り約 ${minutes} 分',
+			'calibration.backCancels' => '戻る = キャンセル',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => '白',
+			'calibration.patchBlack' => '黒',
+			'calibration.patchGrey' => ({required Object percent}) => 'グレー ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => '赤 ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => '緑 ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => '青 ${percent}%',
+			'calibration.patchCyan' => 'シアン',
+			'calibration.patchMagenta' => 'マゼンタ',
+			'calibration.patchYellow' => '黄',
+			'calibration.patchColour' => ({required Object index}) => '色 ${index}',
+			'calibration.resultTitle' => '校正完了',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} パッチ · ${minutes} 分',
+			'calibration.greyError' => 'グレースケール誤差（ΔE）',
+			'calibration.gammaChart' => 'ガンマ',
+			'calibration.measured' => '測定値',
+			'calibration.before' => '前',
+			'calibration.after' => '後',
+			'calibration.afterPending' => '後：検証を押してください',
+			'calibration.white' => '白',
+			'calibration.black' => '黒',
+			'calibration.contrast' => 'コントラスト',
+			'calibration.avgGreys' => '平均 ΔE（グレー）',
+			'calibration.avgColours' => '平均 ΔE（色）',
+			'calibration.maxError' => '最大 ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'プリセット「${name}」に保存',
+			'calibration.lutFile' => '補正 LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nit',
+			'calibration.use' => 'この校正を使う',
+			'calibration.verify' => '検証',
+			'calibration.discard' => '破棄',
+			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
+			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
+			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',
 			_ => null,
 		};
 	}

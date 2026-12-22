@@ -90,6 +90,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$hu remoteVoice = _Translations$remoteVoice$hu._(_root);
 	@override late final _Translations$receiverVolume$hu receiverVolume = _Translations$receiverVolume$hu._(_root);
 	@override late final _Translations$pictureTuning$hu pictureTuning = _Translations$pictureTuning$hu._(_root);
+	@override late final _Translations$calibration$hu calibration = _Translations$calibration$hu._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$hu extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Megtartás ehhez a filmhez';
 	@override String get discard => 'Elvetés';
 	@override String get okResetsHint => 'Az OK egy számon visszaállítja az alapértékre';
+}
+
+// Path: calibration
+class _Translations$calibration$hu extends Translations$calibration$en {
+	_Translations$calibration$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Projektor kalibrálása';
+	@override String get settingDescription => 'A vászon mérése USB-mérővel és a kép javítása';
+	@override String get calibrate => 'Kalibrálás';
+	@override String get title => 'Kép kalibrálása';
+	@override String get subtitle => 'A Plezy a filmek útján mutat tesztmezőket, és leolvassa a mérőt.';
+	@override String get meter => 'Mérő';
+	@override String get meterSearching => 'Mérők keresése…';
+	@override String get meterNone => 'Nem található mérő';
+	@override String get meterAfterDownload => 'Az ArgyllCMS letöltése után jelenik meg';
+	@override String get meterSimulated => 'Szimulált mérő (fejlesztői)';
+	@override String get correction => 'Korrekció';
+	@override String get correctionDefault => 'A mérő alapértéke';
+	@override String get patchSet => 'Tesztmezők';
+	@override String get setQuick => 'Gyors';
+	@override String get setFull => 'Teljes';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} mező · ~${minutes} perc';
+	@override String get start => 'Indítás';
+	@override String get findMeters => 'Mérők keresése';
+	@override String get cancel => 'Mégse';
+	@override String get beforeYouStart => 'Mielőtt elkezded';
+	@override String get tipTripod => 'Mérő állványon a fő ülőhelynél, a vászon közepére irányítva';
+	@override String get tipDark => 'Sötét szoba';
+	@override String get tipWarm => 'Projektor legalább 30 perce bekapcsolva';
+	@override String get tipProjector => 'A projektoron: képjavítók és Dynamic Control (lézertompítás) kikapcsolva';
+	@override String get toolReady => 'Az ArgyllCMS kész';
+	@override String toolMissing({required Object mb}) => 'Az ArgyllCMS letöltődik az argyllcms.com-ról (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS letöltése… ${percent}%';
+	@override String get lastCalibration => 'Utolsó kalibrálás';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · átl. ΔE ${deltaE} · fehér ${nits} nit';
+	@override String get noneYet => 'Még nincs';
+	@override String get aimChecking => 'Célzás ellenőrzése: mezőméret keresése…';
+	@override String aimPassed({required Object percent}) => 'Célzás rendben · mezőméret ${percent}%';
+	@override String get aimUnsteady => 'A mérések ingadoznak: ellenőrizd az állványt';
+	@override String get aimDim => 'Nagyon kevés fény: a vászonra mutat a mérő?';
+	@override String patchOf({required Object index, required Object count}) => '${index}. mező / ${count}';
+	@override String timeLeft({required Object minutes}) => 'még ~${minutes} perc';
+	@override String get backCancels => 'Vissza = mégse';
+	@override String get patchWhite => 'Fehér';
+	@override String get patchBlack => 'Fekete';
+	@override String patchGrey({required Object percent}) => 'Szürke ${percent}%';
+	@override String patchRed({required Object percent}) => 'Piros ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Zöld ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Kék ${percent}%';
+	@override String get patchCyan => 'Cián';
+	@override String get patchMagenta => 'Bíbor';
+	@override String get patchYellow => 'Sárga';
+	@override String patchColour({required Object index}) => '${index}. szín';
+	@override String get resultTitle => 'Kalibrálás kész';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} mező · ${minutes} perc';
+	@override String get greyError => 'Szürkeskála-hiba (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Mért';
+	@override String get before => 'előtte';
+	@override String get after => 'utána';
+	@override String get afterPending => 'utána: nyomd meg az Ellenőrzést';
+	@override String get white => 'Fehér';
+	@override String get black => 'Fekete';
+	@override String get contrast => 'Kontraszt';
+	@override String get avgGreys => 'Átl. ΔE szürke';
+	@override String get avgColours => 'Átl. ΔE színek';
+	@override String get maxError => 'Max. ΔE';
+	@override String goesInto({required Object name}) => 'Ide kerül: „${name}” beállítás';
+	@override String get lutFile => 'Korrekciós LUT';
+	@override String nits({required Object value}) => '${value} nit';
+	@override String get use => 'Ennek a kalibrálásnak a használata';
+	@override String get verify => 'Ellenőrzés';
+	@override String get discard => 'Elvetés';
+	@override String saved({required Object name}) => 'Kalibrálás mentve ide: „${name}”';
+	@override String stopped({required Object error}) => 'Kalibrálás leállt: ${error}';
+	@override String get noModel => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsHu {
 			'pictureTuning.keepForFilm' => 'Megtartás ehhez a filmhez',
 			'pictureTuning.discard' => 'Elvetés',
 			'pictureTuning.okResetsHint' => 'Az OK egy számon visszaállítja az alapértékre',
+			'calibration.settingTitle' => 'Projektor kalibrálása',
+			'calibration.settingDescription' => 'A vászon mérése USB-mérővel és a kép javítása',
+			'calibration.calibrate' => 'Kalibrálás',
+			'calibration.title' => 'Kép kalibrálása',
+			'calibration.subtitle' => 'A Plezy a filmek útján mutat tesztmezőket, és leolvassa a mérőt.',
+			'calibration.meter' => 'Mérő',
+			'calibration.meterSearching' => 'Mérők keresése…',
+			'calibration.meterNone' => 'Nem található mérő',
+			'calibration.meterAfterDownload' => 'Az ArgyllCMS letöltése után jelenik meg',
+			'calibration.meterSimulated' => 'Szimulált mérő (fejlesztői)',
+			'calibration.correction' => 'Korrekció',
+			'calibration.correctionDefault' => 'A mérő alapértéke',
+			'calibration.patchSet' => 'Tesztmezők',
+			'calibration.setQuick' => 'Gyors',
+			'calibration.setFull' => 'Teljes',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} mező · ~${minutes} perc',
+			'calibration.start' => 'Indítás',
+			'calibration.findMeters' => 'Mérők keresése',
+			'calibration.cancel' => 'Mégse',
+			'calibration.beforeYouStart' => 'Mielőtt elkezded',
+			'calibration.tipTripod' => 'Mérő állványon a fő ülőhelynél, a vászon közepére irányítva',
+			'calibration.tipDark' => 'Sötét szoba',
+			'calibration.tipWarm' => 'Projektor legalább 30 perce bekapcsolva',
+			'calibration.tipProjector' => 'A projektoron: képjavítók és Dynamic Control (lézertompítás) kikapcsolva',
+			'calibration.toolReady' => 'Az ArgyllCMS kész',
+			'calibration.toolMissing' => ({required Object mb}) => 'Az ArgyllCMS letöltődik az argyllcms.com-ról (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS letöltése… ${percent}%',
+			'calibration.lastCalibration' => 'Utolsó kalibrálás',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · átl. ΔE ${deltaE} · fehér ${nits} nit',
+			'calibration.noneYet' => 'Még nincs',
+			'calibration.aimChecking' => 'Célzás ellenőrzése: mezőméret keresése…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Célzás rendben · mezőméret ${percent}%',
+			'calibration.aimUnsteady' => 'A mérések ingadoznak: ellenőrizd az állványt',
+			'calibration.aimDim' => 'Nagyon kevés fény: a vászonra mutat a mérő?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => '${index}. mező / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'még ~${minutes} perc',
+			'calibration.backCancels' => 'Vissza = mégse',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Fehér',
+			'calibration.patchBlack' => 'Fekete',
+			'calibration.patchGrey' => ({required Object percent}) => 'Szürke ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Piros ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Zöld ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Kék ${percent}%',
+			'calibration.patchCyan' => 'Cián',
+			'calibration.patchMagenta' => 'Bíbor',
+			'calibration.patchYellow' => 'Sárga',
+			'calibration.patchColour' => ({required Object index}) => '${index}. szín',
+			'calibration.resultTitle' => 'Kalibrálás kész',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} mező · ${minutes} perc',
+			'calibration.greyError' => 'Szürkeskála-hiba (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Mért',
+			'calibration.before' => 'előtte',
+			'calibration.after' => 'utána',
+			'calibration.afterPending' => 'utána: nyomd meg az Ellenőrzést',
+			'calibration.white' => 'Fehér',
+			'calibration.black' => 'Fekete',
+			'calibration.contrast' => 'Kontraszt',
+			'calibration.avgGreys' => 'Átl. ΔE szürke',
+			'calibration.avgColours' => 'Átl. ΔE színek',
+			'calibration.maxError' => 'Max. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Ide kerül: „${name}” beállítás',
+			'calibration.lutFile' => 'Korrekciós LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nit',
+			'calibration.use' => 'Ennek a kalibrálásnak a használata',
+			'calibration.verify' => 'Ellenőrzés',
+			'calibration.discard' => 'Elvetés',
+			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
+			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
+			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',
 			_ => null,
 		};
 	}

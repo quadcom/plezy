@@ -90,6 +90,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$az remoteVoice = _Translations$remoteVoice$az._(_root);
 	@override late final _Translations$receiverVolume$az receiverVolume = _Translations$receiverVolume$az._(_root);
 	@override late final _Translations$pictureTuning$az pictureTuning = _Translations$pictureTuning$az._(_root);
+	@override late final _Translations$calibration$az calibration = _Translations$calibration$az._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$az extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Bu film üçün saxla';
 	@override String get discard => 'İmtina et';
 	@override String get okResetsHint => 'Rəqəmdə OK onu standarta qaytarır';
+}
+
+// Path: calibration
+class _Translations$calibration$az extends Translations$calibration$en {
+	_Translations$calibration$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Proyektoru kalibrlə';
+	@override String get settingDescription => 'Ekranı USB ölçənlə ölç və şəkli düzəlt';
+	@override String get calibrate => 'Kalibrlə';
+	@override String get title => 'Şəkli kalibrlə';
+	@override String get subtitle => 'Plezy test sahələrini film yolu ilə göstərir və ölçəninizi oxuyur.';
+	@override String get meter => 'Ölçən';
+	@override String get meterSearching => 'Ölçənlər axtarılır…';
+	@override String get meterNone => 'Ölçən tapılmadı';
+	@override String get meterAfterDownload => 'ArgyllCMS endiriləndən sonra tapılır';
+	@override String get meterSimulated => 'Simulyasiya ölçən (tərtibatçı)';
+	@override String get correction => 'Düzəliş';
+	@override String get correctionDefault => 'Ölçənin standartı';
+	@override String get patchSet => 'Test dəsti';
+	@override String get setQuick => 'Sürətli';
+	@override String get setFull => 'Tam';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} sahə · ~${minutes} dəq';
+	@override String get start => 'Başla';
+	@override String get findMeters => 'Ölçən tap';
+	@override String get cancel => 'Ləğv et';
+	@override String get beforeYouStart => 'Başlamazdan əvvəl';
+	@override String get tipTripod => 'Ölçən əsas oturacaqda ştativdə, ekranın mərkəzinə yönəlib';
+	@override String get tipDark => 'Otaq qaranlıq';
+	@override String get tipWarm => 'Proyektor ən azı 30 dəqiqədir açıqdır';
+	@override String get tipProjector => 'Proyektorda: şəkil yaxşılaşdırmaları və Dynamic Control (lazer qaraltma) söndürülüb';
+	@override String get toolReady => 'ArgyllCMS hazırdır';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com-dan endiriləcək (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS endirilir… ${percent}%';
+	@override String get lastCalibration => 'Son kalibrləmə';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · orta ΔE ${deltaE} · ağ ${nits} nit';
+	@override String get noneYet => 'Hələ yoxdur';
+	@override String get aimChecking => 'Nişan yoxlaması: sahə ölçüsü axtarılır…';
+	@override String aimPassed({required Object percent}) => 'Nişan uğurlu · sahə ölçüsü ${percent}%';
+	@override String get aimUnsteady => 'Ölçmələr tərpənir: ştativi yoxlayın';
+	@override String get aimDim => 'Çox az işıq: ölçən ekrana yönəlibmi?';
+	@override String patchOf({required Object index, required Object count}) => 'Sahə ${index} / ${count}';
+	@override String timeLeft({required Object minutes}) => '~${minutes} dəq qalıb';
+	@override String get backCancels => 'Geri = ləğv';
+	@override String get patchWhite => 'Ağ';
+	@override String get patchBlack => 'Qara';
+	@override String patchGrey({required Object percent}) => 'Boz ${percent}%';
+	@override String patchRed({required Object percent}) => 'Qırmızı ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Yaşıl ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Mavi ${percent}%';
+	@override String get patchCyan => 'Firuzəyi';
+	@override String get patchMagenta => 'Bənövşəyi-çəhrayı';
+	@override String get patchYellow => 'Sarı';
+	@override String patchColour({required Object index}) => 'Rəng ${index}';
+	@override String get resultTitle => 'Kalibrləmə bitdi';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} sahə · ${minutes} dəq';
+	@override String get greyError => 'Boz şkala xətası (ΔE)';
+	@override String get gammaChart => 'Qamma';
+	@override String get measured => 'Ölçülüb';
+	@override String get before => 'əvvəl';
+	@override String get after => 'sonra';
+	@override String get afterPending => 'sonra: Yoxla düyməsini basın';
+	@override String get white => 'Ağ';
+	@override String get black => 'Qara';
+	@override String get contrast => 'Kontrast';
+	@override String get avgGreys => 'Orta ΔE boz';
+	@override String get avgColours => 'Orta ΔE rəng';
+	@override String get maxError => 'Maks. ΔE';
+	@override String goesInto({required Object name}) => '“${name}” şablonuna gedir';
+	@override String get lutFile => 'Düzəliş LUT-u';
+	@override String nits({required Object value}) => '${value} nit';
+	@override String get use => 'Bu kalibrləmədən istifadə et';
+	@override String get verify => 'Yoxla';
+	@override String get discard => 'İmtina';
+	@override String saved({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı';
+	@override String stopped({required Object error}) => 'Kalibrləmə dayandı: ${error}';
+	@override String get noModel => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsAz {
 			'pictureTuning.keepForFilm' => 'Bu film üçün saxla',
 			'pictureTuning.discard' => 'İmtina et',
 			'pictureTuning.okResetsHint' => 'Rəqəmdə OK onu standarta qaytarır',
+			'calibration.settingTitle' => 'Proyektoru kalibrlə',
+			'calibration.settingDescription' => 'Ekranı USB ölçənlə ölç və şəkli düzəlt',
+			'calibration.calibrate' => 'Kalibrlə',
+			'calibration.title' => 'Şəkli kalibrlə',
+			'calibration.subtitle' => 'Plezy test sahələrini film yolu ilə göstərir və ölçəninizi oxuyur.',
+			'calibration.meter' => 'Ölçən',
+			'calibration.meterSearching' => 'Ölçənlər axtarılır…',
+			'calibration.meterNone' => 'Ölçən tapılmadı',
+			'calibration.meterAfterDownload' => 'ArgyllCMS endiriləndən sonra tapılır',
+			'calibration.meterSimulated' => 'Simulyasiya ölçən (tərtibatçı)',
+			'calibration.correction' => 'Düzəliş',
+			'calibration.correctionDefault' => 'Ölçənin standartı',
+			'calibration.patchSet' => 'Test dəsti',
+			'calibration.setQuick' => 'Sürətli',
+			'calibration.setFull' => 'Tam',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} sahə · ~${minutes} dəq',
+			'calibration.start' => 'Başla',
+			'calibration.findMeters' => 'Ölçən tap',
+			'calibration.cancel' => 'Ləğv et',
+			'calibration.beforeYouStart' => 'Başlamazdan əvvəl',
+			'calibration.tipTripod' => 'Ölçən əsas oturacaqda ştativdə, ekranın mərkəzinə yönəlib',
+			'calibration.tipDark' => 'Otaq qaranlıq',
+			'calibration.tipWarm' => 'Proyektor ən azı 30 dəqiqədir açıqdır',
+			'calibration.tipProjector' => 'Proyektorda: şəkil yaxşılaşdırmaları və Dynamic Control (lazer qaraltma) söndürülüb',
+			'calibration.toolReady' => 'ArgyllCMS hazırdır',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com-dan endiriləcək (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS endirilir… ${percent}%',
+			'calibration.lastCalibration' => 'Son kalibrləmə',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · orta ΔE ${deltaE} · ağ ${nits} nit',
+			'calibration.noneYet' => 'Hələ yoxdur',
+			'calibration.aimChecking' => 'Nişan yoxlaması: sahə ölçüsü axtarılır…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Nişan uğurlu · sahə ölçüsü ${percent}%',
+			'calibration.aimUnsteady' => 'Ölçmələr tərpənir: ştativi yoxlayın',
+			'calibration.aimDim' => 'Çox az işıq: ölçən ekrana yönəlibmi?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Sahə ${index} / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} dəq qalıb',
+			'calibration.backCancels' => 'Geri = ləğv',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Ağ',
+			'calibration.patchBlack' => 'Qara',
+			'calibration.patchGrey' => ({required Object percent}) => 'Boz ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Qırmızı ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Yaşıl ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Mavi ${percent}%',
+			'calibration.patchCyan' => 'Firuzəyi',
+			'calibration.patchMagenta' => 'Bənövşəyi-çəhrayı',
+			'calibration.patchYellow' => 'Sarı',
+			'calibration.patchColour' => ({required Object index}) => 'Rəng ${index}',
+			'calibration.resultTitle' => 'Kalibrləmə bitdi',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} sahə · ${minutes} dəq',
+			'calibration.greyError' => 'Boz şkala xətası (ΔE)',
+			'calibration.gammaChart' => 'Qamma',
+			'calibration.measured' => 'Ölçülüb',
+			'calibration.before' => 'əvvəl',
+			'calibration.after' => 'sonra',
+			'calibration.afterPending' => 'sonra: Yoxla düyməsini basın',
+			'calibration.white' => 'Ağ',
+			'calibration.black' => 'Qara',
+			'calibration.contrast' => 'Kontrast',
+			'calibration.avgGreys' => 'Orta ΔE boz',
+			'calibration.avgColours' => 'Orta ΔE rəng',
+			'calibration.maxError' => 'Maks. ΔE',
+			'calibration.goesInto' => ({required Object name}) => '“${name}” şablonuna gedir',
+			'calibration.lutFile' => 'Düzəliş LUT-u',
+			'calibration.nits' => ({required Object value}) => '${value} nit',
+			'calibration.use' => 'Bu kalibrləmədən istifadə et',
+			'calibration.verify' => 'Yoxla',
+			'calibration.discard' => 'İmtina',
+			'calibration.saved' => ({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı',
+			'calibration.stopped' => ({required Object error}) => 'Kalibrləmə dayandı: ${error}',
+			'calibration.noModel' => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.',
 			_ => null,
 		};
 	}

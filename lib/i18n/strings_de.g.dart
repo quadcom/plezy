@@ -90,6 +90,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$de remoteVoice = _Translations$remoteVoice$de._(_root);
 	@override late final _Translations$receiverVolume$de receiverVolume = _Translations$receiverVolume$de._(_root);
 	@override late final _Translations$pictureTuning$de pictureTuning = _Translations$pictureTuning$de._(_root);
+	@override late final _Translations$calibration$de calibration = _Translations$calibration$de._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$de extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Für diesen Film behalten';
 	@override String get discard => 'Verwerfen';
 	@override String get okResetsHint => 'OK auf einer Zahl setzt sie auf den Standard zurück';
+}
+
+// Path: calibration
+class _Translations$calibration$de extends Translations$calibration$en {
+	_Translations$calibration$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Projektor kalibrieren';
+	@override String get settingDescription => 'Bild mit einem USB-Messgerät messen und korrigieren';
+	@override String get calibrate => 'Kalibrieren';
+	@override String get title => 'Bild kalibrieren';
+	@override String get subtitle => 'Plezy zeigt Testfelder über den Filmweg und liest dein Messgerät aus.';
+	@override String get meter => 'Messgerät';
+	@override String get meterSearching => 'Suche Messgeräte…';
+	@override String get meterNone => 'Kein Messgerät gefunden';
+	@override String get meterAfterDownload => 'Wird nach dem Laden von ArgyllCMS gefunden';
+	@override String get meterSimulated => 'Simuliertes Messgerät (Entwickler)';
+	@override String get correction => 'Korrektur';
+	@override String get correctionDefault => 'Standard des Messgeräts';
+	@override String get patchSet => 'Testfelder';
+	@override String get setQuick => 'Schnell';
+	@override String get setFull => 'Voll';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} Felder · ~${minutes} Min.';
+	@override String get start => 'Start';
+	@override String get findMeters => 'Messgeräte suchen';
+	@override String get cancel => 'Abbrechen';
+	@override String get beforeYouStart => 'Bevor du beginnst';
+	@override String get tipTripod => 'Messgerät auf Stativ am Hauptplatz, auf die Bildmitte gerichtet';
+	@override String get tipDark => 'Raum dunkel';
+	@override String get tipWarm => 'Projektor mindestens 30 Minuten an';
+	@override String get tipProjector => 'Am Projektor: Bildverbesserer und Dynamic Control (Laser-Dimmung) aus';
+	@override String get toolReady => 'ArgyllCMS bereit';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS wird von argyllcms.com geladen (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS wird geladen… ${percent}%';
+	@override String get lastCalibration => 'Letzte Kalibrierung';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · Ø ΔE ${deltaE} · Weiß ${nits} Nits';
+	@override String get noneYet => 'Noch keine';
+	@override String get aimChecking => 'Ausrichtung: Feldgröße wird ermittelt…';
+	@override String aimPassed({required Object percent}) => 'Ausrichtung ok · Feldgröße ${percent}%';
+	@override String get aimUnsteady => 'Messwerte schwanken: Stativ prüfen';
+	@override String get aimDim => 'Sehr wenig Licht: zeigt das Messgerät auf die Leinwand?';
+	@override String patchOf({required Object index, required Object count}) => 'Feld ${index} von ${count}';
+	@override String timeLeft({required Object minutes}) => 'noch ~${minutes} Min.';
+	@override String get backCancels => 'Zurück = abbrechen';
+	@override String get patchWhite => 'Weiß';
+	@override String get patchBlack => 'Schwarz';
+	@override String patchGrey({required Object percent}) => 'Grau ${percent}%';
+	@override String patchRed({required Object percent}) => 'Rot ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Grün ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Blau ${percent}%';
+	@override String get patchCyan => 'Cyan';
+	@override String get patchMagenta => 'Magenta';
+	@override String get patchYellow => 'Gelb';
+	@override String patchColour({required Object index}) => 'Farbe ${index}';
+	@override String get resultTitle => 'Kalibrierung fertig';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} Felder · ${minutes} Min.';
+	@override String get greyError => 'Graustufenfehler (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Gemessen';
+	@override String get before => 'vorher';
+	@override String get after => 'nachher';
+	@override String get afterPending => 'nachher: Prüfen drücken';
+	@override String get white => 'Weiß';
+	@override String get black => 'Schwarz';
+	@override String get contrast => 'Kontrast';
+	@override String get avgGreys => 'Ø ΔE Graustufen';
+	@override String get avgColours => 'Ø ΔE Farben';
+	@override String get maxError => 'Max. ΔE';
+	@override String goesInto({required Object name}) => 'Geht in Voreinstellung „${name}“';
+	@override String get lutFile => 'Korrektur-LUT';
+	@override String nits({required Object value}) => '${value} Nits';
+	@override String get use => 'Diese Kalibrierung verwenden';
+	@override String get verify => 'Prüfen';
+	@override String get discard => 'Verwerfen';
+	@override String saved({required Object name}) => 'Kalibrierung in „${name}“ gespeichert';
+	@override String stopped({required Object error}) => 'Kalibrierung gestoppt: ${error}';
+	@override String get noModel => 'Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsDe {
 			'pictureTuning.keepForFilm' => 'Für diesen Film behalten',
 			'pictureTuning.discard' => 'Verwerfen',
 			'pictureTuning.okResetsHint' => 'OK auf einer Zahl setzt sie auf den Standard zurück',
+			'calibration.settingTitle' => 'Projektor kalibrieren',
+			'calibration.settingDescription' => 'Bild mit einem USB-Messgerät messen und korrigieren',
+			'calibration.calibrate' => 'Kalibrieren',
+			'calibration.title' => 'Bild kalibrieren',
+			'calibration.subtitle' => 'Plezy zeigt Testfelder über den Filmweg und liest dein Messgerät aus.',
+			'calibration.meter' => 'Messgerät',
+			'calibration.meterSearching' => 'Suche Messgeräte…',
+			'calibration.meterNone' => 'Kein Messgerät gefunden',
+			'calibration.meterAfterDownload' => 'Wird nach dem Laden von ArgyllCMS gefunden',
+			'calibration.meterSimulated' => 'Simuliertes Messgerät (Entwickler)',
+			'calibration.correction' => 'Korrektur',
+			'calibration.correctionDefault' => 'Standard des Messgeräts',
+			'calibration.patchSet' => 'Testfelder',
+			'calibration.setQuick' => 'Schnell',
+			'calibration.setFull' => 'Voll',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} Felder · ~${minutes} Min.',
+			'calibration.start' => 'Start',
+			'calibration.findMeters' => 'Messgeräte suchen',
+			'calibration.cancel' => 'Abbrechen',
+			'calibration.beforeYouStart' => 'Bevor du beginnst',
+			'calibration.tipTripod' => 'Messgerät auf Stativ am Hauptplatz, auf die Bildmitte gerichtet',
+			'calibration.tipDark' => 'Raum dunkel',
+			'calibration.tipWarm' => 'Projektor mindestens 30 Minuten an',
+			'calibration.tipProjector' => 'Am Projektor: Bildverbesserer und Dynamic Control (Laser-Dimmung) aus',
+			'calibration.toolReady' => 'ArgyllCMS bereit',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS wird von argyllcms.com geladen (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS wird geladen… ${percent}%',
+			'calibration.lastCalibration' => 'Letzte Kalibrierung',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · Ø ΔE ${deltaE} · Weiß ${nits} Nits',
+			'calibration.noneYet' => 'Noch keine',
+			'calibration.aimChecking' => 'Ausrichtung: Feldgröße wird ermittelt…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Ausrichtung ok · Feldgröße ${percent}%',
+			'calibration.aimUnsteady' => 'Messwerte schwanken: Stativ prüfen',
+			'calibration.aimDim' => 'Sehr wenig Licht: zeigt das Messgerät auf die Leinwand?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Feld ${index} von ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'noch ~${minutes} Min.',
+			'calibration.backCancels' => 'Zurück = abbrechen',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Weiß',
+			'calibration.patchBlack' => 'Schwarz',
+			'calibration.patchGrey' => ({required Object percent}) => 'Grau ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Rot ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Grün ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Blau ${percent}%',
+			'calibration.patchCyan' => 'Cyan',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Gelb',
+			'calibration.patchColour' => ({required Object index}) => 'Farbe ${index}',
+			'calibration.resultTitle' => 'Kalibrierung fertig',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} Felder · ${minutes} Min.',
+			'calibration.greyError' => 'Graustufenfehler (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Gemessen',
+			'calibration.before' => 'vorher',
+			'calibration.after' => 'nachher',
+			'calibration.afterPending' => 'nachher: Prüfen drücken',
+			'calibration.white' => 'Weiß',
+			'calibration.black' => 'Schwarz',
+			'calibration.contrast' => 'Kontrast',
+			'calibration.avgGreys' => 'Ø ΔE Graustufen',
+			'calibration.avgColours' => 'Ø ΔE Farben',
+			'calibration.maxError' => 'Max. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Geht in Voreinstellung „${name}“',
+			'calibration.lutFile' => 'Korrektur-LUT',
+			'calibration.nits' => ({required Object value}) => '${value} Nits',
+			'calibration.use' => 'Diese Kalibrierung verwenden',
+			'calibration.verify' => 'Prüfen',
+			'calibration.discard' => 'Verwerfen',
+			'calibration.saved' => ({required Object name}) => 'Kalibrierung in „${name}“ gespeichert',
+			'calibration.stopped' => ({required Object error}) => 'Kalibrierung gestoppt: ${error}',
+			'calibration.noModel' => 'Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut.',
 			_ => null,
 		};
 	}

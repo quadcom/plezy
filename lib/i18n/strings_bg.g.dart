@@ -90,6 +90,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$bg remoteVoice = _Translations$remoteVoice$bg._(_root);
 	@override late final _Translations$receiverVolume$bg receiverVolume = _Translations$receiverVolume$bg._(_root);
 	@override late final _Translations$pictureTuning$bg pictureTuning = _Translations$pictureTuning$bg._(_root);
+	@override late final _Translations$calibration$bg calibration = _Translations$calibration$bg._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$bg extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Запази за този филм';
 	@override String get discard => 'Откажи';
 	@override String get okResetsHint => 'OK върху число го връща по подразбиране';
+}
+
+// Path: calibration
+class _Translations$calibration$bg extends Translations$calibration$en {
+	_Translations$calibration$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Калибриране на проектора';
+	@override String get settingDescription => 'Измерване на екрана с USB уред и коригиране на картината';
+	@override String get calibrate => 'Калибриране';
+	@override String get title => 'Калибриране на картината';
+	@override String get subtitle => 'Plezy показва тестови полета по пътя на филмите и чете уреда ви.';
+	@override String get meter => 'Уред';
+	@override String get meterSearching => 'Търсене на уреди…';
+	@override String get meterNone => 'Не е намерен уред';
+	@override String get meterAfterDownload => 'Ще се появи след изтегляне на ArgyllCMS';
+	@override String get meterSimulated => 'Симулиран уред (разработчик)';
+	@override String get correction => 'Корекция';
+	@override String get correctionDefault => 'По подразбиране за уреда';
+	@override String get patchSet => 'Набор полета';
+	@override String get setQuick => 'Бърз';
+	@override String get setFull => 'Пълен';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} полета · ~${minutes} мин';
+	@override String get start => 'Старт';
+	@override String get findMeters => 'Търсене на уреди';
+	@override String get cancel => 'Отказ';
+	@override String get beforeYouStart => 'Преди да започнете';
+	@override String get tipTripod => 'Уред на статив до основното място, насочен към центъра на екрана';
+	@override String get tipDark => 'Тъмна стая';
+	@override String get tipWarm => 'Проекторът е включен поне 30 минути';
+	@override String get tipProjector => 'На проектора: подобрения на картината и Dynamic Control (лазерно затъмняване) изключени';
+	@override String get toolReady => 'ArgyllCMS е готов';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS ще бъде изтеглен от argyllcms.com (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'Изтегляне на ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => 'Последно калибриране';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · бяло ${nits} нита';
+	@override String get noneYet => 'Все още няма';
+	@override String get aimChecking => 'Проверка на насочването: търсене на размер на полето…';
+	@override String aimPassed({required Object percent}) => 'Насочването е наред · размер на полето ${percent}%';
+	@override String get aimUnsteady => 'Показанията се движат: проверете статива';
+	@override String get aimDim => 'Много малко светлина: уредът насочен ли е към екрана?';
+	@override String patchOf({required Object index, required Object count}) => 'Поле ${index} от ${count}';
+	@override String timeLeft({required Object minutes}) => 'остават ~${minutes} мин';
+	@override String get backCancels => 'Назад = отказ';
+	@override String get patchWhite => 'Бяло';
+	@override String get patchBlack => 'Черно';
+	@override String patchGrey({required Object percent}) => 'Сиво ${percent}%';
+	@override String patchRed({required Object percent}) => 'Червено ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Зелено ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Синьо ${percent}%';
+	@override String get patchCyan => 'Циан';
+	@override String get patchMagenta => 'Магента';
+	@override String get patchYellow => 'Жълто';
+	@override String patchColour({required Object index}) => 'Цвят ${index}';
+	@override String get resultTitle => 'Калибрирането е готово';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} полета · ${minutes} мин';
+	@override String get greyError => 'Грешка в сивата скала (ΔE)';
+	@override String get gammaChart => 'Гама';
+	@override String get measured => 'Измерено';
+	@override String get before => 'преди';
+	@override String get after => 'след';
+	@override String get afterPending => 'след: натиснете Проверка';
+	@override String get white => 'Бяло';
+	@override String get black => 'Черно';
+	@override String get contrast => 'Контраст';
+	@override String get avgGreys => 'Ср. ΔE сиви';
+	@override String get avgColours => 'Ср. ΔE цветове';
+	@override String get maxError => 'Макс. ΔE';
+	@override String goesInto({required Object name}) => 'Отива в профил „${name}“';
+	@override String get lutFile => 'LUT за корекция';
+	@override String nits({required Object value}) => '${value} нита';
+	@override String get use => 'Използвай това калибриране';
+	@override String get verify => 'Проверка';
+	@override String get discard => 'Отхвърляне';
+	@override String saved({required Object name}) => 'Калибрирането е запазено в „${name}“';
+	@override String stopped({required Object error}) => 'Калибрирането е спряно: ${error}';
+	@override String get noModel => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsBg {
 			'pictureTuning.keepForFilm' => 'Запази за този филм',
 			'pictureTuning.discard' => 'Откажи',
 			'pictureTuning.okResetsHint' => 'OK върху число го връща по подразбиране',
+			'calibration.settingTitle' => 'Калибриране на проектора',
+			'calibration.settingDescription' => 'Измерване на екрана с USB уред и коригиране на картината',
+			'calibration.calibrate' => 'Калибриране',
+			'calibration.title' => 'Калибриране на картината',
+			'calibration.subtitle' => 'Plezy показва тестови полета по пътя на филмите и чете уреда ви.',
+			'calibration.meter' => 'Уред',
+			'calibration.meterSearching' => 'Търсене на уреди…',
+			'calibration.meterNone' => 'Не е намерен уред',
+			'calibration.meterAfterDownload' => 'Ще се появи след изтегляне на ArgyllCMS',
+			'calibration.meterSimulated' => 'Симулиран уред (разработчик)',
+			'calibration.correction' => 'Корекция',
+			'calibration.correctionDefault' => 'По подразбиране за уреда',
+			'calibration.patchSet' => 'Набор полета',
+			'calibration.setQuick' => 'Бърз',
+			'calibration.setFull' => 'Пълен',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} полета · ~${minutes} мин',
+			'calibration.start' => 'Старт',
+			'calibration.findMeters' => 'Търсене на уреди',
+			'calibration.cancel' => 'Отказ',
+			'calibration.beforeYouStart' => 'Преди да започнете',
+			'calibration.tipTripod' => 'Уред на статив до основното място, насочен към центъра на екрана',
+			'calibration.tipDark' => 'Тъмна стая',
+			'calibration.tipWarm' => 'Проекторът е включен поне 30 минути',
+			'calibration.tipProjector' => 'На проектора: подобрения на картината и Dynamic Control (лазерно затъмняване) изключени',
+			'calibration.toolReady' => 'ArgyllCMS е готов',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS ще бъде изтеглен от argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Изтегляне на ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Последно калибриране',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · бяло ${nits} нита',
+			'calibration.noneYet' => 'Все още няма',
+			'calibration.aimChecking' => 'Проверка на насочването: търсене на размер на полето…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Насочването е наред · размер на полето ${percent}%',
+			'calibration.aimUnsteady' => 'Показанията се движат: проверете статива',
+			'calibration.aimDim' => 'Много малко светлина: уредът насочен ли е към екрана?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Поле ${index} от ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'остават ~${minutes} мин',
+			'calibration.backCancels' => 'Назад = отказ',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Бяло',
+			'calibration.patchBlack' => 'Черно',
+			'calibration.patchGrey' => ({required Object percent}) => 'Сиво ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Червено ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Зелено ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Синьо ${percent}%',
+			'calibration.patchCyan' => 'Циан',
+			'calibration.patchMagenta' => 'Магента',
+			'calibration.patchYellow' => 'Жълто',
+			'calibration.patchColour' => ({required Object index}) => 'Цвят ${index}',
+			'calibration.resultTitle' => 'Калибрирането е готово',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} полета · ${minutes} мин',
+			'calibration.greyError' => 'Грешка в сивата скала (ΔE)',
+			'calibration.gammaChart' => 'Гама',
+			'calibration.measured' => 'Измерено',
+			'calibration.before' => 'преди',
+			'calibration.after' => 'след',
+			'calibration.afterPending' => 'след: натиснете Проверка',
+			'calibration.white' => 'Бяло',
+			'calibration.black' => 'Черно',
+			'calibration.contrast' => 'Контраст',
+			'calibration.avgGreys' => 'Ср. ΔE сиви',
+			'calibration.avgColours' => 'Ср. ΔE цветове',
+			'calibration.maxError' => 'Макс. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Отива в профил „${name}“',
+			'calibration.lutFile' => 'LUT за корекция',
+			'calibration.nits' => ({required Object value}) => '${value} нита',
+			'calibration.use' => 'Използвай това калибриране',
+			'calibration.verify' => 'Проверка',
+			'calibration.discard' => 'Отхвърляне',
+			'calibration.saved' => ({required Object name}) => 'Калибрирането е запазено в „${name}“',
+			'calibration.stopped' => ({required Object error}) => 'Калибрирането е спряно: ${error}',
+			'calibration.noModel' => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.',
 			_ => null,
 		};
 	}

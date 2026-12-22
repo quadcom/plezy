@@ -90,6 +90,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$kk remoteVoice = _Translations$remoteVoice$kk._(_root);
 	@override late final _Translations$receiverVolume$kk receiverVolume = _Translations$receiverVolume$kk._(_root);
 	@override late final _Translations$pictureTuning$kk pictureTuning = _Translations$pictureTuning$kk._(_root);
+	@override late final _Translations$calibration$kk calibration = _Translations$calibration$kk._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$kk extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Осы фильм үшін қалдыру';
 	@override String get discard => 'Бас тарту';
 	@override String get okResetsHint => 'Сандағы OK оны әдепкіге қайтарады';
+}
+
+// Path: calibration
+class _Translations$calibration$kk extends Translations$calibration$en {
+	_Translations$calibration$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Проекторды калибрлеу';
+	@override String get settingDescription => 'Экранды USB өлшегішпен өлшеп, суретті түзету';
+	@override String get calibrate => 'Калибрлеу';
+	@override String get title => 'Суретті калибрлеу';
+	@override String get subtitle => 'Plezy сынақ өрістерін фильм жолымен көрсетіп, өлшегішті оқиды.';
+	@override String get meter => 'Өлшегіш';
+	@override String get meterSearching => 'Өлшегіштер ізделуде…';
+	@override String get meterNone => 'Өлшегіш табылмады';
+	@override String get meterAfterDownload => 'ArgyllCMS жүктелгенде табылады';
+	@override String get meterSimulated => 'Имитацияланған өлшегіш (әзірлеуші)';
+	@override String get correction => 'Түзету';
+	@override String get correctionDefault => 'Өлшегіштің әдепкісі';
+	@override String get patchSet => 'Өрістер жиыны';
+	@override String get setQuick => 'Жылдам';
+	@override String get setFull => 'Толық';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} өріс · ~${minutes} мин';
+	@override String get start => 'Бастау';
+	@override String get findMeters => 'Өлшегіштерді табу';
+	@override String get cancel => 'Бас тарту';
+	@override String get beforeYouStart => 'Бастамас бұрын';
+	@override String get tipTripod => 'Өлшегіш негізгі орында штативте, экран ортасына бағытталған';
+	@override String get tipDark => 'Бөлме қараңғы';
+	@override String get tipWarm => 'Проектор кемінде 30 минут қосулы';
+	@override String get tipProjector => 'Проекторда: сурет жақсартулары мен Dynamic Control (лазерді күңгірттеу) өшірулі';
+	@override String get toolReady => 'ArgyllCMS дайын';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com сайтынан жүктеледі (${mb} МБ)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS жүктелуде… ${percent}%';
+	@override String get lastCalibration => 'Соңғы калибрлеу';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · орт. ΔE ${deltaE} · ақ ${nits} нит';
+	@override String get noneYet => 'Әлі жоқ';
+	@override String get aimChecking => 'Бағыт тексеру: өріс өлшемі ізделуде…';
+	@override String aimPassed({required Object percent}) => 'Бағыт дұрыс · өріс өлшемі ${percent}%';
+	@override String get aimUnsteady => 'Көрсеткіштер ауытқиды: штативті тексеріңіз';
+	@override String get aimDim => 'Жарық өте аз: өлшегіш экранға бағытталған ба?';
+	@override String patchOf({required Object index, required Object count}) => 'Өріс ${index} / ${count}';
+	@override String timeLeft({required Object minutes}) => '~${minutes} мин қалды';
+	@override String get backCancels => 'Артқа = бас тарту';
+	@override String get patchWhite => 'Ақ';
+	@override String get patchBlack => 'Қара';
+	@override String patchGrey({required Object percent}) => 'Сұр ${percent}%';
+	@override String patchRed({required Object percent}) => 'Қызыл ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Жасыл ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Көк ${percent}%';
+	@override String get patchCyan => 'Көгілдір';
+	@override String get patchMagenta => 'Қызғылт күлгін';
+	@override String get patchYellow => 'Сары';
+	@override String patchColour({required Object index}) => 'Түс ${index}';
+	@override String get resultTitle => 'Калибрлеу аяқталды';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} өріс · ${minutes} мин';
+	@override String get greyError => 'Сұр шкала қатесі (ΔE)';
+	@override String get gammaChart => 'Гамма';
+	@override String get measured => 'Өлшенген';
+	@override String get before => 'бұрын';
+	@override String get after => 'кейін';
+	@override String get afterPending => 'кейін: Тексеру түймесін басыңыз';
+	@override String get white => 'Ақ';
+	@override String get black => 'Қара';
+	@override String get contrast => 'Контраст';
+	@override String get avgGreys => 'Орт. ΔE сұр';
+	@override String get avgColours => 'Орт. ΔE түстер';
+	@override String get maxError => 'Ең үлкен ΔE';
+	@override String goesInto({required Object name}) => '«${name}» пресетіне түседі';
+	@override String get lutFile => 'Түзету LUT';
+	@override String nits({required Object value}) => '${value} нит';
+	@override String get use => 'Осы калибрлеуді қолдану';
+	@override String get verify => 'Тексеру';
+	@override String get discard => 'Тастау';
+	@override String saved({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды';
+	@override String stopped({required Object error}) => 'Калибрлеу тоқтады: ${error}';
+	@override String get noModel => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsKk {
 			'pictureTuning.keepForFilm' => 'Осы фильм үшін қалдыру',
 			'pictureTuning.discard' => 'Бас тарту',
 			'pictureTuning.okResetsHint' => 'Сандағы OK оны әдепкіге қайтарады',
+			'calibration.settingTitle' => 'Проекторды калибрлеу',
+			'calibration.settingDescription' => 'Экранды USB өлшегішпен өлшеп, суретті түзету',
+			'calibration.calibrate' => 'Калибрлеу',
+			'calibration.title' => 'Суретті калибрлеу',
+			'calibration.subtitle' => 'Plezy сынақ өрістерін фильм жолымен көрсетіп, өлшегішті оқиды.',
+			'calibration.meter' => 'Өлшегіш',
+			'calibration.meterSearching' => 'Өлшегіштер ізделуде…',
+			'calibration.meterNone' => 'Өлшегіш табылмады',
+			'calibration.meterAfterDownload' => 'ArgyllCMS жүктелгенде табылады',
+			'calibration.meterSimulated' => 'Имитацияланған өлшегіш (әзірлеуші)',
+			'calibration.correction' => 'Түзету',
+			'calibration.correctionDefault' => 'Өлшегіштің әдепкісі',
+			'calibration.patchSet' => 'Өрістер жиыны',
+			'calibration.setQuick' => 'Жылдам',
+			'calibration.setFull' => 'Толық',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} өріс · ~${minutes} мин',
+			'calibration.start' => 'Бастау',
+			'calibration.findMeters' => 'Өлшегіштерді табу',
+			'calibration.cancel' => 'Бас тарту',
+			'calibration.beforeYouStart' => 'Бастамас бұрын',
+			'calibration.tipTripod' => 'Өлшегіш негізгі орында штативте, экран ортасына бағытталған',
+			'calibration.tipDark' => 'Бөлме қараңғы',
+			'calibration.tipWarm' => 'Проектор кемінде 30 минут қосулы',
+			'calibration.tipProjector' => 'Проекторда: сурет жақсартулары мен Dynamic Control (лазерді күңгірттеу) өшірулі',
+			'calibration.toolReady' => 'ArgyllCMS дайын',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com сайтынан жүктеледі (${mb} МБ)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS жүктелуде… ${percent}%',
+			'calibration.lastCalibration' => 'Соңғы калибрлеу',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · орт. ΔE ${deltaE} · ақ ${nits} нит',
+			'calibration.noneYet' => 'Әлі жоқ',
+			'calibration.aimChecking' => 'Бағыт тексеру: өріс өлшемі ізделуде…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Бағыт дұрыс · өріс өлшемі ${percent}%',
+			'calibration.aimUnsteady' => 'Көрсеткіштер ауытқиды: штативті тексеріңіз',
+			'calibration.aimDim' => 'Жарық өте аз: өлшегіш экранға бағытталған ба?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Өріс ${index} / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} мин қалды',
+			'calibration.backCancels' => 'Артқа = бас тарту',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Ақ',
+			'calibration.patchBlack' => 'Қара',
+			'calibration.patchGrey' => ({required Object percent}) => 'Сұр ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Қызыл ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Жасыл ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Көк ${percent}%',
+			'calibration.patchCyan' => 'Көгілдір',
+			'calibration.patchMagenta' => 'Қызғылт күлгін',
+			'calibration.patchYellow' => 'Сары',
+			'calibration.patchColour' => ({required Object index}) => 'Түс ${index}',
+			'calibration.resultTitle' => 'Калибрлеу аяқталды',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} өріс · ${minutes} мин',
+			'calibration.greyError' => 'Сұр шкала қатесі (ΔE)',
+			'calibration.gammaChart' => 'Гамма',
+			'calibration.measured' => 'Өлшенген',
+			'calibration.before' => 'бұрын',
+			'calibration.after' => 'кейін',
+			'calibration.afterPending' => 'кейін: Тексеру түймесін басыңыз',
+			'calibration.white' => 'Ақ',
+			'calibration.black' => 'Қара',
+			'calibration.contrast' => 'Контраст',
+			'calibration.avgGreys' => 'Орт. ΔE сұр',
+			'calibration.avgColours' => 'Орт. ΔE түстер',
+			'calibration.maxError' => 'Ең үлкен ΔE',
+			'calibration.goesInto' => ({required Object name}) => '«${name}» пресетіне түседі',
+			'calibration.lutFile' => 'Түзету LUT',
+			'calibration.nits' => ({required Object value}) => '${value} нит',
+			'calibration.use' => 'Осы калибрлеуді қолдану',
+			'calibration.verify' => 'Тексеру',
+			'calibration.discard' => 'Тастау',
+			'calibration.saved' => ({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды',
+			'calibration.stopped' => ({required Object error}) => 'Калибрлеу тоқтады: ${error}',
+			'calibration.noModel' => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.',
 			_ => null,
 		};
 	}

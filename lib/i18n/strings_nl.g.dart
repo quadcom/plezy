@@ -90,6 +90,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$nl remoteVoice = _Translations$remoteVoice$nl._(_root);
 	@override late final _Translations$receiverVolume$nl receiverVolume = _Translations$receiverVolume$nl._(_root);
 	@override late final _Translations$pictureTuning$nl pictureTuning = _Translations$pictureTuning$nl._(_root);
+	@override late final _Translations$calibration$nl calibration = _Translations$calibration$nl._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$nl extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Houden voor deze film';
 	@override String get discard => 'Verwerpen';
 	@override String get okResetsHint => 'OK op een getal zet het terug naar de standaard';
+}
+
+// Path: calibration
+class _Translations$calibration$nl extends Translations$calibration$en {
+	_Translations$calibration$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Projector kalibreren';
+	@override String get settingDescription => 'Meet het scherm met een USB-meter en corrigeer het beeld';
+	@override String get calibrate => 'Kalibreren';
+	@override String get title => 'Beeld kalibreren';
+	@override String get subtitle => 'Plezy toont testvlakken via het filmpad en leest je meter uit.';
+	@override String get meter => 'Meter';
+	@override String get meterSearching => 'Meters zoeken…';
+	@override String get meterNone => 'Geen meter gevonden';
+	@override String get meterAfterDownload => 'Gevonden zodra ArgyllCMS is gedownload';
+	@override String get meterSimulated => 'Gesimuleerde meter (ontwikkelaar)';
+	@override String get correction => 'Correctie';
+	@override String get correctionDefault => 'Standaard van de meter';
+	@override String get patchSet => 'Testset';
+	@override String get setQuick => 'Snel';
+	@override String get setFull => 'Volledig';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} vlakken · ~${minutes} min';
+	@override String get start => 'Starten';
+	@override String get findMeters => 'Meters zoeken';
+	@override String get cancel => 'Annuleren';
+	@override String get beforeYouStart => 'Voordat je begint';
+	@override String get tipTripod => 'Meter op statief op je hoofdplaats, gericht op het midden van het scherm';
+	@override String get tipDark => 'Kamer donker';
+	@override String get tipWarm => 'Projector minstens 30 minuten aan';
+	@override String get tipProjector => 'Op de projector: beeldverbeteringen en Dynamic Control (laserdimmen) uit';
+	@override String get toolReady => 'ArgyllCMS klaar';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS wordt gedownload van argyllcms.com (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS downloaden… ${percent}%';
+	@override String get lastCalibration => 'Laatste kalibratie';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · gem. ΔE ${deltaE} · wit ${nits} nits';
+	@override String get noneYet => 'Nog geen';
+	@override String get aimChecking => 'Richtcontrole: vlakgrootte bepalen…';
+	@override String aimPassed({required Object percent}) => 'Richtcontrole geslaagd · vlakgrootte ${percent}%';
+	@override String get aimUnsteady => 'Metingen schommelen: controleer het statief';
+	@override String get aimDim => 'Heel weinig licht: wijst de meter naar het scherm?';
+	@override String patchOf({required Object index, required Object count}) => 'Vlak ${index} van ${count}';
+	@override String timeLeft({required Object minutes}) => 'nog ~${minutes} min';
+	@override String get backCancels => 'Terug = annuleren';
+	@override String get patchWhite => 'Wit';
+	@override String get patchBlack => 'Zwart';
+	@override String patchGrey({required Object percent}) => 'Grijs ${percent}%';
+	@override String patchRed({required Object percent}) => 'Rood ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Groen ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Blauw ${percent}%';
+	@override String get patchCyan => 'Cyaan';
+	@override String get patchMagenta => 'Magenta';
+	@override String get patchYellow => 'Geel';
+	@override String patchColour({required Object index}) => 'Kleur ${index}';
+	@override String get resultTitle => 'Kalibratie klaar';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} vlakken · ${minutes} min';
+	@override String get greyError => 'Grijsschaalfout (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Gemeten';
+	@override String get before => 'voor';
+	@override String get after => 'na';
+	@override String get afterPending => 'na: druk op Controleren';
+	@override String get white => 'Wit';
+	@override String get black => 'Zwart';
+	@override String get contrast => 'Contrast';
+	@override String get avgGreys => 'Gem. ΔE grijs';
+	@override String get avgColours => 'Gem. ΔE kleuren';
+	@override String get maxError => 'Max. ΔE';
+	@override String goesInto({required Object name}) => 'Gaat naar voorinstelling ‘${name}’';
+	@override String get lutFile => 'Correctie-LUT';
+	@override String nits({required Object value}) => '${value} nits';
+	@override String get use => 'Deze kalibratie gebruiken';
+	@override String get verify => 'Controleren';
+	@override String get discard => 'Weggooien';
+	@override String saved({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’';
+	@override String stopped({required Object error}) => 'Kalibratie gestopt: ${error}';
+	@override String get noModel => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsNl {
 			'pictureTuning.keepForFilm' => 'Houden voor deze film',
 			'pictureTuning.discard' => 'Verwerpen',
 			'pictureTuning.okResetsHint' => 'OK op een getal zet het terug naar de standaard',
+			'calibration.settingTitle' => 'Projector kalibreren',
+			'calibration.settingDescription' => 'Meet het scherm met een USB-meter en corrigeer het beeld',
+			'calibration.calibrate' => 'Kalibreren',
+			'calibration.title' => 'Beeld kalibreren',
+			'calibration.subtitle' => 'Plezy toont testvlakken via het filmpad en leest je meter uit.',
+			'calibration.meter' => 'Meter',
+			'calibration.meterSearching' => 'Meters zoeken…',
+			'calibration.meterNone' => 'Geen meter gevonden',
+			'calibration.meterAfterDownload' => 'Gevonden zodra ArgyllCMS is gedownload',
+			'calibration.meterSimulated' => 'Gesimuleerde meter (ontwikkelaar)',
+			'calibration.correction' => 'Correctie',
+			'calibration.correctionDefault' => 'Standaard van de meter',
+			'calibration.patchSet' => 'Testset',
+			'calibration.setQuick' => 'Snel',
+			'calibration.setFull' => 'Volledig',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} vlakken · ~${minutes} min',
+			'calibration.start' => 'Starten',
+			'calibration.findMeters' => 'Meters zoeken',
+			'calibration.cancel' => 'Annuleren',
+			'calibration.beforeYouStart' => 'Voordat je begint',
+			'calibration.tipTripod' => 'Meter op statief op je hoofdplaats, gericht op het midden van het scherm',
+			'calibration.tipDark' => 'Kamer donker',
+			'calibration.tipWarm' => 'Projector minstens 30 minuten aan',
+			'calibration.tipProjector' => 'Op de projector: beeldverbeteringen en Dynamic Control (laserdimmen) uit',
+			'calibration.toolReady' => 'ArgyllCMS klaar',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS wordt gedownload van argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS downloaden… ${percent}%',
+			'calibration.lastCalibration' => 'Laatste kalibratie',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · gem. ΔE ${deltaE} · wit ${nits} nits',
+			'calibration.noneYet' => 'Nog geen',
+			'calibration.aimChecking' => 'Richtcontrole: vlakgrootte bepalen…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Richtcontrole geslaagd · vlakgrootte ${percent}%',
+			'calibration.aimUnsteady' => 'Metingen schommelen: controleer het statief',
+			'calibration.aimDim' => 'Heel weinig licht: wijst de meter naar het scherm?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Vlak ${index} van ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'nog ~${minutes} min',
+			'calibration.backCancels' => 'Terug = annuleren',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Wit',
+			'calibration.patchBlack' => 'Zwart',
+			'calibration.patchGrey' => ({required Object percent}) => 'Grijs ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Rood ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Groen ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Blauw ${percent}%',
+			'calibration.patchCyan' => 'Cyaan',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Geel',
+			'calibration.patchColour' => ({required Object index}) => 'Kleur ${index}',
+			'calibration.resultTitle' => 'Kalibratie klaar',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} vlakken · ${minutes} min',
+			'calibration.greyError' => 'Grijsschaalfout (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Gemeten',
+			'calibration.before' => 'voor',
+			'calibration.after' => 'na',
+			'calibration.afterPending' => 'na: druk op Controleren',
+			'calibration.white' => 'Wit',
+			'calibration.black' => 'Zwart',
+			'calibration.contrast' => 'Contrast',
+			'calibration.avgGreys' => 'Gem. ΔE grijs',
+			'calibration.avgColours' => 'Gem. ΔE kleuren',
+			'calibration.maxError' => 'Max. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Gaat naar voorinstelling ‘${name}’',
+			'calibration.lutFile' => 'Correctie-LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nits',
+			'calibration.use' => 'Deze kalibratie gebruiken',
+			'calibration.verify' => 'Controleren',
+			'calibration.discard' => 'Weggooien',
+			'calibration.saved' => ({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’',
+			'calibration.stopped' => ({required Object error}) => 'Kalibratie gestopt: ${error}',
+			'calibration.noModel' => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.',
 			_ => null,
 		};
 	}

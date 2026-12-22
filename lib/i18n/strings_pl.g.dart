@@ -90,6 +90,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$pl remoteVoice = _Translations$remoteVoice$pl._(_root);
 	@override late final _Translations$receiverVolume$pl receiverVolume = _Translations$receiverVolume$pl._(_root);
 	@override late final _Translations$pictureTuning$pl pictureTuning = _Translations$pictureTuning$pl._(_root);
+	@override late final _Translations$calibration$pl calibration = _Translations$calibration$pl._(_root);
 }
 
 // Path: app
@@ -2239,6 +2240,85 @@ class _Translations$pictureTuning$pl extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Zachowaj dla tego filmu';
 	@override String get discard => 'Odrzuć';
 	@override String get okResetsHint => 'OK na liczbie przywraca wartość domyślną';
+}
+
+// Path: calibration
+class _Translations$calibration$pl extends Translations$calibration$en {
+	_Translations$calibration$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Kalibruj projektor';
+	@override String get settingDescription => 'Zmierz ekran miernikiem USB i popraw obraz';
+	@override String get calibrate => 'Kalibruj';
+	@override String get title => 'Kalibracja obrazu';
+	@override String get subtitle => 'Plezy pokazuje pola testowe drogą filmów i odczytuje twój miernik.';
+	@override String get meter => 'Miernik';
+	@override String get meterSearching => 'Szukanie mierników…';
+	@override String get meterNone => 'Nie znaleziono miernika';
+	@override String get meterAfterDownload => 'Wykryty po pobraniu ArgyllCMS';
+	@override String get meterSimulated => 'Symulowany miernik (deweloper)';
+	@override String get correction => 'Korekcja';
+	@override String get correctionDefault => 'Domyślna miernika';
+	@override String get patchSet => 'Zestaw pól';
+	@override String get setQuick => 'Szybki';
+	@override String get setFull => 'Pełny';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} pól · ~${minutes} min';
+	@override String get start => 'Start';
+	@override String get findMeters => 'Szukaj mierników';
+	@override String get cancel => 'Anuluj';
+	@override String get beforeYouStart => 'Zanim zaczniesz';
+	@override String get tipTripod => 'Miernik na statywie przy głównym miejscu, skierowany na środek ekranu';
+	@override String get tipDark => 'Ciemny pokój';
+	@override String get tipWarm => 'Projektor włączony od co najmniej 30 minut';
+	@override String get tipProjector => 'W projektorze: ulepszenia obrazu i Dynamic Control (ściemnianie lasera) wyłączone';
+	@override String get toolReady => 'ArgyllCMS gotowy';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS zostanie pobrany z argyllcms.com (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'Pobieranie ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => 'Ostatnia kalibracja';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · śr. ΔE ${deltaE} · biel ${nits} nitów';
+	@override String get noneYet => 'Jeszcze brak';
+	@override String get aimChecking => 'Sprawdzanie celowania: szukanie rozmiaru pola…';
+	@override String aimPassed({required Object percent}) => 'Celowanie OK · rozmiar pola ${percent}%';
+	@override String get aimUnsteady => 'Odczyty się wahają: sprawdź statyw';
+	@override String get aimDim => 'Bardzo mało światła: czy miernik celuje w ekran?';
+	@override String patchOf({required Object index, required Object count}) => 'Pole ${index} z ${count}';
+	@override String timeLeft({required Object minutes}) => 'zostało ~${minutes} min';
+	@override String get backCancels => 'Wstecz = anuluj';
+	@override String get patchWhite => 'Biel';
+	@override String get patchBlack => 'Czerń';
+	@override String patchGrey({required Object percent}) => 'Szary ${percent}%';
+	@override String patchRed({required Object percent}) => 'Czerwony ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Zielony ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Niebieski ${percent}%';
+	@override String get patchCyan => 'Cyjan';
+	@override String get patchMagenta => 'Magenta';
+	@override String get patchYellow => 'Żółty';
+	@override String patchColour({required Object index}) => 'Kolor ${index}';
+	@override String get resultTitle => 'Kalibracja zakończona';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} pól · ${minutes} min';
+	@override String get greyError => 'Błąd skali szarości (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Zmierzono';
+	@override String get before => 'przed';
+	@override String get after => 'po';
+	@override String get afterPending => 'po: naciśnij Sprawdź';
+	@override String get white => 'Biel';
+	@override String get black => 'Czerń';
+	@override String get contrast => 'Kontrast';
+	@override String get avgGreys => 'Śr. ΔE szarości';
+	@override String get avgColours => 'Śr. ΔE kolorów';
+	@override String get maxError => 'Maks. ΔE';
+	@override String goesInto({required Object name}) => 'Trafi do ustawienia „${name}”';
+	@override String get lutFile => 'LUT korekcji';
+	@override String nits({required Object value}) => '${value} nitów';
+	@override String get use => 'Użyj tej kalibracji';
+	@override String get verify => 'Sprawdź';
+	@override String get discard => 'Odrzuć';
+	@override String saved({required Object name}) => 'Kalibrację zapisano w „${name}”';
+	@override String stopped({required Object error}) => 'Kalibracja przerwana: ${error}';
+	@override String get noModel => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.';
 }
 
 // Path: common.ratingSource
@@ -5042,6 +5122,78 @@ extension on TranslationsPl {
 			'pictureTuning.keepForFilm' => 'Zachowaj dla tego filmu',
 			'pictureTuning.discard' => 'Odrzuć',
 			'pictureTuning.okResetsHint' => 'OK na liczbie przywraca wartość domyślną',
+			'calibration.settingTitle' => 'Kalibruj projektor',
+			'calibration.settingDescription' => 'Zmierz ekran miernikiem USB i popraw obraz',
+			'calibration.calibrate' => 'Kalibruj',
+			'calibration.title' => 'Kalibracja obrazu',
+			'calibration.subtitle' => 'Plezy pokazuje pola testowe drogą filmów i odczytuje twój miernik.',
+			'calibration.meter' => 'Miernik',
+			'calibration.meterSearching' => 'Szukanie mierników…',
+			'calibration.meterNone' => 'Nie znaleziono miernika',
+			'calibration.meterAfterDownload' => 'Wykryty po pobraniu ArgyllCMS',
+			'calibration.meterSimulated' => 'Symulowany miernik (deweloper)',
+			'calibration.correction' => 'Korekcja',
+			'calibration.correctionDefault' => 'Domyślna miernika',
+			'calibration.patchSet' => 'Zestaw pól',
+			'calibration.setQuick' => 'Szybki',
+			'calibration.setFull' => 'Pełny',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} pól · ~${minutes} min',
+			'calibration.start' => 'Start',
+			'calibration.findMeters' => 'Szukaj mierników',
+			'calibration.cancel' => 'Anuluj',
+			'calibration.beforeYouStart' => 'Zanim zaczniesz',
+			'calibration.tipTripod' => 'Miernik na statywie przy głównym miejscu, skierowany na środek ekranu',
+			'calibration.tipDark' => 'Ciemny pokój',
+			'calibration.tipWarm' => 'Projektor włączony od co najmniej 30 minut',
+			'calibration.tipProjector' => 'W projektorze: ulepszenia obrazu i Dynamic Control (ściemnianie lasera) wyłączone',
+			'calibration.toolReady' => 'ArgyllCMS gotowy',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS zostanie pobrany z argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Pobieranie ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Ostatnia kalibracja',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · śr. ΔE ${deltaE} · biel ${nits} nitów',
+			'calibration.noneYet' => 'Jeszcze brak',
+			'calibration.aimChecking' => 'Sprawdzanie celowania: szukanie rozmiaru pola…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Celowanie OK · rozmiar pola ${percent}%',
+			'calibration.aimUnsteady' => 'Odczyty się wahają: sprawdź statyw',
+			'calibration.aimDim' => 'Bardzo mało światła: czy miernik celuje w ekran?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Pole ${index} z ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => 'zostało ~${minutes} min',
+			'calibration.backCancels' => 'Wstecz = anuluj',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Biel',
+			'calibration.patchBlack' => 'Czerń',
+			'calibration.patchGrey' => ({required Object percent}) => 'Szary ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Czerwony ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Zielony ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Niebieski ${percent}%',
+			'calibration.patchCyan' => 'Cyjan',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Żółty',
+			'calibration.patchColour' => ({required Object index}) => 'Kolor ${index}',
+			'calibration.resultTitle' => 'Kalibracja zakończona',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} pól · ${minutes} min',
+			'calibration.greyError' => 'Błąd skali szarości (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Zmierzono',
+			'calibration.before' => 'przed',
+			'calibration.after' => 'po',
+			'calibration.afterPending' => 'po: naciśnij Sprawdź',
+			'calibration.white' => 'Biel',
+			'calibration.black' => 'Czerń',
+			'calibration.contrast' => 'Kontrast',
+			'calibration.avgGreys' => 'Śr. ΔE szarości',
+			'calibration.avgColours' => 'Śr. ΔE kolorów',
+			'calibration.maxError' => 'Maks. ΔE',
+			'calibration.goesInto' => ({required Object name}) => 'Trafi do ustawienia „${name}”',
+			'calibration.lutFile' => 'LUT korekcji',
+			'calibration.nits' => ({required Object value}) => '${value} nitów',
+			'calibration.use' => 'Użyj tej kalibracji',
+			'calibration.verify' => 'Sprawdź',
+			'calibration.discard' => 'Odrzuć',
+			'calibration.saved' => ({required Object name}) => 'Kalibrację zapisano w „${name}”',
+			'calibration.stopped' => ({required Object error}) => 'Kalibracja przerwana: ${error}',
+			'calibration.noModel' => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.',
 			_ => null,
 		};
 	}

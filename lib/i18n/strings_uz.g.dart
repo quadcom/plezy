@@ -90,6 +90,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$uz remoteVoice = _Translations$remoteVoice$uz._(_root);
 	@override late final _Translations$receiverVolume$uz receiverVolume = _Translations$receiverVolume$uz._(_root);
 	@override late final _Translations$pictureTuning$uz pictureTuning = _Translations$pictureTuning$uz._(_root);
+	@override late final _Translations$calibration$uz calibration = _Translations$calibration$uz._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$uz extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Bu film uchun qoldirish';
 	@override String get discard => 'Bekor qilish';
 	@override String get okResetsHint => 'Raqamda OK uni standartga qaytaradi';
+}
+
+// Path: calibration
+class _Translations$calibration$uz extends Translations$calibration$en {
+	_Translations$calibration$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Proyektorni kalibrlash';
+	@override String get settingDescription => 'Ekranni USB o‘lchagich bilan o‘lchash va tasvirni tuzatish';
+	@override String get calibrate => 'Kalibrlash';
+	@override String get title => 'Tasvirni kalibrlash';
+	@override String get subtitle => 'Plezy sinov maydonlarini film yo‘li orqali ko‘rsatadi va o‘lchagichni o‘qiydi.';
+	@override String get meter => 'O‘lchagich';
+	@override String get meterSearching => 'O‘lchagichlar qidirilmoqda…';
+	@override String get meterNone => 'O‘lchagich topilmadi';
+	@override String get meterAfterDownload => 'ArgyllCMS yuklangach topiladi';
+	@override String get meterSimulated => 'Simulyatsiya o‘lchagich (dasturchi)';
+	@override String get correction => 'Tuzatish';
+	@override String get correctionDefault => 'O‘lchagich standarti';
+	@override String get patchSet => 'Sinov to‘plami';
+	@override String get setQuick => 'Tez';
+	@override String get setFull => 'To‘liq';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} maydon · ~${minutes} daq';
+	@override String get start => 'Boshlash';
+	@override String get findMeters => 'O‘lchagich topish';
+	@override String get cancel => 'Bekor qilish';
+	@override String get beforeYouStart => 'Boshlashdan oldin';
+	@override String get tipTripod => 'O‘lchagich asosiy o‘rinda shtativda, ekran markaziga qaratilgan';
+	@override String get tipDark => 'Xona qorong‘i';
+	@override String get tipWarm => 'Proyektor kamida 30 daqiqa yoqilgan';
+	@override String get tipProjector => 'Proyektorda: tasvir yaxshilagichlari va Dynamic Control (lazer xiralashtirish) o‘chiq';
+	@override String get toolReady => 'ArgyllCMS tayyor';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com dan yuklanadi (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'ArgyllCMS yuklanmoqda… ${percent}%';
+	@override String get lastCalibration => 'Oxirgi kalibrlash';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit';
+	@override String get noneYet => 'Hali yo‘q';
+	@override String get aimChecking => 'Mo‘ljal tekshiruvi: maydon o‘lchami qidirilmoqda…';
+	@override String aimPassed({required Object percent}) => 'Mo‘ljal to‘g‘ri · maydon o‘lchami ${percent}%';
+	@override String get aimUnsteady => 'O‘lchovlar o‘zgarib turibdi: shtativni tekshiring';
+	@override String get aimDim => 'Juda kam yorug‘lik: o‘lchagich ekranga qaratilganmi?';
+	@override String patchOf({required Object index, required Object count}) => 'Maydon ${index} / ${count}';
+	@override String timeLeft({required Object minutes}) => '~${minutes} daq qoldi';
+	@override String get backCancels => 'Orqaga = bekor';
+	@override String get patchWhite => 'Oq';
+	@override String get patchBlack => 'Qora';
+	@override String patchGrey({required Object percent}) => 'Kulrang ${percent}%';
+	@override String patchRed({required Object percent}) => 'Qizil ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Yashil ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Ko‘k ${percent}%';
+	@override String get patchCyan => 'Moviy';
+	@override String get patchMagenta => 'Pushti-binafsha';
+	@override String get patchYellow => 'Sariq';
+	@override String patchColour({required Object index}) => 'Rang ${index}';
+	@override String get resultTitle => 'Kalibrlash tugadi';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} maydon · ${minutes} daq';
+	@override String get greyError => 'Kulrang shkala xatosi (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'O‘lchangan';
+	@override String get before => 'oldin';
+	@override String get after => 'keyin';
+	@override String get afterPending => 'keyin: Tekshirish tugmasini bosing';
+	@override String get white => 'Oq';
+	@override String get black => 'Qora';
+	@override String get contrast => 'Kontrast';
+	@override String get avgGreys => 'O‘rt. ΔE kulrang';
+	@override String get avgColours => 'O‘rt. ΔE ranglar';
+	@override String get maxError => 'Maks. ΔE';
+	@override String goesInto({required Object name}) => '“${name}” sozlamasiga yoziladi';
+	@override String get lutFile => 'Tuzatish LUT';
+	@override String nits({required Object value}) => '${value} nit';
+	@override String get use => 'Ushbu kalibrlashdan foydalanish';
+	@override String get verify => 'Tekshirish';
+	@override String get discard => 'Rad etish';
+	@override String saved({required Object name}) => 'Kalibrlash “${name}” ga saqlandi';
+	@override String stopped({required Object error}) => 'Kalibrlash to‘xtadi: ${error}';
+	@override String get noModel => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsUz {
 			'pictureTuning.keepForFilm' => 'Bu film uchun qoldirish',
 			'pictureTuning.discard' => 'Bekor qilish',
 			'pictureTuning.okResetsHint' => 'Raqamda OK uni standartga qaytaradi',
+			'calibration.settingTitle' => 'Proyektorni kalibrlash',
+			'calibration.settingDescription' => 'Ekranni USB o‘lchagich bilan o‘lchash va tasvirni tuzatish',
+			'calibration.calibrate' => 'Kalibrlash',
+			'calibration.title' => 'Tasvirni kalibrlash',
+			'calibration.subtitle' => 'Plezy sinov maydonlarini film yo‘li orqali ko‘rsatadi va o‘lchagichni o‘qiydi.',
+			'calibration.meter' => 'O‘lchagich',
+			'calibration.meterSearching' => 'O‘lchagichlar qidirilmoqda…',
+			'calibration.meterNone' => 'O‘lchagich topilmadi',
+			'calibration.meterAfterDownload' => 'ArgyllCMS yuklangach topiladi',
+			'calibration.meterSimulated' => 'Simulyatsiya o‘lchagich (dasturchi)',
+			'calibration.correction' => 'Tuzatish',
+			'calibration.correctionDefault' => 'O‘lchagich standarti',
+			'calibration.patchSet' => 'Sinov to‘plami',
+			'calibration.setQuick' => 'Tez',
+			'calibration.setFull' => 'To‘liq',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} maydon · ~${minutes} daq',
+			'calibration.start' => 'Boshlash',
+			'calibration.findMeters' => 'O‘lchagich topish',
+			'calibration.cancel' => 'Bekor qilish',
+			'calibration.beforeYouStart' => 'Boshlashdan oldin',
+			'calibration.tipTripod' => 'O‘lchagich asosiy o‘rinda shtativda, ekran markaziga qaratilgan',
+			'calibration.tipDark' => 'Xona qorong‘i',
+			'calibration.tipWarm' => 'Proyektor kamida 30 daqiqa yoqilgan',
+			'calibration.tipProjector' => 'Proyektorda: tasvir yaxshilagichlari va Dynamic Control (lazer xiralashtirish) o‘chiq',
+			'calibration.toolReady' => 'ArgyllCMS tayyor',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com dan yuklanadi (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS yuklanmoqda… ${percent}%',
+			'calibration.lastCalibration' => 'Oxirgi kalibrlash',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit',
+			'calibration.noneYet' => 'Hali yo‘q',
+			'calibration.aimChecking' => 'Mo‘ljal tekshiruvi: maydon o‘lchami qidirilmoqda…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Mo‘ljal to‘g‘ri · maydon o‘lchami ${percent}%',
+			'calibration.aimUnsteady' => 'O‘lchovlar o‘zgarib turibdi: shtativni tekshiring',
+			'calibration.aimDim' => 'Juda kam yorug‘lik: o‘lchagich ekranga qaratilganmi?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Maydon ${index} / ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} daq qoldi',
+			'calibration.backCancels' => 'Orqaga = bekor',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Oq',
+			'calibration.patchBlack' => 'Qora',
+			'calibration.patchGrey' => ({required Object percent}) => 'Kulrang ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Qizil ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Yashil ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Ko‘k ${percent}%',
+			'calibration.patchCyan' => 'Moviy',
+			'calibration.patchMagenta' => 'Pushti-binafsha',
+			'calibration.patchYellow' => 'Sariq',
+			'calibration.patchColour' => ({required Object index}) => 'Rang ${index}',
+			'calibration.resultTitle' => 'Kalibrlash tugadi',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} maydon · ${minutes} daq',
+			'calibration.greyError' => 'Kulrang shkala xatosi (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'O‘lchangan',
+			'calibration.before' => 'oldin',
+			'calibration.after' => 'keyin',
+			'calibration.afterPending' => 'keyin: Tekshirish tugmasini bosing',
+			'calibration.white' => 'Oq',
+			'calibration.black' => 'Qora',
+			'calibration.contrast' => 'Kontrast',
+			'calibration.avgGreys' => 'O‘rt. ΔE kulrang',
+			'calibration.avgColours' => 'O‘rt. ΔE ranglar',
+			'calibration.maxError' => 'Maks. ΔE',
+			'calibration.goesInto' => ({required Object name}) => '“${name}” sozlamasiga yoziladi',
+			'calibration.lutFile' => 'Tuzatish LUT',
+			'calibration.nits' => ({required Object value}) => '${value} nit',
+			'calibration.use' => 'Ushbu kalibrlashdan foydalanish',
+			'calibration.verify' => 'Tekshirish',
+			'calibration.discard' => 'Rad etish',
+			'calibration.saved' => ({required Object name}) => 'Kalibrlash “${name}” ga saqlandi',
+			'calibration.stopped' => ({required Object error}) => 'Kalibrlash to‘xtadi: ${error}',
+			'calibration.noModel' => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.',
 			_ => null,
 		};
 	}

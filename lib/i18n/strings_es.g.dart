@@ -90,6 +90,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$remoteVoice$es remoteVoice = _Translations$remoteVoice$es._(_root);
 	@override late final _Translations$receiverVolume$es receiverVolume = _Translations$receiverVolume$es._(_root);
 	@override late final _Translations$pictureTuning$es pictureTuning = _Translations$pictureTuning$es._(_root);
+	@override late final _Translations$calibration$es calibration = _Translations$calibration$es._(_root);
 }
 
 // Path: app
@@ -2221,6 +2222,85 @@ class _Translations$pictureTuning$es extends Translations$pictureTuning$en {
 	@override String get keepForFilm => 'Conservar para esta película';
 	@override String get discard => 'Descartar';
 	@override String get okResetsHint => 'OK sobre un número lo devuelve al valor predeterminado';
+}
+
+// Path: calibration
+class _Translations$calibration$es extends Translations$calibration$en {
+	_Translations$calibration$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Calibrar proyector';
+	@override String get settingDescription => 'Mide la pantalla con un medidor USB y corrige la imagen';
+	@override String get calibrate => 'Calibrar';
+	@override String get title => 'Calibrar la imagen';
+	@override String get subtitle => 'Plezy muestra parches de prueba por la ruta de las películas y lee tu medidor.';
+	@override String get meter => 'Medidor';
+	@override String get meterSearching => 'Buscando medidores…';
+	@override String get meterNone => 'No se encontró ningún medidor';
+	@override String get meterAfterDownload => 'Se detecta al descargar ArgyllCMS';
+	@override String get meterSimulated => 'Medidor simulado (desarrollador)';
+	@override String get correction => 'Corrección';
+	@override String get correctionDefault => 'Predeterminada del medidor';
+	@override String get patchSet => 'Juego de parches';
+	@override String get setQuick => 'Rápido';
+	@override String get setFull => 'Completo';
+	@override String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} parches · ~${minutes} min';
+	@override String get start => 'Iniciar';
+	@override String get findMeters => 'Buscar medidores';
+	@override String get cancel => 'Cancelar';
+	@override String get beforeYouStart => 'Antes de empezar';
+	@override String get tipTripod => 'Medidor en un trípode en tu asiento principal, apuntando al centro de la pantalla';
+	@override String get tipDark => 'Sala a oscuras';
+	@override String get tipWarm => 'Proyector encendido al menos 30 minutos';
+	@override String get tipProjector => 'En el proyector: mejoras de imagen y Dynamic Control (atenuación láser) desactivados';
+	@override String get toolReady => 'ArgyllCMS listo';
+	@override String toolMissing({required Object mb}) => 'ArgyllCMS se descargará de argyllcms.com (${mb} MB)';
+	@override String toolDownloading({required Object percent}) => 'Descargando ArgyllCMS… ${percent}%';
+	@override String get lastCalibration => 'Última calibración';
+	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · blanco ${nits} nits';
+	@override String get noneYet => 'Ninguna aún';
+	@override String get aimChecking => 'Comprobación de apuntado: buscando el tamaño del parche…';
+	@override String aimPassed({required Object percent}) => 'Apuntado correcto · tamaño del parche ${percent}%';
+	@override String get aimUnsteady => 'Las lecturas varían: revisa el trípode';
+	@override String get aimDim => 'Muy poca luz: ¿el medidor apunta a la pantalla?';
+	@override String patchOf({required Object index, required Object count}) => 'Parche ${index} de ${count}';
+	@override String timeLeft({required Object minutes}) => '~${minutes} min restantes';
+	@override String get backCancels => 'Atrás = cancelar';
+	@override String get patchWhite => 'Blanco';
+	@override String get patchBlack => 'Negro';
+	@override String patchGrey({required Object percent}) => 'Gris ${percent}%';
+	@override String patchRed({required Object percent}) => 'Rojo ${percent}%';
+	@override String patchGreen({required Object percent}) => 'Verde ${percent}%';
+	@override String patchBlue({required Object percent}) => 'Azul ${percent}%';
+	@override String get patchCyan => 'Cian';
+	@override String get patchMagenta => 'Magenta';
+	@override String get patchYellow => 'Amarillo';
+	@override String patchColour({required Object index}) => 'Color ${index}';
+	@override String get resultTitle => 'Calibración terminada';
+	@override String resultSub({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} parches · ${minutes} min';
+	@override String get greyError => 'Error de grises (ΔE)';
+	@override String get gammaChart => 'Gamma';
+	@override String get measured => 'Medido';
+	@override String get before => 'antes';
+	@override String get after => 'después';
+	@override String get afterPending => 'después: pulsa Verificar';
+	@override String get white => 'Blanco';
+	@override String get black => 'Negro';
+	@override String get contrast => 'Contraste';
+	@override String get avgGreys => 'ΔE medio grises';
+	@override String get avgColours => 'ΔE medio colores';
+	@override String get maxError => 'ΔE máx.';
+	@override String goesInto({required Object name}) => 'Va al preajuste «${name}»';
+	@override String get lutFile => 'LUT de corrección';
+	@override String nits({required Object value}) => '${value} nits';
+	@override String get use => 'Usar esta calibración';
+	@override String get verify => 'Verificar';
+	@override String get discard => 'Descartar';
+	@override String saved({required Object name}) => 'Calibración guardada en «${name}»';
+	@override String stopped({required Object error}) => 'Calibración detenida: ${error}';
+	@override String get noModel => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.';
 }
 
 // Path: common.ratingSource
@@ -5020,6 +5100,78 @@ extension on TranslationsEs {
 			'pictureTuning.keepForFilm' => 'Conservar para esta película',
 			'pictureTuning.discard' => 'Descartar',
 			'pictureTuning.okResetsHint' => 'OK sobre un número lo devuelve al valor predeterminado',
+			'calibration.settingTitle' => 'Calibrar proyector',
+			'calibration.settingDescription' => 'Mide la pantalla con un medidor USB y corrige la imagen',
+			'calibration.calibrate' => 'Calibrar',
+			'calibration.title' => 'Calibrar la imagen',
+			'calibration.subtitle' => 'Plezy muestra parches de prueba por la ruta de las películas y lee tu medidor.',
+			'calibration.meter' => 'Medidor',
+			'calibration.meterSearching' => 'Buscando medidores…',
+			'calibration.meterNone' => 'No se encontró ningún medidor',
+			'calibration.meterAfterDownload' => 'Se detecta al descargar ArgyllCMS',
+			'calibration.meterSimulated' => 'Medidor simulado (desarrollador)',
+			'calibration.correction' => 'Corrección',
+			'calibration.correctionDefault' => 'Predeterminada del medidor',
+			'calibration.patchSet' => 'Juego de parches',
+			'calibration.setQuick' => 'Rápido',
+			'calibration.setFull' => 'Completo',
+			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} parches · ~${minutes} min',
+			'calibration.start' => 'Iniciar',
+			'calibration.findMeters' => 'Buscar medidores',
+			'calibration.cancel' => 'Cancelar',
+			'calibration.beforeYouStart' => 'Antes de empezar',
+			'calibration.tipTripod' => 'Medidor en un trípode en tu asiento principal, apuntando al centro de la pantalla',
+			'calibration.tipDark' => 'Sala a oscuras',
+			'calibration.tipWarm' => 'Proyector encendido al menos 30 minutos',
+			'calibration.tipProjector' => 'En el proyector: mejoras de imagen y Dynamic Control (atenuación láser) desactivados',
+			'calibration.toolReady' => 'ArgyllCMS listo',
+			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS se descargará de argyllcms.com (${mb} MB)',
+			'calibration.toolDownloading' => ({required Object percent}) => 'Descargando ArgyllCMS… ${percent}%',
+			'calibration.lastCalibration' => 'Última calibración',
+			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · blanco ${nits} nits',
+			'calibration.noneYet' => 'Ninguna aún',
+			'calibration.aimChecking' => 'Comprobación de apuntado: buscando el tamaño del parche…',
+			'calibration.aimPassed' => ({required Object percent}) => 'Apuntado correcto · tamaño del parche ${percent}%',
+			'calibration.aimUnsteady' => 'Las lecturas varían: revisa el trípode',
+			'calibration.aimDim' => 'Muy poca luz: ¿el medidor apunta a la pantalla?',
+			'calibration.patchOf' => ({required Object index, required Object count}) => 'Parche ${index} de ${count}',
+			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min restantes',
+			'calibration.backCancels' => 'Atrás = cancelar',
+			_ => null,
+		} ?? switch (path) {
+			'calibration.patchWhite' => 'Blanco',
+			'calibration.patchBlack' => 'Negro',
+			'calibration.patchGrey' => ({required Object percent}) => 'Gris ${percent}%',
+			'calibration.patchRed' => ({required Object percent}) => 'Rojo ${percent}%',
+			'calibration.patchGreen' => ({required Object percent}) => 'Verde ${percent}%',
+			'calibration.patchBlue' => ({required Object percent}) => 'Azul ${percent}%',
+			'calibration.patchCyan' => 'Cian',
+			'calibration.patchMagenta' => 'Magenta',
+			'calibration.patchYellow' => 'Amarillo',
+			'calibration.patchColour' => ({required Object index}) => 'Color ${index}',
+			'calibration.resultTitle' => 'Calibración terminada',
+			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} parches · ${minutes} min',
+			'calibration.greyError' => 'Error de grises (ΔE)',
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Medido',
+			'calibration.before' => 'antes',
+			'calibration.after' => 'después',
+			'calibration.afterPending' => 'después: pulsa Verificar',
+			'calibration.white' => 'Blanco',
+			'calibration.black' => 'Negro',
+			'calibration.contrast' => 'Contraste',
+			'calibration.avgGreys' => 'ΔE medio grises',
+			'calibration.avgColours' => 'ΔE medio colores',
+			'calibration.maxError' => 'ΔE máx.',
+			'calibration.goesInto' => ({required Object name}) => 'Va al preajuste «${name}»',
+			'calibration.lutFile' => 'LUT de corrección',
+			'calibration.nits' => ({required Object value}) => '${value} nits',
+			'calibration.use' => 'Usar esta calibración',
+			'calibration.verify' => 'Verificar',
+			'calibration.discard' => 'Descartar',
+			'calibration.saved' => ({required Object name}) => 'Calibración guardada en «${name}»',
+			'calibration.stopped' => ({required Object error}) => 'Calibración detenida: ${error}',
+			'calibration.noModel' => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.',
 			_ => null,
 		};
 	}

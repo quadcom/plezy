@@ -16,6 +16,8 @@ import '../../../media/playback_rate.dart';
 import '../../../mpv/mpv.dart';
 import '../../../mpv/player/player_native.dart';
 import '../../../providers/shader_provider.dart';
+import '../../../screens/calibration/calibration_screen.dart';
+import '../../../services/playback_coordinator.dart';
 import '../../../services/file_picker_service.dart';
 import '../../../services/picture_tuning/picture_tuning_controller.dart';
 import '../../../services/scoped_player_prefs.dart';
@@ -523,13 +525,19 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     if (controller == null) return;
     final size = MediaQuery.sizeOf(context);
     final state = _state;
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
     controller
         .show(
           alignment: Alignment.centerRight,
           bare: true,
           barrierDismissible: false,
           constraints: BoxConstraints(maxWidth: PictureTuningPanel.widthFor(size.width), maxHeight: size.height),
-          builder: (_) => PictureTuningPanel(controller: tuning, statsInterval: const Duration(seconds: 1)),
+          builder: (_) => PictureTuningPanel(
+            controller: tuning,
+            statsInterval: const Duration(seconds: 1),
+            onCalibrate: () => unawaited(_startCalibration(controller, rootNavigator)),
+            calibrateLabel: t.calibration.calibrate,
+          ),
         )
         .whenComplete(() {
           final showControls = state.onShowControls;
@@ -547,6 +555,15 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         state.onCancelAutoHide?.call();
       }
     });
+  }
+
+  // Calibration (PLAN_SHA_95) needs the screen to itself: the film closes the
+  // way Back would (progress saved), then the calibration screen opens.
+  Future<void> _startCalibration(OverlaySheetController sheet, NavigatorState rootNavigator) async {
+    sheet.close();
+    final left = await PlaybackCoordinator.instance.stopVideoAndExit();
+    if (!left || !rootNavigator.mounted) return;
+    unawaited(rootNavigator.push(CalibrationScreen.route()));
   }
 
   // Sync adjustments open as a compact top bar instead of a sub-view.
