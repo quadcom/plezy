@@ -148,8 +148,8 @@ class _TouchExitPlayer extends FakeSyncPlayer {
   }
 }
 
-/// Mounts a player route over a `Browse` root with startup held by music
-/// arbitration and [player] already installed.
+/// Mounts a player route over a `Browse` root with startup held by the
+/// corner-box stop hook and [player] already installed.
 ///
 /// A second `VideoPlayerScreen` in this isolate never reaches `initialize` -
 /// it inherits the predecessor's native-channel release, which no longer
@@ -164,10 +164,10 @@ Future<({GlobalKey<VideoPlayerScreenState> key, GlobalKey<NavigatorState> naviga
   final navigator = GlobalKey<NavigatorState>();
   final initializationHold = Completer<void>();
   Future<void> holdInitialization() => initializationHold.future;
-  PlaybackCoordinator.instance.registerMusicSession(stopAndDispose: holdInitialization);
+  PlaybackCoordinator.instance.registerMiniVideo(stop: holdInitialization);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox.shrink());
-    PlaybackCoordinator.instance.unregisterMusicSession(holdInitialization);
+    PlaybackCoordinator.instance.unregisterMiniVideo(holdInitialization);
     if (!player.pauseGate.isCompleted) player.pauseGate.complete();
     if (!initializationHold.isCompleted) initializationHold.complete();
     await tester.pump();

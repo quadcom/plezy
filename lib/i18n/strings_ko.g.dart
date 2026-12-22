@@ -74,7 +74,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$ko liveTv = _Translations$liveTv$ko._(_root);
 	@override late final _Translations$collections$ko collections = _Translations$collections$ko._(_root);
 	@override late final _Translations$playlists$ko playlists = _Translations$playlists$ko._(_root);
-	@override late final _Translations$music$ko music = _Translations$music$ko._(_root);
 	@override late final _Translations$watchTogether$ko watchTogether = _Translations$watchTogether$ko._(_root);
 	@override late final _Translations$downloads$ko downloads = _Translations$downloads$ko._(_root);
 	@override late final _Translations$shaders$ko shaders = _Translations$shaders$ko._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get defaultQualityTitle => '기본 화질';
 	@override String get cellularQualityTitle => '셀룰러에서 기본 화질';
 	@override String get cellularQualitySameAsDefault => '기본 화질과 동일';
-	@override String get musicQualityTitle => '음악 음질';
 	@override String get subtitleStyling => '자막 스타일';
 	@override String get subtitleStylingDescription => '자막 모양을 사용자 지정합니다';
 	@override String get smallSkipDuration => '짧은 건너뛰기 시간';
@@ -308,8 +306,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin은 각 선택을 서버에 저장하고 계정의 선택 기억도 활성화합니다';
 	@override String get followServerTrackSelections => '서버의 에피소드별 트랙 선택 사용';
 	@override String get followServerTrackSelectionsDescription => '에피소드 전환 시 현재 선택을 유지하는 대신 서버에서 선택된 오디오와 자막을 적용합니다';
-	@override String get resumeMusicOnLaunch => '음악 세션 기억';
-	@override String get resumeMusicOnLaunchDescription => '앱 시작 시 마지막 곡을 멈춘 위치에서 일시정지 상태로 엽니다';
 	@override String get showChapterMarkersOnTimeline => '탐색 막대에 챕터 마커 표시';
 	@override String get showChapterMarkersOnTimelineDescription => '챕터 경계에서 탐색 막대 구분';
 	@override String get specialsOrdering => '에피소드 순서로 스페셜 표시';
@@ -1526,44 +1522,6 @@ class _Translations$playlists$ko extends Translations$playlists$en {
 	@override String get errorRemoving => '재생 목록에서 제거 실패';
 }
 
-// Path: music
-class _Translations$music$ko extends Translations$music$en {
-	_Translations$music$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => '앨범으로 이동';
-	@override String get goToArtist => '아티스트로 이동';
-	@override String get instantMix => '인스턴트 믹스';
-	@override String get playNext => '다음에 재생';
-	@override String get addToQueue => '대기열에 추가';
-	@override String discNumber({required Object n}) => '디스크 ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
-		other: '${n}곡',
-	);
-	@override String get nowPlaying => '재생 중';
-	@override String playingFrom({required Object title}) => '${title}에서 재생 중';
-	@override String get queue => '재생 대기열';
-	@override String get clearQueue => '대기열 비우기';
-	@override String get lyrics => '가사';
-	@override String get noLyrics => '가사 없음';
-	@override String get sleepTimer => '취침 타이머';
-	@override String get sleepTimerEndOfTrack => '곡 종료 시';
-	@override String sleepTimerMinutes({required Object n}) => '${n}분';
-	@override String get stopPlayback => '재생 중지';
-	@override String get previousTrack => '이전 곡';
-	@override String get nextTrack => '다음 곡';
-	@override String get repeat => '반복';
-	@override String get repeatAll => '전체 반복';
-	@override String get repeatOne => '한 곡 반복';
-	@override String get instantMixNoServer => '즉석 믹스에 사용할 수 있는 서버가 없습니다';
-	@override String get instantMixFailed => '인스턴트 믹스를 불러오지 못했습니다';
-	@override String get instantMixEmpty => '인스턴트 믹스에 트랙이 없습니다';
-	@override String noAudioUrl({required Object track}) => '${track}에 사용할 수 있는 오디오 URL이 없습니다';
-	@override late final _Translations$music$discography$ko discography = _Translations$music$discography$ko._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$ko extends Translations$watchTogether$en {
 	_Translations$watchTogether$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -1659,7 +1617,6 @@ class _Translations$downloads$ko extends Translations$downloads$en {
 	@override String get manage => '관리';
 	@override String get tvShows => 'TV 프로그램';
 	@override String get movies => '영화';
-	@override String get music => '음악';
 	@override String tracksQueued({required Object count}) => '${count}곡 다운로드 대기 중';
 	@override String get noDownloads => '다운로드 없음';
 	@override String get noDownloadsDescription => '다운로드한 콘텐츠는 오프라인 시청을 위해 여기에 표시됩니다';
@@ -2758,18 +2715,6 @@ class _Translations$liveTv$recordSettings$ko extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0이면 모든 에피소드 보관';
 }
 
-// Path: music.discography
-class _Translations$music$discography$ko extends Translations$music$discography$en {
-	_Translations$music$discography$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => '싱글 및 EP';
-	@override String get live => '라이브';
-	@override String get compilations => '컴필레이션';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$ko extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3161,7 +3106,6 @@ extension on TranslationsKo {
 			'settings.defaultQualityTitle' => '기본 화질',
 			'settings.cellularQualityTitle' => '셀룰러에서 기본 화질',
 			'settings.cellularQualitySameAsDefault' => '기본 화질과 동일',
-			'settings.musicQualityTitle' => '음악 음질',
 			'settings.subtitleStyling' => '자막 스타일',
 			'settings.subtitleStylingDescription' => '자막 모양을 사용자 지정합니다',
 			'settings.smallSkipDuration' => '짧은 건너뛰기 시간',
@@ -3175,8 +3119,6 @@ extension on TranslationsKo {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin은 각 선택을 서버에 저장하고 계정의 선택 기억도 활성화합니다',
 			'settings.followServerTrackSelections' => '서버의 에피소드별 트랙 선택 사용',
 			'settings.followServerTrackSelectionsDescription' => '에피소드 전환 시 현재 선택을 유지하는 대신 서버에서 선택된 오디오와 자막을 적용합니다',
-			'settings.resumeMusicOnLaunch' => '음악 세션 기억',
-			'settings.resumeMusicOnLaunchDescription' => '앱 시작 시 마지막 곡을 멈춘 위치에서 일시정지 상태로 엽니다',
 			'settings.showChapterMarkersOnTimeline' => '탐색 막대에 챕터 마커 표시',
 			'settings.showChapterMarkersOnTimelineDescription' => '챕터 경계에서 탐색 막대 구분',
 			'settings.specialsOrdering' => '에피소드 순서로 스페셜 표시',
@@ -3503,11 +3445,11 @@ extension on TranslationsKo {
 			'fileInfo.mediaType' => '미디어 유형',
 			'fileInfo.sourceKind' => '소스 종류',
 			'fileInfo.optimizedVersion' => '최적화 버전',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => '최적화 대상',
 			'fileInfo.deletedAt' => '삭제됨',
 			'fileInfo.remoteSource' => '원격 소스',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '무한 스트림',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4017,11 +3959,11 @@ extension on TranslationsKo {
 			'libraries.sortLabels.random' => '무작위',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '최신 에피소드 추가일',
 			'libraries.sortLabels.dateDownloaded' => '다운로드된 날짜',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => '크기',
 			'libraries.sortLabels.library' => '라이브러리',
 			'about.title' => '소개',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => '오픈소스 라이선스',
 			'about.versionLabel' => ({required Object version}) => '버전 ${version}',
 			'about.appDescription' => 'Flutter로 만든 아름다운 PlezyFin 클라이언트',
@@ -4325,35 +4267,6 @@ extension on TranslationsKo {
 			'playlists.errorDeleting' => '재생 목록 삭제 실패',
 			'playlists.errorReordering' => '재생 목록 항목 재정렬 실패',
 			'playlists.errorRemoving' => '재생 목록에서 제거 실패',
-			'music.goToAlbum' => '앨범으로 이동',
-			'music.goToArtist' => '아티스트로 이동',
-			'music.instantMix' => '인스턴트 믹스',
-			'music.playNext' => '다음에 재생',
-			'music.addToQueue' => '대기열에 추가',
-			'music.discNumber' => ({required Object n}) => '디스크 ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}곡', ), 
-			'music.nowPlaying' => '재생 중',
-			'music.playingFrom' => ({required Object title}) => '${title}에서 재생 중',
-			'music.queue' => '재생 대기열',
-			'music.clearQueue' => '대기열 비우기',
-			'music.lyrics' => '가사',
-			'music.noLyrics' => '가사 없음',
-			'music.sleepTimer' => '취침 타이머',
-			'music.sleepTimerEndOfTrack' => '곡 종료 시',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n}분',
-			'music.stopPlayback' => '재생 중지',
-			'music.previousTrack' => '이전 곡',
-			'music.nextTrack' => '다음 곡',
-			'music.repeat' => '반복',
-			'music.repeatAll' => '전체 반복',
-			'music.repeatOne' => '한 곡 반복',
-			'music.instantMixNoServer' => '즉석 믹스에 사용할 수 있는 서버가 없습니다',
-			'music.instantMixFailed' => '인스턴트 믹스를 불러오지 못했습니다',
-			'music.instantMixEmpty' => '인스턴트 믹스에 트랙이 없습니다',
-			'music.noAudioUrl' => ({required Object track}) => '${track}에 사용할 수 있는 오디오 URL이 없습니다',
-			'music.discography.singlesAndEps' => '싱글 및 EP',
-			'music.discography.live' => '라이브',
-			'music.discography.compilations' => '컴필레이션',
 			'watchTogether.title' => '함께 보기',
 			'watchTogether.description' => '친구 및 가족과 콘텐츠를 동시에 시청하세요',
 			'watchTogether.createSession' => '세션 생성',
@@ -4437,7 +4350,6 @@ extension on TranslationsKo {
 			'downloads.manage' => '관리',
 			'downloads.tvShows' => 'TV 프로그램',
 			'downloads.movies' => '영화',
-			'downloads.music' => '음악',
 			'downloads.tracksQueued' => ({required Object count}) => '${count}곡 다운로드 대기 중',
 			'downloads.noDownloads' => '다운로드 없음',
 			'downloads.noDownloadsDescription' => '다운로드한 콘텐츠는 오프라인 시청을 위해 여기에 표시됩니다',
@@ -4531,8 +4443,6 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.statusOk' => '백그라운드 실행 허용됨',
 			'downloads.backgroundWarning.statusBlocked' => '시스템 설정에 의해 차단됨',
 			'downloads.backgroundWarning.statusDegraded' => '시스템 설정에 의해 제한됨',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => '아직 확인하지 않음',
 			'downloads.backgroundWarning.settingsUnavailable' => '이 기기에서 시스템 설정을 열 수 없습니다',
 			'downloads.backgroundWarning.linkUnavailable' => '이 기기에서 dontkillmyapp.com을 열 수 없습니다',
@@ -4566,6 +4476,8 @@ extension on TranslationsKo {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?',
 			'companionRemote.title' => '컴패니언 리모컨',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name}에 연결됨',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '알 수 없는 기기',
 			'companionRemote.session.startingServer' => '원격 서버 시작 중...',
 			'companionRemote.session.hostAddress' => '호스트 주소',

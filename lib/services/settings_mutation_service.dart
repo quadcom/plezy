@@ -9,7 +9,6 @@ import '../utils/platform_detector.dart';
 import 'device_performance.dart';
 import 'discord_rpc_service.dart';
 import 'companion_remote/companion_remote_host_controller.dart';
-import 'music/music_playback_service.dart';
 import 'settings_service.dart';
 
 /// Runtime effect of one stored pref. [checkCurrent] must be called after
@@ -75,12 +74,6 @@ class SettingsMutationService {
       SettingsService.enableDiscordRPC,
       (_, settings, _) => DiscordRPCService.instance.setEnabled(settings.read(SettingsService.enableDiscordRPC)),
     ),
-    _SettingsEffect(SettingsService.musicVolume, (context, settings, _) async {
-      await context.read<MusicPlaybackService?>()?.setVolume(
-        settings.read(SettingsService.musicVolume),
-        persist: false,
-      );
-    }),
     _SettingsEffect(SettingsService.enableCompanionRemoteServer, _applyCompanionRemoteServer),
   ];
 

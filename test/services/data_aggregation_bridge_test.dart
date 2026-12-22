@@ -1009,7 +1009,7 @@ void main() {
       );
     });
 
-    test('per-library home rows include clip and music libraries and skip photo (#1476)', () async {
+    test('per-library home rows include clip libraries and skip music and photo (#1476)', () async {
       final captured = <Uri>[];
 
       final client = JellyfinClient.forTesting(
@@ -1068,30 +1068,17 @@ void main() {
       final hubs = result.hubs;
 
       expect(result.succeededServerIds, {'srv-1'});
-      expect(hubs.map((h) => h.identifier), [
-        'library.movies.recent',
-        'library.mv.recent',
-        'library.home-vids.recent',
-        'library.music.latestalbums',
-      ]);
+      expect(hubs.map((h) => h.identifier), ['library.movies.recent', 'library.mv.recent', 'library.home-vids.recent']);
       expect(hubs[1].items.single.kind, MediaKind.clip);
-      expect(hubs[3].items.single.kind, MediaKind.album);
       expect(
         captured.where((uri) => uri.path == '/Users/user-1/Items/Latest').map((uri) => uri.queryParameters['ParentId']),
-        ['movies', 'mv', 'home-vids', 'music'],
+        ['movies', 'mv', 'home-vids'],
       );
       expect(
         captured.where((uri) => uri.path == '/Items' && uri.queryParameters['Filters'] == 'IsPlayed'),
         isEmpty,
         reason: 'the home screen excludes playback-derived music rows',
       );
-      // Music Latest returns album FOLDER dtos — count/user-data fields would
-      // each cost a recursive per-album COUNT query (#1552).
-      final musicLatest = captured.singleWhere(
-        (uri) => uri.path == '/Users/user-1/Items/Latest' && uri.queryParameters['ParentId'] == 'music',
-      );
-      expect(musicLatest.queryParameters['Fields'], 'PremiereDate,OriginalTitle,SortName,DateCreated');
-      expect(musicLatest.queryParameters['EnableUserData'], 'false');
       // Video Latest rows carry the same risk: `/Items/Latest` groups a TV
       // library by series, so the rows are Series FOLDER dtos and the count
       // fields cost a per-row COUNT each (#1784). Watch state survives via

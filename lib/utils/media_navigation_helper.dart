@@ -10,7 +10,6 @@ import '../screens/media_detail_screen.dart';
 import '../screens/playlist/playlist_detail_screen.dart';
 import '../services/settings_service.dart';
 import 'catalog_navigation_helper.dart';
-import 'music_navigation.dart';
 import 'video_player_navigation.dart';
 
 /// Result of media navigation indicating what action was taken
@@ -133,8 +132,6 @@ bool shouldOpenEpisodeDetailsForActivation({
 /// For playlists, navigates to playlist detail screen.
 /// For collections, navigates to collection detail screen.
 /// For other types (shows), navigates to media detail screen.
-/// For artists/albums, navigates to the music detail screens; tracks start
-/// playback in their album queue.
 ///
 /// The [onRefresh] callback is invoked with the source item after returning
 /// from the detail screen, preserving its server-qualified identity.
@@ -197,20 +194,6 @@ Future<MediaNavigationResult> navigateToMediaItem(
       if (result == true) {
         return MediaNavigationResult.listRefreshNeeded;
       }
-      return MediaNavigationResult.navigated;
-
-    case MediaKind.artist:
-      await navigateToArtist(context, mi);
-      return MediaNavigationResult.navigated;
-
-    case MediaKind.album:
-      await navigateToAlbum(context, mi, isOffline: isOffline);
-      return MediaNavigationResult.navigated;
-
-    case MediaKind.track:
-      // Tracks start playback in their album queue instead of opening a
-      // detail surface.
-      await playTrackWithAlbumContext(context, mi);
       return MediaNavigationResult.navigated;
 
     case MediaKind.clip:

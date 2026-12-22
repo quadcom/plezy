@@ -74,7 +74,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$ja liveTv = _Translations$liveTv$ja._(_root);
 	@override late final _Translations$collections$ja collections = _Translations$collections$ja._(_root);
 	@override late final _Translations$playlists$ja playlists = _Translations$playlists$ja._(_root);
-	@override late final _Translations$music$ja music = _Translations$music$ja._(_root);
 	@override late final _Translations$watchTogether$ja watchTogether = _Translations$watchTogether$ja._(_root);
 	@override late final _Translations$downloads$ja downloads = _Translations$downloads$ja._(_root);
 	@override late final _Translations$shaders$ja shaders = _Translations$shaders$ja._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'デフォルト画質';
 	@override String get cellularQualityTitle => 'モバイルデータ通信時のデフォルト画質';
 	@override String get cellularQualitySameAsDefault => 'デフォルト画質と同じ';
-	@override String get musicQualityTitle => '音楽の音質';
 	@override String get subtitleStyling => '字幕スタイル';
 	@override String get subtitleStylingDescription => '字幕の外観をカスタマイズ';
 	@override String get smallSkipDuration => '短いスキップ時間';
@@ -308,8 +306,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFinは選択をサーバーに保存し、アカウントの「選択を記憶」も有効にします';
 	@override String get followServerTrackSelections => 'サーバーのエピソードごとのトラック選択を使用';
 	@override String get followServerTrackSelectionsDescription => 'エピソード切り替え時に、現在の選択を引き継ぐ代わりにサーバーで選択された音声と字幕を適用します';
-	@override String get resumeMusicOnLaunch => '音楽セッションを記憶';
-	@override String get resumeMusicOnLaunchDescription => 'アプリ起動時に最後の曲を停止位置で一時停止のまま開きます';
 	@override String get showChapterMarkersOnTimeline => 'シークバーにチャプターマーカーを表示';
 	@override String get showChapterMarkersOnTimelineDescription => 'チャプターの境界でシークバーを区切る';
 	@override String get specialsOrdering => 'エピソード順にスペシャルを表示';
@@ -1526,44 +1522,6 @@ class _Translations$playlists$ja extends Translations$playlists$en {
 	@override String get errorRemoving => 'プレイリストからの削除に失敗しました';
 }
 
-// Path: music
-class _Translations$music$ja extends Translations$music$en {
-	_Translations$music$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'アルバムへ移動';
-	@override String get goToArtist => 'アーティストへ移動';
-	@override String get instantMix => 'インスタントミックス';
-	@override String get playNext => '次に再生';
-	@override String get addToQueue => 'キューに追加';
-	@override String discNumber({required Object n}) => 'ディスク ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
-		other: '${n}曲',
-	);
-	@override String get nowPlaying => '再生中';
-	@override String playingFrom({required Object title}) => '${title}から再生';
-	@override String get queue => '再生キュー';
-	@override String get clearQueue => 'キューをクリア';
-	@override String get lyrics => '歌詞';
-	@override String get noLyrics => '歌詞がありません';
-	@override String get sleepTimer => 'スリープタイマー';
-	@override String get sleepTimerEndOfTrack => '曲の終わり';
-	@override String sleepTimerMinutes({required Object n}) => '${n} 分';
-	@override String get stopPlayback => '再生を停止';
-	@override String get previousTrack => '前の曲';
-	@override String get nextTrack => '次の曲';
-	@override String get repeat => 'リピート';
-	@override String get repeatAll => '全曲リピート';
-	@override String get repeatOne => '1曲リピート';
-	@override String get instantMixNoServer => 'インスタントミックスに利用できるサーバーがありません';
-	@override String get instantMixFailed => 'インスタントミックスを読み込めませんでした';
-	@override String get instantMixEmpty => 'インスタントミックスにトラックがありませんでした';
-	@override String noAudioUrl({required Object track}) => '${track}で利用可能な音声URLがありません';
-	@override late final _Translations$music$discography$ja discography = _Translations$music$discography$ja._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$ja extends Translations$watchTogether$en {
 	_Translations$watchTogether$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -1659,7 +1617,6 @@ class _Translations$downloads$ja extends Translations$downloads$en {
 	@override String get manage => '管理';
 	@override String get tvShows => 'テレビ番組';
 	@override String get movies => '映画';
-	@override String get music => '音楽';
 	@override String tracksQueued({required Object count}) => '${count} 曲をダウンロード待機中';
 	@override String get noDownloads => 'ダウンロードはまだありません';
 	@override String get noDownloadsDescription => 'ダウンロードしたコンテンツはここに表示され、オフラインで視聴できます';
@@ -2758,18 +2715,6 @@ class _Translations$liveTv$recordSettings$ja extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 ですべてのエピソードを保持';
 }
 
-// Path: music.discography
-class _Translations$music$discography$ja extends Translations$music$discography$en {
-	_Translations$music$discography$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'シングル・EP';
-	@override String get live => 'ライブ';
-	@override String get compilations => 'コンピレーション';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$ja extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3161,7 +3106,6 @@ extension on TranslationsJa {
 			'settings.defaultQualityTitle' => 'デフォルト画質',
 			'settings.cellularQualityTitle' => 'モバイルデータ通信時のデフォルト画質',
 			'settings.cellularQualitySameAsDefault' => 'デフォルト画質と同じ',
-			'settings.musicQualityTitle' => '音楽の音質',
 			'settings.subtitleStyling' => '字幕スタイル',
 			'settings.subtitleStylingDescription' => '字幕の外観をカスタマイズ',
 			'settings.smallSkipDuration' => '短いスキップ時間',
@@ -3175,8 +3119,6 @@ extension on TranslationsJa {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFinは選択をサーバーに保存し、アカウントの「選択を記憶」も有効にします',
 			'settings.followServerTrackSelections' => 'サーバーのエピソードごとのトラック選択を使用',
 			'settings.followServerTrackSelectionsDescription' => 'エピソード切り替え時に、現在の選択を引き継ぐ代わりにサーバーで選択された音声と字幕を適用します',
-			'settings.resumeMusicOnLaunch' => '音楽セッションを記憶',
-			'settings.resumeMusicOnLaunchDescription' => 'アプリ起動時に最後の曲を停止位置で一時停止のまま開きます',
 			'settings.showChapterMarkersOnTimeline' => 'シークバーにチャプターマーカーを表示',
 			'settings.showChapterMarkersOnTimelineDescription' => 'チャプターの境界でシークバーを区切る',
 			'settings.specialsOrdering' => 'エピソード順にスペシャルを表示',
@@ -3503,11 +3445,11 @@ extension on TranslationsJa {
 			'fileInfo.mediaType' => 'メディアタイプ',
 			'fileInfo.sourceKind' => 'ソース種別',
 			'fileInfo.optimizedVersion' => '最適化バージョン',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => '最適化ターゲット',
 			'fileInfo.deletedAt' => '削除済み',
 			'fileInfo.remoteSource' => 'リモートソース',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '無限ストリーム',
 			'fileInfo.directPlay' => 'ダイレクト再生',
 			'fileInfo.directStream' => 'ダイレクトストリーム',
@@ -4017,11 +3959,11 @@ extension on TranslationsJa {
 			'libraries.sortLabels.random' => 'ランダム',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新エピソード追加日',
 			'libraries.sortLabels.dateDownloaded' => 'ダウンロード日',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'サイズ',
 			'libraries.sortLabels.library' => 'ライブラリ',
 			'about.title' => 'アプリについて',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'オープンソースライセンス',
 			'about.versionLabel' => ({required Object version}) => 'バージョン ${version}',
 			'about.appDescription' => 'Flutter製の美しいPlezyFinクライアント',
@@ -4325,35 +4267,6 @@ extension on TranslationsJa {
 			'playlists.errorDeleting' => 'プレイリストの削除に失敗しました',
 			'playlists.errorReordering' => 'プレイリストアイテムの並べ替えに失敗しました',
 			'playlists.errorRemoving' => 'プレイリストからの削除に失敗しました',
-			'music.goToAlbum' => 'アルバムへ移動',
-			'music.goToArtist' => 'アーティストへ移動',
-			'music.instantMix' => 'インスタントミックス',
-			'music.playNext' => '次に再生',
-			'music.addToQueue' => 'キューに追加',
-			'music.discNumber' => ({required Object n}) => 'ディスク ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}曲', ), 
-			'music.nowPlaying' => '再生中',
-			'music.playingFrom' => ({required Object title}) => '${title}から再生',
-			'music.queue' => '再生キュー',
-			'music.clearQueue' => 'キューをクリア',
-			'music.lyrics' => '歌詞',
-			'music.noLyrics' => '歌詞がありません',
-			'music.sleepTimer' => 'スリープタイマー',
-			'music.sleepTimerEndOfTrack' => '曲の終わり',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} 分',
-			'music.stopPlayback' => '再生を停止',
-			'music.previousTrack' => '前の曲',
-			'music.nextTrack' => '次の曲',
-			'music.repeat' => 'リピート',
-			'music.repeatAll' => '全曲リピート',
-			'music.repeatOne' => '1曲リピート',
-			'music.instantMixNoServer' => 'インスタントミックスに利用できるサーバーがありません',
-			'music.instantMixFailed' => 'インスタントミックスを読み込めませんでした',
-			'music.instantMixEmpty' => 'インスタントミックスにトラックがありませんでした',
-			'music.noAudioUrl' => ({required Object track}) => '${track}で利用可能な音声URLがありません',
-			'music.discography.singlesAndEps' => 'シングル・EP',
-			'music.discography.live' => 'ライブ',
-			'music.discography.compilations' => 'コンピレーション',
 			'watchTogether.title' => '一緒に見る',
 			'watchTogether.description' => '友達や家族と同期してコンテンツを視聴',
 			'watchTogether.createSession' => 'セッションを作成',
@@ -4437,7 +4350,6 @@ extension on TranslationsJa {
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => 'テレビ番組',
 			'downloads.movies' => '映画',
-			'downloads.music' => '音楽',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} 曲をダウンロード待機中',
 			'downloads.noDownloads' => 'ダウンロードはまだありません',
 			'downloads.noDownloadsDescription' => 'ダウンロードしたコンテンツはここに表示され、オフラインで視聴できます',
@@ -4531,8 +4443,6 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.statusOk' => 'バックグラウンドで実行可能',
 			'downloads.backgroundWarning.statusBlocked' => 'システム設定によりブロック',
 			'downloads.backgroundWarning.statusDegraded' => 'システム設定により制限',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => '未確認',
 			'downloads.backgroundWarning.settingsUnavailable' => 'この端末ではシステム設定を開けませんでした',
 			'downloads.backgroundWarning.linkUnavailable' => 'この端末ではdontkillmyapp.comを開けませんでした',
@@ -4566,6 +4476,8 @@ extension on TranslationsJa {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '「${name}」を削除しますか？',
 			'companionRemote.title' => 'コンパニオンリモート',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name}に接続中',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '不明なデバイス',
 			'companionRemote.session.startingServer' => 'リモートサーバーを起動中…',
 			'companionRemote.session.hostAddress' => 'ホストアドレス',

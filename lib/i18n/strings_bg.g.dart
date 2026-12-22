@@ -74,7 +74,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$bg liveTv = _Translations$liveTv$bg._(_root);
 	@override late final _Translations$collections$bg collections = _Translations$collections$bg._(_root);
 	@override late final _Translations$playlists$bg playlists = _Translations$playlists$bg._(_root);
-	@override late final _Translations$music$bg music = _Translations$music$bg._(_root);
 	@override late final _Translations$watchTogether$bg watchTogether = _Translations$watchTogether$bg._(_root);
 	@override late final _Translations$downloads$bg downloads = _Translations$downloads$bg._(_root);
 	@override late final _Translations$shaders$bg shaders = _Translations$shaders$bg._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Качество по подразбиране';
 	@override String get cellularQualityTitle => 'Качество по подразбиране при мобилни данни';
 	@override String get cellularQualitySameAsDefault => 'Същото като качеството по подразбиране';
-	@override String get musicQualityTitle => 'Качество на музиката';
 	@override String get subtitleStyling => 'Стил на субтитрите';
 	@override String get subtitleStylingDescription => 'Настройване на вида на субтитрите';
 	@override String get smallSkipDuration => 'Малко прескачане';
@@ -308,8 +306,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin записва всеки избор на сървъра и също включва „Запомняне на изборите“ за акаунта';
 	@override String get followServerTrackSelections => 'Използвай избора на пътечки от сървъра за всеки епизод';
 	@override String get followServerTrackSelectionsDescription => 'При смяна на епизода прилагай избраните на сървъра аудио и субтитри, вместо да се пренася текущият избор';
-	@override String get resumeMusicOnLaunch => 'Запомняне на музикалната сесия';
-	@override String get resumeMusicOnLaunchDescription => 'При стартиране на приложението отваряй последната песен на пауза от мястото, докъдето е стигнала';
 	@override String get showChapterMarkersOnTimeline => 'Показвай маркери на глави върху времевата линия';
 	@override String get showChapterMarkersOnTimelineDescription => 'Разделяй времевата линия на сегменти по границите на главите';
 	@override String get specialsOrdering => 'Специални епизоди в реда на епизодите';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$bg extends Translations$playlists$en {
 	@override String get errorRemoving => 'Неуспешно премахване от плейлист';
 }
 
-// Path: music
-class _Translations$music$bg extends Translations$music$en {
-	_Translations$music$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Към албума';
-	@override String get goToArtist => 'Към изпълнителя';
-	@override String get instantMix => 'Мигновен микс';
-	@override String get playNext => 'Пусни следващото';
-	@override String get addToQueue => 'Добави към опашката';
-	@override String discNumber({required Object n}) => 'Диск ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
-		one: '${n} песен',
-		other: '${n} песни',
-	);
-	@override String get nowPlaying => 'Сега се възпроизвежда';
-	@override String playingFrom({required Object title}) => 'Възпроизвеждане от ${title}';
-	@override String get queue => 'Опашка';
-	@override String get clearQueue => 'Изчисти опашката';
-	@override String get lyrics => 'Текст на песента';
-	@override String get noLyrics => 'Няма наличен текст на песента';
-	@override String get sleepTimer => 'Таймер за заспиване';
-	@override String get sleepTimerEndOfTrack => 'Край на песента';
-	@override String sleepTimerMinutes({required Object n}) => '${n} минути';
-	@override String get stopPlayback => 'Спри възпроизвеждането';
-	@override String get previousTrack => 'Предишна песен';
-	@override String get nextTrack => 'Следваща песен';
-	@override String get repeat => 'Повтаряне';
-	@override String get repeatAll => 'Повтаряне на всички';
-	@override String get repeatOne => 'Повтаряне на една';
-	@override String get instantMixNoServer => 'Няма наличен сървър за незабавен микс';
-	@override String get instantMixFailed => 'Мигновеният микс не можа да бъде зареден';
-	@override String get instantMixEmpty => 'Мигновеният микс не върна песни';
-	@override String noAudioUrl({required Object track}) => 'Няма наличен URL за аудиото на ${track}';
-	@override late final _Translations$music$discography$bg discography = _Translations$music$discography$bg._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$bg extends Translations$watchTogether$en {
 	_Translations$watchTogether$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$bg extends Translations$downloads$en {
 	@override String get manage => 'Управление';
 	@override String get tvShows => 'ТВ сериали';
 	@override String get movies => 'Филми';
-	@override String get music => 'Музика';
 	@override String tracksQueued({required Object count}) => '${count} песни в опашката за изтегляне';
 	@override String get noDownloads => 'Все още няма изтегляния';
 	@override String get noDownloadsDescription => 'Изтегленото съдържание ще се показва тук за офлайн гледане';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$bg extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 запазва всички епизоди';
 }
 
-// Path: music.discography
-class _Translations$music$discography$bg extends Translations$music$discography$en {
-	_Translations$music$discography$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Сингли и EP';
-	@override String get live => 'Концертни';
-	@override String get compilations => 'Компилации';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$bg extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsBg {
 			'settings.defaultQualityTitle' => 'Качество по подразбиране',
 			'settings.cellularQualityTitle' => 'Качество по подразбиране при мобилни данни',
 			'settings.cellularQualitySameAsDefault' => 'Същото като качеството по подразбиране',
-			'settings.musicQualityTitle' => 'Качество на музиката',
 			'settings.subtitleStyling' => 'Стил на субтитрите',
 			'settings.subtitleStylingDescription' => 'Настройване на вида на субтитрите',
 			'settings.smallSkipDuration' => 'Малко прескачане',
@@ -3186,8 +3129,6 @@ extension on TranslationsBg {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin записва всеки избор на сървъра и също включва „Запомняне на изборите“ за акаунта',
 			'settings.followServerTrackSelections' => 'Използвай избора на пътечки от сървъра за всеки епизод',
 			'settings.followServerTrackSelectionsDescription' => 'При смяна на епизода прилагай избраните на сървъра аудио и субтитри, вместо да се пренася текущият избор',
-			'settings.resumeMusicOnLaunch' => 'Запомняне на музикалната сесия',
-			'settings.resumeMusicOnLaunchDescription' => 'При стартиране на приложението отваряй последната песен на пауза от мястото, докъдето е стигнала',
 			'settings.showChapterMarkersOnTimeline' => 'Показвай маркери на глави върху времевата линия',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Разделяй времевата линия на сегменти по границите на главите',
 			'settings.specialsOrdering' => 'Специални епизоди в реда на епизодите',
@@ -3514,11 +3455,11 @@ extension on TranslationsBg {
 			'fileInfo.mediaType' => 'Тип медия',
 			'fileInfo.sourceKind' => 'Вид източник',
 			'fileInfo.optimizedVersion' => 'Оптимизирана версия',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Цел на оптимизацията',
 			'fileInfo.deletedAt' => 'Изтрит',
 			'fileInfo.remoteSource' => 'Отдалечен източник',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Безкраен поток',
 			'fileInfo.directPlay' => 'Директно възпроизвеждане',
 			'fileInfo.directStream' => 'Директен поток',
@@ -4028,11 +3969,11 @@ extension on TranslationsBg {
 			'libraries.sortLabels.random' => 'Случайно',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата на добавяне на последния епизод',
 			'libraries.sortLabels.dateDownloaded' => 'Дата на изтегляне',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Размер',
 			'libraries.sortLabels.library' => 'Библиотека',
 			'about.title' => 'Относно',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Лицензи с отворен код',
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красив клиент за PlezyFin, създаден с Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsBg {
 			'playlists.errorDeleting' => 'Неуспешно изтриване на плейлист',
 			'playlists.errorReordering' => 'Неуспешно пренареждане на елемент в плейлиста',
 			'playlists.errorRemoving' => 'Неуспешно премахване от плейлист',
-			'music.goToAlbum' => 'Към албума',
-			'music.goToArtist' => 'Към изпълнителя',
-			'music.instantMix' => 'Мигновен микс',
-			'music.playNext' => 'Пусни следващото',
-			'music.addToQueue' => 'Добави към опашката',
-			'music.discNumber' => ({required Object n}) => 'Диск ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} песен', other: '${n} песни', ), 
-			'music.nowPlaying' => 'Сега се възпроизвежда',
-			'music.playingFrom' => ({required Object title}) => 'Възпроизвеждане от ${title}',
-			'music.queue' => 'Опашка',
-			'music.clearQueue' => 'Изчисти опашката',
-			'music.lyrics' => 'Текст на песента',
-			'music.noLyrics' => 'Няма наличен текст на песента',
-			'music.sleepTimer' => 'Таймер за заспиване',
-			'music.sleepTimerEndOfTrack' => 'Край на песента',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} минути',
-			'music.stopPlayback' => 'Спри възпроизвеждането',
-			'music.previousTrack' => 'Предишна песен',
-			'music.nextTrack' => 'Следваща песен',
-			'music.repeat' => 'Повтаряне',
-			'music.repeatAll' => 'Повтаряне на всички',
-			'music.repeatOne' => 'Повтаряне на една',
-			'music.instantMixNoServer' => 'Няма наличен сървър за незабавен микс',
-			'music.instantMixFailed' => 'Мигновеният микс не можа да бъде зареден',
-			'music.instantMixEmpty' => 'Мигновеният микс не върна песни',
-			'music.noAudioUrl' => ({required Object track}) => 'Няма наличен URL за аудиото на ${track}',
-			'music.discography.singlesAndEps' => 'Сингли и EP',
-			'music.discography.live' => 'Концертни',
-			'music.discography.compilations' => 'Компилации',
 			'watchTogether.title' => 'Гледане заедно',
 			'watchTogether.description' => 'Гледайте съдържание синхронизирано с приятели и семейство',
 			'watchTogether.createSession' => 'Създай сесия',
@@ -4448,7 +4360,6 @@ extension on TranslationsBg {
 			'downloads.manage' => 'Управление',
 			'downloads.tvShows' => 'ТВ сериали',
 			'downloads.movies' => 'Филми',
-			'downloads.music' => 'Музика',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} песни в опашката за изтегляне',
 			'downloads.noDownloads' => 'Все още няма изтегляния',
 			'downloads.noDownloadsDescription' => 'Изтегленото съдържание ще се показва тук за офлайн гледане',
@@ -4542,8 +4453,6 @@ extension on TranslationsBg {
 			'downloads.backgroundWarning.statusOk' => 'Разрешена е работа във фонов режим',
 			'downloads.backgroundWarning.statusBlocked' => 'Блокирани от системните настройки',
 			'downloads.backgroundWarning.statusDegraded' => 'Ограничени от системните настройки',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Все още не е проверено',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Системните настройки не можаха да се отворят на това устройство',
 			'downloads.backgroundWarning.linkUnavailable' => 'dontkillmyapp.com не можа да се отвори на това устройство',
@@ -4577,6 +4486,8 @@ extension on TranslationsBg {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Да се изтрие ли "${name}"?',
 			'companionRemote.title' => 'Дистанционно управление',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Връзка с ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Непознато устройство',
 			'companionRemote.session.startingServer' => 'Стартиране на сървър за дистанционно управление...',
 			'companionRemote.session.hostAddress' => 'Адрес на хоста',

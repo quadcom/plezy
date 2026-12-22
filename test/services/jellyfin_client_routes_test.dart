@@ -540,24 +540,6 @@ void main() {
   });
 
   group('feature gates', () {
-    test('lyrics come from the lyrics route', () async {
-      final requests = _RequestCapture(
-        (_) => jsonResponse({
-          'Lyrics': [
-            {'Text': 'Line one'},
-          ],
-        }),
-      );
-      final client = testJellyfinClient(handler: requests.handle);
-      addTearDown(client.close);
-
-      final lyrics = await client.fetchLyrics(_item(kind: MediaKind.track));
-
-      expect(requests.log, ['GET /Audio/item-1/Lyrics?']);
-      expect(lyrics, isNotNull);
-      expect(lyrics!.lines.map((line) => line.text).toList(), ['Line one']);
-    });
-
     test('Jellyfin keeps requesting native media segments for playback markers', () async {
       final requests = _RequestCapture((request) {
         if (request.url.path == '/Users/user-1/Items/item-1') {

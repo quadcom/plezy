@@ -74,7 +74,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$liveTv$zh liveTv = Translations$liveTv$zh.internal(_root);
 	@override late final Translations$collections$zh collections = Translations$collections$zh.internal(_root);
 	@override late final Translations$playlists$zh playlists = Translations$playlists$zh.internal(_root);
-	@override late final Translations$music$zh music = Translations$music$zh.internal(_root);
 	@override late final Translations$watchTogether$zh watchTogether = Translations$watchTogether$zh.internal(_root);
 	@override late final Translations$downloads$zh downloads = Translations$downloads$zh.internal(_root);
 	@override late final Translations$shaders$zh shaders = Translations$shaders$zh.internal(_root);
@@ -294,7 +293,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get defaultQualityTitle => '默认画质';
 	@override String get cellularQualityTitle => '移动网络默认画质';
 	@override String get cellularQualitySameAsDefault => '与默认画质相同';
-	@override String get musicQualityTitle => '音乐音质';
 	@override String get subtitleStyling => '字幕样式';
 	@override String get subtitleStylingDescription => '调整字幕外观';
 	@override String get smallSkipDuration => '短跳过时长';
@@ -308,8 +306,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin 会将每个选择保存在服务器上，并开启账户的“记住选择”';
 	@override String get followServerTrackSelections => '使用服务器为每集选择的轨道';
 	@override String get followServerTrackSelectionsDescription => '切换剧集时，应用服务器上为该集选择的音频和字幕，而不是沿用当前选择';
-	@override String get resumeMusicOnLaunch => '记住音乐会话';
-	@override String get resumeMusicOnLaunchDescription => '应用启动时，将上次播放的歌曲在停止位置以暂停状态打开';
 	@override String get showChapterMarkersOnTimeline => '在进度条上显示章节标记';
 	@override String get showChapterMarkersOnTimelineDescription => '按章节边界分段显示进度条';
 	@override String get specialsOrdering => '特别篇按剧集顺序';
@@ -1526,44 +1522,6 @@ class Translations$playlists$zh extends Translations$playlists$en {
 	@override String get errorRemoving => '从播放列表中移除失败';
 }
 
-// Path: music
-class Translations$music$zh extends Translations$music$en {
-	Translations$music$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => '前往专辑';
-	@override String get goToArtist => '前往艺术家';
-	@override String get instantMix => '即时混合播放';
-	@override String get playNext => '下一首播放';
-	@override String get addToQueue => '添加到队列';
-	@override String discNumber({required Object n}) => '碟片 ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		other: '${n} 首',
-	);
-	@override String get nowPlaying => '正在播放';
-	@override String playingFrom({required Object title}) => '播放来源：${title}';
-	@override String get queue => '播放队列';
-	@override String get clearQueue => '清空队列';
-	@override String get lyrics => '歌词';
-	@override String get noLyrics => '暂无歌词';
-	@override String get sleepTimer => '睡眠定时器';
-	@override String get sleepTimerEndOfTrack => '当前曲目结束时';
-	@override String sleepTimerMinutes({required Object n}) => '${n} 分钟';
-	@override String get stopPlayback => '停止播放';
-	@override String get previousTrack => '上一首';
-	@override String get nextTrack => '下一首';
-	@override String get repeat => '循环';
-	@override String get repeatAll => '列表循环';
-	@override String get repeatOne => '单曲循环';
-	@override String get instantMixNoServer => '没有可用于即时混合的服务器';
-	@override String get instantMixFailed => '加载即时混合失败';
-	@override String get instantMixEmpty => '即时混合没有生成任何曲目';
-	@override String noAudioUrl({required Object track}) => '没有可供 ${track} 使用的音频 URL';
-	@override late final Translations$music$discography$zh discography = Translations$music$discography$zh.internal(_root);
-}
-
 // Path: watchTogether
 class Translations$watchTogether$zh extends Translations$watchTogether$en {
 	Translations$watchTogether$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1659,7 +1617,6 @@ class Translations$downloads$zh extends Translations$downloads$en {
 	@override String get manage => '管理';
 	@override String get tvShows => '电视剧';
 	@override String get movies => '电影';
-	@override String get music => '音乐';
 	@override String tracksQueued({required Object count}) => '${count} 首曲目已加入下载队列';
 	@override String get noDownloads => '暂无下载';
 	@override String get noDownloadsDescription => '下载的内容将在此处显示以供离线观看';
@@ -2758,18 +2715,6 @@ class Translations$liveTv$recordSettings$zh extends Translations$liveTv$recordSe
 	@override String get keepUpToHint => '0 表示保留全部剧集';
 }
 
-// Path: music.discography
-class Translations$music$discography$zh extends Translations$music$discography$en {
-	Translations$music$discography$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => '单曲和 EP';
-	@override String get live => '现场';
-	@override String get compilations => '合集';
-}
-
 // Path: watchTogether.errors
 class Translations$watchTogether$errors$zh extends Translations$watchTogether$errors$en {
 	Translations$watchTogether$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3161,7 +3106,6 @@ extension on TranslationsZh {
 			'settings.defaultQualityTitle' => '默认画质',
 			'settings.cellularQualityTitle' => '移动网络默认画质',
 			'settings.cellularQualitySameAsDefault' => '与默认画质相同',
-			'settings.musicQualityTitle' => '音乐音质',
 			'settings.subtitleStyling' => '字幕样式',
 			'settings.subtitleStylingDescription' => '调整字幕外观',
 			'settings.smallSkipDuration' => '短跳过时长',
@@ -3175,8 +3119,6 @@ extension on TranslationsZh {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin 会将每个选择保存在服务器上，并开启账户的“记住选择”',
 			'settings.followServerTrackSelections' => '使用服务器为每集选择的轨道',
 			'settings.followServerTrackSelectionsDescription' => '切换剧集时，应用服务器上为该集选择的音频和字幕，而不是沿用当前选择',
-			'settings.resumeMusicOnLaunch' => '记住音乐会话',
-			'settings.resumeMusicOnLaunchDescription' => '应用启动时，将上次播放的歌曲在停止位置以暂停状态打开',
 			'settings.showChapterMarkersOnTimeline' => '在进度条上显示章节标记',
 			'settings.showChapterMarkersOnTimelineDescription' => '按章节边界分段显示进度条',
 			'settings.specialsOrdering' => '特别篇按剧集顺序',
@@ -3503,11 +3445,11 @@ extension on TranslationsZh {
 			'fileInfo.mediaType' => '媒体类型',
 			'fileInfo.sourceKind' => '来源类型',
 			'fileInfo.optimizedVersion' => '优化版本',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => '优化目标',
 			'fileInfo.deletedAt' => '已删除',
 			'fileInfo.remoteSource' => '远程来源',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '无限流',
 			'fileInfo.directPlay' => '直接播放',
 			'fileInfo.directStream' => '直接串流',
@@ -4017,11 +3959,11 @@ extension on TranslationsZh {
 			'libraries.sortLabels.random' => '随机',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新一集添加日期',
 			'libraries.sortLabels.dateDownloaded' => '下载日期',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => '大小',
 			'libraries.sortLabels.library' => '媒体库',
 			'about.title' => '关于',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => '开源许可证',
 			'about.versionLabel' => ({required Object version}) => '版本 ${version}',
 			'about.appDescription' => '一款精美的 Flutter PlezyFin 客户端',
@@ -4325,35 +4267,6 @@ extension on TranslationsZh {
 			'playlists.errorDeleting' => '删除播放列表失败',
 			'playlists.errorReordering' => '重新排序播放列表项目失败',
 			'playlists.errorRemoving' => '从播放列表中移除失败',
-			'music.goToAlbum' => '前往专辑',
-			'music.goToArtist' => '前往艺术家',
-			'music.instantMix' => '即时混合播放',
-			'music.playNext' => '下一首播放',
-			'music.addToQueue' => '添加到队列',
-			'music.discNumber' => ({required Object n}) => '碟片 ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 首', ), 
-			'music.nowPlaying' => '正在播放',
-			'music.playingFrom' => ({required Object title}) => '播放来源：${title}',
-			'music.queue' => '播放队列',
-			'music.clearQueue' => '清空队列',
-			'music.lyrics' => '歌词',
-			'music.noLyrics' => '暂无歌词',
-			'music.sleepTimer' => '睡眠定时器',
-			'music.sleepTimerEndOfTrack' => '当前曲目结束时',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} 分钟',
-			'music.stopPlayback' => '停止播放',
-			'music.previousTrack' => '上一首',
-			'music.nextTrack' => '下一首',
-			'music.repeat' => '循环',
-			'music.repeatAll' => '列表循环',
-			'music.repeatOne' => '单曲循环',
-			'music.instantMixNoServer' => '没有可用于即时混合的服务器',
-			'music.instantMixFailed' => '加载即时混合失败',
-			'music.instantMixEmpty' => '即时混合没有生成任何曲目',
-			'music.noAudioUrl' => ({required Object track}) => '没有可供 ${track} 使用的音频 URL',
-			'music.discography.singlesAndEps' => '单曲和 EP',
-			'music.discography.live' => '现场',
-			'music.discography.compilations' => '合集',
 			'watchTogether.title' => '一起看',
 			'watchTogether.description' => '与朋友和家人同步观看内容',
 			'watchTogether.createSession' => '创建会话',
@@ -4437,7 +4350,6 @@ extension on TranslationsZh {
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => '电视剧',
 			'downloads.movies' => '电影',
-			'downloads.music' => '音乐',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} 首曲目已加入下载队列',
 			'downloads.noDownloads' => '暂无下载',
 			'downloads.noDownloadsDescription' => '下载的内容将在此处显示以供离线观看',
@@ -4531,8 +4443,6 @@ extension on TranslationsZh {
 			'downloads.backgroundWarning.statusOk' => '允许在后台运行',
 			'downloads.backgroundWarning.statusBlocked' => '已被系统设置阻止',
 			'downloads.backgroundWarning.statusDegraded' => '受系统设置限制',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => '尚未检查',
 			'downloads.backgroundWarning.settingsUnavailable' => '无法在此设备上打开系统设置',
 			'downloads.backgroundWarning.linkUnavailable' => '无法在此设备上打开 dontkillmyapp.com',
@@ -4566,6 +4476,8 @@ extension on TranslationsZh {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '删除“${name}”？',
 			'companionRemote.title' => '遥控器',
 			'companionRemote.connectedTo' => ({required Object name}) => '已连接到 ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '未知设备',
 			'companionRemote.session.startingServer' => '正在启动远程服务器…',
 			'companionRemote.session.hostAddress' => '主机地址',

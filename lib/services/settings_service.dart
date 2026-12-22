@@ -34,7 +34,6 @@ export 'base_shared_preferences_service.dart'
         EnumPref,
         NullableEnumPref,
         JsonPref;
-import '../models/audio_quality_preset.dart';
 import '../media/download_conversion.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
@@ -695,19 +694,6 @@ class SettingsService extends BaseSharedPreferencesService {
     values: TranscodeQualityPreset.values,
   );
 
-  static const musicQualityPreset = EnumPref<AudioQualityPreset>(
-    'music_quality_preset',
-    values: AudioQualityPreset.values,
-    defaultValue: AudioQualityPreset.original,
-  );
-
-  /// Music player volume (0–100), independent of the video player's
-  /// [volume] so desktop music listening levels don't drag video loudness
-  /// around.
-  static const musicVolume = DoublePref('music_volume', defaultValue: 100.0);
-
-  /// Restore the last music session parked-paused on launch (#2148).
-  static const resumeMusicOnLaunch = BoolPref('resume_music_on_launch', defaultValue: true);
   static const autoPlayNextEpisode = BoolPref('auto_play_next_episode', defaultValue: true);
 
   /// Shuffled video queues start every episode at 0:00 instead of resuming
@@ -1416,8 +1402,6 @@ class SettingsService extends BaseSharedPreferencesService {
     oldSchoolSmoothAudio,
     tunneledPlayback,
     dvConversionMode,
-    musicVolume,
-    resumeMusicOnLaunch,
     autoPlayNextEpisode,
     playNextCountdown,
     shuffleStartsFromBeginning,
@@ -1503,7 +1487,6 @@ class SettingsService extends BaseSharedPreferencesService {
     autoRemoveWatchedDownloads,
     defaultQualityPreset,
     cellularQualityPreset,
-    musicQualityPreset,
     liveTvDefaultFavorites,
     matchRefreshRate,
     matchDynamicRange,
@@ -1576,7 +1559,7 @@ class SettingsService extends BaseSharedPreferencesService {
     'auto_skip_delay' => (1, 30),
     'subtitle_font_size' => (10, 80),
     'subtitle_border_size' => (0, 5),
-    'subtitle_position' || 'subtitle_background_opacity' || 'music_volume' => (0, 100),
+    'subtitle_position' || 'subtitle_background_opacity' => (0, 100),
     'volume' => (0, 300),
     'max_volume' => (100, 300),
     'downmix_center_boost' => (0, 12),

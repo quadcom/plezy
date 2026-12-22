@@ -1,15 +1,7 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
-import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/jellyfin_mappers.dart';
-
-import '../test_helpers/backend_client_fixtures.dart';
 
 const _serverId = 'jf-machine-1';
 
@@ -66,13 +58,6 @@ Map<String, dynamic> _albumJson() => {
   'ImageTags': {'Primary': '233dccb8ad84d8ac473dbffb86c35e6c'},
   'MediaType': 'Unknown',
 };
-
-JellyfinConnection _conn() => testJellyfinConnection(
-  userName: 'edde',
-  accessToken: 'tok-abc',
-  deviceId: 'dev-xyz',
-  createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-);
 
 void main() {
   group('JellyfinMappers.mediaItem music mapping', () {
@@ -183,69 +168,6 @@ void main() {
       expect(item.parentTitle, 'Season 1');
       expect(item.grandparentId, 'series-1');
       expect(item.grandparentTitle, 'Show');
-    });
-  });
-
-  group('JellyfinClient.fetchLyrics', () {
-    JellyfinClient clientWith(Future<http.Response> Function(http.Request) handler) =>
-        JellyfinClient.forTesting(connection: _conn(), httpClient: MockClient(handler));
-
-    final track = JellyfinMappers.mediaItem(_audioJson(), serverId: ServerId(_serverId), absolutizer: null)!;
-
-    test('parses tick offsets to ms and infers synced from Start presence', () async {
-      final client = clientWith((request) async {
-        expect(request.url.path, '/Audio/425f9ab168792a3be733d169b770853f/Lyrics');
-        return http.Response(
-          jsonEncode({
-            'Metadata': <String, dynamic>{},
-            'Lyrics': [
-              {'Text': 'First light breaking over the test grid', 'Start': 5000000},
-              {'Text': 'Synthetic voices humming in time', 'Start': 40000000},
-            ],
-          }),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      });
-      addTearDown(client.close);
-
-      final lyrics = await client.fetchLyrics(track);
-
-      expect(lyrics, isNotNull);
-      expect(lyrics!.synced, isTrue);
-      expect(lyrics.lines, hasLength(2));
-      expect(lyrics.lines.first.text, 'First light breaking over the test grid');
-      expect(lyrics.lines.first.startMs, 500);
-      expect(lyrics.lines[1].startMs, 4000);
-    });
-
-    test('treats missing Start offsets as unsynced plain text', () async {
-      final client = clientWith((request) async {
-        return http.Response(
-          jsonEncode({
-            'Lyrics': [
-              {'Text': 'Line one'},
-              {'Text': 'Line two'},
-            ],
-          }),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      });
-      addTearDown(client.close);
-
-      final lyrics = await client.fetchLyrics(track);
-
-      expect(lyrics, isNotNull);
-      expect(lyrics!.synced, isFalse);
-      expect(lyrics.lines.map((l) => l.startMs), everyElement(isNull));
-    });
-
-    test('returns null on 404 (track has no lyrics)', () async {
-      final client = clientWith((request) async => http.Response('Not Found', 404));
-      addTearDown(client.close);
-
-      expect(await client.fetchLyrics(track), isNull);
     });
   });
 }

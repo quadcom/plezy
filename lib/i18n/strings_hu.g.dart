@@ -74,7 +74,6 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$hu liveTv = _Translations$liveTv$hu._(_root);
 	@override late final _Translations$collections$hu collections = _Translations$collections$hu._(_root);
 	@override late final _Translations$playlists$hu playlists = _Translations$playlists$hu._(_root);
-	@override late final _Translations$music$hu music = _Translations$music$hu._(_root);
 	@override late final _Translations$watchTogether$hu watchTogether = _Translations$watchTogether$hu._(_root);
 	@override late final _Translations$downloads$hu downloads = _Translations$downloads$hu._(_root);
 	@override late final _Translations$shaders$hu shaders = _Translations$shaders$hu._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Alapértelmezett minőség';
 	@override String get cellularQualityTitle => 'Alapértelmezett minőség mobilhálózaton';
 	@override String get cellularQualitySameAsDefault => 'Ugyanaz, mint az alapértelmezett minőség';
-	@override String get musicQualityTitle => 'Zene minősége';
 	@override String get subtitleStyling => 'Feliratok stílusa';
 	@override String get subtitleStylingDescription => 'Feliratok megjelenésének testreszabása';
 	@override String get smallSkipDuration => 'Kis ugrás időtartama';
@@ -308,8 +306,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'A PlezyFin minden választást a szerveren ment, és a fiók „Választások megjegyzése” funkcióját is bekapcsolja';
 	@override String get followServerTrackSelections => 'A szerver epizódonkénti sávválasztásának használata';
 	@override String get followServerTrackSelectionsDescription => 'Epizódváltáskor a szerveren kiválasztott hang és felirat lép életbe az aktuális választás átvitele helyett';
-	@override String get resumeMusicOnLaunch => 'Zenei munkamenet megjegyzése';
-	@override String get resumeMusicOnLaunchDescription => 'Az alkalmazás indításakor az utolsó szám szüneteltetve nyílik meg ott, ahol abbamaradt';
 	@override String get showChapterMarkersOnTimeline => 'Fejezetjelölők megjelenítése az idősávon';
 	@override String get showChapterMarkersOnTimelineDescription => 'Az idősáv felosztása a fejezetek határainál';
 	@override String get specialsOrdering => 'Különkiadások epizódsorrendben';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$hu extends Translations$playlists$en {
 	@override String get errorRemoving => 'Nem sikerült az eltávolítás a lejátszási listáról';
 }
 
-// Path: music
-class _Translations$music$hu extends Translations$music$en {
-	_Translations$music$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Ugrás az albumhoz';
-	@override String get goToArtist => 'Ugrás az előadóhoz';
-	@override String get instantMix => 'Azonnali keverés';
-	@override String get playNext => 'Következő lejátszása';
-	@override String get addToQueue => 'Hozzáadás a lejátszási sorhoz';
-	@override String discNumber({required Object n}) => '${n}. lemez';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
-		one: '${n} zeneszám',
-		other: '${n} zeneszám',
-	);
-	@override String get nowPlaying => 'Most szól';
-	@override String playingFrom({required Object title}) => 'Lejátszás innen: ${title}';
-	@override String get queue => 'Lejátszási sor';
-	@override String get clearQueue => 'Sor törlése';
-	@override String get lyrics => 'Dalszöveg';
-	@override String get noLyrics => 'Nincs elérhető dalszöveg';
-	@override String get sleepTimer => 'Elalvási időzítő';
-	@override String get sleepTimerEndOfTrack => 'Zeneszám vége';
-	@override String sleepTimerMinutes({required Object n}) => '${n} perc';
-	@override String get stopPlayback => 'Lejátszás leállítása';
-	@override String get previousTrack => 'Előző szám';
-	@override String get nextTrack => 'Következő szám';
-	@override String get repeat => 'Ismétlés';
-	@override String get repeatAll => 'Összes ismétlése';
-	@override String get repeatOne => 'Egy szám ismétlése';
-	@override String get instantMixNoServer => 'Nem érhető el szerver az azonnali mixhez';
-	@override String get instantMixFailed => 'Nem sikerült betölteni az azonnali mixet';
-	@override String get instantMixEmpty => 'Az azonnali mix nem adott vissza zeneszámokat';
-	@override String noAudioUrl({required Object track}) => 'Nem érhető el hang-URL ehhez: ${track}';
-	@override late final _Translations$music$discography$hu discography = _Translations$music$discography$hu._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$hu extends Translations$watchTogether$en {
 	_Translations$watchTogether$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$hu extends Translations$downloads$en {
 	@override String get manage => 'Kezelés';
 	@override String get tvShows => 'TV-sorozatok';
 	@override String get movies => 'Filmek';
-	@override String get music => 'Zene';
 	@override String tracksQueued({required Object count}) => '${count} zeneszám letöltésre sorba állítva';
 	@override String get noDownloads => 'Még nincsenek letöltések';
 	@override String get noDownloadsDescription => 'A letöltött tartalmak itt jelennek meg az offline megtekintéshez';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$hu extends Translations$liveTv$recordS
 	@override String get keepUpToHint => 'A 0 minden epizódot megtart';
 }
 
-// Path: music.discography
-class _Translations$music$discography$hu extends Translations$music$discography$en {
-	_Translations$music$discography$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Kislemezek és EP-k';
-	@override String get live => 'Élő';
-	@override String get compilations => 'Válogatások';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$hu extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsHu {
 			'settings.defaultQualityTitle' => 'Alapértelmezett minőség',
 			'settings.cellularQualityTitle' => 'Alapértelmezett minőség mobilhálózaton',
 			'settings.cellularQualitySameAsDefault' => 'Ugyanaz, mint az alapértelmezett minőség',
-			'settings.musicQualityTitle' => 'Zene minősége',
 			'settings.subtitleStyling' => 'Feliratok stílusa',
 			'settings.subtitleStylingDescription' => 'Feliratok megjelenésének testreszabása',
 			'settings.smallSkipDuration' => 'Kis ugrás időtartama',
@@ -3186,8 +3129,6 @@ extension on TranslationsHu {
 			'settings.rememberTrackSelectionsBackendRule' => 'A PlezyFin minden választást a szerveren ment, és a fiók „Választások megjegyzése” funkcióját is bekapcsolja',
 			'settings.followServerTrackSelections' => 'A szerver epizódonkénti sávválasztásának használata',
 			'settings.followServerTrackSelectionsDescription' => 'Epizódváltáskor a szerveren kiválasztott hang és felirat lép életbe az aktuális választás átvitele helyett',
-			'settings.resumeMusicOnLaunch' => 'Zenei munkamenet megjegyzése',
-			'settings.resumeMusicOnLaunchDescription' => 'Az alkalmazás indításakor az utolsó szám szüneteltetve nyílik meg ott, ahol abbamaradt',
 			'settings.showChapterMarkersOnTimeline' => 'Fejezetjelölők megjelenítése az idősávon',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Az idősáv felosztása a fejezetek határainál',
 			'settings.specialsOrdering' => 'Különkiadások epizódsorrendben',
@@ -3514,11 +3455,11 @@ extension on TranslationsHu {
 			'fileInfo.mediaType' => 'Médiatípus',
 			'fileInfo.sourceKind' => 'Forrás típusa',
 			'fileInfo.optimizedVersion' => 'Optimalizált verzió',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimalizálási cél',
 			'fileInfo.deletedAt' => 'Törölve',
 			'fileInfo.remoteSource' => 'Távoli forrás',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Végtelen adatfolyam',
 			'fileInfo.directPlay' => 'Közvetlen lejátszás',
 			'fileInfo.directStream' => 'Közvetlen adatfolyam',
@@ -4028,11 +3969,11 @@ extension on TranslationsHu {
 			'libraries.sortLabels.random' => 'Véletlenszerű',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Utolsó epizód hozzáadásának dátuma',
 			'libraries.sortLabels.dateDownloaded' => 'Letöltés dátuma',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Méret',
 			'libraries.sortLabels.library' => 'Könyvtár',
 			'about.title' => 'Névjegy',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Nyílt forráskódú licencek',
 			'about.versionLabel' => ({required Object version}) => 'Verzió: ${version}',
 			'about.appDescription' => 'Gyönyörű Flutter-kliens a PlezyFinhez',
@@ -4336,35 +4277,6 @@ extension on TranslationsHu {
 			'playlists.errorDeleting' => 'Nem sikerült a lejátszási lista törlése',
 			'playlists.errorReordering' => 'Nem sikerült átrendezni a lejátszási lista elemét',
 			'playlists.errorRemoving' => 'Nem sikerült az eltávolítás a lejátszási listáról',
-			'music.goToAlbum' => 'Ugrás az albumhoz',
-			'music.goToArtist' => 'Ugrás az előadóhoz',
-			'music.instantMix' => 'Azonnali keverés',
-			'music.playNext' => 'Következő lejátszása',
-			'music.addToQueue' => 'Hozzáadás a lejátszási sorhoz',
-			'music.discNumber' => ({required Object n}) => '${n}. lemez',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} zeneszám', other: '${n} zeneszám', ), 
-			'music.nowPlaying' => 'Most szól',
-			'music.playingFrom' => ({required Object title}) => 'Lejátszás innen: ${title}',
-			'music.queue' => 'Lejátszási sor',
-			'music.clearQueue' => 'Sor törlése',
-			'music.lyrics' => 'Dalszöveg',
-			'music.noLyrics' => 'Nincs elérhető dalszöveg',
-			'music.sleepTimer' => 'Elalvási időzítő',
-			'music.sleepTimerEndOfTrack' => 'Zeneszám vége',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} perc',
-			'music.stopPlayback' => 'Lejátszás leállítása',
-			'music.previousTrack' => 'Előző szám',
-			'music.nextTrack' => 'Következő szám',
-			'music.repeat' => 'Ismétlés',
-			'music.repeatAll' => 'Összes ismétlése',
-			'music.repeatOne' => 'Egy szám ismétlése',
-			'music.instantMixNoServer' => 'Nem érhető el szerver az azonnali mixhez',
-			'music.instantMixFailed' => 'Nem sikerült betölteni az azonnali mixet',
-			'music.instantMixEmpty' => 'Az azonnali mix nem adott vissza zeneszámokat',
-			'music.noAudioUrl' => ({required Object track}) => 'Nem érhető el hang-URL ehhez: ${track}',
-			'music.discography.singlesAndEps' => 'Kislemezek és EP-k',
-			'music.discography.live' => 'Élő',
-			'music.discography.compilations' => 'Válogatások',
 			'watchTogether.title' => 'Watch Together (Közös nézés)',
 			'watchTogether.description' => 'Nézz tartalmat szinkronban barátaiddal és családoddal',
 			'watchTogether.createSession' => 'Munkamenet létrehozása',
@@ -4448,7 +4360,6 @@ extension on TranslationsHu {
 			'downloads.manage' => 'Kezelés',
 			'downloads.tvShows' => 'TV-sorozatok',
 			'downloads.movies' => 'Filmek',
-			'downloads.music' => 'Zene',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} zeneszám letöltésre sorba állítva',
 			'downloads.noDownloads' => 'Még nincsenek letöltések',
 			'downloads.noDownloadsDescription' => 'A letöltött tartalmak itt jelennek meg az offline megtekintéshez',
@@ -4542,8 +4453,6 @@ extension on TranslationsHu {
 			'downloads.backgroundWarning.statusOk' => 'Futhat a háttérben',
 			'downloads.backgroundWarning.statusBlocked' => 'A rendszerbeállítások blokkolják',
 			'downloads.backgroundWarning.statusDegraded' => 'A rendszerbeállítások korlátozzák',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Még nincs ellenőrizve',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Ezen az eszközön nem sikerült megnyitni a rendszerbeállításokat',
 			'downloads.backgroundWarning.linkUnavailable' => 'Ezen az eszközön nem sikerült megnyitni a dontkillmyapp.com webhelyet',
@@ -4577,6 +4486,8 @@ extension on TranslationsHu {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Törlöd a következőt: "${name}"?',
 			'companionRemote.title' => 'Kísérőtávirányító',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Csatlakoztatva a következőhöz: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Ismeretlen eszköz',
 			'companionRemote.session.startingServer' => 'Távirányító-szerver indítása...',
 			'companionRemote.session.hostAddress' => 'Gazdagép címe',

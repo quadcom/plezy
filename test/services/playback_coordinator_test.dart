@@ -8,17 +8,13 @@ void main() {
     final coordinator = PlaybackCoordinator.instance;
     final stopped = Completer<void>();
     var oldStops = 0;
-    var musicStops = 0;
     Future<void> oldOwner() async => oldStops++;
     Future<void> activeOwner() => stopped.future;
-    Future<void> musicOwner() async => musicStops++;
-    coordinator.registerMusicSession(stopAndDispose: musicOwner);
     coordinator.registerVideoSession(shutdown: oldOwner);
     coordinator.registerVideoSession(shutdown: activeOwner);
     addTearDown(() {
       coordinator.unregisterVideoSession(oldOwner);
       coordinator.unregisterVideoSession(activeOwner);
-      coordinator.unregisterMusicSession(musicOwner);
     });
 
     coordinator.unregisterVideoSession(oldOwner);
@@ -27,7 +23,6 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(done, isFalse);
     expect(oldStops, 0);
-    expect(musicStops, 0);
     stopped.complete();
     await shutdown;
     expect(done, isTrue);
@@ -35,7 +30,6 @@ void main() {
     coordinator.unregisterVideoSession(activeOwner);
     await coordinator.shutdownVideo();
     expect(oldStops, 0);
-    expect(musicStops, 0);
   });
 
   test('late shutdown and stop wait for retired reporting and native cleanup', () async {

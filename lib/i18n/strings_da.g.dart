@@ -74,7 +74,6 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$da liveTv = _Translations$liveTv$da._(_root);
 	@override late final _Translations$collections$da collections = _Translations$collections$da._(_root);
 	@override late final _Translations$playlists$da playlists = _Translations$playlists$da._(_root);
-	@override late final _Translations$music$da music = _Translations$music$da._(_root);
 	@override late final _Translations$watchTogether$da watchTogether = _Translations$watchTogether$da._(_root);
 	@override late final _Translations$downloads$da downloads = _Translations$downloads$da._(_root);
 	@override late final _Translations$shaders$da shaders = _Translations$shaders$da._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standardkvalitet';
 	@override String get cellularQualityTitle => 'Standardkvalitet på mobildata';
 	@override String get cellularQualitySameAsDefault => 'Samme som standardkvalitet';
-	@override String get musicQualityTitle => 'Musikkvalitet';
 	@override String get subtitleStyling => 'Undertekststil';
 	@override String get subtitleStylingDescription => 'Tilpas underteksters udseende';
 	@override String get smallSkipDuration => 'Kort spring';
@@ -308,8 +306,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin gemmer hvert valg på serveren og aktiverer også kontoindstillingen »Husk valg«';
 	@override String get followServerTrackSelections => 'Brug serverens sporvalg for hvert afsnit';
 	@override String get followServerTrackSelectionsDescription => 'Ved afsnitsskift anvendes lyden og underteksterne valgt på serveren i stedet for at videreføre det aktuelle valg';
-	@override String get resumeMusicOnLaunch => 'Husk musiksession';
-	@override String get resumeMusicOnLaunchDescription => 'Åbn den seneste sang på pause der, hvor den slap, når appen starter';
 	@override String get showChapterMarkersOnTimeline => 'Vis kapitelmarkører på tidslinjen';
 	@override String get showChapterMarkersOnTimelineDescription => 'Opdel tidslinjen ved kapitelgrænser';
 	@override String get specialsOrdering => 'Specialafsnit i episoderekkefølge';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$da extends Translations$playlists$en {
 	@override String get errorRemoving => 'Kunne ikke fjerne fra playliste';
 }
 
-// Path: music
-class _Translations$music$da extends Translations$music$en {
-	_Translations$music$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Gå til album';
-	@override String get goToArtist => 'Gå til kunstner';
-	@override String get instantMix => 'Direkte miks';
-	@override String get playNext => 'Afspil næste';
-	@override String get addToQueue => 'Føj til kø';
-	@override String discNumber({required Object n}) => 'Disk ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
-		one: '${n} nummer',
-		other: '${n} numre',
-	);
-	@override String get nowPlaying => 'Afspiller nu';
-	@override String playingFrom({required Object title}) => 'Afspiller fra ${title}';
-	@override String get queue => 'Kø';
-	@override String get clearQueue => 'Ryd kø';
-	@override String get lyrics => 'Sangtekst';
-	@override String get noLyrics => 'Ingen sangtekst tilgængelig';
-	@override String get sleepTimer => 'Sovetimer';
-	@override String get sleepTimerEndOfTrack => 'Slutningen af nummeret';
-	@override String sleepTimerMinutes({required Object n}) => '${n} minutter';
-	@override String get stopPlayback => 'Stop afspilning';
-	@override String get previousTrack => 'Forrige nummer';
-	@override String get nextTrack => 'Næste nummer';
-	@override String get repeat => 'Gentag';
-	@override String get repeatAll => 'Gentag alle';
-	@override String get repeatOne => 'Gentag ét nummer';
-	@override String get instantMixNoServer => 'Ingen server er tilgængelig til et øjeblikkeligt mix';
-	@override String get instantMixFailed => 'Kunne ikke indlæse det direkte miks';
-	@override String get instantMixEmpty => 'Det direkte miks indeholdt ingen numre';
-	@override String noAudioUrl({required Object track}) => 'Ingen lyd-URL er tilgængelig for ${track}';
-	@override late final _Translations$music$discography$da discography = _Translations$music$discography$da._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$da extends Translations$watchTogether$en {
 	_Translations$watchTogether$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$da extends Translations$downloads$en {
 	@override String get manage => 'Administrer';
 	@override String get tvShows => 'TV-serier';
 	@override String get movies => 'Film';
-	@override String get music => 'Musik';
 	@override String tracksQueued({required Object count}) => '${count} numre i kø til download';
 	@override String get noDownloads => 'Ingen downloads endnu';
 	@override String get noDownloadsDescription => 'Downloadet indhold vises her til offlinevisning';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$da extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 beholder alle afsnit';
 }
 
-// Path: music.discography
-class _Translations$music$discography$da extends Translations$music$discography$en {
-	_Translations$music$discography$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Singler og EP\'er';
-	@override String get live => 'Live';
-	@override String get compilations => 'Opsamlinger';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$da extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsDa {
 			'settings.defaultQualityTitle' => 'Standardkvalitet',
 			'settings.cellularQualityTitle' => 'Standardkvalitet på mobildata',
 			'settings.cellularQualitySameAsDefault' => 'Samme som standardkvalitet',
-			'settings.musicQualityTitle' => 'Musikkvalitet',
 			'settings.subtitleStyling' => 'Undertekststil',
 			'settings.subtitleStylingDescription' => 'Tilpas underteksters udseende',
 			'settings.smallSkipDuration' => 'Kort spring',
@@ -3186,8 +3129,6 @@ extension on TranslationsDa {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin gemmer hvert valg på serveren og aktiverer også kontoindstillingen »Husk valg«',
 			'settings.followServerTrackSelections' => 'Brug serverens sporvalg for hvert afsnit',
 			'settings.followServerTrackSelectionsDescription' => 'Ved afsnitsskift anvendes lyden og underteksterne valgt på serveren i stedet for at videreføre det aktuelle valg',
-			'settings.resumeMusicOnLaunch' => 'Husk musiksession',
-			'settings.resumeMusicOnLaunchDescription' => 'Åbn den seneste sang på pause der, hvor den slap, når appen starter',
 			'settings.showChapterMarkersOnTimeline' => 'Vis kapitelmarkører på tidslinjen',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Opdel tidslinjen ved kapitelgrænser',
 			'settings.specialsOrdering' => 'Specialafsnit i episoderekkefølge',
@@ -3514,11 +3455,11 @@ extension on TranslationsDa {
 			'fileInfo.mediaType' => 'Medietype',
 			'fileInfo.sourceKind' => 'Kildetype',
 			'fileInfo.optimizedVersion' => 'Optimeret version',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimeringsmål',
 			'fileInfo.deletedAt' => 'Slettet',
 			'fileInfo.remoteSource' => 'Fjernkilde',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Uendelig strøm',
 			'fileInfo.directPlay' => 'Direkte afspilning',
 			'fileInfo.directStream' => 'Direkte strømning',
@@ -4028,11 +3969,11 @@ extension on TranslationsDa {
 			'libraries.sortLabels.random' => 'Tilfældig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Dato for senest tilføjede episode',
 			'libraries.sortLabels.dateDownloaded' => 'Downloadet dato',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Størrelse',
 			'libraries.sortLabels.library' => 'Bibliotek',
 			'about.title' => 'Om',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Open source-licenser',
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
 			'about.appDescription' => 'En smuk PlezyFin-klient bygget med Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsDa {
 			'playlists.errorDeleting' => 'Kunne ikke slette playliste',
 			'playlists.errorReordering' => 'Kunne ikke ændre rækkefølge på playlisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra playliste',
-			'music.goToAlbum' => 'Gå til album',
-			'music.goToArtist' => 'Gå til kunstner',
-			'music.instantMix' => 'Direkte miks',
-			'music.playNext' => 'Afspil næste',
-			'music.addToQueue' => 'Føj til kø',
-			'music.discNumber' => ({required Object n}) => 'Disk ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} nummer', other: '${n} numre', ), 
-			'music.nowPlaying' => 'Afspiller nu',
-			'music.playingFrom' => ({required Object title}) => 'Afspiller fra ${title}',
-			'music.queue' => 'Kø',
-			'music.clearQueue' => 'Ryd kø',
-			'music.lyrics' => 'Sangtekst',
-			'music.noLyrics' => 'Ingen sangtekst tilgængelig',
-			'music.sleepTimer' => 'Sovetimer',
-			'music.sleepTimerEndOfTrack' => 'Slutningen af nummeret',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minutter',
-			'music.stopPlayback' => 'Stop afspilning',
-			'music.previousTrack' => 'Forrige nummer',
-			'music.nextTrack' => 'Næste nummer',
-			'music.repeat' => 'Gentag',
-			'music.repeatAll' => 'Gentag alle',
-			'music.repeatOne' => 'Gentag ét nummer',
-			'music.instantMixNoServer' => 'Ingen server er tilgængelig til et øjeblikkeligt mix',
-			'music.instantMixFailed' => 'Kunne ikke indlæse det direkte miks',
-			'music.instantMixEmpty' => 'Det direkte miks indeholdt ingen numre',
-			'music.noAudioUrl' => ({required Object track}) => 'Ingen lyd-URL er tilgængelig for ${track}',
-			'music.discography.singlesAndEps' => 'Singler og EP\'er',
-			'music.discography.live' => 'Live',
-			'music.discography.compilations' => 'Opsamlinger',
 			'watchTogether.title' => 'Se sammen',
 			'watchTogether.description' => 'Se indhold synkroniseret med venner og familie',
 			'watchTogether.createSession' => 'Opret session',
@@ -4448,7 +4360,6 @@ extension on TranslationsDa {
 			'downloads.manage' => 'Administrer',
 			'downloads.tvShows' => 'TV-serier',
 			'downloads.movies' => 'Film',
-			'downloads.music' => 'Musik',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} numre i kø til download',
 			'downloads.noDownloads' => 'Ingen downloads endnu',
 			'downloads.noDownloadsDescription' => 'Downloadet indhold vises her til offlinevisning',
@@ -4542,8 +4453,6 @@ extension on TranslationsDa {
 			'downloads.backgroundWarning.statusOk' => 'Må køre i baggrunden',
 			'downloads.backgroundWarning.statusBlocked' => 'Blokeret af systemindstillinger',
 			'downloads.backgroundWarning.statusDegraded' => 'Begrænset af systemindstillinger',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Endnu ikke kontrolleret',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Kunne ikke åbne systemindstillingerne på denne enhed',
 			'downloads.backgroundWarning.linkUnavailable' => 'Kunne ikke åbne dontkillmyapp.com på denne enhed',
@@ -4577,6 +4486,8 @@ extension on TranslationsDa {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Slet "${name}"?',
 			'companionRemote.title' => 'Fjernbetjening',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Forbundet til ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Ukendt enhed',
 			'companionRemote.session.startingServer' => 'Starter fjernbetjeningsserver...',
 			'companionRemote.session.hostAddress' => 'Værtsadresse',

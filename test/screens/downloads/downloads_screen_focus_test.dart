@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -10,7 +9,6 @@ import 'package:plezy/connection/connection.dart';
 import 'package:plezy/connection/connection_registry.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/download_models.dart';
@@ -23,7 +21,6 @@ import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/widgets/focusable_media_card.dart';
 import 'package:provider/provider.dart';
@@ -32,7 +29,6 @@ import '../../test_helpers/prefs.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/io_fakes.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
-import '../../test_helpers/stub_music_playback_service.dart';
 
 class _FakeConnectionRegistry extends ConnectionRegistry {
   _FakeConnectionRegistry(super.db);
@@ -92,14 +88,14 @@ void main() {
     }
   });
 
-  testWidgets('right from the last tab (Music) focuses and opens Sync Rules action', (tester) async {
+  testWidgets('right from the last tab (Movies) focuses and opens Sync Rules action', (tester) async {
     final screenKey = GlobalKey<DownloadsScreenState>();
 
     await _pumpScreen(tester, db, downloadProvider, multiServerProvider, screenKey: screenKey);
 
     final state = screenKey.currentState!;
-    state.tabController.index = 3;
-    state.getTabChipFocusNode(3).requestFocus();
+    state.tabController.index = 2;
+    state.getTabChipFocusNode(2).requestFocus();
     await tester.pumpAndSettle();
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -240,70 +236,6 @@ void main() {
     expect(screenKey.currentState!.getTabChipFocusNode(2).hasFocus, isTrue);
     expect(tester.takeException(), isNull);
   });
-
-  testWidgets('downloaded album header bounds local artwork decoding on both axes', (tester) async {
-    const serverId = 'downloads-layout-server';
-    const thumbPath = '/downloads-layout/album/thumb';
-    final artworkPath = downloadProvider.getArtworkLocalPath(ServerId(serverId), thumbPath);
-    expect(artworkPath, isNotNull);
-    final artworkFile = File(artworkPath!);
-    artworkFile.parent.createSync(recursive: true);
-    artworkFile.writeAsBytesSync(
-      base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='),
-    );
-    addTearDown(() {
-      if (artworkFile.existsSync()) artworkFile.deleteSync();
-    });
-
-    final track = testMediaItem(
-      id: 'downloaded-track',
-      kind: MediaKind.track,
-      title: 'Downloaded Track',
-      parentId: 'downloaded-album',
-      parentTitle: 'Downloaded Album',
-      grandparentId: 'downloaded-artist',
-      grandparentTitle: 'Downloaded Artist',
-      parentIndex: 1,
-      index: 1,
-      serverId: serverId,
-    );
-    final album = testMediaItem(
-      id: 'downloaded-album',
-      kind: MediaKind.album,
-      title: 'Downloaded Album',
-      parentId: 'downloaded-artist',
-      parentTitle: 'Downloaded Artist',
-      thumbPath: thumbPath,
-      serverId: serverId,
-    );
-    downloadProvider.debugSeedState(
-      downloads: {
-        '$serverId:${track.id}': DownloadProgress(globalKey: '$serverId:${track.id}', status: DownloadStatus.completed),
-      },
-      metadata: {'$serverId:${track.id}': track, '$serverId:${album.id}': album},
-    );
-    final screenKey = GlobalKey<DownloadsScreenState>();
-
-    await _pumpScreen(tester, db, downloadProvider, multiServerProvider, screenKey: screenKey);
-    screenKey.currentState!.tabController.index = 3;
-    await tester.pumpAndSettle();
-
-    expect(find.text('Downloaded Album'), findsOneWidget);
-    final headerImages = tester
-        .widgetList<Image>(find.byType(Image))
-        .where((image) => image.width == 48 && image.height == 48)
-        .toList();
-    expect(headerImages, hasLength(1));
-    final provider = headerImages.single.image;
-    expect(provider, isA<ResizeImage>());
-    final resized = provider as ResizeImage;
-    expect(resized.width, 120);
-    expect(resized.height, 180);
-    expect(resized.policy, ResizeImagePolicy.fit);
-    expect(resized.imageProvider, isA<FileImage>());
-    expect((resized.imageProvider as FileImage).file.path, artworkFile.path);
-    expect(tester.takeException(), isNull);
-  });
 }
 
 MediaItem _downloadedMovie(int index) => testMediaItem(
@@ -367,7 +299,6 @@ Future<void> _pumpScreen(
           Provider<ConnectionRegistry>.value(value: _FakeConnectionRegistry(db)),
           ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
           ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
-          ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
         ],
         child: MaterialApp(
           theme: monoTheme(dark: true).copyWith(platform: TargetPlatform.macOS),

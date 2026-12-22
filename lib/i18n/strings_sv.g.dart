@@ -74,7 +74,6 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$sv liveTv = _Translations$liveTv$sv._(_root);
 	@override late final _Translations$collections$sv collections = _Translations$collections$sv._(_root);
 	@override late final _Translations$playlists$sv playlists = _Translations$playlists$sv._(_root);
-	@override late final _Translations$music$sv music = _Translations$music$sv._(_root);
 	@override late final _Translations$watchTogether$sv watchTogether = _Translations$watchTogether$sv._(_root);
 	@override late final _Translations$downloads$sv downloads = _Translations$downloads$sv._(_root);
 	@override late final _Translations$shaders$sv shaders = _Translations$shaders$sv._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standardkvalitet';
 	@override String get cellularQualityTitle => 'Standardkvalitet på mobildata';
 	@override String get cellularQualitySameAsDefault => 'Samma som standardkvalitet';
-	@override String get musicQualityTitle => 'Musikkvalitet';
 	@override String get subtitleStyling => 'Utseende för undertexter';
 	@override String get subtitleStylingDescription => 'Anpassa undertexternas utseende';
 	@override String get smallSkipDuration => 'Litet hoppsteg';
@@ -308,8 +306,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin sparar varje val på servern och aktiverar även kontots Kom ihåg val';
 	@override String get followServerTrackSelections => 'Använd serverns spårval per avsnitt';
 	@override String get followServerTrackSelectionsDescription => 'Vid avsnittsbyte används ljudet och undertexterna som valts på servern i stället för att föra över det aktuella valet';
-	@override String get resumeMusicOnLaunch => 'Kom ihåg musiksession';
-	@override String get resumeMusicOnLaunchDescription => 'Öppna den senaste låten pausad där den slutade när appen startar';
 	@override String get showChapterMarkersOnTimeline => 'Visa kapitelmarkörer på tidslinjen';
 	@override String get showChapterMarkersOnTimelineDescription => 'Dela upp tidslinjen vid kapitelgränser';
 	@override String get specialsOrdering => 'Specialavsnitt i episodordning';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$sv extends Translations$playlists$en {
 	@override String get errorRemoving => 'Det gick inte att ta bort objektet från spellistan';
 }
 
-// Path: music
-class _Translations$music$sv extends Translations$music$en {
-	_Translations$music$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Gå till album';
-	@override String get goToArtist => 'Gå till artist';
-	@override String get instantMix => 'Snabbmix';
-	@override String get playNext => 'Spela härnäst';
-	@override String get addToQueue => 'Lägg till i kö';
-	@override String discNumber({required Object n}) => 'Skiva ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
-		one: '${n} låt',
-		other: '${n} låtar',
-	);
-	@override String get nowPlaying => 'Spelas nu';
-	@override String playingFrom({required Object title}) => 'Spelar från ${title}';
-	@override String get queue => 'Kö';
-	@override String get clearQueue => 'Rensa kön';
-	@override String get lyrics => 'Låttext';
-	@override String get noLyrics => 'Ingen låttext tillgänglig';
-	@override String get sleepTimer => 'Insomningstimer';
-	@override String get sleepTimerEndOfTrack => 'Slutet av låten';
-	@override String sleepTimerMinutes({required Object n}) => '${n} minuter';
-	@override String get stopPlayback => 'Stoppa uppspelning';
-	@override String get previousTrack => 'Föregående låt';
-	@override String get nextTrack => 'Nästa låt';
-	@override String get repeat => 'Upprepa';
-	@override String get repeatAll => 'Upprepa alla';
-	@override String get repeatOne => 'Upprepa en låt';
-	@override String get instantMixNoServer => 'Ingen server är tillgänglig för en snabbmix';
-	@override String get instantMixFailed => 'Det gick inte att läsa in snabbmixen';
-	@override String get instantMixEmpty => 'Snabbmixen innehöll inga låtar';
-	@override String noAudioUrl({required Object track}) => 'Ingen ljud-URL är tillgänglig för ${track}';
-	@override late final _Translations$music$discography$sv discography = _Translations$music$discography$sv._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$sv extends Translations$watchTogether$en {
 	_Translations$watchTogether$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$sv extends Translations$downloads$en {
 	@override String get manage => 'Hantera';
 	@override String get tvShows => 'TV-serier';
 	@override String get movies => 'Filmer';
-	@override String get music => 'Musik';
 	@override String tracksQueued({required Object count}) => '${count} låtar i nedladdningskö';
 	@override String get noDownloads => 'Inga nedladdningar ännu';
 	@override String get noDownloadsDescription => 'Nedladdat innehåll visas här så att du kan titta offline';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$sv extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 behåller alla avsnitt';
 }
 
-// Path: music.discography
-class _Translations$music$discography$sv extends Translations$music$discography$en {
-	_Translations$music$discography$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Singlar och EP';
-	@override String get live => 'Live';
-	@override String get compilations => 'Samlingar';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$sv extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsSv {
 			'settings.defaultQualityTitle' => 'Standardkvalitet',
 			'settings.cellularQualityTitle' => 'Standardkvalitet på mobildata',
 			'settings.cellularQualitySameAsDefault' => 'Samma som standardkvalitet',
-			'settings.musicQualityTitle' => 'Musikkvalitet',
 			'settings.subtitleStyling' => 'Utseende för undertexter',
 			'settings.subtitleStylingDescription' => 'Anpassa undertexternas utseende',
 			'settings.smallSkipDuration' => 'Litet hoppsteg',
@@ -3186,8 +3129,6 @@ extension on TranslationsSv {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin sparar varje val på servern och aktiverar även kontots Kom ihåg val',
 			'settings.followServerTrackSelections' => 'Använd serverns spårval per avsnitt',
 			'settings.followServerTrackSelectionsDescription' => 'Vid avsnittsbyte används ljudet och undertexterna som valts på servern i stället för att föra över det aktuella valet',
-			'settings.resumeMusicOnLaunch' => 'Kom ihåg musiksession',
-			'settings.resumeMusicOnLaunchDescription' => 'Öppna den senaste låten pausad där den slutade när appen startar',
 			'settings.showChapterMarkersOnTimeline' => 'Visa kapitelmarkörer på tidslinjen',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Dela upp tidslinjen vid kapitelgränser',
 			'settings.specialsOrdering' => 'Specialavsnitt i episodordning',
@@ -3514,11 +3455,11 @@ extension on TranslationsSv {
 			'fileInfo.mediaType' => 'Mediatyp',
 			'fileInfo.sourceKind' => 'Källtyp',
 			'fileInfo.optimizedVersion' => 'Optimerad version',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimeringsmål',
 			'fileInfo.deletedAt' => 'Raderad',
 			'fileInfo.remoteSource' => 'Fjärrkälla',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Oändlig ström',
 			'fileInfo.directPlay' => 'Direktuppspelning',
 			'fileInfo.directStream' => 'Direktströmning',
@@ -4028,11 +3969,11 @@ extension on TranslationsSv {
 			'libraries.sortLabels.random' => 'Slumpmässigt',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum då senaste avsnittet lades till',
 			'libraries.sortLabels.dateDownloaded' => 'Nedladdningsdatum',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Storlek',
 			'libraries.sortLabels.library' => 'Bibliotek',
 			'about.title' => 'Om',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Licenser för öppen källkod',
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
 			'about.appDescription' => 'En vacker PlezyFin-klient för Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsSv {
 			'playlists.errorDeleting' => 'Det gick inte att ta bort spellistan',
 			'playlists.errorReordering' => 'Det gick inte att flytta objektet i spellistan',
 			'playlists.errorRemoving' => 'Det gick inte att ta bort objektet från spellistan',
-			'music.goToAlbum' => 'Gå till album',
-			'music.goToArtist' => 'Gå till artist',
-			'music.instantMix' => 'Snabbmix',
-			'music.playNext' => 'Spela härnäst',
-			'music.addToQueue' => 'Lägg till i kö',
-			'music.discNumber' => ({required Object n}) => 'Skiva ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} låt', other: '${n} låtar', ), 
-			'music.nowPlaying' => 'Spelas nu',
-			'music.playingFrom' => ({required Object title}) => 'Spelar från ${title}',
-			'music.queue' => 'Kö',
-			'music.clearQueue' => 'Rensa kön',
-			'music.lyrics' => 'Låttext',
-			'music.noLyrics' => 'Ingen låttext tillgänglig',
-			'music.sleepTimer' => 'Insomningstimer',
-			'music.sleepTimerEndOfTrack' => 'Slutet av låten',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minuter',
-			'music.stopPlayback' => 'Stoppa uppspelning',
-			'music.previousTrack' => 'Föregående låt',
-			'music.nextTrack' => 'Nästa låt',
-			'music.repeat' => 'Upprepa',
-			'music.repeatAll' => 'Upprepa alla',
-			'music.repeatOne' => 'Upprepa en låt',
-			'music.instantMixNoServer' => 'Ingen server är tillgänglig för en snabbmix',
-			'music.instantMixFailed' => 'Det gick inte att läsa in snabbmixen',
-			'music.instantMixEmpty' => 'Snabbmixen innehöll inga låtar',
-			'music.noAudioUrl' => ({required Object track}) => 'Ingen ljud-URL är tillgänglig för ${track}',
-			'music.discography.singlesAndEps' => 'Singlar och EP',
-			'music.discography.live' => 'Live',
-			'music.discography.compilations' => 'Samlingar',
 			'watchTogether.title' => 'Titta tillsammans',
 			'watchTogether.description' => 'Titta på innehåll synkroniserat med vänner och familj',
 			'watchTogether.createSession' => 'Skapa session',
@@ -4448,7 +4360,6 @@ extension on TranslationsSv {
 			'downloads.manage' => 'Hantera',
 			'downloads.tvShows' => 'TV-serier',
 			'downloads.movies' => 'Filmer',
-			'downloads.music' => 'Musik',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} låtar i nedladdningskö',
 			'downloads.noDownloads' => 'Inga nedladdningar ännu',
 			'downloads.noDownloadsDescription' => 'Nedladdat innehåll visas här så att du kan titta offline',
@@ -4542,8 +4453,6 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.statusOk' => 'Får köras i bakgrunden',
 			'downloads.backgroundWarning.statusBlocked' => 'Blockeras av systeminställningar',
 			'downloads.backgroundWarning.statusDegraded' => 'Begränsas av systeminställningar',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Inte kontrollerat än',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Det gick inte att öppna systeminställningarna på den här enheten',
 			'downloads.backgroundWarning.linkUnavailable' => 'Det gick inte att öppna dontkillmyapp.com på den här enheten',
@@ -4577,6 +4486,8 @@ extension on TranslationsSv {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Ta bort "${name}"?',
 			'companionRemote.title' => 'Fjärrkontroll',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Ansluten till ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Okänd enhet',
 			'companionRemote.session.startingServer' => 'Startar fjärrserver...',
 			'companionRemote.session.hostAddress' => 'Värdadress',

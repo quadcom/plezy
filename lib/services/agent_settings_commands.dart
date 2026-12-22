@@ -18,7 +18,6 @@ import 'agent_control_protocol.dart';
 import 'discord_rpc_service.dart';
 import 'download_storage_service.dart';
 import 'keyboard_shortcuts_service.dart';
-import 'music/music_playback_service.dart';
 import 'saf_storage_service.dart';
 import 'scoped_player_prefs.dart';
 import 'settings_mutation_service.dart';
@@ -281,10 +280,7 @@ class AgentSettingsCommands {
 
   static String _application(String key) {
     if (SettingsMutationService.needsRootRebuild(key)) return 'rootRebuild';
-    if (key == 'start_in_fullscreen' ||
-        key == 'startup_section' ||
-        key == 'require_profile_selection_on_open' ||
-        key == 'resume_music_on_launch') {
+    if (key == 'start_in_fullscreen' || key == 'startup_section' || key == 'require_profile_selection_on_open') {
       return 'processRestart';
     }
     if (key == 'custom_relay_url') return 'nextConnection';
@@ -319,7 +315,6 @@ class AgentSettingsCommands {
     'dv_conversion_mode',
     'default_quality_preset',
     'cellular_quality_preset',
-    'music_quality_preset',
     'audio_passthrough',
     'audio_normalization',
     'audio_downmix',
@@ -499,7 +494,6 @@ class AgentSettingsCommands {
   Future<Map<String, dynamic>> _result(String key, AgentCommandContext context) async {
     final settings = SettingsService.instance;
     final pref = _prefs[key];
-    final musicOwner = key == 'music_volume' ? context.context.read<MusicPlaybackService?>() : null;
     final companionOwner = key == 'enable_companion_remote_server'
         ? context.context.read<CompanionRemoteProvider?>()
         : null;
@@ -561,9 +555,7 @@ class AgentSettingsCommands {
       }
     }
     context.checkCurrent();
-    final needsProfileSession =
-        (key == 'enable_companion_remote_server' && value == true && !context.hasProfile) ||
-        (key == 'music_volume' && musicOwner == null);
+    final needsProfileSession = (key == 'enable_companion_remote_server' && value == true && !context.hasProfile);
     final application = needsProfileSession ? 'nextProfileSession' : _application(key);
     final runtime = <String, dynamic>{
       'state': application == 'immediate' ? 'ownerManaged' : 'deferred',
@@ -587,13 +579,6 @@ class AgentSettingsCommands {
             : owner?.status.name ?? 'ownerUnavailable',
         if (settings.read(SettingsService.enableCompanionRemoteServer) && owner?.isCryptoReady != true)
           'blocker': 'An active companion-compatible account identity is required.',
-      });
-    }
-    if (key == 'music_volume') {
-      final owner = musicOwner;
-      runtime.addAll({
-        'state': owner == null ? 'pendingProfileSession' : 'applied',
-        if (owner != null) 'ownerVolume': owner.volume,
       });
     }
     return {

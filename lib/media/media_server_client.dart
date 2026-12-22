@@ -7,7 +7,6 @@ import '../utils/app_logger.dart';
 import '../utils/media_server_http_client.dart' show AbortController, MediaServerResponse, throwIfHttpError;
 import '../utils/external_ids.dart';
 import '../utils/watch_state_notifier.dart';
-import 'artist_discography.dart';
 import 'download_conversion.dart';
 import 'download_resolution.dart';
 import 'ids.dart';
@@ -15,7 +14,6 @@ import 'library_filter_result.dart';
 import 'library_change_event.dart';
 import 'library_query.dart';
 import 'live_tv_support.dart';
-import 'lyrics.dart';
 import 'media_backend.dart';
 import 'home_layout.dart';
 import 'media_file_info.dart';
@@ -280,39 +278,6 @@ abstract class MediaServerClient {
   /// Returns null only when a backend cannot supply a client-side queue;
   /// an empty list means the series itself was empty.
   Future<List<MediaItem>?> fetchClientSideEpisodeQueue(String seriesId);
-
-  /// Albums credited to [artist], newest first. Jellyfin links albums
-  /// to artists via tags and queries
-  /// `/Items?AlbumArtistIds={id}&IncludeItemTypes=MusicAlbum`.
-  Future<List<MediaItem>> fetchArtistAlbums(MediaItem artist);
-
-  /// The artist's discography split into release-format sections (albums,
-  /// singles & EPs, live, compilations), in display order.
-  ///
-  /// Jellyfin `BaseItemDto`s carry no single/EP/live/compilation
-  /// taxonomy, so Jellyfin always returns exactly one
-  /// `albums` group. No [ServerCapabilities] flag gates this: support is
-  /// encoded in the result shape (one group = no wire taxonomy) and no UI
-  /// affordance would consult a flag, so a flag would be dead weight.
-  Future<List<ArtistDiscographyGroup>> fetchArtistDiscography(MediaItem artist);
-
-  /// Tracks of album [albumId] in disc/track order. Jellyfin:
-  /// `/Items?AlbumIds={id}&IncludeItemTypes=Audio&SortBy=ParentIndexNumber,IndexNumber`
-  /// (AlbumIds rather than ParentId so tag-based albums whose files share one
-  /// physical folder still resolve).
-  Future<List<MediaItem>> fetchAlbumTracks(String albumId);
-
-  /// Server-built "instant mix" / radio track list seeded from [itemId]
-  /// (track, album, artist, or playlist). Jellyfin:
-  /// `/Items/{id}/InstantMix`, consumed here as a plain track list — music
-  /// playback is queue-managed client-side. Gated by
-  /// [ServerCapabilities.instantMix].
-  Future<List<MediaItem>> fetchInstantMix(String itemId, {int limit = 100});
-
-  /// Lyrics for [track], or `null` when the server has none. Jellyfin:
-  /// `/Audio/{id}/Lyrics` (per-line tick offsets when synced). Synced-ness is per
-  /// [Lyrics.synced]; per-track absence is the runtime gate.
-  Future<Lyrics?> fetchLyrics(MediaItem track);
 
   /// Free-text search across the user's libraries. [limit] is a per-request
   /// candidate budget; a backend may supplement omitted media categories and

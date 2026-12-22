@@ -7,7 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/connection/connection.dart';
-import 'package:plezy/media/artist_discography.dart';
 import 'package:plezy/media/library_query.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
@@ -3455,7 +3454,7 @@ void main() {
       expect(captured!.queryParameters['ImageTypeLimit'], '3');
     });
 
-    test('music browse and detail requests use leaf-appropriate fields', () async {
+    test('music browse requests use leaf-appropriate fields', () async {
       final captured = <Uri>[];
       final scoped = JellyfinClient.forTesting(
         connection: _conn(),
@@ -3474,15 +3473,9 @@ void main() {
         'lib-1',
         query: const LibraryQuery(kind: MediaKind.track, offset: 0, limit: 20),
       );
-      await scoped.fetchArtistAlbums(
-        testMediaItem(id: 'artist-1', backend: MediaBackend.jellyfin, kind: MediaKind.artist),
-      );
-      await scoped.fetchAlbumTracks('album-1');
 
       final albumBrowse = captured[0].queryParameters;
       final trackBrowse = captured[1].queryParameters;
-      final artistAlbums = captured[2].queryParameters;
-      final albumTracks = captured[3].queryParameters;
 
       expect(albumBrowse['Fields'], 'PremiereDate,OriginalTitle,SortName,DateCreated');
       expect(albumBrowse['EnableUserData'], 'false');
@@ -3490,33 +3483,6 @@ void main() {
       expect(albumBrowse['IncludeItemTypes'], 'MusicAlbum');
       expect(trackBrowse['IncludeItemTypes'], 'Audio');
       expect(trackBrowse.containsKey('EnableUserData'), isFalse);
-      expect(artistAlbums['Fields'], 'PremiereDate,OriginalTitle,SortName,DateCreated');
-      expect(artistAlbums['EnableUserData'], 'false');
-      expect(albumTracks['Fields'], 'PremiereDate,OriginalTitle,SortName');
-    });
-
-    test('fetchArtistDiscography wraps the album listing in one albums group', () async {
-      final scoped = JellyfinClient.forTesting(
-        connection: _conn(),
-        httpClient: MockClient((req) async {
-          return jsonResponse({
-            'Items': [
-              {'Id': 'album-1', 'Type': 'MusicAlbum', 'Name': 'Album 1'},
-              {'Id': 'album-2', 'Type': 'MusicAlbum', 'Name': 'Album 2'},
-            ],
-            'TotalRecordCount': 2,
-          });
-        }),
-      );
-      addTearDown(scoped.close);
-
-      final groups = await scoped.fetchArtistDiscography(
-        testMediaItem(id: 'artist-1', backend: MediaBackend.jellyfin, kind: MediaKind.artist),
-      );
-
-      expect(groups, hasLength(1));
-      expect(groups.single.kind, DiscographyGroupKind.albums);
-      expect(groups.single.items.map((item) => item.id), ['album-1', 'album-2']);
     });
 
     test('fetchLibraryFiltersWithValues adds unwatched boolean filter', () async {
@@ -5173,7 +5139,7 @@ void main() {
   });
 
   group('JellyfinClient.fetchLibraries view filtering', () {
-    test('drops boxsets and playlists views — they surface as per-library tabs instead', () async {
+    test('drops boxsets and playlists views (per-library tabs) and music views (no music player)', () async {
       // Jellyfin's `/Users/{userId}/Views` returns the user's collection
       // (BoxSet) and playlist roots as top-level "library" views. Surfacing
       // them in the library list duplicates content that's already exposed as
@@ -5202,7 +5168,7 @@ void main() {
 
       final libraries = await client.fetchLibraries();
 
-      expect(libraries.map((l) => l.id), ['lib-movies', 'lib-shows', 'lib-music']);
+      expect(libraries.map((l) => l.id), ['lib-movies', 'lib-shows']);
       client.close();
     });
   });

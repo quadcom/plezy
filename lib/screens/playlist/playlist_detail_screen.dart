@@ -12,7 +12,6 @@ import '../../services/playlist_items_loader.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/error_message_utils.dart';
 import '../../utils/continuation_pagination_coordinator.dart';
-import '../../utils/music_navigation.dart';
 import '../../widgets/desktop_app_bar.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../focus/dpad_select_long_press_controller.dart';
@@ -63,41 +62,11 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
   @override
   bool get hasItems => items.isNotEmpty;
 
-  /// Audio playlists play through the music session (mini-player /
-  /// now-playing) instead of the video play-queue launcher.
-  bool get _isAudioPlaylist => widget.playlist.playlistType == 'audio';
-
-  @override
-  Future<void> playItems() => _isAudioPlaylist ? _playAudioPlaylist(shuffle: false) : super.playItems();
-
-  @override
-  Future<void> shufflePlayItems() => _isAudioPlaylist ? _playAudioPlaylist(shuffle: true) : super.shufflePlayItems();
-
-  /// Uses the already-loaded items when the playlist is fully paged in;
-  /// otherwise fetches the full item list (one loader round-trip) so the
-  /// queue isn't truncated to the first page.
-  Future<void> _playAudioPlaylist({required bool shuffle, MediaItem? startTrack}) async {
-    if (items.isEmpty) {
-      showAppSnackBar(context, emptyMessage);
-      return;
-    }
-    await playAudioPlaylist(
-      context,
-      client: mediaClient,
-      playlist: widget.playlist,
-      shuffle: shuffle,
-      startTrack: startTrack,
-      preloadedItems: _isPlaylistFullyLoaded ? items : null,
-      onError: (e, stackTrace) =>
-          showErrorSnackBar(context, localizedLoadErrorMessage(e, stackTrace, context: widget.playlist.title)),
-    );
-  }
-
   @override
   List<FocusableAction> getAppBarActions() {
-    // Video AND audio playlists download (tracks queue through the same list
-    // pipeline); photo/mixed playlists keep the affordance hidden.
-    final isDownloadablePlaylist = widget.playlist.playlistType == 'video' || _isAudioPlaylist;
+    // Video playlists download; audio, photo and mixed playlists keep the
+    // affordance hidden.
+    final isDownloadablePlaylist = widget.playlist.playlistType == 'video';
     final ruleKey = syncRuleKey;
     // Select the specific bool we care about so unrelated DownloadProvider
     // ticks (e.g. active download progress) don't rebuild the app bar.
@@ -437,10 +406,6 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
     if (items.isEmpty || index < 0 || index >= items.length) return;
 
     final selectedItem = items[index];
-    if (_isAudioPlaylist) {
-      await _playAudioPlaylist(shuffle: false, startTrack: selectedItem);
-      return;
-    }
     final launcher = MediaListPlaybackLauncher.forItem(context, widget.playlist);
     await launcher.launchFromCollectionOrPlaylist(
       item: widget.playlist,

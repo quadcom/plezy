@@ -875,38 +875,6 @@ class AppDatabase extends _$AppDatabase {
     });
   }
 
-  // ===========================================================================
-  // Music session persistence (#2148)
-  // ===========================================================================
-
-  /// Full snapshot write: replaces the profile's persisted music session.
-  Future<void> upsertMusicSession(MusicSessionRow row) {
-    return into(musicSessions).insertOnConflictUpdate(row);
-  }
-
-  /// Cheap write-through for playhead/cursor changes — leaves the (possibly
-  /// large) queue JSON untouched. No-op when no snapshot row exists.
-  Future<void> updateMusicSessionProgress({
-    required String profileId,
-    required int cursor,
-    required int positionMs,
-    required int updatedAt,
-  }) async {
-    await (update(musicSessions)..where((t) => t.profileId.equals(profileId))).write(
-      MusicSessionsCompanion(cursor: Value(cursor), positionMs: Value(positionMs), updatedAt: Value(updatedAt)),
-    );
-  }
-
-  Future<MusicSessionRow?> getMusicSession(String profileId) {
-    return (select(musicSessions)..where((t) => t.profileId.equals(profileId))).getSingleOrNull();
-  }
-
-  /// Drop a profile's persisted music session (user session end or profile
-  /// teardown).
-  Future<void> deleteMusicSessionForProfile(String profileId) async {
-    await (delete(musicSessions)..where((t) => t.profileId.equals(profileId))).go();
-  }
-
   Future<List<SyncRuleItem>> getSyncRules({String? profileId}) {
     final query = select(syncRules);
     if (profileId != null) {

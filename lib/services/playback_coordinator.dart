@@ -2,21 +2,16 @@ import 'dart:async';
 
 import '../utils/app_logger.dart';
 
-/// Stops a playing music session before the video player builds its core.
+/// Tracks the screen that owns video playback, and the corner-box video.
 ///
-/// The music service's audio `Player` lives across screens; the video core is
-/// owned by its screen and may finish retiring after the route is removed.
-/// The video screen calls [claimVideo] at the very start of its player
-/// initialization so a playing music session is fully stopped *and its native
-/// core disposed* before the video core is constructed — the point is that the
-/// outgoing session reports its progress and gives up audio focus, not that
-/// two native cores cannot coexist.
+/// The video core is owned by its screen and may finish retiring after the
+/// route is removed. The video screen calls [claimVideo] at the very start of
+/// its player initialization so a video still playing in the corner box is
+/// stopped first.
 class PlaybackCoordinator {
   PlaybackCoordinator._();
 
   static final PlaybackCoordinator instance = PlaybackCoordinator._();
-
-  Future<void> Function()? _stopMusicSession;
 
   Future<void> Function()? _shutdownVideoSession;
   Future<bool> Function()? _exitVideoSession;
@@ -74,14 +69,6 @@ class PlaybackCoordinator {
     ]);
   }
 
-  /// Register the active music session's teardown. [stopAndDispose] must
-  /// stop playback, send final progress, and dispose the audio `Player`
-  /// before completing. Replaces any previous registration (there is one
-  /// music service per profile session).
-  void registerMusicSession({required Future<void> Function() stopAndDispose}) {
-    _stopMusicSession = stopAndDispose;
-  }
-
   Future<void> Function()? _stopMiniVideo;
 
   /// A video moved into the corner box registers how to stop it.
@@ -91,15 +78,8 @@ class PlaybackCoordinator {
     if (_stopMiniVideo == stop) _stopMiniVideo = null;
   }
 
-  /// Remove [stopAndDispose] if it is the current registration. Passing the
-  /// same callback used to register keeps a stale unregister (from an
-  /// already-replaced session) from tearing down the new one.
-  void unregisterMusicSession(Future<void> Function() stopAndDispose) {
-    if (_stopMusicSession == stopAndDispose) _stopMusicSession = null;
-  }
-
-  /// Video playback is about to construct its native core: stop and dispose
-  /// any live music session first. Completes once the audio core is gone.
+  /// Video playback is about to construct its native core: stop the corner
+  /// box's video first.
   Future<void> claimVideo() async {
     // A video still playing in the corner box goes first: one player owns the
     // native video at a time (local/plans/video-mini-player.md).
@@ -111,34 +91,5 @@ class PlaybackCoordinator {
         appLogger.w('PlaybackCoordinator: mini player stop failed', error: e, stackTrace: st);
       }
     }
-    final stop = _stopMusicSession;
-    if (stop == null) return;
-    try {
-      await stop();
-    } catch (e, st) {
-      // The video player must still be able to start; a wedged audio core
-      // is strictly worse than a leaked stop error.
-      appLogger.w('PlaybackCoordinator: music session teardown failed', error: e, stackTrace: st);
-    }
   }
-
-  /// Music playback is about to construct its audio core. Nothing to do, and
-  /// deliberately so rather than for lack of a mechanism.
-  ///
-  /// Bounded route exit can expose music UI while video cleanup is still
-  /// retiring, but the two share nothing that has to be serialized: they are
-  /// separate plugin instances on separate channels
-  /// (`com.plezy/mpv_audio_player` vs `com.plezy/mpv_player`), so neither
-  /// contends for `PlayerBase`'s per-channel event-channel owner; on Android
-  /// each holds its own native session, handle and locks; and a retiring video
-  /// core releases audio focus in the synchronous part of its dispose, before
-  /// the teardown thread it leaves running.
-  ///
-  /// Making this await [_videoRetirements] would hand a wedged video teardown
-  /// — the one case where retirement outlives the route by more than a frame —
-  /// the power to stop music from starting at all, which is the bricking the
-  /// per-session native rework exists to prevent.
-  ///
-  /// Kept as a seam so a future reverse teardown has one place to live.
-  Future<void> claimMusic() async {}
 }

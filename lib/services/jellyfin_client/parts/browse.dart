@@ -371,11 +371,12 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     // Jellyfin surfaces collection (BoxSet) and playlist roots as
     // top-level views. We expose those as per-library tabs instead of
     // standalone library entries, which avoids
-    // duplicating the same data in two navigation slots.
+    // duplicating the same data in two navigation slots. Music libraries are
+    // left out: Plezy has no music player (removed 2026-12-22).
     return items
         .where((view) {
           final ct = (view['CollectionType'] as String?)?.toLowerCase();
-          return ct != 'boxsets' && ct != 'playlists';
+          return ct != 'boxsets' && ct != 'playlists' && ct != 'music';
         })
         .map(
           (view) => JellyfinMappers.library(

@@ -75,7 +75,6 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$liveTv$zh_Hant liveTv = _Translations$liveTv$zh_Hant._(_root);
 	@override late final _Translations$collections$zh_Hant collections = _Translations$collections$zh_Hant._(_root);
 	@override late final _Translations$playlists$zh_Hant playlists = _Translations$playlists$zh_Hant._(_root);
-	@override late final _Translations$music$zh_Hant music = _Translations$music$zh_Hant._(_root);
 	@override late final _Translations$watchTogether$zh_Hant watchTogether = _Translations$watchTogether$zh_Hant._(_root);
 	@override late final _Translations$downloads$zh_Hant downloads = _Translations$downloads$zh_Hant._(_root);
 	@override late final _Translations$shaders$zh_Hant shaders = _Translations$shaders$zh_Hant._(_root);
@@ -295,7 +294,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get defaultQualityTitle => '預設畫質';
 	@override String get cellularQualityTitle => '行動網路上的預設畫質';
 	@override String get cellularQualitySameAsDefault => '與預設畫質相同';
-	@override String get musicQualityTitle => '音樂品質';
 	@override String get subtitleStyling => '字幕樣式';
 	@override String get subtitleStylingDescription => '調整字幕外觀';
 	@override String get smallSkipDuration => '短跳過時間';
@@ -309,8 +307,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin 會將每個選擇儲存在伺服器上，並開啟帳戶的「記住選擇」';
 	@override String get followServerTrackSelections => '使用伺服器為每集選擇的軌道';
 	@override String get followServerTrackSelectionsDescription => '切換劇集時，套用伺服器上為該集選擇的音訊與字幕，而不是沿用目前選擇';
-	@override String get resumeMusicOnLaunch => '記住音樂工作階段';
-	@override String get resumeMusicOnLaunchDescription => '應用程式啟動時，將上次播放的歌曲在停止處以暫停狀態開啟';
 	@override String get showChapterMarkersOnTimeline => '在進度條上顯示章節標記';
 	@override String get showChapterMarkersOnTimelineDescription => '依章節分段顯示進度條';
 	@override String get specialsOrdering => '特別篇依集數排序';
@@ -1527,44 +1523,6 @@ class _Translations$playlists$zh_Hant extends Translations$playlists$zh {
 	@override String get errorRemoving => '從播放清單移除失敗';
 }
 
-// Path: music
-class _Translations$music$zh_Hant extends Translations$music$zh {
-	_Translations$music$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => '前往專輯';
-	@override String get goToArtist => '前往演出者';
-	@override String get instantMix => '即時混音';
-	@override String get playNext => '下一首播放';
-	@override String get addToQueue => '新增至佇列';
-	@override String discNumber({required Object n}) => 'CD ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		other: '${n} 首',
-	);
-	@override String get nowPlaying => '正在播放';
-	@override String playingFrom({required Object title}) => '來自 ${title}';
-	@override String get queue => '播放佇列';
-	@override String get clearQueue => '清空佇列';
-	@override String get lyrics => '歌詞';
-	@override String get noLyrics => '目前沒有歌詞';
-	@override String get sleepTimer => '睡眠計時器';
-	@override String get sleepTimerEndOfTrack => '曲目結束時';
-	@override String sleepTimerMinutes({required Object n}) => '${n} 分鐘';
-	@override String get stopPlayback => '停止播放';
-	@override String get previousTrack => '上一首';
-	@override String get nextTrack => '下一首';
-	@override String get repeat => '重複播放';
-	@override String get repeatAll => '全部重複播放';
-	@override String get repeatOne => '單曲重複播放';
-	@override String get instantMixNoServer => '沒有可用於即時混音的伺服器';
-	@override String get instantMixFailed => '無法載入即時混音';
-	@override String get instantMixEmpty => '即時混音沒有產生任何曲目';
-	@override String noAudioUrl({required Object track}) => '${track} 沒有可用的音訊 URL';
-	@override late final _Translations$music$discography$zh_Hant discography = _Translations$music$discography$zh_Hant._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$zh_Hant extends Translations$watchTogether$zh {
 	_Translations$watchTogether$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -1660,7 +1618,6 @@ class _Translations$downloads$zh_Hant extends Translations$downloads$zh {
 	@override String get manage => '管理';
 	@override String get tvShows => '影集';
 	@override String get movies => '電影';
-	@override String get music => '音樂';
 	@override String tracksQueued({required Object count}) => '已將 ${count} 首曲目加入下載佇列';
 	@override String get noDownloads => '目前沒有下載內容';
 	@override String get noDownloadsDescription => '下載的內容將顯示在此處，供您離線觀看';
@@ -2759,18 +2716,6 @@ class _Translations$liveTv$recordSettings$zh_Hant extends Translations$liveTv$re
 	@override String get keepUpToHint => '0 表示保留所有劇集';
 }
 
-// Path: music.discography
-class _Translations$music$discography$zh_Hant extends Translations$music$discography$zh {
-	_Translations$music$discography$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => '單曲與 EP';
-	@override String get live => '現場';
-	@override String get compilations => '合輯';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$zh_Hant extends Translations$watchTogether$errors$zh {
 	_Translations$watchTogether$errors$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3162,7 +3107,6 @@ extension on TranslationsZhHant {
 			'settings.defaultQualityTitle' => '預設畫質',
 			'settings.cellularQualityTitle' => '行動網路上的預設畫質',
 			'settings.cellularQualitySameAsDefault' => '與預設畫質相同',
-			'settings.musicQualityTitle' => '音樂品質',
 			'settings.subtitleStyling' => '字幕樣式',
 			'settings.subtitleStylingDescription' => '調整字幕外觀',
 			'settings.smallSkipDuration' => '短跳過時間',
@@ -3176,8 +3120,6 @@ extension on TranslationsZhHant {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin 會將每個選擇儲存在伺服器上，並開啟帳戶的「記住選擇」',
 			'settings.followServerTrackSelections' => '使用伺服器為每集選擇的軌道',
 			'settings.followServerTrackSelectionsDescription' => '切換劇集時，套用伺服器上為該集選擇的音訊與字幕，而不是沿用目前選擇',
-			'settings.resumeMusicOnLaunch' => '記住音樂工作階段',
-			'settings.resumeMusicOnLaunchDescription' => '應用程式啟動時，將上次播放的歌曲在停止處以暫停狀態開啟',
 			'settings.showChapterMarkersOnTimeline' => '在進度條上顯示章節標記',
 			'settings.showChapterMarkersOnTimelineDescription' => '依章節分段顯示進度條',
 			'settings.specialsOrdering' => '特別篇依集數排序',
@@ -3504,11 +3446,11 @@ extension on TranslationsZhHant {
 			'fileInfo.mediaType' => '媒體類型',
 			'fileInfo.sourceKind' => '來源類型',
 			'fileInfo.optimizedVersion' => '最佳化版本',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => '最佳化目標',
 			'fileInfo.deletedAt' => '已刪除',
 			'fileInfo.remoteSource' => '遠端來源',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '無限串流',
 			'fileInfo.directPlay' => '直接播放',
 			'fileInfo.directStream' => '直接串流',
@@ -4018,11 +3960,11 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.random' => '隨機',
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新一集新增日期',
 			'libraries.sortLabels.dateDownloaded' => '下載日期',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => '大小',
 			'libraries.sortLabels.library' => '媒體庫',
 			'about.title' => '關於',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => '開源授權條款',
 			'about.versionLabel' => ({required Object version}) => '版本 ${version}',
 			'about.appDescription' => '一款精美的 PlezyFin Flutter 用戶端',
@@ -4326,35 +4268,6 @@ extension on TranslationsZhHant {
 			'playlists.errorDeleting' => '刪除播放清單失敗',
 			'playlists.errorReordering' => '重新排序播放清單項目失敗',
 			'playlists.errorRemoving' => '從播放清單移除失敗',
-			'music.goToAlbum' => '前往專輯',
-			'music.goToArtist' => '前往演出者',
-			'music.instantMix' => '即時混音',
-			'music.playNext' => '下一首播放',
-			'music.addToQueue' => '新增至佇列',
-			'music.discNumber' => ({required Object n}) => 'CD ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 首', ), 
-			'music.nowPlaying' => '正在播放',
-			'music.playingFrom' => ({required Object title}) => '來自 ${title}',
-			'music.queue' => '播放佇列',
-			'music.clearQueue' => '清空佇列',
-			'music.lyrics' => '歌詞',
-			'music.noLyrics' => '目前沒有歌詞',
-			'music.sleepTimer' => '睡眠計時器',
-			'music.sleepTimerEndOfTrack' => '曲目結束時',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} 分鐘',
-			'music.stopPlayback' => '停止播放',
-			'music.previousTrack' => '上一首',
-			'music.nextTrack' => '下一首',
-			'music.repeat' => '重複播放',
-			'music.repeatAll' => '全部重複播放',
-			'music.repeatOne' => '單曲重複播放',
-			'music.instantMixNoServer' => '沒有可用於即時混音的伺服器',
-			'music.instantMixFailed' => '無法載入即時混音',
-			'music.instantMixEmpty' => '即時混音沒有產生任何曲目',
-			'music.noAudioUrl' => ({required Object track}) => '${track} 沒有可用的音訊 URL',
-			'music.discography.singlesAndEps' => '單曲與 EP',
-			'music.discography.live' => '現場',
-			'music.discography.compilations' => '合輯',
 			'watchTogether.title' => '一起看',
 			'watchTogether.description' => '與親友同步觀看內容',
 			'watchTogether.createSession' => '建立「一起看」工作階段',
@@ -4438,7 +4351,6 @@ extension on TranslationsZhHant {
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => '影集',
 			'downloads.movies' => '電影',
-			'downloads.music' => '音樂',
 			'downloads.tracksQueued' => ({required Object count}) => '已將 ${count} 首曲目加入下載佇列',
 			'downloads.noDownloads' => '目前沒有下載內容',
 			'downloads.noDownloadsDescription' => '下載的內容將顯示在此處，供您離線觀看',
@@ -4532,8 +4444,6 @@ extension on TranslationsZhHant {
 			'downloads.backgroundWarning.statusOk' => '可在背景執行',
 			'downloads.backgroundWarning.statusBlocked' => '遭系統設定封鎖',
 			'downloads.backgroundWarning.statusDegraded' => '受系統設定限制',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => '尚未檢查',
 			'downloads.backgroundWarning.settingsUnavailable' => '無法在這部裝置上開啟系統設定',
 			'downloads.backgroundWarning.linkUnavailable' => '無法在這部裝置上開啟 dontkillmyapp.com',
@@ -4567,6 +4477,8 @@ extension on TranslationsZhHant {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '刪除「${name}」？',
 			'companionRemote.title' => '隨身遙控器',
 			'companionRemote.connectedTo' => ({required Object name}) => '已連線至 ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '未知裝置',
 			'companionRemote.session.startingServer' => '正在啟動遠端伺服器…',
 			'companionRemote.session.hostAddress' => '主機位址',

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../i18n/strings.g.dart';
-import '../../models/audio_quality_preset.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../models/player_setting_scope.dart';
 import '../../utils/quality_preset_labels.dart';
@@ -116,7 +115,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
                 // mirroring cellularQualityPreset's nullable "same as default"
                 // pattern; needs local/remote connection detection in the
                 // failover client.
-                _musicQualityTile(),
               ],
             ),
 
@@ -241,12 +239,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
         icon: Symbols.dns_rounded,
         title: t.settings.followServerTrackSelections,
         subtitle: t.settings.followServerTrackSelectionsDescription,
-      ),
-      SettingSwitchTile(
-        pref: SettingsService.resumeMusicOnLaunch,
-        icon: Symbols.music_history_rounded,
-        title: t.settings.resumeMusicOnLaunch,
-        subtitle: t.settings.resumeMusicOnLaunchDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.showChapterMarkersOnTimeline,
@@ -660,17 +652,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
     ],
   );
-
-  Widget _musicQualityTile() => SettingSelectionTile<AudioQualityPreset>(
-    pref: SettingsService.musicQualityPreset,
-    icon: Symbols.music_note_rounded,
-    title: t.settings.musicQualityTitle,
-    subtitleBuilder: _musicQualityLabel,
-    options: AudioQualityPreset.values.map((p) => DialogOption(value: p, title: _musicQualityLabel(p))).toList(),
-  );
-
-  String _musicQualityLabel(AudioQualityPreset preset) =>
-      preset.isOriginal ? t.videoControls.qualityOriginal : '${preset.bitrateKbps} kbps';
 
   Widget _mpvConfigTile() => SettingNavigationTile(
     icon: Symbols.tune_rounded,

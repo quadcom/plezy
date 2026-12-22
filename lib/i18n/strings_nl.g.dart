@@ -74,7 +74,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$nl liveTv = _Translations$liveTv$nl._(_root);
 	@override late final _Translations$collections$nl collections = _Translations$collections$nl._(_root);
 	@override late final _Translations$playlists$nl playlists = _Translations$playlists$nl._(_root);
-	@override late final _Translations$music$nl music = _Translations$music$nl._(_root);
 	@override late final _Translations$watchTogether$nl watchTogether = _Translations$watchTogether$nl._(_root);
 	@override late final _Translations$downloads$nl downloads = _Translations$downloads$nl._(_root);
 	@override late final _Translations$shaders$nl shaders = _Translations$shaders$nl._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standaardkwaliteit';
 	@override String get cellularQualityTitle => 'Standaardkwaliteit bij mobiele data';
 	@override String get cellularQualitySameAsDefault => 'Zelfde als standaardkwaliteit';
-	@override String get musicQualityTitle => 'Muziekkwaliteit';
 	@override String get subtitleStyling => 'Ondertitelopmaak';
 	@override String get subtitleStylingDescription => 'Pas de weergave van ondertitels aan';
 	@override String get smallSkipDuration => 'Korte sprong';
@@ -308,8 +306,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin slaat elke keuze op de server op en schakelt ook de accountoptie \'Selecties onthouden\' in';
 	@override String get followServerTrackSelections => 'Trackselecties van de server per aflevering gebruiken';
 	@override String get followServerTrackSelectionsDescription => 'Pas bij het wisselen van aflevering de op de server geselecteerde audio en ondertitels toe in plaats van de huidige keuze over te nemen';
-	@override String get resumeMusicOnLaunch => 'Muzieksessie onthouden';
-	@override String get resumeMusicOnLaunchDescription => 'Open bij het starten van de app het laatste nummer gepauzeerd waar het gebleven was';
 	@override String get showChapterMarkersOnTimeline => 'Hoofdstukmarkeringen op tijdlijn tonen';
 	@override String get showChapterMarkersOnTimelineDescription => 'Verdeel de tijdlijn bij hoofdstukgrenzen';
 	@override String get specialsOrdering => 'Specials in afleveringsvolgorde';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$nl extends Translations$playlists$en {
 	@override String get errorRemoving => 'Verwijderen uit afspeellijst mislukt';
 }
 
-// Path: music
-class _Translations$music$nl extends Translations$music$en {
-	_Translations$music$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Ga naar album';
-	@override String get goToArtist => 'Ga naar artiest';
-	@override String get instantMix => 'Instantmix';
-	@override String get playNext => 'Hierna afspelen';
-	@override String get addToQueue => 'Toevoegen aan wachtrij';
-	@override String discNumber({required Object n}) => 'Schijf ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
-		one: '${n} nummer',
-		other: '${n} nummers',
-	);
-	@override String get nowPlaying => 'Nu afspelen';
-	@override String playingFrom({required Object title}) => 'Afspelen vanaf ${title}';
-	@override String get queue => 'Wachtrij';
-	@override String get clearQueue => 'Wachtrij wissen';
-	@override String get lyrics => 'Songtekst';
-	@override String get noLyrics => 'Geen songtekst beschikbaar';
-	@override String get sleepTimer => 'Slaaptimer';
-	@override String get sleepTimerEndOfTrack => 'Einde van nummer';
-	@override String sleepTimerMinutes({required Object n}) => '${n} minuten';
-	@override String get stopPlayback => 'Afspelen stoppen';
-	@override String get previousTrack => 'Vorig nummer';
-	@override String get nextTrack => 'Volgend nummer';
-	@override String get repeat => 'Herhalen';
-	@override String get repeatAll => 'Alles herhalen';
-	@override String get repeatOne => 'Eén herhalen';
-	@override String get instantMixNoServer => 'Er is geen server beschikbaar voor een instantmix';
-	@override String get instantMixFailed => 'De instantmix kon niet worden geladen';
-	@override String get instantMixEmpty => 'De instantmix leverde geen nummers op';
-	@override String noAudioUrl({required Object track}) => 'Er is geen audio-URL beschikbaar voor ${track}';
-	@override late final _Translations$music$discography$nl discography = _Translations$music$discography$nl._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$nl extends Translations$watchTogether$en {
 	_Translations$watchTogether$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$nl extends Translations$downloads$en {
 	@override String get manage => 'Beheren';
 	@override String get tvShows => 'Series';
 	@override String get movies => 'Films';
-	@override String get music => 'Muziek';
 	@override String tracksQueued({required Object count}) => '${count} nummers in wachtrij voor download';
 	@override String get noDownloads => 'Nog geen downloads';
 	@override String get noDownloadsDescription => 'Gedownloade inhoud verschijnt hier om offline te bekijken';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$nl extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 bewaart alle afleveringen';
 }
 
-// Path: music.discography
-class _Translations$music$discography$nl extends Translations$music$discography$en {
-	_Translations$music$discography$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Singles en EP\'s';
-	@override String get live => 'Live';
-	@override String get compilations => 'Compilaties';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$nl extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsNl {
 			'settings.defaultQualityTitle' => 'Standaardkwaliteit',
 			'settings.cellularQualityTitle' => 'Standaardkwaliteit bij mobiele data',
 			'settings.cellularQualitySameAsDefault' => 'Zelfde als standaardkwaliteit',
-			'settings.musicQualityTitle' => 'Muziekkwaliteit',
 			'settings.subtitleStyling' => 'Ondertitelopmaak',
 			'settings.subtitleStylingDescription' => 'Pas de weergave van ondertitels aan',
 			'settings.smallSkipDuration' => 'Korte sprong',
@@ -3186,8 +3129,6 @@ extension on TranslationsNl {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin slaat elke keuze op de server op en schakelt ook de accountoptie \'Selecties onthouden\' in',
 			'settings.followServerTrackSelections' => 'Trackselecties van de server per aflevering gebruiken',
 			'settings.followServerTrackSelectionsDescription' => 'Pas bij het wisselen van aflevering de op de server geselecteerde audio en ondertitels toe in plaats van de huidige keuze over te nemen',
-			'settings.resumeMusicOnLaunch' => 'Muzieksessie onthouden',
-			'settings.resumeMusicOnLaunchDescription' => 'Open bij het starten van de app het laatste nummer gepauzeerd waar het gebleven was',
 			'settings.showChapterMarkersOnTimeline' => 'Hoofdstukmarkeringen op tijdlijn tonen',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Verdeel de tijdlijn bij hoofdstukgrenzen',
 			'settings.specialsOrdering' => 'Specials in afleveringsvolgorde',
@@ -3514,11 +3455,11 @@ extension on TranslationsNl {
 			'fileInfo.mediaType' => 'Mediatype',
 			'fileInfo.sourceKind' => 'Soort bron',
 			'fileInfo.optimizedVersion' => 'Geoptimaliseerde versie',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimalisatiedoel',
 			'fileInfo.deletedAt' => 'Verwijderd',
 			'fileInfo.remoteSource' => 'Externe bron',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Oneindige stream',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4028,11 +3969,11 @@ extension on TranslationsNl {
 			'libraries.sortLabels.random' => 'Willekeurig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum laatst toegevoegde aflevering',
 			'libraries.sortLabels.dateDownloaded' => 'Gedownload op',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Grootte',
 			'libraries.sortLabels.library' => 'Bibliotheek',
 			'about.title' => 'Over',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Opensourcelicenties',
 			'about.versionLabel' => ({required Object version}) => 'Versie ${version}',
 			'about.appDescription' => 'Een mooie PlezyFin-client voor Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsNl {
 			'playlists.errorDeleting' => 'Afspeellijst verwijderen mislukt',
 			'playlists.errorReordering' => 'Afspeellijstitem herschikken mislukt',
 			'playlists.errorRemoving' => 'Verwijderen uit afspeellijst mislukt',
-			'music.goToAlbum' => 'Ga naar album',
-			'music.goToArtist' => 'Ga naar artiest',
-			'music.instantMix' => 'Instantmix',
-			'music.playNext' => 'Hierna afspelen',
-			'music.addToQueue' => 'Toevoegen aan wachtrij',
-			'music.discNumber' => ({required Object n}) => 'Schijf ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} nummer', other: '${n} nummers', ), 
-			'music.nowPlaying' => 'Nu afspelen',
-			'music.playingFrom' => ({required Object title}) => 'Afspelen vanaf ${title}',
-			'music.queue' => 'Wachtrij',
-			'music.clearQueue' => 'Wachtrij wissen',
-			'music.lyrics' => 'Songtekst',
-			'music.noLyrics' => 'Geen songtekst beschikbaar',
-			'music.sleepTimer' => 'Slaaptimer',
-			'music.sleepTimerEndOfTrack' => 'Einde van nummer',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minuten',
-			'music.stopPlayback' => 'Afspelen stoppen',
-			'music.previousTrack' => 'Vorig nummer',
-			'music.nextTrack' => 'Volgend nummer',
-			'music.repeat' => 'Herhalen',
-			'music.repeatAll' => 'Alles herhalen',
-			'music.repeatOne' => 'Eén herhalen',
-			'music.instantMixNoServer' => 'Er is geen server beschikbaar voor een instantmix',
-			'music.instantMixFailed' => 'De instantmix kon niet worden geladen',
-			'music.instantMixEmpty' => 'De instantmix leverde geen nummers op',
-			'music.noAudioUrl' => ({required Object track}) => 'Er is geen audio-URL beschikbaar voor ${track}',
-			'music.discography.singlesAndEps' => 'Singles en EP\'s',
-			'music.discography.live' => 'Live',
-			'music.discography.compilations' => 'Compilaties',
 			'watchTogether.title' => 'Samen kijken',
 			'watchTogether.description' => 'Kijk synchroon met vrienden en familie',
 			'watchTogether.createSession' => 'Sessie maken',
@@ -4448,7 +4360,6 @@ extension on TranslationsNl {
 			'downloads.manage' => 'Beheren',
 			'downloads.tvShows' => 'Series',
 			'downloads.movies' => 'Films',
-			'downloads.music' => 'Muziek',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} nummers in wachtrij voor download',
 			'downloads.noDownloads' => 'Nog geen downloads',
 			'downloads.noDownloadsDescription' => 'Gedownloade inhoud verschijnt hier om offline te bekijken',
@@ -4542,8 +4453,6 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.statusOk' => 'Mag op de achtergrond worden uitgevoerd',
 			'downloads.backgroundWarning.statusBlocked' => 'Geblokkeerd door systeeminstellingen',
 			'downloads.backgroundWarning.statusDegraded' => 'Beperkt door systeeminstellingen',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Nog niet gecontroleerd',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Kan de systeeminstellingen niet openen op dit apparaat',
 			'downloads.backgroundWarning.linkUnavailable' => 'Kan dontkillmyapp.com niet openen op dit apparaat',
@@ -4577,6 +4486,8 @@ extension on TranslationsNl {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" verwijderen?',
 			'companionRemote.title' => 'Afstandsbediening',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Verbonden met ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Onbekend apparaat',
 			'companionRemote.session.startingServer' => 'Externe server starten...',
 			'companionRemote.session.hostAddress' => 'Hostadres',

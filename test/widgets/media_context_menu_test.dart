@@ -2,23 +2,19 @@ import '../test_helpers/paged_fakes.dart';
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:plezy/services/playback_launch_observer.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/navigation/profile_navigation_scope.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/library_query.dart';
 import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_file_info.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_part.dart';
@@ -29,18 +25,12 @@ import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/metadata_edit/metadata_edit_adapters.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/providers/download_provider.dart';
 import 'package:plezy/providers/catalog_sources_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/providers/offline_mode_provider.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
-import 'package:plezy/screens/music/album_detail_screen.dart';
-import 'package:plezy/screens/music/artist_detail_screen.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/catalog/catalog_source.dart';
@@ -60,7 +50,6 @@ import '../test_helpers/multi_server_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/profile_stack.dart';
-import '../test_helpers/stub_music_playback_service.dart';
 
 void main() {
   testWidgets('cancelled media menu restores its live captured item', (tester) async {
@@ -713,121 +702,11 @@ void main() {
   });
 
   group('MediaContextMenu actions', () {
-    testWidgets('audio playlist play and shuffle actions use music playback', (tester) async {
-      LocaleSettings.setLocaleSync(AppLocale.en);
-      await _tvWithoutDownloads();
-
-      final tracks = [
-        testMediaItem(
-          id: 'track-1',
-          backend: MediaBackend.jellyfin,
-          kind: MediaKind.track,
-          title: 'Track One',
-          serverId: 'srv-1',
-        ),
-        testMediaItem(
-          id: 'track-2',
-          backend: MediaBackend.jellyfin,
-          kind: MediaKind.track,
-          title: 'Track Two',
-          serverId: 'srv-1',
-        ),
-      ];
-      final client = _AudioPlaylistClient(tracks);
-      final music = _RecordingMusicPlaybackService();
-      final manager = MultiServerManager()..debugRegisterClientForTesting(client);
-      final multiServerProvider = testMultiServerProvider(manager);
-      final stack = await ProfileStack.create(withStorage: false);
-      addTearDown(() async {
-        await stack.dispose();
-        music.dispose();
-        multiServerProvider.dispose();
-        manager.dispose();
-      });
-
-      final menuKey = GlobalKey<MediaContextMenuState>();
-      const playlist = MediaPlaylist(
-        id: 'playlist-1',
-        backend: MediaBackend.jellyfin,
-        title: 'Road Trip',
-        playlistType: 'audio',
-        serverId: 'srv-1',
-      );
-
-      await tester.pumpWidget(
-        TranslationProvider(
-          child: MultiProvider(
-            providers: [
-              ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
-              ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
-              ChangeNotifierProvider<MusicPlaybackService>.value(value: music),
-            ],
-            child: MaterialApp(
-              theme: monoTheme(dark: true),
-              home: Scaffold(
-                body: Center(
-                  child: MediaContextMenu(
-                    key: menuKey,
-                    item: playlist,
-                    child: const SizedBox(width: 120, height: 80, child: Text('audio target')),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-
-      menuKey.currentState!.showContextMenu(tester.element(find.text('audio target')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.common.play));
-      await tester.pumpAndSettle();
-
-      expect(music.playedTracks, tracks);
-      expect(music.playedContext?.title, playlist.title);
-      expect(music.playedContext?.kind, MusicPlayContextKind.playlist);
-      expect(music.shuffle, isFalse);
-
-      menuKey.currentState!.showContextMenu(tester.element(find.text('audio target')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.mediaMenu.shufflePlay));
-      await tester.pumpAndSettle();
-
-      expect(music.callCount, 2);
-      expect(music.playedTracks, tracks);
-      expect(music.shuffle, isTrue);
-
-      final staleFetchGate = Completer<void>();
-      client.fetchGate = staleFetchGate;
-      menuKey.currentState!.showContextMenu(tester.element(find.text('audio target')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.common.play));
-      await tester.pump();
-
-      final newerTrack = testMediaItem(
-        id: 'newer-track',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Newer Track',
-        serverId: 'srv-1',
-      );
-      await music.playFromList(
-        tracks: [newerTrack],
-        playContext: const MusicPlayContext(title: 'Newer Queue', kind: MusicPlayContextKind.tracks),
-      );
-      staleFetchGate.complete();
-      await tester.pumpAndSettle();
-
-      expect(music.callCount, 3, reason: 'the stale playlist fetch must not start a fourth queue');
-      expect(music.playedTracks, [newerTrack]);
-      expect(tester.takeException(), isNull);
-    });
-
     testWidgets('Jellyfin video playlist context Play exposes cancellable loading', (tester) async {
       LocaleSettings.setLocaleSync(AppLocale.en);
       await _tvWithoutDownloads();
 
-      final client = _AudioPlaylistClient([
+      final client = _PlaylistClient([
         testMediaItem(
           id: 'movie-1',
           backend: MediaBackend.jellyfin,
@@ -1047,244 +926,6 @@ void main() {
       expect(find.byType(FileInfoBottomSheet), findsNothing);
       expect(navigatorKey.currentState!.canPop(), isFalse, reason: 'no modal route may remain stuck above the screen');
       expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('the music menu gives Instant Mix an icon it shares with no sibling row', (tester) async {
-      final track = testMediaItem(
-        id: 'track-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Track',
-        parentId: 'album-1',
-        parentTitle: 'Album',
-        grandparentId: 'artist-1',
-        grandparentTitle: 'Artist',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: track, relatedItems: const []);
-
-      harness.menuKey.currentState!.showContextMenu(tester.element(find.text('mini-player menu target')));
-      await tester.pumpAndSettle();
-
-      expect(find.text(t.music.instantMix), findsOneWidget);
-      expect(find.byIcon(Symbols.wand_stars_rounded), findsOneWidget);
-
-      // #1629: the fader glyph reads as an equalizer, and the neighbouring
-      // rows must stay tellable apart at a glance on a TV.
-      expect(find.byIcon(Symbols.instant_mix_rounded), findsNothing);
-      expect(find.byIcon(Symbols.tune_rounded), findsNothing);
-      final musicIcons = tester
-          .widgetList<Icon>(find.byType(Icon))
-          .map((icon) => icon.icon)
-          .whereType<IconData>()
-          .toList();
-      expect(
-        musicIcons.where((icon) => icon == Symbols.wand_stars_rounded),
-        hasLength(1),
-        reason: 'Instant Mix must not reuse the glyph of Play, Play next, Add to queue, or Go to artist',
-      );
-    });
-
-    testWidgets('track album action uses the profile navigator from the sibling menu overlay', (tester) async {
-      final track = testMediaItem(
-        id: 'track-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Track',
-        parentId: 'album-1',
-        parentTitle: 'Album',
-        grandparentId: 'artist-1',
-        grandparentTitle: 'Artist',
-        serverId: 'srv-1',
-      );
-      final album = testMediaItem(
-        id: 'album-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.album,
-        title: 'Album',
-        parentId: 'artist-1',
-        parentTitle: 'Artist',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: track, relatedItems: [album]);
-
-      await _selectSiblingMusicMenuAction(tester, harness, t.music.goToAlbum);
-
-      expect(find.byType(AlbumDetailScreen), findsOneWidget);
-      expect(harness.profileNavigatorKey.currentState!.canPop(), isTrue);
-      expect(harness.rootNavigatorKey.currentState!.canPop(), isFalse);
-      expect(
-        Provider.of<MusicPlaybackService>(tester.element(find.byType(AlbumDetailScreen)), listen: false),
-        same(harness.music),
-      );
-    });
-
-    testWidgets('album artist action uses the profile navigator from the sibling menu overlay', (tester) async {
-      final album = testMediaItem(
-        id: 'album-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.album,
-        title: 'Album',
-        parentId: 'artist-1',
-        parentTitle: 'Artist',
-        serverId: 'srv-1',
-      );
-      final artist = testMediaItem(
-        id: 'artist-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.artist,
-        title: 'Artist',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: album, relatedItems: [artist]);
-
-      await _selectSiblingMusicMenuAction(tester, harness, t.music.goToArtist);
-
-      expect(find.byType(ArtistDetailScreen), findsOneWidget);
-      expect(harness.profileNavigatorKey.currentState!.canPop(), isTrue);
-      expect(harness.rootNavigatorKey.currentState!.canPop(), isFalse);
-      expect(
-        Provider.of<MusicPlaybackService>(tester.element(find.byType(ArtistDetailScreen)), listen: false),
-        same(harness.music),
-      );
-    });
-
-    testWidgets('track artist action uses the profile navigator from the sibling menu overlay', (tester) async {
-      final track = testMediaItem(
-        id: 'track-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Track',
-        parentId: 'album-1',
-        parentTitle: 'Album',
-        grandparentId: 'artist-1',
-        grandparentTitle: 'Artist',
-        serverId: 'srv-1',
-      );
-      final artist = testMediaItem(
-        id: 'artist-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.artist,
-        title: 'Artist',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: track, relatedItems: [artist]);
-
-      await _selectSiblingMusicMenuAction(tester, harness, t.music.goToArtist);
-
-      expect(find.byType(ArtistDetailScreen), findsOneWidget);
-      expect(harness.profileNavigatorKey.currentState!.canPop(), isTrue);
-      expect(harness.rootNavigatorKey.currentState!.canPop(), isFalse);
-      expect(
-        Provider.of<MusicPlaybackService>(tester.element(find.byType(ArtistDetailScreen)), listen: false),
-        same(harness.music),
-      );
-    });
-
-    testWidgets('a slow music enqueue does not append to a newer queue session', (tester) async {
-      final album = testMediaItem(
-        id: 'album-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.album,
-        title: 'Album',
-        serverId: 'srv-1',
-      );
-      final albumTrack = testMediaItem(
-        id: 'album-track',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Album Track',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: album, relatedItems: [albumTrack]);
-      final fetchGate = Completer<void>();
-      harness.client.albumTracksGate = fetchGate;
-
-      harness.menuKey.currentState!.showContextMenu(tester.element(find.text('mini-player menu target')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(t.music.playNext));
-      await tester.pump();
-
-      final newerTrack = testMediaItem(
-        id: 'newer-track',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Newer Track',
-        serverId: 'srv-1',
-      );
-      await harness.music.playFromList(
-        tracks: [newerTrack],
-        playContext: const MusicPlayContext(title: 'Newer Queue', kind: MusicPlayContextKind.tracks),
-      );
-      fetchGate.complete();
-      await tester.pumpAndSettle();
-
-      expect(harness.music.addedNext, isEmpty);
-      expect(harness.music.playedTracks, [newerTrack]);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('track file info fetches the tapped track and renders its audio-only sheet', (tester) async {
-      const trackPath = '/music/Boards of Canada/Geogaddi/01 Ready Lets Go.flac';
-      final track = testMediaItem(
-        id: 'track-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.track,
-        title: 'Ready Lets Go',
-        parentId: 'album-1',
-        parentTitle: 'Geogaddi',
-        grandparentId: 'artist-1',
-        grandparentTitle: 'Boards of Canada',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: track, relatedItems: const []);
-      harness.client.fileInfo = const MediaFileInfo(
-        versions: [
-          MediaFileVersion(
-            container: 'flac',
-            parts: [
-              MediaFilePart(
-                filePath: trackPath,
-                fileSize: 35651584,
-                streams: [MediaStreamDetails(kind: MediaStreamKind.audio, ordinal: 1, codec: 'flac', channels: 2)],
-              ),
-            ],
-          ),
-        ],
-      );
-
-      await _selectSiblingMusicMenuAction(tester, harness, t.mediaMenu.fileInfo);
-
-      expect(harness.client.fileInfoRequests, [same(track)]);
-      expect(find.byType(FileInfoBottomSheet), findsOneWidget);
-      expect(find.text('Ready Lets Go'), findsOneWidget);
-      expect(find.text(trackPath), findsOneWidget);
-      expect(find.text(t.fileInfo.audio), findsOneWidget);
-      expect(find.text(t.fileInfo.video), findsNothing);
-      // The loading dialog must be gone and no error snackbar raised.
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.byType(SnackBar), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('album menu omits file info because containers carry no media sources', (tester) async {
-      final album = testMediaItem(
-        id: 'album-1',
-        backend: MediaBackend.jellyfin,
-        kind: MediaKind.album,
-        title: 'Geogaddi',
-        parentId: 'artist-1',
-        parentTitle: 'Boards of Canada',
-        serverId: 'srv-1',
-      );
-      final harness = await _pumpSiblingMusicMenu(tester, item: album, relatedItems: const []);
-
-      harness.menuKey.currentState!.showContextMenu(tester.element(find.text('mini-player menu target')));
-      await tester.pumpAndSettle();
-
-      expect(find.text(t.music.playNext), findsOneWidget);
-      expect(find.text(t.mediaMenu.fileInfo), findsNothing);
-      expect(harness.client.fileInfoRequests, isEmpty);
     });
   });
 
@@ -1638,13 +1279,13 @@ Future<void> _openMenu(WidgetTester tester, GlobalKey<MediaContextMenuState> men
   await tester.pumpAndSettle();
 }
 
-class _AudioPlaylistClient implements MediaServerClient {
-  final List<MediaItem> tracks;
+class _PlaylistClient implements MediaServerClient {
+  final List<MediaItem> items;
   Completer<void>? fetchGate;
   bool blockWithAbort = false;
   AbortController? activeAbort;
 
-  _AudioPlaylistClient(this.tracks);
+  _PlaylistClient(this.items);
 
   @override
   ServerId get serverId => ServerId('srv-1');
@@ -1670,7 +1311,7 @@ class _AudioPlaylistClient implements MediaServerClient {
       }
     }
     await fetchGate?.future;
-    return fakeLibraryPage(tracks, start: start, size: size);
+    return fakeLibraryPage(items, start: start, size: size);
   }
 
   @override
@@ -1678,209 +1319,6 @@ class _AudioPlaylistClient implements MediaServerClient {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _RecordingMusicPlaybackService extends StubMusicPlaybackService {
-  List<MediaItem>? playedTracks;
-  final List<MediaItem> addedNext = [];
-  MusicPlayContext? playedContext;
-  bool? shuffle;
-  int callCount = 0;
-
-  @override
-  Future<void> playFromList({
-    required List<MediaItem> tracks,
-    MediaItem? startTrack,
-    required MusicPlayContext playContext,
-    bool shuffle = false,
-    Duration? initialPosition,
-    bool offline = false,
-    PlaybackLaunchObserver? launchObserver,
-  }) async {
-    await super.playFromList(tracks: tracks, startTrack: startTrack, playContext: playContext, shuffle: shuffle);
-    callCount++;
-    playedTracks = tracks;
-    playedContext = playContext;
-    this.shuffle = shuffle;
-  }
-
-  @override
-  void addNext(List<MediaItem> tracks) {
-    addedNext.addAll(tracks);
-  }
-}
-
-class _RelatedMusicClient implements MediaServerClient {
-  _RelatedMusicClient(Iterable<MediaItem> items)
-    : _items = {for (final item in items) item.id: item},
-      albumTracks = items.where((item) => item.kind == MediaKind.track).toList();
-
-  final Map<String, MediaItem> _items;
-  final List<MediaItem> albumTracks;
-  Completer<void>? albumTracksGate;
-
-  @override
-  ServerId get serverId => ServerId('srv-1');
-
-  @override
-  String? get serverName => 'Server';
-
-  @override
-  MediaBackend get backend => MediaBackend.jellyfin;
-
-  @override
-  ServerCapabilities get capabilities => ServerCapabilities.jellyfin;
-
-  @override
-  Future<MediaItem?> fetchItem(String id) async => _items[id];
-
-  @override
-  Future<List<MediaItem>> fetchAlbumTracks(String albumId) async {
-    await albumTracksGate?.future;
-    return albumTracks;
-  }
-
-  @override
-  Future<List<MediaItem>> fetchArtistAlbums(MediaItem artist) async => const [];
-
-  /// Items the menu asked file info for, in call order — the track menu must
-  /// resolve the client for the tapped item, not for whatever is playing.
-  final List<MediaItem> fileInfoRequests = [];
-  MediaFileInfo? fileInfo;
-
-  @override
-  Future<MediaFileInfo?> getFileInfo(MediaItem item) async {
-    fileInfoRequests.add(item);
-    return fileInfo;
-  }
-
-  @override
-  void close() {}
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _SiblingMusicMenuHarness {
-  const _SiblingMusicMenuHarness({
-    required this.rootNavigatorKey,
-    required this.profileNavigatorKey,
-    required this.menuKey,
-    required this.music,
-    required this.client,
-  });
-
-  final GlobalKey<NavigatorState> rootNavigatorKey;
-  final GlobalKey<NavigatorState> profileNavigatorKey;
-  final GlobalKey<MediaContextMenuState> menuKey;
-  final _RecordingMusicPlaybackService music;
-  final _RelatedMusicClient client;
-}
-
-Future<_SiblingMusicMenuHarness> _pumpSiblingMusicMenu(
-  WidgetTester tester, {
-  required MediaItem item,
-  required List<MediaItem> relatedItems,
-}) async {
-  resetSharedPreferencesForTest();
-  SettingsService.resetForTesting();
-  await SettingsService.getInstance();
-  LocaleSettings.setLocaleSync(AppLocale.en);
-
-  final db = AppDatabase.forTesting(NativeDatabase.memory());
-  JellyfinApiCache.initialize(db);
-  final downloadManager = DownloadManagerService(
-    database: db,
-    storageService: DownloadStorageService.instance,
-    clientResolver: (serverId, {clientScopeId}) => null,
-  );
-  downloadManager.recoveryFuture = Future<void>.value();
-  final downloadProvider = DownloadProvider.forTesting(downloadManager: downloadManager, database: db);
-  await downloadProvider.ensureInitialized();
-  final client = _RelatedMusicClient(relatedItems);
-  final manager = MultiServerManager()..debugRegisterClientForTesting(client);
-  final multiServerProvider = testMultiServerProvider(manager);
-  final stack = await ProfileStack.create(db: db, withStorage: false);
-  final music = _RecordingMusicPlaybackService();
-  final rootNavigatorKey = GlobalKey<NavigatorState>();
-  final profileNavigatorKey = GlobalKey<NavigatorState>();
-  final menuKey = GlobalKey<MediaContextMenuState>();
-
-  addTearDown(() async {
-    downloadProvider.dispose();
-    downloadManager.dispose();
-    await stack.dispose();
-    music.dispose();
-    multiServerProvider.dispose();
-    manager.dispose();
-    await db.close();
-  });
-
-  await tester.pumpWidget(
-    TranslationProvider(
-      child: MaterialApp(
-        navigatorKey: rootNavigatorKey,
-        theme: monoTheme(dark: true).copyWith(platform: TargetPlatform.macOS),
-        home: MultiProvider(
-          providers: [
-            ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
-            ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
-            ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
-            ChangeNotifierProvider<MusicPlaybackService>.value(value: music),
-          ],
-          child: ProfileNavigationScope(
-            navigatorKey: profileNavigatorKey,
-            routeObserver: RouteObserver<PageRoute<dynamic>>(),
-            mainScaffoldMessengerKey: GlobalKey<ScaffoldMessengerState>(),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Navigator(
-                  key: profileNavigatorKey,
-                  onGenerateRoute: (_) => MaterialPageRoute<void>(
-                    builder: (_) => const Scaffold(body: Center(child: Text('profile content'))),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Material(
-                    child: MediaContextMenu(
-                      key: menuKey,
-                      item: item,
-                      child: const SizedBox(
-                        width: 180,
-                        height: 64,
-                        child: Center(child: Text('mini-player menu target')),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-
-  return _SiblingMusicMenuHarness(
-    rootNavigatorKey: rootNavigatorKey,
-    profileNavigatorKey: profileNavigatorKey,
-    menuKey: menuKey,
-    music: music,
-    client: client,
-  );
-}
-
-Future<void> _selectSiblingMusicMenuAction(
-  WidgetTester tester,
-  _SiblingMusicMenuHarness harness,
-  String actionLabel,
-) async {
-  harness.menuKey.currentState!.showContextMenu(tester.element(find.text('mini-player menu target')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(actionLabel));
-  await tester.pumpAndSettle();
 }
 
 JellyfinConnection _jellyfinConnection() {

@@ -15,7 +15,6 @@ import '../media/media_server_client.dart';
 import '../metadata_edit/metadata_edit_adapters.dart';
 import '../metadata_edit/metadata_edit_models.dart';
 import '../services/media_list_playback_launcher.dart';
-import '../services/music/music_playback_service.dart';
 import '../services/offline_watch_sync_service.dart';
 import '../services/playlist_items_loader.dart';
 import '../services/recent_tags_service.dart';
@@ -33,7 +32,6 @@ import '../profiles/active_profile_provider.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/app_logger.dart';
 import '../utils/media_navigation_helper.dart';
-import '../utils/music_navigation.dart';
 import '../utils/platform_detector.dart';
 import '../utils/downloads_enabled.dart';
 import '../utils/snackbar_helper.dart';
@@ -42,8 +40,6 @@ import '../services/external_player_service.dart';
 import '../screens/media_detail_screen.dart';
 import '../screens/metadata_edit_screen.dart';
 import '../screens/season/season_detail_screen.dart';
-import '../screens/music/album_detail_screen.dart';
-import '../screens/music/artist_detail_screen.dart';
 import '../utils/smart_deletion_handler.dart';
 import '../utils/video_player_navigation.dart';
 import '../utils/deletion_notifier.dart';
@@ -513,7 +509,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final onSeasonPage = context.findAncestorWidgetOfExactType<SeasonDetailScreen>() != null;
 
     return [
-      if (mediaKind.isMusic) ..._musicMenuActions(context, menu, mediaItem),
       if (hasActiveProgress)
         _MenuAction(value: 'play_from_beginning', icon: Symbols.replay_rounded, label: t.mediaMenu.playFromBeginning),
       // Trailer playback. The detail row may hide its trailer button on small
@@ -550,38 +545,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
         _MenuAction(value: 'shuffle_play', icon: Symbols.shuffle_rounded, label: t.mediaMenu.shufflePlay),
       ..._mediaSourceMenuActions(menu, mediaItem),
       ..._libraryMenuActions(context, menu, mediaItem),
-    ];
-  }
-
-  /// Music (artist/album/track) playback + navigation actions. Queue
-  /// insertion only exists where a playback session is bound.
-  List<_MenuAction> _musicMenuActions(BuildContext context, _MenuContext menu, MediaItem mediaItem) {
-    final mediaKind = mediaItem.kind;
-    // Go to Album (tracks only) — hidden when already on that album's
-    // detail screen, mirroring the Go to Series ancestor check.
-    final ancestorAlbumId = context.findAncestorWidgetOfExactType<AlbumDetailScreen>()?.album.id;
-    // Go to Artist — album: parent, track: grandparent; hidden when
-    // already on that artist's detail screen.
-    final musicArtistId = switch (mediaKind) {
-      MediaKind.album => mediaItem.parentId,
-      MediaKind.track => mediaItem.grandparentId,
-      _ => null,
-    };
-    final ancestorArtistId = context.findAncestorWidgetOfExactType<ArtistDetailScreen>()?.artist.id;
-    return [
-      _MenuAction(value: 'music_play', icon: Symbols.play_arrow_rounded, label: t.common.play),
-      if (context.read<MusicPlaybackService?>() != null) ...[
-        _MenuAction(value: 'music_play_next', icon: Symbols.playlist_play_rounded, label: t.music.playNext),
-        _MenuAction(value: 'music_add_queue', icon: Symbols.queue_music_rounded, label: t.music.addToQueue),
-      ],
-      // Instant Mix — capability-gated, and only while the server is
-      // reachable (capabilities stay truthy for offline servers).
-      if (menu.itemServerOnline && (menu.mediaClient?.capabilities.instantMix ?? false))
-        _MenuAction(value: 'music_instant_mix', icon: Symbols.wand_stars_rounded, label: t.music.instantMix),
-      if (mediaKind == MediaKind.track && mediaItem.parentId != null && ancestorAlbumId != mediaItem.parentId)
-        _MenuAction(value: 'music_album', icon: Symbols.album_rounded, label: t.music.goToAlbum),
-      if (musicArtistId != null && ancestorArtistId != musicArtistId)
-        _MenuAction(value: 'music_artist', icon: Symbols.artist_rounded, label: t.music.goToArtist),
     ];
   }
 
@@ -801,28 +764,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
         break;
       case 'delete_media':
         await _handleDeleteMediaItem(context, mediaItem.kind);
-        break;
-      case 'music_play':
-        await _handleMusicPlay(context);
-        break;
-      case 'music_play_next' || 'music_add_queue':
-        await _handleMusicEnqueue(context, playNext: selected == 'music_play_next');
-        break;
-      case 'music_instant_mix':
-        await playInstantMix(context, mediaItem);
-        break;
-      case 'music_album':
-        outcome.didNavigate = true;
-        await _navigateToRelated(context, mediaItem.parentId, navigateToAlbum, t.common.error);
-        break;
-      case 'music_artist':
-        outcome.didNavigate = true;
-        await _navigateToRelated(
-          context,
-          mediaItem.kind == MediaKind.album ? mediaItem.parentId : mediaItem.grandparentId,
-          navigateToArtist,
-          t.common.error,
-        );
         break;
     }
   }
@@ -1165,56 +1106,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     }
   }
 
-  /// The track list music playback should operate on for [item]: the item
-  /// itself for a track, an album's tracks, or an artist's playable
-  /// descendants (one server round-trip for the container kinds).
-  Future<List<MediaItem>> _musicTracksForItem(MediaItem item) async {
-    final client = _getMediaClientForItem();
-    return switch (item.kind) {
-      MediaKind.album => await client.fetchAlbumTracks(item.id),
-      MediaKind.artist => await client.fetchPlayableDescendants(item.id),
-      _ => [item],
-    };
-  }
-
-  Future<void> _handleMusicPlay(BuildContext context) async {
-    final item = _mediaItem!;
-    if (item.kind == MediaKind.track) {
-      await playTrackWithAlbumContext(context, item);
-      return;
-    }
-    // No onError: a failed container fetch falls through to this menu's own
-    // error boundary, which logs it and shows the snackbar.
-    await playFetchedTracks(
-      context,
-      fetch: () => _musicTracksForItem(item),
-      playContext: MusicPlayContext(
-        title: item.displayTitle,
-        kind: item.kind == MediaKind.artist ? MusicPlayContextKind.artist : MusicPlayContextKind.album,
-      ),
-    );
-  }
-
-  Future<void> _handleMusicEnqueue(BuildContext context, {required bool playNext}) async {
-    final service = context.read<MusicPlaybackService?>();
-    // Menu entries are hidden without a session; defensive re-check.
-    if (service == null) return;
-    final queueSessionRevision = service.queueSessionRevision;
-    List<MediaItem> tracks;
-    try {
-      tracks = await _musicTracksForItem(_mediaItem!);
-    } catch (_) {
-      if (!context.mounted || service.queueSessionRevision != queueSessionRevision) return;
-      rethrow;
-    }
-    if (!context.mounted || service.queueSessionRevision != queueSessionRevision || tracks.isEmpty) return;
-    if (playNext) {
-      service.addNext(tracks);
-    } else {
-      service.addToEnd(tracks);
-    }
-  }
-
   /// Handle shuffle play — dispatches via [MediaListPlaybackLauncher], which
   /// builds the shuffled queue client-side.
   Future<void> _handleShufflePlayWithQueue(BuildContext context) async {
@@ -1253,22 +1144,6 @@ class MediaContextMenuState extends State<MediaContextMenu> {
   ///
   /// The launcher builds an in-memory queue locally.
   Future<void> _launchCollectionOrPlaylist(BuildContext context, {required bool shuffle}) async {
-    final playlist = _playlist;
-    if (playlist != null && playlist.playlistType == 'audio') {
-      await playAudioPlaylist(
-        context,
-        client: _getMediaClientForItem(),
-        playlist: playlist,
-        shuffle: shuffle,
-        onError: (e, st) {
-          appLogger.w('Failed to fetch audio playlist ${playlist.id}', error: e, stackTrace: st);
-          showErrorSnackBar(context, t.messages.errorLoading(error: localizedErrorReason(e)));
-        },
-        onEmpty: () => showErrorSnackBar(context, t.messages.failedToCreatePlayQueueNoItems),
-      );
-      return;
-    }
-
     // Launcher accepts both MediaItem (for collections) and MediaPlaylist.
     final launcher = MediaListPlaybackLauncher.forItem(context, widget.item);
     await launcher.launchFromCollectionOrPlaylist(item: widget.item, shuffle: shuffle);

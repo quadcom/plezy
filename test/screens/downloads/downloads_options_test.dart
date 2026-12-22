@@ -22,7 +22,6 @@ import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/widgets/focusable_media_card.dart';
@@ -33,7 +32,6 @@ import '../../test_helpers/prefs.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/io_fakes.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
-import '../../test_helpers/stub_music_playback_service.dart';
 
 class _FakeConnectionRegistry extends ConnectionRegistry {
   _FakeConnectionRegistry(super.db);
@@ -114,7 +112,6 @@ void main() {
             Provider<ConnectionRegistry>.value(value: _FakeConnectionRegistry(db)),
             ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
             ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
-            ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
           ],
           child: MaterialApp(
             theme: monoTheme(dark: true).copyWith(platform: TargetPlatform.android),

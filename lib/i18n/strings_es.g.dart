@@ -74,7 +74,6 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$es liveTv = _Translations$liveTv$es._(_root);
 	@override late final _Translations$collections$es collections = _Translations$collections$es._(_root);
 	@override late final _Translations$playlists$es playlists = _Translations$playlists$es._(_root);
-	@override late final _Translations$music$es music = _Translations$music$es._(_root);
 	@override late final _Translations$watchTogether$es watchTogether = _Translations$watchTogether$es._(_root);
 	@override late final _Translations$downloads$es downloads = _Translations$downloads$es._(_root);
 	@override late final _Translations$shaders$es shaders = _Translations$shaders$es._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Calidad predeterminada';
 	@override String get cellularQualityTitle => 'Calidad predeterminada en datos móviles';
 	@override String get cellularQualitySameAsDefault => 'Igual que la calidad predeterminada';
-	@override String get musicQualityTitle => 'Calidad de música';
 	@override String get subtitleStyling => 'Estilo de subtítulos';
 	@override String get subtitleStylingDescription => 'Personalizar la apariencia de los subtítulos';
 	@override String get smallSkipDuration => 'Salto pequeño';
@@ -308,8 +306,6 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin guarda cada elección en el servidor y también activa «Recordar selecciones» de la cuenta';
 	@override String get followServerTrackSelections => 'Usar la selección de pistas del servidor por episodio';
 	@override String get followServerTrackSelectionsDescription => 'Al cambiar de episodio, aplicar el audio y los subtítulos seleccionados en el servidor en lugar de mantener la elección actual';
-	@override String get resumeMusicOnLaunch => 'Recordar la sesión de música';
-	@override String get resumeMusicOnLaunchDescription => 'Al iniciar la aplicación, reabrir la última canción en pausa donde se quedó';
 	@override String get showChapterMarkersOnTimeline => 'Mostrar marcadores de capítulos en la barra de progreso';
 	@override String get showChapterMarkersOnTimelineDescription => 'Dividir la barra de progreso en los límites de capítulos';
 	@override String get specialsOrdering => 'Especiales en orden de episodios';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$es extends Translations$playlists$en {
 	@override String get errorRemoving => 'Error al eliminar de la lista de reproducción';
 }
 
-// Path: music
-class _Translations$music$es extends Translations$music$en {
-	_Translations$music$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Ir al álbum';
-	@override String get goToArtist => 'Ir al artista';
-	@override String get instantMix => 'Mezcla instantánea';
-	@override String get playNext => 'Reproducir a continuación';
-	@override String get addToQueue => 'Añadir a la cola';
-	@override String discNumber({required Object n}) => 'Disco ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-		one: '${n} canción',
-		other: '${n} canciones',
-	);
-	@override String get nowPlaying => 'Reproduciendo ahora';
-	@override String playingFrom({required Object title}) => 'Reproduciendo desde ${title}';
-	@override String get queue => 'Cola';
-	@override String get clearQueue => 'Vaciar la cola';
-	@override String get lyrics => 'Letra';
-	@override String get noLyrics => 'No hay letra disponible';
-	@override String get sleepTimer => 'Temporizador de apagado';
-	@override String get sleepTimerEndOfTrack => 'Fin de la canción';
-	@override String sleepTimerMinutes({required Object n}) => '${n} minutos';
-	@override String get stopPlayback => 'Detener reproducción';
-	@override String get previousTrack => 'Canción anterior';
-	@override String get nextTrack => 'Canción siguiente';
-	@override String get repeat => 'Repetir';
-	@override String get repeatAll => 'Repetir todo';
-	@override String get repeatOne => 'Repetir una';
-	@override String get instantMixNoServer => 'No hay ningún servidor disponible para una mezcla instantánea';
-	@override String get instantMixFailed => 'Error al cargar la mezcla instantánea';
-	@override String get instantMixEmpty => 'La mezcla instantánea no devolvió ninguna canción';
-	@override String noAudioUrl({required Object track}) => 'No hay ninguna URL de audio disponible para ${track}';
-	@override late final _Translations$music$discography$es discography = _Translations$music$discography$es._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$es extends Translations$watchTogether$en {
 	_Translations$watchTogether$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$es extends Translations$downloads$en {
 	@override String get manage => 'Gestionar';
 	@override String get tvShows => 'Series de TV';
 	@override String get movies => 'Películas';
-	@override String get music => 'Música';
 	@override String tracksQueued({required Object count}) => '${count} canciones en cola para descargar';
 	@override String get noDownloads => 'No hay descargas aún';
 	@override String get noDownloadsDescription => 'El contenido descargado aparecerá aquí para verlo sin conexión';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$es extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 conserva todos los episodios';
 }
 
-// Path: music.discography
-class _Translations$music$discography$es extends Translations$music$discography$en {
-	_Translations$music$discography$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Sencillos y EP';
-	@override String get live => 'En directo';
-	@override String get compilations => 'Recopilaciones';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$es extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsEs {
 			'settings.defaultQualityTitle' => 'Calidad predeterminada',
 			'settings.cellularQualityTitle' => 'Calidad predeterminada en datos móviles',
 			'settings.cellularQualitySameAsDefault' => 'Igual que la calidad predeterminada',
-			'settings.musicQualityTitle' => 'Calidad de música',
 			'settings.subtitleStyling' => 'Estilo de subtítulos',
 			'settings.subtitleStylingDescription' => 'Personalizar la apariencia de los subtítulos',
 			'settings.smallSkipDuration' => 'Salto pequeño',
@@ -3186,8 +3129,6 @@ extension on TranslationsEs {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin guarda cada elección en el servidor y también activa «Recordar selecciones» de la cuenta',
 			'settings.followServerTrackSelections' => 'Usar la selección de pistas del servidor por episodio',
 			'settings.followServerTrackSelectionsDescription' => 'Al cambiar de episodio, aplicar el audio y los subtítulos seleccionados en el servidor en lugar de mantener la elección actual',
-			'settings.resumeMusicOnLaunch' => 'Recordar la sesión de música',
-			'settings.resumeMusicOnLaunchDescription' => 'Al iniciar la aplicación, reabrir la última canción en pausa donde se quedó',
 			'settings.showChapterMarkersOnTimeline' => 'Mostrar marcadores de capítulos en la barra de progreso',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Dividir la barra de progreso en los límites de capítulos',
 			'settings.specialsOrdering' => 'Especiales en orden de episodios',
@@ -3514,11 +3455,11 @@ extension on TranslationsEs {
 			'fileInfo.mediaType' => 'Tipo de medio',
 			'fileInfo.sourceKind' => 'Tipo de origen',
 			'fileInfo.optimizedVersion' => 'Versión optimizada',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Destino de optimización',
 			'fileInfo.deletedAt' => 'Eliminado',
 			'fileInfo.remoteSource' => 'Origen remoto',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Flujo infinito',
 			'fileInfo.directPlay' => 'Reproducción directa',
 			'fileInfo.directStream' => 'Flujo directo',
@@ -4028,11 +3969,11 @@ extension on TranslationsEs {
 			'libraries.sortLabels.random' => 'Aleatorio',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Fecha en que se añadió el último episodio',
 			'libraries.sortLabels.dateDownloaded' => 'Fecha de descarga',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Tamaño',
 			'libraries.sortLabels.library' => 'Biblioteca',
 			'about.title' => 'Acerca de',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Licencias de código abierto',
 			'about.versionLabel' => ({required Object version}) => 'Versión ${version}',
 			'about.appDescription' => 'Un cliente de PlezyFin para Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsEs {
 			'playlists.errorDeleting' => 'Error al eliminar la lista de reproducción',
 			'playlists.errorReordering' => 'Error al reordenar el elemento de la lista de reproducción',
 			'playlists.errorRemoving' => 'Error al eliminar de la lista de reproducción',
-			'music.goToAlbum' => 'Ir al álbum',
-			'music.goToArtist' => 'Ir al artista',
-			'music.instantMix' => 'Mezcla instantánea',
-			'music.playNext' => 'Reproducir a continuación',
-			'music.addToQueue' => 'Añadir a la cola',
-			'music.discNumber' => ({required Object n}) => 'Disco ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} canción', other: '${n} canciones', ), 
-			'music.nowPlaying' => 'Reproduciendo ahora',
-			'music.playingFrom' => ({required Object title}) => 'Reproduciendo desde ${title}',
-			'music.queue' => 'Cola',
-			'music.clearQueue' => 'Vaciar la cola',
-			'music.lyrics' => 'Letra',
-			'music.noLyrics' => 'No hay letra disponible',
-			'music.sleepTimer' => 'Temporizador de apagado',
-			'music.sleepTimerEndOfTrack' => 'Fin de la canción',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minutos',
-			'music.stopPlayback' => 'Detener reproducción',
-			'music.previousTrack' => 'Canción anterior',
-			'music.nextTrack' => 'Canción siguiente',
-			'music.repeat' => 'Repetir',
-			'music.repeatAll' => 'Repetir todo',
-			'music.repeatOne' => 'Repetir una',
-			'music.instantMixNoServer' => 'No hay ningún servidor disponible para una mezcla instantánea',
-			'music.instantMixFailed' => 'Error al cargar la mezcla instantánea',
-			'music.instantMixEmpty' => 'La mezcla instantánea no devolvió ninguna canción',
-			'music.noAudioUrl' => ({required Object track}) => 'No hay ninguna URL de audio disponible para ${track}',
-			'music.discography.singlesAndEps' => 'Sencillos y EP',
-			'music.discography.live' => 'En directo',
-			'music.discography.compilations' => 'Recopilaciones',
 			'watchTogether.title' => 'Ver juntos',
 			'watchTogether.description' => 'Mira contenido sincronizado con amigos y familiares',
 			'watchTogether.createSession' => 'Crear sesión',
@@ -4448,7 +4360,6 @@ extension on TranslationsEs {
 			'downloads.manage' => 'Gestionar',
 			'downloads.tvShows' => 'Series de TV',
 			'downloads.movies' => 'Películas',
-			'downloads.music' => 'Música',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} canciones en cola para descargar',
 			'downloads.noDownloads' => 'No hay descargas aún',
 			'downloads.noDownloadsDescription' => 'El contenido descargado aparecerá aquí para verlo sin conexión',
@@ -4542,8 +4453,6 @@ extension on TranslationsEs {
 			'downloads.backgroundWarning.statusOk' => 'Permitidas en segundo plano',
 			'downloads.backgroundWarning.statusBlocked' => 'Bloqueadas por la configuración del sistema',
 			'downloads.backgroundWarning.statusDegraded' => 'Limitadas por la configuración del sistema',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Aún no se ha comprobado',
 			'downloads.backgroundWarning.settingsUnavailable' => 'No se pudo abrir la configuración del sistema en este dispositivo',
 			'downloads.backgroundWarning.linkUnavailable' => 'No se pudo abrir dontkillmyapp.com en este dispositivo',
@@ -4577,6 +4486,8 @@ extension on TranslationsEs {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '¿Eliminar "${name}"?',
 			'companionRemote.title' => 'Control remoto',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Conectado a ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Dispositivo desconocido',
 			'companionRemote.session.startingServer' => 'Iniciando servidor remoto...',
 			'companionRemote.session.hostAddress' => 'Dirección del host',

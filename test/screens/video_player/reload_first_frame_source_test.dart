@@ -25,7 +25,6 @@ import 'package:plezy/providers/shader_provider.dart';
 import 'package:plezy/screens/video_player/widgets/player_prompt_overlays.dart';
 import 'package:plezy/screens/video_player_screen.dart';
 import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
@@ -42,7 +41,6 @@ import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
-import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/subtitle_fonts.dart';
 
 /// An in-place reload resets the first-frame latch before `loadfile`, while
@@ -153,7 +151,6 @@ void main() {
               ChangeNotifierProvider(create: (_) => CompanionRemoteProvider()),
               ChangeNotifierProvider(create: (_) => WatchTogetherProvider()),
               ChangeNotifierProvider(create: (_) => ShaderProvider()),
-              ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
               Provider<AppDatabase>.value(value: db),
             ],
             child: MaterialApp(

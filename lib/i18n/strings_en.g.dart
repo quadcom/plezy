@@ -76,7 +76,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
-	late final Translations$music$en music = Translations$music$en.internal(_root);
 	late final Translations$watchTogether$en watchTogether = Translations$watchTogether$en.internal(_root);
 	late final Translations$downloads$en downloads = Translations$downloads$en.internal(_root);
 	late final Translations$shaders$en shaders = Translations$shaders$en.internal(_root);
@@ -628,9 +627,6 @@ class Translations$settings$en {
 	/// en: 'Same as Default Quality'
 	String get cellularQualitySameAsDefault => 'Same as Default Quality';
 
-	/// en: 'Music Quality'
-	String get musicQualityTitle => 'Music Quality';
-
 	/// en: 'Subtitle Styling'
 	String get subtitleStyling => 'Subtitle Styling';
 
@@ -669,12 +665,6 @@ class Translations$settings$en {
 
 	/// en: 'On episode change, apply the audio and subtitles selected on the server instead of carrying over the current choice'
 	String get followServerTrackSelectionsDescription => 'On episode change, apply the audio and subtitles selected on the server instead of carrying over the current choice';
-
-	/// en: 'Remember music session'
-	String get resumeMusicOnLaunch => 'Remember music session';
-
-	/// en: 'Reopen the last song paused where it left off when the app starts'
-	String get resumeMusicOnLaunchDescription => 'Reopen the last song paused where it left off when the app starts';
 
 	/// en: 'Show chapter markers on seek bar'
 	String get showChapterMarkersOnTimeline => 'Show chapter markers on seek bar';
@@ -4091,98 +4081,6 @@ class Translations$playlists$en {
 	String get errorRemoving => 'Failed to remove from playlist';
 }
 
-// Path: music
-class Translations$music$en {
-	Translations$music$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Go to album'
-	String get goToAlbum => 'Go to album';
-
-	/// en: 'Go to artist'
-	String get goToArtist => 'Go to artist';
-
-	/// en: 'Instant Mix'
-	String get instantMix => 'Instant Mix';
-
-	/// en: 'Play next'
-	String get playNext => 'Play next';
-
-	/// en: 'Add to queue'
-	String get addToQueue => 'Add to queue';
-
-	/// en: 'Disc ${n}'
-	String discNumber({required Object n}) => 'Disc ${n}';
-
-	/// en: '(one) {${n} track} (other) {${n} tracks}'
-	String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} track',
-		other: '${n} tracks',
-	);
-
-	/// en: 'Now Playing'
-	String get nowPlaying => 'Now Playing';
-
-	/// en: 'Playing from ${title}'
-	String playingFrom({required Object title}) => 'Playing from ${title}';
-
-	/// en: 'Queue'
-	String get queue => 'Queue';
-
-	/// en: 'Clear queue'
-	String get clearQueue => 'Clear queue';
-
-	/// en: 'Lyrics'
-	String get lyrics => 'Lyrics';
-
-	/// en: 'No lyrics available'
-	String get noLyrics => 'No lyrics available';
-
-	/// en: 'Sleep timer'
-	String get sleepTimer => 'Sleep timer';
-
-	/// en: 'End of track'
-	String get sleepTimerEndOfTrack => 'End of track';
-
-	/// en: '${n} minutes'
-	String sleepTimerMinutes({required Object n}) => '${n} minutes';
-
-	/// en: 'Stop playback'
-	String get stopPlayback => 'Stop playback';
-
-	/// en: 'Previous track'
-	String get previousTrack => 'Previous track';
-
-	/// en: 'Next track'
-	String get nextTrack => 'Next track';
-
-	/// en: 'Repeat'
-	String get repeat => 'Repeat';
-
-	/// en: 'Repeat all'
-	String get repeatAll => 'Repeat all';
-
-	/// en: 'Repeat one'
-	String get repeatOne => 'Repeat one';
-
-	/// en: 'No server is available for an instant mix'
-	String get instantMixNoServer => 'No server is available for an instant mix';
-
-	/// en: 'Failed to load the instant mix'
-	String get instantMixFailed => 'Failed to load the instant mix';
-
-	/// en: 'The instant mix came back with no tracks'
-	String get instantMixEmpty => 'The instant mix came back with no tracks';
-
-	/// en: 'No audio URL is available for ${track}'
-	String noAudioUrl({required Object track}) => 'No audio URL is available for ${track}';
-
-	late final Translations$music$discography$en discography = Translations$music$discography$en.internal(_root);
-}
-
 // Path: watchTogether
 class Translations$watchTogether$en {
 	Translations$watchTogether$en.internal(this._root);
@@ -4435,9 +4333,6 @@ class Translations$downloads$en {
 
 	/// en: 'Movies'
 	String get movies => 'Movies';
-
-	/// en: 'Music'
-	String get music => 'Music';
 
 	/// en: '${count} tracks queued for download'
 	String tracksQueued({required Object count}) => '${count} tracks queued for download';
@@ -7708,24 +7603,6 @@ class Translations$liveTv$recordSettings$en {
 	String get keepUpToHint => '0 keeps every episode';
 }
 
-// Path: music.discography
-class Translations$music$discography$en {
-	Translations$music$discography$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Singles & EPs'
-	String get singlesAndEps => 'Singles & EPs';
-
-	/// en: 'Live'
-	String get live => 'Live';
-
-	/// en: 'Compilations'
-	String get compilations => 'Compilations';
-}
-
 // Path: watchTogether.errors
 class Translations$watchTogether$errors$en {
 	Translations$watchTogether$errors$en.internal(this._root);
@@ -8406,7 +8283,6 @@ extension on Translations {
 			'settings.defaultQualityTitle' => 'Default Quality',
 			'settings.cellularQualityTitle' => 'Default Quality on Cellular',
 			'settings.cellularQualitySameAsDefault' => 'Same as Default Quality',
-			'settings.musicQualityTitle' => 'Music Quality',
 			'settings.subtitleStyling' => 'Subtitle Styling',
 			'settings.subtitleStylingDescription' => 'Customize subtitle appearance',
 			'settings.smallSkipDuration' => 'Small Skip Duration',
@@ -8420,8 +8296,6 @@ extension on Translations {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin saves each choice on the server and also turns on the account\'s Remember selections',
 			'settings.followServerTrackSelections' => 'Use server\'s per-episode track selections',
 			'settings.followServerTrackSelectionsDescription' => 'On episode change, apply the audio and subtitles selected on the server instead of carrying over the current choice',
-			'settings.resumeMusicOnLaunch' => 'Remember music session',
-			'settings.resumeMusicOnLaunchDescription' => 'Reopen the last song paused where it left off when the app starts',
 			'settings.showChapterMarkersOnTimeline' => 'Show chapter markers on seek bar',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Segment the seek bar at chapter boundaries',
 			'settings.specialsOrdering' => 'Specials in episode order',
@@ -8738,11 +8612,11 @@ extension on Translations {
 			'hotkeys.clearShortcut' => 'Clear shortcut',
 			'hotkeys.noShortcutSet' => 'No shortcut set',
 			'hotkeys.currentShortcut' => 'Current shortcut:',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.pressToRecord' => 'Select to record a shortcut',
 			'hotkeys.recordingShortcut' => 'Press the shortcut now',
 			'hotkeys.actions.playPause' => 'Play/Pause',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
@@ -9252,11 +9126,11 @@ extension on Translations {
 			'accountPreferences.preferredAudioLanguage' => 'Preferred audio language',
 			'accountPreferences.autoSelectAudio' => 'Choose audio by language',
 			'accountPreferences.autoSelectAudioDescription' => 'Off keeps whatever audio track the file marks as default.',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
@@ -9759,37 +9633,6 @@ extension on Translations {
 			'playlists.errorDeleting' => 'Failed to delete playlist',
 			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
-			'music.goToAlbum' => 'Go to album',
-			'music.goToArtist' => 'Go to artist',
-			'music.instantMix' => 'Instant Mix',
-			'music.playNext' => 'Play next',
-			'music.addToQueue' => 'Add to queue',
-			'music.discNumber' => ({required Object n}) => 'Disc ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} track', other: '${n} tracks', ), 
-			_ => null,
-		} ?? switch (path) {
-			'music.nowPlaying' => 'Now Playing',
-			'music.playingFrom' => ({required Object title}) => 'Playing from ${title}',
-			'music.queue' => 'Queue',
-			'music.clearQueue' => 'Clear queue',
-			'music.lyrics' => 'Lyrics',
-			'music.noLyrics' => 'No lyrics available',
-			'music.sleepTimer' => 'Sleep timer',
-			'music.sleepTimerEndOfTrack' => 'End of track',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minutes',
-			'music.stopPlayback' => 'Stop playback',
-			'music.previousTrack' => 'Previous track',
-			'music.nextTrack' => 'Next track',
-			'music.repeat' => 'Repeat',
-			'music.repeatAll' => 'Repeat all',
-			'music.repeatOne' => 'Repeat one',
-			'music.instantMixNoServer' => 'No server is available for an instant mix',
-			'music.instantMixFailed' => 'Failed to load the instant mix',
-			'music.instantMixEmpty' => 'The instant mix came back with no tracks',
-			'music.noAudioUrl' => ({required Object track}) => 'No audio URL is available for ${track}',
-			'music.discography.singlesAndEps' => 'Singles & EPs',
-			'music.discography.live' => 'Live',
-			'music.discography.compilations' => 'Compilations',
 			'watchTogether.title' => 'Watch Together',
 			'watchTogether.description' => 'Watch content in sync with friends and family',
 			'watchTogether.createSession' => 'Create Session',
@@ -9800,6 +9643,8 @@ extension on Translations {
 			'watchTogether.controlModeQuestion' => 'Who can control playback?',
 			'watchTogether.hostOnly' => 'Host Only',
 			'watchTogether.anyone' => 'Anyone',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.hostingSession' => 'Hosting Session',
 			'watchTogether.inSession' => 'In Session',
 			'watchTogether.sessionCode' => 'Session Code',
@@ -9873,7 +9718,6 @@ extension on Translations {
 			'downloads.manage' => 'Manage',
 			'downloads.tvShows' => 'TV Shows',
 			'downloads.movies' => 'Movies',
-			'downloads.music' => 'Music',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} tracks queued for download',
 			'downloads.noDownloads' => 'No downloads yet',
 			'downloads.noDownloadsDescription' => 'Downloaded content will appear here for offline viewing',
@@ -10280,8 +10124,6 @@ extension on Translations {
 			'addServer.authResponseNotJson' => 'The authentication response was not valid JSON',
 			'addServer.authResponseIncomplete' => 'The sign-in response from the server was incomplete',
 			'addServer.quickConnectRejected' => 'Quick Connect was rejected by the server',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.quickConnectNotJson' => 'The Quick Connect response was not valid JSON',
 			'addServer.quickConnectMissingFields' => 'The Quick Connect response is missing a code or secret',
 			'addServer.quickConnectPollRejected' => 'Quick Connect polling was rejected by the server',
@@ -10315,6 +10157,8 @@ extension on Translations {
 			'seasonPage.seasonTrailers' => 'Season trailers',
 			'seasonPage.showTrailer' => 'Show trailer',
 			'seasonPage.goToShow' => 'Go to show',
+			_ => null,
+		} ?? switch (path) {
 			'seasonPage.episodeHeading' => ({required Object number, required Object title}) => 'Episode ${number}: ${title}',
 			'seasonPage.spoilerHidden' => 'The description shows once you\'ve watched it.',
 			'seasonPage.loadFailed' => 'Could not load this season.',

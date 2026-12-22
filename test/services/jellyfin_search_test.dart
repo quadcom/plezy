@@ -25,7 +25,7 @@ Map<String, dynamic> _view(String id, String name, String collectionType) => {
 const _views = [
   {'Id': 'lib-movies', 'Name': 'Movies', 'CollectionType': 'movies', 'Type': 'CollectionFolder'},
   {'Id': 'lib-shows', 'Name': 'Shows', 'CollectionType': 'tvshows', 'Type': 'CollectionFolder'},
-  {'Id': 'lib-music', 'Name': 'Music', 'CollectionType': 'music', 'Type': 'CollectionFolder'},
+  {'Id': 'lib-music', 'Name': 'Home videos', 'CollectionType': 'homevideos', 'Type': 'CollectionFolder'},
 ];
 
 /// A search hit as Jellyfin actually returns it: no library field of any kind.
@@ -95,11 +95,10 @@ void main() {
     expect(results.map((item) => item.id), ['movie-1', 'show-1', 'album-1']);
     // A cold search loads the library views itself, exactly once.
     expect(captured.where((uri) => uri.path.endsWith('/Views')), hasLength(1));
-    // One /Items leg per video library, two (album + audio) for music.
+    // One /Items leg per library.
     expect(captured.where((uri) => uri.path == '/Items').map((uri) => uri.queryParameters['ParentId']), [
       'lib-movies',
       'lib-shows',
-      'lib-music',
       'lib-music',
     ]);
   });
@@ -131,7 +130,6 @@ void main() {
     expect(captured.where((uri) => uri.path == '/Items').map((uri) => uri.queryParameters['ParentId']), [
       'lib-movies',
       'lib-music',
-      'lib-music',
     ]);
   });
 
@@ -151,57 +149,8 @@ void main() {
     // Jellyfin sends no library field, so this stamp is the only attribution
     // these items will ever have — what the caller renders and filters on.
     expect(results.map((item) => item.libraryId), ['lib-movies', 'lib-music']);
-    expect(results.map((item) => item.libraryTitle), ['Movies', 'Music']);
+    expect(results.map((item) => item.libraryTitle), ['Movies', 'Home videos']);
     expect(results.map((item) => item.libraryGlobalKey), ['srv-1:lib-movies', 'srv-1:lib-music']);
-  });
-
-  test('only a music library scopes the artists leg', () async {
-    final captured = <Uri>[];
-    final client = makeClient(
-      captured,
-      itemsByParent: {
-        'artists:lib-music': [_hit('artist-1', 'MusicArtist', 'The Artist')],
-      },
-    );
-    addTearDown(client.close);
-
-    final results = await client.searchItems('the');
-
-    expect(results.map((item) => item.id), ['artist-1']);
-    expect(captured.where((uri) => uri.path == '/Artists').map((uri) => uri.queryParameters['parentId']), [
-      'lib-music',
-    ]);
-  });
-
-  test('an artist spanning two music libraries is returned once', () async {
-    final captured = <Uri>[];
-    // /Artists resolves parentId to an ancestor filter, so an artist with
-    // tracks in both libraries is a genuine hit for both legs. Ranking does
-    // not deduplicate, so an undeduped merge would render the card twice.
-    final client = makeClient(
-      captured,
-      views: const [
-        {'Id': 'lib-shows', 'Name': 'Shows', 'CollectionType': 'tvshows', 'Type': 'CollectionFolder'},
-        {'Id': 'lib-music', 'Name': 'Music', 'CollectionType': 'music', 'Type': 'CollectionFolder'},
-        {'Id': 'lib-scores', 'Name': 'Soundtracks', 'CollectionType': 'music', 'Type': 'CollectionFolder'},
-      ],
-      itemsByParent: {
-        'artists:lib-music': [_hit('artist-1', 'MusicArtist', 'The Artist')],
-        'artists:lib-scores': [_hit('artist-1', 'MusicArtist', 'The Artist')],
-        'lib-scores': [_hit('album-1', 'MusicAlbum', 'The Album')],
-      },
-    );
-    addTearDown(client.close);
-
-    final results = await client.searchItems('the', excludedLibraryIds: {'lib-shows'});
-
-    expect(results.map((item) => item.id), ['artist-1', 'album-1']);
-    // First leg wins, so the stamp stays deterministic.
-    expect(results.first.libraryId, 'lib-music');
-    expect(captured.where((uri) => uri.path == '/Artists').map((uri) => uri.queryParameters['parentId']), [
-      'lib-music',
-      'lib-scores',
-    ]);
   });
 
   test('a warm search reuses the views the library load already fetched', () async {
@@ -306,7 +255,7 @@ void main() {
 
   test('one library holding every match still fills the whole budget', () async {
     final captured = <Uri>[];
-    // All 100 matches live in Movies; Music has none. Splitting the budget
+    // All 100 matches live in Movies; Home videos has none. Splitting the budget
     // across legs would hand back 50 and silently halve the result set.
     final client = makeClient(
       captured,
@@ -319,11 +268,7 @@ void main() {
     final results = await client.searchItems('the', limit: 100, excludedLibraryIds: {'lib-shows'});
 
     expect(results, hasLength(100));
-    expect(captured.where((uri) => uri.path == '/Items').map((uri) => uri.queryParameters['Limit']), [
-      '100',
-      '100',
-      '100',
-    ]);
+    expect(captured.where((uri) => uri.path == '/Items').map((uri) => uri.queryParameters['Limit']), ['100', '100']);
   });
 
   test('search never pays for a total it does not read', () async {
@@ -338,39 +283,6 @@ void main() {
         .where((uri) => uri.path == '/Items' || uri.path == '/Artists')
         .where((uri) => uri.queryParameters['EnableTotalRecordCount'] != 'false');
     expect(counted, isEmpty);
-  });
-
-  test('music album and audio legs use safe field sets without losing either kind', () async {
-    final captured = <Uri>[];
-    final client = makeClient(
-      captured,
-      itemsByParent: {
-        'lib-music': [_hit('album-1', 'MusicAlbum', 'The Album'), _hit('track-1', 'Audio', 'The Track')],
-      },
-    );
-    addTearDown(client.close);
-
-    final results = await client.searchItems('the', excludedLibraryIds: {'lib-shows'});
-
-    expect(results.map((item) => item.id), ['album-1', 'track-1']);
-    final musicRequests = captured
-        .where((uri) => uri.path == '/Items' && uri.queryParameters['ParentId'] == 'lib-music')
-        .toList();
-    final album = musicRequests.singleWhere((uri) => uri.queryParameters['IncludeItemTypes'] == 'MusicAlbum');
-    final audio = musicRequests.singleWhere((uri) => uri.queryParameters['IncludeItemTypes'] == 'Audio');
-    // Album UserData and count fields trigger recursive per-album work.
-    expect(album.queryParameters['EnableUserData'], 'false');
-    expect(album.queryParameters['Fields'], isNot(contains('UserData')));
-    expect(album.queryParameters['Fields'], isNot(contains('RecursiveItemCount')));
-    expect(album.queryParameters['Fields'], isNot(contains('ChildCount')));
-    // Audio is a leaf, so retaining its direct play-state lookup is cheap. It
-    // comes back by default; `UserData` is not an ItemFields value.
-    expect(audio.queryParameters.containsKey('EnableUserData'), isFalse);
-    expect(audio.queryParameters['Fields'], isNot(contains('UserData')));
-    final movies = captured.singleWhere(
-      (uri) => uri.path == '/Items' && uri.queryParameters['ParentId'] == 'lib-movies',
-    );
-    expect(movies.queryParameters['Fields'], contains('ChildCount'));
   });
 
   test('excluded ids owned by another server do not shrink the fan-out', () async {
@@ -391,7 +303,6 @@ void main() {
     expect(captured.where((uri) => uri.path == '/Items').map((uri) => uri.queryParameters['ParentId']), [
       'lib-movies',
       'lib-shows',
-      'lib-music',
       'lib-music',
     ]);
   });

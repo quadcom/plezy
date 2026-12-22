@@ -74,7 +74,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$kk liveTv = _Translations$liveTv$kk._(_root);
 	@override late final _Translations$collections$kk collections = _Translations$collections$kk._(_root);
 	@override late final _Translations$playlists$kk playlists = _Translations$playlists$kk._(_root);
-	@override late final _Translations$music$kk music = _Translations$music$kk._(_root);
 	@override late final _Translations$watchTogether$kk watchTogether = _Translations$watchTogether$kk._(_root);
 	@override late final _Translations$downloads$kk downloads = _Translations$downloads$kk._(_root);
 	@override late final _Translations$shaders$kk shaders = _Translations$shaders$kk._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Әдепкі сапа';
 	@override String get cellularQualityTitle => 'Мобильді желідегі әдепкі сапа';
 	@override String get cellularQualitySameAsDefault => 'Әдепкі сапамен бірдей';
-	@override String get musicQualityTitle => 'Музыка сапасы';
 	@override String get subtitleStyling => 'Субтитр баптаулары';
 	@override String get subtitleStylingDescription => 'Субтитрлердің сыртқы келбетін теңшеу';
 	@override String get smallSkipDuration => 'Шағын өткізіп жіберу уақыты';
@@ -308,8 +306,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin әр таңдауды серверде сақтайды және тіркелгінің «Таңдауларды есте сақтау» мүмкіндігін де қосады';
 	@override String get followServerTrackSelections => 'Әр бөлім үшін сервердегі жолдар таңдауын қолдану';
 	@override String get followServerTrackSelectionsDescription => 'Бөлім ауысқанда ағымдағы таңдауды көшірудің орнына серверде таңдалған дыбыс пен субтитрлерді қолдану';
-	@override String get resumeMusicOnLaunch => 'Музыка сессиясын есте сақтау';
-	@override String get resumeMusicOnLaunchDescription => 'Қолданба ашылғанда соңғы әнді тоқтаған жерінен кідіртілген күйде ашу';
 	@override String get showChapterMarkersOnTimeline => 'Уақыт шкаласында бөлім белгілерін көрсету';
 	@override String get showChapterMarkersOnTimelineDescription => 'Уақыт шкаласын бөлімдерге бөлу';
 	@override String get specialsOrdering => 'Арнайы бөлімдер эпизодтар ретімен';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$kk extends Translations$playlists$en {
 	@override String get errorRemoving => 'Тізімнен өшіру мүмкін болмады';
 }
 
-// Path: music
-class _Translations$music$kk extends Translations$music$en {
-	_Translations$music$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Альбомға өту';
-	@override String get goToArtist => 'Орындаушыға өту';
-	@override String get instantMix => 'Сәттік микс';
-	@override String get playNext => 'Келесіні ойнату';
-	@override String get addToQueue => 'Кезекке қосу';
-	@override String discNumber({required Object n}) => '${n}-диск';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
-		one: '${n} ән',
-		other: '${n} ән',
-	);
-	@override String get nowPlaying => 'Қазір ойнатылуда';
-	@override String playingFrom({required Object title}) => '${title} дереккөзінен';
-	@override String get queue => 'Кезек';
-	@override String get clearQueue => 'Кезекті тазалау';
-	@override String get lyrics => 'Ән мәтіні';
-	@override String get noLyrics => 'Ән мәтіні жоқ';
-	@override String get sleepTimer => 'Ұйқы таймері';
-	@override String get sleepTimerEndOfTrack => 'Әннің соңы';
-	@override String sleepTimerMinutes({required Object n}) => '${n} минут';
-	@override String get stopPlayback => 'Ойнатуды тоқтату';
-	@override String get previousTrack => 'Алдыңғы ән';
-	@override String get nextTrack => 'Келесі ән';
-	@override String get repeat => 'Қайталау';
-	@override String get repeatAll => 'Барлығын қайталау';
-	@override String get repeatOne => 'Біреуін қайталау';
-	@override String get instantMixNoServer => 'Жедел микс үшін қолжетімді сервер жоқ';
-	@override String get instantMixFailed => 'Сәттік микс жүктелмеді';
-	@override String get instantMixEmpty => 'Сәттік микс ешбір тректі қамтымады';
-	@override String noAudioUrl({required Object track}) => '${track} үшін аудио URL-і қолжетімді емес';
-	@override late final _Translations$music$discography$kk discography = _Translations$music$discography$kk._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$kk extends Translations$watchTogether$en {
 	_Translations$watchTogether$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$kk extends Translations$downloads$en {
 	@override String get manage => 'Басқару';
 	@override String get tvShows => 'TV Шоулар';
 	@override String get movies => 'Фильмдер';
-	@override String get music => 'Музыка';
 	@override String tracksQueued({required Object count}) => '${count} ән жүктеу кезегіне қосылды';
 	@override String get noDownloads => 'Әлі де жүктеулер жоқ';
 	@override String get noDownloadsDescription => 'Жүктелген файлдар офлайн көру үшін мұнда көрінеді';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$kk extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 барлық эпизодты сақтайды';
 }
 
-// Path: music.discography
-class _Translations$music$discography$kk extends Translations$music$discography$en {
-	_Translations$music$discography$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Синглдер және EP';
-	@override String get live => 'Жанды';
-	@override String get compilations => 'Жинақтар';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$kk extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsKk {
 			'settings.defaultQualityTitle' => 'Әдепкі сапа',
 			'settings.cellularQualityTitle' => 'Мобильді желідегі әдепкі сапа',
 			'settings.cellularQualitySameAsDefault' => 'Әдепкі сапамен бірдей',
-			'settings.musicQualityTitle' => 'Музыка сапасы',
 			'settings.subtitleStyling' => 'Субтитр баптаулары',
 			'settings.subtitleStylingDescription' => 'Субтитрлердің сыртқы келбетін теңшеу',
 			'settings.smallSkipDuration' => 'Шағын өткізіп жіберу уақыты',
@@ -3186,8 +3129,6 @@ extension on TranslationsKk {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin әр таңдауды серверде сақтайды және тіркелгінің «Таңдауларды есте сақтау» мүмкіндігін де қосады',
 			'settings.followServerTrackSelections' => 'Әр бөлім үшін сервердегі жолдар таңдауын қолдану',
 			'settings.followServerTrackSelectionsDescription' => 'Бөлім ауысқанда ағымдағы таңдауды көшірудің орнына серверде таңдалған дыбыс пен субтитрлерді қолдану',
-			'settings.resumeMusicOnLaunch' => 'Музыка сессиясын есте сақтау',
-			'settings.resumeMusicOnLaunchDescription' => 'Қолданба ашылғанда соңғы әнді тоқтаған жерінен кідіртілген күйде ашу',
 			'settings.showChapterMarkersOnTimeline' => 'Уақыт шкаласында бөлім белгілерін көрсету',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Уақыт шкаласын бөлімдерге бөлу',
 			'settings.specialsOrdering' => 'Арнайы бөлімдер эпизодтар ретімен',
@@ -3514,11 +3455,11 @@ extension on TranslationsKk {
 			'fileInfo.mediaType' => 'Медиа түрі',
 			'fileInfo.sourceKind' => 'Дереккөз түрі',
 			'fileInfo.optimizedVersion' => 'Оңтайландырылған нұсқа',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Оңтайландыру мақсаты',
 			'fileInfo.deletedAt' => 'Өшірілген',
 			'fileInfo.remoteSource' => 'Қашықтағы дереккөз',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Шексіз ағын',
 			'fileInfo.directPlay' => 'Тікелей ойнату',
 			'fileInfo.directStream' => 'Тікелей ағын',
@@ -4028,11 +3969,11 @@ extension on TranslationsKk {
 			'libraries.sortLabels.random' => 'Кездейсоқ',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Соңғы қосылған бөлім күні',
 			'libraries.sortLabels.dateDownloaded' => 'Жүктелген күні',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Көлемі',
 			'libraries.sortLabels.library' => 'Кітапхана',
 			'about.title' => 'Қолданба туралы',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Ашық бастапқы код лицензиялары',
 			'about.versionLabel' => ({required Object version}) => 'Нұсқа ${version}',
 			'about.appDescription' => 'Flutter негізіндегі ыңғайлы PlezyFin клиенті',
@@ -4336,35 +4277,6 @@ extension on TranslationsKk {
 			'playlists.errorDeleting' => 'Тізімді өшіру мүмкін болмады',
 			'playlists.errorReordering' => 'Қайта реттеу мүмкін болмады',
 			'playlists.errorRemoving' => 'Тізімнен өшіру мүмкін болмады',
-			'music.goToAlbum' => 'Альбомға өту',
-			'music.goToArtist' => 'Орындаушыға өту',
-			'music.instantMix' => 'Сәттік микс',
-			'music.playNext' => 'Келесіні ойнату',
-			'music.addToQueue' => 'Кезекке қосу',
-			'music.discNumber' => ({required Object n}) => '${n}-диск',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: '${n} ән', other: '${n} ән', ), 
-			'music.nowPlaying' => 'Қазір ойнатылуда',
-			'music.playingFrom' => ({required Object title}) => '${title} дереккөзінен',
-			'music.queue' => 'Кезек',
-			'music.clearQueue' => 'Кезекті тазалау',
-			'music.lyrics' => 'Ән мәтіні',
-			'music.noLyrics' => 'Ән мәтіні жоқ',
-			'music.sleepTimer' => 'Ұйқы таймері',
-			'music.sleepTimerEndOfTrack' => 'Әннің соңы',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} минут',
-			'music.stopPlayback' => 'Ойнатуды тоқтату',
-			'music.previousTrack' => 'Алдыңғы ән',
-			'music.nextTrack' => 'Келесі ән',
-			'music.repeat' => 'Қайталау',
-			'music.repeatAll' => 'Барлығын қайталау',
-			'music.repeatOne' => 'Біреуін қайталау',
-			'music.instantMixNoServer' => 'Жедел микс үшін қолжетімді сервер жоқ',
-			'music.instantMixFailed' => 'Сәттік микс жүктелмеді',
-			'music.instantMixEmpty' => 'Сәттік микс ешбір тректі қамтымады',
-			'music.noAudioUrl' => ({required Object track}) => '${track} үшін аудио URL-і қолжетімді емес',
-			'music.discography.singlesAndEps' => 'Синглдер және EP',
-			'music.discography.live' => 'Жанды',
-			'music.discography.compilations' => 'Жинақтар',
 			'watchTogether.title' => 'Бірге көру',
 			'watchTogether.description' => 'Достарыңызбен және отбасыңызбен синхронды түрде бірге көріңіз',
 			'watchTogether.createSession' => 'Сеанс жасау',
@@ -4448,7 +4360,6 @@ extension on TranslationsKk {
 			'downloads.manage' => 'Басқару',
 			'downloads.tvShows' => 'TV Шоулар',
 			'downloads.movies' => 'Фильмдер',
-			'downloads.music' => 'Музыка',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} ән жүктеу кезегіне қосылды',
 			'downloads.noDownloads' => 'Әлі де жүктеулер жоқ',
 			'downloads.noDownloadsDescription' => 'Жүктелген файлдар офлайн көру үшін мұнда көрінеді',
@@ -4542,8 +4453,6 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.statusOk' => 'Фонда жұмыс істеуге рұқсат етілген',
 			'downloads.backgroundWarning.statusBlocked' => 'Жүйе баптаулары бұғаттаған',
 			'downloads.backgroundWarning.statusDegraded' => 'Жүйе баптаулары шектеген',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Әлі тексерілмеген',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Бұл құрылғыда жүйе баптаулары ашылмады',
 			'downloads.backgroundWarning.linkUnavailable' => 'Бұл құрылғыда dontkillmyapp.com ашылмады',
@@ -4577,6 +4486,8 @@ extension on TranslationsKk {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" өшірілсін бе?',
 			'companionRemote.title' => 'Көмекші пульт',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} құрылғысына қосылды',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Белгісіз құрылғы',
 			'companionRemote.session.startingServer' => 'Пульт сервері іске қосылуда...',
 			'companionRemote.session.hostAddress' => 'Хост мекенжайы',

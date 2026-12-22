@@ -213,8 +213,8 @@ class _SessionGraph {
       ),
       serverManager: serverManager,
       multiServer: testMultiServerProvider(serverManager),
-      // The session tree instantiates MusicPlaybackServiceImpl (the mini-player
-      // overlay watches it), which needs the database + offline watch service.
+      // The session tree reads the offline watch service, which needs the
+      // database.
       offlineWatch: OfflineWatchSyncService(database: db, serverManager: serverManager),
     );
   }

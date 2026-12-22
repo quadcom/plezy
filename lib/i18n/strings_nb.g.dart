@@ -74,7 +74,6 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$nb liveTv = _Translations$liveTv$nb._(_root);
 	@override late final _Translations$collections$nb collections = _Translations$collections$nb._(_root);
 	@override late final _Translations$playlists$nb playlists = _Translations$playlists$nb._(_root);
-	@override late final _Translations$music$nb music = _Translations$music$nb._(_root);
 	@override late final _Translations$watchTogether$nb watchTogether = _Translations$watchTogether$nb._(_root);
 	@override late final _Translations$downloads$nb downloads = _Translations$downloads$nb._(_root);
 	@override late final _Translations$shaders$nb shaders = _Translations$shaders$nb._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standardkvalitet';
 	@override String get cellularQualityTitle => 'Standardkvalitet på mobilnett';
 	@override String get cellularQualitySameAsDefault => 'Samme som standardkvalitet';
-	@override String get musicQualityTitle => 'Musikkvalitet';
 	@override String get subtitleStyling => 'Undertekststil';
 	@override String get subtitleStylingDescription => 'Tilpass utseendet på undertekster';
 	@override String get smallSkipDuration => 'Kort hoppvarighet';
@@ -308,8 +306,6 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin lagrer hvert valg på serveren og slår også på kontoinnstillingen «Husk valg»';
 	@override String get followServerTrackSelections => 'Bruk serverens sporvalg per episode';
 	@override String get followServerTrackSelectionsDescription => 'Ved episodebytte brukes lyden og undertekstene som er valgt på serveren, i stedet for å videreføre gjeldende valg';
-	@override String get resumeMusicOnLaunch => 'Husk musikkøkt';
-	@override String get resumeMusicOnLaunchDescription => 'Åpne den siste sangen på pause der den slapp når appen starter';
 	@override String get showChapterMarkersOnTimeline => 'Vis kapittelmarkører på tidslinjen';
 	@override String get showChapterMarkersOnTimelineDescription => 'Del tidslinjen ved kapittelgrenser';
 	@override String get specialsOrdering => 'Spesialepisoder i episoderekkefølge';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$nb extends Translations$playlists$en {
 	@override String get errorRemoving => 'Kunne ikke fjerne fra spilleliste';
 }
 
-// Path: music
-class _Translations$music$nb extends Translations$music$en {
-	_Translations$music$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Gå til album';
-	@override String get goToArtist => 'Gå til artist';
-	@override String get instantMix => 'Direktemiks';
-	@override String get playNext => 'Spill neste';
-	@override String get addToQueue => 'Legg til i kø';
-	@override String discNumber({required Object n}) => 'Plate ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
-		one: '${n} spor',
-		other: '${n} spor',
-	);
-	@override String get nowPlaying => 'Spilles nå';
-	@override String playingFrom({required Object title}) => 'Spiller fra ${title}';
-	@override String get queue => 'Kø';
-	@override String get clearQueue => 'Tøm kø';
-	@override String get lyrics => 'Sangtekst';
-	@override String get noLyrics => 'Ingen sangtekst tilgjengelig';
-	@override String get sleepTimer => 'Innsovningstimer';
-	@override String get sleepTimerEndOfTrack => 'Slutten av sporet';
-	@override String sleepTimerMinutes({required Object n}) => '${n} minutter';
-	@override String get stopPlayback => 'Stopp avspilling';
-	@override String get previousTrack => 'Forrige spor';
-	@override String get nextTrack => 'Neste spor';
-	@override String get repeat => 'Gjenta';
-	@override String get repeatAll => 'Gjenta alle';
-	@override String get repeatOne => 'Gjenta ett spor';
-	@override String get instantMixNoServer => 'Ingen server er tilgjengelig for en hurtigmiks';
-	@override String get instantMixFailed => 'Kunne ikke laste inn direktemiksen';
-	@override String get instantMixEmpty => 'Direktemiksen ga ingen spor';
-	@override String noAudioUrl({required Object track}) => 'Ingen lyd-URL er tilgjengelig for ${track}';
-	@override late final _Translations$music$discography$nb discography = _Translations$music$discography$nb._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$nb extends Translations$watchTogether$en {
 	_Translations$watchTogether$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$nb extends Translations$downloads$en {
 	@override String get manage => 'Administrer';
 	@override String get tvShows => 'TV-serier';
 	@override String get movies => 'Filmer';
-	@override String get music => 'Musikk';
 	@override String tracksQueued({required Object count}) => '${count} spor i nedlastingskø';
 	@override String get noDownloads => 'Ingen nedlastinger ennå';
 	@override String get noDownloadsDescription => 'Nedlastet innhold vil vises her for frakoblet visning';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$nb extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 beholder alle episoder';
 }
 
-// Path: music.discography
-class _Translations$music$discography$nb extends Translations$music$discography$en {
-	_Translations$music$discography$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Singler og EP-er';
-	@override String get live => 'Live';
-	@override String get compilations => 'Samlealbum';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$nb extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsNb {
 			'settings.defaultQualityTitle' => 'Standardkvalitet',
 			'settings.cellularQualityTitle' => 'Standardkvalitet på mobilnett',
 			'settings.cellularQualitySameAsDefault' => 'Samme som standardkvalitet',
-			'settings.musicQualityTitle' => 'Musikkvalitet',
 			'settings.subtitleStyling' => 'Undertekststil',
 			'settings.subtitleStylingDescription' => 'Tilpass utseendet på undertekster',
 			'settings.smallSkipDuration' => 'Kort hoppvarighet',
@@ -3186,8 +3129,6 @@ extension on TranslationsNb {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin lagrer hvert valg på serveren og slår også på kontoinnstillingen «Husk valg»',
 			'settings.followServerTrackSelections' => 'Bruk serverens sporvalg per episode',
 			'settings.followServerTrackSelectionsDescription' => 'Ved episodebytte brukes lyden og undertekstene som er valgt på serveren, i stedet for å videreføre gjeldende valg',
-			'settings.resumeMusicOnLaunch' => 'Husk musikkøkt',
-			'settings.resumeMusicOnLaunchDescription' => 'Åpne den siste sangen på pause der den slapp når appen starter',
 			'settings.showChapterMarkersOnTimeline' => 'Vis kapittelmarkører på tidslinjen',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Del tidslinjen ved kapittelgrenser',
 			'settings.specialsOrdering' => 'Spesialepisoder i episoderekkefølge',
@@ -3514,11 +3455,11 @@ extension on TranslationsNb {
 			'fileInfo.mediaType' => 'Mediatype',
 			'fileInfo.sourceKind' => 'Kildetype',
 			'fileInfo.optimizedVersion' => 'Optimalisert versjon',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimaliseringsmål',
 			'fileInfo.deletedAt' => 'Slettet',
 			'fileInfo.remoteSource' => 'Ekstern kilde',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Uendelig strøm',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4028,11 +3969,11 @@ extension on TranslationsNb {
 			'libraries.sortLabels.random' => 'Tilfeldig',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Dato for sist lagt til episode',
 			'libraries.sortLabels.dateDownloaded' => 'Dato lastet ned',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Størrelse',
 			'libraries.sortLabels.library' => 'Bibliotek',
 			'about.title' => 'Om',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Lisenser for åpen kildekode',
 			'about.versionLabel' => ({required Object version}) => 'Versjon ${version}',
 			'about.appDescription' => 'En vakker PlezyFin-klient for Flutter',
@@ -4336,35 +4277,6 @@ extension on TranslationsNb {
 			'playlists.errorDeleting' => 'Kunne ikke slette spilleliste',
 			'playlists.errorReordering' => 'Kunne ikke omorganisere spillelisteelement',
 			'playlists.errorRemoving' => 'Kunne ikke fjerne fra spilleliste',
-			'music.goToAlbum' => 'Gå til album',
-			'music.goToArtist' => 'Gå til artist',
-			'music.instantMix' => 'Direktemiks',
-			'music.playNext' => 'Spill neste',
-			'music.addToQueue' => 'Legg til i kø',
-			'music.discNumber' => ({required Object n}) => 'Plate ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} spor', other: '${n} spor', ), 
-			'music.nowPlaying' => 'Spilles nå',
-			'music.playingFrom' => ({required Object title}) => 'Spiller fra ${title}',
-			'music.queue' => 'Kø',
-			'music.clearQueue' => 'Tøm kø',
-			'music.lyrics' => 'Sangtekst',
-			'music.noLyrics' => 'Ingen sangtekst tilgjengelig',
-			'music.sleepTimer' => 'Innsovningstimer',
-			'music.sleepTimerEndOfTrack' => 'Slutten av sporet',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} minutter',
-			'music.stopPlayback' => 'Stopp avspilling',
-			'music.previousTrack' => 'Forrige spor',
-			'music.nextTrack' => 'Neste spor',
-			'music.repeat' => 'Gjenta',
-			'music.repeatAll' => 'Gjenta alle',
-			'music.repeatOne' => 'Gjenta ett spor',
-			'music.instantMixNoServer' => 'Ingen server er tilgjengelig for en hurtigmiks',
-			'music.instantMixFailed' => 'Kunne ikke laste inn direktemiksen',
-			'music.instantMixEmpty' => 'Direktemiksen ga ingen spor',
-			'music.noAudioUrl' => ({required Object track}) => 'Ingen lyd-URL er tilgjengelig for ${track}',
-			'music.discography.singlesAndEps' => 'Singler og EP-er',
-			'music.discography.live' => 'Live',
-			'music.discography.compilations' => 'Samlealbum',
 			'watchTogether.title' => 'Se sammen',
 			'watchTogether.description' => 'Se innhold synkronisert med venner og familie',
 			'watchTogether.createSession' => 'Opprett økt',
@@ -4448,7 +4360,6 @@ extension on TranslationsNb {
 			'downloads.manage' => 'Administrer',
 			'downloads.tvShows' => 'TV-serier',
 			'downloads.movies' => 'Filmer',
-			'downloads.music' => 'Musikk',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} spor i nedlastingskø',
 			'downloads.noDownloads' => 'Ingen nedlastinger ennå',
 			'downloads.noDownloadsDescription' => 'Nedlastet innhold vil vises her for frakoblet visning',
@@ -4542,8 +4453,6 @@ extension on TranslationsNb {
 			'downloads.backgroundWarning.statusOk' => 'Kan kjøre i bakgrunnen',
 			'downloads.backgroundWarning.statusBlocked' => 'Blokkert av systeminnstillinger',
 			'downloads.backgroundWarning.statusDegraded' => 'Begrenset av systeminnstillinger',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Ikke sjekket ennå',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Kunne ikke åpne systeminnstillingene på denne enheten',
 			'downloads.backgroundWarning.linkUnavailable' => 'Kunne ikke åpne dontkillmyapp.com på denne enheten',
@@ -4577,6 +4486,8 @@ extension on TranslationsNb {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Slette "${name}"?',
 			'companionRemote.title' => 'Fjernkontroll',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Tilkoblet ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Ukjent enhet',
 			'companionRemote.session.startingServer' => 'Starter fjernserver...',
 			'companionRemote.session.hostAddress' => 'Vertsadresse',

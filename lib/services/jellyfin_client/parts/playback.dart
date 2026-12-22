@@ -376,7 +376,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     final effectiveAudioStreamId = _resolveJellyfinAudioStreamId(requestedAudioStreamId, mediaInfo);
     mediaInfo = _withSelectedJellyfinAudioStream(mediaInfo, effectiveAudioStreamId);
     // Tracks have no subtitle streams to assemble (a `Lyric` stream may be
-    // present, but lyrics flow through fetchLyrics, not the subtitle path).
+    // present; Plezy does not show lyrics).
     //
     // The burned row is excluded so it cannot be painted twice; the rest stay fetchable, which is
     // what keeps a secondary track renderable over a transcode.

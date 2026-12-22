@@ -74,7 +74,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$az liveTv = _Translations$liveTv$az._(_root);
 	@override late final _Translations$collections$az collections = _Translations$collections$az._(_root);
 	@override late final _Translations$playlists$az playlists = _Translations$playlists$az._(_root);
-	@override late final _Translations$music$az music = _Translations$music$az._(_root);
 	@override late final _Translations$watchTogether$az watchTogether = _Translations$watchTogether$az._(_root);
 	@override late final _Translations$downloads$az downloads = _Translations$downloads$az._(_root);
 	@override late final _Translations$shaders$az shaders = _Translations$shaders$az._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Defolt keyfiyyət';
 	@override String get cellularQualityTitle => 'Mobil şəbəkədə defolt keyfiyyət';
 	@override String get cellularQualitySameAsDefault => 'Defolt keyfiyyətlə eyni';
-	@override String get musicQualityTitle => 'Musiqi keyfiyyəti';
 	@override String get subtitleStyling => 'Altyazı tənzimləmələri';
 	@override String get subtitleStylingDescription => 'Altyazı görünüşünü özünüləşdirin';
 	@override String get smallSkipDuration => 'Kiçik ötürmə müddəti';
@@ -308,8 +306,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin hər seçimi serverdə saxlayır və hesabın "Seçimləri xatırla" funksiyasını da aktivləşdirir';
 	@override String get followServerTrackSelections => 'Hər epizod üçün serverin trek seçimlərini istifadə et';
 	@override String get followServerTrackSelectionsDescription => 'Epizod dəyişəndə cari seçimi köçürmək əvəzinə serverdə seçilmiş səs və altyazını tətbiq et';
-	@override String get resumeMusicOnLaunch => 'Musiqi sessiyasını yadda saxla';
-	@override String get resumeMusicOnLaunchDescription => 'Tətbiq açılanda son mahnını dayandırıldığı yerdə fasilədə aç';
 	@override String get showChapterMarkersOnTimeline => 'Zaman çubuğunda hissə işarələrini göstər';
 	@override String get showChapterMarkersOnTimelineDescription => 'Zaman çubuğunu hissə sərhədlərinə böl';
 	@override String get specialsOrdering => 'Xüsusi bölmələr epizod sırasına görə';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$az extends Translations$playlists$en {
 	@override String get errorRemoving => 'Oynatma siyahısından silinə bilmədi';
 }
 
-// Path: music
-class _Translations$music$az extends Translations$music$en {
-	_Translations$music$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Alboma keç';
-	@override String get goToArtist => 'İfaçıya keç';
-	@override String get instantMix => 'Anında qarışıq';
-	@override String get playNext => 'Növbətini oynat';
-	@override String get addToQueue => 'Növbəyə əlavə et';
-	@override String discNumber({required Object n}) => 'Disk ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n,
-		one: '${n} mahnı',
-		other: '${n} mahnı',
-	);
-	@override String get nowPlaying => 'İndi oynadılır';
-	@override String playingFrom({required Object title}) => '${title} mənbəsindən oynadılır';
-	@override String get queue => 'Növbə';
-	@override String get clearQueue => 'Növbəni təmizlə';
-	@override String get lyrics => 'Mahnı sözləri';
-	@override String get noLyrics => 'Mahnı sözləri yoxdur';
-	@override String get sleepTimer => 'Yuxu taymeri';
-	@override String get sleepTimerEndOfTrack => 'Mahnının sonu';
-	@override String sleepTimerMinutes({required Object n}) => '${n} dəqiqə';
-	@override String get stopPlayback => 'Oynatmanı saxla';
-	@override String get previousTrack => 'Əvvəlki mahnı';
-	@override String get nextTrack => 'Növbəti mahnı';
-	@override String get repeat => 'Təkrarla';
-	@override String get repeatAll => 'Hamısını təkrarla';
-	@override String get repeatOne => 'Birini təkrarla';
-	@override String get instantMixNoServer => 'Ani miks üçün heç bir server mövcud deyil';
-	@override String get instantMixFailed => 'Anında qarışıq yüklənə bilmədi';
-	@override String get instantMixEmpty => 'Anında qarışıq heç bir mahnı qaytarmadı';
-	@override String noAudioUrl({required Object track}) => '${track} üçün səs URL-i mövcud deyil';
-	@override late final _Translations$music$discography$az discography = _Translations$music$discography$az._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$az extends Translations$watchTogether$en {
 	_Translations$watchTogether$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$az extends Translations$downloads$en {
 	@override String get manage => 'İdarə et';
 	@override String get tvShows => 'TV Şoular';
 	@override String get movies => 'Kinolar';
-	@override String get music => 'Musiqi';
 	@override String tracksQueued({required Object count}) => 'Yükləmə üçün ${count} mahnı növbəyə alındı';
 	@override String get noDownloads => 'Hələlik yükləmə yoxdur';
 	@override String get noDownloadsDescription => 'Yüklənmiş məzmun oflayn baxış üçün burada görünəcək';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$az extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 bütün epizodları saxlayır';
 }
 
-// Path: music.discography
-class _Translations$music$discography$az extends Translations$music$discography$en {
-	_Translations$music$discography$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Single-lar və EP-lər';
-	@override String get live => 'Canlı';
-	@override String get compilations => 'Kompilyasiyalar';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$az extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsAz {
 			'settings.defaultQualityTitle' => 'Defolt keyfiyyət',
 			'settings.cellularQualityTitle' => 'Mobil şəbəkədə defolt keyfiyyət',
 			'settings.cellularQualitySameAsDefault' => 'Defolt keyfiyyətlə eyni',
-			'settings.musicQualityTitle' => 'Musiqi keyfiyyəti',
 			'settings.subtitleStyling' => 'Altyazı tənzimləmələri',
 			'settings.subtitleStylingDescription' => 'Altyazı görünüşünü özünüləşdirin',
 			'settings.smallSkipDuration' => 'Kiçik ötürmə müddəti',
@@ -3186,8 +3129,6 @@ extension on TranslationsAz {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin hər seçimi serverdə saxlayır və hesabın "Seçimləri xatırla" funksiyasını da aktivləşdirir',
 			'settings.followServerTrackSelections' => 'Hər epizod üçün serverin trek seçimlərini istifadə et',
 			'settings.followServerTrackSelectionsDescription' => 'Epizod dəyişəndə cari seçimi köçürmək əvəzinə serverdə seçilmiş səs və altyazını tətbiq et',
-			'settings.resumeMusicOnLaunch' => 'Musiqi sessiyasını yadda saxla',
-			'settings.resumeMusicOnLaunchDescription' => 'Tətbiq açılanda son mahnını dayandırıldığı yerdə fasilədə aç',
 			'settings.showChapterMarkersOnTimeline' => 'Zaman çubuğunda hissə işarələrini göstər',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Zaman çubuğunu hissə sərhədlərinə böl',
 			'settings.specialsOrdering' => 'Xüsusi bölmələr epizod sırasına görə',
@@ -3514,11 +3455,11 @@ extension on TranslationsAz {
 			'fileInfo.mediaType' => 'Media növü',
 			'fileInfo.sourceKind' => 'Mənbə növü',
 			'fileInfo.optimizedVersion' => 'Optimallaşdırılmış versiya',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimallaşdırma hədəfi',
 			'fileInfo.deletedAt' => 'Silinib',
 			'fileInfo.remoteSource' => 'Uzaq mənbə',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Sonsuz axın',
 			'fileInfo.directPlay' => 'Birbaşa oynatma',
 			'fileInfo.directStream' => 'Birbaşa axın',
@@ -4028,11 +3969,11 @@ extension on TranslationsAz {
 			'libraries.sortLabels.random' => 'Təsadüfi',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Əlavə olunan son seriya tarixi',
 			'libraries.sortLabels.dateDownloaded' => 'Yüklənmə tarixi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Həcm',
 			'libraries.sortLabels.library' => 'Kitabxana',
 			'about.title' => 'Haqqında',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Açıq mənbə lisenziyaları',
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter üçün gözəl bir PlezyFin klienti',
@@ -4336,35 +4277,6 @@ extension on TranslationsAz {
 			'playlists.errorDeleting' => 'Oynatma siyahısı silinə bilmədi',
 			'playlists.errorReordering' => 'Element yenidən sıralana bilmədi',
 			'playlists.errorRemoving' => 'Oynatma siyahısından silinə bilmədi',
-			'music.goToAlbum' => 'Alboma keç',
-			'music.goToArtist' => 'İfaçıya keç',
-			'music.instantMix' => 'Anında qarışıq',
-			'music.playNext' => 'Növbətini oynat',
-			'music.addToQueue' => 'Növbəyə əlavə et',
-			'music.discNumber' => ({required Object n}) => 'Disk ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n, one: '${n} mahnı', other: '${n} mahnı', ), 
-			'music.nowPlaying' => 'İndi oynadılır',
-			'music.playingFrom' => ({required Object title}) => '${title} mənbəsindən oynadılır',
-			'music.queue' => 'Növbə',
-			'music.clearQueue' => 'Növbəni təmizlə',
-			'music.lyrics' => 'Mahnı sözləri',
-			'music.noLyrics' => 'Mahnı sözləri yoxdur',
-			'music.sleepTimer' => 'Yuxu taymeri',
-			'music.sleepTimerEndOfTrack' => 'Mahnının sonu',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} dəqiqə',
-			'music.stopPlayback' => 'Oynatmanı saxla',
-			'music.previousTrack' => 'Əvvəlki mahnı',
-			'music.nextTrack' => 'Növbəti mahnı',
-			'music.repeat' => 'Təkrarla',
-			'music.repeatAll' => 'Hamısını təkrarla',
-			'music.repeatOne' => 'Birini təkrarla',
-			'music.instantMixNoServer' => 'Ani miks üçün heç bir server mövcud deyil',
-			'music.instantMixFailed' => 'Anında qarışıq yüklənə bilmədi',
-			'music.instantMixEmpty' => 'Anında qarışıq heç bir mahnı qaytarmadı',
-			'music.noAudioUrl' => ({required Object track}) => '${track} üçün səs URL-i mövcud deyil',
-			'music.discography.singlesAndEps' => 'Single-lar və EP-lər',
-			'music.discography.live' => 'Canlı',
-			'music.discography.compilations' => 'Kompilyasiyalar',
 			'watchTogether.title' => 'Birlikdə İzlə',
 			'watchTogether.description' => 'Dostlarınız və ailənizlə eyni vaxtda baxın',
 			'watchTogether.createSession' => 'Seans yarat',
@@ -4448,7 +4360,6 @@ extension on TranslationsAz {
 			'downloads.manage' => 'İdarə et',
 			'downloads.tvShows' => 'TV Şoular',
 			'downloads.movies' => 'Kinolar',
-			'downloads.music' => 'Musiqi',
 			'downloads.tracksQueued' => ({required Object count}) => 'Yükləmə üçün ${count} mahnı növbəyə alındı',
 			'downloads.noDownloads' => 'Hələlik yükləmə yoxdur',
 			'downloads.noDownloadsDescription' => 'Yüklənmiş məzmun oflayn baxış üçün burada görünəcək',
@@ -4542,8 +4453,6 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.statusOk' => 'Arxa fonda işləməyə icazə verilir',
 			'downloads.backgroundWarning.statusBlocked' => 'Sistem tənzimləmələri ilə bloklanıb',
 			'downloads.backgroundWarning.statusDegraded' => 'Sistem tənzimləmələri ilə məhdudlaşdırılıb',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Hələ yoxlanılmayıb',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Bu cihazda sistem tənzimləmələri açıla bilmədi',
 			'downloads.backgroundWarning.linkUnavailable' => 'Bu cihazda dontkillmyapp.com açıla bilmədi',
@@ -4577,6 +4486,8 @@ extension on TranslationsAz {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" silinsin?',
 			'companionRemote.title' => 'Köməkçi pult',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} cihazına qoşuldu',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Bilinməyən cihaz',
 			'companionRemote.session.startingServer' => 'Pult serveri başladılır...',
 			'companionRemote.session.hostAddress' => 'Əsas cihaz ünvanı',

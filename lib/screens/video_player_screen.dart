@@ -54,7 +54,6 @@ import '../services/discord_rpc_service.dart';
 import '../services/episode_navigation_service.dart';
 import '../services/media_controls_manager.dart';
 import '../services/playback_coordinator.dart';
-import '../services/music/music_playback_service.dart';
 import '../services/playback_initialization_service.dart';
 import '../services/playback_context.dart';
 import '../services/local_playback_history.dart';
@@ -1836,15 +1835,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         _releaseFullscreenListener ??= bindListenable(FullscreenStateManager(), _onFullscreenChanged);
       }
 
-      // One-native-instance rule: a live music session owns the only audio
-      // core — stop it and wait for its dispose before constructing the
-      // video core (see PlaybackCoordinator).
+      // A video still playing in the corner box stops before the new core is
+      // built (see PlaybackCoordinator).
       initPhase = 'claiming playback session';
       if (!mounted) return;
-      if (widget.launchObserver != null && context.read<MusicPlaybackService>().currentTrack != null) {
-        widget.launchObserver?.mark('blocked', blocker: 'playbackActive');
-        return;
-      }
       await PlaybackCoordinator.instance.claimVideo();
       if (!mounted || generation != _playerInitializationGeneration) return;
 

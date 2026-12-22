@@ -71,7 +71,6 @@ import '../services/fullscreen_state_manager.dart';
 import '../providers/companion_remote_provider.dart';
 import '../utils/desktop_window_padding.dart';
 import '../utils/downloads_enabled.dart';
-import '../widgets/music/mini_player.dart';
 import '../widgets/navigation_label_fit.dart';
 import '../widgets/mobile_navigation_rail.dart';
 import '../widgets/side_navigation_rail.dart';
@@ -434,11 +433,6 @@ class _MainScreenState extends State<MainScreen>
   /// capability mixin (Refreshable, FocusableTab, …) instead.
   final Map<NavigationTabId, GlobalKey> _screenKeys = {for (final id in NavigationTabId.values) id: GlobalKey()};
   final GlobalKey<SideNavigationRailState> _sideNavKey = GlobalKey();
-
-  /// Measures the mobile navigation area (bottom bar or landscape rail) for
-  /// the music mini-player.
-  final GlobalKey _navBarKey = GlobalKey();
-  MiniPlayerInsetController? _miniPlayerInsets;
 
   // Focus management for sidebar/content switching
   final FocusScopeNode _sidebarFocusScope = FocusScopeNode(debugLabel: 'Sidebar');
@@ -1086,8 +1080,6 @@ class _MainScreenState extends State<MainScreen>
       _companionRemoteSetup = true;
       _setupCompanionRemote();
     }
-
-    _miniPlayerInsets = context.read<MiniPlayerInsetController?>();
 
     final scopedRouteObserver = ProfileNavigationScope.of(context).routeObserver;
     if (scopedRouteObserver != _profileRouteObserver) {
@@ -1839,9 +1831,6 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void didPushNext() {
-    // A pushed detail route covers the bottom bar — drop the mini-player to
-    // the true (safe-area) bottom while it's hidden.
-    _miniPlayerInsets?.setNavBarSuspended(true);
     // Called when a child route is pushed on top (e.g., video player)
     if (_currentTab == NavigationTabId.discover) {
       _onScreen<TabVisibilityAware>(NavigationTabId.discover, (screen) => screen.onTabHidden());
@@ -1860,7 +1849,6 @@ class _MainScreenState extends State<MainScreen>
     });
 
     // Called when returning to this route from a child route (e.g., from video player)
-    _miniPlayerInsets?.setNavBarSuspended(false);
     if (_currentTab == NavigationTabId.discover) {
       _onScreen<TabVisibilityAware>(NavigationTabId.discover, (screen) => screen.onTabShown());
       _onDiscoverBecameVisible();
@@ -2188,21 +2176,6 @@ class _MainScreenState extends State<MainScreen>
     );
   }
 
-  /// Report the mobile navigation area's rendered extent to the mini-player
-  /// inset controller after this frame: the bottom bar's height in portrait,
-  /// the leading rail's width in landscape (the bar mixes NavigationBar,
-  /// optional offline banner, and label modes — measuring beats re-deriving).
-  void _scheduleNavBarMeasure({required bool rail}) {
-    final controller = _miniPlayerInsets;
-    if (controller == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final box = _navBarKey.currentContext?.findRenderObject() as RenderBox?;
-      if (box == null || !box.hasSize) return;
-      controller.setNavInsets(bottom: rail ? 0 : box.size.height, start: rail ? box.size.width : 0);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final useSideNav = PlatformDetector.shouldUseSideNavigation(context);
@@ -2383,9 +2356,7 @@ class _MainScreenState extends State<MainScreen>
               SettingValueBuilder<bool>(
                 pref: SettingsService.showNavBarLabels,
                 builder: (context, showNavBarLabels, _) {
-                  _scheduleNavBarMeasure(rail: true);
                   return MobileNavigationRail(
-                    key: _navBarKey,
                     tabs: _getBottomNavigationTabs(context),
                     selectedTab: _currentTab,
                     showLabels: showNavBarLabels,
@@ -2416,7 +2387,6 @@ class _MainScreenState extends State<MainScreen>
     return Scaffold(
       body: _buildTickerAwareStack(),
       bottomNavigationBar: Column(
-        key: _navBarKey,
         mainAxisSize: .min,
         children: [
           // Reconnect bar when offline
@@ -2455,10 +2425,6 @@ class _MainScreenState extends State<MainScreen>
             pref: SettingsService.showNavBarLabels,
             builder: (context, showNavBarLabels, _) {
               final hideLabels = !showNavBarLabels;
-              // Re-measure whenever the bar's composition can change:
-              // this builder reruns on label toggles AND on every
-              // MainScreen rebuild (offline bar appearing/disappearing).
-              _scheduleNavBarMeasure(rail: false);
               return NavigationBarTheme(
                 data: NavigationBarTheme.of(context).copyWith(height: hideLabels ? 56 : null),
                 child: _buildBottomNavigationBar(context, hideLabels: hideLabels),

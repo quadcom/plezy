@@ -46,6 +46,10 @@ class StorageService extends BaseSharedPreferencesService {
     'use_global_hubs',
     'show_server_name_on_hubs',
     'direct_play_covered_quality',
+    // Music, removed 2026-12-22 (PLAN_SHA_97 stage C).
+    'music_volume',
+    'resume_music_on_launch',
+    'music_quality_preset',
   ];
   static const List<String> _retiredPrefixes = ['plex_home_users_'];
 

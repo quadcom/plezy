@@ -9,8 +9,6 @@ import '../providers/multi_server_provider.dart';
 import '../utils/provider_extensions.dart';
 import '../services/media_list_playback_launcher.dart';
 import '../widgets/loading_indicator_box.dart';
-import '../utils/app_logger.dart';
-import '../utils/error_message_utils.dart';
 import '../utils/snackbar_helper.dart';
 import '../mixins/refreshable.dart';
 import '../mixins/item_updatable.dart';
@@ -138,48 +136,5 @@ abstract class BaseMediaListDetailScreen<T extends StatefulWidget> extends State
     }
 
     return [];
-  }
-}
-
-/// Mixin that provides standard loadItems implementation for media lists
-/// Handles the common pattern of fetching, tagging, and setting items
-mixin StandardItemLoader<T extends StatefulWidget> on BaseMediaListDetailScreen<T> {
-  /// Fetch items from the API (must be implemented by subclass)
-  Future<List<MediaItem>> fetchItems();
-
-  /// Get log message for successful load (can be overridden)
-  String getLoadSuccessMessage(int itemCount) {
-    return 'Loaded $itemCount items';
-  }
-
-  @override
-  Future<void> loadItems() async {
-    if (mounted) {
-      setState(() {
-        isLoading = true;
-        errorMessage = null;
-      });
-    }
-
-    try {
-      final newItems = await fetchItems();
-
-      if (mounted) {
-        setState(() {
-          items = newItems;
-          isLoading = false;
-        });
-      }
-
-      appLogger.d(getLoadSuccessMessage(newItems.length));
-    } catch (e, stackTrace) {
-      final message = localizedLoadErrorMessage(e, stackTrace, context: title);
-      if (mounted) {
-        setState(() {
-          errorMessage = message;
-          isLoading = false;
-        });
-      }
-    }
   }
 }

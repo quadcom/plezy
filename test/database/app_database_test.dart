@@ -675,24 +675,8 @@ class _AppDatabaseTestSuite {
           seeded = null;
 
           reopened = AppDatabase.forTesting(NativeDatabase(file));
-          await reopened.upsertMusicSession(
-            MusicSessionRow(
-              profileId: 'p1',
-              queueJson: '[]',
-              orderJson: '[]',
-              cursor: 0,
-              shuffled: false,
-              repeatMode: 'off',
-              contextTitle: null,
-              contextKind: null,
-              positionMs: 1234,
-              updatedAt: 1,
-            ),
-          );
-          final row = await reopened.getMusicSession('p1');
-          expect(row?.positionMs, 1234);
-          await reopened.deleteMusicSessionForProfile('p1');
-          expect(await reopened.getMusicSession('p1'), isNull);
+          // The table stays (music was removed 2026-12-22, its rows are unused).
+          expect(await reopened.select(reopened.musicSessions).get(), isEmpty);
         } finally {
           await reopened?.close();
           await seeded?.close();

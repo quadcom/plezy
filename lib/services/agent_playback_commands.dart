@@ -10,7 +10,6 @@ import '../media/media_kind.dart';
 import '../media/media_server_client.dart';
 import '../models/livetv_channel.dart';
 import '../providers/download_provider.dart';
-import '../providers/watch_state_store.dart';
 import '../providers/multi_server_provider.dart';
 import '../utils/global_key_utils.dart';
 import '../utils/live_tv_player_navigation.dart';
@@ -18,8 +17,6 @@ import '../utils/video_player_navigation.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import 'agent_control_protocol.dart';
 import 'driver_distraction.dart';
-import 'music/music_playback_service.dart';
-import 'offline_watch_sync_service.dart';
 import 'playback_coordinator.dart';
 import 'playback_launch_observer.dart';
 
@@ -34,7 +31,6 @@ class AgentPlaybackCommands {
   Future<void>? _pending;
   bool _stopped = false;
   bool _stopFailed = false;
-  bool _musicLaunch = false;
 
   Future<Object?> handle(String command, Map<String, dynamic> arguments, AgentCommandContext context) async {
     context.checkCurrent(requireProfile: true);
@@ -89,18 +85,13 @@ class AgentPlaybackCommands {
   /// the one `playback.start` accepted.
   Map<String, dynamic> _status(AgentCommandContext context) {
     final coordinator = PlaybackCoordinator.instance;
-    final music = context.context.read<MusicPlaybackService>();
     return {
       'operationId': _operationId,
       if (_item != null) 'item': _item,
       if (_stopped) ...const {'stage': 'stopped', 'playing': false, 'buffering': false} else if (_observer != null)
         ..._observer!.snapshot()
       else ...const {'stage': 'stopped', 'playing': false, 'buffering': false},
-      'activeSession': coordinator.hasVideoSession
-          ? 'video'
-          : music.currentTrack != null
-          ? 'music'
-          : null,
+      'activeSession': coordinator.hasVideoSession ? 'video' : null,
       'observed': _observer != null && !_stopped,
     };
   }
@@ -122,7 +113,6 @@ class AgentPlaybackCommands {
     );
     _observer = observer;
     _stopped = false;
-    _musicLaunch = false;
     _operationId = '${context.requestId}:${++_serial}';
     _item = {'serverId': serverId, 'itemId': itemId, 'targetKind': _targetKind(arguments)};
     // A scheduled task, not the route-close Future. The caller receives the
@@ -150,12 +140,10 @@ class AgentPlaybackCommands {
   }
 
   void _ensureIdle(AgentCommandContext context, {bool ignorePending = false}) {
-    final music = context.context.read<MusicPlaybackService>();
     final snapshot = _observer?.snapshot();
     final stage = snapshot?['stage'];
     if (_stopFailed ||
         PlaybackCoordinator.instance.hasVideoSession ||
-        music.currentTrack != null ||
         snapshot?['blocker'] == 'externalHandoffPending' ||
         (!ignorePending && (stage == 'accepted' || stage == 'resolving' || stage == 'opening'))) {
       throw const AgentControlException('playbackActive', 'Stop the current playback session before starting another.');
@@ -178,7 +166,6 @@ class AgentPlaybackCommands {
     final serverId = ServerId(agentString(arguments, 'serverId'));
     final itemId = agentString(arguments, 'itemId');
     final servers = context.context.read<MultiServerProvider>();
-    final music = context.context.read<MusicPlaybackService>();
     final client = offline ? null : _authorizedClient(servers, serverId);
     final authentication = client?.authenticationSessionId;
     bool current() => observer.isCurrent && (offline || _clientCurrent(servers, serverId, client!, authentication!));
@@ -232,22 +219,16 @@ class AgentPlaybackCommands {
     final downloads = context.context.read<DownloadProvider>();
     final metadata = await _resolveItem(serverId, itemId, offline, downloads, client);
     checkIdentity();
-    if (!metadata.kind.isPlayable) {
+    if (!metadata.kind.isPlayable || metadata.kind == MediaKind.track) {
       throw AgentControlException(
         metadata.kind.usesLeafWatchCounts ? 'selectionRequired' : 'unsupportedTarget',
-        'Select a concrete movie, episode, clip or music track.',
+        'Select a concrete movie, episode or clip.',
         details: {'kind': metadata.kind.id, 'childrenCommand': 'media.children'},
       );
     }
     int? mediaIndex = arguments.containsKey('mediaIndex') ? _integer(arguments, 'mediaIndex', max: 10000) : null;
     String? mediaSourceId = arguments.containsKey('mediaSourceId') ? agentString(arguments, 'mediaSourceId') : null;
     final explicitVersion = mediaIndex != null || mediaSourceId != null;
-    if (metadata.kind == MediaKind.track && explicitVersion) {
-      throw const AgentControlException(
-        'unsupportedOptions',
-        'Music tracks do not support explicit version selection.',
-      );
-    }
     if (explicitVersion && !offline) {
       final versions = metadata.mediaVersions ?? const [];
       final byId = mediaSourceId == null ? null : versions.indexWhere((version) => version.id == mediaSourceId);
@@ -288,41 +269,9 @@ class AgentPlaybackCommands {
         throw const AgentControlException('offlineMissing', 'The requested downloaded media file is unavailable.');
       }
     }
-    var initialPosition = _initialPosition(arguments);
+    final initialPosition = _initialPosition(arguments);
     _ensureIdle(context, ignorePending: true);
     if (!context.context.mounted) return;
-    if (metadata.kind == MediaKind.track) {
-      if (watchTogether?.isInSession == true) {
-        observer.mark('blocked', blocker: 'watchTogetherActive');
-        return;
-      }
-      if (initialPosition == null) {
-        final fresh = context.context.readFreshWatchState(metadata);
-        final local = offline
-            ? await context.context.read<OfflineWatchSyncService>().getLocalViewOffset(metadata.globalKey)
-            : null;
-        checkIdentity();
-        initialPosition = Duration(milliseconds: local ?? fresh.viewOffsetMs ?? 0);
-      }
-      final guarded = PlaybackLaunchObserver(isCurrent: () => current() && watchTogether?.isInSession != true);
-      // The outer operation reads the native owner through the same pull seam;
-      // its cancellation also fences the source/native-open awaits.
-      observer.attach(guarded.snapshot, ownsPlayback: () => guarded.ownsPlayback);
-      checkIdentity();
-      // Resume lookup may await the offline store while ordinary UI playback
-      // starts. Keep the explicit-stop policy at the owner's commit boundary.
-      _ensureIdle(context, ignorePending: true);
-      _musicLaunch = true;
-      await music.playFromList(
-        tracks: [metadata],
-        startTrack: metadata,
-        playContext: MusicPlayContext(title: metadata.title ?? itemId, kind: MusicPlayContextKind.tracks),
-        initialPosition: initialPosition,
-        offline: offline,
-        launchObserver: guarded,
-      );
-      return;
-    }
     checkIdentity();
     if (watchTogether?.isInSession == true && !watchTogether!.isHost) {
       observer.mark('blocked', blocker: 'watchTogetherActive');
@@ -362,7 +311,6 @@ class AgentPlaybackCommands {
     }
     if (scoped) return _stopScoped(context);
     final coordinator = PlaybackCoordinator.instance;
-    final music = context.context.read<MusicPlaybackService>();
     if (coordinator.hasVideoSession) {
       if (!await _awaitTeardown(coordinator.stopVideoAndExit())) {
         throw const AgentControlException(
@@ -383,8 +331,6 @@ class AgentPlaybackCommands {
       }
     }
     context.checkCurrent(requireProfile: true);
-    await _awaitTeardown(music.stop());
-    context.checkCurrent(requireProfile: true);
     _observer?.cancel();
     _stopped = true;
     _stopFailed = false;
@@ -404,7 +350,6 @@ class AgentPlaybackCommands {
     }
 
     check();
-    final music = context.context.read<MusicPlaybackService>();
     // A pushed route attaches its owner on the next frame. Do not cancel its
     // launch fence first: that would hide the exact owner we need to stop.
     if (!observer.ownsPlayback && observer.stage == 'opening') {
@@ -413,19 +358,15 @@ class AgentPlaybackCommands {
     }
     final coordinator = PlaybackCoordinator.instance;
     if (observer.ownsPlayback) {
-      if (_musicLaunch) {
-        await _awaitTeardown(music.stop());
-      } else if (!await _awaitTeardown(coordinator.stopVideoAndExit())) {
+      if (!await _awaitTeardown(coordinator.stopVideoAndExit())) {
         throw const AgentControlException(
           'confirmationRequired',
           'The current player requires its normal leave or confirmation flow.',
         );
       }
       check();
-      // Never stop music here after awaiting video teardown: ordinary UI may
-      // already have started a replacement session on the newly exposed route.
     } else {
-      if (coordinator.hasVideoSession || music.currentTrack != null || observer.snapshot()['stage'] == 'cancelled') {
+      if (coordinator.hasVideoSession || observer.snapshot()['stage'] == 'cancelled') {
         throw const AgentControlException('operationChanged', 'The playback operation no longer owns playback.');
       }
       observer.cancel();
@@ -433,7 +374,7 @@ class AgentPlaybackCommands {
       check();
       // Cancellation fences pending resolution/open work, but does not grant
       // ownership of a UI session that appeared during that await.
-      if (coordinator.hasVideoSession || music.currentTrack != null) {
+      if (coordinator.hasVideoSession) {
         throw const AgentControlException('operationChanged', 'The playback operation no longer owns playback.');
       }
     }

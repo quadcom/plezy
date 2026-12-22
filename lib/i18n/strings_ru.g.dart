@@ -74,7 +74,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$ru liveTv = _Translations$liveTv$ru._(_root);
 	@override late final _Translations$collections$ru collections = _Translations$collections$ru._(_root);
 	@override late final _Translations$playlists$ru playlists = _Translations$playlists$ru._(_root);
-	@override late final _Translations$music$ru music = _Translations$music$ru._(_root);
 	@override late final _Translations$watchTogether$ru watchTogether = _Translations$watchTogether$ru._(_root);
 	@override late final _Translations$downloads$ru downloads = _Translations$downloads$ru._(_root);
 	@override late final _Translations$shaders$ru shaders = _Translations$shaders$ru._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Качество по умолчанию';
 	@override String get cellularQualityTitle => 'Качество по умолчанию в мобильной сети';
 	@override String get cellularQualitySameAsDefault => 'Как качество по умолчанию';
-	@override String get musicQualityTitle => 'Качество музыки';
 	@override String get subtitleStyling => 'Стиль субтитров';
 	@override String get subtitleStylingDescription => 'Настроить внешний вид субтитров';
 	@override String get smallSkipDuration => 'Малая перемотка';
@@ -308,8 +306,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin сохраняет каждый выбор на сервере, а также включает «Запоминать выбор» в учётной записи';
 	@override String get followServerTrackSelections => 'Использовать выбор дорожек сервера для каждой серии';
 	@override String get followServerTrackSelectionsDescription => 'При смене серии применять аудио и субтитры, выбранные на сервере, вместо переноса текущего выбора';
-	@override String get resumeMusicOnLaunch => 'Запоминать музыкальную сессию';
-	@override String get resumeMusicOnLaunchDescription => 'При запуске приложения открывать последний трек на паузе с того места, где он остановился';
 	@override String get showChapterMarkersOnTimeline => 'Показывать маркеры глав на шкале перемотки';
 	@override String get showChapterMarkersOnTimelineDescription => 'Разделять шкалу перемотки по границам глав';
 	@override String get specialsOrdering => 'Спецвыпуски в порядке эпизодов';
@@ -1550,47 +1546,6 @@ class _Translations$playlists$ru extends Translations$playlists$en {
 	@override String get errorRemoving => 'Не удалось удалить из плейлиста';
 }
 
-// Path: music
-class _Translations$music$ru extends Translations$music$en {
-	_Translations$music$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Перейти к альбому';
-	@override String get goToArtist => 'Перейти к исполнителю';
-	@override String get instantMix => 'Быстрый микс';
-	@override String get playNext => 'Воспроизвести следующим';
-	@override String get addToQueue => 'Добавить в очередь';
-	@override String discNumber({required Object n}) => 'Диск ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
-		one: '${n} трек',
-		few: '${n} трека',
-		many: '${n} треков',
-		other: '${n} трека',
-	);
-	@override String get nowPlaying => 'Сейчас играет';
-	@override String playingFrom({required Object title}) => 'Воспроизведение из ${title}';
-	@override String get queue => 'Очередь';
-	@override String get clearQueue => 'Очистить очередь';
-	@override String get lyrics => 'Текст песни';
-	@override String get noLyrics => 'Текст песни недоступен';
-	@override String get sleepTimer => 'Таймер сна';
-	@override String get sleepTimerEndOfTrack => 'Конец трека';
-	@override String sleepTimerMinutes({required Object n}) => '${n} минут';
-	@override String get stopPlayback => 'Остановить воспроизведение';
-	@override String get previousTrack => 'Предыдущий трек';
-	@override String get nextTrack => 'Следующий трек';
-	@override String get repeat => 'Повтор';
-	@override String get repeatAll => 'Повторять все';
-	@override String get repeatOne => 'Повторять один';
-	@override String get instantMixNoServer => 'Нет доступного сервера для мгновенного микса';
-	@override String get instantMixFailed => 'Не удалось загрузить быстрый микс';
-	@override String get instantMixEmpty => 'Быстрый микс не нашёл ни одного трека';
-	@override String noAudioUrl({required Object track}) => 'Для трека ${track} нет доступного URL аудио';
-	@override late final _Translations$music$discography$ru discography = _Translations$music$discography$ru._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$ru extends Translations$watchTogether$en {
 	_Translations$watchTogether$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -1686,7 +1641,6 @@ class _Translations$downloads$ru extends Translations$downloads$en {
 	@override String get manage => 'Управление';
 	@override String get tvShows => 'Сериалы';
 	@override String get movies => 'Фильмы';
-	@override String get music => 'Музыка';
 	@override String tracksQueued({required Object count}) => '${count} треков в очереди на загрузку';
 	@override String get noDownloads => 'Загрузок пока нет';
 	@override String get noDownloadsDescription => 'Загруженный контент появится здесь для просмотра офлайн';
@@ -2791,18 +2745,6 @@ class _Translations$liveTv$recordSettings$ru extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 — хранить все эпизоды';
 }
 
-// Path: music.discography
-class _Translations$music$discography$ru extends Translations$music$discography$en {
-	_Translations$music$discography$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Синглы и EP';
-	@override String get live => 'Концертные';
-	@override String get compilations => 'Сборники';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$ru extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3194,7 +3136,6 @@ extension on TranslationsRu {
 			'settings.defaultQualityTitle' => 'Качество по умолчанию',
 			'settings.cellularQualityTitle' => 'Качество по умолчанию в мобильной сети',
 			'settings.cellularQualitySameAsDefault' => 'Как качество по умолчанию',
-			'settings.musicQualityTitle' => 'Качество музыки',
 			'settings.subtitleStyling' => 'Стиль субтитров',
 			'settings.subtitleStylingDescription' => 'Настроить внешний вид субтитров',
 			'settings.smallSkipDuration' => 'Малая перемотка',
@@ -3208,8 +3149,6 @@ extension on TranslationsRu {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin сохраняет каждый выбор на сервере, а также включает «Запоминать выбор» в учётной записи',
 			'settings.followServerTrackSelections' => 'Использовать выбор дорожек сервера для каждой серии',
 			'settings.followServerTrackSelectionsDescription' => 'При смене серии применять аудио и субтитры, выбранные на сервере, вместо переноса текущего выбора',
-			'settings.resumeMusicOnLaunch' => 'Запоминать музыкальную сессию',
-			'settings.resumeMusicOnLaunchDescription' => 'При запуске приложения открывать последний трек на паузе с того места, где он остановился',
 			'settings.showChapterMarkersOnTimeline' => 'Показывать маркеры глав на шкале перемотки',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Разделять шкалу перемотки по границам глав',
 			'settings.specialsOrdering' => 'Спецвыпуски в порядке эпизодов',
@@ -3536,11 +3475,11 @@ extension on TranslationsRu {
 			'fileInfo.mediaType' => 'Тип медиа',
 			'fileInfo.sourceKind' => 'Тип источника',
 			'fileInfo.optimizedVersion' => 'Оптимизированная версия',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Цель оптимизации',
 			'fileInfo.deletedAt' => 'Удалено',
 			'fileInfo.remoteSource' => 'Удалённый источник',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Бесконечный поток',
 			'fileInfo.directPlay' => 'Прямое воспроизведение',
 			'fileInfo.directStream' => 'Прямой поток',
@@ -4050,11 +3989,11 @@ extension on TranslationsRu {
 			'libraries.sortLabels.random' => 'Случайно',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата добавления последнего эпизода',
 			'libraries.sortLabels.dateDownloaded' => 'Дата загрузки',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Размер',
 			'libraries.sortLabels.library' => 'Библиотека',
 			'about.title' => 'О приложении',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Лицензии открытого ПО',
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красивый клиент PlezyFin на Flutter',
@@ -4358,35 +4297,6 @@ extension on TranslationsRu {
 			'playlists.errorDeleting' => 'Не удалось удалить плейлист',
 			'playlists.errorReordering' => 'Не удалось переупорядочить элемент плейлиста',
 			'playlists.errorRemoving' => 'Не удалось удалить из плейлиста',
-			'music.goToAlbum' => 'Перейти к альбому',
-			'music.goToArtist' => 'Перейти к исполнителю',
-			'music.instantMix' => 'Быстрый микс',
-			'music.playNext' => 'Воспроизвести следующим',
-			'music.addToQueue' => 'Добавить в очередь',
-			'music.discNumber' => ({required Object n}) => 'Диск ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} трек', few: '${n} трека', many: '${n} треков', other: '${n} трека', ), 
-			'music.nowPlaying' => 'Сейчас играет',
-			'music.playingFrom' => ({required Object title}) => 'Воспроизведение из ${title}',
-			'music.queue' => 'Очередь',
-			'music.clearQueue' => 'Очистить очередь',
-			'music.lyrics' => 'Текст песни',
-			'music.noLyrics' => 'Текст песни недоступен',
-			'music.sleepTimer' => 'Таймер сна',
-			'music.sleepTimerEndOfTrack' => 'Конец трека',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} минут',
-			'music.stopPlayback' => 'Остановить воспроизведение',
-			'music.previousTrack' => 'Предыдущий трек',
-			'music.nextTrack' => 'Следующий трек',
-			'music.repeat' => 'Повтор',
-			'music.repeatAll' => 'Повторять все',
-			'music.repeatOne' => 'Повторять один',
-			'music.instantMixNoServer' => 'Нет доступного сервера для мгновенного микса',
-			'music.instantMixFailed' => 'Не удалось загрузить быстрый микс',
-			'music.instantMixEmpty' => 'Быстрый микс не нашёл ни одного трека',
-			'music.noAudioUrl' => ({required Object track}) => 'Для трека ${track} нет доступного URL аудио',
-			'music.discography.singlesAndEps' => 'Синглы и EP',
-			'music.discography.live' => 'Концертные',
-			'music.discography.compilations' => 'Сборники',
 			'watchTogether.title' => 'Смотреть вместе',
 			'watchTogether.description' => 'Смотрите контент синхронно с друзьями и семьёй',
 			'watchTogether.createSession' => 'Создать сессию',
@@ -4470,7 +4380,6 @@ extension on TranslationsRu {
 			'downloads.manage' => 'Управление',
 			'downloads.tvShows' => 'Сериалы',
 			'downloads.movies' => 'Фильмы',
-			'downloads.music' => 'Музыка',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} треков в очереди на загрузку',
 			'downloads.noDownloads' => 'Загрузок пока нет',
 			'downloads.noDownloadsDescription' => 'Загруженный контент появится здесь для просмотра офлайн',
@@ -4564,8 +4473,6 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.statusOk' => 'Работа в фоне разрешена',
 			'downloads.backgroundWarning.statusBlocked' => 'Заблокировано настройками системы',
 			'downloads.backgroundWarning.statusDegraded' => 'Ограничено настройками системы',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Ещё не проверено',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Не удалось открыть системные настройки на этом устройстве',
 			'downloads.backgroundWarning.linkUnavailable' => 'Не удалось открыть dontkillmyapp.com на этом устройстве',
@@ -4599,6 +4506,8 @@ extension on TranslationsRu {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Удалить "${name}"?',
 			'companionRemote.title' => 'Пульт управления',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Подключено к ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Неизвестное устройство',
 			'companionRemote.session.startingServer' => 'Запуск удалённого сервера...',
 			'companionRemote.session.hostAddress' => 'Адрес хоста',

@@ -74,7 +74,6 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$tr liveTv = _Translations$liveTv$tr._(_root);
 	@override late final _Translations$collections$tr collections = _Translations$collections$tr._(_root);
 	@override late final _Translations$playlists$tr playlists = _Translations$playlists$tr._(_root);
-	@override late final _Translations$music$tr music = _Translations$music$tr._(_root);
 	@override late final _Translations$watchTogether$tr watchTogether = _Translations$watchTogether$tr._(_root);
 	@override late final _Translations$downloads$tr downloads = _Translations$downloads$tr._(_root);
 	@override late final _Translations$shaders$tr shaders = _Translations$shaders$tr._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Varsayılan Kalite';
 	@override String get cellularQualityTitle => 'Hücresel Veride Varsayılan Kalite';
 	@override String get cellularQualitySameAsDefault => 'Varsayılan Kaliteyle Aynı';
-	@override String get musicQualityTitle => 'Müzik Kalitesi';
 	@override String get subtitleStyling => 'Altyazı Biçimlendirmesi';
 	@override String get subtitleStylingDescription => 'Altyazı görünümünü özelleştirin';
 	@override String get smallSkipDuration => 'Küçük Atlama Süresi';
@@ -308,8 +306,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin her seçimi sunucuda kaydeder ve hesabın Seçimleri hatırla ayarını da açar';
 	@override String get followServerTrackSelections => 'Sunucunun bölüm başına parça seçimlerini kullan';
 	@override String get followServerTrackSelectionsDescription => 'Bölüm değiştiğinde geçerli seçimi taşımak yerine sunucuda seçilen ses ve altyazıyı uygula';
-	@override String get resumeMusicOnLaunch => 'Müzik oturumunu hatırla';
-	@override String get resumeMusicOnLaunchDescription => 'Uygulama açıldığında son şarkıyı kaldığı yerde duraklatılmış olarak aç';
 	@override String get showChapterMarkersOnTimeline => 'Zaman çubuğunda kısım işaretçilerini göster';
 	@override String get showChapterMarkersOnTimelineDescription => 'Zaman çubuğunu kısım sınırlarına göre böl';
 	@override String get specialsOrdering => 'Özel bölümler bölüm sırasına göre';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$tr extends Translations$playlists$en {
 	@override String get errorRemoving => 'Oynatma listesinden kaldırılamadı';
 }
 
-// Path: music
-class _Translations$music$tr extends Translations$music$en {
-	_Translations$music$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Albüme git';
-	@override String get goToArtist => 'Sanatçıya git';
-	@override String get instantMix => 'Anında Karışım';
-	@override String get playNext => 'Sonrakini oynat';
-	@override String get addToQueue => 'Kuyruğa ekle';
-	@override String discNumber({required Object n}) => 'Disk ${n}';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
-		one: '${n} parça',
-		other: '${n} parça',
-	);
-	@override String get nowPlaying => 'Şimdi Oynatılıyor';
-	@override String playingFrom({required Object title}) => '${title} kaynağından oynatılıyor';
-	@override String get queue => 'Kuyruk';
-	@override String get clearQueue => 'Kuyruğu temizle';
-	@override String get lyrics => 'Şarkı Sözleri';
-	@override String get noLyrics => 'Şarkı sözü bulunmuyor';
-	@override String get sleepTimer => 'Uyku zamanlayıcısı';
-	@override String get sleepTimerEndOfTrack => 'Parçanın sonu';
-	@override String sleepTimerMinutes({required Object n}) => '${n} dakika';
-	@override String get stopPlayback => 'Oynatmayı durdur';
-	@override String get previousTrack => 'Önceki parça';
-	@override String get nextTrack => 'Sonraki parça';
-	@override String get repeat => 'Tekrarla';
-	@override String get repeatAll => 'Tümünü tekrarla';
-	@override String get repeatOne => 'Tekini tekrarla';
-	@override String get instantMixNoServer => 'Anında miks için kullanılabilir sunucu yok';
-	@override String get instantMixFailed => 'Anında miks yüklenemedi';
-	@override String get instantMixEmpty => 'Anında miks hiç parça getirmedi';
-	@override String noAudioUrl({required Object track}) => '${track} için kullanılabilir ses URL\'si yok';
-	@override late final _Translations$music$discography$tr discography = _Translations$music$discography$tr._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$tr extends Translations$watchTogether$en {
 	_Translations$watchTogether$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$tr extends Translations$downloads$en {
 	@override String get manage => 'Yönet';
 	@override String get tvShows => 'TV Dizileri';
 	@override String get movies => 'Filmler';
-	@override String get music => 'Müzik';
 	@override String tracksQueued({required Object count}) => 'İndirmek için ${count} parça kuyruğa alındı';
 	@override String get noDownloads => 'Henüz indirme yok';
 	@override String get noDownloadsDescription => 'İndirilen içerik çevrimdışı izlemek için burada görünecektir';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$tr extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 tüm bölümleri saklar';
 }
 
-// Path: music.discography
-class _Translations$music$discography$tr extends Translations$music$discography$en {
-	_Translations$music$discography$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Single ve EP\'ler';
-	@override String get live => 'Canlı';
-	@override String get compilations => 'Derlemeler';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$tr extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsTr {
 			'settings.defaultQualityTitle' => 'Varsayılan Kalite',
 			'settings.cellularQualityTitle' => 'Hücresel Veride Varsayılan Kalite',
 			'settings.cellularQualitySameAsDefault' => 'Varsayılan Kaliteyle Aynı',
-			'settings.musicQualityTitle' => 'Müzik Kalitesi',
 			'settings.subtitleStyling' => 'Altyazı Biçimlendirmesi',
 			'settings.subtitleStylingDescription' => 'Altyazı görünümünü özelleştirin',
 			'settings.smallSkipDuration' => 'Küçük Atlama Süresi',
@@ -3186,8 +3129,6 @@ extension on TranslationsTr {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin her seçimi sunucuda kaydeder ve hesabın Seçimleri hatırla ayarını da açar',
 			'settings.followServerTrackSelections' => 'Sunucunun bölüm başına parça seçimlerini kullan',
 			'settings.followServerTrackSelectionsDescription' => 'Bölüm değiştiğinde geçerli seçimi taşımak yerine sunucuda seçilen ses ve altyazıyı uygula',
-			'settings.resumeMusicOnLaunch' => 'Müzik oturumunu hatırla',
-			'settings.resumeMusicOnLaunchDescription' => 'Uygulama açıldığında son şarkıyı kaldığı yerde duraklatılmış olarak aç',
 			'settings.showChapterMarkersOnTimeline' => 'Zaman çubuğunda kısım işaretçilerini göster',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Zaman çubuğunu kısım sınırlarına göre böl',
 			'settings.specialsOrdering' => 'Özel bölümler bölüm sırasına göre',
@@ -3514,11 +3455,11 @@ extension on TranslationsTr {
 			'fileInfo.mediaType' => 'Medya Türü',
 			'fileInfo.sourceKind' => 'Kaynak Türü',
 			'fileInfo.optimizedVersion' => 'Optimize Edilmiş Sürüm',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimizasyon Hedefi',
 			'fileInfo.deletedAt' => 'Silindi',
 			'fileInfo.remoteSource' => 'Uzak Kaynak',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Sonsuz Akış',
 			'fileInfo.directPlay' => 'Doğrudan Oynatma',
 			'fileInfo.directStream' => 'Doğrudan Akış',
@@ -4028,11 +3969,11 @@ extension on TranslationsTr {
 			'libraries.sortLabels.random' => 'Rastgele',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Eklenen Son Bölüm Tarihi',
 			'libraries.sortLabels.dateDownloaded' => 'İndirme Tarihi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Boyut',
 			'libraries.sortLabels.library' => 'Kitaplık',
 			'about.title' => 'Hakkında',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Açık Kaynak Lisansları',
 			'about.versionLabel' => ({required Object version}) => 'Sürüm ${version}',
 			'about.appDescription' => 'Flutter için şık bir PlezyFin istemcisi',
@@ -4336,35 +4277,6 @@ extension on TranslationsTr {
 			'playlists.errorDeleting' => 'Oynatma listesi silinemedi',
 			'playlists.errorReordering' => 'Oynatma listesi ögesi yeniden sıralanamadı',
 			'playlists.errorRemoving' => 'Oynatma listesinden kaldırılamadı',
-			'music.goToAlbum' => 'Albüme git',
-			'music.goToArtist' => 'Sanatçıya git',
-			'music.instantMix' => 'Anında Karışım',
-			'music.playNext' => 'Sonrakini oynat',
-			'music.addToQueue' => 'Kuyruğa ekle',
-			'music.discNumber' => ({required Object n}) => 'Disk ${n}',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} parça', other: '${n} parça', ), 
-			'music.nowPlaying' => 'Şimdi Oynatılıyor',
-			'music.playingFrom' => ({required Object title}) => '${title} kaynağından oynatılıyor',
-			'music.queue' => 'Kuyruk',
-			'music.clearQueue' => 'Kuyruğu temizle',
-			'music.lyrics' => 'Şarkı Sözleri',
-			'music.noLyrics' => 'Şarkı sözü bulunmuyor',
-			'music.sleepTimer' => 'Uyku zamanlayıcısı',
-			'music.sleepTimerEndOfTrack' => 'Parçanın sonu',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} dakika',
-			'music.stopPlayback' => 'Oynatmayı durdur',
-			'music.previousTrack' => 'Önceki parça',
-			'music.nextTrack' => 'Sonraki parça',
-			'music.repeat' => 'Tekrarla',
-			'music.repeatAll' => 'Tümünü tekrarla',
-			'music.repeatOne' => 'Tekini tekrarla',
-			'music.instantMixNoServer' => 'Anında miks için kullanılabilir sunucu yok',
-			'music.instantMixFailed' => 'Anında miks yüklenemedi',
-			'music.instantMixEmpty' => 'Anında miks hiç parça getirmedi',
-			'music.noAudioUrl' => ({required Object track}) => '${track} için kullanılabilir ses URL\'si yok',
-			'music.discography.singlesAndEps' => 'Single ve EP\'ler',
-			'music.discography.live' => 'Canlı',
-			'music.discography.compilations' => 'Derlemeler',
 			'watchTogether.title' => 'Birlikte İzle',
 			'watchTogether.description' => 'Arkadaşlarınızla ve ailenizle eş zamanlı içerik izleyin',
 			'watchTogether.createSession' => 'Oturum Oluştur',
@@ -4448,7 +4360,6 @@ extension on TranslationsTr {
 			'downloads.manage' => 'Yönet',
 			'downloads.tvShows' => 'TV Dizileri',
 			'downloads.movies' => 'Filmler',
-			'downloads.music' => 'Müzik',
 			'downloads.tracksQueued' => ({required Object count}) => 'İndirmek için ${count} parça kuyruğa alındı',
 			'downloads.noDownloads' => 'Henüz indirme yok',
 			'downloads.noDownloadsDescription' => 'İndirilen içerik çevrimdışı izlemek için burada görünecektir',
@@ -4542,8 +4453,6 @@ extension on TranslationsTr {
 			'downloads.backgroundWarning.statusOk' => 'Arka planda çalışmasına izin veriliyor',
 			'downloads.backgroundWarning.statusBlocked' => 'Sistem ayarları tarafından engellendi',
 			'downloads.backgroundWarning.statusDegraded' => 'Sistem ayarları tarafından sınırlandırıldı',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Henüz kontrol edilmedi',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Bu cihazda sistem ayarları açılamadı',
 			'downloads.backgroundWarning.linkUnavailable' => 'Bu cihazda dontkillmyapp.com açılamadı',
@@ -4577,6 +4486,8 @@ extension on TranslationsTr {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" silinsin mi?',
 			'companionRemote.title' => 'Yardımcı Kumanda',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} cihazına bağlandı',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Bilinmeyen Cihaz',
 			'companionRemote.session.startingServer' => 'Uzaktan kumanda sunucusu başlatılıyor...',
 			'companionRemote.session.hostAddress' => 'Ana Bilgisayar Adresi',

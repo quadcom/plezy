@@ -74,7 +74,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$liveTv$uz liveTv = _Translations$liveTv$uz._(_root);
 	@override late final _Translations$collections$uz collections = _Translations$collections$uz._(_root);
 	@override late final _Translations$playlists$uz playlists = _Translations$playlists$uz._(_root);
-	@override late final _Translations$music$uz music = _Translations$music$uz._(_root);
 	@override late final _Translations$watchTogether$uz watchTogether = _Translations$watchTogether$uz._(_root);
 	@override late final _Translations$downloads$uz downloads = _Translations$downloads$uz._(_root);
 	@override late final _Translations$shaders$uz shaders = _Translations$shaders$uz._(_root);
@@ -294,7 +293,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get defaultQualityTitle => 'Standart sifat';
 	@override String get cellularQualityTitle => 'Mobil tarmoqda standart sifat';
 	@override String get cellularQualitySameAsDefault => 'Standart sifat bilan bir xil';
-	@override String get musicQualityTitle => 'Musiqa sifati';
 	@override String get subtitleStyling => 'Subtitr sozlamalari';
 	@override String get subtitleStylingDescription => 'Subtitrlar koʻrinishini moslashtiring';
 	@override String get smallSkipDuration => 'Kichik oʻtkazish vaqti';
@@ -308,8 +306,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get rememberTrackSelectionsBackendRule => 'PlezyFin har bir tanlovni serverda saqlaydi va hisobning "Tanlovlarni eslab qolish" funksiyasini ham yoqadi';
 	@override String get followServerTrackSelections => 'Har bir epizod uchun serverdagi tanlovlardan foydalanish';
 	@override String get followServerTrackSelectionsDescription => 'Epizod almashganda joriy tanlovni ko\'chirish o\'rniga serverda tanlangan ovoz va subtitrni qo\'llash';
-	@override String get resumeMusicOnLaunch => 'Musiqa seansini eslab qolish';
-	@override String get resumeMusicOnLaunchDescription => 'Ilova ochilganda oxirgi qo\'shiqni to\'xtagan joyida pauzada ochish';
 	@override String get showChapterMarkersOnTimeline => 'Vaqt shkalasida boʻlim belgilarini koʻrsatish';
 	@override String get showChapterMarkersOnTimelineDescription => 'Vaqt shkalasini boʻlimlarga boʻlish';
 	@override String get specialsOrdering => 'Maxsus qismlar epizodlar tartibida';
@@ -1534,45 +1530,6 @@ class _Translations$playlists$uz extends Translations$playlists$en {
 	@override String get errorRemoving => 'Roʻyxatdan oʻchirib boʻlmadi';
 }
 
-// Path: music
-class _Translations$music$uz extends Translations$music$en {
-	_Translations$music$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get goToAlbum => 'Albomga oʻtish';
-	@override String get goToArtist => 'Ijrochiga oʻtish';
-	@override String get instantMix => 'Tezkor miks';
-	@override String get playNext => 'Keyingisini ijro etish';
-	@override String get addToQueue => 'Navbatga qoʻshish';
-	@override String discNumber({required Object n}) => '${n}-disk';
-	@override String trackCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
-		one: '${n} tarona',
-		other: '${n} tarona',
-	);
-	@override String get nowPlaying => 'Hozir ijro etilmoqda';
-	@override String playingFrom({required Object title}) => '${title} manbasidan';
-	@override String get queue => 'Navbat';
-	@override String get clearQueue => 'Navbatni tozalash';
-	@override String get lyrics => 'Musiqa matni';
-	@override String get noLyrics => 'Musiqa matni yoʻq';
-	@override String get sleepTimer => 'Uyqu taymeri';
-	@override String get sleepTimerEndOfTrack => 'Taronaning oxiri';
-	@override String sleepTimerMinutes({required Object n}) => '${n} daqiqa';
-	@override String get stopPlayback => 'Ijroni toʻxtatish';
-	@override String get previousTrack => 'Oldingi tarona';
-	@override String get nextTrack => 'Keyingi tarona';
-	@override String get repeat => 'Takrorlash';
-	@override String get repeatAll => 'Barchasini takrorlash';
-	@override String get repeatOne => 'Birtasini takrorlash';
-	@override String get instantMixNoServer => 'Tezkor miks uchun hech qanday server mavjud emas';
-	@override String get instantMixFailed => 'Tezkor miksni yuklab boʻlmadi';
-	@override String get instantMixEmpty => 'Tezkor miks hech qanday taronani qaytarmadi';
-	@override String noAudioUrl({required Object track}) => '${track} uchun audio URL mavjud emas';
-	@override late final _Translations$music$discography$uz discography = _Translations$music$discography$uz._(_root);
-}
-
 // Path: watchTogether
 class _Translations$watchTogether$uz extends Translations$watchTogether$en {
 	_Translations$watchTogether$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -1668,7 +1625,6 @@ class _Translations$downloads$uz extends Translations$downloads$en {
 	@override String get manage => 'Boshqarish';
 	@override String get tvShows => 'TV Shoular';
 	@override String get movies => 'Filmlar';
-	@override String get music => 'Musiqa';
 	@override String tracksQueued({required Object count}) => '${count} tarona yuklash navbatiga qoʻshildi';
 	@override String get noDownloads => 'Hali yuklamalar yoʻq';
 	@override String get noDownloadsDescription => 'Yuklangan fayllar oflayn koʻrish uchun bu yerda koʻrinadi';
@@ -2769,18 +2725,6 @@ class _Translations$liveTv$recordSettings$uz extends Translations$liveTv$recordS
 	@override String get keepUpToHint => '0 barcha epizodlarni saqlaydi';
 }
 
-// Path: music.discography
-class _Translations$music$discography$uz extends Translations$music$discography$en {
-	_Translations$music$discography$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get singlesAndEps => 'Singllar va EP';
-	@override String get live => 'Jonli';
-	@override String get compilations => 'Toʻplamlar';
-}
-
 // Path: watchTogether.errors
 class _Translations$watchTogether$errors$uz extends Translations$watchTogether$errors$en {
 	_Translations$watchTogether$errors$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3172,7 +3116,6 @@ extension on TranslationsUz {
 			'settings.defaultQualityTitle' => 'Standart sifat',
 			'settings.cellularQualityTitle' => 'Mobil tarmoqda standart sifat',
 			'settings.cellularQualitySameAsDefault' => 'Standart sifat bilan bir xil',
-			'settings.musicQualityTitle' => 'Musiqa sifati',
 			'settings.subtitleStyling' => 'Subtitr sozlamalari',
 			'settings.subtitleStylingDescription' => 'Subtitrlar koʻrinishini moslashtiring',
 			'settings.smallSkipDuration' => 'Kichik oʻtkazish vaqti',
@@ -3186,8 +3129,6 @@ extension on TranslationsUz {
 			'settings.rememberTrackSelectionsBackendRule' => 'PlezyFin har bir tanlovni serverda saqlaydi va hisobning "Tanlovlarni eslab qolish" funksiyasini ham yoqadi',
 			'settings.followServerTrackSelections' => 'Har bir epizod uchun serverdagi tanlovlardan foydalanish',
 			'settings.followServerTrackSelectionsDescription' => 'Epizod almashganda joriy tanlovni ko\'chirish o\'rniga serverda tanlangan ovoz va subtitrni qo\'llash',
-			'settings.resumeMusicOnLaunch' => 'Musiqa seansini eslab qolish',
-			'settings.resumeMusicOnLaunchDescription' => 'Ilova ochilganda oxirgi qo\'shiqni to\'xtagan joyida pauzada ochish',
 			'settings.showChapterMarkersOnTimeline' => 'Vaqt shkalasida boʻlim belgilarini koʻrsatish',
 			'settings.showChapterMarkersOnTimelineDescription' => 'Vaqt shkalasini boʻlimlarga boʻlish',
 			'settings.specialsOrdering' => 'Maxsus qismlar epizodlar tartibida',
@@ -3514,11 +3455,11 @@ extension on TranslationsUz {
 			'fileInfo.mediaType' => 'Media turi',
 			'fileInfo.sourceKind' => 'Manba turi',
 			'fileInfo.optimizedVersion' => 'Optimallashtirilgan versiya',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.optimizationTarget' => 'Optimallashtirish maqsadi',
 			'fileInfo.deletedAt' => 'Oʻchirilgan',
 			'fileInfo.remoteSource' => 'Masofaviy manba',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Cheksiz oqim',
 			'fileInfo.directPlay' => 'Toʻgʻridan-toʻgʻri ijro',
 			'fileInfo.directStream' => 'Toʻgʻridan-toʻgʻri oqim',
@@ -4028,11 +3969,11 @@ extension on TranslationsUz {
 			'libraries.sortLabels.random' => 'Tasodifiy',
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Soʻnggi qoʻshilgan qism sanasi',
 			'libraries.sortLabels.dateDownloaded' => 'Yuklab olingan sanasi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.size' => 'Hajmi',
 			'libraries.sortLabels.library' => 'Kutubxona',
 			'about.title' => 'Dastur haqida',
+			_ => null,
+		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Ochiq kodli litsenziyalar',
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter asosidagi qulay PlezyFin mijozi',
@@ -4336,35 +4277,6 @@ extension on TranslationsUz {
 			'playlists.errorDeleting' => 'Roʻyxatni oʻchirib boʻlmadi',
 			'playlists.errorReordering' => 'Qayta tartiblab boʻlmadi',
 			'playlists.errorRemoving' => 'Roʻyxatdan oʻchirib boʻlmadi',
-			'music.goToAlbum' => 'Albomga oʻtish',
-			'music.goToArtist' => 'Ijrochiga oʻtish',
-			'music.instantMix' => 'Tezkor miks',
-			'music.playNext' => 'Keyingisini ijro etish',
-			'music.addToQueue' => 'Navbatga qoʻshish',
-			'music.discNumber' => ({required Object n}) => '${n}-disk',
-			'music.trackCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: '${n} tarona', other: '${n} tarona', ), 
-			'music.nowPlaying' => 'Hozir ijro etilmoqda',
-			'music.playingFrom' => ({required Object title}) => '${title} manbasidan',
-			'music.queue' => 'Navbat',
-			'music.clearQueue' => 'Navbatni tozalash',
-			'music.lyrics' => 'Musiqa matni',
-			'music.noLyrics' => 'Musiqa matni yoʻq',
-			'music.sleepTimer' => 'Uyqu taymeri',
-			'music.sleepTimerEndOfTrack' => 'Taronaning oxiri',
-			'music.sleepTimerMinutes' => ({required Object n}) => '${n} daqiqa',
-			'music.stopPlayback' => 'Ijroni toʻxtatish',
-			'music.previousTrack' => 'Oldingi tarona',
-			'music.nextTrack' => 'Keyingi tarona',
-			'music.repeat' => 'Takrorlash',
-			'music.repeatAll' => 'Barchasini takrorlash',
-			'music.repeatOne' => 'Birtasini takrorlash',
-			'music.instantMixNoServer' => 'Tezkor miks uchun hech qanday server mavjud emas',
-			'music.instantMixFailed' => 'Tezkor miksni yuklab boʻlmadi',
-			'music.instantMixEmpty' => 'Tezkor miks hech qanday taronani qaytarmadi',
-			'music.noAudioUrl' => ({required Object track}) => '${track} uchun audio URL mavjud emas',
-			'music.discography.singlesAndEps' => 'Singllar va EP',
-			'music.discography.live' => 'Jonli',
-			'music.discography.compilations' => 'Toʻplamlar',
 			'watchTogether.title' => 'Birgalikda tomosha qilish',
 			'watchTogether.description' => 'Doʻstlaringiz va oilangiz bilan birga tomosha qiling',
 			'watchTogether.createSession' => 'Seans yaratish',
@@ -4448,7 +4360,6 @@ extension on TranslationsUz {
 			'downloads.manage' => 'Boshqarish',
 			'downloads.tvShows' => 'TV Shoular',
 			'downloads.movies' => 'Filmlar',
-			'downloads.music' => 'Musiqa',
 			'downloads.tracksQueued' => ({required Object count}) => '${count} tarona yuklash navbatiga qoʻshildi',
 			'downloads.noDownloads' => 'Hali yuklamalar yoʻq',
 			'downloads.noDownloadsDescription' => 'Yuklangan fayllar oflayn koʻrish uchun bu yerda koʻrinadi',
@@ -4542,8 +4453,6 @@ extension on TranslationsUz {
 			'downloads.backgroundWarning.statusOk' => 'Fonda ishlashga ruxsat berilgan',
 			'downloads.backgroundWarning.statusBlocked' => 'Tizim sozlamalari tomonidan bloklangan',
 			'downloads.backgroundWarning.statusDegraded' => 'Tizim sozlamalari tomonidan cheklangan',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusUnknown' => 'Hali tekshirilmagan',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Bu qurilmada tizim sozlamalarini ochib boʻlmadi',
 			'downloads.backgroundWarning.linkUnavailable' => 'Bu qurilmada dontkillmyapp.com-ni ochib boʻlmadi',
@@ -4577,6 +4486,8 @@ extension on TranslationsUz {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" oʻchirilsinmi?',
 			'companionRemote.title' => 'Yordamchi pult',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} qurilmasiga ulandi',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Nomaʼlum qurilma',
 			'companionRemote.session.startingServer' => 'Pult serveri ishga tushmoqda...',
 			'companionRemote.session.hostAddress' => 'Xost manzili',

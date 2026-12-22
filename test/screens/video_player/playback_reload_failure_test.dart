@@ -47,7 +47,7 @@ import '../../test_helpers/watch_together_fakes.dart';
 import '../../test_helpers/subtitle_fonts.dart';
 
 /// Exercises source reloads through the screen while the room remains live.
-/// Music-session arbitration holds native creation so a deterministic player
+/// The corner-box stop hook holds native creation so a deterministic player
 /// can own subsequent opens, failures, and EOF seeks without a platform decoder.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -125,10 +125,10 @@ void main() {
 
         final initializationHold = Completer<void>();
         Future<void> holdInitialization() => initializationHold.future;
-        PlaybackCoordinator.instance.registerMusicSession(stopAndDispose: holdInitialization);
+        PlaybackCoordinator.instance.registerMiniVideo(stop: holdInitialization);
         addTearDown(() async {
           await tester.pumpWidget(const SizedBox.shrink());
-          PlaybackCoordinator.instance.unregisterMusicSession(holdInitialization);
+          PlaybackCoordinator.instance.unregisterMiniVideo(holdInitialization);
           if (!initializationHold.isCompleted) initializationHold.complete();
           await tester.pump();
         });
@@ -261,7 +261,7 @@ void main() {
             final reportCount = client.reports.length;
             final openCount = fakePlayer.openCalls;
             // Neither a lifecycle resume nor a pending startup released by
-            // music arbitration may reopen after the shutdown latch.
+            // the corner-box hook may reopen after the shutdown latch.
             key.currentState!.didChangeAppLifecycleState(AppLifecycleState.resumed);
             initializationHold.complete();
             await tester.pump(const Duration(seconds: 30));
@@ -766,10 +766,10 @@ _pushExitScreen(
   final accountPreferences = AccountPreferencesController();
   final initializationHold = Completer<void>();
   Future<void> holdInitialization() => initializationHold.future;
-  PlaybackCoordinator.instance.registerMusicSession(stopAndDispose: holdInitialization);
+  PlaybackCoordinator.instance.registerMiniVideo(stop: holdInitialization);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox.shrink());
-    PlaybackCoordinator.instance.unregisterMusicSession(holdInitialization);
+    PlaybackCoordinator.instance.unregisterMiniVideo(holdInitialization);
     initializationHold.complete();
     await tester.pump();
     offlineWatch.dispose();

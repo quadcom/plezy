@@ -23,7 +23,6 @@ import '../services/offline_watch_sync_service.dart';
 import '../services/settings_service.dart';
 import '../services/playback_launch_observer.dart';
 import '../services/playback_coordinator.dart';
-import '../services/music/music_playback_service.dart';
 import 'app_logger.dart';
 import 'dialogs.dart';
 import 'global_key_utils.dart';
@@ -342,7 +341,6 @@ Future<bool?> navigateToVideoPlayer(
   final navigator = Navigator.of(context);
   final sourceRoute = ModalRoute.of(context);
   final downloadProvider = context.read<DownloadProvider>();
-  final launchMusic = launchObserver == null ? null : context.read<MusicPlaybackService>();
   // Use the manager-routed lookup so each item gets its own server's client.
   // The player branches on the returned type internally.
   final manager = context.read<MultiServerProvider>().serverManager;
@@ -478,7 +476,7 @@ Future<bool?> navigateToVideoPlayer(
       return null;
     }
     if (!launchCurrent()) return null;
-    if (launchObserver != null && (PlaybackCoordinator.instance.hasVideoSession || launchMusic?.currentTrack != null)) {
+    if (launchObserver != null && PlaybackCoordinator.instance.hasVideoSession) {
       launchObserver.mark('blocked', blocker: 'playbackActive');
       return null;
     }

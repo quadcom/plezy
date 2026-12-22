@@ -7,7 +7,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../connection/connection.dart';
 import '../media/account_preferences.dart';
-import '../media/artist_discography.dart';
 import '../media/episode_collection.dart';
 import '../media/library_filter_result.dart';
 import '../media/home_layout.dart';
@@ -19,7 +18,6 @@ import 'file_info_parser.dart';
 import 'library_query_translator.dart';
 import '../media/media_filter.dart';
 import '../media/live_tv_support.dart';
-import '../media/lyrics.dart';
 import '../media/media_backend.dart';
 import '../media/library_change_event.dart';
 import 'library_events/media_browser_library_event_socket.dart';
@@ -98,7 +96,6 @@ import '../utils/codec_utils.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
 part 'jellyfin_client/parts/library_layout.dart';
-part 'jellyfin_client/parts/music.dart';
 part 'jellyfin_client/parts/playback.dart';
 part 'jellyfin_client/parts/watch_state.dart';
 part 'jellyfin_client/parts/playlists.dart';
@@ -214,7 +211,6 @@ class JellyfinClient
         _JellyfinClientInternals,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
-        _JellyfinMusicMethods,
         _JellyfinPlaybackMethods,
         _JellyfinWatchStateMethods,
         _JellyfinPlaylistMethods,

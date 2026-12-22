@@ -18,7 +18,6 @@ import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
 import 'package:plezy/screens/video_player_screen.dart';
 import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
@@ -33,7 +32,6 @@ import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
-import '../../test_helpers/stub_music_playback_service.dart';
 import '../../test_helpers/watch_together_fakes.dart';
 import '../../test_helpers/subtitle_fonts.dart';
 
@@ -41,7 +39,7 @@ import '../../test_helpers/subtitle_fonts.dart';
 /// `loadfile` reply, before mpv has tried the URL, so the transcode that then
 /// fails to open lands on the screen's error handler with the failed session
 /// already committed. The viewer gets the failure view and Retry restores the
-/// stream that was playing before the switch. Music-session arbitration holds
+/// stream that was playing before the switch. The corner-box stop hook holds
 /// native creation so a deterministic player owns the opens.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -151,10 +149,10 @@ Future<GlobalKey<VideoPlayerScreenState>> _pushScreen(
   final accountPreferences = AccountPreferencesController();
   final initializationHold = Completer<void>();
   Future<void> holdInitialization() => initializationHold.future;
-  PlaybackCoordinator.instance.registerMusicSession(stopAndDispose: holdInitialization);
+  PlaybackCoordinator.instance.registerMiniVideo(stop: holdInitialization);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox.shrink());
-    PlaybackCoordinator.instance.unregisterMusicSession(holdInitialization);
+    PlaybackCoordinator.instance.unregisterMiniVideo(holdInitialization);
     initializationHold.complete();
     await tester.pump();
     offlineWatch.dispose();
@@ -170,7 +168,6 @@ Future<GlobalKey<VideoPlayerScreenState>> _pushScreen(
         ChangeNotifierProvider<MultiServerProvider>.value(value: multi.provider),
         ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
         ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
-        ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
         Provider<AppDatabase>.value(value: db),
       ],
       child: MaterialApp(

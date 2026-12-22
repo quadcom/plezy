@@ -14,7 +14,6 @@ import 'package:provider/provider.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/focus_memory_tracker.dart';
 import '../focus/input_mode_tracker.dart';
-import '../media/media_item.dart';
 import '../media/media_library.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../navigation/navigation_tabs.dart';
@@ -27,15 +26,12 @@ import '../utils/favorites_navigation.dart';
 import '../utils/layout_entry_ui.dart';
 import '../providers/libraries_provider.dart';
 import '../services/device_performance.dart';
-import '../services/music/music_playback_service.dart';
 import '../services/settings_service.dart';
-import '../utils/music_navigation.dart';
 import '../utils/content_utils.dart';
 import '../utils/platform_detector.dart';
 import '../utils/downloads_enabled.dart';
 import '../utils/scroll_utils.dart';
 import '../utils/library_grouping.dart';
-import 'music/equalizer_icon.dart';
 import '../providers/multi_server_provider.dart';
 import '../services/fullscreen_state_manager.dart';
 import '../theme/mono_tokens.dart';
@@ -490,7 +486,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
 
   static const _kHome = 'home';
   static const _kExplore = 'explore';
-  static const _kNowPlaying = 'nowPlaying';
   static const _kLibraries = 'libraries';
   static const _kSearch = 'search';
   static const _kOldSchool = 'oldSchool';
@@ -698,14 +693,12 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     required List<_LibraryNavRow> hiddenRows,
     required bool hasHiddenLibraries,
     required bool hasLiveTv,
-    required bool hasNowPlaying,
     required bool hasExplore,
     required bool hasOldSchool,
   }) {
     return {
       _kHome,
       if (hasOldSchool) _kOldSchool,
-      if (hasNowPlaying) _kNowPlaying,
       _kLibraries,
       if (hasExplore) _kExplore,
       _kSearch,
@@ -783,7 +776,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     List<_LibraryNavRow> hiddenRows, {
     required bool hasHiddenLibraries,
     required bool hasLiveTv,
-    required bool hasNowPlaying,
     required bool hasExplore,
     required bool hasOldSchool,
     required bool isCollapsed,
@@ -794,7 +786,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         _kSearch,
         if (hasOldSchool) _kOldSchool,
         _kHome,
-        if (hasNowPlaying) _kNowPlaying,
         // A collapsed rail shows one Libraries icon in place of the rows; keep
         // the D-pad order in lockstep with that so it never targets a row that
         // is not on screen.
@@ -932,13 +923,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     // Nullable watch: rail tests (and any host without the profile session
     // scope) simply never show the Explore item.
     final hasExploreSource = context.watch<CatalogSourcesProvider?>()?.hasAnySource ?? false;
-    // Nullable watch: rail tests (and any host without the profile session
-    // scope) simply never show the Now Playing item. TV-only — it is the
-    // way back into the now-playing screen there; desktop already has the
-    // mini-player for that.
-    final musicService = context.watch<MusicPlaybackService?>();
-    final nowPlayingTrack = widget.isOfflineMode || !PlatformDetector.isTV() ? null : musicService?.currentTrack;
-
     // Listen to fullscreen + the groupLibrariesByServer / showExploreTab /
     // enableDownloads
     // settings so the rail rebuilds when they are toggled in Appearance.
@@ -1026,7 +1010,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
             hiddenRows: hiddenRows,
             hasHiddenLibraries: hiddenCount > 0,
             hasLiveTv: hasLiveTv,
-            hasNowPlaying: nowPlayingTrack != null,
             hasExplore: hasExplore,
             hasOldSchool: hasOldSchool,
           ),
@@ -1036,7 +1019,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
           hiddenRows,
           hasHiddenLibraries: hiddenCount > 0,
           hasLiveTv: hasLiveTv,
-          hasNowPlaying: nowPlayingTrack != null,
           hasExplore: hasExplore,
           hasOldSchool: hasOldSchool,
           isCollapsed: isCollapsed,
@@ -1160,11 +1142,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                         isCollapsed: isCollapsed,
                                       ),
                                       const SizedBox(height: _itemGap),
-                                      // Now Playing — only while a music session is live.
-                                      if (nowPlayingTrack != null && musicService != null) ...[
-                                        _buildNowPlayingItem(nowPlayingTrack, musicService, isCollapsed: isCollapsed),
-                                        const SizedBox(height: _itemGap),
-                                      ],
                                       _buildLibrariesSection(
                                         visibleRows,
                                         hiddenRows,
@@ -1275,58 +1252,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
       focusNode: focusNode,
       autofocus: autofocus,
       suppressSelectedBackground: widget.isSidebarFocused,
-      onNavigateRight: widget.onNavigateToContent,
-    );
-  }
-
-  /// "Now Playing" rail item — the shared equalizer as its icon (animating
-  /// while audio plays), the current track's title as its label. SELECT/tap
-  /// opens the now-playing screen.
-  Widget _buildNowPlayingItem(MediaItem track, MusicPlaybackService musicService, {required bool isCollapsed}) {
-    final t = tokens(context);
-    final nowPlayingLabel = Translations.of(context).music.nowPlaying;
-    final trackTitle = track.title ?? '';
-
-    Widget buildLabel(double opacity) {
-      return Column(
-        crossAxisAlignment: .start,
-        mainAxisSize: .min,
-        children: [
-          Text(
-            nowPlayingLabel,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: .w600,
-              color: t.text.withValues(alpha: t.text.a * opacity),
-            ),
-            overflow: .ellipsis,
-            maxLines: 1,
-          ),
-          Text(
-            trackTitle,
-            style: TextStyle(fontSize: 11, color: t.textMuted.withValues(alpha: t.textMuted.a * opacity)),
-            overflow: .ellipsis,
-            maxLines: 1,
-          ),
-        ],
-      );
-    }
-
-    return NavigationRailItem(
-      icon: Symbols.music_note_rounded,
-      iconWidget: SizedBox(
-        width: 22,
-        child: Center(
-          child: EqualizerIcon(animate: musicService.isPlaying, color: t.text),
-        ),
-      ),
-      label: buildLabel(1),
-      labelBuilder: buildLabel,
-      collapsedLabel: Translations.of(context).music.nowPlaying,
-      isSelected: false,
-      isCollapsed: isCollapsed,
-      onTap: () => unawaited(openNowPlaying(context)),
-      focusNode: _focusTracker.get(_kNowPlaying),
       onNavigateRight: widget.onNavigateToContent,
     );
   }
