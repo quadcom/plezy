@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../profiles/profile.dart';
 import '../utils/log_redaction_manager.dart';
 import 'base_shared_preferences_service.dart';
+import 'sensitive_prefs.dart';
 
 enum LibraryPreference { filters, sort, grouping, tab }
 
@@ -48,6 +49,29 @@ class StorageService extends BaseSharedPreferencesService {
   ];
   static const List<String> _retiredPrefixes = ['plex_home_users_'];
 
+  /// Saved state of the removed trackers (Trakt, MAL, AniList, Simkl,
+  /// MDBList): sessions, scrobble toggles, library filters, Trakt's watched
+  /// sync and the queued writes, bare or under a profile scope
+  /// (`user_{scope}_`).
+  static bool _isRetiredTrackerKey(String key) {
+    if (trackerSessionBaseKeys.contains(profileScopedCredentialBaseKey(key))) return true;
+    return _retiredTrackerPrefixes.any(
+      (prefix) => key.startsWith(prefix) || (key.startsWith('user_') && key.contains('_$prefix')),
+    );
+  }
+
+  static const List<String> _retiredTrackerPrefixes = [
+    'enable_trakt_',
+    'enable_mal_scrobble',
+    'enable_anilist_scrobble',
+    'enable_simkl_scrobble',
+    'enable_mdblist_scrobble',
+    'tracker_',
+    'trakt_sync_queue',
+    'anime_lists_etag',
+    'fribb_anime_list_etag',
+  ];
+
   static const List<String> _libraryPreferenceKeys = [
     _keyLibraryFilters,
     _keyLibraryOrder,
@@ -63,7 +87,7 @@ class StorageService extends BaseSharedPreferencesService {
   Future<void> onInit() async {
     final retired = [
       for (final key in prefs.keys)
-        if (_retiredKeys.contains(key) || _retiredPrefixes.any(key.startsWith)) key,
+        if (_retiredKeys.contains(key) || _retiredPrefixes.any(key.startsWith) || _isRetiredTrackerKey(key)) key,
     ];
     await Future.wait(retired.map(prefs.remove));
   }

@@ -83,7 +83,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ja performanceOverlay = _Translations$performanceOverlay$ja._(_root);
 	@override late final _Translations$externalPlayer$ja externalPlayer = _Translations$externalPlayer$ja._(_root);
 	@override late final _Translations$metadataEdit$ja metadataEdit = _Translations$metadataEdit$ja._(_root);
-	@override late final _Translations$trakt$ja trakt = _Translations$trakt$ja._(_root);
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$ja extends Translations$common$en {
 	@override String get delete => '削除';
 	@override String get edit => '編集';
 	@override String get shuffle => 'シャッフル';
-	@override String get createNew => '新規作成';
 	@override String get connect => '接続';
 	@override String get disconnect => '切断';
 	@override String get play => '再生';
@@ -416,7 +414,7 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discordで視聴中の内容を表示';
 	@override String get services => 'サービス';
-	@override String get servicesDescription => 'Trakt、MyAnimeList、Seerrなどを接続';
+	@override String get servicesDescription => 'Seerr などのサービスに接続';
 	@override String get manageLibrariesDescription => 'ライブラリを並べ替えたり非表示にしたりできます';
 	@override String get companionRemoteServer => 'コンパニオンリモートサーバー';
 	@override String get companionRemoteServerDescription => 'ネットワーク上のモバイルデバイスからこのアプリを操作できるようにする';
@@ -473,7 +471,7 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'ナビゲーションバーのアイコンの下にテキストラベルを表示';
 	@override String get startupSection => '起動時のセクション';
 	@override String get showExploreTab => '「探す」タブを表示';
-	@override String get showExploreTabDescription => 'Seerrと接続済みのトラッカーのコンテンツを「探す」タブに表示します';
+	@override String get showExploreTabDescription => 'Seerr のコンテンツで「探索」タブを表示';
 	@override String get liveTvDefaultFavorites => 'お気に入りチャンネルをデフォルトに';
 	@override String get liveTvDefaultFavoritesDescription => 'ライブTVを開いたときにお気に入りチャンネルのみ表示';
 	@override String get general => '一般';
@@ -727,7 +725,6 @@ class _Translations$rateSheet$ja extends Translations$rateSheet$en {
 	@override String get favorite => 'お気に入り';
 	@override String get favorited => 'お気に入りに追加済み';
 	@override String get saved => '保存済み';
-	@override String get notAvailable => '一致なし';
 	@override String get noConnectedServices => '評価するには、設定でサービスを接続してください。';
 }
 
@@ -1309,7 +1306,7 @@ class _Translations$startup$ja extends Translations$startup$en {
 	@override String get repairBodyOneCredential => '保存済みのサインインの1つが破損しており読み取れません。修復するとその1つだけが削除され、他の設定には影響しません。';
 	@override String get repairBodySignInsKept => 'サーバーとプロフィールはサインインしたままになります。';
 	@override String get repairBodySignInsLost => '保存済みのサインインを保護するキーをこのファイルから復元できないため、すべてのサーバーとプロフィールに再度サインインする必要があります。メディアサーバー上のデータには影響ありません。';
-	@override String get repairBodySessionsUncertain => 'トラッカー（MAL、AniList、Simkl、Trakt）とSeerrは別途保存されており、保持されるかどうかは不明です。Plezyは保持した内容を正確にお知らせします。';
+	@override String get repairBodySessionsUncertain => 'Seerr は別に保存されているため、残らない場合があります。何が残ったかは Plezy がお知らせします。';
 	@override String get repairConfirm => '修復';
 	@override String get repairSucceeded => 'ストレージを修復しました';
 	@override String get repairNeedsRestart => 'ストレージを修復しました — 再起動が必要です';
@@ -1318,7 +1315,7 @@ class _Translations$startup$ja extends Translations$startup$en {
 	@override String get repairFailed => '修復に失敗しました';
 	@override String get repairKeptSignIns => 'サーバーとプロフィールはサインインしたままです。';
 	@override String get repairLostSignIns => '保存済みのサインインを保護するキーを復元できませんでした。すべてのサーバーとプロフィールに再度サインインする必要があります。';
-	@override String get repairLostSessions => '少なくとも1つのトラッカーまたはSeerr接続が失われたため、再接続が必要です。';
+	@override String get repairLostSessions => 'Seerr との接続が失われました。再接続してください。';
 	@override String get backupTitle => '破損したファイルのコピーを保持しました';
 	@override String get backupWarning => 'このコピーにはサインイン資格情報が含まれています。アップロードや共有はしないでください。';
 	@override String get deleteBackup => 'コピーを削除';
@@ -1482,10 +1479,7 @@ class _Translations$liveTv$ja extends Translations$liveTv$en {
 	@override String get guideReloadFailed => '番組表を再読み込みできませんでした';
 	@override String get rulesProcessRequested => '録画ルールの再評価をリクエストしました';
 	@override String get rulesProcessFailed => '録画ルールを再適用できませんでした';
-	@override String get recordShow => '番組を録画';
 	@override late final _Translations$liveTv$recordSettings$ja recordSettings = _Translations$liveTv$recordSettings$ja._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes}分後に開始';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product}から無効なライブTV再生データが返されました';
 	@override String get failedToStartChannel => 'ライブチャンネルを開始できませんでした';
 	@override String get failedToBuildStreamUrl => 'ストリームURLを生成できませんでした';
@@ -1508,8 +1502,6 @@ class _Translations$collections$ja extends Translations$collections$en {
 	@override String get deleted => 'コレクションを削除しました';
 	@override String get deleteFailed => 'コレクションの削除に失敗しました';
 	@override String deleteFailedWithError({required Object error}) => 'コレクションの削除に失敗しました: ${error}';
-	@override String get selectCollection => 'コレクションを選択';
-	@override String get searchCollections => 'コレクションを検索…';
 }
 
 // Path: playlists
@@ -1962,24 +1954,6 @@ class _Translations$metadataEdit$ja extends Translations$metadataEdit$en {
 	@override String get quickTag => 'クイックタグ…';
 }
 
-// Path: trakt
-class _Translations$trakt$ja extends Translations$trakt$en {
-	_Translations$trakt$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => '接続済み';
-	@override String connectedAs({required Object username}) => '@${username}として接続済み';
-	@override String get disconnectConfirm => 'Traktアカウントとの接続を解除しますか？';
-	@override String get disconnectConfirmBody => 'PlezyはTraktへのイベント送信を停止します。いつでも再接続できます。';
-	@override String get scrobble => 'リアルタイムのスクロブル';
-	@override String get scrobbleDescription => '再生中に再生・一時停止・停止の各イベントをTraktに送信します。';
-	@override String get watchedSync => '視聴済みステータスを同期';
-	@override String get watchedSyncDescription => 'Plezyで項目を視聴済みにすると、Traktでも視聴済みになります。';
-}
-
 // Path: seerr
 class _Translations$seerr$ja extends Translations$seerr$en {
 	_Translations$seerr$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2046,20 +2020,11 @@ class _Translations$services$ja extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'サービス';
-	@override String get hubSubtitle => '視聴の進捗を同期して、新しいタイトルをリクエストします。';
+	@override String get hubSubtitle => '新しいタイトルをリクエストし、連携を設定します。';
 	@override String get integrations => 'インテグレーション';
 	@override String get notConnected => '未接続';
 	@override String connectedAs({required Object username}) => '@${username} として接続済み';
-	@override String get scrobble => '進捗を自動で記録';
-	@override String get scrobbleDescription => 'エピソードや映画を見終えたときにリストを更新します。';
-	@override String disconnectConfirm({required Object service}) => '${service} の接続を解除しますか？';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezyは${service}の更新を停止します。いつでも再接続できます。';
-	@override String connectFailed({required Object service}) => '${service} に接続できませんでした。もう一度お試しください。';
 	@override late final _Translations$services$names$ja names = _Translations$services$names$ja._(_root);
-	@override late final _Translations$services$deviceCode$ja deviceCode = _Translations$services$deviceCode$ja._(_root);
-	@override late final _Translations$services$oauthProxy$ja oauthProxy = _Translations$services$oauthProxy$ja._(_root);
-	@override late final _Translations$services$pendingAuth$ja pendingAuth = _Translations$services$pendingAuth$ja._(_root);
-	@override late final _Translations$services$libraryFilter$ja libraryFilter = _Translations$services$libraryFilter$ja._(_root);
 }
 
 // Path: addServer
@@ -2975,70 +2940,7 @@ class _Translations$services$names$ja extends Translations$services$names$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$ja extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} で Plezy を有効化';
-	@override String get instructions => 'QRコードをスキャンするか、以下のアドレスにアクセスしてこのコードを入力してください:';
-	@override String openToActivate({required Object service}) => '${service} を開いて有効化';
-	@override String get copyCode => 'アクティベーションコードをコピー';
-	@override String get waitingForAuthorization => '認証を待っています…';
-	@override String get codeCopied => 'コードをコピーしました';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$ja extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} にサインイン';
-	@override String get body => 'このQRコードをスキャンするか、任意のデバイスでURLを開いてください。';
-	@override String openToSignIn({required Object service}) => '${service} を開いてサインイン';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$ja extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'サインインURLをコピー';
-	@override String get urlCopied => 'URLをコピーしました';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$ja extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'ライブラリフィルター';
-	@override String get subtitleAllSyncing => 'すべてのライブラリを同期中';
-	@override String get subtitleNoneSyncing => '同期なし';
-	@override String subtitleBlocked({required Object count}) => '${count} 件をブロック';
-	@override String subtitleAllowed({required Object count}) => '${count} 件を許可';
-	@override String get mode => 'フィルターモード';
-	@override String get modeBlacklist => 'ブロックリスト';
-	@override String get modeWhitelist => '許可リスト';
-	@override String get modeHintBlacklist => '下でチェックしたライブラリ以外をすべて同期します。';
-	@override String get modeHintWhitelist => '下でチェックしたライブラリのみ同期します。';
-	@override String get libraries => 'ライブラリ';
-	@override String get noLibraries => '利用できるライブラリがありません';
 }
 
 // Path: pictureTuning.groups
@@ -3121,7 +3023,6 @@ extension on TranslationsJa {
 			'common.delete' => '削除',
 			'common.edit' => '編集',
 			'common.shuffle' => 'シャッフル',
-			'common.createNew' => '新規作成',
 			'common.connect' => '接続',
 			'common.disconnect' => '切断',
 			'common.play' => '再生',
@@ -3386,7 +3287,7 @@ extension on TranslationsJa {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discordで視聴中の内容を表示',
 			'settings.services' => 'サービス',
-			'settings.servicesDescription' => 'Trakt、MyAnimeList、Seerrなどを接続',
+			'settings.servicesDescription' => 'Seerr などのサービスに接続',
 			'settings.manageLibrariesDescription' => 'ライブラリを並べ替えたり非表示にしたりできます',
 			'settings.companionRemoteServer' => 'コンパニオンリモートサーバー',
 			'settings.companionRemoteServerDescription' => 'ネットワーク上のモバイルデバイスからこのアプリを操作できるようにする',
@@ -3443,7 +3344,7 @@ extension on TranslationsJa {
 			'settings.showNavBarLabelsDescription' => 'ナビゲーションバーのアイコンの下にテキストラベルを表示',
 			'settings.startupSection' => '起動時のセクション',
 			'settings.showExploreTab' => '「探す」タブを表示',
-			'settings.showExploreTabDescription' => 'Seerrと接続済みのトラッカーのコンテンツを「探す」タブに表示します',
+			'settings.showExploreTabDescription' => 'Seerr のコンテンツで「探索」タブを表示',
 			'settings.liveTvDefaultFavorites' => 'お気に入りチャンネルをデフォルトに',
 			'settings.liveTvDefaultFavoritesDescription' => 'ライブTVを開いたときにお気に入りチャンネルのみ表示',
 			'settings.general' => '一般',
@@ -3607,9 +3508,9 @@ extension on TranslationsJa {
 			'fileInfo.optimizedForStreaming' => 'ストリーミング最適化',
 			'fileInfo.has64bitOffsets' => '64ビットオフセット',
 			'fileInfo.protocol' => 'プロトコル',
+			'fileInfo.mediaType' => 'メディアタイプ',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'メディアタイプ',
 			'fileInfo.sourceKind' => 'ソース種別',
 			'fileInfo.optimizedVersion' => '最適化バージョン',
 			'fileInfo.optimizationTarget' => '最適化ターゲット',
@@ -3672,7 +3573,6 @@ extension on TranslationsJa {
 			'rateSheet.favorite' => 'お気に入り',
 			'rateSheet.favorited' => 'お気に入りに追加済み',
 			'rateSheet.saved' => '保存済み',
-			'rateSheet.notAvailable' => '一致なし',
 			'rateSheet.noConnectedServices' => '評価するには、設定でサービスを接続してください。',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}、映画',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}、テレビ番組',
@@ -4121,10 +4021,10 @@ extension on TranslationsJa {
 			'libraries.sortLabels.premiereDate' => '初公開日',
 			'libraries.sortLabels.startDate' => '開始日',
 			'libraries.sortLabels.airTime' => '放送時刻',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'スタジオ',
 			'libraries.sortLabels.random' => 'ランダム',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新エピソード追加日',
 			'libraries.sortLabels.dateDownloaded' => 'ダウンロード日',
 			'libraries.sortLabels.size' => 'サイズ',
@@ -4157,7 +4057,7 @@ extension on TranslationsJa {
 			'startup.repairBodyOneCredential' => '保存済みのサインインの1つが破損しており読み取れません。修復するとその1つだけが削除され、他の設定には影響しません。',
 			'startup.repairBodySignInsKept' => 'サーバーとプロフィールはサインインしたままになります。',
 			'startup.repairBodySignInsLost' => '保存済みのサインインを保護するキーをこのファイルから復元できないため、すべてのサーバーとプロフィールに再度サインインする必要があります。メディアサーバー上のデータには影響ありません。',
-			'startup.repairBodySessionsUncertain' => 'トラッカー（MAL、AniList、Simkl、Trakt）とSeerrは別途保存されており、保持されるかどうかは不明です。Plezyは保持した内容を正確にお知らせします。',
+			'startup.repairBodySessionsUncertain' => 'Seerr は別に保存されているため、残らない場合があります。何が残ったかは Plezy がお知らせします。',
 			'startup.repairConfirm' => '修復',
 			'startup.repairSucceeded' => 'ストレージを修復しました',
 			'startup.repairNeedsRestart' => 'ストレージを修復しました — 再起動が必要です',
@@ -4166,7 +4066,7 @@ extension on TranslationsJa {
 			'startup.repairFailed' => '修復に失敗しました',
 			'startup.repairKeptSignIns' => 'サーバーとプロフィールはサインインしたままです。',
 			'startup.repairLostSignIns' => '保存済みのサインインを保護するキーを復元できませんでした。すべてのサーバーとプロフィールに再度サインインする必要があります。',
-			'startup.repairLostSessions' => '少なくとも1つのトラッカーまたはSeerr接続が失われたため、再接続が必要です。',
+			'startup.repairLostSessions' => 'Seerr との接続が失われました。再接続してください。',
 			'startup.backupTitle' => '破損したファイルのコピーを保持しました',
 			'startup.backupWarning' => 'このコピーにはサインイン資格情報が含まれています。アップロードや共有はしないでください。',
 			'startup.deleteBackup' => 'コピーを削除',
@@ -4397,7 +4297,6 @@ extension on TranslationsJa {
 			'liveTv.guideReloadFailed' => '番組表を再読み込みできませんでした',
 			'liveTv.rulesProcessRequested' => '録画ルールの再評価をリクエストしました',
 			'liveTv.rulesProcessFailed' => '録画ルールを再適用できませんでした',
-			'liveTv.recordShow' => '番組を録画',
 			'liveTv.recordSettings.startEarly' => '早めに開始（秒）',
 			'liveTv.recordSettings.endLate' => '遅めに終了（秒）',
 			'liveTv.recordSettings.newOnly' => '新しいエピソードのみ',
@@ -4406,8 +4305,6 @@ extension on TranslationsJa {
 			'liveTv.recordSettings.skipInLibrary' => 'ライブラリにあるエピソードをスキップ',
 			'liveTv.recordSettings.keepUpTo' => '保持するエピソード数',
 			'liveTv.recordSettings.keepUpToHint' => '0 ですべてのエピソードを保持',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}分後に開始',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product}から無効なライブTV再生データが返されました',
 			'liveTv.failedToStartChannel' => 'ライブチャンネルを開始できませんでした',
 			'liveTv.failedToBuildStreamUrl' => 'ストリームURLを生成できませんでした',
@@ -4421,8 +4318,6 @@ extension on TranslationsJa {
 			'collections.deleted' => 'コレクションを削除しました',
 			'collections.deleteFailed' => 'コレクションの削除に失敗しました',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'コレクションの削除に失敗しました: ${error}',
-			'collections.selectCollection' => 'コレクションを選択',
-			'collections.searchCollections' => 'コレクションを検索…',
 			'playlists.title' => 'プレイリスト',
 			'playlists.playlist' => 'プレイリスト',
 			'playlists.noPlaylists' => 'プレイリストが見つかりません',
@@ -4635,8 +4530,6 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.reasonDataSaver' => 'データセーバーがオンのため、モバイルデータ通信ではバックグラウンドダウンロードがブロックされます。Wi-Fiでは引き続きダウンロードできるはずです。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezyがバックグラウンドで動作中に、ダウンロードが繰り返し停止しました。Plezyのバッテリー使用量またはバックグラウンド使用の設定を確認してください。',
 			'downloads.backgroundWarning.openSettings' => '設定を開く',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => '端末別のヘルプ',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'お使いの端末向けの手順を確認してください。問題が続く場合は、設定 › ログを表示 からログを送信してください。',
 			'downloads.backgroundWarning.dialogTitle' => 'ダウンロードが完了しない可能性があります',
@@ -4644,6 +4537,8 @@ extension on TranslationsJa {
 			'downloads.backgroundWarning.dialogFixFirst' => '先に設定を修正',
 			'downloads.backgroundWarning.statusTile' => 'バックグラウンドダウンロード',
 			'downloads.backgroundWarning.statusOk' => 'バックグラウンドで実行可能',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'システム設定によりブロック',
 			'downloads.backgroundWarning.statusDegraded' => 'システム設定により制限',
 			'downloads.backgroundWarning.statusUnknown' => '未確認',
@@ -4872,15 +4767,6 @@ extension on TranslationsJa {
 			'metadataEdit.country' => '国',
 			'metadataEdit.label' => 'ラベル',
 			'metadataEdit.quickTag' => 'クイックタグ…',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => '接続済み',
-			'trakt.connectedAs' => ({required Object username}) => '@${username}として接続済み',
-			'trakt.disconnectConfirm' => 'Traktアカウントとの接続を解除しますか？',
-			'trakt.disconnectConfirmBody' => 'PlezyはTraktへのイベント送信を停止します。いつでも再接続できます。',
-			'trakt.scrobble' => 'リアルタイムのスクロブル',
-			'trakt.scrobbleDescription' => '再生中に再生・一時停止・停止の各イベントをTraktに送信します。',
-			'trakt.watchedSync' => '視聴済みステータスを同期',
-			'trakt.watchedSyncDescription' => 'Plezyで項目を視聴済みにすると、Traktでも視聴済みになります。',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Seerrに接続',
 			'seerr.serverUrl' => 'サーバー URL',
@@ -4931,43 +4817,11 @@ extension on TranslationsJa {
 			'seerr.permissionDenied' => 'Seerrがこの操作を拒否しました: アカウントに必要な権限がありません',
 			'seerr.permissionRevoked' => 'これをリクエストする権限がなくなりました',
 			'services.title' => 'サービス',
-			'services.hubSubtitle' => '視聴の進捗を同期して、新しいタイトルをリクエストします。',
+			'services.hubSubtitle' => '新しいタイトルをリクエストし、連携を設定します。',
 			'services.integrations' => 'インテグレーション',
 			'services.notConnected' => '未接続',
 			'services.connectedAs' => ({required Object username}) => '@${username} として接続済み',
-			'services.scrobble' => '進捗を自動で記録',
-			'services.scrobbleDescription' => 'エピソードや映画を見終えたときにリストを更新します。',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} の接続を解除しますか？',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezyは${service}の更新を停止します。いつでも再接続できます。',
-			'services.connectFailed' => ({required Object service}) => '${service} に接続できませんでした。もう一度お試しください。',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => '${service} で Plezy を有効化',
-			'services.deviceCode.instructions' => 'QRコードをスキャンするか、以下のアドレスにアクセスしてこのコードを入力してください:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => '${service} を開いて有効化',
-			'services.deviceCode.copyCode' => 'アクティベーションコードをコピー',
-			'services.deviceCode.waitingForAuthorization' => '認証を待っています…',
-			'services.deviceCode.codeCopied' => 'コードをコピーしました',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} にサインイン',
-			'services.oauthProxy.body' => 'このQRコードをスキャンするか、任意のデバイスでURLを開いてください。',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '${service} を開いてサインイン',
-			'services.pendingAuth.copyUrl' => 'サインインURLをコピー',
-			'services.pendingAuth.urlCopied' => 'URLをコピーしました',
-			'services.libraryFilter.title' => 'ライブラリフィルター',
-			'services.libraryFilter.subtitleAllSyncing' => 'すべてのライブラリを同期中',
-			'services.libraryFilter.subtitleNoneSyncing' => '同期なし',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} 件をブロック',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} 件を許可',
-			'services.libraryFilter.mode' => 'フィルターモード',
-			'services.libraryFilter.modeBlacklist' => 'ブロックリスト',
-			'services.libraryFilter.modeWhitelist' => '許可リスト',
-			'services.libraryFilter.modeHintBlacklist' => '下でチェックしたライブラリ以外をすべて同期します。',
-			'services.libraryFilter.modeHintWhitelist' => '下でチェックしたライブラリのみ同期します。',
-			'services.libraryFilter.libraries' => 'ライブラリ',
-			'services.libraryFilter.noLibraries' => '利用できるライブラリがありません',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product}サーバーを追加',
 			'addServer.serverUrls' => 'サーバーURL',
 			'addServer.serverUrlsHelper' => '複数のURLをカンマ区切りで入力できます。',
@@ -5149,8 +5003,6 @@ extension on TranslationsJa {
 			'calibration.aimDim' => '光が非常に少ない：測色器は画面を向いていますか？',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'パッチ ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '残り約 ${minutes} 分',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => '戻る = キャンセル',
 			'calibration.patchWhite' => '白',
 			'calibration.patchBlack' => '黒',

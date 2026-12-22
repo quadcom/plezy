@@ -31,7 +31,6 @@
     "delete": "Delete",
     "edit": "Edit",
     "shuffle": "Shuffle",
-    "createNew": "Create new",
     "connect": "Connect",
     "disconnect": "Disconnect",
     "play": "Play",
@@ -337,7 +336,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Show what you're watching on Discord",
     "services": "Services",
-    "servicesDescription": "Connect Trakt, MyAnimeList, Seerr, and more",
+    "servicesDescription": "Connect Seerr and other services",
     "manageLibrariesDescription": "Reorder and hide libraries",
     "companionRemoteServer": "Companion Remote Server",
     "companionRemoteServerDescription": "Allow mobile devices on your network to control this app",
@@ -404,7 +403,7 @@
     "showNavBarLabelsDescription": "Display text labels under navigation bar icons",
     "startupSection": "Startup Section",
     "showExploreTab": "Show Explore Tab",
-    "showExploreTabDescription": "Display the Explore tab with content from Seerr and connected trackers",
+    "showExploreTabDescription": "Display the Explore tab with content from Seerr",
     "enableDownloads": "Enable Downloads",
     "enableDownloadsDescription": "Show the Downloads tab and download buttons. Turning this off hides them; files already downloaded stay on the device",
     "liveTvDefaultFavorites": "Default to Favorite Channels",
@@ -756,7 +755,6 @@
     "favorite": "Favorite",
     "favorited": "Favorited",
     "saved": "Saved",
-    "notAvailable": "No match found",
     "noConnectedServices": "Connect a service in Settings to rate there."
   },
   "accessibility": {
@@ -1367,7 +1365,7 @@
     "repairBodyOneCredential": "One saved sign-in is damaged and cannot be read. Repairing removes just that one; your other settings are left alone.",
     "repairBodySignInsKept": "Your servers and profiles should stay signed in.",
     "repairBodySignInsLost": "The key protecting your saved sign-ins cannot be recovered from this file, so you will have to sign in to every server and profile again. Nothing on your media server is affected.",
-    "repairBodySessionsUncertain": "Trackers (MAL, AniList, Simkl, Trakt) and Seerr are stored separately and may or may not survive. Plezy will tell you exactly what it kept.",
+    "repairBodySessionsUncertain": "Seerr is stored separately and may or may not survive. Plezy will tell you exactly what it kept.",
     "repairConfirm": "Repair",
     "repairSucceeded": "Storage repaired",
     "repairNeedsRestart": "Storage repaired — restart required",
@@ -1376,7 +1374,7 @@
     "repairFailed": "Repair failed",
     "repairKeptSignIns": "Your servers and profiles are still signed in.",
     "repairLostSignIns": "The key protecting your saved sign-ins could not be recovered. You will have to sign in to every server and profile again.",
-    "repairLostSessions": "At least one tracker or Seerr connection was lost and has to be reconnected.",
+    "repairLostSessions": "The Seerr connection was lost and has to be reconnected.",
     "backupTitle": "A copy of the damaged file was kept",
     "backupWarning": "It contains your sign-in credentials. Do not upload or share it.",
     "deleteBackup": "Delete copy",
@@ -1651,7 +1649,6 @@
     "guideReloadFailed": "Couldn't refresh the guide",
     "rulesProcessRequested": "Rule re-evaluation requested",
     "rulesProcessFailed": "Couldn't re-evaluate recording rules",
-    "recordShow": "Record show",
     "recordSettings": {
       "startEarly": "Start early (seconds)",
       "endLate": "End late (seconds)",
@@ -1662,8 +1659,6 @@
       "keepUpTo": "Episodes to keep",
       "keepUpToHint": "0 keeps every episode"
     },
-    "startingInMinutes": "Starting in ${minutes} min",
-    "dayAtTime": "${day} at ${time}",
     "invalidPlaybackData": "${product} returned invalid Live TV playback data",
     "failedToStartChannel": "Could not start the live channel",
     "failedToBuildStreamUrl": "Could not build the stream URL",
@@ -1678,9 +1673,7 @@
     "deleteConfirm": "Delete \"${title}\"? This can't be undone.",
     "deleted": "Collection deleted",
     "deleteFailed": "Failed to delete collection",
-    "deleteFailedWithError": "Failed to delete collection: ${error}",
-    "selectCollection": "Select Collection",
-    "searchCollections": "Search collections..."
+    "deleteFailedWithError": "Failed to delete collection: ${error}"
   },
   "playlists": {
     "title": "Playlists",
@@ -2180,17 +2173,6 @@
     "label": "Label",
     "quickTag": "Quick Tag..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Connected",
-    "connectedAs": "Connected as @${username}",
-    "disconnectConfirm": "Disconnect Trakt account?",
-    "disconnectConfirmBody": "Plezy will stop sending events to Trakt. You can reconnect any time.",
-    "scrobble": "Real-time scrobbling",
-    "scrobbleDescription": "Send play, pause, and stop events to Trakt during playback.",
-    "watchedSync": "Sync watched status",
-    "watchedSyncDescription": "When you mark items as watched in Plezy, they are also marked as watched on Trakt."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Connect Seerr",
@@ -2244,52 +2226,12 @@
   },
   "services": {
     "title": "Services",
-    "hubSubtitle": "Sync watch progress and request new titles.",
+    "hubSubtitle": "Request new titles and connect integrations.",
     "integrations": "Integrations",
     "notConnected": "Not connected",
     "connectedAs": "Connected as @${username}",
-    "scrobble": "Track progress automatically",
-    "scrobbleDescription": "Update your list when you finish an episode or movie.",
-    "disconnectConfirm": "Disconnect ${service}?",
-    "disconnectConfirmBody": "Plezy will stop updating ${service}. Reconnect any time.",
-    "connectFailed": "Couldn't connect to ${service}. Try again.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Activate Plezy on ${service}",
-      "instructions": "Scan the QR code, or visit the address below and enter this code:",
-      "openToActivate": "Open ${service} to activate",
-      "copyCode": "Copy activation code",
-      "waitingForAuthorization": "Waiting for authorization…",
-      "codeCopied": "Code copied"
-    },
-    "oauthProxy": {
-      "title": "Sign in to ${service}",
-      "body": "Scan this QR code or open the URL on any device.",
-      "openToSignIn": "Open ${service} to sign in"
-    },
-    "pendingAuth": {
-      "copyUrl": "Copy sign-in URL",
-      "urlCopied": "URL copied"
-    },
-    "libraryFilter": {
-      "title": "Library filter",
-      "subtitleAllSyncing": "Syncing all libraries",
-      "subtitleNoneSyncing": "Nothing syncing",
-      "subtitleBlocked": "${count} blocked",
-      "subtitleAllowed": "${count} allowed",
-      "mode": "Filter mode",
-      "modeBlacklist": "Blacklist",
-      "modeWhitelist": "Whitelist",
-      "modeHintBlacklist": "Sync every library except the ones checked below.",
-      "modeHintWhitelist": "Sync only the libraries checked below.",
-      "libraries": "Libraries",
-      "noLibraries": "No libraries available"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

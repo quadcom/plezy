@@ -83,7 +83,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ko performanceOverlay = _Translations$performanceOverlay$ko._(_root);
 	@override late final _Translations$externalPlayer$ko externalPlayer = _Translations$externalPlayer$ko._(_root);
 	@override late final _Translations$metadataEdit$ko metadataEdit = _Translations$metadataEdit$ko._(_root);
-	@override late final _Translations$trakt$ko trakt = _Translations$trakt$ko._(_root);
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$ko extends Translations$common$en {
 	@override String get delete => '삭제';
 	@override String get edit => '편집';
 	@override String get shuffle => '무작위 재생';
-	@override String get createNew => '새로 만들기';
 	@override String get connect => '연결';
 	@override String get disconnect => '연결 해제';
 	@override String get play => '재생';
@@ -416,7 +414,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord에서 시청 중인 콘텐츠 표시';
 	@override String get services => '서비스';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr 등 연결';
+	@override String get servicesDescription => 'Seerr 및 기타 서비스 연결';
 	@override String get manageLibrariesDescription => '라이브러리 순서를 변경하거나 숨깁니다';
 	@override String get companionRemoteServer => '컴패니언 리모트 서버';
 	@override String get companionRemoteServerDescription => '네트워크의 모바일 기기가 이 앱을 제어할 수 있도록 허용';
@@ -473,7 +471,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => '내비게이션 바 아이콘 아래에 텍스트 라벨을 표시합니다';
 	@override String get startupSection => '시작 섹션';
 	@override String get showExploreTab => '둘러보기 탭 표시';
-	@override String get showExploreTabDescription => 'Seerr와 연결된 트래커의 콘텐츠가 포함된 둘러보기 탭을 표시합니다';
+	@override String get showExploreTabDescription => 'Seerr 콘텐츠로 탐색 탭 표시';
 	@override String get liveTvDefaultFavorites => '즐겨찾기 채널 기본 설정';
 	@override String get liveTvDefaultFavoritesDescription => '라이브 TV를 열 때 즐겨찾기 채널만 표시';
 	@override String get general => '일반';
@@ -727,7 +725,6 @@ class _Translations$rateSheet$ko extends Translations$rateSheet$en {
 	@override String get favorite => '즐겨찾기';
 	@override String get favorited => '즐겨찾기됨';
 	@override String get saved => '저장됨';
-	@override String get notAvailable => '일치 항목 없음';
 	@override String get noConnectedServices => '평가하려면 설정에서 서비스를 연결하세요.';
 }
 
@@ -1309,7 +1306,7 @@ class _Translations$startup$ko extends Translations$startup$en {
 	@override String get repairBodyOneCredential => '저장된 로그인 정보 하나가 손상되어 읽을 수 없습니다. 복구하면 해당 로그인 정보만 제거되며 다른 설정은 그대로 유지됩니다.';
 	@override String get repairBodySignInsKept => '서버와 프로필은 로그인 상태가 유지됩니다.';
 	@override String get repairBodySignInsLost => '저장된 로그인 정보를 보호하는 키를 이 파일에서 복구할 수 없어 모든 서버와 프로필에 다시 로그인해야 합니다. 미디어 서버의 데이터에는 영향이 없습니다.';
-	@override String get repairBodySessionsUncertain => '트래커(MAL, AniList, Simkl, Trakt)와 Seerr는 별도로 저장되며 유지 여부가 확실하지 않습니다. Plezy가 유지된 항목을 정확히 알려줄 것입니다.';
+	@override String get repairBodySessionsUncertain => 'Seerr는 따로 저장되어 유지되지 않을 수 있습니다. Plezy가 무엇을 유지했는지 정확히 알려 드립니다.';
 	@override String get repairConfirm => '복구';
 	@override String get repairSucceeded => '저장소가 복구되었습니다';
 	@override String get repairNeedsRestart => '저장소가 복구되었습니다 — 재시작 필요';
@@ -1318,7 +1315,7 @@ class _Translations$startup$ko extends Translations$startup$en {
 	@override String get repairFailed => '복구 실패';
 	@override String get repairKeptSignIns => '서버와 프로필이 계속 로그인 상태입니다.';
 	@override String get repairLostSignIns => '저장된 로그인 정보를 보호하는 키를 복구할 수 없었습니다. 모든 서버와 프로필에 다시 로그인해야 합니다.';
-	@override String get repairLostSessions => '트래커 또는 Seerr 연결이 하나 이상 끊어져 다시 연결해야 합니다.';
+	@override String get repairLostSessions => 'Seerr 연결이 끊어졌습니다. 다시 연결해야 합니다.';
 	@override String get backupTitle => '손상된 파일의 복사본이 보관되었습니다';
 	@override String get backupWarning => '로그인 자격 증명이 포함되어 있습니다. 업로드하거나 공유하지 마세요.';
 	@override String get deleteBackup => '복사본 삭제';
@@ -1482,10 +1479,7 @@ class _Translations$liveTv$ko extends Translations$liveTv$en {
 	@override String get guideReloadFailed => '편성표를 새로고침할 수 없습니다';
 	@override String get rulesProcessRequested => '규칙 재평가 요청됨';
 	@override String get rulesProcessFailed => '녹화 규칙을 다시 적용할 수 없습니다';
-	@override String get recordShow => '프로그램 녹화';
 	@override late final _Translations$liveTv$recordSettings$ko recordSettings = _Translations$liveTv$recordSettings$ko._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes}분 후 시작';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product}에서 잘못된 실시간 TV 재생 데이터를 반환했습니다';
 	@override String get failedToStartChannel => '실시간 채널을 시작할 수 없습니다';
 	@override String get failedToBuildStreamUrl => '스트림 URL을 생성할 수 없습니다';
@@ -1508,8 +1502,6 @@ class _Translations$collections$ko extends Translations$collections$en {
 	@override String get deleted => '컬렉션 삭제됨';
 	@override String get deleteFailed => '컬렉션 삭제 실패';
 	@override String deleteFailedWithError({required Object error}) => '컬렉션 삭제 실패: ${error}';
-	@override String get selectCollection => '컬렉션 선택';
-	@override String get searchCollections => '컬렉션 검색...';
 }
 
 // Path: playlists
@@ -1962,24 +1954,6 @@ class _Translations$metadataEdit$ko extends Translations$metadataEdit$en {
 	@override String get quickTag => '빠른 태그…';
 }
 
-// Path: trakt
-class _Translations$trakt$ko extends Translations$trakt$en {
-	_Translations$trakt$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => '연결됨';
-	@override String connectedAs({required Object username}) => '@${username}(으)로 연결됨';
-	@override String get disconnectConfirm => 'Trakt 계정 연결을 끊으시겠습니까?';
-	@override String get disconnectConfirmBody => 'Plezy가 Trakt로 이벤트 전송을 중지합니다. 언제든 다시 연결할 수 있습니다.';
-	@override String get scrobble => '실시간 스크로블';
-	@override String get scrobbleDescription => '재생 중 재생, 일시정지, 정지 이벤트를 Trakt로 전송합니다.';
-	@override String get watchedSync => '시청 상태 동기화';
-	@override String get watchedSyncDescription => 'Plezy에서 시청 완료로 표시한 항목이 Trakt에도 시청 완료로 표시됩니다.';
-}
-
 // Path: seerr
 class _Translations$seerr$ko extends Translations$seerr$en {
 	_Translations$seerr$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2046,20 +2020,11 @@ class _Translations$services$ko extends Translations$services$en {
 
 	// Translations
 	@override String get title => '서비스';
-	@override String get hubSubtitle => '시청 진행률을 동기화하고 새 작품을 요청하세요.';
+	@override String get hubSubtitle => '새 타이틀을 요청하고 연동을 연결하세요.';
 	@override String get integrations => '연동';
 	@override String get notConnected => '연결되지 않음';
 	@override String connectedAs({required Object username}) => '@${username}(으)로 연결됨';
-	@override String get scrobble => '진행률 자동 추적';
-	@override String get scrobbleDescription => '에피소드나 영화를 시청하면 목록을 업데이트합니다.';
-	@override String disconnectConfirm({required Object service}) => '${service} 연결을 해제하시겠습니까?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy가 ${service} 업데이트를 중지합니다. 언제든 다시 연결할 수 있습니다.';
-	@override String connectFailed({required Object service}) => '${service}에 연결할 수 없습니다. 다시 시도하세요.';
 	@override late final _Translations$services$names$ko names = _Translations$services$names$ko._(_root);
-	@override late final _Translations$services$deviceCode$ko deviceCode = _Translations$services$deviceCode$ko._(_root);
-	@override late final _Translations$services$oauthProxy$ko oauthProxy = _Translations$services$oauthProxy$ko._(_root);
-	@override late final _Translations$services$pendingAuth$ko pendingAuth = _Translations$services$pendingAuth$ko._(_root);
-	@override late final _Translations$services$libraryFilter$ko libraryFilter = _Translations$services$libraryFilter$ko._(_root);
 }
 
 // Path: addServer
@@ -2975,70 +2940,7 @@ class _Translations$services$names$ko extends Translations$services$names$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$ko extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service}에서 Plezy 활성화';
-	@override String get instructions => 'QR 코드를 스캔하거나 아래 주소로 이동하여 이 코드를 입력하세요:';
-	@override String openToActivate({required Object service}) => '활성화하려면 ${service} 열기';
-	@override String get copyCode => '활성화 코드 복사';
-	@override String get waitingForAuthorization => '인증을 기다리는 중…';
-	@override String get codeCopied => '코드가 복사되었습니다';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$ko extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service}에 로그인';
-	@override String get body => '이 QR 코드를 스캔하거나 아무 기기에서 URL을 여세요.';
-	@override String openToSignIn({required Object service}) => '로그인하려면 ${service} 열기';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$ko extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => '로그인 URL 복사';
-	@override String get urlCopied => 'URL이 복사되었습니다';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$ko extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '라이브러리 필터';
-	@override String get subtitleAllSyncing => '모든 라이브러리 동기화 중';
-	@override String get subtitleNoneSyncing => '동기화 안 함';
-	@override String subtitleBlocked({required Object count}) => '${count}개 차단됨';
-	@override String subtitleAllowed({required Object count}) => '${count}개 허용됨';
-	@override String get mode => '필터 모드';
-	@override String get modeBlacklist => '차단 목록';
-	@override String get modeWhitelist => '허용 목록';
-	@override String get modeHintBlacklist => '아래에 선택한 라이브러리를 제외한 모든 라이브러리를 동기화합니다.';
-	@override String get modeHintWhitelist => '아래에 선택한 라이브러리만 동기화합니다.';
-	@override String get libraries => '라이브러리';
-	@override String get noLibraries => '사용 가능한 라이브러리가 없습니다';
 }
 
 // Path: pictureTuning.groups
@@ -3121,7 +3023,6 @@ extension on TranslationsKo {
 			'common.delete' => '삭제',
 			'common.edit' => '편집',
 			'common.shuffle' => '무작위 재생',
-			'common.createNew' => '새로 만들기',
 			'common.connect' => '연결',
 			'common.disconnect' => '연결 해제',
 			'common.play' => '재생',
@@ -3386,7 +3287,7 @@ extension on TranslationsKo {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord에서 시청 중인 콘텐츠 표시',
 			'settings.services' => '서비스',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr 등 연결',
+			'settings.servicesDescription' => 'Seerr 및 기타 서비스 연결',
 			'settings.manageLibrariesDescription' => '라이브러리 순서를 변경하거나 숨깁니다',
 			'settings.companionRemoteServer' => '컴패니언 리모트 서버',
 			'settings.companionRemoteServerDescription' => '네트워크의 모바일 기기가 이 앱을 제어할 수 있도록 허용',
@@ -3443,7 +3344,7 @@ extension on TranslationsKo {
 			'settings.showNavBarLabelsDescription' => '내비게이션 바 아이콘 아래에 텍스트 라벨을 표시합니다',
 			'settings.startupSection' => '시작 섹션',
 			'settings.showExploreTab' => '둘러보기 탭 표시',
-			'settings.showExploreTabDescription' => 'Seerr와 연결된 트래커의 콘텐츠가 포함된 둘러보기 탭을 표시합니다',
+			'settings.showExploreTabDescription' => 'Seerr 콘텐츠로 탐색 탭 표시',
 			'settings.liveTvDefaultFavorites' => '즐겨찾기 채널 기본 설정',
 			'settings.liveTvDefaultFavoritesDescription' => '라이브 TV를 열 때 즐겨찾기 채널만 표시',
 			'settings.general' => '일반',
@@ -3607,9 +3508,9 @@ extension on TranslationsKo {
 			'fileInfo.optimizedForStreaming' => '스트리밍 최적화',
 			'fileInfo.has64bitOffsets' => '64비트 오프셋',
 			'fileInfo.protocol' => '프로토콜',
+			'fileInfo.mediaType' => '미디어 유형',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => '미디어 유형',
 			'fileInfo.sourceKind' => '소스 종류',
 			'fileInfo.optimizedVersion' => '최적화 버전',
 			'fileInfo.optimizationTarget' => '최적화 대상',
@@ -3672,7 +3573,6 @@ extension on TranslationsKo {
 			'rateSheet.favorite' => '즐겨찾기',
 			'rateSheet.favorited' => '즐겨찾기됨',
 			'rateSheet.saved' => '저장됨',
-			'rateSheet.notAvailable' => '일치 항목 없음',
 			'rateSheet.noConnectedServices' => '평가하려면 설정에서 서비스를 연결하세요.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, 영화',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV 프로그램',
@@ -4121,10 +4021,10 @@ extension on TranslationsKo {
 			'libraries.sortLabels.premiereDate' => '최초 공개일',
 			'libraries.sortLabels.startDate' => '시작일',
 			'libraries.sortLabels.airTime' => '방영 시간',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => '스튜디오',
 			'libraries.sortLabels.random' => '무작위',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => '최신 에피소드 추가일',
 			'libraries.sortLabels.dateDownloaded' => '다운로드된 날짜',
 			'libraries.sortLabels.size' => '크기',
@@ -4157,7 +4057,7 @@ extension on TranslationsKo {
 			'startup.repairBodyOneCredential' => '저장된 로그인 정보 하나가 손상되어 읽을 수 없습니다. 복구하면 해당 로그인 정보만 제거되며 다른 설정은 그대로 유지됩니다.',
 			'startup.repairBodySignInsKept' => '서버와 프로필은 로그인 상태가 유지됩니다.',
 			'startup.repairBodySignInsLost' => '저장된 로그인 정보를 보호하는 키를 이 파일에서 복구할 수 없어 모든 서버와 프로필에 다시 로그인해야 합니다. 미디어 서버의 데이터에는 영향이 없습니다.',
-			'startup.repairBodySessionsUncertain' => '트래커(MAL, AniList, Simkl, Trakt)와 Seerr는 별도로 저장되며 유지 여부가 확실하지 않습니다. Plezy가 유지된 항목을 정확히 알려줄 것입니다.',
+			'startup.repairBodySessionsUncertain' => 'Seerr는 따로 저장되어 유지되지 않을 수 있습니다. Plezy가 무엇을 유지했는지 정확히 알려 드립니다.',
 			'startup.repairConfirm' => '복구',
 			'startup.repairSucceeded' => '저장소가 복구되었습니다',
 			'startup.repairNeedsRestart' => '저장소가 복구되었습니다 — 재시작 필요',
@@ -4166,7 +4066,7 @@ extension on TranslationsKo {
 			'startup.repairFailed' => '복구 실패',
 			'startup.repairKeptSignIns' => '서버와 프로필이 계속 로그인 상태입니다.',
 			'startup.repairLostSignIns' => '저장된 로그인 정보를 보호하는 키를 복구할 수 없었습니다. 모든 서버와 프로필에 다시 로그인해야 합니다.',
-			'startup.repairLostSessions' => '트래커 또는 Seerr 연결이 하나 이상 끊어져 다시 연결해야 합니다.',
+			'startup.repairLostSessions' => 'Seerr 연결이 끊어졌습니다. 다시 연결해야 합니다.',
 			'startup.backupTitle' => '손상된 파일의 복사본이 보관되었습니다',
 			'startup.backupWarning' => '로그인 자격 증명이 포함되어 있습니다. 업로드하거나 공유하지 마세요.',
 			'startup.deleteBackup' => '복사본 삭제',
@@ -4397,7 +4297,6 @@ extension on TranslationsKo {
 			'liveTv.guideReloadFailed' => '편성표를 새로고침할 수 없습니다',
 			'liveTv.rulesProcessRequested' => '규칙 재평가 요청됨',
 			'liveTv.rulesProcessFailed' => '녹화 규칙을 다시 적용할 수 없습니다',
-			'liveTv.recordShow' => '프로그램 녹화',
 			'liveTv.recordSettings.startEarly' => '일찍 시작 (초)',
 			'liveTv.recordSettings.endLate' => '늦게 종료 (초)',
 			'liveTv.recordSettings.newOnly' => '새 에피소드만',
@@ -4406,8 +4305,6 @@ extension on TranslationsKo {
 			'liveTv.recordSettings.skipInLibrary' => '라이브러리에 이미 있는 에피소드 건너뛰기',
 			'liveTv.recordSettings.keepUpTo' => '보관할 에피소드 수',
 			'liveTv.recordSettings.keepUpToHint' => '0이면 모든 에피소드 보관',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}분 후 시작',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product}에서 잘못된 실시간 TV 재생 데이터를 반환했습니다',
 			'liveTv.failedToStartChannel' => '실시간 채널을 시작할 수 없습니다',
 			'liveTv.failedToBuildStreamUrl' => '스트림 URL을 생성할 수 없습니다',
@@ -4421,8 +4318,6 @@ extension on TranslationsKo {
 			'collections.deleted' => '컬렉션 삭제됨',
 			'collections.deleteFailed' => '컬렉션 삭제 실패',
 			'collections.deleteFailedWithError' => ({required Object error}) => '컬렉션 삭제 실패: ${error}',
-			'collections.selectCollection' => '컬렉션 선택',
-			'collections.searchCollections' => '컬렉션 검색...',
 			'playlists.title' => '플레이리스트',
 			'playlists.playlist' => '재생 목록',
 			'playlists.noPlaylists' => '재생 목록을 찾을 수 없습니다',
@@ -4635,8 +4530,6 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.reasonDataSaver' => '데이터 절약 모드가 켜져 있어 모바일 데이터로 백그라운드 다운로드를 할 수 없습니다. Wi-Fi에서는 계속 다운로드할 수 있습니다.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy가 백그라운드에 있을 때 다운로드가 반복해서 중지되었습니다. Plezy의 배터리 또는 백그라운드 사용 설정을 확인하세요.',
 			'downloads.backgroundWarning.openSettings' => '설정 열기',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => '기기별 도움말',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '기기에 맞는 단계를 확인하세요. 문제가 계속되면 설정 › 로그 보기에서 로그를 보내 주세요.',
 			'downloads.backgroundWarning.dialogTitle' => '다운로드가 완료되지 않을 수 있음',
@@ -4644,6 +4537,8 @@ extension on TranslationsKo {
 			'downloads.backgroundWarning.dialogFixFirst' => '먼저 문제 해결',
 			'downloads.backgroundWarning.statusTile' => '백그라운드 다운로드',
 			'downloads.backgroundWarning.statusOk' => '백그라운드 실행 허용됨',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => '시스템 설정에 의해 차단됨',
 			'downloads.backgroundWarning.statusDegraded' => '시스템 설정에 의해 제한됨',
 			'downloads.backgroundWarning.statusUnknown' => '아직 확인하지 않음',
@@ -4872,15 +4767,6 @@ extension on TranslationsKo {
 			'metadataEdit.country' => '국가',
 			'metadataEdit.label' => '라벨',
 			'metadataEdit.quickTag' => '빠른 태그…',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => '연결됨',
-			'trakt.connectedAs' => ({required Object username}) => '@${username}(으)로 연결됨',
-			'trakt.disconnectConfirm' => 'Trakt 계정 연결을 끊으시겠습니까?',
-			'trakt.disconnectConfirmBody' => 'Plezy가 Trakt로 이벤트 전송을 중지합니다. 언제든 다시 연결할 수 있습니다.',
-			'trakt.scrobble' => '실시간 스크로블',
-			'trakt.scrobbleDescription' => '재생 중 재생, 일시정지, 정지 이벤트를 Trakt로 전송합니다.',
-			'trakt.watchedSync' => '시청 상태 동기화',
-			'trakt.watchedSyncDescription' => 'Plezy에서 시청 완료로 표시한 항목이 Trakt에도 시청 완료로 표시됩니다.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Seerr에 연결',
 			'seerr.serverUrl' => '서버 URL',
@@ -4931,43 +4817,11 @@ extension on TranslationsKo {
 			'seerr.permissionDenied' => 'Seerr가 이 작업을 거부했습니다: 계정에 필요한 권한이 더 이상 없습니다',
 			'seerr.permissionRevoked' => '이 항목을 요청할 권한이 더 이상 없습니다',
 			'services.title' => '서비스',
-			'services.hubSubtitle' => '시청 진행률을 동기화하고 새 작품을 요청하세요.',
+			'services.hubSubtitle' => '새 타이틀을 요청하고 연동을 연결하세요.',
 			'services.integrations' => '연동',
 			'services.notConnected' => '연결되지 않음',
 			'services.connectedAs' => ({required Object username}) => '@${username}(으)로 연결됨',
-			'services.scrobble' => '진행률 자동 추적',
-			'services.scrobbleDescription' => '에피소드나 영화를 시청하면 목록을 업데이트합니다.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} 연결을 해제하시겠습니까?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy가 ${service} 업데이트를 중지합니다. 언제든 다시 연결할 수 있습니다.',
-			'services.connectFailed' => ({required Object service}) => '${service}에 연결할 수 없습니다. 다시 시도하세요.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => '${service}에서 Plezy 활성화',
-			'services.deviceCode.instructions' => 'QR 코드를 스캔하거나 아래 주소로 이동하여 이 코드를 입력하세요:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => '활성화하려면 ${service} 열기',
-			'services.deviceCode.copyCode' => '활성화 코드 복사',
-			'services.deviceCode.waitingForAuthorization' => '인증을 기다리는 중…',
-			'services.deviceCode.codeCopied' => '코드가 복사되었습니다',
-			'services.oauthProxy.title' => ({required Object service}) => '${service}에 로그인',
-			'services.oauthProxy.body' => '이 QR 코드를 스캔하거나 아무 기기에서 URL을 여세요.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '로그인하려면 ${service} 열기',
-			'services.pendingAuth.copyUrl' => '로그인 URL 복사',
-			'services.pendingAuth.urlCopied' => 'URL이 복사되었습니다',
-			'services.libraryFilter.title' => '라이브러리 필터',
-			'services.libraryFilter.subtitleAllSyncing' => '모든 라이브러리 동기화 중',
-			'services.libraryFilter.subtitleNoneSyncing' => '동기화 안 함',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count}개 차단됨',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count}개 허용됨',
-			'services.libraryFilter.mode' => '필터 모드',
-			'services.libraryFilter.modeBlacklist' => '차단 목록',
-			'services.libraryFilter.modeWhitelist' => '허용 목록',
-			'services.libraryFilter.modeHintBlacklist' => '아래에 선택한 라이브러리를 제외한 모든 라이브러리를 동기화합니다.',
-			'services.libraryFilter.modeHintWhitelist' => '아래에 선택한 라이브러리만 동기화합니다.',
-			'services.libraryFilter.libraries' => '라이브러리',
-			'services.libraryFilter.noLibraries' => '사용 가능한 라이브러리가 없습니다',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} 서버 추가',
 			'addServer.serverUrls' => '서버 URL',
 			'addServer.serverUrlsHelper' => '쉼표로 구분하여 여러 URL을 입력할 수 있습니다.',
@@ -5149,8 +5003,6 @@ extension on TranslationsKo {
 			'calibration.aimDim' => '빛이 매우 적습니다: 측정기가 화면을 향하고 있나요?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '패치 ${index}/${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '약 ${minutes}분 남음',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => '뒤로 = 취소',
 			'calibration.patchWhite' => '흰색',
 			'calibration.patchBlack' => '검은색',

@@ -30,7 +30,6 @@
     "delete": "Өшіру",
     "edit": "Өңдеу",
     "shuffle": "Араластыру",
-    "createNew": "Жаңасын жасау",
     "connect": "Қосылу",
     "disconnect": "Ажырату",
     "play": "Ойнату",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Discord-та не көріп жатқаныңызды көрсету",
     "services": "Қызметтер",
-    "servicesDescription": "Trakt, MyAnimeList, Seerr және т.б. қосыңыз",
+    "servicesDescription": "Seerr және басқа қызметтерді қосу",
     "manageLibrariesDescription": "Кітапханаларды қайта реттеу және жасыру",
     "companionRemoteServer": "Көмекші пульт сервері",
     "companionRemoteServerDescription": "Желідегі мобильді құрылғыларға осы қолданбаны басқаруға рұқсат беру",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Навигация белгішелерінің астында мәтінді көрсету",
     "startupSection": "Бастапқы бөлім",
     "showExploreTab": "«Шолу» қойындысын көрсету",
-    "showExploreTabDescription": "Seerr және қосылған трекерлерден алынған контенті бар «Шолу» қойындысын көрсету",
+    "showExploreTabDescription": "Шолу қойындысын Seerr мазмұнымен көрсету",
     "liveTvDefaultFavorites": "Тікелей TV-де таңдаулы арналарды әдепкі ету",
     "liveTvDefaultFavoritesDescription": "Тікелей TV ашылғанда тек таңдаулы арналарды көрсету",
     "general": "Жалпы",
@@ -610,7 +609,6 @@
     "favorite": "Таңдаулы",
     "favorited": "Таңдаулыларға қосылды",
     "saved": "Сақталды",
-    "notAvailable": "Сәйкестік табылмады",
     "noConnectedServices": "Бағалау үшін Баптаулардан қызметті қосыңыз."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Бір сақталған кіру деректері зақымдалған және оқылмайды. Қалпына келтіру тек соны өшіреді; қалған баптауларыңызға тиіспейді.",
     "repairBodySignInsKept": "Серверлеріңіз бен профильдеріңіз кірген күйінде қалады.",
     "repairBodySignInsLost": "Сақталған кіру деректерін қорғайтын кілт осы файлдан қалпына келтірілмейді, сондықтан әрбір сервер мен профильге қайта кіруге тура келеді. Медиа серверіңіздегі ештеңеге әсер етілмейді.",
-    "repairBodySessionsUncertain": "Tracker-лар (MAL, AniList, Simkl, Trakt) және Seerr бөлек сақталады және сақталуы да, сақталмауы да мүмкін. Plezy не сақталғанын нақты айтады.",
+    "repairBodySessionsUncertain": "Seerr бөлек сақталады және сақталмауы мүмкін. Plezy нені сақтағанын нақты айтады.",
     "repairConfirm": "Қалпына келтіру",
     "repairSucceeded": "Сақтау қалпына келтірілді",
     "repairNeedsRestart": "Сақтау қалпына келтірілді — қайта іске қосу қажет",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Қалпына келтіру сәтсіз аяқталды",
     "repairKeptSignIns": "Серверлеріңіз бен профильдеріңіз әлі кірген күйде.",
     "repairLostSignIns": "Сақталған кіру деректерін қорғайтын кілт қалпына келтірілмеді. Әрбір сервер мен профильге қайта кіруге тура келеді.",
-    "repairLostSessions": "Кем дегенде бір tracker немесе Seerr қосылымы жоғалды, оны қайта қосу қажет.",
+    "repairLostSessions": "Seerr байланысы жоғалды, оны қайта қосу керек.",
     "backupTitle": "Зақымдалған файлдың көшірмесі сақталды",
     "backupWarning": "Онда сіздің кіру деректеріңіз бар. Оны жүктеп жібермеңіз немесе бөліспеңіз.",
     "deleteBackup": "Көшірмені өшіру",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Телебағдарламаны жаңарту мүмкін болмады",
     "rulesProcessRequested": "Ережелерді қайта бағалау сұралды",
     "rulesProcessFailed": "Жазу ережелерін қайта тексеру мүмкін болмады",
-    "recordShow": "Шоуды жазу",
     "recordSettings": {
       "startEarly": "Ертерек бастау (секунд)",
       "endLate": "Кешірек аяқтау (секунд)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Сақталатын эпизодтар",
       "keepUpToHint": "0 барлық эпизодты сақтайды"
     },
-    "startingInMinutes": "${minutes} мин кейін басталады",
-    "dayAtTime": "${day}, ${time}",
     "invalidPlaybackData": "${product} жарамсыз тікелей TV ойнату деректерін қайтарды",
     "failedToStartChannel": "Тікелей эфир арнасын іске қосу мүмкін болмады",
     "failedToBuildStreamUrl": "Ағын URL-ін құру мүмкін болмады",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "\"${title}\" өшірілсін бе?",
     "deleted": "Топтама өшірілді",
     "deleteFailed": "Топтаманы өшіру мүмкін болмады",
-    "deleteFailedWithError": "Топтаманы өшіру қатесі: ${error}",
-    "selectCollection": "Топтаманы таңдау",
-    "searchCollections": "Топтамалардан іздеу..."
+    "deleteFailedWithError": "Топтаманы өшіру қатесі: ${error}"
   },
   "playlists": {
     "title": "Ойнату тізімдері",
@@ -1985,17 +1978,6 @@
     "label": "Белгі",
     "quickTag": "Жылдам тег..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Қосылды",
-    "connectedAs": "@${username} ретінде қосылды",
-    "disconnectConfirm": "Trakt ажыратылсын ба?",
-    "disconnectConfirmBody": "Plezy Trakt-қа деректер жіберуді тоқтатады.",
-    "scrobble": "Нақты уақытта бақылау",
-    "scrobbleDescription": "Ойнату кезінде Trakt-қа деректер жіберу.",
-    "watchedSync": "Көру мәртебесін синхрондау",
-    "watchedSyncDescription": "Plezy-де белгіленгенде Trakt-та да белгіленеді."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Seerr қосу",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Қызметтер",
-    "hubSubtitle": "Көру барысын синхрондаңыз және жаңа мазмұн сұраңыз.",
+    "hubSubtitle": "Жаңа атауларды сұраңыз және интеграцияларды қосыңыз.",
     "integrations": "Интеграциялар",
     "notConnected": "Қосылмаған",
     "connectedAs": "@${username} ретінде қосылды",
-    "scrobble": "Барысты автоматты бақылау",
-    "scrobbleDescription": "Эпизодты немесе фильмді көріп болғанда тізіміңізді жаңарту.",
-    "disconnectConfirm": "${service} ажыратылсын ба?",
-    "disconnectConfirmBody": "Plezy ${service} жаңартуды тоқтатады. Кез келген уақытта қайта қосыла аласыз.",
-    "connectFailed": "${service} қосылу мүмкін болмады. Қайтадан байқап көріңіз.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Plezy-ді ${service} қызметінде белсендіру",
-      "instructions": "QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:",
-      "openToActivate": "Белсендіру үшін ${service} ашу",
-      "copyCode": "Белсендіру кодын көшіру",
-      "waitingForAuthorization": "Авторизация күтілуде…",
-      "codeCopied": "Код көшірілді"
-    },
-    "oauthProxy": {
-      "title": "${service} қызметіне кіру",
-      "body": "Осы QR кодты сканерлеңіз немесе URL-ді ашыңыз.",
-      "openToSignIn": "Кіру үшін ${service} ашу"
-    },
-    "pendingAuth": {
-      "copyUrl": "Кіру URL-ін көшіру",
-      "urlCopied": "URL көшірілді"
-    },
-    "libraryFilter": {
-      "title": "Кітапхана фильтрі",
-      "subtitleAllSyncing": "Барлық кітапханалар синхрондалуда",
-      "subtitleNoneSyncing": "Ештеңе синхрондалмайды",
-      "subtitleBlocked": "${count} бұғатталды",
-      "subtitleAllowed": "${count} рұқсат етілді",
-      "mode": "Фильтр режимі",
-      "modeBlacklist": "Қара тізім",
-      "modeWhitelist": "Ақ тізім",
-      "modeHintBlacklist": "Төменде таңдалғандардан басқа барлық кітапханаларды синхрондау.",
-      "modeHintWhitelist": "Тек төменде таңдалған кітапханаларды синхрондау.",
-      "libraries": "Кітапханалар",
-      "noLibraries": "Кітапханалар жоқ"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

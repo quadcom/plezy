@@ -20,7 +20,6 @@ import '../utils/watch_state_notifier.dart';
 import 'multi_server_manager.dart';
 import 'settings_service.dart';
 import '../dev/server_write_guard.dart';
-import 'trackers/tracker_coordinator.dart';
 import 'watch_state_resolver.dart';
 
 typedef QueuedOfflineWatchAction = ({String? clientScopeId, String? profileId, int rowId, int revision});
@@ -615,8 +614,8 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
     OfflineWatchProgressItem action, {
     required String? clientScopeId,
   }) async {
-    // Fetch metadata so tracker writes get enough context — external ids,
-    // parent chain and library section. Best-effort: a missed metadata fetch
+    // Fetch metadata so the replayed item carries its full context — external
+    // ids, parent chain and library section. Best-effort: a missed metadata fetch
     // falls back to a minimal item while the server write still proceeds.
     final needsRichItem =
         action.actionType == OfflineActionType.watched.id ||
@@ -642,13 +641,11 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
       case 'watched':
         await client.markWatched(item);
         persisted = true;
-        await TrackerCoordinator.instance.markWatched(item, client);
         break;
 
       case 'unwatched':
         await client.markUnwatched(item);
         persisted = true;
-        await TrackerCoordinator.instance.markUnwatched(item, client);
         break;
 
       case 'progress':
@@ -694,7 +691,6 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
             await client.markWatched(item);
             persisted = true;
           }
-          await TrackerCoordinator.instance.markWatched(item, client);
         }
         break;
     }
@@ -707,18 +703,6 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
       revision: action.updatedAt,
       persisted: persisted,
     );
-  }
-
-  /// Push a watch-state change Plezy observed on the server to the trackers.
-  ///
-  /// Only for genuine transitions detected during a download sync: the item was
-  /// watched (or un-watched) somewhere else, so no playback, manual mark or
-  /// offline replay has reported it. Best-effort by construction — the
-  /// coordinator swallows per-tracker errors and queues what it can retry.
-  Future<void> _mirrorWatchStateToTrackers(MediaItem item, MediaServerClient client, {required bool isWatched}) async {
-    await (isWatched
-        ? TrackerCoordinator.instance.markWatched(item, client)
-        : TrackerCoordinator.instance.markUnwatched(item, client));
   }
 
   /// Sync watch states for all episodes in a single season.
@@ -760,9 +744,6 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
               cacheServerId: client.cacheServerId,
               serverAcknowledged: true,
             );
-            // The change came from the server (watched on another client), so no
-            // playback or manual path has told the trackers about it.
-            await _mirrorWatchStateToTrackers(episode, client, isWatched: isWatched);
           }
         } else {
           // No cached row yet — populate the canonical row via fetchItem
@@ -899,7 +880,6 @@ class OfflineWatchSyncService extends ChangeNotifier with DisposableChangeNotifi
                     cacheServerId: client.cacheServerId,
                     serverAcknowledged: true,
                   );
-                  await _mirrorWatchStateToTrackers(metadata, client, isWatched: isWatched);
                 }
               }
             } catch (e) {

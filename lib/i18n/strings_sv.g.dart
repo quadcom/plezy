@@ -83,7 +83,6 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$sv performanceOverlay = _Translations$performanceOverlay$sv._(_root);
 	@override late final _Translations$externalPlayer$sv externalPlayer = _Translations$externalPlayer$sv._(_root);
 	@override late final _Translations$metadataEdit$sv metadataEdit = _Translations$metadataEdit$sv._(_root);
-	@override late final _Translations$trakt$sv trakt = _Translations$trakt$sv._(_root);
 	@override late final _Translations$seerr$sv seerr = _Translations$seerr$sv._(_root);
 	@override late final _Translations$services$sv services = _Translations$services$sv._(_root);
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$sv extends Translations$common$en {
 	@override String get delete => 'Ta bort';
 	@override String get edit => 'Redigera';
 	@override String get shuffle => 'Blanda';
-	@override String get createNew => 'Skapa ny';
 	@override String get connect => 'Anslut';
 	@override String get disconnect => 'Koppla från';
 	@override String get play => 'Spela';
@@ -416,7 +414,7 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Visa vad du tittar på i Discord';
 	@override String get services => 'Tjänster';
-	@override String get servicesDescription => 'Anslut Trakt, MyAnimeList, Seerr med mera';
+	@override String get servicesDescription => 'Anslut Seerr och andra tjänster';
 	@override String get manageLibrariesDescription => 'Ordna om och dölj bibliotek';
 	@override String get companionRemoteServer => 'Server för fjärrkontroll';
 	@override String get companionRemoteServerDescription => 'Tillåt att mobila enheter i nätverket styr appen';
@@ -473,7 +471,7 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Visa textetiketter under navigeringsfältets ikoner';
 	@override String get startupSection => 'Startsida';
 	@override String get showExploreTab => 'Visa fliken Utforska';
-	@override String get showExploreTabDescription => 'Visa fliken Utforska med innehåll från Seerr och anslutna spårningstjänster';
+	@override String get showExploreTabDescription => 'Visa fliken Utforska med innehåll från Seerr';
 	@override String get liveTvDefaultFavorites => 'Öppna med favoriter';
 	@override String get liveTvDefaultFavoritesDescription => 'Visa endast favoritkanaler när Live-TV öppnas';
 	@override String get general => 'Allmänt';
@@ -730,7 +728,6 @@ class _Translations$rateSheet$sv extends Translations$rateSheet$en {
 	@override String get favorite => 'Favorit';
 	@override String get favorited => 'Tillagd i favoriter';
 	@override String get saved => 'Sparat';
-	@override String get notAvailable => 'Ingen matchning hittades';
 	@override String get noConnectedServices => 'Anslut en tjänst i Inställningar för att betygsätta där.';
 }
 
@@ -1314,7 +1311,7 @@ class _Translations$startup$sv extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'En sparad inloggning är skadad och kan inte läsas. Reparationen tar bort endast den; dina andra inställningar lämnas orörda.';
 	@override String get repairBodySignInsKept => 'Dina servrar och profiler bör förbli inloggade.';
 	@override String get repairBodySignInsLost => 'Nyckeln som skyddar dina sparade inloggningar kan inte återställas från den här filen, så du måste logga in på varje server och profil igen. Inget på din medieserver påverkas.';
-	@override String get repairBodySessionsUncertain => 'Trackers (MAL, AniList, Simkl, Trakt) och Seerr lagras separat och kan överleva eller inte. Plezy berättar exakt vad som behållits.';
+	@override String get repairBodySessionsUncertain => 'Seerr sparas separat och kanske inte finns kvar. Plezy berättar exakt vad som behölls.';
 	@override String get repairConfirm => 'Reparera';
 	@override String get repairSucceeded => 'Lagringen reparerad';
 	@override String get repairNeedsRestart => 'Lagringen reparerad — omstart krävs';
@@ -1323,7 +1320,7 @@ class _Translations$startup$sv extends Translations$startup$en {
 	@override String get repairFailed => 'Reparationen misslyckades';
 	@override String get repairKeptSignIns => 'Dina servrar och profiler är fortfarande inloggade.';
 	@override String get repairLostSignIns => 'Nyckeln som skyddar dina sparade inloggningar kunde inte återställas. Du måste logga in på varje server och profil igen.';
-	@override String get repairLostSessions => 'Minst en tracker- eller Seerr-anslutning förlorades och måste återanslutas.';
+	@override String get repairLostSessions => 'Anslutningen till Seerr försvann och måste göras om.';
 	@override String get backupTitle => 'En kopia av den skadade filen sparades';
 	@override String get backupWarning => 'Den innehåller dina inloggningsuppgifter. Ladda inte upp eller dela den.';
 	@override String get deleteBackup => 'Ta bort kopia';
@@ -1490,10 +1487,7 @@ class _Translations$liveTv$sv extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Programguiden kunde inte uppdateras';
 	@override String get rulesProcessRequested => 'Ny regelutvärdering har begärts';
 	@override String get rulesProcessFailed => 'Inspelningsreglerna kunde inte köras om';
-	@override String get recordShow => 'Spela in program';
 	@override late final _Translations$liveTv$recordSettings$sv recordSettings = _Translations$liveTv$recordSettings$sv._(_root);
-	@override String startingInMinutes({required Object minutes}) => 'Börjar om ${minutes} min';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} kl. ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} returnerade ogiltiga uppspelningsdata för Live-TV';
 	@override String get failedToStartChannel => 'Kunde inte starta livekanalen';
 	@override String get failedToBuildStreamUrl => 'Kunde inte skapa strömmens URL';
@@ -1516,8 +1510,6 @@ class _Translations$collections$sv extends Translations$collections$en {
 	@override String get deleted => 'Samling borttagen';
 	@override String get deleteFailed => 'Det gick inte att ta bort samlingen';
 	@override String deleteFailedWithError({required Object error}) => 'Det gick inte att ta bort samlingen: ${error}';
-	@override String get selectCollection => 'Välj samling';
-	@override String get searchCollections => 'Sök samlingar...';
 }
 
 // Path: playlists
@@ -1971,24 +1963,6 @@ class _Translations$metadataEdit$sv extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Snabbtagg...';
 }
 
-// Path: trakt
-class _Translations$trakt$sv extends Translations$trakt$en {
-	_Translations$trakt$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Ansluten';
-	@override String connectedAs({required Object username}) => 'Ansluten som @${username}';
-	@override String get disconnectConfirm => 'Koppla från Trakt-konto?';
-	@override String get disconnectConfirmBody => 'Plezy slutar skicka händelser till Trakt. Du kan återansluta när som helst.';
-	@override String get scrobble => 'Realtidsspårning';
-	@override String get scrobbleDescription => 'Skicka händelser för uppspelning, paus och stopp till Trakt under uppspelningen.';
-	@override String get watchedSync => 'Synkronisera seddstatus';
-	@override String get watchedSyncDescription => 'När du markerar objekt som sedda i Plezy markeras de även som sedda på Trakt.';
-}
-
 // Path: seerr
 class _Translations$seerr$sv extends Translations$seerr$en {
 	_Translations$seerr$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -2055,20 +2029,11 @@ class _Translations$services$sv extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Tjänster';
-	@override String get hubSubtitle => 'Synkronisera visningsstatus och begär nya titlar.';
+	@override String get hubSubtitle => 'Begär nya titlar och anslut integrationer.';
 	@override String get integrations => 'Integrationer';
 	@override String get notConnected => 'Inte ansluten';
 	@override String connectedAs({required Object username}) => 'Ansluten som @${username}';
-	@override String get scrobble => 'Spåra uppspelningen automatiskt';
-	@override String get scrobbleDescription => 'Uppdatera din lista när du har sett klart ett avsnitt eller en film.';
-	@override String disconnectConfirm({required Object service}) => 'Koppla från ${service}?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy slutar uppdatera ${service}. Återanslut när som helst.';
-	@override String connectFailed({required Object service}) => 'Kunde inte ansluta till ${service}. Försök igen.';
 	@override late final _Translations$services$names$sv names = _Translations$services$names$sv._(_root);
-	@override late final _Translations$services$deviceCode$sv deviceCode = _Translations$services$deviceCode$sv._(_root);
-	@override late final _Translations$services$oauthProxy$sv oauthProxy = _Translations$services$oauthProxy$sv._(_root);
-	@override late final _Translations$services$pendingAuth$sv pendingAuth = _Translations$services$pendingAuth$sv._(_root);
-	@override late final _Translations$services$libraryFilter$sv libraryFilter = _Translations$services$libraryFilter$sv._(_root);
 }
 
 // Path: addServer
@@ -2986,70 +2951,7 @@ class _Translations$services$names$sv extends Translations$services$names$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$sv extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Aktivera Plezy på ${service}';
-	@override String get instructions => 'Skanna QR-koden eller gå till adressen nedan och ange den här koden:';
-	@override String openToActivate({required Object service}) => 'Öppna ${service} för att aktivera';
-	@override String get copyCode => 'Kopiera aktiveringskod';
-	@override String get waitingForAuthorization => 'Väntar på auktorisering…';
-	@override String get codeCopied => 'Kod kopierad';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$sv extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Logga in på ${service}';
-	@override String get body => 'Skanna den här QR-koden eller öppna URL:en på valfri enhet.';
-	@override String openToSignIn({required Object service}) => 'Öppna ${service} för att logga in';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$sv extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Kopiera inloggnings-URL';
-	@override String get urlCopied => 'URL kopierad';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$sv extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Biblioteksfilter';
-	@override String get subtitleAllSyncing => 'Synkroniserar alla bibliotek';
-	@override String get subtitleNoneSyncing => 'Ingenting synkroniseras';
-	@override String subtitleBlocked({required Object count}) => '${count} blockerade';
-	@override String subtitleAllowed({required Object count}) => '${count} tillåtna';
-	@override String get mode => 'Filterläge';
-	@override String get modeBlacklist => 'Blockeringslista';
-	@override String get modeWhitelist => 'Tillåtelselista';
-	@override String get modeHintBlacklist => 'Synkronisera alla bibliotek utom de som markeras nedan.';
-	@override String get modeHintWhitelist => 'Synkronisera endast de bibliotek som markeras nedan.';
-	@override String get libraries => 'Bibliotek';
-	@override String get noLibraries => 'Inga bibliotek tillgängliga';
 }
 
 // Path: pictureTuning.groups
@@ -3132,7 +3034,6 @@ extension on TranslationsSv {
 			'common.delete' => 'Ta bort',
 			'common.edit' => 'Redigera',
 			'common.shuffle' => 'Blanda',
-			'common.createNew' => 'Skapa ny',
 			'common.connect' => 'Anslut',
 			'common.disconnect' => 'Koppla från',
 			'common.play' => 'Spela',
@@ -3397,7 +3298,7 @@ extension on TranslationsSv {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Visa vad du tittar på i Discord',
 			'settings.services' => 'Tjänster',
-			'settings.servicesDescription' => 'Anslut Trakt, MyAnimeList, Seerr med mera',
+			'settings.servicesDescription' => 'Anslut Seerr och andra tjänster',
 			'settings.manageLibrariesDescription' => 'Ordna om och dölj bibliotek',
 			'settings.companionRemoteServer' => 'Server för fjärrkontroll',
 			'settings.companionRemoteServerDescription' => 'Tillåt att mobila enheter i nätverket styr appen',
@@ -3454,7 +3355,7 @@ extension on TranslationsSv {
 			'settings.showNavBarLabelsDescription' => 'Visa textetiketter under navigeringsfältets ikoner',
 			'settings.startupSection' => 'Startsida',
 			'settings.showExploreTab' => 'Visa fliken Utforska',
-			'settings.showExploreTabDescription' => 'Visa fliken Utforska med innehåll från Seerr och anslutna spårningstjänster',
+			'settings.showExploreTabDescription' => 'Visa fliken Utforska med innehåll från Seerr',
 			'settings.liveTvDefaultFavorites' => 'Öppna med favoriter',
 			'settings.liveTvDefaultFavoritesDescription' => 'Visa endast favoritkanaler när Live-TV öppnas',
 			'settings.general' => 'Allmänt',
@@ -3618,9 +3519,9 @@ extension on TranslationsSv {
 			'fileInfo.optimizedForStreaming' => 'Optimerad för streaming',
 			'fileInfo.has64bitOffsets' => '64-bitars offsetvärden',
 			'fileInfo.protocol' => 'Protokoll',
+			'fileInfo.mediaType' => 'Mediatyp',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Mediatyp',
 			'fileInfo.sourceKind' => 'Källtyp',
 			'fileInfo.optimizedVersion' => 'Optimerad version',
 			'fileInfo.optimizationTarget' => 'Optimeringsmål',
@@ -3683,7 +3584,6 @@ extension on TranslationsSv {
 			'rateSheet.favorite' => 'Favorit',
 			'rateSheet.favorited' => 'Tillagd i favoriter',
 			'rateSheet.saved' => 'Sparat',
-			'rateSheet.notAvailable' => 'Ingen matchning hittades',
 			'rateSheet.noConnectedServices' => 'Anslut en tjänst i Inställningar för att betygsätta där.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV-serie',
@@ -4132,10 +4032,10 @@ extension on TranslationsSv {
 			'libraries.sortLabels.premiereDate' => 'Premiärdatum',
 			'libraries.sortLabels.startDate' => 'Startdatum',
 			'libraries.sortLabels.airTime' => 'Sändningstid',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Slumpmässigt',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum då senaste avsnittet lades till',
 			'libraries.sortLabels.dateDownloaded' => 'Nedladdningsdatum',
 			'libraries.sortLabels.size' => 'Storlek',
@@ -4168,7 +4068,7 @@ extension on TranslationsSv {
 			'startup.repairBodyOneCredential' => 'En sparad inloggning är skadad och kan inte läsas. Reparationen tar bort endast den; dina andra inställningar lämnas orörda.',
 			'startup.repairBodySignInsKept' => 'Dina servrar och profiler bör förbli inloggade.',
 			'startup.repairBodySignInsLost' => 'Nyckeln som skyddar dina sparade inloggningar kan inte återställas från den här filen, så du måste logga in på varje server och profil igen. Inget på din medieserver påverkas.',
-			'startup.repairBodySessionsUncertain' => 'Trackers (MAL, AniList, Simkl, Trakt) och Seerr lagras separat och kan överleva eller inte. Plezy berättar exakt vad som behållits.',
+			'startup.repairBodySessionsUncertain' => 'Seerr sparas separat och kanske inte finns kvar. Plezy berättar exakt vad som behölls.',
 			'startup.repairConfirm' => 'Reparera',
 			'startup.repairSucceeded' => 'Lagringen reparerad',
 			'startup.repairNeedsRestart' => 'Lagringen reparerad — omstart krävs',
@@ -4177,7 +4077,7 @@ extension on TranslationsSv {
 			'startup.repairFailed' => 'Reparationen misslyckades',
 			'startup.repairKeptSignIns' => 'Dina servrar och profiler är fortfarande inloggade.',
 			'startup.repairLostSignIns' => 'Nyckeln som skyddar dina sparade inloggningar kunde inte återställas. Du måste logga in på varje server och profil igen.',
-			'startup.repairLostSessions' => 'Minst en tracker- eller Seerr-anslutning förlorades och måste återanslutas.',
+			'startup.repairLostSessions' => 'Anslutningen till Seerr försvann och måste göras om.',
 			'startup.backupTitle' => 'En kopia av den skadade filen sparades',
 			'startup.backupWarning' => 'Den innehåller dina inloggningsuppgifter. Ladda inte upp eller dela den.',
 			'startup.deleteBackup' => 'Ta bort kopia',
@@ -4408,7 +4308,6 @@ extension on TranslationsSv {
 			'liveTv.guideReloadFailed' => 'Programguiden kunde inte uppdateras',
 			'liveTv.rulesProcessRequested' => 'Ny regelutvärdering har begärts',
 			'liveTv.rulesProcessFailed' => 'Inspelningsreglerna kunde inte köras om',
-			'liveTv.recordShow' => 'Spela in program',
 			'liveTv.recordSettings.startEarly' => 'Börja tidigare (sekunder)',
 			'liveTv.recordSettings.endLate' => 'Sluta senare (sekunder)',
 			'liveTv.recordSettings.newOnly' => 'Endast nya avsnitt',
@@ -4417,8 +4316,6 @@ extension on TranslationsSv {
 			'liveTv.recordSettings.skipInLibrary' => 'Hoppa över avsnitt som redan finns i biblioteket',
 			'liveTv.recordSettings.keepUpTo' => 'Avsnitt att behålla',
 			'liveTv.recordSettings.keepUpToHint' => '0 behåller alla avsnitt',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Börjar om ${minutes} min',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} returnerade ogiltiga uppspelningsdata för Live-TV',
 			'liveTv.failedToStartChannel' => 'Kunde inte starta livekanalen',
 			'liveTv.failedToBuildStreamUrl' => 'Kunde inte skapa strömmens URL',
@@ -4432,8 +4329,6 @@ extension on TranslationsSv {
 			'collections.deleted' => 'Samling borttagen',
 			'collections.deleteFailed' => 'Det gick inte att ta bort samlingen',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Det gick inte att ta bort samlingen: ${error}',
-			'collections.selectCollection' => 'Välj samling',
-			'collections.searchCollections' => 'Sök samlingar...',
 			'playlists.title' => 'Spellistor',
 			'playlists.playlist' => 'Spellista',
 			'playlists.noPlaylists' => 'Inga spellistor hittades',
@@ -4646,8 +4541,6 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing är aktiverad, vilket blockerar bakgrundsnedladdningar via mobildata. Nedladdningar bör fortfarande fungera via Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Nedladdningar stoppades upprepade gånger när Plezy kördes i bakgrunden. Kontrollera Plezys inställningar för batteri- eller bakgrundsanvändning.',
 			'downloads.backgroundWarning.openSettings' => 'Öppna inställningar',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Enhetsspecifik hjälp',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Se anvisningar för din enhet eller skicka en logg från Inställningar › Visa loggar om problemet kvarstår.',
 			'downloads.backgroundWarning.dialogTitle' => 'Nedladdningar kanske inte slutförs',
@@ -4655,6 +4548,8 @@ extension on TranslationsSv {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Åtgärda först',
 			'downloads.backgroundWarning.statusTile' => 'Bakgrundsnedladdningar',
 			'downloads.backgroundWarning.statusOk' => 'Får köras i bakgrunden',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Blockeras av systeminställningar',
 			'downloads.backgroundWarning.statusDegraded' => 'Begränsas av systeminställningar',
 			'downloads.backgroundWarning.statusUnknown' => 'Inte kontrollerat än',
@@ -4883,15 +4778,6 @@ extension on TranslationsSv {
 			'metadataEdit.country' => 'Land',
 			'metadataEdit.label' => 'Etikett',
 			'metadataEdit.quickTag' => 'Snabbtagg...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Ansluten',
-			'trakt.connectedAs' => ({required Object username}) => 'Ansluten som @${username}',
-			'trakt.disconnectConfirm' => 'Koppla från Trakt-konto?',
-			'trakt.disconnectConfirmBody' => 'Plezy slutar skicka händelser till Trakt. Du kan återansluta när som helst.',
-			'trakt.scrobble' => 'Realtidsspårning',
-			'trakt.scrobbleDescription' => 'Skicka händelser för uppspelning, paus och stopp till Trakt under uppspelningen.',
-			'trakt.watchedSync' => 'Synkronisera seddstatus',
-			'trakt.watchedSyncDescription' => 'När du markerar objekt som sedda i Plezy markeras de även som sedda på Trakt.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Anslut Seerr',
 			'seerr.serverUrl' => 'Server-URL',
@@ -4942,43 +4828,11 @@ extension on TranslationsSv {
 			'seerr.permissionDenied' => 'Seerr nekade åtgärden: ditt konto har inte längre den behörighet som krävs',
 			'seerr.permissionRevoked' => 'Du har inte längre behörighet att begära detta',
 			'services.title' => 'Tjänster',
-			'services.hubSubtitle' => 'Synkronisera visningsstatus och begär nya titlar.',
+			'services.hubSubtitle' => 'Begär nya titlar och anslut integrationer.',
 			'services.integrations' => 'Integrationer',
 			'services.notConnected' => 'Inte ansluten',
 			'services.connectedAs' => ({required Object username}) => 'Ansluten som @${username}',
-			'services.scrobble' => 'Spåra uppspelningen automatiskt',
-			'services.scrobbleDescription' => 'Uppdatera din lista när du har sett klart ett avsnitt eller en film.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Koppla från ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy slutar uppdatera ${service}. Återanslut när som helst.',
-			'services.connectFailed' => ({required Object service}) => 'Kunde inte ansluta till ${service}. Försök igen.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Aktivera Plezy på ${service}',
-			'services.deviceCode.instructions' => 'Skanna QR-koden eller gå till adressen nedan och ange den här koden:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Öppna ${service} för att aktivera',
-			'services.deviceCode.copyCode' => 'Kopiera aktiveringskod',
-			'services.deviceCode.waitingForAuthorization' => 'Väntar på auktorisering…',
-			'services.deviceCode.codeCopied' => 'Kod kopierad',
-			'services.oauthProxy.title' => ({required Object service}) => 'Logga in på ${service}',
-			'services.oauthProxy.body' => 'Skanna den här QR-koden eller öppna URL:en på valfri enhet.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Öppna ${service} för att logga in',
-			'services.pendingAuth.copyUrl' => 'Kopiera inloggnings-URL',
-			'services.pendingAuth.urlCopied' => 'URL kopierad',
-			'services.libraryFilter.title' => 'Biblioteksfilter',
-			'services.libraryFilter.subtitleAllSyncing' => 'Synkroniserar alla bibliotek',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Ingenting synkroniseras',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} blockerade',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} tillåtna',
-			'services.libraryFilter.mode' => 'Filterläge',
-			'services.libraryFilter.modeBlacklist' => 'Blockeringslista',
-			'services.libraryFilter.modeWhitelist' => 'Tillåtelselista',
-			'services.libraryFilter.modeHintBlacklist' => 'Synkronisera alla bibliotek utom de som markeras nedan.',
-			'services.libraryFilter.modeHintWhitelist' => 'Synkronisera endast de bibliotek som markeras nedan.',
-			'services.libraryFilter.libraries' => 'Bibliotek',
-			'services.libraryFilter.noLibraries' => 'Inga bibliotek tillgängliga',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => 'Lägg till ${product}-server',
 			'addServer.serverUrls' => 'Server-URL:er',
 			'addServer.serverUrlsHelper' => 'Du kan ange flera URL:er avgränsade med kommatecken.',
@@ -5160,8 +5014,6 @@ extension on TranslationsSv {
 			'calibration.aimDim' => 'Mycket lite ljus: pekar mätaren mot skärmen?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Fält ${index} av ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} min kvar',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Tillbaka = avbryt',
 			'calibration.patchWhite' => 'Vitt',
 			'calibration.patchBlack' => 'Svart',

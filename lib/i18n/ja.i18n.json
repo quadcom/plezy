@@ -30,7 +30,6 @@
     "delete": "削除",
     "edit": "編集",
     "shuffle": "シャッフル",
-    "createNew": "新規作成",
     "connect": "接続",
     "disconnect": "切断",
     "play": "再生",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Discordで視聴中の内容を表示",
     "services": "サービス",
-    "servicesDescription": "Trakt、MyAnimeList、Seerrなどを接続",
+    "servicesDescription": "Seerr などのサービスに接続",
     "manageLibrariesDescription": "ライブラリを並べ替えたり非表示にしたりできます",
     "companionRemoteServer": "コンパニオンリモートサーバー",
     "companionRemoteServerDescription": "ネットワーク上のモバイルデバイスからこのアプリを操作できるようにする",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "ナビゲーションバーのアイコンの下にテキストラベルを表示",
     "startupSection": "起動時のセクション",
     "showExploreTab": "「探す」タブを表示",
-    "showExploreTabDescription": "Seerrと接続済みのトラッカーのコンテンツを「探す」タブに表示します",
+    "showExploreTabDescription": "Seerr のコンテンツで「探索」タブを表示",
     "liveTvDefaultFavorites": "お気に入りチャンネルをデフォルトに",
     "liveTvDefaultFavoritesDescription": "ライブTVを開いたときにお気に入りチャンネルのみ表示",
     "general": "一般",
@@ -607,7 +606,6 @@
     "favorite": "お気に入り",
     "favorited": "お気に入りに追加済み",
     "saved": "保存済み",
-    "notAvailable": "一致なし",
     "noConnectedServices": "評価するには、設定でサービスを接続してください。"
   },
   "accessibility": {
@@ -1180,7 +1178,7 @@
     "repairBodyOneCredential": "保存済みのサインインの1つが破損しており読み取れません。修復するとその1つだけが削除され、他の設定には影響しません。",
     "repairBodySignInsKept": "サーバーとプロフィールはサインインしたままになります。",
     "repairBodySignInsLost": "保存済みのサインインを保護するキーをこのファイルから復元できないため、すべてのサーバーとプロフィールに再度サインインする必要があります。メディアサーバー上のデータには影響ありません。",
-    "repairBodySessionsUncertain": "トラッカー（MAL、AniList、Simkl、Trakt）とSeerrは別途保存されており、保持されるかどうかは不明です。Plezyは保持した内容を正確にお知らせします。",
+    "repairBodySessionsUncertain": "Seerr は別に保存されているため、残らない場合があります。何が残ったかは Plezy がお知らせします。",
     "repairConfirm": "修復",
     "repairSucceeded": "ストレージを修復しました",
     "repairNeedsRestart": "ストレージを修復しました — 再起動が必要です",
@@ -1189,7 +1187,7 @@
     "repairFailed": "修復に失敗しました",
     "repairKeptSignIns": "サーバーとプロフィールはサインインしたままです。",
     "repairLostSignIns": "保存済みのサインインを保護するキーを復元できませんでした。すべてのサーバーとプロフィールに再度サインインする必要があります。",
-    "repairLostSessions": "少なくとも1つのトラッカーまたはSeerr接続が失われたため、再接続が必要です。",
+    "repairLostSessions": "Seerr との接続が失われました。再接続してください。",
     "backupTitle": "破損したファイルのコピーを保持しました",
     "backupWarning": "このコピーにはサインイン資格情報が含まれています。アップロードや共有はしないでください。",
     "deleteBackup": "コピーを削除",
@@ -1458,7 +1456,6 @@
     "guideReloadFailed": "番組表を再読み込みできませんでした",
     "rulesProcessRequested": "録画ルールの再評価をリクエストしました",
     "rulesProcessFailed": "録画ルールを再適用できませんでした",
-    "recordShow": "番組を録画",
     "recordSettings": {
       "startEarly": "早めに開始（秒）",
       "endLate": "遅めに終了（秒）",
@@ -1469,8 +1466,6 @@
       "keepUpTo": "保持するエピソード数",
       "keepUpToHint": "0 ですべてのエピソードを保持"
     },
-    "startingInMinutes": "${minutes}分後に開始",
-    "dayAtTime": "${day} ${time}",
     "invalidPlaybackData": "${product}から無効なライブTV再生データが返されました",
     "failedToStartChannel": "ライブチャンネルを開始できませんでした",
     "failedToBuildStreamUrl": "ストリームURLを生成できませんでした",
@@ -1485,9 +1480,7 @@
     "deleteConfirm": "「${title}」を削除しますか？この操作は元に戻せません。",
     "deleted": "コレクションを削除しました",
     "deleteFailed": "コレクションの削除に失敗しました",
-    "deleteFailedWithError": "コレクションの削除に失敗しました: ${error}",
-    "selectCollection": "コレクションを選択",
-    "searchCollections": "コレクションを検索…"
+    "deleteFailedWithError": "コレクションの削除に失敗しました: ${error}"
   },
   "playlists": {
     "title": "プレイリスト",
@@ -1974,17 +1967,6 @@
     "label": "ラベル",
     "quickTag": "クイックタグ…"
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "接続済み",
-    "connectedAs": "@${username}として接続済み",
-    "disconnectConfirm": "Traktアカウントとの接続を解除しますか？",
-    "disconnectConfirmBody": "PlezyはTraktへのイベント送信を停止します。いつでも再接続できます。",
-    "scrobble": "リアルタイムのスクロブル",
-    "scrobbleDescription": "再生中に再生・一時停止・停止の各イベントをTraktに送信します。",
-    "watchedSync": "視聴済みステータスを同期",
-    "watchedSyncDescription": "Plezyで項目を視聴済みにすると、Traktでも視聴済みになります。"
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Seerrに接続",
@@ -2038,52 +2020,12 @@
   },
   "services": {
     "title": "サービス",
-    "hubSubtitle": "視聴の進捗を同期して、新しいタイトルをリクエストします。",
+    "hubSubtitle": "新しいタイトルをリクエストし、連携を設定します。",
     "integrations": "インテグレーション",
     "notConnected": "未接続",
     "connectedAs": "@${username} として接続済み",
-    "scrobble": "進捗を自動で記録",
-    "scrobbleDescription": "エピソードや映画を見終えたときにリストを更新します。",
-    "disconnectConfirm": "${service} の接続を解除しますか？",
-    "disconnectConfirmBody": "Plezyは${service}の更新を停止します。いつでも再接続できます。",
-    "connectFailed": "${service} に接続できませんでした。もう一度お試しください。",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "${service} で Plezy を有効化",
-      "instructions": "QRコードをスキャンするか、以下のアドレスにアクセスしてこのコードを入力してください:",
-      "openToActivate": "${service} を開いて有効化",
-      "copyCode": "アクティベーションコードをコピー",
-      "waitingForAuthorization": "認証を待っています…",
-      "codeCopied": "コードをコピーしました"
-    },
-    "oauthProxy": {
-      "title": "${service} にサインイン",
-      "body": "このQRコードをスキャンするか、任意のデバイスでURLを開いてください。",
-      "openToSignIn": "${service} を開いてサインイン"
-    },
-    "pendingAuth": {
-      "copyUrl": "サインインURLをコピー",
-      "urlCopied": "URLをコピーしました"
-    },
-    "libraryFilter": {
-      "title": "ライブラリフィルター",
-      "subtitleAllSyncing": "すべてのライブラリを同期中",
-      "subtitleNoneSyncing": "同期なし",
-      "subtitleBlocked": "${count} 件をブロック",
-      "subtitleAllowed": "${count} 件を許可",
-      "mode": "フィルターモード",
-      "modeBlacklist": "ブロックリスト",
-      "modeWhitelist": "許可リスト",
-      "modeHintBlacklist": "下でチェックしたライブラリ以外をすべて同期します。",
-      "modeHintWhitelist": "下でチェックしたライブラリのみ同期します。",
-      "libraries": "ライブラリ",
-      "noLibraries": "利用できるライブラリがありません"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

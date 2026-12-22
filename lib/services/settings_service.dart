@@ -40,7 +40,6 @@ import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../utils/dev_log_file.dart';
 import '../utils/platform_detector.dart';
-import 'trackers/tracker_constants.dart';
 import '../profiles/profile.dart';
 import '../watch_together/services/watch_together_relay_endpoint.dart';
 import 'voice/speech_download.dart';
@@ -652,7 +651,6 @@ class SettingsService extends BaseSharedPreferencesService {
   static const showPerformanceOverlay = BoolPref('show_performance_overlay');
   static const autoHidePerformanceOverlay = BoolPref('auto_hide_performance_overlay', defaultValue: true);
   static const enableDiscordRPC = BoolPref('enable_discord_rpc');
-  static const enableTraktWatchedSync = BoolPref('enable_trakt_watched_sync', defaultValue: true);
   static const matchContentFrameRate = BoolPref('match_content_frame_rate');
   static const matchContentResolution = BoolPref('match_content_resolution');
 
@@ -771,7 +769,7 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: NavigationTabId.discover,
   );
 
-  /// Whether the Explore tab (tracker catalog rows) is shown
+  /// Whether the Explore tab (Seerr catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
   static const showExploreTab = BoolPref('show_explore_tab', defaultValue: true);
@@ -1040,20 +1038,6 @@ class SettingsService extends BaseSharedPreferencesService {
   /// keeps applying until the user chooses).
   static IntPref dvrTargetSectionPref(ServerId serverId, int type) => IntPref('dvr_target_section_${type}_$serverId');
 
-  /// Per-service "scrobble to this tracker" toggle. Trakt's second toggle
-  /// ([enableTraktWatchedSync]) has no counterpart on the other services and
-  /// stays a standalone constant.
-  static BoolPref scrobblePref(TrackerService s) => BoolPref('enable_${s.name}_scrobble', defaultValue: true);
-
-  static EnumPref<TrackerLibraryFilterMode> trackerFilterModePref(TrackerService s) => EnumPref(
-    'tracker_library_filter_mode_${s.name}',
-    values: TrackerLibraryFilterMode.values,
-    defaultValue: TrackerLibraryFilterMode.blacklist,
-  );
-
-  static StringListPref trackerFilterIdsPref(TrackerService s) =>
-      StringListPref('tracker_library_filter_ids_${s.name}');
-
   /// Identity-keyed preference groups. Const list literals are canonicalized,
   /// so every builder at a call site shares one fan-out for the process
   /// lifetime. Dynamic lists receive weak entries: they get the same behavior
@@ -1120,7 +1104,7 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Raises [UnreadableSensitivePreferenceException] if any stored credential
   /// has a type we cannot read.
   ///
-  /// The credential stores themselves — `CredentialVault`, `TrackerAccountStore`,
+  /// The credential stores themselves — `CredentialVault` and
   /// `SeerrSessionStore` — are consulted long after startup, where a throw
   /// would surface as an unhandled provider error rather than the repair
   /// prompt. Checking here puts the failure inside a fatal gate step, while
@@ -1135,17 +1119,6 @@ class SettingsService extends BaseSharedPreferencesService {
   }
 
   static Map<String, HotKey> defaultKeyboardHotkeys() => _defaultKeyboardHotkeys();
-
-  /// Unknown libraries are allowed only when no filter is configured.
-  bool isLibraryAllowedForTracker(TrackerService service, String? libraryGlobalKey) {
-    final filterIds = read(trackerFilterIdsPref(service));
-    final mode = read(trackerFilterModePref(service));
-    if (libraryGlobalKey == null) {
-      return mode == TrackerLibraryFilterMode.blacklist && filterIds.isEmpty;
-    }
-    final inList = filterIds.contains(libraryGlobalKey);
-    return mode == TrackerLibraryFilterMode.blacklist ? !inList : inList;
-  }
 
   static bool validCustomPlayerFields(String name, String value) => name.trim().isNotEmpty && value.trim().isNotEmpty;
 
@@ -1436,9 +1409,6 @@ class SettingsService extends BaseSharedPreferencesService {
     showPerformanceOverlay,
     autoHidePerformanceOverlay,
     enableDiscordRPC,
-    enableTraktWatchedSync,
-    // Scrobble toggle, one per tracker service.
-    for (final s in TrackerService.values) scrobblePref(s),
     matchContentFrameRate,
     matchContentResolution,
     oldSchoolFilmRate,
@@ -1507,8 +1477,6 @@ class SettingsService extends BaseSharedPreferencesService {
     continueWatchingAction,
     episodeAction,
     keyboardHotkeys,
-    // Library filters, one pair per tracker service.
-    for (final s in TrackerService.values) ...[trackerFilterModePref(s), trackerFilterIdsPref(s)],
   ];
 
   /// Group two: exported but *not* reset. Mirrors the original reset surface —

@@ -30,7 +30,6 @@
     "delete": "Verwijderen",
     "edit": "Bewerken",
     "shuffle": "Willekeurig",
-    "createNew": "Nieuw aanmaken",
     "connect": "Verbinden",
     "disconnect": "Verbinding verbreken",
     "play": "Afspelen",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Toon op Discord wat je aan het kijken bent",
     "services": "Diensten",
-    "servicesDescription": "Koppel Trakt, MyAnimeList, Seerr en meer",
+    "servicesDescription": "Verbind Seerr en andere diensten",
     "manageLibrariesDescription": "Bibliotheken herordenen en verbergen",
     "companionRemoteServer": "Companion Remote-server",
     "companionRemoteServerDescription": "Sta mobiele apparaten op je netwerk toe om deze app te bedienen",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Tekstlabels onder de pictogrammen op de navigatiebalk weergeven",
     "startupSection": "Opstartsectie",
     "showExploreTab": "Tabblad Ontdekken tonen",
-    "showExploreTabDescription": "Toon het tabblad Ontdekken met content uit Seerr en gekoppelde trackers",
+    "showExploreTabDescription": "Toon het tabblad Verkennen met inhoud van Seerr",
     "liveTvDefaultFavorites": "Standaard favoriete zenders",
     "liveTvDefaultFavoritesDescription": "Toon alleen favoriete zenders bij het openen van Live TV",
     "general": "Algemeen",
@@ -610,7 +609,6 @@
     "favorite": "Favoriet",
     "favorited": "Toegevoegd aan favorieten",
     "saved": "Opgeslagen",
-    "notAvailable": "Geen overeenkomst gevonden",
     "noConnectedServices": "Koppel een dienst in Instellingen om daar een beoordeling te geven."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Eén opgeslagen aanmelding is beschadigd en kan niet worden gelezen. Door te repareren wordt alleen die ene verwijderd; je andere instellingen blijven onaangetast.",
     "repairBodySignInsKept": "Je servers en profielen blijven naar verwachting aangemeld.",
     "repairBodySignInsLost": "De sleutel die je opgeslagen aanmeldingen beschermt, kan niet uit dit bestand worden hersteld. Je moet je daarom opnieuw aanmelden bij elke server en elk profiel. Er wordt niets op je mediaserver gewijzigd.",
-    "repairBodySessionsUncertain": "Trackers (MAL, AniList, Simkl, Trakt) en Seerr worden apart opgeslagen en blijven mogelijk wel of niet bewaard. Plezy vertelt je precies wat het heeft bewaard.",
+    "repairBodySessionsUncertain": "Seerr wordt apart opgeslagen en blijft mogelijk niet bewaard. Plezy vertelt je precies wat behouden is.",
     "repairConfirm": "Repareren",
     "repairSucceeded": "Opslag gerepareerd",
     "repairNeedsRestart": "Opslag gerepareerd — herstart vereist",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Repareren mislukt",
     "repairKeptSignIns": "Je servers en profielen zijn nog steeds aangemeld.",
     "repairLostSignIns": "De sleutel die je opgeslagen aanmeldingen beschermt, kon niet worden hersteld. Je moet je opnieuw aanmelden bij elke server en elk profiel.",
-    "repairLostSessions": "Er is minstens één tracker- of Seerr-verbinding verloren gegaan en die moet opnieuw worden verbonden.",
+    "repairLostSessions": "De Seerr-verbinding is verloren en moet opnieuw worden gemaakt.",
     "backupTitle": "Er is een kopie van het beschadigde bestand bewaard",
     "backupWarning": "Het bevat je aanmeldgegevens. Upload of deel het niet.",
     "deleteBackup": "Kopie verwijderen",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Gids herladen mislukt",
     "rulesProcessRequested": "Nieuwe evaluatie van regels aangevraagd",
     "rulesProcessFailed": "Opnameregels opnieuw uitvoeren mislukt",
-    "recordShow": "Programma opnemen",
     "recordSettings": {
       "startEarly": "Eerder beginnen (seconden)",
       "endLate": "Later stoppen (seconden)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Te bewaren afleveringen",
       "keepUpToHint": "0 bewaart alle afleveringen"
     },
-    "startingInMinutes": "Begint over ${minutes} min",
-    "dayAtTime": "${day} om ${time}",
     "invalidPlaybackData": "${product} heeft ongeldige afspeelgegevens voor Live-tv geretourneerd",
     "failedToStartChannel": "Kon de livezender niet starten",
     "failedToBuildStreamUrl": "Kon de stream-URL niet samenstellen",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "\"${title}\" verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "deleted": "Collectie verwijderd",
     "deleteFailed": "Collectie verwijderen mislukt",
-    "deleteFailedWithError": "Collectie verwijderen mislukt: ${error}",
-    "selectCollection": "Collectie selecteren",
-    "searchCollections": "Collecties zoeken..."
+    "deleteFailedWithError": "Collectie verwijderen mislukt: ${error}"
   },
   "playlists": {
     "title": "Afspeellijsten",
@@ -1985,17 +1978,6 @@
     "label": "Label",
     "quickTag": "Snel taggen..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Verbonden",
-    "connectedAs": "Verbonden als @${username}",
-    "disconnectConfirm": "Trakt-account loskoppelen?",
-    "disconnectConfirmBody": "Plezy stuurt geen gebeurtenissen meer naar Trakt. Je kunt op elk moment opnieuw verbinding maken.",
-    "scrobble": "Realtime scrobblen",
-    "scrobbleDescription": "Stuur tijdens het afspelen gebeurtenissen voor afspelen, pauzeren en stoppen naar Trakt.",
-    "watchedSync": "Kijkstatus synchroniseren",
-    "watchedSyncDescription": "Wanneer je items in Plezy als bekeken markeert, worden ze op Trakt ook als bekeken gemarkeerd."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Verbinden met Seerr",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Diensten",
-    "hubSubtitle": "Synchroniseer kijkvoortgang en vraag nieuwe titels aan.",
+    "hubSubtitle": "Vraag nieuwe titels aan en koppel integraties.",
     "integrations": "Integraties",
     "notConnected": "Niet verbonden",
     "connectedAs": "Verbonden als @${username}",
-    "scrobble": "Voortgang automatisch volgen",
-    "scrobbleDescription": "Werk je lijst bij wanneer je een aflevering of film afrondt.",
-    "disconnectConfirm": "${service} loskoppelen?",
-    "disconnectConfirmBody": "Plezy werkt ${service} niet meer bij. Je kunt op elk moment opnieuw verbinding maken.",
-    "connectFailed": "Verbinding maken met ${service} is mislukt. Probeer het opnieuw.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Plezy activeren op ${service}",
-      "instructions": "Scan de QR-code of ga naar het onderstaande adres en voer deze code in:",
-      "openToActivate": "Open ${service} om te activeren",
-      "copyCode": "Activeringscode kopiëren",
-      "waitingForAuthorization": "Wachten op autorisatie…",
-      "codeCopied": "Code gekopieerd"
-    },
-    "oauthProxy": {
-      "title": "Aanmelden bij ${service}",
-      "body": "Scan deze QR-code of open de URL op een apparaat.",
-      "openToSignIn": "${service} openen om aan te melden"
-    },
-    "pendingAuth": {
-      "copyUrl": "Aanmeldings-URL kopiëren",
-      "urlCopied": "URL gekopieerd"
-    },
-    "libraryFilter": {
-      "title": "Bibliotheekfilter",
-      "subtitleAllSyncing": "Alle bibliotheken synchroniseren",
-      "subtitleNoneSyncing": "Niets wordt gesynchroniseerd",
-      "subtitleBlocked": "${count} geblokkeerd",
-      "subtitleAllowed": "${count} toegestaan",
-      "mode": "Filtermodus",
-      "modeBlacklist": "Blokkeerlijst",
-      "modeWhitelist": "Toelatingslijst",
-      "modeHintBlacklist": "Synchroniseer alle bibliotheken behalve de hieronder aangevinkte.",
-      "modeHintWhitelist": "Synchroniseer alleen de hieronder aangevinkte bibliotheken.",
-      "libraries": "Bibliotheken",
-      "noLibraries": "Geen bibliotheken beschikbaar"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

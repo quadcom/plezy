@@ -30,7 +30,6 @@
     "delete": "Elimina",
     "edit": "Modifica",
     "shuffle": "Riproduzione casuale",
-    "createNew": "Crea nuovo",
     "connect": "Connetti",
     "disconnect": "Disconnetti",
     "play": "Riproduci",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Mostra su Discord cosa stai guardando",
     "services": "Servizi",
-    "servicesDescription": "Connetti Trakt, MyAnimeList, Seerr e altro",
+    "servicesDescription": "Collega Seerr e altri servizi",
     "manageLibrariesDescription": "Riordina e nascondi le librerie",
     "companionRemoteServer": "Server del telecomando",
     "companionRemoteServerDescription": "Consenti ai dispositivi mobili della tua rete di controllare questa app",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Mostra le etichette di testo sotto le icone della barra di navigazione",
     "startupSection": "Sezione di avvio",
     "showExploreTab": "Mostra la scheda Esplora",
-    "showExploreTabDescription": "Visualizza la scheda Esplora con contenuti di Seerr e dei tracker collegati",
+    "showExploreTabDescription": "Mostra la scheda Esplora con contenuti da Seerr",
     "liveTvDefaultFavorites": "Apri sui canali preferiti",
     "liveTvDefaultFavoritesDescription": "Mostra solo i canali preferiti quando apri la TV in diretta",
     "general": "Generali",
@@ -610,7 +609,6 @@
     "favorite": "Preferito",
     "favorited": "Aggiunto ai preferiti",
     "saved": "Salvato",
-    "notAvailable": "Nessuna corrispondenza trovata",
     "noConnectedServices": "Collega un servizio nelle Impostazioni per assegnare valutazioni anche su quel servizio."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Un accesso salvato è danneggiato e non può essere letto. La riparazione rimuove solo quello; le altre impostazioni restano intatte.",
     "repairBodySignInsKept": "I tuoi server e profili dovrebbero rimanere con accesso effettuato.",
     "repairBodySignInsLost": "La chiave che protegge i tuoi accessi salvati non può essere recuperata da questo file, quindi dovrai effettuare di nuovo l'accesso a ogni server e profilo. Nulla sul tuo server multimediale è interessato.",
-    "repairBodySessionsUncertain": "I tracker (MAL, AniList, Simkl, Trakt) e Seerr sono archiviati separatamente e potrebbero sopravvivere o meno. Plezy ti dirà esattamente cosa ha conservato.",
+    "repairBodySessionsUncertain": "Seerr è salvato separatamente e potrebbe non essere conservato. Plezy ti dirà esattamente cosa ha mantenuto.",
     "repairConfirm": "Ripara",
     "repairSucceeded": "Storage riparato",
     "repairNeedsRestart": "Storage riparato — riavvio richiesto",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Riparazione non riuscita",
     "repairKeptSignIns": "I tuoi server e profili hanno ancora l'accesso effettuato.",
     "repairLostSignIns": "La chiave che protegge i tuoi accessi salvati non ha potuto essere recuperata. Dovrai effettuare di nuovo l'accesso a ogni server e profilo.",
-    "repairLostSessions": "Almeno una connessione a un tracker o a Seerr è andata persa e deve essere riconnessa.",
+    "repairLostSessions": "La connessione a Seerr è andata persa e deve essere ricollegata.",
     "backupTitle": "È stata conservata una copia del file danneggiato",
     "backupWarning": "Contiene le tue credenziali di accesso. Non caricarla né condividerla.",
     "deleteBackup": "Elimina copia",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Impossibile aggiornare la guida",
     "rulesProcessRequested": "Rielaborazione delle regole richiesta",
     "rulesProcessFailed": "Impossibile rielaborare le regole di registrazione",
-    "recordShow": "Registra programma",
     "recordSettings": {
       "startEarly": "Inizia in anticipo (secondi)",
       "endLate": "Termina in ritardo (secondi)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Episodi da conservare",
       "keepUpToHint": "0 conserva tutti gli episodi"
     },
-    "startingInMinutes": "Inizia tra ${minutes} min",
-    "dayAtTime": "${day} alle ${time}",
     "invalidPlaybackData": "${product} ha restituito dati di riproduzione della TV in diretta non validi",
     "failedToStartChannel": "Impossibile avviare il canale in diretta",
     "failedToBuildStreamUrl": "Impossibile creare l'URL dello stream",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "Eliminare \"${title}\"? Non si può annullare.",
     "deleted": "Raccolta eliminata",
     "deleteFailed": "Impossibile eliminare la raccolta",
-    "deleteFailedWithError": "Impossibile eliminare la raccolta: ${error}",
-    "selectCollection": "Seleziona raccolta",
-    "searchCollections": "Cerca raccolte..."
+    "deleteFailedWithError": "Impossibile eliminare la raccolta: ${error}"
   },
   "playlists": {
     "title": "Playlist",
@@ -1985,17 +1978,6 @@
     "label": "Etichetta",
     "quickTag": "Tag rapido..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Connesso",
-    "connectedAs": "Connesso come @${username}",
-    "disconnectConfirm": "Disconnettere l'account Trakt?",
-    "disconnectConfirmBody": "Plezy smetterà di inviare eventi a Trakt. Puoi riconnetterti quando vuoi.",
-    "scrobble": "Scrobbling in tempo reale",
-    "scrobbleDescription": "Invia eventi di riproduzione, pausa e arresto a Trakt durante la riproduzione.",
-    "watchedSync": "Sincronizza lo stato di visione",
-    "watchedSyncDescription": "Quando contrassegni un elemento come visto in Plezy, viene contrassegnato come visto anche su Trakt."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Connetti Seerr",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Servizi",
-    "hubSubtitle": "Sincronizza i progressi di visione e richiedi nuovi titoli.",
+    "hubSubtitle": "Richiedi nuovi titoli e collega integrazioni.",
     "integrations": "Integrazioni",
     "notConnected": "Non connesso",
     "connectedAs": "Connesso come @${username}",
-    "scrobble": "Registra automaticamente i progressi",
-    "scrobbleDescription": "Aggiorna la tua lista quando termini un episodio o un film.",
-    "disconnectConfirm": "Disconnettere ${service}?",
-    "disconnectConfirmBody": "Plezy smetterà di aggiornare ${service}. Riconnetti quando vuoi.",
-    "connectFailed": "Impossibile connettersi a ${service}. Riprova.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Attiva Plezy su ${service}",
-      "instructions": "Scansiona il codice QR oppure visita l'indirizzo qui sotto e inserisci questo codice:",
-      "openToActivate": "Apri ${service} per attivare",
-      "copyCode": "Copia il codice di attivazione",
-      "waitingForAuthorization": "In attesa di autorizzazione…",
-      "codeCopied": "Codice copiato"
-    },
-    "oauthProxy": {
-      "title": "Accedi a ${service}",
-      "body": "Scansiona questo codice QR o apri l'URL su qualsiasi dispositivo.",
-      "openToSignIn": "Apri ${service} per accedere"
-    },
-    "pendingAuth": {
-      "copyUrl": "Copia l'URL di accesso",
-      "urlCopied": "URL copiato"
-    },
-    "libraryFilter": {
-      "title": "Filtro delle librerie",
-      "subtitleAllSyncing": "Sincronizzazione di tutte le librerie",
-      "subtitleNoneSyncing": "Nessuna sincronizzazione",
-      "subtitleBlocked": "${count} bloccate",
-      "subtitleAllowed": "${count} consentite",
-      "mode": "Modalità filtro",
-      "modeBlacklist": "Lista nera",
-      "modeWhitelist": "Lista bianca",
-      "modeHintBlacklist": "Sincronizza tutte le librerie tranne quelle selezionate qui sotto.",
-      "modeHintWhitelist": "Sincronizza solo le librerie selezionate qui sotto.",
-      "libraries": "Librerie",
-      "noLibraries": "Nessuna libreria disponibile"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

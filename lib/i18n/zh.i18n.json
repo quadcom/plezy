@@ -30,7 +30,6 @@
     "delete": "删除",
     "edit": "编辑",
     "shuffle": "随机播放",
-    "createNew": "新建",
     "connect": "连接",
     "disconnect": "断开连接",
     "play": "播放",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord 动态状态",
     "discordRichPresenceDescription": "在 Discord 上显示您正在观看的内容",
     "services": "服务",
-    "servicesDescription": "连接 Trakt、MyAnimeList、Seerr 等",
+    "servicesDescription": "连接 Seerr 和其他服务",
     "manageLibrariesDescription": "重新排序和隐藏媒体库",
     "companionRemoteServer": "远程控制服务器",
     "companionRemoteServerDescription": "允许同一网络中的移动设备控制此应用",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "在导航栏图标下方显示文字标签",
     "startupSection": "启动页面",
     "showExploreTab": "显示“探索”标签页",
-    "showExploreTabDescription": "显示“探索”标签页，其中包含来自 Seerr 和已连接追踪服务的内容",
+    "showExploreTabDescription": "显示包含 Seerr 内容的“探索”标签页",
     "liveTvDefaultFavorites": "默认显示收藏频道",
     "liveTvDefaultFavoritesDescription": "打开直播电视时仅显示收藏频道",
     "general": "通用",
@@ -607,7 +606,6 @@
     "favorite": "收藏",
     "favorited": "已收藏",
     "saved": "已保存",
-    "notAvailable": "未找到匹配项",
     "noConnectedServices": "在设置中连接服务，即可在此评分。"
   },
   "accessibility": {
@@ -1180,7 +1178,7 @@
     "repairBodyOneCredential": "有一项已保存的登录信息已损坏且无法读取。修复只会移除这一项，其他设置保持不变。",
     "repairBodySignInsKept": "你的服务器和个人资料应保持登录状态。",
     "repairBodySignInsLost": "保护已保存登录信息的密钥无法从此文件中恢复，因此你需要重新登录每个服务器和个人资料。媒体服务器上的内容不受影响。",
-    "repairBodySessionsUncertain": "追踪服务（MAL、AniList、Simkl、Trakt）和 Seerr 是分开存储的，可能保留也可能无法保留。Plezy 会明确告诉你保留了哪些。",
+    "repairBodySessionsUncertain": "Seerr 单独存储，可能无法保留。Plezy 会准确告诉你保留了什么。",
     "repairConfirm": "修复",
     "repairSucceeded": "存储已修复",
     "repairNeedsRestart": "存储已修复 — 需要重启",
@@ -1189,7 +1187,7 @@
     "repairFailed": "修复失败",
     "repairKeptSignIns": "你的服务器和个人资料仍然保持登录状态。",
     "repairLostSignIns": "保护已保存登录信息的密钥无法恢复。你需要重新登录每个服务器和个人资料。",
-    "repairLostSessions": "至少有一个追踪服务或 Seerr 连接已丢失，需要重新连接。",
+    "repairLostSessions": "Seerr 连接已丢失，需要重新连接。",
     "backupTitle": "已保留损坏文件的副本",
     "backupWarning": "其中包含你的登录凭据。请勿上传或分享。",
     "deleteBackup": "删除副本",
@@ -1458,7 +1456,6 @@
     "guideReloadFailed": "无法刷新节目指南",
     "rulesProcessRequested": "已请求重新评估规则",
     "rulesProcessFailed": "无法重新评估录制规则",
-    "recordShow": "录制节目",
     "recordSettings": {
       "startEarly": "提前开始（秒）",
       "endLate": "延后结束（秒）",
@@ -1469,8 +1466,6 @@
       "keepUpTo": "保留的剧集数",
       "keepUpToHint": "0 表示保留全部剧集"
     },
-    "startingInMinutes": "${minutes} 分钟后开始",
-    "dayAtTime": "${day} ${time}",
     "invalidPlaybackData": "${product} 返回了无效的直播电视播放数据",
     "failedToStartChannel": "无法播放直播频道",
     "failedToBuildStreamUrl": "无法生成视频流 URL",
@@ -1485,9 +1480,7 @@
     "deleteConfirm": "要删除“${title}”吗？此操作无法撤销。",
     "deleted": "已删除合集",
     "deleteFailed": "删除合集失败",
-    "deleteFailedWithError": "删除合集失败：${error}",
-    "selectCollection": "选择合集",
-    "searchCollections": "搜索合集…"
+    "deleteFailedWithError": "删除合集失败：${error}"
   },
   "playlists": {
     "title": "播放列表",
@@ -1974,17 +1967,6 @@
     "label": "标记",
     "quickTag": "快速标签…"
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "已连接",
-    "connectedAs": "已以 @${username} 身份连接",
-    "disconnectConfirm": "断开 Trakt 账户？",
-    "disconnectConfirmBody": "Plezy 将停止向 Trakt 发送事件。你可随时重新连接。",
-    "scrobble": "实时同步播放状态",
-    "scrobbleDescription": "播放期间将播放、暂停和停止事件发送到 Trakt。",
-    "watchedSync": "同步已观看状态",
-    "watchedSyncDescription": "在 Plezy 中将内容标记为已观看时，也会在 Trakt 上标记为已观看。"
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "连接 Seerr",
@@ -2038,52 +2020,12 @@
   },
   "services": {
     "title": "服务",
-    "hubSubtitle": "同步观看进度并请求新内容。",
+    "hubSubtitle": "请求新影片并连接集成。",
     "integrations": "集成",
     "notConnected": "未连接",
     "connectedAs": "已以 @${username} 身份连接",
-    "scrobble": "自动记录进度",
-    "scrobbleDescription": "观看完一集或一部电影后更新你的列表。",
-    "disconnectConfirm": "断开 ${service} 连接？",
-    "disconnectConfirmBody": "Plezy 将停止更新 ${service}。可随时重新连接。",
-    "connectFailed": "无法连接到 ${service}。请重试。",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "在 ${service} 上激活 Plezy",
-      "instructions": "扫描二维码，或访问下方地址并输入此代码：",
-      "openToActivate": "打开 ${service} 以激活",
-      "copyCode": "复制激活代码",
-      "waitingForAuthorization": "等待授权…",
-      "codeCopied": "代码已复制"
-    },
-    "oauthProxy": {
-      "title": "登录 ${service}",
-      "body": "扫描此二维码，或在任意设备上打开 URL。",
-      "openToSignIn": "打开 ${service} 以登录"
-    },
-    "pendingAuth": {
-      "copyUrl": "复制登录 URL",
-      "urlCopied": "URL 已复制"
-    },
-    "libraryFilter": {
-      "title": "媒体库筛选",
-      "subtitleAllSyncing": "同步所有媒体库",
-      "subtitleNoneSyncing": "不同步任何内容",
-      "subtitleBlocked": "已屏蔽 ${count} 个",
-      "subtitleAllowed": "已允许 ${count} 个",
-      "mode": "筛选模式",
-      "modeBlacklist": "黑名单",
-      "modeWhitelist": "白名单",
-      "modeHintBlacklist": "同步下方未勾选的所有媒体库。",
-      "modeHintWhitelist": "仅同步下方勾选的媒体库。",
-      "libraries": "媒体库",
-      "noLibraries": "没有可用的媒体库"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

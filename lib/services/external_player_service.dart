@@ -16,7 +16,6 @@ import '../utils/watch_state_notifier.dart';
 import '../i18n/strings.g.dart';
 import 'settings_service.dart';
 import 'offline_watch_sync_service.dart';
-import 'trackers/tracker_coordinator.dart';
 
 const _externalPlayerChannel = MethodChannel('com.plezy/external_player');
 
@@ -246,8 +245,6 @@ class ExternalPlayerService {
         // local watch event there to avoid double-scrobbling via the Trakt
         // plugin (#1287).
         await client.markWatchedFromPlaybackStop(metadata);
-        if (!current()) return;
-        unawaited(TrackerCoordinator.instance.markWatched(metadata, client));
       } catch (e) {
         appLogger.w('Failed to mark external playback watched for ${metadata.id}', error: e);
       }

@@ -30,7 +30,6 @@
     "delete": "Изтрий",
     "edit": "Редактирай",
     "shuffle": "Разбъркай",
-    "createNew": "Създай нов",
     "connect": "Свържи",
     "disconnect": "Прекъсни връзката",
     "play": "Пусни",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Показвай какво гледате в Discord",
     "services": "Услуги",
-    "servicesDescription": "Свържи Trakt, MyAnimeList, Seerr и още",
+    "servicesDescription": "Свързване на Seerr и други услуги",
     "manageLibrariesDescription": "Пренареждай и скривай библиотеки",
     "companionRemoteServer": "Сървър за дистанционно управление",
     "companionRemoteServerDescription": "Позволи на мобилни устройства във вашата мрежа да управляват това приложение",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Показвай текстови етикети под иконите в навигационната лента",
     "startupSection": "Начален раздел",
     "showExploreTab": "Показване на раздела „Открий“",
-    "showExploreTabDescription": "Показва раздела „Открий“ със съдържание от Seerr и свързаните тракери",
+    "showExploreTabDescription": "Показване на раздела „Разгледай“ със съдържание от Seerr",
     "liveTvDefaultFavorites": "По подразбиране към любими канали",
     "liveTvDefaultFavoritesDescription": "Показвай само любими канали при отваряне на телевизия на живо",
     "general": "Общи",
@@ -610,7 +609,6 @@
     "favorite": "Добави в любими",
     "favorited": "Добавено в любими",
     "saved": "Запазено",
-    "notAvailable": "Няма намерено съвпадение",
     "noConnectedServices": "Свържи услуга от настройките, за да оценяваш и в нея."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Един запис за вход е повреден и не може да бъде прочетен. Ремонтът премахва само него; останалите ви настройки не се пипат.",
     "repairBodySignInsKept": "Сървърите и профилите ви трябва да останат вписани.",
     "repairBodySignInsLost": "Ключът, защитаващ запазените ви вписвания, не може да бъде възстановен от този файл, така че ще трябва да се впишете отново във всеки сървър и профил. Нищо на медийния ви сървър не се засяга.",
-    "repairBodySessionsUncertain": "Трекърите (MAL, AniList, Simkl, Trakt) и Seerr се съхраняват отделно и може да оцелеят или не. Plezy ще ви каже точно какво е запазил.",
+    "repairBodySessionsUncertain": "Seerr се съхранява отделно и може да не се запази. Plezy ще ви каже точно какво е запазено.",
     "repairConfirm": "Ремонтирай",
     "repairSucceeded": "Хранилището е ремонтирано",
     "repairNeedsRestart": "Хранилището е ремонтирано — изисква се рестартиране",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Ремонтът се провали",
     "repairKeptSignIns": "Сървърите и профилите ви са все още вписани.",
     "repairLostSignIns": "Ключът, защитаващ запазените ви вписвания, не можа да бъде възстановен. Ще трябва да се впишете отново във всеки сървър и профил.",
-    "repairLostSessions": "Поне една връзка с трекър или Seerr беше загубена и трябва да бъде възстановена.",
+    "repairLostSessions": "Връзката със Seerr е изгубена и трябва да се свърже отново.",
     "backupTitle": "Запазено е копие на повредения файл",
     "backupWarning": "То съдържа вашите данни за вписване. Не го качвайте и не го споделяйте.",
     "deleteBackup": "Изтрий копието",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "ТВ програмата не можа да бъде презаредена",
     "rulesProcessRequested": "Заявена е преоценка на правилата",
     "rulesProcessFailed": "Правилата за записване не можаха да бъдат обработени отново",
-    "recordShow": "Запиши предаването",
     "recordSettings": {
       "startEarly": "Започване по-рано (секунди)",
       "endLate": "Приключване по-късно (секунди)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Епизоди за запазване",
       "keepUpToHint": "0 запазва всички епизоди"
     },
-    "startingInMinutes": "Започва след ${minutes} мин",
-    "dayAtTime": "${day} в ${time}",
     "invalidPlaybackData": "${product} върна невалидни данни за възпроизвеждане на телевизия на живо",
     "failedToStartChannel": "Каналът на живо не можа да бъде пуснат",
     "failedToBuildStreamUrl": "URL за потока не можа да бъде създаден",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "Да се изтрие ли \"${title}\"? Това не може да бъде отменено.",
     "deleted": "Колекцията е изтрита",
     "deleteFailed": "Неуспешно изтриване на колекция",
-    "deleteFailedWithError": "Неуспешно изтриване на колекция: ${error}",
-    "selectCollection": "Избери колекция",
-    "searchCollections": "Търсене на колекции..."
+    "deleteFailedWithError": "Неуспешно изтриване на колекция: ${error}"
   },
   "playlists": {
     "title": "Плейлисти",
@@ -1985,17 +1978,6 @@
     "label": "Етикет",
     "quickTag": "Бърз таг..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Свързан",
-    "connectedAs": "Свързан като @${username}",
-    "disconnectConfirm": "Да се прекъсне ли Trakt акаунтът?",
-    "disconnectConfirmBody": "Plezy ще спре да изпраща събития към Trakt. Можете да се свържете отново по всяко време.",
-    "scrobble": "Скроблиране в реално време",
-    "scrobbleDescription": "Изпращай събития за пускане, пауза и спиране към Trakt по време на възпроизвеждане.",
-    "watchedSync": "Синхронизирай статус гледано",
-    "watchedSyncDescription": "Когато маркирате елементи като гледани в Plezy, те се маркират и в Trakt."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Свързване със Seerr",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Услуги",
-    "hubSubtitle": "Синхронизирай прогреса на гледане и заявявай нови заглавия.",
+    "hubSubtitle": "Заявявайте нови заглавия и свързвайте интеграции.",
     "integrations": "Интеграции",
     "notConnected": "Няма връзка",
     "connectedAs": "Свързан като @${username}",
-    "scrobble": "Проследявай прогреса автоматично",
-    "scrobbleDescription": "Обновявай списъка си, когато завършиш епизод или филм.",
-    "disconnectConfirm": "Да се прекъсне ли ${service}?",
-    "disconnectConfirmBody": "Plezy ще спре да обновява ${service}. Можете да се свържете отново по всяко време.",
-    "connectFailed": "Неуспешно свързване с ${service}. Опитайте отново.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Активиране на Plezy в ${service}",
-      "instructions": "Сканирайте QR кода или посетете адреса по-долу и въведете този код:",
-      "openToActivate": "Отворете ${service}, за да активирате",
-      "copyCode": "Копирай кода за активиране",
-      "waitingForAuthorization": "Изчакване на оторизация…",
-      "codeCopied": "Кодът е копиран"
-    },
-    "oauthProxy": {
-      "title": "Вход в ${service}",
-      "body": "Сканирайте този QR код или отворете URL-а на което и да е устройство.",
-      "openToSignIn": "Отворете ${service}, за да влезете"
-    },
-    "pendingAuth": {
-      "copyUrl": "Копирай URL адреса за вход",
-      "urlCopied": "URL адресът е копиран"
-    },
-    "libraryFilter": {
-      "title": "Филтър на библиотеките",
-      "subtitleAllSyncing": "Синхронизират се всички библиотеки",
-      "subtitleNoneSyncing": "Нищо не се синхронизира",
-      "subtitleBlocked": "${count} блокирани",
-      "subtitleAllowed": "${count} разрешени",
-      "mode": "Режим на филтъра",
-      "modeBlacklist": "Списък за изключване",
-      "modeWhitelist": "Списък за включване",
-      "modeHintBlacklist": "Синхронизирай всички библиотеки освен отметнатите по-долу.",
-      "modeHintWhitelist": "Синхронизирай само отметнатите по-долу библиотеки.",
-      "libraries": "Библиотеки",
-      "noLibraries": "Няма налични библиотеки"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

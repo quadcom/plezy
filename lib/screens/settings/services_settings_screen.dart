@@ -15,11 +15,9 @@ import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_section.dart';
 import 'seerr_connect_screen.dart';
 import 'seerr_settings_screen.dart';
-import 'tracker_service_info.dart';
 
-/// Unified hub for all connected services: the watch-progress trackers
-/// (Trakt, MyAnimeList, AniList, Simkl) and the Seerr request server. Each
-/// row opens its service-specific settings screen.
+/// Hub for connected services: the Seerr request server (its row opens the
+/// Seerr settings) and the integrations (Discord Rich Presence).
 class ServicesSettingsScreen extends StatelessWidget {
   const ServicesSettingsScreen({super.key});
 
@@ -39,7 +37,7 @@ class ServicesSettingsScreen extends StatelessWidget {
                 ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
-            SettingsGroup(children: [for (final info in TrackerServiceInfo.all) _TrackerHubRow(info), _seerr()]),
+            SettingsGroup(children: [_seerr()]),
             if (DiscordRPCService.isAvailable)
               SettingsGroup(
                 title: t.services.integrations,
@@ -74,31 +72,6 @@ class ServicesSettingsScreen extends StatelessWidget {
       },
     ),
   );
-}
-
-/// Hub row for a watch tracker. Owns the `watch` on that service's account
-/// provider so only this row rebuilds when the connection state changes.
-class _TrackerHubRow extends StatelessWidget {
-  final TrackerServiceInfo info;
-
-  const _TrackerHubRow(this.info);
-
-  @override
-  Widget build(BuildContext context) {
-    final connected = info.isConnected(context);
-    return _ServiceHubRow(
-      leading: CatalogSourceLogo(info.logoSource, size: 24),
-      title: info.displayName,
-      username: connected ? info.username(context) : null,
-      onTap: () {
-        if (connected) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => info.buildSettingsScreen()));
-        } else {
-          info.startConnection(context);
-        }
-      },
-    );
-  }
 }
 
 class _ServiceHubRow extends StatelessWidget {

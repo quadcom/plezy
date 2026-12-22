@@ -30,7 +30,6 @@
     "delete": "Törlés",
     "edit": "Szerkesztés",
     "shuffle": "Véletlenszerű lejátszás",
-    "createNew": "Új létrehozása",
     "connect": "Csatlakozás",
     "disconnect": "Kapcsolat bontása",
     "play": "Lejátszás",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Megjeleníti a Discordon, hogy éppen mit nézel",
     "services": "Szolgáltatások",
-    "servicesDescription": "Trakt, MyAnimeList, Seerr és egyéb szolgáltatások csatlakoztatása",
+    "servicesDescription": "Seerr és más szolgáltatások csatlakoztatása",
     "manageLibrariesDescription": "Könyvtárak sorrendjének módosítása és elrejtése",
     "companionRemoteServer": "Kísérőtávirányító szervere",
     "companionRemoteServerDescription": "Lehetővé teszi, hogy a hálózaton lévő mobileszközökről vezéreld az alkalmazást",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Szöveges címkék megjelenítése a navigációs sáv ikonjai alatt",
     "startupSection": "Indítási oldal",
     "showExploreTab": "Felfedezés lap megjelenítése",
-    "showExploreTabDescription": "A Seerr és a csatlakoztatott követők tartalmait megjelenítő Felfedezés lap megjelenítése",
+    "showExploreTabDescription": "A Felfedezés lap megjelenítése a Seerr tartalmaival",
     "liveTvDefaultFavorites": "Kedvenc csatornák alapértelmezés szerint",
     "liveTvDefaultFavoritesDescription": "Csak a kedvenc csatornák megjelenítése az Élő TV megnyitásakor",
     "general": "Általános",
@@ -610,7 +609,6 @@
     "favorite": "Kedvenc",
     "favorited": "Kedvencekhez hozzáadva",
     "saved": "Mentve",
-    "notAvailable": "Nincs találat",
     "noConnectedServices": "Az értékeléshez csatlakoztass egy szolgáltatást a Beállításokban."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Egy mentett bejelentkezés sérült, és nem olvasható. A javítás csak azt távolítja el; a többi beállítása érintetlen marad.",
     "repairBodySignInsKept": "A szervereinek és profiljainak bejelentkezve kell maradniuk.",
     "repairBodySignInsLost": "A mentett bejelentkezéseket védő kulcs nem nyerhető vissza ebből a fájlból, ezért minden szerverre és profilba újra be kell jelentkeznie. A médiaszerveren semmi nem érintett.",
-    "repairBodySessionsUncertain": "A nyomkövetők (MAL, AniList, Simkl, Trakt) és a Seerr külön vannak tárolva, és megmaradhatnak vagy nem. A Plezy pontosan megmondja, mit őrzött meg.",
+    "repairBodySessionsUncertain": "A Seerr külön van tárolva, és lehet, hogy nem marad meg. A Plezy pontosan megmondja, mit tartott meg.",
     "repairConfirm": "Javítás",
     "repairSucceeded": "A tárhely javítva",
     "repairNeedsRestart": "A tárhely javítva – újraindítás szükséges",
@@ -1194,7 +1192,7 @@
     "repairFailed": "A javítás nem sikerült",
     "repairKeptSignIns": "A szerverei és profiljai továbbra is be vannak jelentkezve.",
     "repairLostSignIns": "A mentett bejelentkezéseket védő kulcs nem volt visszanyerhető. Minden szerverre és profilba újra be kell jelentkeznie.",
-    "repairLostSessions": "Legalább egy nyomkövető- vagy Seerr-kapcsolat elveszett, és újra kell csatlakoztatni.",
+    "repairLostSessions": "A Seerr-kapcsolat elveszett, újra kell csatlakoztatni.",
     "backupTitle": "A sérült fájlról másolat készült",
     "backupWarning": "Bejelentkezési adatait tartalmazza. Ne töltse fel és ne ossza meg.",
     "deleteBackup": "Másolat törlése",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Nem sikerült frissíteni a műsorújságot",
     "rulesProcessRequested": "Szabályok újraértékelése kérve",
     "rulesProcessFailed": "Nem sikerült újra kiértékelni a felvételi szabályokat",
-    "recordShow": "Műsor rögzítése",
     "recordSettings": {
       "startEarly": "Korábbi kezdés (másodperc)",
       "endLate": "Későbbi befejezés (másodperc)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Megtartandó epizódok",
       "keepUpToHint": "A 0 minden epizódot megtart"
     },
-    "startingInMinutes": "${minutes} perc múlva kezdődik",
-    "dayAtTime": "${day}, ${time}",
     "invalidPlaybackData": "A(z) ${product} érvénytelen Élő TV-lejátszási adatokat adott vissza",
     "failedToStartChannel": "Nem sikerült elindítani az élő csatornát",
     "failedToBuildStreamUrl": "Nem sikerült összeállítani a stream URL-címét",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "Törlöd a következőt: \"${title}\"? Ez nem vonható vissza.",
     "deleted": "Gyűjtemény törölve",
     "deleteFailed": "Nem sikerült a gyűjtemény törlése",
-    "deleteFailedWithError": "Nem sikerült a gyűjtemény törlése: ${error}",
-    "selectCollection": "Gyűjtemény kiválasztása",
-    "searchCollections": "Gyűjtemények keresése..."
+    "deleteFailedWithError": "Nem sikerült a gyűjtemény törlése: ${error}"
   },
   "playlists": {
     "title": "Lejátszási listák",
@@ -1985,17 +1978,6 @@
     "label": "Kiadó",
     "quickTag": "Gyors címke..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Csatlakoztatva",
-    "connectedAs": "@${username} néven csatlakoztatva",
-    "disconnectConfirm": "Leválasztod a Trakt-fiókot?",
-    "disconnectConfirmBody": "A Plezy nem küld több eseményt a Traktnak. Bármikor újracsatlakozhatsz.",
-    "scrobble": "Valós idejű scrobbling",
-    "scrobbleDescription": "Lejátszási, szüneteltetési és leállítási események küldése a Traktnak lejátszás közben.",
-    "watchedSync": "Megtekintési állapot szinkronizálása",
-    "watchedSyncDescription": "Ha egy elemet megtekintettként jelölsz meg a Plezyben, a Trakt is megtekintettként jelöli."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Seerr csatlakoztatása",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Szolgáltatások",
-    "hubSubtitle": "Megtekintési haladás szinkronizálása és új tartalmak igénylése.",
+    "hubSubtitle": "Kérj új címeket és csatlakoztass integrációkat.",
     "integrations": "Integrációk",
     "notConnected": "Nincs csatlakoztatva",
     "connectedAs": "@${username} néven csatlakoztatva",
-    "scrobble": "Haladás automatikus követése",
-    "scrobbleDescription": "Lista frissítése, amikor befejezel egy epizódot vagy filmet.",
-    "disconnectConfirm": "Leválasztod a(z) ${service} szolgáltatást?",
-    "disconnectConfirmBody": "A Plezy nem frissíti többé a(z) ${service} adatait. Bármikor újracsatlakozhatsz.",
-    "connectFailed": "Nem sikerült csatlakozni a következőhöz: ${service}. Próbáld újra.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Plezy aktiválása a következőn: ${service}",
-      "instructions": "Olvasd be a QR-kódot, vagy nyisd meg az alábbi címet, és írd be ezt a kódot:",
-      "openToActivate": "Nyisd meg a(z) ${service} oldalt az aktiváláshoz",
-      "copyCode": "Aktiválási kód másolása",
-      "waitingForAuthorization": "Várakozás az engedélyezésre…",
-      "codeCopied": "Kód másolva"
-    },
-    "oauthProxy": {
-      "title": "Bejelentkezés ide: ${service}",
-      "body": "Olvasd be ezt a QR-kódot vagy nyisd meg az URL-t bármelyik eszközön.",
-      "openToSignIn": "Nyisd meg a(z) ${service} oldalt a bejelentkezéshez"
-    },
-    "pendingAuth": {
-      "copyUrl": "Bejelentkezési URL másolása",
-      "urlCopied": "URL másolva"
-    },
-    "libraryFilter": {
-      "title": "Könyvtárszűrő",
-      "subtitleAllSyncing": "Minden könyvtár szinkronizálása",
-      "subtitleNoneSyncing": "Nincs szinkronizálás",
-      "subtitleBlocked": "${count} kizárva",
-      "subtitleAllowed": "${count} engedélyezve",
-      "mode": "Szűrési mód",
-      "modeBlacklist": "Tiltólista",
-      "modeWhitelist": "Engedélyezőlista",
-      "modeHintBlacklist": "Minden könyvtár szinkronizálása az alább bejelöltek kivételével.",
-      "modeHintWhitelist": "Csak az alább bejelölt könyvtárak szinkronizálása.",
-      "libraries": "Könyvtárak",
-      "noLibraries": "Nincsenek elérhető könyvtárak"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

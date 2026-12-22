@@ -83,7 +83,6 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$hu performanceOverlay = _Translations$performanceOverlay$hu._(_root);
 	@override late final _Translations$externalPlayer$hu externalPlayer = _Translations$externalPlayer$hu._(_root);
 	@override late final _Translations$metadataEdit$hu metadataEdit = _Translations$metadataEdit$hu._(_root);
-	@override late final _Translations$trakt$hu trakt = _Translations$trakt$hu._(_root);
 	@override late final _Translations$seerr$hu seerr = _Translations$seerr$hu._(_root);
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$hu extends Translations$common$en {
 	@override String get delete => 'Törlés';
 	@override String get edit => 'Szerkesztés';
 	@override String get shuffle => 'Véletlenszerű lejátszás';
-	@override String get createNew => 'Új létrehozása';
 	@override String get connect => 'Csatlakozás';
 	@override String get disconnect => 'Kapcsolat bontása';
 	@override String get play => 'Lejátszás';
@@ -416,7 +414,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Megjeleníti a Discordon, hogy éppen mit nézel';
 	@override String get services => 'Szolgáltatások';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr és egyéb szolgáltatások csatlakoztatása';
+	@override String get servicesDescription => 'Seerr és más szolgáltatások csatlakoztatása';
 	@override String get manageLibrariesDescription => 'Könyvtárak sorrendjének módosítása és elrejtése';
 	@override String get companionRemoteServer => 'Kísérőtávirányító szervere';
 	@override String get companionRemoteServerDescription => 'Lehetővé teszi, hogy a hálózaton lévő mobileszközökről vezéreld az alkalmazást';
@@ -473,7 +471,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Szöveges címkék megjelenítése a navigációs sáv ikonjai alatt';
 	@override String get startupSection => 'Indítási oldal';
 	@override String get showExploreTab => 'Felfedezés lap megjelenítése';
-	@override String get showExploreTabDescription => 'A Seerr és a csatlakoztatott követők tartalmait megjelenítő Felfedezés lap megjelenítése';
+	@override String get showExploreTabDescription => 'A Felfedezés lap megjelenítése a Seerr tartalmaival';
 	@override String get liveTvDefaultFavorites => 'Kedvenc csatornák alapértelmezés szerint';
 	@override String get liveTvDefaultFavoritesDescription => 'Csak a kedvenc csatornák megjelenítése az Élő TV megnyitásakor';
 	@override String get general => 'Általános';
@@ -730,7 +728,6 @@ class _Translations$rateSheet$hu extends Translations$rateSheet$en {
 	@override String get favorite => 'Kedvenc';
 	@override String get favorited => 'Kedvencekhez hozzáadva';
 	@override String get saved => 'Mentve';
-	@override String get notAvailable => 'Nincs találat';
 	@override String get noConnectedServices => 'Az értékeléshez csatlakoztass egy szolgáltatást a Beállításokban.';
 }
 
@@ -1314,7 +1311,7 @@ class _Translations$startup$hu extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Egy mentett bejelentkezés sérült, és nem olvasható. A javítás csak azt távolítja el; a többi beállítása érintetlen marad.';
 	@override String get repairBodySignInsKept => 'A szervereinek és profiljainak bejelentkezve kell maradniuk.';
 	@override String get repairBodySignInsLost => 'A mentett bejelentkezéseket védő kulcs nem nyerhető vissza ebből a fájlból, ezért minden szerverre és profilba újra be kell jelentkeznie. A médiaszerveren semmi nem érintett.';
-	@override String get repairBodySessionsUncertain => 'A nyomkövetők (MAL, AniList, Simkl, Trakt) és a Seerr külön vannak tárolva, és megmaradhatnak vagy nem. A Plezy pontosan megmondja, mit őrzött meg.';
+	@override String get repairBodySessionsUncertain => 'A Seerr külön van tárolva, és lehet, hogy nem marad meg. A Plezy pontosan megmondja, mit tartott meg.';
 	@override String get repairConfirm => 'Javítás';
 	@override String get repairSucceeded => 'A tárhely javítva';
 	@override String get repairNeedsRestart => 'A tárhely javítva – újraindítás szükséges';
@@ -1323,7 +1320,7 @@ class _Translations$startup$hu extends Translations$startup$en {
 	@override String get repairFailed => 'A javítás nem sikerült';
 	@override String get repairKeptSignIns => 'A szerverei és profiljai továbbra is be vannak jelentkezve.';
 	@override String get repairLostSignIns => 'A mentett bejelentkezéseket védő kulcs nem volt visszanyerhető. Minden szerverre és profilba újra be kell jelentkeznie.';
-	@override String get repairLostSessions => 'Legalább egy nyomkövető- vagy Seerr-kapcsolat elveszett, és újra kell csatlakoztatni.';
+	@override String get repairLostSessions => 'A Seerr-kapcsolat elveszett, újra kell csatlakoztatni.';
 	@override String get backupTitle => 'A sérült fájlról másolat készült';
 	@override String get backupWarning => 'Bejelentkezési adatait tartalmazza. Ne töltse fel és ne ossza meg.';
 	@override String get deleteBackup => 'Másolat törlése';
@@ -1490,10 +1487,7 @@ class _Translations$liveTv$hu extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Nem sikerült frissíteni a műsorújságot';
 	@override String get rulesProcessRequested => 'Szabályok újraértékelése kérve';
 	@override String get rulesProcessFailed => 'Nem sikerült újra kiértékelni a felvételi szabályokat';
-	@override String get recordShow => 'Műsor rögzítése';
 	@override late final _Translations$liveTv$recordSettings$hu recordSettings = _Translations$liveTv$recordSettings$hu._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes} perc múlva kezdődik';
-	@override String dayAtTime({required Object day, required Object time}) => '${day}, ${time}';
 	@override String invalidPlaybackData({required Object product}) => 'A(z) ${product} érvénytelen Élő TV-lejátszási adatokat adott vissza';
 	@override String get failedToStartChannel => 'Nem sikerült elindítani az élő csatornát';
 	@override String get failedToBuildStreamUrl => 'Nem sikerült összeállítani a stream URL-címét';
@@ -1516,8 +1510,6 @@ class _Translations$collections$hu extends Translations$collections$en {
 	@override String get deleted => 'Gyűjtemény törölve';
 	@override String get deleteFailed => 'Nem sikerült a gyűjtemény törlése';
 	@override String deleteFailedWithError({required Object error}) => 'Nem sikerült a gyűjtemény törlése: ${error}';
-	@override String get selectCollection => 'Gyűjtemény kiválasztása';
-	@override String get searchCollections => 'Gyűjtemények keresése...';
 }
 
 // Path: playlists
@@ -1971,24 +1963,6 @@ class _Translations$metadataEdit$hu extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Gyors címke...';
 }
 
-// Path: trakt
-class _Translations$trakt$hu extends Translations$trakt$en {
-	_Translations$trakt$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Csatlakoztatva';
-	@override String connectedAs({required Object username}) => '@${username} néven csatlakoztatva';
-	@override String get disconnectConfirm => 'Leválasztod a Trakt-fiókot?';
-	@override String get disconnectConfirmBody => 'A Plezy nem küld több eseményt a Traktnak. Bármikor újracsatlakozhatsz.';
-	@override String get scrobble => 'Valós idejű scrobbling';
-	@override String get scrobbleDescription => 'Lejátszási, szüneteltetési és leállítási események küldése a Traktnak lejátszás közben.';
-	@override String get watchedSync => 'Megtekintési állapot szinkronizálása';
-	@override String get watchedSyncDescription => 'Ha egy elemet megtekintettként jelölsz meg a Plezyben, a Trakt is megtekintettként jelöli.';
-}
-
 // Path: seerr
 class _Translations$seerr$hu extends Translations$seerr$en {
 	_Translations$seerr$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -2055,20 +2029,11 @@ class _Translations$services$hu extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Szolgáltatások';
-	@override String get hubSubtitle => 'Megtekintési haladás szinkronizálása és új tartalmak igénylése.';
+	@override String get hubSubtitle => 'Kérj új címeket és csatlakoztass integrációkat.';
 	@override String get integrations => 'Integrációk';
 	@override String get notConnected => 'Nincs csatlakoztatva';
 	@override String connectedAs({required Object username}) => '@${username} néven csatlakoztatva';
-	@override String get scrobble => 'Haladás automatikus követése';
-	@override String get scrobbleDescription => 'Lista frissítése, amikor befejezel egy epizódot vagy filmet.';
-	@override String disconnectConfirm({required Object service}) => 'Leválasztod a(z) ${service} szolgáltatást?';
-	@override String disconnectConfirmBody({required Object service}) => 'A Plezy nem frissíti többé a(z) ${service} adatait. Bármikor újracsatlakozhatsz.';
-	@override String connectFailed({required Object service}) => 'Nem sikerült csatlakozni a következőhöz: ${service}. Próbáld újra.';
 	@override late final _Translations$services$names$hu names = _Translations$services$names$hu._(_root);
-	@override late final _Translations$services$deviceCode$hu deviceCode = _Translations$services$deviceCode$hu._(_root);
-	@override late final _Translations$services$oauthProxy$hu oauthProxy = _Translations$services$oauthProxy$hu._(_root);
-	@override late final _Translations$services$pendingAuth$hu pendingAuth = _Translations$services$pendingAuth$hu._(_root);
-	@override late final _Translations$services$libraryFilter$hu libraryFilter = _Translations$services$libraryFilter$hu._(_root);
 }
 
 // Path: addServer
@@ -2986,70 +2951,7 @@ class _Translations$services$names$hu extends Translations$services$names$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$hu extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plezy aktiválása a következőn: ${service}';
-	@override String get instructions => 'Olvasd be a QR-kódot, vagy nyisd meg az alábbi címet, és írd be ezt a kódot:';
-	@override String openToActivate({required Object service}) => 'Nyisd meg a(z) ${service} oldalt az aktiváláshoz';
-	@override String get copyCode => 'Aktiválási kód másolása';
-	@override String get waitingForAuthorization => 'Várakozás az engedélyezésre…';
-	@override String get codeCopied => 'Kód másolva';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$hu extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Bejelentkezés ide: ${service}';
-	@override String get body => 'Olvasd be ezt a QR-kódot vagy nyisd meg az URL-t bármelyik eszközön.';
-	@override String openToSignIn({required Object service}) => 'Nyisd meg a(z) ${service} oldalt a bejelentkezéshez';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$hu extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Bejelentkezési URL másolása';
-	@override String get urlCopied => 'URL másolva';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$hu extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Könyvtárszűrő';
-	@override String get subtitleAllSyncing => 'Minden könyvtár szinkronizálása';
-	@override String get subtitleNoneSyncing => 'Nincs szinkronizálás';
-	@override String subtitleBlocked({required Object count}) => '${count} kizárva';
-	@override String subtitleAllowed({required Object count}) => '${count} engedélyezve';
-	@override String get mode => 'Szűrési mód';
-	@override String get modeBlacklist => 'Tiltólista';
-	@override String get modeWhitelist => 'Engedélyezőlista';
-	@override String get modeHintBlacklist => 'Minden könyvtár szinkronizálása az alább bejelöltek kivételével.';
-	@override String get modeHintWhitelist => 'Csak az alább bejelölt könyvtárak szinkronizálása.';
-	@override String get libraries => 'Könyvtárak';
-	@override String get noLibraries => 'Nincsenek elérhető könyvtárak';
 }
 
 // Path: pictureTuning.groups
@@ -3132,7 +3034,6 @@ extension on TranslationsHu {
 			'common.delete' => 'Törlés',
 			'common.edit' => 'Szerkesztés',
 			'common.shuffle' => 'Véletlenszerű lejátszás',
-			'common.createNew' => 'Új létrehozása',
 			'common.connect' => 'Csatlakozás',
 			'common.disconnect' => 'Kapcsolat bontása',
 			'common.play' => 'Lejátszás',
@@ -3397,7 +3298,7 @@ extension on TranslationsHu {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Megjeleníti a Discordon, hogy éppen mit nézel',
 			'settings.services' => 'Szolgáltatások',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr és egyéb szolgáltatások csatlakoztatása',
+			'settings.servicesDescription' => 'Seerr és más szolgáltatások csatlakoztatása',
 			'settings.manageLibrariesDescription' => 'Könyvtárak sorrendjének módosítása és elrejtése',
 			'settings.companionRemoteServer' => 'Kísérőtávirányító szervere',
 			'settings.companionRemoteServerDescription' => 'Lehetővé teszi, hogy a hálózaton lévő mobileszközökről vezéreld az alkalmazást',
@@ -3454,7 +3355,7 @@ extension on TranslationsHu {
 			'settings.showNavBarLabelsDescription' => 'Szöveges címkék megjelenítése a navigációs sáv ikonjai alatt',
 			'settings.startupSection' => 'Indítási oldal',
 			'settings.showExploreTab' => 'Felfedezés lap megjelenítése',
-			'settings.showExploreTabDescription' => 'A Seerr és a csatlakoztatott követők tartalmait megjelenítő Felfedezés lap megjelenítése',
+			'settings.showExploreTabDescription' => 'A Felfedezés lap megjelenítése a Seerr tartalmaival',
 			'settings.liveTvDefaultFavorites' => 'Kedvenc csatornák alapértelmezés szerint',
 			'settings.liveTvDefaultFavoritesDescription' => 'Csak a kedvenc csatornák megjelenítése az Élő TV megnyitásakor',
 			'settings.general' => 'Általános',
@@ -3618,9 +3519,9 @@ extension on TranslationsHu {
 			'fileInfo.optimizedForStreaming' => 'Adatfolyam-továbbításra optimalizálva',
 			'fileInfo.has64bitOffsets' => '64 bites eltolások',
 			'fileInfo.protocol' => 'Protokoll',
+			'fileInfo.mediaType' => 'Médiatípus',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Médiatípus',
 			'fileInfo.sourceKind' => 'Forrás típusa',
 			'fileInfo.optimizedVersion' => 'Optimalizált verzió',
 			'fileInfo.optimizationTarget' => 'Optimalizálási cél',
@@ -3683,7 +3584,6 @@ extension on TranslationsHu {
 			'rateSheet.favorite' => 'Kedvenc',
 			'rateSheet.favorited' => 'Kedvencekhez hozzáadva',
 			'rateSheet.saved' => 'Mentve',
-			'rateSheet.notAvailable' => 'Nincs találat',
 			'rateSheet.noConnectedServices' => 'Az értékeléshez csatlakoztass egy szolgáltatást a Beállításokban.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV-sorozat',
@@ -4132,10 +4032,10 @@ extension on TranslationsHu {
 			'libraries.sortLabels.premiereDate' => 'Premier dátuma',
 			'libraries.sortLabels.startDate' => 'Kezdés dátuma',
 			'libraries.sortLabels.airTime' => 'Adásidő',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Stúdió',
 			'libraries.sortLabels.random' => 'Véletlenszerű',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Utolsó epizód hozzáadásának dátuma',
 			'libraries.sortLabels.dateDownloaded' => 'Letöltés dátuma',
 			'libraries.sortLabels.size' => 'Méret',
@@ -4168,7 +4068,7 @@ extension on TranslationsHu {
 			'startup.repairBodyOneCredential' => 'Egy mentett bejelentkezés sérült, és nem olvasható. A javítás csak azt távolítja el; a többi beállítása érintetlen marad.',
 			'startup.repairBodySignInsKept' => 'A szervereinek és profiljainak bejelentkezve kell maradniuk.',
 			'startup.repairBodySignInsLost' => 'A mentett bejelentkezéseket védő kulcs nem nyerhető vissza ebből a fájlból, ezért minden szerverre és profilba újra be kell jelentkeznie. A médiaszerveren semmi nem érintett.',
-			'startup.repairBodySessionsUncertain' => 'A nyomkövetők (MAL, AniList, Simkl, Trakt) és a Seerr külön vannak tárolva, és megmaradhatnak vagy nem. A Plezy pontosan megmondja, mit őrzött meg.',
+			'startup.repairBodySessionsUncertain' => 'A Seerr külön van tárolva, és lehet, hogy nem marad meg. A Plezy pontosan megmondja, mit tartott meg.',
 			'startup.repairConfirm' => 'Javítás',
 			'startup.repairSucceeded' => 'A tárhely javítva',
 			'startup.repairNeedsRestart' => 'A tárhely javítva – újraindítás szükséges',
@@ -4177,7 +4077,7 @@ extension on TranslationsHu {
 			'startup.repairFailed' => 'A javítás nem sikerült',
 			'startup.repairKeptSignIns' => 'A szerverei és profiljai továbbra is be vannak jelentkezve.',
 			'startup.repairLostSignIns' => 'A mentett bejelentkezéseket védő kulcs nem volt visszanyerhető. Minden szerverre és profilba újra be kell jelentkeznie.',
-			'startup.repairLostSessions' => 'Legalább egy nyomkövető- vagy Seerr-kapcsolat elveszett, és újra kell csatlakoztatni.',
+			'startup.repairLostSessions' => 'A Seerr-kapcsolat elveszett, újra kell csatlakoztatni.',
 			'startup.backupTitle' => 'A sérült fájlról másolat készült',
 			'startup.backupWarning' => 'Bejelentkezési adatait tartalmazza. Ne töltse fel és ne ossza meg.',
 			'startup.deleteBackup' => 'Másolat törlése',
@@ -4408,7 +4308,6 @@ extension on TranslationsHu {
 			'liveTv.guideReloadFailed' => 'Nem sikerült frissíteni a műsorújságot',
 			'liveTv.rulesProcessRequested' => 'Szabályok újraértékelése kérve',
 			'liveTv.rulesProcessFailed' => 'Nem sikerült újra kiértékelni a felvételi szabályokat',
-			'liveTv.recordShow' => 'Műsor rögzítése',
 			'liveTv.recordSettings.startEarly' => 'Korábbi kezdés (másodperc)',
 			'liveTv.recordSettings.endLate' => 'Későbbi befejezés (másodperc)',
 			'liveTv.recordSettings.newOnly' => 'Csak új epizódok',
@@ -4417,8 +4316,6 @@ extension on TranslationsHu {
 			'liveTv.recordSettings.skipInLibrary' => 'A könyvtárban már meglévő epizódok kihagyása',
 			'liveTv.recordSettings.keepUpTo' => 'Megtartandó epizódok',
 			'liveTv.recordSettings.keepUpToHint' => 'A 0 minden epizódot megtart',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} perc múlva kezdődik',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => 'A(z) ${product} érvénytelen Élő TV-lejátszási adatokat adott vissza',
 			'liveTv.failedToStartChannel' => 'Nem sikerült elindítani az élő csatornát',
 			'liveTv.failedToBuildStreamUrl' => 'Nem sikerült összeállítani a stream URL-címét',
@@ -4432,8 +4329,6 @@ extension on TranslationsHu {
 			'collections.deleted' => 'Gyűjtemény törölve',
 			'collections.deleteFailed' => 'Nem sikerült a gyűjtemény törlése',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Nem sikerült a gyűjtemény törlése: ${error}',
-			'collections.selectCollection' => 'Gyűjtemény kiválasztása',
-			'collections.searchCollections' => 'Gyűjtemények keresése...',
 			'playlists.title' => 'Lejátszási listák',
 			'playlists.playlist' => 'Lejátszási lista',
 			'playlists.noPlaylists' => 'Nem találhatók lejátszási listák',
@@ -4646,8 +4541,6 @@ extension on TranslationsHu {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Az Adatforgalom-csökkentő be van kapcsolva, ezért mobiladat-kapcsolaton nem működnek a háttérbeli letöltések. Wi-Fi-n továbbra is működniük kell.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'A letöltések többször leálltak, miközben a Plezy a háttérben futott. Ellenőrizd a Plezy akkumulátor- vagy háttérhasználati beállításait.',
 			'downloads.backgroundWarning.openSettings' => 'Beállítások megnyitása',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Eszközspecifikus segítség',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Nézd meg az eszközödhöz tartozó lépéseket, vagy ha a probléma továbbra is fennáll, küldj naplót a Beállítások › Naplók megtekintése menüből.',
 			'downloads.backgroundWarning.dialogTitle' => 'A letöltések nem biztos, hogy befejeződnek',
@@ -4655,6 +4548,8 @@ extension on TranslationsHu {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Előbb javítom',
 			'downloads.backgroundWarning.statusTile' => 'Háttérbeli letöltések',
 			'downloads.backgroundWarning.statusOk' => 'Futhat a háttérben',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'A rendszerbeállítások blokkolják',
 			'downloads.backgroundWarning.statusDegraded' => 'A rendszerbeállítások korlátozzák',
 			'downloads.backgroundWarning.statusUnknown' => 'Még nincs ellenőrizve',
@@ -4883,15 +4778,6 @@ extension on TranslationsHu {
 			'metadataEdit.country' => 'Ország',
 			'metadataEdit.label' => 'Kiadó',
 			'metadataEdit.quickTag' => 'Gyors címke...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Csatlakoztatva',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} néven csatlakoztatva',
-			'trakt.disconnectConfirm' => 'Leválasztod a Trakt-fiókot?',
-			'trakt.disconnectConfirmBody' => 'A Plezy nem küld több eseményt a Traktnak. Bármikor újracsatlakozhatsz.',
-			'trakt.scrobble' => 'Valós idejű scrobbling',
-			'trakt.scrobbleDescription' => 'Lejátszási, szüneteltetési és leállítási események küldése a Traktnak lejátszás közben.',
-			'trakt.watchedSync' => 'Megtekintési állapot szinkronizálása',
-			'trakt.watchedSyncDescription' => 'Ha egy elemet megtekintettként jelölsz meg a Plezyben, a Trakt is megtekintettként jelöli.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Seerr csatlakoztatása',
 			'seerr.serverUrl' => 'Szerver URL-címe',
@@ -4942,43 +4828,11 @@ extension on TranslationsHu {
 			'seerr.permissionDenied' => 'A Seerr elutasította ezt a műveletet: a fiókod már nem rendelkezik a szükséges jogosultsággal',
 			'seerr.permissionRevoked' => 'Már nincs jogosultságod ennek az igényléséhez',
 			'services.title' => 'Szolgáltatások',
-			'services.hubSubtitle' => 'Megtekintési haladás szinkronizálása és új tartalmak igénylése.',
+			'services.hubSubtitle' => 'Kérj új címeket és csatlakoztass integrációkat.',
 			'services.integrations' => 'Integrációk',
 			'services.notConnected' => 'Nincs csatlakoztatva',
 			'services.connectedAs' => ({required Object username}) => '@${username} néven csatlakoztatva',
-			'services.scrobble' => 'Haladás automatikus követése',
-			'services.scrobbleDescription' => 'Lista frissítése, amikor befejezel egy epizódot vagy filmet.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Leválasztod a(z) ${service} szolgáltatást?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'A Plezy nem frissíti többé a(z) ${service} adatait. Bármikor újracsatlakozhatsz.',
-			'services.connectFailed' => ({required Object service}) => 'Nem sikerült csatlakozni a következőhöz: ${service}. Próbáld újra.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Plezy aktiválása a következőn: ${service}',
-			'services.deviceCode.instructions' => 'Olvasd be a QR-kódot, vagy nyisd meg az alábbi címet, és írd be ezt a kódot:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Nyisd meg a(z) ${service} oldalt az aktiváláshoz',
-			'services.deviceCode.copyCode' => 'Aktiválási kód másolása',
-			'services.deviceCode.waitingForAuthorization' => 'Várakozás az engedélyezésre…',
-			'services.deviceCode.codeCopied' => 'Kód másolva',
-			'services.oauthProxy.title' => ({required Object service}) => 'Bejelentkezés ide: ${service}',
-			'services.oauthProxy.body' => 'Olvasd be ezt a QR-kódot vagy nyisd meg az URL-t bármelyik eszközön.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Nyisd meg a(z) ${service} oldalt a bejelentkezéshez',
-			'services.pendingAuth.copyUrl' => 'Bejelentkezési URL másolása',
-			'services.pendingAuth.urlCopied' => 'URL másolva',
-			'services.libraryFilter.title' => 'Könyvtárszűrő',
-			'services.libraryFilter.subtitleAllSyncing' => 'Minden könyvtár szinkronizálása',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Nincs szinkronizálás',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} kizárva',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} engedélyezve',
-			'services.libraryFilter.mode' => 'Szűrési mód',
-			'services.libraryFilter.modeBlacklist' => 'Tiltólista',
-			'services.libraryFilter.modeWhitelist' => 'Engedélyezőlista',
-			'services.libraryFilter.modeHintBlacklist' => 'Minden könyvtár szinkronizálása az alább bejelöltek kivételével.',
-			'services.libraryFilter.modeHintWhitelist' => 'Csak az alább bejelölt könyvtárak szinkronizálása.',
-			'services.libraryFilter.libraries' => 'Könyvtárak',
-			'services.libraryFilter.noLibraries' => 'Nincsenek elérhető könyvtárak',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} szerver hozzáadása',
 			'addServer.serverUrls' => 'Szerver URL-címei',
 			'addServer.serverUrlsHelper' => 'Több URL is megadható, vesszővel elválasztva.',
@@ -5160,8 +5014,6 @@ extension on TranslationsHu {
 			'calibration.aimDim' => 'Nagyon kevés fény: a vászonra mutat a mérő?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '${index}. mező / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'még ~${minutes} perc',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Vissza = mégse',
 			'calibration.patchWhite' => 'Fehér',
 			'calibration.patchBlack' => 'Fekete',

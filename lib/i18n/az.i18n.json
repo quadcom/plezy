@@ -30,7 +30,6 @@
     "delete": "Sil",
     "edit": "Düzəliş et",
     "shuffle": "Qarışdır",
-    "createNew": "Yenisini yarat",
     "connect": "Qoşul",
     "disconnect": "Əlaqəni kəs",
     "play": "Oynat",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Discord-da nəyə baxdığınızı göstərin",
     "services": "Xidmətlər",
-    "servicesDescription": "Trakt, MyAnimeList, Seerr və daha çoxunu qoşun",
+    "servicesDescription": "Seerr və digər xidmətləri qoşun",
     "manageLibrariesDescription": "Kitabxanaları yenidən sıralayın və gizlədin",
     "companionRemoteServer": "Köməkçi pult serveri",
     "companionRemoteServerDescription": "Şəbəkənizdəki mobil cihazların bu tətbiqi idarə etməsinə icazə verin",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Naviqasiya paneli ikonlarının altında mətni göstər",
     "startupSection": "Başlanğıc bölməsi",
     "showExploreTab": "Kəşf et nişanını göstər",
-    "showExploreTabDescription": "Seerr və qoşulmuş izləmə xidmətlərindəki məzmunla Kəşf et nişanını göstər",
+    "showExploreTabDescription": "Kəşf et tabını Seerr məzmunu ilə göstər",
     "liveTvDefaultFavorites": "Canlı TV-də sevimli kanalları defolt et",
     "liveTvDefaultFavoritesDescription": "Canlı TV açıldıqda yalnız sevimli kanalları göstər",
     "general": "Ümumi",
@@ -610,7 +609,6 @@
     "favorite": "Sevimli",
     "favorited": "Sevimlilərə əlavə edildi",
     "saved": "Yadda saxlanıldı",
-    "notAvailable": "Uyğunluq tapılmadı",
     "noConnectedServices": "Orada qiymətləndirmək üçün Tənzimləmələrdən xidmət qoşun."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Bir saxlanmış daxil olma məlumatı zədələnib və oxuna bilmir. Təmir yalnız onu silir; digər tənzimləmələrinizə toxunulmur.",
     "repairBodySignInsKept": "Serverləriniz və profilləriniz daxil olmuş vəziyyətdə qalmalıdır.",
     "repairBodySignInsLost": "Saxlanmış daxil olmalarınızı qoruyan açar bu fayldan bərpa edilə bilmir, ona görə də hər serverə və profilə yenidən daxil olmalı olacaqsınız. Media serverinizdə heç nəyə təsir olunmur.",
-    "repairBodySessionsUncertain": "İzləyicilər (MAL, AniList, Simkl, Trakt) və Seerr ayrıca saxlanılır və qalıb-qalmayacaqları bəlli deyil. Plezy sizə nəyi saxladığını dəqiq bildirəcək.",
+    "repairBodySessionsUncertain": "Seerr ayrıca saxlanılır və qorunmaya bilər. Plezy nəyi saxladığını dəqiq deyəcək.",
     "repairConfirm": "Təmir et",
     "repairSucceeded": "Yaddaş təmir edildi",
     "repairNeedsRestart": "Yaddaş təmir edildi — yenidən başlatma tələb olunur",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Təmir uğursuz oldu",
     "repairKeptSignIns": "Serverləriniz və profilləriniz hələ də daxil olub.",
     "repairLostSignIns": "Saxlanmış daxil olmalarınızı qoruyan açar bərpa edilə bilmədi. Hər serverə və profilə yenidən daxil olmalı olacaqsınız.",
-    "repairLostSessions": "Ən azı bir izləyici və ya Seerr əlaqəsi itirildi və yenidən qoşulmalıdır.",
+    "repairLostSessions": "Seerr bağlantısı itdi və yenidən qoşulmalıdır.",
     "backupTitle": "Zədələnmiş faylın nüsxəsi saxlanıldı",
     "backupWarning": "O, daxil olma məlumatlarınızı ehtiva edir. Onu yükləməyin və ya paylaşmayın.",
     "deleteBackup": "Nüsxəni sil",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Bələdçi yenilənmədi",
     "rulesProcessRequested": "Qaydaların yenidən qiymətləndirilməsi tələb olundu",
     "rulesProcessFailed": "Yazı qaydaları yenidən qiymətləndirilmədi",
-    "recordShow": "Şounu yaz",
     "recordSettings": {
       "startEarly": "Erkən başla (saniyə)",
       "endLate": "Gec bitir (saniyə)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Saxlanılacaq epizodlar",
       "keepUpToHint": "0 bütün epizodları saxlayır"
     },
-    "startingInMinutes": "${minutes} dəq sonra başlayır",
-    "dayAtTime": "${day}, saat ${time}",
     "invalidPlaybackData": "${product} etibarsız Canlı TV oynatma məlumatı qaytardı",
     "failedToStartChannel": "Canlı kanalı başlatmaq olmadı",
     "failedToBuildStreamUrl": "Yayım URL-i yaratmaq olmadı",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "\"${title}\" silinsin? Bu əməliyyat geri qaytarıla bilməz.",
     "deleted": "Kolleksiya silindi",
     "deleteFailed": "Kolleksiya silinə bilmədi",
-    "deleteFailedWithError": "Kolleksiya silinə bilmədi: ${error}",
-    "selectCollection": "Kolleksiya seç",
-    "searchCollections": "Kolleksiyalarda axtar..."
+    "deleteFailedWithError": "Kolleksiya silinə bilmədi: ${error}"
   },
   "playlists": {
     "title": "Oynatma siyahıları",
@@ -1985,17 +1978,6 @@
     "label": "Etiket",
     "quickTag": "Sürətli etiket..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Qoşuldu",
-    "connectedAs": "@${username} olaraq qoşuldu",
-    "disconnectConfirm": "Trakt hesabı ayırılsın?",
-    "disconnectConfirmBody": "Plezy Trakt-a məlumat göndərməyi dayandıracaq.",
-    "scrobble": "Real vaxt rejimində izləmə",
-    "scrobbleDescription": "Oynatma zamanı Trakt-a məlumat göndər.",
-    "watchedSync": "Baxış statusunu eyniləşdir",
-    "watchedSyncDescription": "Plezy-də baxıldı işarələdikdə Trakt-da da işarələnsin."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Seerr qoş",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Xidmətlər",
-    "hubSubtitle": "İzləmə tərəqqisini eyniləşdirin və yeni başlıqlar sorğulayın.",
+    "hubSubtitle": "Yeni başlıqlar istəyin və inteqrasiyaları qoşun.",
     "integrations": "İnteqrasiyalar",
     "notConnected": "Qoşulmayıb",
     "connectedAs": "@${username} olaraq qoşuldu",
-    "scrobble": "Tərəqqini avtomatik izlə",
-    "scrobbleDescription": "Bir epizodu və ya filmi bitirdikdə siyahınızı yeniləyin.",
-    "disconnectConfirm": "${service} ayırılsın?",
-    "disconnectConfirmBody": "Plezy ${service} yeniləməyi dayandıracaq. İstənilən vaxt yenidən qoşula bilərsiniz.",
-    "connectFailed": "${service} qoşula bilmədi. Təzədən cəhd edin.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Plezy-ni ${service} üzərində aktivləşdirin",
-      "instructions": "QR kodunu skan edin və ya aşağıdakı ünvana keçib bu kodu daxil edin:",
-      "openToActivate": "Aktivləşdirmək üçün ${service} açın",
-      "copyCode": "Aktivləşdirmə kodunu kopyala",
-      "waitingForAuthorization": "Səlahiyyət gözlənilir…",
-      "codeCopied": "Kod kopyalandı"
-    },
-    "oauthProxy": {
-      "title": "${service} xidmətinə daxil olun",
-      "body": "Bu QR kodu skan edin və ya URL-i açın.",
-      "openToSignIn": "Daxil olmaq üçün ${service} açın"
-    },
-    "pendingAuth": {
-      "copyUrl": "Daxil olma URL-ini kopyala",
-      "urlCopied": "URL kopyalandı"
-    },
-    "libraryFilter": {
-      "title": "Kitabxana filtri",
-      "subtitleAllSyncing": "Bütün kitabxanalar eyniləşdirilir",
-      "subtitleNoneSyncing": "Heç nə eyniləşdirilmir",
-      "subtitleBlocked": "${count} bloklandı",
-      "subtitleAllowed": "${count} icazə verildi",
-      "mode": "Filtr rejimi",
-      "modeBlacklist": "Qara siyahı",
-      "modeWhitelist": "Ağ siyahı",
-      "modeHintBlacklist": "Aşağıda seçilənlərdən başqa bütün kitabxanaları eyniləşdir.",
-      "modeHintWhitelist": "Yalnız aşağıda seçilən kitabxanaları eyniləşdir.",
-      "libraries": "Kitabxanalar",
-      "noLibraries": "Kitabxana yoxdur"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

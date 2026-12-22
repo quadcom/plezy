@@ -83,7 +83,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$ru performanceOverlay = _Translations$performanceOverlay$ru._(_root);
 	@override late final _Translations$externalPlayer$ru externalPlayer = _Translations$externalPlayer$ru._(_root);
 	@override late final _Translations$metadataEdit$ru metadataEdit = _Translations$metadataEdit$ru._(_root);
-	@override late final _Translations$trakt$ru trakt = _Translations$trakt$ru._(_root);
 	@override late final _Translations$seerr$ru seerr = _Translations$seerr$ru._(_root);
 	@override late final _Translations$services$ru services = _Translations$services$ru._(_root);
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$ru extends Translations$common$en {
 	@override String get delete => 'Удалить';
 	@override String get edit => 'Редактировать';
 	@override String get shuffle => 'Перемешать';
-	@override String get createNew => 'Создать новый';
 	@override String get connect => 'Подключить';
 	@override String get disconnect => 'Отключить';
 	@override String get play => 'Воспроизвести';
@@ -416,7 +414,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Показывать, что вы смотрите, в Discord';
 	@override String get services => 'Сервисы';
-	@override String get servicesDescription => 'Подключите Trakt, MyAnimeList, Seerr и другие';
+	@override String get servicesDescription => 'Подключить Seerr и другие сервисы';
 	@override String get manageLibrariesDescription => 'Изменять порядок и скрывать библиотеки';
 	@override String get companionRemoteServer => 'Сервер удалённого управления';
 	@override String get companionRemoteServerDescription => 'Разрешить мобильным устройствам в сети управлять этим приложением';
@@ -473,7 +471,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Отображать текстовые подписи под иконками панели навигации';
 	@override String get startupSection => 'Начальный раздел';
 	@override String get showExploreTab => 'Показывать вкладку «Обзор»';
-	@override String get showExploreTabDescription => 'Показывать вкладку «Обзор» с контентом из Seerr и подключённых трекеров';
+	@override String get showExploreTabDescription => 'Показывать вкладку «Обзор» с контентом из Seerr';
 	@override String get liveTvDefaultFavorites => 'Избранные каналы по умолчанию';
 	@override String get liveTvDefaultFavoritesDescription => 'Показывать только избранные каналы при открытии ТВ';
 	@override String get general => 'Основные';
@@ -736,7 +734,6 @@ class _Translations$rateSheet$ru extends Translations$rateSheet$en {
 	@override String get favorite => 'Добавить в избранное';
 	@override String get favorited => 'Добавлено в избранное';
 	@override String get saved => 'Сохранено';
-	@override String get notAvailable => 'Совпадений не найдено';
 	@override String get noConnectedServices => 'Подключите сервис в настройках, чтобы выставлять оценки в нём.';
 }
 
@@ -1324,7 +1321,7 @@ class _Translations$startup$ru extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Одна сохранённая учётная запись повреждена и не может быть прочитана. Восстановление удалит только её; остальные настройки не будут затронуты.';
 	@override String get repairBodySignInsKept => 'Вход в ваши серверы и профили будет сохранён.';
 	@override String get repairBodySignInsLost => 'Ключ, защищающий сохранённые входы, невозможно восстановить из этого файла, поэтому вам придётся снова войти на каждый сервер и в каждый профиль. На вашем медиасервере ничего не изменится.';
-	@override String get repairBodySessionsUncertain => 'Трекеры (MAL, AniList, Simkl, Trakt) и Seerr хранятся отдельно и могут сохраниться или нет. Plezy точно сообщит, что удалось сохранить.';
+	@override String get repairBodySessionsUncertain => 'Seerr хранится отдельно и может не сохраниться. Plezy точно скажет, что удалось сохранить.';
 	@override String get repairConfirm => 'Восстановить';
 	@override String get repairSucceeded => 'Хранилище восстановлено';
 	@override String get repairNeedsRestart => 'Хранилище восстановлено — требуется перезапуск';
@@ -1333,7 +1330,7 @@ class _Translations$startup$ru extends Translations$startup$en {
 	@override String get repairFailed => 'Не удалось восстановить';
 	@override String get repairKeptSignIns => 'Ваши серверы и профили по-прежнему в системе.';
 	@override String get repairLostSignIns => 'Ключ, защищающий сохранённые входы, не удалось восстановить. Вам придётся снова войти на каждый сервер и в каждый профиль.';
-	@override String get repairLostSessions => 'Потеряно как минимум одно подключение трекера или Seerr — его нужно восстановить.';
+	@override String get repairLostSessions => 'Подключение к Seerr потеряно, его нужно восстановить.';
 	@override String get backupTitle => 'Сохранена копия повреждённого файла';
 	@override String get backupWarning => 'Она содержит ваши учётные данные для входа. Не загружайте и не передавайте её.';
 	@override String get deleteBackup => 'Удалить копию';
@@ -1506,10 +1503,7 @@ class _Translations$liveTv$ru extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Не удалось обновить программу';
 	@override String get rulesProcessRequested => 'Запрошен пересчёт правил';
 	@override String get rulesProcessFailed => 'Не удалось повторно применить правила записи';
-	@override String get recordShow => 'Записать передачу';
 	@override late final _Translations$liveTv$recordSettings$ru recordSettings = _Translations$liveTv$recordSettings$ru._(_root);
-	@override String startingInMinutes({required Object minutes}) => 'Начало через ${minutes} мин';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} в ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} вернул некорректные данные для воспроизведения ТВ в прямом эфире';
 	@override String get failedToStartChannel => 'Не удалось запустить канал в прямом эфире';
 	@override String get failedToBuildStreamUrl => 'Не удалось сформировать URL потока';
@@ -1532,8 +1526,6 @@ class _Translations$collections$ru extends Translations$collections$en {
 	@override String get deleted => 'Коллекция удалена';
 	@override String get deleteFailed => 'Не удалось удалить коллекцию';
 	@override String deleteFailedWithError({required Object error}) => 'Не удалось удалить коллекцию: ${error}';
-	@override String get selectCollection => 'Выбрать коллекцию';
-	@override String get searchCollections => 'Поиск коллекций...';
 }
 
 // Path: playlists
@@ -1989,24 +1981,6 @@ class _Translations$metadataEdit$ru extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Быстрый тег...';
 }
 
-// Path: trakt
-class _Translations$trakt$ru extends Translations$trakt$en {
-	_Translations$trakt$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Подключено';
-	@override String connectedAs({required Object username}) => 'Подключено как @${username}';
-	@override String get disconnectConfirm => 'Отключить аккаунт Trakt?';
-	@override String get disconnectConfirmBody => 'Plezy перестанет отправлять события в Trakt. Можно подключить снова в любое время.';
-	@override String get scrobble => 'Скробблинг в реальном времени';
-	@override String get scrobbleDescription => 'Отправлять события воспроизведения, паузы и остановки в Trakt во время просмотра.';
-	@override String get watchedSync => 'Синхронизация статуса просмотра';
-	@override String get watchedSyncDescription => 'Когда вы отмечаете элементы как просмотренные в Plezy, они отмечаются и в Trakt.';
-}
-
 // Path: seerr
 class _Translations$seerr$ru extends Translations$seerr$en {
 	_Translations$seerr$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2073,20 +2047,11 @@ class _Translations$services$ru extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Сервисы';
-	@override String get hubSubtitle => 'Синхронизируйте прогресс просмотра и запрашивайте новые фильмы и сериалы.';
+	@override String get hubSubtitle => 'Запрашивайте новые фильмы и подключайте интеграции.';
 	@override String get integrations => 'Интеграции';
 	@override String get notConnected => 'Не подключено';
 	@override String connectedAs({required Object username}) => 'Подключено как @${username}';
-	@override String get scrobble => 'Автоматически отслеживать прогресс';
-	@override String get scrobbleDescription => 'Обновляет список, когда вы заканчиваете эпизод или фильм.';
-	@override String disconnectConfirm({required Object service}) => 'Отключить ${service}?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy перестанет обновлять ${service}. Подключите снова в любое время.';
-	@override String connectFailed({required Object service}) => 'Не удалось подключиться к ${service}. Попробуйте ещё раз.';
 	@override late final _Translations$services$names$ru names = _Translations$services$names$ru._(_root);
-	@override late final _Translations$services$deviceCode$ru deviceCode = _Translations$services$deviceCode$ru._(_root);
-	@override late final _Translations$services$oauthProxy$ru oauthProxy = _Translations$services$oauthProxy$ru._(_root);
-	@override late final _Translations$services$pendingAuth$ru pendingAuth = _Translations$services$pendingAuth$ru._(_root);
-	@override late final _Translations$services$libraryFilter$ru libraryFilter = _Translations$services$libraryFilter$ru._(_root);
 }
 
 // Path: addServer
@@ -3008,70 +2973,7 @@ class _Translations$services$names$ru extends Translations$services$names$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$ru extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Активируйте Plezy в ${service}';
-	@override String get instructions => 'Отсканируйте QR-код или перейдите по адресу ниже и введите этот код:';
-	@override String openToActivate({required Object service}) => 'Открыть ${service} для активации';
-	@override String get copyCode => 'Скопировать код активации';
-	@override String get waitingForAuthorization => 'Ожидание авторизации…';
-	@override String get codeCopied => 'Код скопирован';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$ru extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Войти в ${service}';
-	@override String get body => 'Отсканируйте этот QR-код или откройте URL на любом устройстве.';
-	@override String openToSignIn({required Object service}) => 'Открыть ${service} для входа';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$ru extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Скопировать URL для входа';
-	@override String get urlCopied => 'URL скопирован';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$ru extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Фильтр библиотек';
-	@override String get subtitleAllSyncing => 'Синхронизация всех библиотек';
-	@override String get subtitleNoneSyncing => 'Ничего не синхронизируется';
-	@override String subtitleBlocked({required Object count}) => '${count} заблокировано';
-	@override String subtitleAllowed({required Object count}) => '${count} разрешено';
-	@override String get mode => 'Режим фильтра';
-	@override String get modeBlacklist => 'Чёрный список';
-	@override String get modeWhitelist => 'Белый список';
-	@override String get modeHintBlacklist => 'Синхронизировать все библиотеки, кроме отмеченных ниже.';
-	@override String get modeHintWhitelist => 'Синхронизировать только библиотеки, отмеченные ниже.';
-	@override String get libraries => 'Библиотеки';
-	@override String get noLibraries => 'Библиотеки недоступны';
 }
 
 // Path: pictureTuning.groups
@@ -3154,7 +3056,6 @@ extension on TranslationsRu {
 			'common.delete' => 'Удалить',
 			'common.edit' => 'Редактировать',
 			'common.shuffle' => 'Перемешать',
-			'common.createNew' => 'Создать новый',
 			'common.connect' => 'Подключить',
 			'common.disconnect' => 'Отключить',
 			'common.play' => 'Воспроизвести',
@@ -3419,7 +3320,7 @@ extension on TranslationsRu {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Показывать, что вы смотрите, в Discord',
 			'settings.services' => 'Сервисы',
-			'settings.servicesDescription' => 'Подключите Trakt, MyAnimeList, Seerr и другие',
+			'settings.servicesDescription' => 'Подключить Seerr и другие сервисы',
 			'settings.manageLibrariesDescription' => 'Изменять порядок и скрывать библиотеки',
 			'settings.companionRemoteServer' => 'Сервер удалённого управления',
 			'settings.companionRemoteServerDescription' => 'Разрешить мобильным устройствам в сети управлять этим приложением',
@@ -3476,7 +3377,7 @@ extension on TranslationsRu {
 			'settings.showNavBarLabelsDescription' => 'Отображать текстовые подписи под иконками панели навигации',
 			'settings.startupSection' => 'Начальный раздел',
 			'settings.showExploreTab' => 'Показывать вкладку «Обзор»',
-			'settings.showExploreTabDescription' => 'Показывать вкладку «Обзор» с контентом из Seerr и подключённых трекеров',
+			'settings.showExploreTabDescription' => 'Показывать вкладку «Обзор» с контентом из Seerr',
 			'settings.liveTvDefaultFavorites' => 'Избранные каналы по умолчанию',
 			'settings.liveTvDefaultFavoritesDescription' => 'Показывать только избранные каналы при открытии ТВ',
 			'settings.general' => 'Основные',
@@ -3640,9 +3541,9 @@ extension on TranslationsRu {
 			'fileInfo.optimizedForStreaming' => 'Оптимизировано для потоковой передачи',
 			'fileInfo.has64bitOffsets' => '64-битные смещения',
 			'fileInfo.protocol' => 'Протокол',
+			'fileInfo.mediaType' => 'Тип медиа',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Тип медиа',
 			'fileInfo.sourceKind' => 'Тип источника',
 			'fileInfo.optimizedVersion' => 'Оптимизированная версия',
 			'fileInfo.optimizationTarget' => 'Цель оптимизации',
@@ -3705,7 +3606,6 @@ extension on TranslationsRu {
 			'rateSheet.favorite' => 'Добавить в избранное',
 			'rateSheet.favorited' => 'Добавлено в избранное',
 			'rateSheet.saved' => 'Сохранено',
-			'rateSheet.notAvailable' => 'Совпадений не найдено',
 			'rateSheet.noConnectedServices' => 'Подключите сервис в настройках, чтобы выставлять оценки в нём.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, фильм',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, сериал',
@@ -4154,10 +4054,10 @@ extension on TranslationsRu {
 			'libraries.sortLabels.premiereDate' => 'Дата премьеры',
 			'libraries.sortLabels.startDate' => 'Дата начала',
 			'libraries.sortLabels.airTime' => 'Время эфира',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Случайно',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Дата добавления последнего эпизода',
 			'libraries.sortLabels.dateDownloaded' => 'Дата загрузки',
 			'libraries.sortLabels.size' => 'Размер',
@@ -4190,7 +4090,7 @@ extension on TranslationsRu {
 			'startup.repairBodyOneCredential' => 'Одна сохранённая учётная запись повреждена и не может быть прочитана. Восстановление удалит только её; остальные настройки не будут затронуты.',
 			'startup.repairBodySignInsKept' => 'Вход в ваши серверы и профили будет сохранён.',
 			'startup.repairBodySignInsLost' => 'Ключ, защищающий сохранённые входы, невозможно восстановить из этого файла, поэтому вам придётся снова войти на каждый сервер и в каждый профиль. На вашем медиасервере ничего не изменится.',
-			'startup.repairBodySessionsUncertain' => 'Трекеры (MAL, AniList, Simkl, Trakt) и Seerr хранятся отдельно и могут сохраниться или нет. Plezy точно сообщит, что удалось сохранить.',
+			'startup.repairBodySessionsUncertain' => 'Seerr хранится отдельно и может не сохраниться. Plezy точно скажет, что удалось сохранить.',
 			'startup.repairConfirm' => 'Восстановить',
 			'startup.repairSucceeded' => 'Хранилище восстановлено',
 			'startup.repairNeedsRestart' => 'Хранилище восстановлено — требуется перезапуск',
@@ -4199,7 +4099,7 @@ extension on TranslationsRu {
 			'startup.repairFailed' => 'Не удалось восстановить',
 			'startup.repairKeptSignIns' => 'Ваши серверы и профили по-прежнему в системе.',
 			'startup.repairLostSignIns' => 'Ключ, защищающий сохранённые входы, не удалось восстановить. Вам придётся снова войти на каждый сервер и в каждый профиль.',
-			'startup.repairLostSessions' => 'Потеряно как минимум одно подключение трекера или Seerr — его нужно восстановить.',
+			'startup.repairLostSessions' => 'Подключение к Seerr потеряно, его нужно восстановить.',
 			'startup.backupTitle' => 'Сохранена копия повреждённого файла',
 			'startup.backupWarning' => 'Она содержит ваши учётные данные для входа. Не загружайте и не передавайте её.',
 			'startup.deleteBackup' => 'Удалить копию',
@@ -4430,7 +4330,6 @@ extension on TranslationsRu {
 			'liveTv.guideReloadFailed' => 'Не удалось обновить программу',
 			'liveTv.rulesProcessRequested' => 'Запрошен пересчёт правил',
 			'liveTv.rulesProcessFailed' => 'Не удалось повторно применить правила записи',
-			'liveTv.recordShow' => 'Записать передачу',
 			'liveTv.recordSettings.startEarly' => 'Начинать раньше (секунды)',
 			'liveTv.recordSettings.endLate' => 'Заканчивать позже (секунды)',
 			'liveTv.recordSettings.newOnly' => 'Только новые эпизоды',
@@ -4439,8 +4338,6 @@ extension on TranslationsRu {
 			'liveTv.recordSettings.skipInLibrary' => 'Пропускать эпизоды, уже имеющиеся в библиотеке',
 			'liveTv.recordSettings.keepUpTo' => 'Сколько эпизодов хранить',
 			'liveTv.recordSettings.keepUpToHint' => '0 — хранить все эпизоды',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Начало через ${minutes} мин',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} вернул некорректные данные для воспроизведения ТВ в прямом эфире',
 			'liveTv.failedToStartChannel' => 'Не удалось запустить канал в прямом эфире',
 			'liveTv.failedToBuildStreamUrl' => 'Не удалось сформировать URL потока',
@@ -4454,8 +4351,6 @@ extension on TranslationsRu {
 			'collections.deleted' => 'Коллекция удалена',
 			'collections.deleteFailed' => 'Не удалось удалить коллекцию',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Не удалось удалить коллекцию: ${error}',
-			'collections.selectCollection' => 'Выбрать коллекцию',
-			'collections.searchCollections' => 'Поиск коллекций...',
 			'playlists.title' => 'Плейлисты',
 			'playlists.playlist' => 'Плейлист',
 			'playlists.noPlaylists' => 'Плейлисты не найдены',
@@ -4668,8 +4563,6 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Экономия трафика включена, поэтому фоновые загрузки через мобильную сеть заблокированы. Загрузки по Wi-Fi должны работать.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Загрузки неоднократно останавливались, пока Plezy работал в фоне. Проверьте настройки расхода заряда батареи или фоновой работы для Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Открыть настройки',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Помощь для вашего устройства',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Посмотрите инструкции для своего устройства. Если проблема не исчезнет, отправьте лог через Настройки › Просмотр логов.',
 			'downloads.backgroundWarning.dialogTitle' => 'Загрузки могут не завершиться',
@@ -4677,6 +4570,8 @@ extension on TranslationsRu {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Сначала исправить',
 			'downloads.backgroundWarning.statusTile' => 'Фоновые загрузки',
 			'downloads.backgroundWarning.statusOk' => 'Работа в фоне разрешена',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Заблокировано настройками системы',
 			'downloads.backgroundWarning.statusDegraded' => 'Ограничено настройками системы',
 			'downloads.backgroundWarning.statusUnknown' => 'Ещё не проверено',
@@ -4905,15 +4800,6 @@ extension on TranslationsRu {
 			'metadataEdit.country' => 'Страна',
 			'metadataEdit.label' => 'Метка',
 			'metadataEdit.quickTag' => 'Быстрый тег...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Подключено',
-			'trakt.connectedAs' => ({required Object username}) => 'Подключено как @${username}',
-			'trakt.disconnectConfirm' => 'Отключить аккаунт Trakt?',
-			'trakt.disconnectConfirmBody' => 'Plezy перестанет отправлять события в Trakt. Можно подключить снова в любое время.',
-			'trakt.scrobble' => 'Скробблинг в реальном времени',
-			'trakt.scrobbleDescription' => 'Отправлять события воспроизведения, паузы и остановки в Trakt во время просмотра.',
-			'trakt.watchedSync' => 'Синхронизация статуса просмотра',
-			'trakt.watchedSyncDescription' => 'Когда вы отмечаете элементы как просмотренные в Plezy, они отмечаются и в Trakt.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Подключить Seerr',
 			'seerr.serverUrl' => 'URL сервера',
@@ -4964,43 +4850,11 @@ extension on TranslationsRu {
 			'seerr.permissionDenied' => 'Seerr отклонил это действие: у вашей учётной записи больше нет необходимого разрешения',
 			'seerr.permissionRevoked' => 'У вас больше нет разрешения запрашивать это',
 			'services.title' => 'Сервисы',
-			'services.hubSubtitle' => 'Синхронизируйте прогресс просмотра и запрашивайте новые фильмы и сериалы.',
+			'services.hubSubtitle' => 'Запрашивайте новые фильмы и подключайте интеграции.',
 			'services.integrations' => 'Интеграции',
 			'services.notConnected' => 'Не подключено',
 			'services.connectedAs' => ({required Object username}) => 'Подключено как @${username}',
-			'services.scrobble' => 'Автоматически отслеживать прогресс',
-			'services.scrobbleDescription' => 'Обновляет список, когда вы заканчиваете эпизод или фильм.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Отключить ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy перестанет обновлять ${service}. Подключите снова в любое время.',
-			'services.connectFailed' => ({required Object service}) => 'Не удалось подключиться к ${service}. Попробуйте ещё раз.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Активируйте Plezy в ${service}',
-			'services.deviceCode.instructions' => 'Отсканируйте QR-код или перейдите по адресу ниже и введите этот код:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Открыть ${service} для активации',
-			'services.deviceCode.copyCode' => 'Скопировать код активации',
-			'services.deviceCode.waitingForAuthorization' => 'Ожидание авторизации…',
-			'services.deviceCode.codeCopied' => 'Код скопирован',
-			'services.oauthProxy.title' => ({required Object service}) => 'Войти в ${service}',
-			'services.oauthProxy.body' => 'Отсканируйте этот QR-код или откройте URL на любом устройстве.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Открыть ${service} для входа',
-			'services.pendingAuth.copyUrl' => 'Скопировать URL для входа',
-			'services.pendingAuth.urlCopied' => 'URL скопирован',
-			'services.libraryFilter.title' => 'Фильтр библиотек',
-			'services.libraryFilter.subtitleAllSyncing' => 'Синхронизация всех библиотек',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Ничего не синхронизируется',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} заблокировано',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} разрешено',
-			'services.libraryFilter.mode' => 'Режим фильтра',
-			'services.libraryFilter.modeBlacklist' => 'Чёрный список',
-			'services.libraryFilter.modeWhitelist' => 'Белый список',
-			'services.libraryFilter.modeHintBlacklist' => 'Синхронизировать все библиотеки, кроме отмеченных ниже.',
-			'services.libraryFilter.modeHintWhitelist' => 'Синхронизировать только библиотеки, отмеченные ниже.',
-			'services.libraryFilter.libraries' => 'Библиотеки',
-			'services.libraryFilter.noLibraries' => 'Библиотеки недоступны',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => 'Добавить сервер ${product}',
 			'addServer.serverUrls' => 'URL-адреса сервера',
 			'addServer.serverUrlsHelper' => 'Можно указать несколько URL через запятую.',
@@ -5182,8 +5036,6 @@ extension on TranslationsRu {
 			'calibration.aimDim' => 'Очень мало света: колориметр направлен на экран?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Поле ${index} из ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'осталось ~${minutes} мин',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Назад = отмена',
 			'calibration.patchWhite' => 'Белый',
 			'calibration.patchBlack' => 'Черный',

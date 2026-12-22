@@ -9,8 +9,6 @@ import 'package:plezy/services/sensitive_prefs.dart';
 import 'package:plezy/services/startup_diagnostics.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
-import 'package:plezy/services/trackers/tracker_account_store.dart';
-import 'package:plezy/services/trackers/tracker_constants.dart';
 
 import '../test_helpers/prefs.dart';
 
@@ -60,6 +58,27 @@ void main() {
 
       final prefs = await BaseSharedPreferencesService.sharedCache();
       expect(prefs.containsKey(legacyPlexTokenPref), isFalse);
+    });
+
+    test('leftover tracker sessions and settings are deleted at start-up', () async {
+      // Trakt, MAL, AniList, Simkl and MDBList support is gone (PLAN_SHA_97 C).
+      final leftovers = {
+        profileScopedPrefsKey('abc', 'trakt_session'): '{"access_token":"at","refresh_token":"rt","created_at":1}',
+        'mal_session': '{"access_token":"at","created_at":1}',
+        profileScopedPrefsKey('abc', 'tracker_write_queue'): '[]',
+        'enable_trakt_watched_sync': true,
+        'enable_simkl_scrobble': false,
+        'tracker_library_filter_ids_mal': <String>['a'],
+      };
+      resetSharedPreferencesForTest(initialAsync: {...leftovers, seerrSessionBaseKey: 'keep-me'});
+
+      await StorageService.getInstance();
+
+      final prefs = await BaseSharedPreferencesService.sharedCache();
+      for (final key in leftovers.keys) {
+        expect(prefs.containsKey(key), isFalse, reason: key);
+      }
+      expect(prefs.containsKey(seerrSessionBaseKey), isTrue);
     });
 
     test('the gate classifies an unreadable credential as repairable', () async {
@@ -117,14 +136,7 @@ void main() {
       }
     });
 
-    test('the stores themselves still refuse to guess', () async {
-      final trackerKey = profileScopedPrefsKey('abc', 'trakt_session');
-      resetSharedPreferencesForTest(initialAsync: {trackerKey: 7});
-      await expectLater(
-        trackerAccountStore(TrackerService.trakt).load('abc'),
-        throwsA(isA<UnreadableSensitivePreferenceException>().having((e) => e.key, 'key', trackerKey)),
-      );
-
+    test('the Seerr store still refuses to guess', () async {
       // `SeerrSessionStore.load` wraps decoding in a catch-all that returns
       // null; the read has to sit outside it or the credential vanishes with
       // no prompt at all.

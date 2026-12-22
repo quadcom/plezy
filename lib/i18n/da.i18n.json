@@ -30,7 +30,6 @@
     "delete": "Slet",
     "edit": "Rediger",
     "shuffle": "Bland",
-    "createNew": "Opret ny",
     "connect": "Forbind",
     "disconnect": "Afbryd",
     "play": "Afspil",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Vis på Discord, hvad du ser",
     "services": "Tjenester",
-    "servicesDescription": "Forbind Trakt, MyAnimeList, Seerr og mere",
+    "servicesDescription": "Forbind Seerr og andre tjenester",
     "manageLibrariesDescription": "Omarranger og skjul biblioteker",
     "companionRemoteServer": "Fjernbetjeningsserver",
     "companionRemoteServerDescription": "Tillad mobilenheder på dit netværk at styre denne app",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Vis tekst under ikonerne på navigationslinjen",
     "startupSection": "Startsektion",
     "showExploreTab": "Vis fanen Opdag",
-    "showExploreTabDescription": "Vis fanen Opdag med indhold fra Seerr og tilknyttede trackere",
+    "showExploreTabDescription": "Vis fanen Udforsk med indhold fra Seerr",
     "liveTvDefaultFavorites": "Vis favoritkanaler som standard",
     "liveTvDefaultFavoritesDescription": "Vis kun favoritkanaler ved åbning af Live TV",
     "general": "Generelt",
@@ -610,7 +609,6 @@
     "favorite": "Favorit",
     "favorited": "Føjet til favoritter",
     "saved": "Gemt",
-    "notAvailable": "Intet match fundet",
     "noConnectedServices": "Forbind en tjeneste under Indstillinger for at bedømme via den."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Én gemt loginoplysning er beskadiget og kan ikke læses. Reparation fjerner kun den; dine andre indstillinger forbliver urørt.",
     "repairBodySignInsKept": "Dine servere og profiler bør forblive logget ind.",
     "repairBodySignInsLost": "Nøglen, der beskytter dine gemte loginoplysninger, kan ikke gendannes fra denne fil, så du skal logge ind på alle servere og profiler igen. Intet på din medieserver er påvirket.",
-    "repairBodySessionsUncertain": "Trackere (MAL, AniList, Simkl, Trakt) og Seerr gemmes separat, og det er uvist, om de overlever. Plezy fortæller dig præcis, hvad det beholdt.",
+    "repairBodySessionsUncertain": "Seerr gemmes separat og overlever måske ikke. Plezy fortæller dig præcis, hvad der blev bevaret.",
     "repairConfirm": "Reparer",
     "repairSucceeded": "Lager repareret",
     "repairNeedsRestart": "Lager repareret — genstart påkrævet",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Reparation mislykkedes",
     "repairKeptSignIns": "Dine servere og profiler er stadig logget ind.",
     "repairLostSignIns": "Nøglen, der beskytter dine gemte loginoplysninger, kunne ikke gendannes. Du skal logge ind på alle servere og profiler igen.",
-    "repairLostSessions": "Mindst én tracker- eller Seerr-forbindelse gik tabt og skal genetableres.",
+    "repairLostSessions": "Forbindelsen til Seerr gik tabt og skal oprettes igen.",
     "backupTitle": "En kopi af den beskadigede fil blev gemt",
     "backupWarning": "Den indeholder dine loginoplysninger. Upload eller del den ikke.",
     "deleteBackup": "Slet kopi",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Kunne ikke opdatere guiden",
     "rulesProcessRequested": "Der er anmodet om en ny evaluering af reglerne",
     "rulesProcessFailed": "Kunne ikke behandle optagelsesreglerne igen",
-    "recordShow": "Optag program",
     "recordSettings": {
       "startEarly": "Start tidligere (sekunder)",
       "endLate": "Slut senere (sekunder)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Afsnit der skal beholdes",
       "keepUpToHint": "0 beholder alle afsnit"
     },
-    "startingInMinutes": "Starter om ${minutes} min",
-    "dayAtTime": "${day} kl. ${time}",
     "invalidPlaybackData": "${product} returnerede ugyldige afspilningsdata for Live TV",
     "failedToStartChannel": "Kunne ikke starte livekanalen",
     "failedToBuildStreamUrl": "Kunne ikke oprette stream-URL'en",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "Slet \"${title}\"? Dette kan ikke fortrydes.",
     "deleted": "Samling slettet",
     "deleteFailed": "Kunne ikke slette samling",
-    "deleteFailedWithError": "Kunne ikke slette samling: ${error}",
-    "selectCollection": "Vælg samling",
-    "searchCollections": "Søg i samlinger..."
+    "deleteFailedWithError": "Kunne ikke slette samling: ${error}"
   },
   "playlists": {
     "title": "Playlister",
@@ -1985,17 +1978,6 @@
     "label": "Etiket",
     "quickTag": "Hurtigt tag..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Forbundet",
-    "connectedAs": "Forbundet som @${username}",
-    "disconnectConfirm": "Frakobl Trakt-konto?",
-    "disconnectConfirmBody": "Plezy stopper med at sende hændelser til Trakt. Du kan tilslutte igen når som helst.",
-    "scrobble": "Realtids-scrobbling",
-    "scrobbleDescription": "Send afspil-, pause- og stop-begivenheder til Trakt under afspilning.",
-    "watchedSync": "Synkroniser set-status",
-    "watchedSyncDescription": "Når du markerer elementer som set i Plezy, markeres de også på Trakt."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Forbind Seerr",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Tjenester",
-    "hubSubtitle": "Synkroniser dit visningsfremskridt, og anmod om nye titler.",
+    "hubSubtitle": "Anmod om nye titler og forbind integrationer.",
     "integrations": "Integrationer",
     "notConnected": "Ikke forbundet",
     "connectedAs": "Forbundet som @${username}",
-    "scrobble": "Registrer fremgang automatisk",
-    "scrobbleDescription": "Opdater din liste, når du er færdig med et afsnit eller en film.",
-    "disconnectConfirm": "Afbryd forbindelsen til ${service}?",
-    "disconnectConfirmBody": "Plezy stopper med at opdatere ${service}. Du kan altid oprette forbindelse igen.",
-    "connectFailed": "Kunne ikke forbinde til ${service}. Prøv igen.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Aktiver Plezy på ${service}",
-      "instructions": "Scan QR-koden, eller gå til adressen nedenfor, og indtast denne kode:",
-      "openToActivate": "Åbn ${service} for at aktivere",
-      "copyCode": "Kopiér aktiveringskode",
-      "waitingForAuthorization": "Venter på godkendelse…",
-      "codeCopied": "Kode kopieret"
-    },
-    "oauthProxy": {
-      "title": "Log ind på ${service}",
-      "body": "Scan denne QR-kode, eller åbn URL'en på en enhed.",
-      "openToSignIn": "Åbn ${service} for at logge ind"
-    },
-    "pendingAuth": {
-      "copyUrl": "Kopiér login-URL",
-      "urlCopied": "URL kopieret"
-    },
-    "libraryFilter": {
-      "title": "Bibliotekfilter",
-      "subtitleAllSyncing": "Synkroniserer alle biblioteker",
-      "subtitleNoneSyncing": "Intet synkroniseres",
-      "subtitleBlocked": "${count} blokeret",
-      "subtitleAllowed": "${count} tilladt",
-      "mode": "Filtertilstand",
-      "modeBlacklist": "Blokliste",
-      "modeWhitelist": "Tilladelsesliste",
-      "modeHintBlacklist": "Synkroniser alle biblioteker undtagen dem, du markerer nedenfor.",
-      "modeHintWhitelist": "Synkroniser kun de biblioteker, du markerer nedenfor.",
-      "libraries": "Biblioteker",
-      "noLibraries": "Ingen biblioteker tilgængelige"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

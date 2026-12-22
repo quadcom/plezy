@@ -9,7 +9,6 @@ import '../../utils/platform_http_client_stub.dart'
     if (dart.library.io) '../../utils/platform_http_client_io.dart'
     as platform;
 import '../../utils/url_utils.dart';
-import '../trackers/tracker_http_client.dart';
 import 'seerr_constants.dart';
 import 'seerr_exceptions.dart';
 
@@ -154,7 +153,7 @@ class SeerrHttpClient {
       followRedirects: false,
     );
     appLogger.d('Seerr $method $path -> ${response.statusCode} (${sw.elapsedMilliseconds}ms)');
-    return SeerrResponse(response, TrackerHttpClient.decodeJson(response.body));
+    return SeerrResponse(response, _decodeJson(response.body));
   }
 
   Uri _uri(String path, Map<String, Object?>? query) {
@@ -240,5 +239,15 @@ class SeerrHttpClient {
       v = v.substring(0, v.length - 1);
     }
     return v;
+  }
+}
+
+/// Decodes a JSON body; null for an empty or non-JSON body.
+dynamic _decodeJson(String body) {
+  if (body.isEmpty) return null;
+  try {
+    return json.decode(body);
+  } catch (_) {
+    return null;
   }
 }

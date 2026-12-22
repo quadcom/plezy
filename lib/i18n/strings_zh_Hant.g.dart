@@ -84,7 +84,6 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$performanceOverlay$zh_Hant performanceOverlay = _Translations$performanceOverlay$zh_Hant._(_root);
 	@override late final _Translations$externalPlayer$zh_Hant externalPlayer = _Translations$externalPlayer$zh_Hant._(_root);
 	@override late final _Translations$metadataEdit$zh_Hant metadataEdit = _Translations$metadataEdit$zh_Hant._(_root);
-	@override late final _Translations$trakt$zh_Hant trakt = _Translations$trakt$zh_Hant._(_root);
 	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
@@ -146,7 +145,6 @@ class _Translations$common$zh_Hant extends Translations$common$zh {
 	@override String get delete => '刪除';
 	@override String get edit => '編輯';
 	@override String get shuffle => '隨機播放';
-	@override String get createNew => '新增';
 	@override String get connect => '連線';
 	@override String get disconnect => '中斷連線';
 	@override String get play => '播放';
@@ -417,7 +415,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get discordRichPresence => 'Discord 狀態整合（Rich Presence）';
 	@override String get discordRichPresenceDescription => '在 Discord 上顯示您正在觀看的內容';
 	@override String get services => '外部服務';
-	@override String get servicesDescription => '連結 Trakt、MyAnimeList、Seerr 等服務';
+	@override String get servicesDescription => '連接 Seerr 和其他服務';
 	@override String get manageLibrariesDescription => '重新排序與隱藏媒體庫';
 	@override String get companionRemoteServer => '隨身遙控器伺服器';
 	@override String get companionRemoteServerDescription => '允許區域網路中的行動裝置控制此應用程式';
@@ -474,7 +472,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get showNavBarLabelsDescription => '在導覽列圖示下方顯示文字標籤';
 	@override String get startupSection => '啟動頁面';
 	@override String get showExploreTab => '顯示探索分頁';
-	@override String get showExploreTabDescription => '顯示探索分頁，其中包含來自 Seerr 和已連結追蹤服務的內容';
+	@override String get showExploreTabDescription => '顯示包含 Seerr 內容的「探索」分頁';
 	@override String get liveTvDefaultFavorites => '預設顯示最愛頻道';
 	@override String get liveTvDefaultFavoritesDescription => '開啟直播電視時僅顯示最愛頻道';
 	@override String get general => '一般';
@@ -728,7 +726,6 @@ class _Translations$rateSheet$zh_Hant extends Translations$rateSheet$zh {
 	@override String get favorite => '最愛';
 	@override String get favorited => '已加入最愛';
 	@override String get saved => '已儲存';
-	@override String get notAvailable => '找不到相符項目';
 	@override String get noConnectedServices => '在設定中連結外部服務後，即可在此評分。';
 }
 
@@ -1310,7 +1307,7 @@ class _Translations$startup$zh_Hant extends Translations$startup$zh {
 	@override String get repairBodyOneCredential => '有一筆已儲存的登入資訊損壞且無法讀取。修復僅會移除該筆資訊，其他設定將保持不變。';
 	@override String get repairBodySignInsKept => '您的伺服器與使用者設定檔應可保持登入狀態。';
 	@override String get repairBodySignInsLost => '保護已儲存登入資訊的金鑰無法從此檔案中復原，因此您必須重新登入每個伺服器與使用者設定檔。您媒體伺服器上的內容不受影響。';
-	@override String get repairBodySessionsUncertain => '追蹤服務（MAL、AniList、Simkl、Trakt）與 Seerr 分別儲存，可能保留也可能遺失。Plezy 會明確告知保留了哪些項目。';
+	@override String get repairBodySessionsUncertain => 'Seerr 另外儲存，可能無法保留。Plezy 會準確告訴你保留了什麼。';
 	@override String get repairConfirm => '修復';
 	@override String get repairSucceeded => '儲存空間已修復';
 	@override String get repairNeedsRestart => '儲存空間已修復 — 需要重新啟動';
@@ -1319,7 +1316,7 @@ class _Translations$startup$zh_Hant extends Translations$startup$zh {
 	@override String get repairFailed => '修復失敗';
 	@override String get repairKeptSignIns => '您的伺服器與使用者設定檔仍保持登入狀態。';
 	@override String get repairLostSignIns => '保護已儲存登入資訊的金鑰無法復原。您必須重新登入每個伺服器與使用者設定檔。';
-	@override String get repairLostSessions => '至少一個追蹤服務或 Seerr 連線已遺失，必須重新連線。';
+	@override String get repairLostSessions => 'Seerr 連線已遺失，需要重新連線。';
 	@override String get backupTitle => '已保留損壞檔案的副本';
 	@override String get backupWarning => '其中包含您的登入憑證。請勿上傳或分享。';
 	@override String get deleteBackup => '刪除副本';
@@ -1483,10 +1480,7 @@ class _Translations$liveTv$zh_Hant extends Translations$liveTv$zh {
 	@override String get guideReloadFailed => '無法重新載入節目表指南';
 	@override String get rulesProcessRequested => '已要求重新評估規則';
 	@override String get rulesProcessFailed => '無法重新評估錄影規則';
-	@override String get recordShow => '錄製節目';
 	@override late final _Translations$liveTv$recordSettings$zh_Hant recordSettings = _Translations$liveTv$recordSettings$zh_Hant._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes} 分鐘後開始';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} 傳回了無效的直播電視播放資料';
 	@override String get failedToStartChannel => '無法啟動直播頻道';
 	@override String get failedToBuildStreamUrl => '無法建立串流 URL';
@@ -1509,8 +1503,6 @@ class _Translations$collections$zh_Hant extends Translations$collections$zh {
 	@override String get deleted => '已刪除收藏集';
 	@override String get deleteFailed => '刪除收藏集失敗';
 	@override String deleteFailedWithError({required Object error}) => '刪除收藏集失敗：${error}';
-	@override String get selectCollection => '選擇收藏集';
-	@override String get searchCollections => '搜尋收藏集…';
 }
 
 // Path: playlists
@@ -1963,24 +1955,6 @@ class _Translations$metadataEdit$zh_Hant extends Translations$metadataEdit$zh {
 	@override String get quickTag => '快速標籤…';
 }
 
-// Path: trakt
-class _Translations$trakt$zh_Hant extends Translations$trakt$zh {
-	_Translations$trakt$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => '已連線';
-	@override String connectedAs({required Object username}) => '已以 @${username} 身分連線';
-	@override String get disconnectConfirm => '中斷與 Trakt 帳戶的連結？';
-	@override String get disconnectConfirmBody => 'Plezy 將停止向 Trakt 傳送事件。您可以隨時重新連線。';
-	@override String get scrobble => '即時同步記錄（Scrobble）';
-	@override String get scrobbleDescription => '在播放時向 Trakt 傳送播放、暫停和停止等狀態。';
-	@override String get watchedSync => '同步已觀看狀態';
-	@override String get watchedSyncDescription => '在 Plezy 中將項目標記為已觀看時，也會在 Trakt 上標記為已觀看。';
-}
-
 // Path: seerr
 class _Translations$seerr$zh_Hant extends Translations$seerr$zh {
 	_Translations$seerr$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2047,20 +2021,11 @@ class _Translations$services$zh_Hant extends Translations$services$zh {
 
 	// Translations
 	@override String get title => '外部服務';
-	@override String get hubSubtitle => '同步觀看進度並請求新內容。';
+	@override String get hubSubtitle => '請求新影片並連接整合。';
 	@override String get integrations => '整合';
 	@override String get notConnected => '未連線';
 	@override String connectedAs({required Object username}) => '已以 @${username} 身分連線';
-	@override String get scrobble => '自動同步播放進度';
-	@override String get scrobbleDescription => '觀賞完一集或一部電影後自動更新您的外部列表。';
-	@override String disconnectConfirm({required Object service}) => '中斷與 ${service} 的連線？';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy 將停止更新 ${service}。您可以隨時重新連線。';
-	@override String connectFailed({required Object service}) => '無法連線至 ${service}。請重試。';
 	@override late final _Translations$services$names$zh_Hant names = _Translations$services$names$zh_Hant._(_root);
-	@override late final _Translations$services$deviceCode$zh_Hant deviceCode = _Translations$services$deviceCode$zh_Hant._(_root);
-	@override late final _Translations$services$oauthProxy$zh_Hant oauthProxy = _Translations$services$oauthProxy$zh_Hant._(_root);
-	@override late final _Translations$services$pendingAuth$zh_Hant pendingAuth = _Translations$services$pendingAuth$zh_Hant._(_root);
-	@override late final _Translations$services$libraryFilter$zh_Hant libraryFilter = _Translations$services$libraryFilter$zh_Hant._(_root);
 }
 
 // Path: addServer
@@ -2976,70 +2941,7 @@ class _Translations$services$names$zh_Hant extends Translations$services$names$z
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$zh_Hant extends Translations$services$deviceCode$zh {
-	_Translations$services$deviceCode$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '在 ${service} 啟用 Plezy';
-	@override String get instructions => '掃描 QR 碼，或前往下方網址並輸入此代碼：';
-	@override String openToActivate({required Object service}) => '開啟 ${service} 進行啟用';
-	@override String get copyCode => '複製啟用代碼';
-	@override String get waitingForAuthorization => '等待授權中…';
-	@override String get codeCopied => '代碼已複製';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$zh_Hant extends Translations$services$oauthProxy$zh {
-	_Translations$services$oauthProxy$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '登入 ${service}';
-	@override String get body => '掃描 QR 碼，或在任何裝置上開啟該網址。';
-	@override String openToSignIn({required Object service}) => '開啟 ${service} 進行登入';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$zh_Hant extends Translations$services$pendingAuth$zh {
-	_Translations$services$pendingAuth$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => '複製登入 URL';
-	@override String get urlCopied => 'URL 已複製';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$zh_Hant extends Translations$services$libraryFilter$zh {
-	_Translations$services$libraryFilter$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '媒體庫篩選';
-	@override String get subtitleAllSyncing => '同步所有媒體庫';
-	@override String get subtitleNoneSyncing => '不同步任何內容';
-	@override String subtitleBlocked({required Object count}) => '已封鎖 ${count} 個';
-	@override String subtitleAllowed({required Object count}) => '已允許 ${count} 個';
-	@override String get mode => '篩選模式';
-	@override String get modeBlacklist => '黑名單（排除）';
-	@override String get modeWhitelist => '白名單（僅限）';
-	@override String get modeHintBlacklist => '同步下方未勾選的所有媒體庫。';
-	@override String get modeHintWhitelist => '僅同步下方已勾選的媒體庫。';
-	@override String get libraries => '媒體庫';
-	@override String get noLibraries => '沒有可用的媒體庫';
 }
 
 // Path: pictureTuning.groups
@@ -3122,7 +3024,6 @@ extension on TranslationsZhHant {
 			'common.delete' => '刪除',
 			'common.edit' => '編輯',
 			'common.shuffle' => '隨機播放',
-			'common.createNew' => '新增',
 			'common.connect' => '連線',
 			'common.disconnect' => '中斷連線',
 			'common.play' => '播放',
@@ -3387,7 +3288,7 @@ extension on TranslationsZhHant {
 			'settings.discordRichPresence' => 'Discord 狀態整合（Rich Presence）',
 			'settings.discordRichPresenceDescription' => '在 Discord 上顯示您正在觀看的內容',
 			'settings.services' => '外部服務',
-			'settings.servicesDescription' => '連結 Trakt、MyAnimeList、Seerr 等服務',
+			'settings.servicesDescription' => '連接 Seerr 和其他服務',
 			'settings.manageLibrariesDescription' => '重新排序與隱藏媒體庫',
 			'settings.companionRemoteServer' => '隨身遙控器伺服器',
 			'settings.companionRemoteServerDescription' => '允許區域網路中的行動裝置控制此應用程式',
@@ -3444,7 +3345,7 @@ extension on TranslationsZhHant {
 			'settings.showNavBarLabelsDescription' => '在導覽列圖示下方顯示文字標籤',
 			'settings.startupSection' => '啟動頁面',
 			'settings.showExploreTab' => '顯示探索分頁',
-			'settings.showExploreTabDescription' => '顯示探索分頁，其中包含來自 Seerr 和已連結追蹤服務的內容',
+			'settings.showExploreTabDescription' => '顯示包含 Seerr 內容的「探索」分頁',
 			'settings.liveTvDefaultFavorites' => '預設顯示最愛頻道',
 			'settings.liveTvDefaultFavoritesDescription' => '開啟直播電視時僅顯示最愛頻道',
 			'settings.general' => '一般',
@@ -3608,9 +3509,9 @@ extension on TranslationsZhHant {
 			'fileInfo.optimizedForStreaming' => '已最佳化串流播放',
 			'fileInfo.has64bitOffsets' => '具 64 位元偏移量',
 			'fileInfo.protocol' => '通訊協定',
+			'fileInfo.mediaType' => '媒體類型',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => '媒體類型',
 			'fileInfo.sourceKind' => '來源類型',
 			'fileInfo.optimizedVersion' => '最佳化版本',
 			'fileInfo.optimizationTarget' => '最佳化目標',
@@ -3673,7 +3574,6 @@ extension on TranslationsZhHant {
 			'rateSheet.favorite' => '最愛',
 			'rateSheet.favorited' => '已加入最愛',
 			'rateSheet.saved' => '已儲存',
-			'rateSheet.notAvailable' => '找不到相符項目',
 			'rateSheet.noConnectedServices' => '在設定中連結外部服務後，即可在此評分。',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, 電影',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, 影集',
@@ -4122,10 +4022,10 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '開始日期',
 			'libraries.sortLabels.airTime' => '播出時間',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => '工作室',
 			'libraries.sortLabels.random' => '隨機',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => '最新一集新增日期',
 			'libraries.sortLabels.dateDownloaded' => '下載日期',
 			'libraries.sortLabels.size' => '大小',
@@ -4158,7 +4058,7 @@ extension on TranslationsZhHant {
 			'startup.repairBodyOneCredential' => '有一筆已儲存的登入資訊損壞且無法讀取。修復僅會移除該筆資訊，其他設定將保持不變。',
 			'startup.repairBodySignInsKept' => '您的伺服器與使用者設定檔應可保持登入狀態。',
 			'startup.repairBodySignInsLost' => '保護已儲存登入資訊的金鑰無法從此檔案中復原，因此您必須重新登入每個伺服器與使用者設定檔。您媒體伺服器上的內容不受影響。',
-			'startup.repairBodySessionsUncertain' => '追蹤服務（MAL、AniList、Simkl、Trakt）與 Seerr 分別儲存，可能保留也可能遺失。Plezy 會明確告知保留了哪些項目。',
+			'startup.repairBodySessionsUncertain' => 'Seerr 另外儲存，可能無法保留。Plezy 會準確告訴你保留了什麼。',
 			'startup.repairConfirm' => '修復',
 			'startup.repairSucceeded' => '儲存空間已修復',
 			'startup.repairNeedsRestart' => '儲存空間已修復 — 需要重新啟動',
@@ -4167,7 +4067,7 @@ extension on TranslationsZhHant {
 			'startup.repairFailed' => '修復失敗',
 			'startup.repairKeptSignIns' => '您的伺服器與使用者設定檔仍保持登入狀態。',
 			'startup.repairLostSignIns' => '保護已儲存登入資訊的金鑰無法復原。您必須重新登入每個伺服器與使用者設定檔。',
-			'startup.repairLostSessions' => '至少一個追蹤服務或 Seerr 連線已遺失，必須重新連線。',
+			'startup.repairLostSessions' => 'Seerr 連線已遺失，需要重新連線。',
 			'startup.backupTitle' => '已保留損壞檔案的副本',
 			'startup.backupWarning' => '其中包含您的登入憑證。請勿上傳或分享。',
 			'startup.deleteBackup' => '刪除副本',
@@ -4398,7 +4298,6 @@ extension on TranslationsZhHant {
 			'liveTv.guideReloadFailed' => '無法重新載入節目表指南',
 			'liveTv.rulesProcessRequested' => '已要求重新評估規則',
 			'liveTv.rulesProcessFailed' => '無法重新評估錄影規則',
-			'liveTv.recordShow' => '錄製節目',
 			'liveTv.recordSettings.startEarly' => '提早開始（秒）',
 			'liveTv.recordSettings.endLate' => '延後結束（秒）',
 			'liveTv.recordSettings.newOnly' => '僅新劇集',
@@ -4407,8 +4306,6 @@ extension on TranslationsZhHant {
 			'liveTv.recordSettings.skipInLibrary' => '略過媒體庫中已有的劇集',
 			'liveTv.recordSettings.keepUpTo' => '要保留的劇集數',
 			'liveTv.recordSettings.keepUpToHint' => '0 表示保留所有劇集',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} 分鐘後開始',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} 傳回了無效的直播電視播放資料',
 			'liveTv.failedToStartChannel' => '無法啟動直播頻道',
 			'liveTv.failedToBuildStreamUrl' => '無法建立串流 URL',
@@ -4422,8 +4319,6 @@ extension on TranslationsZhHant {
 			'collections.deleted' => '已刪除收藏集',
 			'collections.deleteFailed' => '刪除收藏集失敗',
 			'collections.deleteFailedWithError' => ({required Object error}) => '刪除收藏集失敗：${error}',
-			'collections.selectCollection' => '選擇收藏集',
-			'collections.searchCollections' => '搜尋收藏集…',
 			'playlists.title' => '播放清單',
 			'playlists.playlist' => '播放清單',
 			'playlists.noPlaylists' => '找不到播放清單',
@@ -4636,8 +4531,6 @@ extension on TranslationsZhHant {
 			'downloads.backgroundWarning.reasonDataSaver' => '已開啟數據節省模式，因此系統會封鎖使用行動數據的背景下載。透過 Wi-Fi 下載應仍可正常執行。',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy 在背景執行時，下載屢次停止。請檢查 Plezy 的電池用量或背景使用設定。',
 			'downloads.backgroundWarning.openSettings' => '開啟設定',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => '裝置專屬說明',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => '查看適用於你裝置的步驟；若問題持續發生，也可從設定 › 查看日誌傳送日誌。',
 			'downloads.backgroundWarning.dialogTitle' => '下載可能無法完成',
@@ -4645,6 +4538,8 @@ extension on TranslationsZhHant {
 			'downloads.backgroundWarning.dialogFixFirst' => '先修正設定',
 			'downloads.backgroundWarning.statusTile' => '背景下載',
 			'downloads.backgroundWarning.statusOk' => '可在背景執行',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => '遭系統設定封鎖',
 			'downloads.backgroundWarning.statusDegraded' => '受系統設定限制',
 			'downloads.backgroundWarning.statusUnknown' => '尚未檢查',
@@ -4873,15 +4768,6 @@ extension on TranslationsZhHant {
 			'metadataEdit.country' => '國家/地區',
 			'metadataEdit.label' => '標記',
 			'metadataEdit.quickTag' => '快速標籤…',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => '已連線',
-			'trakt.connectedAs' => ({required Object username}) => '已以 @${username} 身分連線',
-			'trakt.disconnectConfirm' => '中斷與 Trakt 帳戶的連結？',
-			'trakt.disconnectConfirmBody' => 'Plezy 將停止向 Trakt 傳送事件。您可以隨時重新連線。',
-			'trakt.scrobble' => '即時同步記錄（Scrobble）',
-			'trakt.scrobbleDescription' => '在播放時向 Trakt 傳送播放、暫停和停止等狀態。',
-			'trakt.watchedSync' => '同步已觀看狀態',
-			'trakt.watchedSyncDescription' => '在 Plezy 中將項目標記為已觀看時，也會在 Trakt 上標記為已觀看。',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => '連線至 Seerr',
 			'seerr.serverUrl' => '伺服器 URL',
@@ -4932,43 +4818,11 @@ extension on TranslationsZhHant {
 			'seerr.permissionDenied' => 'Seerr 拒絕了此操作：您的帳戶不再具備所需權限',
 			'seerr.permissionRevoked' => '您不再具有請求此內容的權限',
 			'services.title' => '外部服務',
-			'services.hubSubtitle' => '同步觀看進度並請求新內容。',
+			'services.hubSubtitle' => '請求新影片並連接整合。',
 			'services.integrations' => '整合',
 			'services.notConnected' => '未連線',
 			'services.connectedAs' => ({required Object username}) => '已以 @${username} 身分連線',
-			'services.scrobble' => '自動同步播放進度',
-			'services.scrobbleDescription' => '觀賞完一集或一部電影後自動更新您的外部列表。',
-			'services.disconnectConfirm' => ({required Object service}) => '中斷與 ${service} 的連線？',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy 將停止更新 ${service}。您可以隨時重新連線。',
-			'services.connectFailed' => ({required Object service}) => '無法連線至 ${service}。請重試。',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => '在 ${service} 啟用 Plezy',
-			'services.deviceCode.instructions' => '掃描 QR 碼，或前往下方網址並輸入此代碼：',
-			'services.deviceCode.openToActivate' => ({required Object service}) => '開啟 ${service} 進行啟用',
-			'services.deviceCode.copyCode' => '複製啟用代碼',
-			'services.deviceCode.waitingForAuthorization' => '等待授權中…',
-			'services.deviceCode.codeCopied' => '代碼已複製',
-			'services.oauthProxy.title' => ({required Object service}) => '登入 ${service}',
-			'services.oauthProxy.body' => '掃描 QR 碼，或在任何裝置上開啟該網址。',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '開啟 ${service} 進行登入',
-			'services.pendingAuth.copyUrl' => '複製登入 URL',
-			'services.pendingAuth.urlCopied' => 'URL 已複製',
-			'services.libraryFilter.title' => '媒體庫篩選',
-			'services.libraryFilter.subtitleAllSyncing' => '同步所有媒體庫',
-			'services.libraryFilter.subtitleNoneSyncing' => '不同步任何內容',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '已封鎖 ${count} 個',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '已允許 ${count} 個',
-			'services.libraryFilter.mode' => '篩選模式',
-			'services.libraryFilter.modeBlacklist' => '黑名單（排除）',
-			'services.libraryFilter.modeWhitelist' => '白名單（僅限）',
-			'services.libraryFilter.modeHintBlacklist' => '同步下方未勾選的所有媒體庫。',
-			'services.libraryFilter.modeHintWhitelist' => '僅同步下方已勾選的媒體庫。',
-			'services.libraryFilter.libraries' => '媒體庫',
-			'services.libraryFilter.noLibraries' => '沒有可用的媒體庫',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '新增 ${product} 伺服器',
 			'addServer.serverUrls' => '伺服器 URL',
 			'addServer.serverUrlsHelper' => '可輸入多個連線網址，以逗號區隔。',
@@ -5150,8 +5004,6 @@ extension on TranslationsZhHant {
 			'calibration.aimDim' => '光線很少：校色器是否對準螢幕？',
 			'calibration.patchOf' => ({required Object index, required Object count}) => '色塊 ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '剩餘約 ${minutes} 分鐘',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => '返回 = 取消',
 			'calibration.patchWhite' => '白',
 			'calibration.patchBlack' => '黑',

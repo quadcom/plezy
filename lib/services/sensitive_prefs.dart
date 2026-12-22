@@ -8,9 +8,9 @@
 ///   protect every server/profile token stored in the Drift
 ///   `connections.config_json` and `profile_connections.user_token` columns.
 ///   Losing it orphans every one of those ciphertexts permanently.
-/// * tracker sessions — `TrackerAccountStore` persists `TrackerSession.encode()`
-///   verbatim, so raw OAuth `access_token`/`refresh_token` pairs for MAL,
-///   AniList, Simkl, Trakt and MDBList live here in plaintext.
+/// * leftover tracker sessions — the removed Trakt, MAL, AniList, Simkl and
+///   MDBList integrations stored raw OAuth `access_token`/`refresh_token`
+///   pairs here in plaintext; `StorageService` deletes them at start-up.
 /// * Seerr sessions — `SeerrSessionStore` persists a raw `connect.sid` cookie
 ///   alongside a vault-protected password.
 /// * [legacyPlexTokenPref] — the pre-connection-registry Plex token slot. It is
@@ -27,7 +27,7 @@
 /// Keep this list exhaustive. A credential slot that is missing here is
 /// silently dropped on a type mismatch and silently lost on a repair.
 ///
-/// This lives apart from `CredentialVault`, `TrackerAccountStore` and
+/// This lives apart from `CredentialVault` and
 /// `SeerrSessionStore` so `BaseSharedPreferencesService` can depend on it
 /// without an import cycle.
 library;
@@ -42,7 +42,9 @@ const String companionRemotePairingsPref = 'companion_remote_pairings_v1';
 /// Legacy single-slot Plex token, superseded by the connection registry.
 const String legacyPlexTokenPref = 'plex_token';
 
-/// Unscoped base keys used by `TrackerAccountStore`, one per tracker service.
+/// Unscoped base keys the removed trackers (Trakt, MAL, AniList, Simkl,
+/// MDBList) stored their sessions under. Still sensitive while a device has
+/// them; `StorageService` deletes them at start-up.
 const List<String> trackerSessionBaseKeys = <String>[
   'mal_session',
   'anilist_session',

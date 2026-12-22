@@ -9,8 +9,6 @@ import '../models/seerr/seerr_session.dart';
 import '../utils/app_logger.dart';
 import '../utils/log_redaction_manager.dart';
 import 'sensitive_prefs.dart';
-import 'trackers/tracker_constants.dart';
-import 'trackers/tracker_session.dart';
 
 /// File-backed preference store used by the desktop `shared_preferences`
 /// implementations. Windows and Linux both persist a single flat JSON object
@@ -595,12 +593,16 @@ abstract final class PrefsRecovery {
         LogRedactionManager.registerServerUrl(session.baseUrl);
         return true;
       }
+      // A leftover session from the removed trackers (deleted at start-up):
+      // plain JSON with `access_token` and maybe `refresh_token`.
       final base = profileScopedCredentialBaseKey(key);
-      final service = TrackerService.values.where((s) => base == '${s.name}_session').firstOrNull;
-      if (service == null) return false;
-      final session = TrackerSession.decode(encoded, service: service);
-      LogRedactionManager.registerToken(session.accessToken);
-      LogRedactionManager.registerToken(session.refreshToken);
+      if (!trackerSessionBaseKeys.contains(base)) return false;
+      final session = json.decode(encoded) as Map<String, dynamic>;
+      final access = session['access_token'];
+      if (access is! String) return false;
+      LogRedactionManager.registerToken(access);
+      final refresh = session['refresh_token'];
+      if (refresh is String) LogRedactionManager.registerToken(refresh);
       return true;
     } catch (_) {
       return false;

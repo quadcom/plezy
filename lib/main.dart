@@ -50,7 +50,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'services/image_cache_service.dart';
 import 'services/gamepad_service.dart';
-import 'services/trackers/tracker_coordinator.dart';
 import 'services/playback_coordinator.dart';
 import 'providers/account_preferences_controller.dart';
 import 'services/account_preferences_repository.dart';
@@ -546,7 +545,7 @@ Future<StartupRepairResult> repairStartupStorage(
 /// ciphertext in the database, so they live or die with the vault key —
 /// which is exactly why that one value decides this sentence.
 ///
-/// Tracker and Seerr sessions are plaintext preference entries, salvaged and
+/// Seerr sessions are plaintext preference entries, salvaged and
 /// reseeded one by one and untouched entirely by the single-credential
 /// repair. They therefore do not follow the vault key in either direction,
 /// and get one cautious sentence in both branches rather than a promise
@@ -562,8 +561,8 @@ String repairConsentMessage({required bool oneCredential, required bool signInsS
 /// store.
 ///
 /// The backup path is shown so the user can find and delete it, never so it
-/// can be attached to a report: it can hold the credential-vault key, tracker
-/// refresh tokens and Seerr cookies in plaintext. The warning is suppressed
+/// can be attached to a report: it can hold the credential-vault key and
+/// Seerr cookies in plaintext. The warning is suppressed
 /// only when the quarantined *bytes* prove there is nothing in them — an
 /// all-zero file (#1732) — never on the strength of what the salvage managed
 /// to recover, which says nothing about what is still in the file. A warning
@@ -1030,7 +1029,6 @@ void _startNonessentialInitialization(SettingsService settings) {
     () => initializeDateFormatting(settings.read(SettingsService.appLocale).intlLocaleName, null),
   );
   bestEffort('Download storage', () => DownloadStorageService.instance.initialize(settings));
-  bestEffort('Trackers', TrackerCoordinator.instance.initialize);
 
   bestEffort('Legacy image cache cleanup', () async {
     if (settings.read(SettingsService.cleanedOldImageCache)) return;
@@ -1291,7 +1289,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
   final Set<String> _pendingSyncKeys = <String>{};
   bool _isAutoDeleteRunning = false;
   bool _lastConnectivityWasWifi = false;
-  bool _lastConnectivityHadNetwork = true;
   Future<void>? _shutdownFuture;
 
   /// Last time server health probes ran from a resume event (cooldown for desktop)
@@ -1384,15 +1381,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
 
     _libraryEventService.dispose();
     _downloadManager.dispose();
-    // Quitting straight from the player is a real stop: the trackers that own
-    // their own watched semantics need the terminal report before the process
-    // goes away. Bounded — a hung tracker must not hold the app open.
-    try {
-      await TrackerCoordinator.instance.stopPlayback().timeout(const Duration(seconds: 3));
-    } catch (e, st) {
-      appLogger.w('Tracker shutdown did not complete before exit', error: e, stackTrace: st);
-    }
-    TrackerCoordinator.instance.cancelInFlight();
 
     await _serverManager.shutdown();
     await Future.wait([
@@ -1473,33 +1461,18 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
     PaintingBinding.instance.imageCache.clearLiveImages();
   }
 
-  /// Two connectivity-driven triggers, both listening on [OfflineModeProvider],
-  /// which owns the app's single connectivity subscription:
-  ///
-  /// * [_autoDeleteAndSync] on each WiFi/Ethernet reconnect, so download rules
-  ///   run as soon as the device is back on an unmetered link. Rapid flapping is
-  ///   bounded by the executor's cooldown.
-  /// * A tracker write-queue flush whenever the network comes back at all,
-  ///   metered included: tracker history writes are internet calls, so they can
-  ///   land while media servers are still unreachable and the app stays offline.
+  /// Runs [_autoDeleteAndSync] on each WiFi/Ethernet reconnect, listening on
+  /// [OfflineModeProvider] (which owns the app's single connectivity
+  /// subscription), so download rules run as soon as the device is back on an
+  /// unmetered link. Rapid flapping is bounded by the executor's cooldown.
   void _startConnectivitySyncTrigger(DownloadProvider downloadProvider, OfflineModeProvider offlineModeProvider) {
     _removeConnectivitySyncListener();
     _lastConnectivityWasWifi = offlineModeProvider.hasWifiOrEthernet;
-    _lastConnectivityHadNetwork = offlineModeProvider.hasNetworkConnection;
     _connectivitySyncProvider = offlineModeProvider;
     _connectivitySyncListener = () {
       final hasWifi = offlineModeProvider.hasWifiOrEthernet;
       final movedOntoWifi = hasWifi && !_lastConnectivityWasWifi;
       _lastConnectivityWasWifi = hasWifi;
-
-      final hasNetwork = offlineModeProvider.hasNetworkConnection;
-      final networkRestored = hasNetwork && !_lastConnectivityHadNetwork;
-      _lastConnectivityHadNetwork = hasNetwork;
-
-      if (networkRestored) {
-        appLogger.d('Network restored — replaying queued tracker writes');
-        unawaited(TrackerCoordinator.instance.flushWriteQueue());
-      }
       if (movedOntoWifi) {
         appLogger.d('Connectivity moved onto WiFi/Ethernet — triggering sync pass');
         _autoDeleteAndSync(downloadProvider);
@@ -1577,7 +1550,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         // App came back to foreground - trigger sync check
         _offlineWatchSyncService.onAppResumed();
-        unawaited(TrackerCoordinator.instance.flushWriteQueue());
         // Re-arm the per-server library push channels torn down on pause
         // (and any that exhausted their reconnect attempts).
         _libraryEventService.resume();

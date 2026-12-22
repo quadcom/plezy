@@ -12,23 +12,12 @@ import 'multi_server_provider.dart';
 import '../services/base_shared_preferences_service.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
 import '../services/catalog/catalog_source.dart';
-import '../services/catalog/anilist_catalog_source.dart';
-import '../services/catalog/mdblist_catalog_source.dart';
-import '../services/catalog/mal_catalog_source.dart';
 import '../services/catalog/plezyfin_catalog_source.dart';
 import '../services/catalog/seerr_catalog_source.dart';
-import '../services/catalog/simkl_catalog_source.dart';
-import '../services/catalog/trakt_catalog_source.dart';
 import '../services/jellyfin_client.dart';
-import '../services/trackers/future_coalescer.dart';
+import '../utils/future_coalescer.dart';
 import '../services/seerr/seerr_client.dart';
-import '../services/trackers/anilist/anilist_client.dart';
-import '../services/trackers/mal/mal_client.dart';
-import '../services/trackers/mdblist/mdblist_client.dart';
-import '../services/trackers/simkl/simkl_client.dart';
-import '../services/trackers/trakt/trakt_client.dart';
 import 'seerr_account_provider.dart';
-import 'trackers_provider.dart';
 
 /// Owns one client/source pair and applies the shared rebind/dispose contract.
 class _CatalogSourceBinding<Client extends Object, Source extends CatalogSource> {
@@ -59,21 +48,12 @@ class _CatalogSourceBinding<Client extends Object, Source extends CatalogSource>
 /// Enumerates the connected [CatalogSource]s for the active profile and owns
 /// which one the Explore tab shows.
 ///
-/// Profile-scoped. Tracker/Seerr sources are rebuilt through the proxy-provider update hook so
+/// Profile-scoped. The Seerr source are rebuilt through the proxy-provider update hook so
 /// every source appears and disappears with its owning account connection
 /// (which also drives the Explore tab's visibility).
 class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifierMixin {
   CatalogSourcesProvider();
 
-  final _CatalogSourceBinding<TraktClient, TraktCatalogSource> _trakt = _CatalogSourceBinding(TraktCatalogSource.new);
-  final _CatalogSourceBinding<MalClient, MalCatalogSource> _mal = _CatalogSourceBinding(MalCatalogSource.new);
-  final _CatalogSourceBinding<AnilistClient, AnilistCatalogSource> _anilist = _CatalogSourceBinding(
-    AnilistCatalogSource.new,
-  );
-  final _CatalogSourceBinding<SimklClient, SimklCatalogSource> _simkl = _CatalogSourceBinding(SimklCatalogSource.new);
-  final _CatalogSourceBinding<MdblistClient, MdblistCatalogSource> _mdblist = _CatalogSourceBinding(
-    MdblistCatalogSource.new,
-  );
   final _CatalogSourceBinding<SeerrClient, SeerrCatalogSource> _seerr = _CatalogSourceBinding(SeerrCatalogSource.new);
 
   /// PlezyFin's own watchlist (PLAN_PFN_94): there whenever the PlezyFin server is online. Kept out of
@@ -94,14 +74,7 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   final Map<String, List<WatchlistCandidate>> _watchlistCandidateResults = {};
   int _watchlistCandidateGeneration = 0;
 
-  List<CatalogSource> get connectedSources => [
-    ?_trakt.source,
-    ?_mal.source,
-    ?_anilist.source,
-    ?_simkl.source,
-    ?_mdblist.source,
-    ?_seerr.source,
-  ];
+  List<CatalogSource> get connectedSources => [?_seerr.source];
 
   bool get hasAnySource => connectedSources.isNotEmpty;
 
@@ -134,8 +107,7 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   ];
 
   /// The watchlist source catalog-item surfaces (detail screen, card menu)
-  /// must bind to: the item's OWN source — a MAL card toggles the MAL Plan to
-  /// Watch, never another provider's list. An item whose source is connected
+  /// must bind to: the item's OWN source, never another provider's list. An item whose source is connected
   /// but has no watchlist (Seerr) gets none at all — no falling back to
   /// another provider's list. The fallback exists only for items whose
   /// source got disconnected mid-session.
@@ -216,14 +188,9 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
 
   /// Proxy-provider update hook: rebuild a source when its catalog client
   /// was rebound (connect/disconnect/profile switch).
-  void update(TrackersProvider trackers, SeerrAccountProvider seerr, [MultiServerProvider? servers]) {
+  void update(SeerrAccountProvider seerr, [MultiServerProvider? servers]) {
     var changed = false;
     changed = _plezyfin.update(_plezyFinClient(servers)) || changed;
-    changed = _trakt.update(trackers.traktCatalogClient) || changed;
-    changed = _mal.update(trackers.malCatalogClient) || changed;
-    changed = _anilist.update(trackers.anilistCatalogClient) || changed;
-    changed = _simkl.update(trackers.simklCatalogClient) || changed;
-    changed = _mdblist.update(trackers.mdblistCatalogClient) || changed;
     changed = _seerr.update(seerr.catalogClient) || changed;
     if (changed) {
       _invalidateWatchlistCandidates();
@@ -243,11 +210,6 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   @override
   void dispose() {
     _plezyfin.dispose();
-    _trakt.dispose();
-    _mal.dispose();
-    _anilist.dispose();
-    _mdblist.dispose();
-    _simkl.dispose();
     _seerr.dispose();
     super.dispose();
   }

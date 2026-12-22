@@ -69,7 +69,6 @@ import 'services_settings_screen.dart';
 import '../../utils/dev_log_file.dart';
 import 'settings_search.dart';
 import 'settings_utils.dart';
-import 'tracker_service_info.dart';
 import '../../widgets/loading_indicator_box.dart';
 import 'receiver_volume_settings_screen.dart';
 import 'remote_voice_settings_screen.dart';
@@ -354,14 +353,9 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   Widget _buildServicesTile() {
-    // The tracker account providers are watched through [TrackerServiceInfo].
     return Consumer<SeerrAccountProvider>(
       builder: (context, seerr, _) {
-        final connectedNames = <String>[
-          for (final info in TrackerServiceInfo.all)
-            if (info.isConnected(context)) info.displayName,
-          if (seerr.isConnected) t.services.names.seerr,
-        ];
+        final connectedNames = <String>[if (seerr.isConnected) t.services.names.seerr];
         final subtitle = connectedNames.isEmpty ? t.settings.servicesDescription : connectedNames.join(' · ');
         return SettingNavigationTile(
           focusNode: _focusTracker.get(_kServices),

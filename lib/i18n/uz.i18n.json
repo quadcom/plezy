@@ -30,7 +30,6 @@
     "delete": "Oʻchirish",
     "edit": "Tahrirlash",
     "shuffle": "Aralashtirish",
-    "createNew": "Yangi yaratish",
     "connect": "Ulanish",
     "disconnect": "Uzilish",
     "play": "Ijro etish",
@@ -305,7 +304,7 @@
     "discordRichPresence": "Discord Rich Presence",
     "discordRichPresenceDescription": "Discord-da nima tomosha qilayotganingizni koʻrsatish",
     "services": "Xizmatlar",
-    "servicesDescription": "Trakt, MyAnimeList, Seerr va boshqalarni ulang",
+    "servicesDescription": "Seerr va boshqa xizmatlarni ulash",
     "manageLibrariesDescription": "Kutubxonalarni tartiblash va yashirish",
     "companionRemoteServer": "Yordamchi pult serveri",
     "companionRemoteServerDescription": "Tarmoqdagi mobil qurilmalarga ushbu ilovani boshqarishga ruxsat berish",
@@ -362,7 +361,7 @@
     "showNavBarLabelsDescription": "Navigatsiya belgilarining ostida matnni koʻrsatish",
     "startupSection": "Boshlangʻich boʻlim",
     "showExploreTab": "Kashf qilish varagʻini koʻrsatish",
-    "showExploreTabDescription": "Seerr va ulangan kuzatuvchilardagi kontent bilan Kashf qilish varagʻini koʻrsatish",
+    "showExploreTabDescription": "Kashf etish yorlig‘ini Seerr tarkibi bilan ko‘rsatish",
     "liveTvDefaultFavorites": "Jonli TV-da tanlangan kanallarni standart qilish",
     "liveTvDefaultFavoritesDescription": "Jonli TV ochilganda faqat tanlangan kanallarni koʻrsatish",
     "general": "Umumiy",
@@ -610,7 +609,6 @@
     "favorite": "Tanlangan",
     "favorited": "Tanlanganlarga qoʻshildi",
     "saved": "Saqlandi",
-    "notAvailable": "Moslik topilmadi",
     "noConnectedServices": "Baho berish uchun Sozlamalardan xizmatni ulang."
   },
   "accessibility": {
@@ -1185,7 +1183,7 @@
     "repairBodyOneCredential": "Bitta saqlangan kirish maʼlumoti shikastlangan va uni oʻqib boʻlmaydi. Tiklash faqat uni olib tashlaydi; boshqa sozlamalaringizga tegilmaydi.",
     "repairBodySignInsKept": "Serverlaringiz va profillaringiz tizimga kirgan holda qoladi.",
     "repairBodySignInsLost": "Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni ushbu fayldan tiklab boʻlmaydi, shuning uchun har bir server va profilga qaytadan kirishingiz kerak boʻladi. Media serveringizdagi hech narsaga taʼsir qilmaydi.",
-    "repairBodySessionsUncertain": "Trekerlar (MAL, AniList, Simkl, Trakt) va Seerr alohida saqlanadi va ular saqlanib qolishi ham, yoʻqolishi ham mumkin. Plezy aynan nimani saqlaganini sizga xabar qiladi.",
+    "repairBodySessionsUncertain": "Seerr alohida saqlanadi va saqlanib qolmasligi mumkin. Plezy nimani saqlab qolganini aniq aytadi.",
     "repairConfirm": "Tiklash",
     "repairSucceeded": "Saqlash tiklandi",
     "repairNeedsRestart": "Saqlash tiklandi — qayta ishga tushirish kerak",
@@ -1194,7 +1192,7 @@
     "repairFailed": "Tiklash amalga oshmadi",
     "repairKeptSignIns": "Serverlaringiz va profillaringiz hali ham tizimga kirgan.",
     "repairLostSignIns": "Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni tiklab boʻlmadi. Har bir server va profilga qaytadan kirishingiz kerak boʻladi.",
-    "repairLostSessions": "Kamida bitta treker yoki Seerr ulanishi yoʻqoldi va uni qayta ulash kerak.",
+    "repairLostSessions": "Seerr ulanishi yo‘qoldi, uni qayta ulash kerak.",
     "backupTitle": "Shikastlangan faylning nusxasi saqlab qoʻyildi",
     "backupWarning": "Unda kirish hisob maʼlumotlaringiz bor. Uni yuklamang yoki baham koʻrmang.",
     "deleteBackup": "Nusxani oʻchirish",
@@ -1468,7 +1466,6 @@
     "guideReloadFailed": "Dasturlar jadvalini yangilab boʻlmadi",
     "rulesProcessRequested": "Qoidalarni qayta baholash soʻraldi",
     "rulesProcessFailed": "Yozib olish qoidalarini qayta baholab boʻlmadi",
-    "recordShow": "Shouni yozib olish",
     "recordSettings": {
       "startEarly": "Erta boshlash (soniya)",
       "endLate": "Kech tugatish (soniya)",
@@ -1479,8 +1476,6 @@
       "keepUpTo": "Saqlanadigan epizodlar",
       "keepUpToHint": "0 barcha epizodlarni saqlaydi"
     },
-    "startingInMinutes": "${minutes} daqiqadan keyin boshlanadi",
-    "dayAtTime": "${day}, soat ${time} da",
     "invalidPlaybackData": "${product} Jonli TV ijrosi uchun notoʻgʻri maʼlumot qaytardi",
     "failedToStartChannel": "Jonli kanalni boshlab boʻlmadi",
     "failedToBuildStreamUrl": "Oqim URL-ini tuzib boʻlmadi",
@@ -1495,9 +1490,7 @@
     "deleteConfirm": "\"${title}\" oʻchirilsinmi?",
     "deleted": "Toʻplam oʻchirildi",
     "deleteFailed": "Toʻplamni oʻchirib boʻlmadi",
-    "deleteFailedWithError": "Toʻplamni oʻchirish xatoligi: ${error}",
-    "selectCollection": "Toʻplamni tanlash",
-    "searchCollections": "Toʻplamlardan qidirish..."
+    "deleteFailedWithError": "Toʻplamni oʻchirish xatoligi: ${error}"
   },
   "playlists": {
     "title": "Ijro roʻyxatlari",
@@ -1985,17 +1978,6 @@
     "label": "Yorliq",
     "quickTag": "Tezkor teg..."
   },
-  "trakt": {
-    "title": "Trakt",
-    "connected": "Ulandi",
-    "connectedAs": "@${username} sifatida ulandi",
-    "disconnectConfirm": "Trakt uzilsinmi?",
-    "disconnectConfirmBody": "Plezy Trakt-ga maʼlumot yuborishni toʻxtatadi.",
-    "scrobble": "Real vaqt rejimida kuzatish",
-    "scrobbleDescription": "Ijro paytida Trakt-ga maʼlumot yuborish.",
-    "watchedSync": "Koʻrish holatini sinxronlash",
-    "watchedSyncDescription": "Plezy-da belgilanganda Trakt-da ham belgilanadi."
-  },
   "seerr": {
     "title": "Seerr",
     "connectTitle": "Seerr ulash",
@@ -2049,52 +2031,12 @@
   },
   "services": {
     "title": "Xizmatlar",
-    "hubSubtitle": "Koʻrish jarayonini sinxronlang va yangi kontent soʻrang.",
+    "hubSubtitle": "Yangi nomlarni so‘rang va integratsiyalarni ulang.",
     "integrations": "Integratsiyalar",
     "notConnected": "Ulanmagan",
     "connectedAs": "@${username} sifatida ulandi",
-    "scrobble": "Jarayonni avtomatik kuzatish",
-    "scrobbleDescription": "Epizod yoki filmni tugatganingizda roʻyxatingizni yangilash.",
-    "disconnectConfirm": "${service} uzilsinmi?",
-    "disconnectConfirmBody": "Plezy ${service} yangilashni toʻxtatadi. Istalgan vaqtda qayta ulanishingiz mumkin.",
-    "connectFailed": "${service} ulana olmadi. Qaytadan urinib koʻring.",
     "names": {
-      "mal": "MyAnimeList",
-      "anilist": "AniList",
-      "simkl": "Simkl",
-      "seerr": "Seerr",
-      "mdblist": "MDBList"
-    },
-    "deviceCode": {
-      "title": "Plezy-ni ${service} xizmatida faollashtiring",
-      "instructions": "QR-kodni skanerlang yoki quyidagi manzilga oʻtib, bu kodni kiriting:",
-      "openToActivate": "Faollashtirish uchun ${service} xizmatini oching",
-      "copyCode": "Faollashtirish kodini nusxalash",
-      "waitingForAuthorization": "Avtorizatsiya kutilmoqda…",
-      "codeCopied": "Kod nusxalandi"
-    },
-    "oauthProxy": {
-      "title": "${service} xizmatiga kiring",
-      "body": "Ushbu QR kodni skanerlang yoki URL-ni oching.",
-      "openToSignIn": "Kirish uchun ${service} xizmatini oching"
-    },
-    "pendingAuth": {
-      "copyUrl": "Kirish URL-ini nusxalash",
-      "urlCopied": "URL nusxalandi"
-    },
-    "libraryFilter": {
-      "title": "Kutubxona filtri",
-      "subtitleAllSyncing": "Barcha kutubxonalar sinxronlanmoqda",
-      "subtitleNoneSyncing": "Hech narsa sinxronlanmaydi",
-      "subtitleBlocked": "${count} bloklandi",
-      "subtitleAllowed": "${count} ruxsat berildi",
-      "mode": "Filtr rejimi",
-      "modeBlacklist": "Qora roʻyxat",
-      "modeWhitelist": "Oq roʻyxat",
-      "modeHintBlacklist": "Quyida tanlanganlardan tashqari barcha kutubxonalarni sinxronlash.",
-      "modeHintWhitelist": "Faqat quyida tanlangan kutubxonalarni sinxronlash.",
-      "libraries": "Kutubxonalar",
-      "noLibraries": "Kutubxonalar yoʻq"
+      "seerr": "Seerr"
     }
   },
   "addServer": {

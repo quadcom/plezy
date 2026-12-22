@@ -83,7 +83,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$az performanceOverlay = _Translations$performanceOverlay$az._(_root);
 	@override late final _Translations$externalPlayer$az externalPlayer = _Translations$externalPlayer$az._(_root);
 	@override late final _Translations$metadataEdit$az metadataEdit = _Translations$metadataEdit$az._(_root);
-	@override late final _Translations$trakt$az trakt = _Translations$trakt$az._(_root);
 	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$az extends Translations$common$en {
 	@override String get delete => 'Sil';
 	@override String get edit => 'Düzəliş et';
 	@override String get shuffle => 'Qarışdır';
-	@override String get createNew => 'Yenisini yarat';
 	@override String get connect => 'Qoşul';
 	@override String get disconnect => 'Əlaqəni kəs';
 	@override String get play => 'Oynat';
@@ -416,7 +414,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord-da nəyə baxdığınızı göstərin';
 	@override String get services => 'Xidmətlər';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr və daha çoxunu qoşun';
+	@override String get servicesDescription => 'Seerr və digər xidmətləri qoşun';
 	@override String get manageLibrariesDescription => 'Kitabxanaları yenidən sıralayın və gizlədin';
 	@override String get companionRemoteServer => 'Köməkçi pult serveri';
 	@override String get companionRemoteServerDescription => 'Şəbəkənizdəki mobil cihazların bu tətbiqi idarə etməsinə icazə verin';
@@ -473,7 +471,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Naviqasiya paneli ikonlarının altında mətni göstər';
 	@override String get startupSection => 'Başlanğıc bölməsi';
 	@override String get showExploreTab => 'Kəşf et nişanını göstər';
-	@override String get showExploreTabDescription => 'Seerr və qoşulmuş izləmə xidmətlərindəki məzmunla Kəşf et nişanını göstər';
+	@override String get showExploreTabDescription => 'Kəşf et tabını Seerr məzmunu ilə göstər';
 	@override String get liveTvDefaultFavorites => 'Canlı TV-də sevimli kanalları defolt et';
 	@override String get liveTvDefaultFavoritesDescription => 'Canlı TV açıldıqda yalnız sevimli kanalları göstər';
 	@override String get general => 'Ümumi';
@@ -730,7 +728,6 @@ class _Translations$rateSheet$az extends Translations$rateSheet$en {
 	@override String get favorite => 'Sevimli';
 	@override String get favorited => 'Sevimlilərə əlavə edildi';
 	@override String get saved => 'Yadda saxlanıldı';
-	@override String get notAvailable => 'Uyğunluq tapılmadı';
 	@override String get noConnectedServices => 'Orada qiymətləndirmək üçün Tənzimləmələrdən xidmət qoşun.';
 }
 
@@ -1314,7 +1311,7 @@ class _Translations$startup$az extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Bir saxlanmış daxil olma məlumatı zədələnib və oxuna bilmir. Təmir yalnız onu silir; digər tənzimləmələrinizə toxunulmur.';
 	@override String get repairBodySignInsKept => 'Serverləriniz və profilləriniz daxil olmuş vəziyyətdə qalmalıdır.';
 	@override String get repairBodySignInsLost => 'Saxlanmış daxil olmalarınızı qoruyan açar bu fayldan bərpa edilə bilmir, ona görə də hər serverə və profilə yenidən daxil olmalı olacaqsınız. Media serverinizdə heç nəyə təsir olunmur.';
-	@override String get repairBodySessionsUncertain => 'İzləyicilər (MAL, AniList, Simkl, Trakt) və Seerr ayrıca saxlanılır və qalıb-qalmayacaqları bəlli deyil. Plezy sizə nəyi saxladığını dəqiq bildirəcək.';
+	@override String get repairBodySessionsUncertain => 'Seerr ayrıca saxlanılır və qorunmaya bilər. Plezy nəyi saxladığını dəqiq deyəcək.';
 	@override String get repairConfirm => 'Təmir et';
 	@override String get repairSucceeded => 'Yaddaş təmir edildi';
 	@override String get repairNeedsRestart => 'Yaddaş təmir edildi — yenidən başlatma tələb olunur';
@@ -1323,7 +1320,7 @@ class _Translations$startup$az extends Translations$startup$en {
 	@override String get repairFailed => 'Təmir uğursuz oldu';
 	@override String get repairKeptSignIns => 'Serverləriniz və profilləriniz hələ də daxil olub.';
 	@override String get repairLostSignIns => 'Saxlanmış daxil olmalarınızı qoruyan açar bərpa edilə bilmədi. Hər serverə və profilə yenidən daxil olmalı olacaqsınız.';
-	@override String get repairLostSessions => 'Ən azı bir izləyici və ya Seerr əlaqəsi itirildi və yenidən qoşulmalıdır.';
+	@override String get repairLostSessions => 'Seerr bağlantısı itdi və yenidən qoşulmalıdır.';
 	@override String get backupTitle => 'Zədələnmiş faylın nüsxəsi saxlanıldı';
 	@override String get backupWarning => 'O, daxil olma məlumatlarınızı ehtiva edir. Onu yükləməyin və ya paylaşmayın.';
 	@override String get deleteBackup => 'Nüsxəni sil';
@@ -1490,10 +1487,7 @@ class _Translations$liveTv$az extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Bələdçi yenilənmədi';
 	@override String get rulesProcessRequested => 'Qaydaların yenidən qiymətləndirilməsi tələb olundu';
 	@override String get rulesProcessFailed => 'Yazı qaydaları yenidən qiymətləndirilmədi';
-	@override String get recordShow => 'Şounu yaz';
 	@override late final _Translations$liveTv$recordSettings$az recordSettings = _Translations$liveTv$recordSettings$az._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes} dəq sonra başlayır';
-	@override String dayAtTime({required Object day, required Object time}) => '${day}, saat ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} etibarsız Canlı TV oynatma məlumatı qaytardı';
 	@override String get failedToStartChannel => 'Canlı kanalı başlatmaq olmadı';
 	@override String get failedToBuildStreamUrl => 'Yayım URL-i yaratmaq olmadı';
@@ -1516,8 +1510,6 @@ class _Translations$collections$az extends Translations$collections$en {
 	@override String get deleted => 'Kolleksiya silindi';
 	@override String get deleteFailed => 'Kolleksiya silinə bilmədi';
 	@override String deleteFailedWithError({required Object error}) => 'Kolleksiya silinə bilmədi: ${error}';
-	@override String get selectCollection => 'Kolleksiya seç';
-	@override String get searchCollections => 'Kolleksiyalarda axtar...';
 }
 
 // Path: playlists
@@ -1971,24 +1963,6 @@ class _Translations$metadataEdit$az extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Sürətli etiket...';
 }
 
-// Path: trakt
-class _Translations$trakt$az extends Translations$trakt$en {
-	_Translations$trakt$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Qoşuldu';
-	@override String connectedAs({required Object username}) => '@${username} olaraq qoşuldu';
-	@override String get disconnectConfirm => 'Trakt hesabı ayırılsın?';
-	@override String get disconnectConfirmBody => 'Plezy Trakt-a məlumat göndərməyi dayandıracaq.';
-	@override String get scrobble => 'Real vaxt rejimində izləmə';
-	@override String get scrobbleDescription => 'Oynatma zamanı Trakt-a məlumat göndər.';
-	@override String get watchedSync => 'Baxış statusunu eyniləşdir';
-	@override String get watchedSyncDescription => 'Plezy-də baxıldı işarələdikdə Trakt-da da işarələnsin.';
-}
-
 // Path: seerr
 class _Translations$seerr$az extends Translations$seerr$en {
 	_Translations$seerr$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -2055,20 +2029,11 @@ class _Translations$services$az extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Xidmətlər';
-	@override String get hubSubtitle => 'İzləmə tərəqqisini eyniləşdirin və yeni başlıqlar sorğulayın.';
+	@override String get hubSubtitle => 'Yeni başlıqlar istəyin və inteqrasiyaları qoşun.';
 	@override String get integrations => 'İnteqrasiyalar';
 	@override String get notConnected => 'Qoşulmayıb';
 	@override String connectedAs({required Object username}) => '@${username} olaraq qoşuldu';
-	@override String get scrobble => 'Tərəqqini avtomatik izlə';
-	@override String get scrobbleDescription => 'Bir epizodu və ya filmi bitirdikdə siyahınızı yeniləyin.';
-	@override String disconnectConfirm({required Object service}) => '${service} ayırılsın?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy ${service} yeniləməyi dayandıracaq. İstənilən vaxt yenidən qoşula bilərsiniz.';
-	@override String connectFailed({required Object service}) => '${service} qoşula bilmədi. Təzədən cəhd edin.';
 	@override late final _Translations$services$names$az names = _Translations$services$names$az._(_root);
-	@override late final _Translations$services$deviceCode$az deviceCode = _Translations$services$deviceCode$az._(_root);
-	@override late final _Translations$services$oauthProxy$az oauthProxy = _Translations$services$oauthProxy$az._(_root);
-	@override late final _Translations$services$pendingAuth$az pendingAuth = _Translations$services$pendingAuth$az._(_root);
-	@override late final _Translations$services$libraryFilter$az libraryFilter = _Translations$services$libraryFilter$az._(_root);
 }
 
 // Path: addServer
@@ -2986,70 +2951,7 @@ class _Translations$services$names$az extends Translations$services$names$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$az extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plezy-ni ${service} üzərində aktivləşdirin';
-	@override String get instructions => 'QR kodunu skan edin və ya aşağıdakı ünvana keçib bu kodu daxil edin:';
-	@override String openToActivate({required Object service}) => 'Aktivləşdirmək üçün ${service} açın';
-	@override String get copyCode => 'Aktivləşdirmə kodunu kopyala';
-	@override String get waitingForAuthorization => 'Səlahiyyət gözlənilir…';
-	@override String get codeCopied => 'Kod kopyalandı';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$az extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} xidmətinə daxil olun';
-	@override String get body => 'Bu QR kodu skan edin və ya URL-i açın.';
-	@override String openToSignIn({required Object service}) => 'Daxil olmaq üçün ${service} açın';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$az extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Daxil olma URL-ini kopyala';
-	@override String get urlCopied => 'URL kopyalandı';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$az extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Kitabxana filtri';
-	@override String get subtitleAllSyncing => 'Bütün kitabxanalar eyniləşdirilir';
-	@override String get subtitleNoneSyncing => 'Heç nə eyniləşdirilmir';
-	@override String subtitleBlocked({required Object count}) => '${count} bloklandı';
-	@override String subtitleAllowed({required Object count}) => '${count} icazə verildi';
-	@override String get mode => 'Filtr rejimi';
-	@override String get modeBlacklist => 'Qara siyahı';
-	@override String get modeWhitelist => 'Ağ siyahı';
-	@override String get modeHintBlacklist => 'Aşağıda seçilənlərdən başqa bütün kitabxanaları eyniləşdir.';
-	@override String get modeHintWhitelist => 'Yalnız aşağıda seçilən kitabxanaları eyniləşdir.';
-	@override String get libraries => 'Kitabxanalar';
-	@override String get noLibraries => 'Kitabxana yoxdur';
 }
 
 // Path: pictureTuning.groups
@@ -3132,7 +3034,6 @@ extension on TranslationsAz {
 			'common.delete' => 'Sil',
 			'common.edit' => 'Düzəliş et',
 			'common.shuffle' => 'Qarışdır',
-			'common.createNew' => 'Yenisini yarat',
 			'common.connect' => 'Qoşul',
 			'common.disconnect' => 'Əlaqəni kəs',
 			'common.play' => 'Oynat',
@@ -3397,7 +3298,7 @@ extension on TranslationsAz {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord-da nəyə baxdığınızı göstərin',
 			'settings.services' => 'Xidmətlər',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr və daha çoxunu qoşun',
+			'settings.servicesDescription' => 'Seerr və digər xidmətləri qoşun',
 			'settings.manageLibrariesDescription' => 'Kitabxanaları yenidən sıralayın və gizlədin',
 			'settings.companionRemoteServer' => 'Köməkçi pult serveri',
 			'settings.companionRemoteServerDescription' => 'Şəbəkənizdəki mobil cihazların bu tətbiqi idarə etməsinə icazə verin',
@@ -3454,7 +3355,7 @@ extension on TranslationsAz {
 			'settings.showNavBarLabelsDescription' => 'Naviqasiya paneli ikonlarının altında mətni göstər',
 			'settings.startupSection' => 'Başlanğıc bölməsi',
 			'settings.showExploreTab' => 'Kəşf et nişanını göstər',
-			'settings.showExploreTabDescription' => 'Seerr və qoşulmuş izləmə xidmətlərindəki məzmunla Kəşf et nişanını göstər',
+			'settings.showExploreTabDescription' => 'Kəşf et tabını Seerr məzmunu ilə göstər',
 			'settings.liveTvDefaultFavorites' => 'Canlı TV-də sevimli kanalları defolt et',
 			'settings.liveTvDefaultFavoritesDescription' => 'Canlı TV açıldıqda yalnız sevimli kanalları göstər',
 			'settings.general' => 'Ümumi',
@@ -3618,9 +3519,9 @@ extension on TranslationsAz {
 			'fileInfo.optimizedForStreaming' => 'Yayım üçün optimallaşdırılıb',
 			'fileInfo.has64bitOffsets' => '64-bit ofsetlər',
 			'fileInfo.protocol' => 'Protokol',
+			'fileInfo.mediaType' => 'Media növü',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Media növü',
 			'fileInfo.sourceKind' => 'Mənbə növü',
 			'fileInfo.optimizedVersion' => 'Optimallaşdırılmış versiya',
 			'fileInfo.optimizationTarget' => 'Optimallaşdırma hədəfi',
@@ -3683,7 +3584,6 @@ extension on TranslationsAz {
 			'rateSheet.favorite' => 'Sevimli',
 			'rateSheet.favorited' => 'Sevimlilərə əlavə edildi',
 			'rateSheet.saved' => 'Yadda saxlanıldı',
-			'rateSheet.notAvailable' => 'Uyğunluq tapılmadı',
 			'rateSheet.noConnectedServices' => 'Orada qiymətləndirmək üçün Tənzimləmələrdən xidmət qoşun.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, kino',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV şou',
@@ -4132,10 +4032,10 @@ extension on TranslationsAz {
 			'libraries.sortLabels.premiereDate' => 'Premyera tarixi',
 			'libraries.sortLabels.startDate' => 'Başlanğıc tarixi',
 			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Studiya',
 			'libraries.sortLabels.random' => 'Təsadüfi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Əlavə olunan son seriya tarixi',
 			'libraries.sortLabels.dateDownloaded' => 'Yüklənmə tarixi',
 			'libraries.sortLabels.size' => 'Həcm',
@@ -4168,7 +4068,7 @@ extension on TranslationsAz {
 			'startup.repairBodyOneCredential' => 'Bir saxlanmış daxil olma məlumatı zədələnib və oxuna bilmir. Təmir yalnız onu silir; digər tənzimləmələrinizə toxunulmur.',
 			'startup.repairBodySignInsKept' => 'Serverləriniz və profilləriniz daxil olmuş vəziyyətdə qalmalıdır.',
 			'startup.repairBodySignInsLost' => 'Saxlanmış daxil olmalarınızı qoruyan açar bu fayldan bərpa edilə bilmir, ona görə də hər serverə və profilə yenidən daxil olmalı olacaqsınız. Media serverinizdə heç nəyə təsir olunmur.',
-			'startup.repairBodySessionsUncertain' => 'İzləyicilər (MAL, AniList, Simkl, Trakt) və Seerr ayrıca saxlanılır və qalıb-qalmayacaqları bəlli deyil. Plezy sizə nəyi saxladığını dəqiq bildirəcək.',
+			'startup.repairBodySessionsUncertain' => 'Seerr ayrıca saxlanılır və qorunmaya bilər. Plezy nəyi saxladığını dəqiq deyəcək.',
 			'startup.repairConfirm' => 'Təmir et',
 			'startup.repairSucceeded' => 'Yaddaş təmir edildi',
 			'startup.repairNeedsRestart' => 'Yaddaş təmir edildi — yenidən başlatma tələb olunur',
@@ -4177,7 +4077,7 @@ extension on TranslationsAz {
 			'startup.repairFailed' => 'Təmir uğursuz oldu',
 			'startup.repairKeptSignIns' => 'Serverləriniz və profilləriniz hələ də daxil olub.',
 			'startup.repairLostSignIns' => 'Saxlanmış daxil olmalarınızı qoruyan açar bərpa edilə bilmədi. Hər serverə və profilə yenidən daxil olmalı olacaqsınız.',
-			'startup.repairLostSessions' => 'Ən azı bir izləyici və ya Seerr əlaqəsi itirildi və yenidən qoşulmalıdır.',
+			'startup.repairLostSessions' => 'Seerr bağlantısı itdi və yenidən qoşulmalıdır.',
 			'startup.backupTitle' => 'Zədələnmiş faylın nüsxəsi saxlanıldı',
 			'startup.backupWarning' => 'O, daxil olma məlumatlarınızı ehtiva edir. Onu yükləməyin və ya paylaşmayın.',
 			'startup.deleteBackup' => 'Nüsxəni sil',
@@ -4408,7 +4308,6 @@ extension on TranslationsAz {
 			'liveTv.guideReloadFailed' => 'Bələdçi yenilənmədi',
 			'liveTv.rulesProcessRequested' => 'Qaydaların yenidən qiymətləndirilməsi tələb olundu',
 			'liveTv.rulesProcessFailed' => 'Yazı qaydaları yenidən qiymətləndirilmədi',
-			'liveTv.recordShow' => 'Şounu yaz',
 			'liveTv.recordSettings.startEarly' => 'Erkən başla (saniyə)',
 			'liveTv.recordSettings.endLate' => 'Gec bitir (saniyə)',
 			'liveTv.recordSettings.newOnly' => 'Yalnız yeni epizodlar',
@@ -4417,8 +4316,6 @@ extension on TranslationsAz {
 			'liveTv.recordSettings.skipInLibrary' => 'Kitabxanada artıq olan epizodları ötür',
 			'liveTv.recordSettings.keepUpTo' => 'Saxlanılacaq epizodlar',
 			'liveTv.recordSettings.keepUpToHint' => '0 bütün epizodları saxlayır',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} dəq sonra başlayır',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, saat ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} etibarsız Canlı TV oynatma məlumatı qaytardı',
 			'liveTv.failedToStartChannel' => 'Canlı kanalı başlatmaq olmadı',
 			'liveTv.failedToBuildStreamUrl' => 'Yayım URL-i yaratmaq olmadı',
@@ -4432,8 +4329,6 @@ extension on TranslationsAz {
 			'collections.deleted' => 'Kolleksiya silindi',
 			'collections.deleteFailed' => 'Kolleksiya silinə bilmədi',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Kolleksiya silinə bilmədi: ${error}',
-			'collections.selectCollection' => 'Kolleksiya seç',
-			'collections.searchCollections' => 'Kolleksiyalarda axtar...',
 			'playlists.title' => 'Oynatma siyahıları',
 			'playlists.playlist' => 'Oynatma siyahısı',
 			'playlists.noPlaylists' => 'Oynatma siyahısı tapılmadı',
@@ -4646,8 +4541,6 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Data Saver aktivdir və bu, mobil internetdə arxa fon yükləmələrini bloklayır. Wi-Fi ilə yükləmələr işləməlidir.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy arxa fonda olarkən yükləmələr dəfələrlə dayandı. Plezy-nin batareya və ya arxa fon istifadəsi tənzimləmələrini yoxlayın.',
 			'downloads.backgroundWarning.openSettings' => 'Tənzimləmələri aç',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Cihaza özəl kömək',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Cihazınız üçün addımlara baxın və ya problem davam edərsə Tənzimləmələr › Jurnallara bax bölməsindən jurnal göndərin.',
 			'downloads.backgroundWarning.dialogTitle' => 'Yükləmələr tamamlanmaya bilər',
@@ -4655,6 +4548,8 @@ extension on TranslationsAz {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Əvvəlcə bunu düzəlt',
 			'downloads.backgroundWarning.statusTile' => 'Arxa fonda yükləmələr',
 			'downloads.backgroundWarning.statusOk' => 'Arxa fonda işləməyə icazə verilir',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Sistem tənzimləmələri ilə bloklanıb',
 			'downloads.backgroundWarning.statusDegraded' => 'Sistem tənzimləmələri ilə məhdudlaşdırılıb',
 			'downloads.backgroundWarning.statusUnknown' => 'Hələ yoxlanılmayıb',
@@ -4883,15 +4778,6 @@ extension on TranslationsAz {
 			'metadataEdit.country' => 'Ölkə',
 			'metadataEdit.label' => 'Etiket',
 			'metadataEdit.quickTag' => 'Sürətli etiket...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Qoşuldu',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} olaraq qoşuldu',
-			'trakt.disconnectConfirm' => 'Trakt hesabı ayırılsın?',
-			'trakt.disconnectConfirmBody' => 'Plezy Trakt-a məlumat göndərməyi dayandıracaq.',
-			'trakt.scrobble' => 'Real vaxt rejimində izləmə',
-			'trakt.scrobbleDescription' => 'Oynatma zamanı Trakt-a məlumat göndər.',
-			'trakt.watchedSync' => 'Baxış statusunu eyniləşdir',
-			'trakt.watchedSyncDescription' => 'Plezy-də baxıldı işarələdikdə Trakt-da da işarələnsin.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Seerr qoş',
 			'seerr.serverUrl' => 'Server URL-i',
@@ -4942,43 +4828,11 @@ extension on TranslationsAz {
 			'seerr.permissionDenied' => 'Seerr bu əməliyyatı rədd etdi: hesabınızda artıq tələb olunan icazə yoxdur',
 			'seerr.permissionRevoked' => 'Bunu sorğulamaq üçün artıq icazəniz yoxdur',
 			'services.title' => 'Xidmətlər',
-			'services.hubSubtitle' => 'İzləmə tərəqqisini eyniləşdirin və yeni başlıqlar sorğulayın.',
+			'services.hubSubtitle' => 'Yeni başlıqlar istəyin və inteqrasiyaları qoşun.',
 			'services.integrations' => 'İnteqrasiyalar',
 			'services.notConnected' => 'Qoşulmayıb',
 			'services.connectedAs' => ({required Object username}) => '@${username} olaraq qoşuldu',
-			'services.scrobble' => 'Tərəqqini avtomatik izlə',
-			'services.scrobbleDescription' => 'Bir epizodu və ya filmi bitirdikdə siyahınızı yeniləyin.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} ayırılsın?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy ${service} yeniləməyi dayandıracaq. İstənilən vaxt yenidən qoşula bilərsiniz.',
-			'services.connectFailed' => ({required Object service}) => '${service} qoşula bilmədi. Təzədən cəhd edin.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Plezy-ni ${service} üzərində aktivləşdirin',
-			'services.deviceCode.instructions' => 'QR kodunu skan edin və ya aşağıdakı ünvana keçib bu kodu daxil edin:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Aktivləşdirmək üçün ${service} açın',
-			'services.deviceCode.copyCode' => 'Aktivləşdirmə kodunu kopyala',
-			'services.deviceCode.waitingForAuthorization' => 'Səlahiyyət gözlənilir…',
-			'services.deviceCode.codeCopied' => 'Kod kopyalandı',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} xidmətinə daxil olun',
-			'services.oauthProxy.body' => 'Bu QR kodu skan edin və ya URL-i açın.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Daxil olmaq üçün ${service} açın',
-			'services.pendingAuth.copyUrl' => 'Daxil olma URL-ini kopyala',
-			'services.pendingAuth.urlCopied' => 'URL kopyalandı',
-			'services.libraryFilter.title' => 'Kitabxana filtri',
-			'services.libraryFilter.subtitleAllSyncing' => 'Bütün kitabxanalar eyniləşdirilir',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Heç nə eyniləşdirilmir',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} bloklandı',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} icazə verildi',
-			'services.libraryFilter.mode' => 'Filtr rejimi',
-			'services.libraryFilter.modeBlacklist' => 'Qara siyahı',
-			'services.libraryFilter.modeWhitelist' => 'Ağ siyahı',
-			'services.libraryFilter.modeHintBlacklist' => 'Aşağıda seçilənlərdən başqa bütün kitabxanaları eyniləşdir.',
-			'services.libraryFilter.modeHintWhitelist' => 'Yalnız aşağıda seçilən kitabxanaları eyniləşdir.',
-			'services.libraryFilter.libraries' => 'Kitabxanalar',
-			'services.libraryFilter.noLibraries' => 'Kitabxana yoxdur',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} serveri əlavə et',
 			'addServer.serverUrls' => 'Server URL-ləri',
 			'addServer.serverUrlsHelper' => 'Vergüllə ayrılmış bir neçə URL-ə icazə verilir.',
@@ -5160,8 +5014,6 @@ extension on TranslationsAz {
 			'calibration.aimDim' => 'Çox az işıq: ölçən ekrana yönəlibmi?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Sahə ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} dəq qalıb',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Geri = ləğv',
 			'calibration.patchWhite' => 'Ağ',
 			'calibration.patchBlack' => 'Qara',

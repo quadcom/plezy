@@ -83,7 +83,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$nl performanceOverlay = _Translations$performanceOverlay$nl._(_root);
 	@override late final _Translations$externalPlayer$nl externalPlayer = _Translations$externalPlayer$nl._(_root);
 	@override late final _Translations$metadataEdit$nl metadataEdit = _Translations$metadataEdit$nl._(_root);
-	@override late final _Translations$trakt$nl trakt = _Translations$trakt$nl._(_root);
 	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$nl extends Translations$common$en {
 	@override String get delete => 'Verwijderen';
 	@override String get edit => 'Bewerken';
 	@override String get shuffle => 'Willekeurig';
-	@override String get createNew => 'Nieuw aanmaken';
 	@override String get connect => 'Verbinden';
 	@override String get disconnect => 'Verbinding verbreken';
 	@override String get play => 'Afspelen';
@@ -416,7 +414,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Toon op Discord wat je aan het kijken bent';
 	@override String get services => 'Diensten';
-	@override String get servicesDescription => 'Koppel Trakt, MyAnimeList, Seerr en meer';
+	@override String get servicesDescription => 'Verbind Seerr en andere diensten';
 	@override String get manageLibrariesDescription => 'Bibliotheken herordenen en verbergen';
 	@override String get companionRemoteServer => 'Companion Remote-server';
 	@override String get companionRemoteServerDescription => 'Sta mobiele apparaten op je netwerk toe om deze app te bedienen';
@@ -473,7 +471,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Tekstlabels onder de pictogrammen op de navigatiebalk weergeven';
 	@override String get startupSection => 'Opstartsectie';
 	@override String get showExploreTab => 'Tabblad Ontdekken tonen';
-	@override String get showExploreTabDescription => 'Toon het tabblad Ontdekken met content uit Seerr en gekoppelde trackers';
+	@override String get showExploreTabDescription => 'Toon het tabblad Verkennen met inhoud van Seerr';
 	@override String get liveTvDefaultFavorites => 'Standaard favoriete zenders';
 	@override String get liveTvDefaultFavoritesDescription => 'Toon alleen favoriete zenders bij het openen van Live TV';
 	@override String get general => 'Algemeen';
@@ -730,7 +728,6 @@ class _Translations$rateSheet$nl extends Translations$rateSheet$en {
 	@override String get favorite => 'Favoriet';
 	@override String get favorited => 'Toegevoegd aan favorieten';
 	@override String get saved => 'Opgeslagen';
-	@override String get notAvailable => 'Geen overeenkomst gevonden';
 	@override String get noConnectedServices => 'Koppel een dienst in Instellingen om daar een beoordeling te geven.';
 }
 
@@ -1314,7 +1311,7 @@ class _Translations$startup$nl extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Eén opgeslagen aanmelding is beschadigd en kan niet worden gelezen. Door te repareren wordt alleen die ene verwijderd; je andere instellingen blijven onaangetast.';
 	@override String get repairBodySignInsKept => 'Je servers en profielen blijven naar verwachting aangemeld.';
 	@override String get repairBodySignInsLost => 'De sleutel die je opgeslagen aanmeldingen beschermt, kan niet uit dit bestand worden hersteld. Je moet je daarom opnieuw aanmelden bij elke server en elk profiel. Er wordt niets op je mediaserver gewijzigd.';
-	@override String get repairBodySessionsUncertain => 'Trackers (MAL, AniList, Simkl, Trakt) en Seerr worden apart opgeslagen en blijven mogelijk wel of niet bewaard. Plezy vertelt je precies wat het heeft bewaard.';
+	@override String get repairBodySessionsUncertain => 'Seerr wordt apart opgeslagen en blijft mogelijk niet bewaard. Plezy vertelt je precies wat behouden is.';
 	@override String get repairConfirm => 'Repareren';
 	@override String get repairSucceeded => 'Opslag gerepareerd';
 	@override String get repairNeedsRestart => 'Opslag gerepareerd — herstart vereist';
@@ -1323,7 +1320,7 @@ class _Translations$startup$nl extends Translations$startup$en {
 	@override String get repairFailed => 'Repareren mislukt';
 	@override String get repairKeptSignIns => 'Je servers en profielen zijn nog steeds aangemeld.';
 	@override String get repairLostSignIns => 'De sleutel die je opgeslagen aanmeldingen beschermt, kon niet worden hersteld. Je moet je opnieuw aanmelden bij elke server en elk profiel.';
-	@override String get repairLostSessions => 'Er is minstens één tracker- of Seerr-verbinding verloren gegaan en die moet opnieuw worden verbonden.';
+	@override String get repairLostSessions => 'De Seerr-verbinding is verloren en moet opnieuw worden gemaakt.';
 	@override String get backupTitle => 'Er is een kopie van het beschadigde bestand bewaard';
 	@override String get backupWarning => 'Het bevat je aanmeldgegevens. Upload of deel het niet.';
 	@override String get deleteBackup => 'Kopie verwijderen';
@@ -1490,10 +1487,7 @@ class _Translations$liveTv$nl extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Gids herladen mislukt';
 	@override String get rulesProcessRequested => 'Nieuwe evaluatie van regels aangevraagd';
 	@override String get rulesProcessFailed => 'Opnameregels opnieuw uitvoeren mislukt';
-	@override String get recordShow => 'Programma opnemen';
 	@override late final _Translations$liveTv$recordSettings$nl recordSettings = _Translations$liveTv$recordSettings$nl._(_root);
-	@override String startingInMinutes({required Object minutes}) => 'Begint over ${minutes} min';
-	@override String dayAtTime({required Object day, required Object time}) => '${day} om ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} heeft ongeldige afspeelgegevens voor Live-tv geretourneerd';
 	@override String get failedToStartChannel => 'Kon de livezender niet starten';
 	@override String get failedToBuildStreamUrl => 'Kon de stream-URL niet samenstellen';
@@ -1516,8 +1510,6 @@ class _Translations$collections$nl extends Translations$collections$en {
 	@override String get deleted => 'Collectie verwijderd';
 	@override String get deleteFailed => 'Collectie verwijderen mislukt';
 	@override String deleteFailedWithError({required Object error}) => 'Collectie verwijderen mislukt: ${error}';
-	@override String get selectCollection => 'Collectie selecteren';
-	@override String get searchCollections => 'Collecties zoeken...';
 }
 
 // Path: playlists
@@ -1971,24 +1963,6 @@ class _Translations$metadataEdit$nl extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Snel taggen...';
 }
 
-// Path: trakt
-class _Translations$trakt$nl extends Translations$trakt$en {
-	_Translations$trakt$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Verbonden';
-	@override String connectedAs({required Object username}) => 'Verbonden als @${username}';
-	@override String get disconnectConfirm => 'Trakt-account loskoppelen?';
-	@override String get disconnectConfirmBody => 'Plezy stuurt geen gebeurtenissen meer naar Trakt. Je kunt op elk moment opnieuw verbinding maken.';
-	@override String get scrobble => 'Realtime scrobblen';
-	@override String get scrobbleDescription => 'Stuur tijdens het afspelen gebeurtenissen voor afspelen, pauzeren en stoppen naar Trakt.';
-	@override String get watchedSync => 'Kijkstatus synchroniseren';
-	@override String get watchedSyncDescription => 'Wanneer je items in Plezy als bekeken markeert, worden ze op Trakt ook als bekeken gemarkeerd.';
-}
-
 // Path: seerr
 class _Translations$seerr$nl extends Translations$seerr$en {
 	_Translations$seerr$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -2055,20 +2029,11 @@ class _Translations$services$nl extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Diensten';
-	@override String get hubSubtitle => 'Synchroniseer kijkvoortgang en vraag nieuwe titels aan.';
+	@override String get hubSubtitle => 'Vraag nieuwe titels aan en koppel integraties.';
 	@override String get integrations => 'Integraties';
 	@override String get notConnected => 'Niet verbonden';
 	@override String connectedAs({required Object username}) => 'Verbonden als @${username}';
-	@override String get scrobble => 'Voortgang automatisch volgen';
-	@override String get scrobbleDescription => 'Werk je lijst bij wanneer je een aflevering of film afrondt.';
-	@override String disconnectConfirm({required Object service}) => '${service} loskoppelen?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy werkt ${service} niet meer bij. Je kunt op elk moment opnieuw verbinding maken.';
-	@override String connectFailed({required Object service}) => 'Verbinding maken met ${service} is mislukt. Probeer het opnieuw.';
 	@override late final _Translations$services$names$nl names = _Translations$services$names$nl._(_root);
-	@override late final _Translations$services$deviceCode$nl deviceCode = _Translations$services$deviceCode$nl._(_root);
-	@override late final _Translations$services$oauthProxy$nl oauthProxy = _Translations$services$oauthProxy$nl._(_root);
-	@override late final _Translations$services$pendingAuth$nl pendingAuth = _Translations$services$pendingAuth$nl._(_root);
-	@override late final _Translations$services$libraryFilter$nl libraryFilter = _Translations$services$libraryFilter$nl._(_root);
 }
 
 // Path: addServer
@@ -2986,70 +2951,7 @@ class _Translations$services$names$nl extends Translations$services$names$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$nl extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plezy activeren op ${service}';
-	@override String get instructions => 'Scan de QR-code of ga naar het onderstaande adres en voer deze code in:';
-	@override String openToActivate({required Object service}) => 'Open ${service} om te activeren';
-	@override String get copyCode => 'Activeringscode kopiëren';
-	@override String get waitingForAuthorization => 'Wachten op autorisatie…';
-	@override String get codeCopied => 'Code gekopieerd';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$nl extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Aanmelden bij ${service}';
-	@override String get body => 'Scan deze QR-code of open de URL op een apparaat.';
-	@override String openToSignIn({required Object service}) => '${service} openen om aan te melden';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$nl extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Aanmeldings-URL kopiëren';
-	@override String get urlCopied => 'URL gekopieerd';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$nl extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Bibliotheekfilter';
-	@override String get subtitleAllSyncing => 'Alle bibliotheken synchroniseren';
-	@override String get subtitleNoneSyncing => 'Niets wordt gesynchroniseerd';
-	@override String subtitleBlocked({required Object count}) => '${count} geblokkeerd';
-	@override String subtitleAllowed({required Object count}) => '${count} toegestaan';
-	@override String get mode => 'Filtermodus';
-	@override String get modeBlacklist => 'Blokkeerlijst';
-	@override String get modeWhitelist => 'Toelatingslijst';
-	@override String get modeHintBlacklist => 'Synchroniseer alle bibliotheken behalve de hieronder aangevinkte.';
-	@override String get modeHintWhitelist => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.';
-	@override String get libraries => 'Bibliotheken';
-	@override String get noLibraries => 'Geen bibliotheken beschikbaar';
 }
 
 // Path: pictureTuning.groups
@@ -3132,7 +3034,6 @@ extension on TranslationsNl {
 			'common.delete' => 'Verwijderen',
 			'common.edit' => 'Bewerken',
 			'common.shuffle' => 'Willekeurig',
-			'common.createNew' => 'Nieuw aanmaken',
 			'common.connect' => 'Verbinden',
 			'common.disconnect' => 'Verbinding verbreken',
 			'common.play' => 'Afspelen',
@@ -3397,7 +3298,7 @@ extension on TranslationsNl {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Toon op Discord wat je aan het kijken bent',
 			'settings.services' => 'Diensten',
-			'settings.servicesDescription' => 'Koppel Trakt, MyAnimeList, Seerr en meer',
+			'settings.servicesDescription' => 'Verbind Seerr en andere diensten',
 			'settings.manageLibrariesDescription' => 'Bibliotheken herordenen en verbergen',
 			'settings.companionRemoteServer' => 'Companion Remote-server',
 			'settings.companionRemoteServerDescription' => 'Sta mobiele apparaten op je netwerk toe om deze app te bedienen',
@@ -3454,7 +3355,7 @@ extension on TranslationsNl {
 			'settings.showNavBarLabelsDescription' => 'Tekstlabels onder de pictogrammen op de navigatiebalk weergeven',
 			'settings.startupSection' => 'Opstartsectie',
 			'settings.showExploreTab' => 'Tabblad Ontdekken tonen',
-			'settings.showExploreTabDescription' => 'Toon het tabblad Ontdekken met content uit Seerr en gekoppelde trackers',
+			'settings.showExploreTabDescription' => 'Toon het tabblad Verkennen met inhoud van Seerr',
 			'settings.liveTvDefaultFavorites' => 'Standaard favoriete zenders',
 			'settings.liveTvDefaultFavoritesDescription' => 'Toon alleen favoriete zenders bij het openen van Live TV',
 			'settings.general' => 'Algemeen',
@@ -3618,9 +3519,9 @@ extension on TranslationsNl {
 			'fileInfo.optimizedForStreaming' => 'Geoptimaliseerd voor streaming',
 			'fileInfo.has64bitOffsets' => '64-bits offsets',
 			'fileInfo.protocol' => 'Protocol',
+			'fileInfo.mediaType' => 'Mediatype',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Mediatype',
 			'fileInfo.sourceKind' => 'Soort bron',
 			'fileInfo.optimizedVersion' => 'Geoptimaliseerde versie',
 			'fileInfo.optimizationTarget' => 'Optimalisatiedoel',
@@ -3683,7 +3584,6 @@ extension on TranslationsNl {
 			'rateSheet.favorite' => 'Favoriet',
 			'rateSheet.favorited' => 'Toegevoegd aan favorieten',
 			'rateSheet.saved' => 'Opgeslagen',
-			'rateSheet.notAvailable' => 'Geen overeenkomst gevonden',
 			'rateSheet.noConnectedServices' => 'Koppel een dienst in Instellingen om daar een beoordeling te geven.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, tv-serie',
@@ -4132,10 +4032,10 @@ extension on TranslationsNl {
 			'libraries.sortLabels.premiereDate' => 'Premièredatum',
 			'libraries.sortLabels.startDate' => 'Begindatum',
 			'libraries.sortLabels.airTime' => 'Uitzendtijd',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Studio',
 			'libraries.sortLabels.random' => 'Willekeurig',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Datum laatst toegevoegde aflevering',
 			'libraries.sortLabels.dateDownloaded' => 'Gedownload op',
 			'libraries.sortLabels.size' => 'Grootte',
@@ -4168,7 +4068,7 @@ extension on TranslationsNl {
 			'startup.repairBodyOneCredential' => 'Eén opgeslagen aanmelding is beschadigd en kan niet worden gelezen. Door te repareren wordt alleen die ene verwijderd; je andere instellingen blijven onaangetast.',
 			'startup.repairBodySignInsKept' => 'Je servers en profielen blijven naar verwachting aangemeld.',
 			'startup.repairBodySignInsLost' => 'De sleutel die je opgeslagen aanmeldingen beschermt, kan niet uit dit bestand worden hersteld. Je moet je daarom opnieuw aanmelden bij elke server en elk profiel. Er wordt niets op je mediaserver gewijzigd.',
-			'startup.repairBodySessionsUncertain' => 'Trackers (MAL, AniList, Simkl, Trakt) en Seerr worden apart opgeslagen en blijven mogelijk wel of niet bewaard. Plezy vertelt je precies wat het heeft bewaard.',
+			'startup.repairBodySessionsUncertain' => 'Seerr wordt apart opgeslagen en blijft mogelijk niet bewaard. Plezy vertelt je precies wat behouden is.',
 			'startup.repairConfirm' => 'Repareren',
 			'startup.repairSucceeded' => 'Opslag gerepareerd',
 			'startup.repairNeedsRestart' => 'Opslag gerepareerd — herstart vereist',
@@ -4177,7 +4077,7 @@ extension on TranslationsNl {
 			'startup.repairFailed' => 'Repareren mislukt',
 			'startup.repairKeptSignIns' => 'Je servers en profielen zijn nog steeds aangemeld.',
 			'startup.repairLostSignIns' => 'De sleutel die je opgeslagen aanmeldingen beschermt, kon niet worden hersteld. Je moet je opnieuw aanmelden bij elke server en elk profiel.',
-			'startup.repairLostSessions' => 'Er is minstens één tracker- of Seerr-verbinding verloren gegaan en die moet opnieuw worden verbonden.',
+			'startup.repairLostSessions' => 'De Seerr-verbinding is verloren en moet opnieuw worden gemaakt.',
 			'startup.backupTitle' => 'Er is een kopie van het beschadigde bestand bewaard',
 			'startup.backupWarning' => 'Het bevat je aanmeldgegevens. Upload of deel het niet.',
 			'startup.deleteBackup' => 'Kopie verwijderen',
@@ -4408,7 +4308,6 @@ extension on TranslationsNl {
 			'liveTv.guideReloadFailed' => 'Gids herladen mislukt',
 			'liveTv.rulesProcessRequested' => 'Nieuwe evaluatie van regels aangevraagd',
 			'liveTv.rulesProcessFailed' => 'Opnameregels opnieuw uitvoeren mislukt',
-			'liveTv.recordShow' => 'Programma opnemen',
 			'liveTv.recordSettings.startEarly' => 'Eerder beginnen (seconden)',
 			'liveTv.recordSettings.endLate' => 'Later stoppen (seconden)',
 			'liveTv.recordSettings.newOnly' => 'Alleen nieuwe afleveringen',
@@ -4417,8 +4316,6 @@ extension on TranslationsNl {
 			'liveTv.recordSettings.skipInLibrary' => 'Afleveringen overslaan die al in de bibliotheek staan',
 			'liveTv.recordSettings.keepUpTo' => 'Te bewaren afleveringen',
 			'liveTv.recordSettings.keepUpToHint' => '0 bewaart alle afleveringen',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Begint over ${minutes} min',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} om ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} heeft ongeldige afspeelgegevens voor Live-tv geretourneerd',
 			'liveTv.failedToStartChannel' => 'Kon de livezender niet starten',
 			'liveTv.failedToBuildStreamUrl' => 'Kon de stream-URL niet samenstellen',
@@ -4432,8 +4329,6 @@ extension on TranslationsNl {
 			'collections.deleted' => 'Collectie verwijderd',
 			'collections.deleteFailed' => 'Collectie verwijderen mislukt',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Collectie verwijderen mislukt: ${error}',
-			'collections.selectCollection' => 'Collectie selecteren',
-			'collections.searchCollections' => 'Collecties zoeken...',
 			'playlists.title' => 'Afspeellijsten',
 			'playlists.playlist' => 'Afspeellijst',
 			'playlists.noPlaylists' => 'Geen afspeellijsten gevonden',
@@ -4646,8 +4541,6 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Databesparing is ingeschakeld en blokkeert downloads op de achtergrond via mobiele data. Via Wi-Fi zouden downloads nog wel moeten werken.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads zijn herhaaldelijk gestopt terwijl Plezy op de achtergrond draaide. Controleer de instellingen voor het batterij- of achtergrondgebruik van Plezy.',
 			'downloads.backgroundWarning.openSettings' => 'Instellingen openen',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Apparaatspecifieke hulp',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Bekijk de stappen voor je apparaat of stuur een logbestand vanuit Instellingen › Logbestanden bekijken als het probleem aanhoudt.',
 			'downloads.backgroundWarning.dialogTitle' => 'Downloads worden mogelijk niet voltooid',
@@ -4655,6 +4548,8 @@ extension on TranslationsNl {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Dit eerst oplossen',
 			'downloads.backgroundWarning.statusTile' => 'Downloads op de achtergrond',
 			'downloads.backgroundWarning.statusOk' => 'Mag op de achtergrond worden uitgevoerd',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Geblokkeerd door systeeminstellingen',
 			'downloads.backgroundWarning.statusDegraded' => 'Beperkt door systeeminstellingen',
 			'downloads.backgroundWarning.statusUnknown' => 'Nog niet gecontroleerd',
@@ -4883,15 +4778,6 @@ extension on TranslationsNl {
 			'metadataEdit.country' => 'Land',
 			'metadataEdit.label' => 'Label',
 			'metadataEdit.quickTag' => 'Snel taggen...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Verbonden',
-			'trakt.connectedAs' => ({required Object username}) => 'Verbonden als @${username}',
-			'trakt.disconnectConfirm' => 'Trakt-account loskoppelen?',
-			'trakt.disconnectConfirmBody' => 'Plezy stuurt geen gebeurtenissen meer naar Trakt. Je kunt op elk moment opnieuw verbinding maken.',
-			'trakt.scrobble' => 'Realtime scrobblen',
-			'trakt.scrobbleDescription' => 'Stuur tijdens het afspelen gebeurtenissen voor afspelen, pauzeren en stoppen naar Trakt.',
-			'trakt.watchedSync' => 'Kijkstatus synchroniseren',
-			'trakt.watchedSyncDescription' => 'Wanneer je items in Plezy als bekeken markeert, worden ze op Trakt ook als bekeken gemarkeerd.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Verbinden met Seerr',
 			'seerr.serverUrl' => 'Server-URL',
@@ -4942,43 +4828,11 @@ extension on TranslationsNl {
 			'seerr.permissionDenied' => 'Seerr heeft deze actie geweigerd: je account heeft niet langer de vereiste machtiging',
 			'seerr.permissionRevoked' => 'Je hebt geen toestemming meer om dit aan te vragen',
 			'services.title' => 'Diensten',
-			'services.hubSubtitle' => 'Synchroniseer kijkvoortgang en vraag nieuwe titels aan.',
+			'services.hubSubtitle' => 'Vraag nieuwe titels aan en koppel integraties.',
 			'services.integrations' => 'Integraties',
 			'services.notConnected' => 'Niet verbonden',
 			'services.connectedAs' => ({required Object username}) => 'Verbonden als @${username}',
-			'services.scrobble' => 'Voortgang automatisch volgen',
-			'services.scrobbleDescription' => 'Werk je lijst bij wanneer je een aflevering of film afrondt.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} loskoppelen?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy werkt ${service} niet meer bij. Je kunt op elk moment opnieuw verbinding maken.',
-			'services.connectFailed' => ({required Object service}) => 'Verbinding maken met ${service} is mislukt. Probeer het opnieuw.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Plezy activeren op ${service}',
-			'services.deviceCode.instructions' => 'Scan de QR-code of ga naar het onderstaande adres en voer deze code in:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Open ${service} om te activeren',
-			'services.deviceCode.copyCode' => 'Activeringscode kopiëren',
-			'services.deviceCode.waitingForAuthorization' => 'Wachten op autorisatie…',
-			'services.deviceCode.codeCopied' => 'Code gekopieerd',
-			'services.oauthProxy.title' => ({required Object service}) => 'Aanmelden bij ${service}',
-			'services.oauthProxy.body' => 'Scan deze QR-code of open de URL op een apparaat.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '${service} openen om aan te melden',
-			'services.pendingAuth.copyUrl' => 'Aanmeldings-URL kopiëren',
-			'services.pendingAuth.urlCopied' => 'URL gekopieerd',
-			'services.libraryFilter.title' => 'Bibliotheekfilter',
-			'services.libraryFilter.subtitleAllSyncing' => 'Alle bibliotheken synchroniseren',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Niets wordt gesynchroniseerd',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} geblokkeerd',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} toegestaan',
-			'services.libraryFilter.mode' => 'Filtermodus',
-			'services.libraryFilter.modeBlacklist' => 'Blokkeerlijst',
-			'services.libraryFilter.modeWhitelist' => 'Toelatingslijst',
-			'services.libraryFilter.modeHintBlacklist' => 'Synchroniseer alle bibliotheken behalve de hieronder aangevinkte.',
-			'services.libraryFilter.modeHintWhitelist' => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.',
-			'services.libraryFilter.libraries' => 'Bibliotheken',
-			'services.libraryFilter.noLibraries' => 'Geen bibliotheken beschikbaar',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product}-server toevoegen',
 			'addServer.serverUrls' => 'Server-URL\'s',
 			'addServer.serverUrlsHelper' => 'Meerdere URL\'s toegestaan, gescheiden door komma\'s.',
@@ -5160,8 +5014,6 @@ extension on TranslationsNl {
 			'calibration.aimDim' => 'Heel weinig licht: wijst de meter naar het scherm?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Vlak ${index} van ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => 'nog ~${minutes} min',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Terug = annuleren',
 			'calibration.patchWhite' => 'Wit',
 			'calibration.patchBlack' => 'Zwart',

@@ -83,7 +83,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$performanceOverlay$kk performanceOverlay = _Translations$performanceOverlay$kk._(_root);
 	@override late final _Translations$externalPlayer$kk externalPlayer = _Translations$externalPlayer$kk._(_root);
 	@override late final _Translations$metadataEdit$kk metadataEdit = _Translations$metadataEdit$kk._(_root);
-	@override late final _Translations$trakt$kk trakt = _Translations$trakt$kk._(_root);
 	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
@@ -145,7 +144,6 @@ class _Translations$common$kk extends Translations$common$en {
 	@override String get delete => 'Өшіру';
 	@override String get edit => 'Өңдеу';
 	@override String get shuffle => 'Араластыру';
-	@override String get createNew => 'Жаңасын жасау';
 	@override String get connect => 'Қосылу';
 	@override String get disconnect => 'Ажырату';
 	@override String get play => 'Ойнату';
@@ -416,7 +414,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord-та не көріп жатқаныңызды көрсету';
 	@override String get services => 'Қызметтер';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr және т.б. қосыңыз';
+	@override String get servicesDescription => 'Seerr және басқа қызметтерді қосу';
 	@override String get manageLibrariesDescription => 'Кітапханаларды қайта реттеу және жасыру';
 	@override String get companionRemoteServer => 'Көмекші пульт сервері';
 	@override String get companionRemoteServerDescription => 'Желідегі мобильді құрылғыларға осы қолданбаны басқаруға рұқсат беру';
@@ -473,7 +471,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Навигация белгішелерінің астында мәтінді көрсету';
 	@override String get startupSection => 'Бастапқы бөлім';
 	@override String get showExploreTab => '«Шолу» қойындысын көрсету';
-	@override String get showExploreTabDescription => 'Seerr және қосылған трекерлерден алынған контенті бар «Шолу» қойындысын көрсету';
+	@override String get showExploreTabDescription => 'Шолу қойындысын Seerr мазмұнымен көрсету';
 	@override String get liveTvDefaultFavorites => 'Тікелей TV-де таңдаулы арналарды әдепкі ету';
 	@override String get liveTvDefaultFavoritesDescription => 'Тікелей TV ашылғанда тек таңдаулы арналарды көрсету';
 	@override String get general => 'Жалпы';
@@ -730,7 +728,6 @@ class _Translations$rateSheet$kk extends Translations$rateSheet$en {
 	@override String get favorite => 'Таңдаулы';
 	@override String get favorited => 'Таңдаулыларға қосылды';
 	@override String get saved => 'Сақталды';
-	@override String get notAvailable => 'Сәйкестік табылмады';
 	@override String get noConnectedServices => 'Бағалау үшін Баптаулардан қызметті қосыңыз.';
 }
 
@@ -1314,7 +1311,7 @@ class _Translations$startup$kk extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Бір сақталған кіру деректері зақымдалған және оқылмайды. Қалпына келтіру тек соны өшіреді; қалған баптауларыңызға тиіспейді.';
 	@override String get repairBodySignInsKept => 'Серверлеріңіз бен профильдеріңіз кірген күйінде қалады.';
 	@override String get repairBodySignInsLost => 'Сақталған кіру деректерін қорғайтын кілт осы файлдан қалпына келтірілмейді, сондықтан әрбір сервер мен профильге қайта кіруге тура келеді. Медиа серверіңіздегі ештеңеге әсер етілмейді.';
-	@override String get repairBodySessionsUncertain => 'Tracker-лар (MAL, AniList, Simkl, Trakt) және Seerr бөлек сақталады және сақталуы да, сақталмауы да мүмкін. Plezy не сақталғанын нақты айтады.';
+	@override String get repairBodySessionsUncertain => 'Seerr бөлек сақталады және сақталмауы мүмкін. Plezy нені сақтағанын нақты айтады.';
 	@override String get repairConfirm => 'Қалпына келтіру';
 	@override String get repairSucceeded => 'Сақтау қалпына келтірілді';
 	@override String get repairNeedsRestart => 'Сақтау қалпына келтірілді — қайта іске қосу қажет';
@@ -1323,7 +1320,7 @@ class _Translations$startup$kk extends Translations$startup$en {
 	@override String get repairFailed => 'Қалпына келтіру сәтсіз аяқталды';
 	@override String get repairKeptSignIns => 'Серверлеріңіз бен профильдеріңіз әлі кірген күйде.';
 	@override String get repairLostSignIns => 'Сақталған кіру деректерін қорғайтын кілт қалпына келтірілмеді. Әрбір сервер мен профильге қайта кіруге тура келеді.';
-	@override String get repairLostSessions => 'Кем дегенде бір tracker немесе Seerr қосылымы жоғалды, оны қайта қосу қажет.';
+	@override String get repairLostSessions => 'Seerr байланысы жоғалды, оны қайта қосу керек.';
 	@override String get backupTitle => 'Зақымдалған файлдың көшірмесі сақталды';
 	@override String get backupWarning => 'Онда сіздің кіру деректеріңіз бар. Оны жүктеп жібермеңіз немесе бөліспеңіз.';
 	@override String get deleteBackup => 'Көшірмені өшіру';
@@ -1490,10 +1487,7 @@ class _Translations$liveTv$kk extends Translations$liveTv$en {
 	@override String get guideReloadFailed => 'Телебағдарламаны жаңарту мүмкін болмады';
 	@override String get rulesProcessRequested => 'Ережелерді қайта бағалау сұралды';
 	@override String get rulesProcessFailed => 'Жазу ережелерін қайта тексеру мүмкін болмады';
-	@override String get recordShow => 'Шоуды жазу';
 	@override late final _Translations$liveTv$recordSettings$kk recordSettings = _Translations$liveTv$recordSettings$kk._(_root);
-	@override String startingInMinutes({required Object minutes}) => '${minutes} мин кейін басталады';
-	@override String dayAtTime({required Object day, required Object time}) => '${day}, ${time}';
 	@override String invalidPlaybackData({required Object product}) => '${product} жарамсыз тікелей TV ойнату деректерін қайтарды';
 	@override String get failedToStartChannel => 'Тікелей эфир арнасын іске қосу мүмкін болмады';
 	@override String get failedToBuildStreamUrl => 'Ағын URL-ін құру мүмкін болмады';
@@ -1516,8 +1510,6 @@ class _Translations$collections$kk extends Translations$collections$en {
 	@override String get deleted => 'Топтама өшірілді';
 	@override String get deleteFailed => 'Топтаманы өшіру мүмкін болмады';
 	@override String deleteFailedWithError({required Object error}) => 'Топтаманы өшіру қатесі: ${error}';
-	@override String get selectCollection => 'Топтаманы таңдау';
-	@override String get searchCollections => 'Топтамалардан іздеу...';
 }
 
 // Path: playlists
@@ -1971,24 +1963,6 @@ class _Translations$metadataEdit$kk extends Translations$metadataEdit$en {
 	@override String get quickTag => 'Жылдам тег...';
 }
 
-// Path: trakt
-class _Translations$trakt$kk extends Translations$trakt$en {
-	_Translations$trakt$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Қосылды';
-	@override String connectedAs({required Object username}) => '@${username} ретінде қосылды';
-	@override String get disconnectConfirm => 'Trakt ажыратылсын ба?';
-	@override String get disconnectConfirmBody => 'Plezy Trakt-қа деректер жіберуді тоқтатады.';
-	@override String get scrobble => 'Нақты уақытта бақылау';
-	@override String get scrobbleDescription => 'Ойнату кезінде Trakt-қа деректер жіберу.';
-	@override String get watchedSync => 'Көру мәртебесін синхрондау';
-	@override String get watchedSyncDescription => 'Plezy-де белгіленгенде Trakt-та да белгіленеді.';
-}
-
 // Path: seerr
 class _Translations$seerr$kk extends Translations$seerr$en {
 	_Translations$seerr$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -2055,20 +2029,11 @@ class _Translations$services$kk extends Translations$services$en {
 
 	// Translations
 	@override String get title => 'Қызметтер';
-	@override String get hubSubtitle => 'Көру барысын синхрондаңыз және жаңа мазмұн сұраңыз.';
+	@override String get hubSubtitle => 'Жаңа атауларды сұраңыз және интеграцияларды қосыңыз.';
 	@override String get integrations => 'Интеграциялар';
 	@override String get notConnected => 'Қосылмаған';
 	@override String connectedAs({required Object username}) => '@${username} ретінде қосылды';
-	@override String get scrobble => 'Барысты автоматты бақылау';
-	@override String get scrobbleDescription => 'Эпизодты немесе фильмді көріп болғанда тізіміңізді жаңарту.';
-	@override String disconnectConfirm({required Object service}) => '${service} ажыратылсын ба?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plezy ${service} жаңартуды тоқтатады. Кез келген уақытта қайта қосыла аласыз.';
-	@override String connectFailed({required Object service}) => '${service} қосылу мүмкін болмады. Қайтадан байқап көріңіз.';
 	@override late final _Translations$services$names$kk names = _Translations$services$names$kk._(_root);
-	@override late final _Translations$services$deviceCode$kk deviceCode = _Translations$services$deviceCode$kk._(_root);
-	@override late final _Translations$services$oauthProxy$kk oauthProxy = _Translations$services$oauthProxy$kk._(_root);
-	@override late final _Translations$services$pendingAuth$kk pendingAuth = _Translations$services$pendingAuth$kk._(_root);
-	@override late final _Translations$services$libraryFilter$kk libraryFilter = _Translations$services$libraryFilter$kk._(_root);
 }
 
 // Path: addServer
@@ -2986,70 +2951,7 @@ class _Translations$services$names$kk extends Translations$services$names$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
 	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$kk extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plezy-ді ${service} қызметінде белсендіру';
-	@override String get instructions => 'QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:';
-	@override String openToActivate({required Object service}) => 'Белсендіру үшін ${service} ашу';
-	@override String get copyCode => 'Белсендіру кодын көшіру';
-	@override String get waitingForAuthorization => 'Авторизация күтілуде…';
-	@override String get codeCopied => 'Код көшірілді';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$kk extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} қызметіне кіру';
-	@override String get body => 'Осы QR кодты сканерлеңіз немесе URL-ді ашыңыз.';
-	@override String openToSignIn({required Object service}) => 'Кіру үшін ${service} ашу';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$kk extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Кіру URL-ін көшіру';
-	@override String get urlCopied => 'URL көшірілді';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$kk extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Кітапхана фильтрі';
-	@override String get subtitleAllSyncing => 'Барлық кітапханалар синхрондалуда';
-	@override String get subtitleNoneSyncing => 'Ештеңе синхрондалмайды';
-	@override String subtitleBlocked({required Object count}) => '${count} бұғатталды';
-	@override String subtitleAllowed({required Object count}) => '${count} рұқсат етілді';
-	@override String get mode => 'Фильтр режимі';
-	@override String get modeBlacklist => 'Қара тізім';
-	@override String get modeWhitelist => 'Ақ тізім';
-	@override String get modeHintBlacklist => 'Төменде таңдалғандардан басқа барлық кітапханаларды синхрондау.';
-	@override String get modeHintWhitelist => 'Тек төменде таңдалған кітапханаларды синхрондау.';
-	@override String get libraries => 'Кітапханалар';
-	@override String get noLibraries => 'Кітапханалар жоқ';
 }
 
 // Path: pictureTuning.groups
@@ -3132,7 +3034,6 @@ extension on TranslationsKk {
 			'common.delete' => 'Өшіру',
 			'common.edit' => 'Өңдеу',
 			'common.shuffle' => 'Араластыру',
-			'common.createNew' => 'Жаңасын жасау',
 			'common.connect' => 'Қосылу',
 			'common.disconnect' => 'Ажырату',
 			'common.play' => 'Ойнату',
@@ -3397,7 +3298,7 @@ extension on TranslationsKk {
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord-та не көріп жатқаныңызды көрсету',
 			'settings.services' => 'Қызметтер',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr және т.б. қосыңыз',
+			'settings.servicesDescription' => 'Seerr және басқа қызметтерді қосу',
 			'settings.manageLibrariesDescription' => 'Кітапханаларды қайта реттеу және жасыру',
 			'settings.companionRemoteServer' => 'Көмекші пульт сервері',
 			'settings.companionRemoteServerDescription' => 'Желідегі мобильді құрылғыларға осы қолданбаны басқаруға рұқсат беру',
@@ -3454,7 +3355,7 @@ extension on TranslationsKk {
 			'settings.showNavBarLabelsDescription' => 'Навигация белгішелерінің астында мәтінді көрсету',
 			'settings.startupSection' => 'Бастапқы бөлім',
 			'settings.showExploreTab' => '«Шолу» қойындысын көрсету',
-			'settings.showExploreTabDescription' => 'Seerr және қосылған трекерлерден алынған контенті бар «Шолу» қойындысын көрсету',
+			'settings.showExploreTabDescription' => 'Шолу қойындысын Seerr мазмұнымен көрсету',
 			'settings.liveTvDefaultFavorites' => 'Тікелей TV-де таңдаулы арналарды әдепкі ету',
 			'settings.liveTvDefaultFavoritesDescription' => 'Тікелей TV ашылғанда тек таңдаулы арналарды көрсету',
 			'settings.general' => 'Жалпы',
@@ -3618,9 +3519,9 @@ extension on TranslationsKk {
 			'fileInfo.optimizedForStreaming' => 'Ағынды беру үшін оңтайландырылған',
 			'fileInfo.has64bitOffsets' => '64-биттік ығысулар',
 			'fileInfo.protocol' => 'Протокол',
+			'fileInfo.mediaType' => 'Медиа түрі',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.mediaType' => 'Медиа түрі',
 			'fileInfo.sourceKind' => 'Дереккөз түрі',
 			'fileInfo.optimizedVersion' => 'Оңтайландырылған нұсқа',
 			'fileInfo.optimizationTarget' => 'Оңтайландыру мақсаты',
@@ -3683,7 +3584,6 @@ extension on TranslationsKk {
 			'rateSheet.favorite' => 'Таңдаулы',
 			'rateSheet.favorited' => 'Таңдаулыларға қосылды',
 			'rateSheet.saved' => 'Сақталды',
-			'rateSheet.notAvailable' => 'Сәйкестік табылмады',
 			'rateSheet.noConnectedServices' => 'Бағалау үшін Баптаулардан қызметті қосыңыз.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, фильм',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV шоу',
@@ -4132,10 +4032,10 @@ extension on TranslationsKk {
 			'libraries.sortLabels.premiereDate' => 'Премьера күні',
 			'libraries.sortLabels.startDate' => 'Басталған күні',
 			'libraries.sortLabels.airTime' => 'Эфир уақыты',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.studio' => 'Студия',
 			'libraries.sortLabels.random' => 'Кездейсоқ',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.lastEpisodeDateAdded' => 'Соңғы қосылған бөлім күні',
 			'libraries.sortLabels.dateDownloaded' => 'Жүктелген күні',
 			'libraries.sortLabels.size' => 'Көлемі',
@@ -4168,7 +4068,7 @@ extension on TranslationsKk {
 			'startup.repairBodyOneCredential' => 'Бір сақталған кіру деректері зақымдалған және оқылмайды. Қалпына келтіру тек соны өшіреді; қалған баптауларыңызға тиіспейді.',
 			'startup.repairBodySignInsKept' => 'Серверлеріңіз бен профильдеріңіз кірген күйінде қалады.',
 			'startup.repairBodySignInsLost' => 'Сақталған кіру деректерін қорғайтын кілт осы файлдан қалпына келтірілмейді, сондықтан әрбір сервер мен профильге қайта кіруге тура келеді. Медиа серверіңіздегі ештеңеге әсер етілмейді.',
-			'startup.repairBodySessionsUncertain' => 'Tracker-лар (MAL, AniList, Simkl, Trakt) және Seerr бөлек сақталады және сақталуы да, сақталмауы да мүмкін. Plezy не сақталғанын нақты айтады.',
+			'startup.repairBodySessionsUncertain' => 'Seerr бөлек сақталады және сақталмауы мүмкін. Plezy нені сақтағанын нақты айтады.',
 			'startup.repairConfirm' => 'Қалпына келтіру',
 			'startup.repairSucceeded' => 'Сақтау қалпына келтірілді',
 			'startup.repairNeedsRestart' => 'Сақтау қалпына келтірілді — қайта іске қосу қажет',
@@ -4177,7 +4077,7 @@ extension on TranslationsKk {
 			'startup.repairFailed' => 'Қалпына келтіру сәтсіз аяқталды',
 			'startup.repairKeptSignIns' => 'Серверлеріңіз бен профильдеріңіз әлі кірген күйде.',
 			'startup.repairLostSignIns' => 'Сақталған кіру деректерін қорғайтын кілт қалпына келтірілмеді. Әрбір сервер мен профильге қайта кіруге тура келеді.',
-			'startup.repairLostSessions' => 'Кем дегенде бір tracker немесе Seerr қосылымы жоғалды, оны қайта қосу қажет.',
+			'startup.repairLostSessions' => 'Seerr байланысы жоғалды, оны қайта қосу керек.',
 			'startup.backupTitle' => 'Зақымдалған файлдың көшірмесі сақталды',
 			'startup.backupWarning' => 'Онда сіздің кіру деректеріңіз бар. Оны жүктеп жібермеңіз немесе бөліспеңіз.',
 			'startup.deleteBackup' => 'Көшірмені өшіру',
@@ -4408,7 +4308,6 @@ extension on TranslationsKk {
 			'liveTv.guideReloadFailed' => 'Телебағдарламаны жаңарту мүмкін болмады',
 			'liveTv.rulesProcessRequested' => 'Ережелерді қайта бағалау сұралды',
 			'liveTv.rulesProcessFailed' => 'Жазу ережелерін қайта тексеру мүмкін болмады',
-			'liveTv.recordShow' => 'Шоуды жазу',
 			'liveTv.recordSettings.startEarly' => 'Ертерек бастау (секунд)',
 			'liveTv.recordSettings.endLate' => 'Кешірек аяқтау (секунд)',
 			'liveTv.recordSettings.newOnly' => 'Тек жаңа эпизодтар',
@@ -4417,8 +4316,6 @@ extension on TranslationsKk {
 			'liveTv.recordSettings.skipInLibrary' => 'Кітапханада бар эпизодтарды өткізіп жіберу',
 			'liveTv.recordSettings.keepUpTo' => 'Сақталатын эпизодтар',
 			'liveTv.recordSettings.keepUpToHint' => '0 барлық эпизодты сақтайды',
-			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} мин кейін басталады',
-			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} жарамсыз тікелей TV ойнату деректерін қайтарды',
 			'liveTv.failedToStartChannel' => 'Тікелей эфир арнасын іске қосу мүмкін болмады',
 			'liveTv.failedToBuildStreamUrl' => 'Ағын URL-ін құру мүмкін болмады',
@@ -4432,8 +4329,6 @@ extension on TranslationsKk {
 			'collections.deleted' => 'Топтама өшірілді',
 			'collections.deleteFailed' => 'Топтаманы өшіру мүмкін болмады',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Топтаманы өшіру қатесі: ${error}',
-			'collections.selectCollection' => 'Топтаманы таңдау',
-			'collections.searchCollections' => 'Топтамалардан іздеу...',
 			'playlists.title' => 'Ойнату тізімдері',
 			'playlists.playlist' => 'Ойнату тізімі',
 			'playlists.noPlaylists' => 'Ойнату тізімдері табылмады',
@@ -4646,8 +4541,6 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Трафикті үнемдеу қосулы, бұл мобильді деректер арқылы фондық жүктеулерді бұғаттайды. Wi-Fi арқылы жүктеулер жұмыс істеуі тиіс.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Plezy фонда тұрғанда жүктеулер бірнеше рет тоқтады. Plezy-дің батарея немесе фондық пайдалану баптауларын тексеріңіз.',
 			'downloads.backgroundWarning.openSettings' => 'Баптауларды ашу',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.stillNotWorking' => 'Құрылғыға арналған көмек',
 			'downloads.backgroundWarning.stillNotWorkingDescription' => 'Құрылғыңызға арналған қадамдарды қараңыз немесе мәселе жалғасса Баптаулар › Журналдарды көру бөлімінен журнал жіберіңіз.',
 			'downloads.backgroundWarning.dialogTitle' => 'Жүктеулер аяқталмауы мүмкін',
@@ -4655,6 +4548,8 @@ extension on TranslationsKk {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Алдымен осыны түзету',
 			'downloads.backgroundWarning.statusTile' => 'Фондық жүктеулер',
 			'downloads.backgroundWarning.statusOk' => 'Фонда жұмыс істеуге рұқсат етілген',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Жүйе баптаулары бұғаттаған',
 			'downloads.backgroundWarning.statusDegraded' => 'Жүйе баптаулары шектеген',
 			'downloads.backgroundWarning.statusUnknown' => 'Әлі тексерілмеген',
@@ -4883,15 +4778,6 @@ extension on TranslationsKk {
 			'metadataEdit.country' => 'Ел',
 			'metadataEdit.label' => 'Белгі',
 			'metadataEdit.quickTag' => 'Жылдам тег...',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Қосылды',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} ретінде қосылды',
-			'trakt.disconnectConfirm' => 'Trakt ажыратылсын ба?',
-			'trakt.disconnectConfirmBody' => 'Plezy Trakt-қа деректер жіберуді тоқтатады.',
-			'trakt.scrobble' => 'Нақты уақытта бақылау',
-			'trakt.scrobbleDescription' => 'Ойнату кезінде Trakt-қа деректер жіберу.',
-			'trakt.watchedSync' => 'Көру мәртебесін синхрондау',
-			'trakt.watchedSyncDescription' => 'Plezy-де белгіленгенде Trakt-та да белгіленеді.',
 			'seerr.title' => 'Seerr',
 			'seerr.connectTitle' => 'Seerr қосу',
 			'seerr.serverUrl' => 'Сервер URL-і',
@@ -4942,43 +4828,11 @@ extension on TranslationsKk {
 			'seerr.permissionDenied' => 'Seerr бұл әрекетті қабылдамады: тіркелгіңізде енді қажетті рұқсат жоқ',
 			'seerr.permissionRevoked' => 'Мұны сұрауға енді рұқсатыңыз жоқ',
 			'services.title' => 'Қызметтер',
-			'services.hubSubtitle' => 'Көру барысын синхрондаңыз және жаңа мазмұн сұраңыз.',
+			'services.hubSubtitle' => 'Жаңа атауларды сұраңыз және интеграцияларды қосыңыз.',
 			'services.integrations' => 'Интеграциялар',
 			'services.notConnected' => 'Қосылмаған',
 			'services.connectedAs' => ({required Object username}) => '@${username} ретінде қосылды',
-			'services.scrobble' => 'Барысты автоматты бақылау',
-			'services.scrobbleDescription' => 'Эпизодты немесе фильмді көріп болғанда тізіміңізді жаңарту.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} ажыратылсын ба?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plezy ${service} жаңартуды тоқтатады. Кез келген уақытта қайта қосыла аласыз.',
-			'services.connectFailed' => ({required Object service}) => '${service} қосылу мүмкін болмады. Қайтадан байқап көріңіз.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.deviceCode.title' => ({required Object service}) => 'Plezy-ді ${service} қызметінде белсендіру',
-			'services.deviceCode.instructions' => 'QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Белсендіру үшін ${service} ашу',
-			'services.deviceCode.copyCode' => 'Белсендіру кодын көшіру',
-			'services.deviceCode.waitingForAuthorization' => 'Авторизация күтілуде…',
-			'services.deviceCode.codeCopied' => 'Код көшірілді',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} қызметіне кіру',
-			'services.oauthProxy.body' => 'Осы QR кодты сканерлеңіз немесе URL-ді ашыңыз.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Кіру үшін ${service} ашу',
-			'services.pendingAuth.copyUrl' => 'Кіру URL-ін көшіру',
-			'services.pendingAuth.urlCopied' => 'URL көшірілді',
-			'services.libraryFilter.title' => 'Кітапхана фильтрі',
-			'services.libraryFilter.subtitleAllSyncing' => 'Барлық кітапханалар синхрондалуда',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Ештеңе синхрондалмайды',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} бұғатталды',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} рұқсат етілді',
-			'services.libraryFilter.mode' => 'Фильтр режимі',
-			'services.libraryFilter.modeBlacklist' => 'Қара тізім',
-			'services.libraryFilter.modeWhitelist' => 'Ақ тізім',
-			'services.libraryFilter.modeHintBlacklist' => 'Төменде таңдалғандардан басқа барлық кітапханаларды синхрондау.',
-			'services.libraryFilter.modeHintWhitelist' => 'Тек төменде таңдалған кітапханаларды синхрондау.',
-			'services.libraryFilter.libraries' => 'Кітапханалар',
-			'services.libraryFilter.noLibraries' => 'Кітапханалар жоқ',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} серверін қосу',
 			'addServer.serverUrls' => 'Сервер URL-дері',
 			'addServer.serverUrlsHelper' => 'Үтірмен бөлінген бірнеше URL мекенжайына рұқсат етіледі.',
@@ -5160,8 +5014,6 @@ extension on TranslationsKk {
 			'calibration.aimDim' => 'Жарық өте аз: өлшегіш экранға бағытталған ба?',
 			'calibration.patchOf' => ({required Object index, required Object count}) => 'Өріс ${index} / ${count}',
 			'calibration.timeLeft' => ({required Object minutes}) => '~${minutes} мин қалды',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.backCancels' => 'Артқа = бас тарту',
 			'calibration.patchWhite' => 'Ақ',
 			'calibration.patchBlack' => 'Қара',

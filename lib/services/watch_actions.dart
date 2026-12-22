@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
@@ -10,13 +8,12 @@ import '../providers/offline_mode_provider.dart';
 import '../providers/offline_watch_provider.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/watch_state_notifier.dart';
-import 'trackers/tracker_coordinator.dart';
 
 enum WatchMarkOutcome {
   /// Queued for later sync (offline). The offline provider emitted the event.
   queuedOffline,
 
-  /// Marked on the server; event emitted, trackers fired.
+  /// Marked on the server; event emitted.
   marked,
 
   /// Nothing to do (no server id / no bound client).
@@ -25,8 +22,8 @@ enum WatchMarkOutcome {
 
 /// Orchestrates watched/unwatched marks: routes offline marks to the offline
 /// queue, online marks to the backend client, emits the single
-/// [WatchStateNotifier] event, and fires trackers. UI surfaces call this
-/// instead of hand-rolling the offline/online + tracker dance; snackbars and
+/// [WatchStateNotifier] event. UI surfaces call this instead of hand-rolling
+/// the offline/online dance; snackbars and
 /// refresh callbacks stay with the caller. Client `markWatched`/`markUnwatched`
 /// are transport-only — they must never be called directly from UI code.
 class WatchActions {
@@ -68,11 +65,6 @@ class WatchActions {
       isNowWatched: watched,
       cacheServerId: client.cacheServerId,
       serverAcknowledged: true,
-    );
-    unawaited(
-      watched
-          ? TrackerCoordinator.instance.markWatched(item, client)
-          : TrackerCoordinator.instance.markUnwatched(item, client),
     );
     return WatchMarkOutcome.marked;
   }
