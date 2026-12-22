@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Ресиверге қосылу мүмкін болмады';
 	@override String get muted => 'Дыбыссыз';
 	@override String badgeLabel({required Object volume}) => 'Ресивер дыбысы ${volume}';
+	@override String get maxVolume => 'Ең жоғары дыбыс деңгейі';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді';
+	@override String atMax({required Object volume}) => '${volume} (макс.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsKk {
 			'receiverVolume.unreachable' => 'Ресиверге қосылу мүмкін болмады',
 			'receiverVolume.muted' => 'Дыбыссыз',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Ресивер дыбысы ${volume}',
+			'receiverVolume.maxVolume' => 'Ең жоғары дыбыс деңгейі',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
 			'pictureTuning.settingTitle' => 'Кеңейтілген сурет',
 			'pictureTuning.settingDescription' => 'Ойнатқышқа сурет баптауын қосады: gpu-next үшін тондық бейнелеу және шығыс параметрлері',
 			'pictureTuning.title' => 'Сурет баптауы',

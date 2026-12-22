@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Resiverə qoşulmaq mümkün olmadı';
 	@override String get muted => 'Səssiz';
 	@override String badgeLabel({required Object volume}) => 'Resiverin səsi ${volume}';
+	@override String get maxVolume => 'Maksimum səs';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır';
+	@override String atMax({required Object volume}) => '${volume} (maks)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsAz {
 			'receiverVolume.unreachable' => 'Resiverə qoşulmaq mümkün olmadı',
 			'receiverVolume.muted' => 'Səssiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiverin səsi ${volume}',
+			'receiverVolume.maxVolume' => 'Maksimum səs',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks)',
 			'pictureTuning.settingTitle' => 'Qabaqcıl görüntü',
 			'pictureTuning.settingDescription' => 'Pleyerə görüntü tənzimləməsi əlavə edir: gpu-next üçün ton xəritələmə və çıxış ayarları',
 			'pictureTuning.title' => 'Görüntü tənzimləməsi',

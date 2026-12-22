@@ -2089,6 +2089,9 @@ class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$z
 	@override String get unreachable => '無法連上擴大機';
 	@override String get muted => '靜音';
 	@override String badgeLabel({required Object volume}) => '擴大機音量 ${volume}';
+	@override String get maxVolume => '最大音量';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy 不會把擴大機音量調到 ${volume} 以上';
+	@override String atMax({required Object volume}) => '${volume}（最大）';
 }
 
 // Path: pictureTuning
@@ -4814,6 +4817,9 @@ extension on TranslationsZhHant {
 			'receiverVolume.unreachable' => '無法連上擴大機',
 			'receiverVolume.muted' => '靜音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '擴大機音量 ${volume}',
+			'receiverVolume.maxVolume' => '最大音量',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy 不會把擴大機音量調到 ${volume} 以上',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
 			'pictureTuning.settingTitle' => '進階畫面',
 			'pictureTuning.settingDescription' => '為播放器加入畫面調校:gpu-next 的色調映射與輸出設定',
 			'pictureTuning.title' => '畫面調校',

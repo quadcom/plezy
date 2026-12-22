@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Resiverga ulanib bo\'lmadi';
 	@override String get muted => 'Ovozsiz';
 	@override String badgeLabel({required Object volume}) => 'Resiver ovozi ${volume}';
+	@override String get maxVolume => 'Maksimal ovoz';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi';
+	@override String atMax({required Object volume}) => '${volume} (maks.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsUz {
 			'receiverVolume.unreachable' => 'Resiverga ulanib bo\'lmadi',
 			'receiverVolume.muted' => 'Ovozsiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiver ovozi ${volume}',
+			'receiverVolume.maxVolume' => 'Maksimal ovoz',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
 			'pictureTuning.settingTitle' => 'Kengaytirilgan tasvir',
 			'pictureTuning.settingDescription' => 'Pleyerga tasvirni sozlashni qo\'shadi: gpu-next uchun ton xaritalash va chiqish sozlamalari',
 			'pictureTuning.title' => 'Tasvirni sozlash',

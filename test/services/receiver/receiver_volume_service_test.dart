@@ -148,6 +148,7 @@ void main() {
       await turnOn('127.0.0.1', receiver.port);
       expect(captures, [true]);
       await eventually(() => receiver.messages.contains('MVLQSTN') && receiver.messages.contains('AMTQSTN'));
+      await eventually(() => service.debugVolume == 0x50);
       expect(service.badge.value, isNull, reason: 'no badge without a button press');
 
       service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
@@ -222,6 +223,7 @@ void main() {
       unawaited(turnOn('192.0.2.40', 60128));
       async.flushMicrotasks();
       expect(service.active, isTrue);
+      service.debugVolume = 0x50; // as if the receiver said 40.0
     }
 
     test('holding repeats every 150 ms after 400 ms, and stops on release', () {
@@ -301,6 +303,88 @@ void main() {
         for (var i = 1; i < times.length; i++) {
           expect(times[i] - times[i - 1], greaterThanOrEqualTo(ReceiverVolumeService.minGap));
         }
+      });
+    });
+  });
+  group('maximum volume', () {
+    late FakeReceiver receiver;
+
+    setUp(() async {
+      receiver = FakeReceiver();
+      await receiver.start();
+    });
+
+    tearDown(() => receiver.stop());
+
+    test('defaults to 70 and is kept', () async {
+      final settings = SettingsService.instance;
+      expect(settings.read(SettingsService.receiverMaxVolume), 70);
+      await settings.write(SettingsService.receiverMaxVolume, 55);
+      SettingsService.resetForTesting();
+      final again = await SettingsService.getInstance();
+      expect(again.read(SettingsService.receiverMaxVolume), 55);
+    });
+
+    test('Up at the maximum is dropped and the badge says max; Down still goes', () async {
+      receiver.volume = 140; // 70.0
+      await turnOn('127.0.0.1', receiver.port);
+      await eventually(() => service.debugVolume == 140);
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.appCommand);
+      await eventually(() => service.badge.value?.atMax == true);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      expect(receiver.messages, isNot(contains('MVLUP')));
+      expect(service.badge.value?.volume, 140);
+
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.appCommand);
+      await eventually(() => receiver.messages.contains('MVLDOWN'));
+      await eventually(() => service.debugVolume == 139);
+    });
+
+    test('a lower maximum from settings applies at once', () async {
+      receiver.volume = 100; // 50.0
+      await turnOn('127.0.0.1', receiver.port);
+      await eventually(() => service.debugVolume == 100);
+      await SettingsService.instance.write(SettingsService.receiverMaxVolume, 50);
+      await service.applySettings();
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.appCommand);
+      await eventually(() => service.badge.value?.atMax == true);
+      expect(receiver.messages, isNot(contains('MVLUP')));
+    });
+
+    test('with the level unknown, Up asks first and sends nothing', () {
+      fakeAsync((async) {
+        final sent = <String>[];
+        service
+          ..connect = ((host, port, timeout) => Completer<Socket>().future)
+          ..clock = (() => DateTime(2026, 12, 22).add(async.elapsed))
+          ..debugOnCommand = sent.add;
+        unawaited(turnOn('192.0.2.40', 60128));
+        async.flushMicrotasks();
+        expect(service.debugVolume, isNull);
+        service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
+        async.elapse(const Duration(seconds: 1));
+        service.handleKey(VolumeKey.up, pressed: false, source: VolumeKeySource.key);
+        expect(sent, isNot(contains(Eiscp.volumeUp)));
+        service.debugVolume = 0x50;
+        service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.appCommand);
+        async.elapse(const Duration(milliseconds: 200));
+        expect(sent, contains(Eiscp.volumeUp));
+      });
+    });
+
+    test('a long hold stops at the maximum, not past it', () {
+      fakeAsync((async) {
+        final sent = <String>[];
+        service
+          ..connect = ((host, port, timeout) => Completer<Socket>().future)
+          ..clock = (() => DateTime(2026, 12, 22).add(async.elapsed))
+          ..debugOnCommand = sent.add;
+        unawaited(turnOn('192.0.2.40', 60128));
+        async.flushMicrotasks();
+        service.debugVolume = 134; // 67.0: three whole steps below 70
+        service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
+        async.elapse(const Duration(seconds: 5));
+        expect(sent.where((c) => c == Eiscp.volumeUp), hasLength(3));
       });
     });
   });

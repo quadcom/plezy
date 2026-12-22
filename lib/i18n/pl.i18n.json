@@ -2102,7 +2102,10 @@
     "testMuted": "Połączono z amplitunerem, wyciszony",
     "unreachable": "Nie można połączyć się z amplitunerem",
     "muted": "Wyciszony",
-    "badgeLabel": "Głośność amplitunera ${volume}"
+    "badgeLabel": "Głośność amplitunera ${volume}",
+    "maxVolume": "Maksymalna głośność",
+    "maxVolumeHint": "Plezy nigdy nie podgłośni amplitunera powyżej ${volume}",
+    "atMax": "${volume} (maks.)"
   },
   "pictureTuning": {
     "settingTitle": "Zaawansowany obraz",

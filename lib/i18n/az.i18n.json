@@ -2082,7 +2082,10 @@
     "testMuted": "Resiverə qoşuldu, səssiz",
     "unreachable": "Resiverə qoşulmaq mümkün olmadı",
     "muted": "Səssiz",
-    "badgeLabel": "Resiverin səsi ${volume}"
+    "badgeLabel": "Resiverin səsi ${volume}",
+    "maxVolume": "Maksimum səs",
+    "maxVolumeHint": "Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır",
+    "atMax": "${volume} (maks)"
   },
   "pictureTuning": {
     "settingTitle": "Qabaqcıl görüntü",

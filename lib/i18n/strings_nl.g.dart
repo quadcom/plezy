@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kan de receiver niet bereiken';
 	@override String get muted => 'Gedempt';
 	@override String badgeLabel({required Object volume}) => 'Receivervolume ${volume}';
+	@override String get maxVolume => 'Maximaal volume';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (max.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsNl {
 			'receiverVolume.unreachable' => 'Kan de receiver niet bereiken',
 			'receiverVolume.muted' => 'Gedempt',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receivervolume ${volume}',
+			'receiverVolume.maxVolume' => 'Maximaal volume',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
 			'pictureTuning.settingTitle' => 'Geavanceerd beeld',
 			'pictureTuning.settingDescription' => 'Voegt beeldafstemming toe aan de speler: tone mapping en uitvoerinstellingen voor gpu-next',
 			'pictureTuning.title' => 'Beeldafstemming',

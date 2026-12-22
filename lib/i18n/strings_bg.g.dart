@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$bg extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Ресийвърът не е достъпен';
 	@override String get muted => 'Без звук';
 	@override String badgeLabel({required Object volume}) => 'Сила на звука на ресийвъра ${volume}';
+	@override String get maxVolume => 'Максимална сила на звука';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy никога не усилва ресийвъра над ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (макс.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsBg {
 			'receiverVolume.unreachable' => 'Ресийвърът не е достъпен',
 			'receiverVolume.muted' => 'Без звук',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Сила на звука на ресийвъра ${volume}',
+			'receiverVolume.maxVolume' => 'Максимална сила на звука',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy никога не усилва ресийвъра над ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
 			'pictureTuning.settingTitle' => 'Разширена картина',
 			'pictureTuning.settingDescription' => 'Добавя настройка на картината в плейъра: тонално картографиране и изход за gpu-next',
 			'pictureTuning.title' => 'Настройка на картината',

@@ -2082,7 +2082,10 @@
     "testMuted": "Ресивер жауап берді, дыбыссыз",
     "unreachable": "Ресиверге қосылу мүмкін болмады",
     "muted": "Дыбыссыз",
-    "badgeLabel": "Ресивер дыбысы ${volume}"
+    "badgeLabel": "Ресивер дыбысы ${volume}",
+    "maxVolume": "Ең жоғары дыбыс деңгейі",
+    "maxVolumeHint": "Plezy ресиверді ${volume} деңгейінен жоғары көтермейді",
+    "atMax": "${volume} (макс.)"
   },
   "pictureTuning": {
     "settingTitle": "Кеңейтілген сурет",

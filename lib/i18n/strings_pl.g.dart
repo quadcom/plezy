@@ -2112,6 +2112,9 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Nie można połączyć się z amplitunerem';
 	@override String get muted => 'Wyciszony';
 	@override String badgeLabel({required Object volume}) => 'Głośność amplitunera ${volume}';
+	@override String get maxVolume => 'Maksymalna głośność';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (maks.)';
 }
 
 // Path: pictureTuning
@@ -4843,6 +4846,9 @@ extension on TranslationsPl {
 			'receiverVolume.unreachable' => 'Nie można połączyć się z amplitunerem',
 			'receiverVolume.muted' => 'Wyciszony',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Głośność amplitunera ${volume}',
+			'receiverVolume.maxVolume' => 'Maksymalna głośność',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
 			'pictureTuning.settingTitle' => 'Zaawansowany obraz',
 			'pictureTuning.settingDescription' => 'Dodaje do odtwarzacza strojenie obrazu: tone mapping i ustawienia wyjścia dla gpu-next',
 			'pictureTuning.title' => 'Strojenie obrazu',

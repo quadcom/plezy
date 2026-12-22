@@ -2082,7 +2082,10 @@
     "testMuted": "Erősítő elérve, némítva",
     "unreachable": "Az erősítő nem érhető el",
     "muted": "Némítva",
-    "badgeLabel": "Erősítő hangereje: ${volume}"
+    "badgeLabel": "Erősítő hangereje: ${volume}",
+    "maxVolume": "Maximális hangerő",
+    "maxVolumeHint": "A Plezy sosem hangosítja a receivert ${volume} fölé",
+    "atMax": "${volume} (max.)"
   },
   "pictureTuning": {
     "settingTitle": "Speciális kép",

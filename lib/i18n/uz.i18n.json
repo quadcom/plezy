@@ -2082,7 +2082,10 @@
     "testMuted": "Resiver javob berdi, ovozsiz",
     "unreachable": "Resiverga ulanib bo'lmadi",
     "muted": "Ovozsiz",
-    "badgeLabel": "Resiver ovozi ${volume}"
+    "badgeLabel": "Resiver ovozi ${volume}",
+    "maxVolume": "Maksimal ovoz",
+    "maxVolumeHint": "Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi",
+    "atMax": "${volume} (maks.)"
   },
   "pictureTuning": {
     "settingTitle": "Kengaytirilgan tasvir",

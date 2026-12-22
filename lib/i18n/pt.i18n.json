@@ -2082,7 +2082,10 @@
     "testMuted": "Receiver encontrado, sem som",
     "unreachable": "Não foi possível alcançar o receiver",
     "muted": "Mudo",
-    "badgeLabel": "Volume do receiver ${volume}"
+    "badgeLabel": "Volume do receiver ${volume}",
+    "maxVolume": "Volume máximo",
+    "maxVolumeHint": "O Plezy nunca aumenta o recetor acima de ${volume}",
+    "atMax": "${volume} (máx.)"
   },
   "pictureTuning": {
     "settingTitle": "Imagem avançada",

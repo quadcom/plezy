@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$de extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Receiver nicht erreichbar';
 	@override String get muted => 'Stumm';
 	@override String badgeLabel({required Object volume}) => 'Receiver-Lautstärke ${volume}';
+	@override String get maxVolume => 'Maximale Lautstärke';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy stellt den Receiver nie lauter als ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (max.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsDe {
 			'receiverVolume.unreachable' => 'Receiver nicht erreichbar',
 			'receiverVolume.muted' => 'Stumm',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver-Lautstärke ${volume}',
+			'receiverVolume.maxVolume' => 'Maximale Lautstärke',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy stellt den Receiver nie lauter als ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
 			'pictureTuning.settingTitle' => 'Erweitertes Bild',
 			'pictureTuning.settingDescription' => 'Fügt dem Player die Bildabstimmung hinzu: Tone Mapping und Ausgabe-Einstellungen für gpu-next',
 			'pictureTuning.title' => 'Bildabstimmung',

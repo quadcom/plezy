@@ -2082,7 +2082,10 @@
     "testMuted": "Receiveren svarede, lydløs",
     "unreachable": "Kunne ikke nå receiveren",
     "muted": "Lydløs",
-    "badgeLabel": "Receiverlydstyrke ${volume}"
+    "badgeLabel": "Receiverlydstyrke ${volume}",
+    "maxVolume": "Maksimal lydstyrke",
+    "maxVolumeHint": "Plezy skruer aldrig receiveren op over ${volume}",
+    "atMax": "${volume} (maks.)"
   },
   "pictureTuning": {
     "settingTitle": "Avanceret billede",

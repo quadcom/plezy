@@ -2072,7 +2072,10 @@
     "testMuted": "已连接功放，已静音",
     "unreachable": "无法连接功放",
     "muted": "静音",
-    "badgeLabel": "功放音量 ${volume}"
+    "badgeLabel": "功放音量 ${volume}",
+    "maxVolume": "最大音量",
+    "maxVolumeHint": "Plezy 不会把功放音量调到 ${volume} 以上",
+    "atMax": "${volume}（最大）"
   },
   "pictureTuning": {
     "settingTitle": "高级画面",

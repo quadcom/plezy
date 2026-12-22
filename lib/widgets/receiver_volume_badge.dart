@@ -85,7 +85,8 @@ class _ReceiverVolumeBadgeViewState extends State<ReceiverVolumeBadgeView> {
     final badge = _shown;
     if (badge == null) return const SizedBox.shrink();
     final volume = badge.volume;
-    final label = badge.muted ? t.receiverVolume.muted : (volume == null ? '-' : Eiscp.displayVolume(volume));
+    final level = volume == null ? '-' : Eiscp.displayVolume(volume);
+    final label = badge.muted ? t.receiverVolume.muted : (badge.atMax ? t.receiverVolume.atMax(volume: level) : level);
     return AnimatedOpacity(
       opacity: _visible ? 1 : 0,
       duration: const Duration(milliseconds: 200),

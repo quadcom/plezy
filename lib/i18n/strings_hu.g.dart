@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Az erősítő nem érhető el';
 	@override String get muted => 'Némítva';
 	@override String badgeLabel({required Object volume}) => 'Erősítő hangereje: ${volume}';
+	@override String get maxVolume => 'Maximális hangerő';
+	@override String maxVolumeHint({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé';
+	@override String atMax({required Object volume}) => '${volume} (max.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsHu {
 			'receiverVolume.unreachable' => 'Az erősítő nem érhető el',
 			'receiverVolume.muted' => 'Némítva',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Erősítő hangereje: ${volume}',
+			'receiverVolume.maxVolume' => 'Maximális hangerő',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
 			'pictureTuning.settingTitle' => 'Speciális kép',
 			'pictureTuning.settingDescription' => 'Képhangolást ad a lejátszóhoz: tone mapping és kimeneti beállítások a gpu-next számára',
 			'pictureTuning.title' => 'Képhangolás',

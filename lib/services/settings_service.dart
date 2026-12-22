@@ -908,6 +908,10 @@ class SettingsService extends BaseSharedPreferencesService {
   static const receiverAddress = StringPref('receiver_address', defaultValue: '');
   static const receiverPort = IntPref('receiver_port', defaultValue: 60128);
 
+  /// Plezy never turns the receiver up past this (whole numbers as the
+  /// receiver shows them). Home Assistant's own maximum only limits HA.
+  static const receiverMaxVolume = IntPref('receiver_max_volume', defaultValue: 70);
+
   /// Windows, gpu-next only: shows the player's picture tuner (PLAN_SHA_93).
   /// Off = no tuner row and today's playback exactly; only the theater PC turns
   /// it on.
@@ -1522,6 +1526,7 @@ class SettingsService extends BaseSharedPreferencesService {
     receiverVolumeEnabled,
     receiverAddress,
     receiverPort,
+    receiverMaxVolume,
     advancedPicture,
     pictureTuningPresets,
     lastCalibration,
@@ -1569,6 +1574,7 @@ class SettingsService extends BaseSharedPreferencesService {
     'automotive_ui_scale' => (AutomotiveUiScale.min, AutomotiveUiScale.max),
     'remembered_brightness_level' => (-1, 1),
     'receiver_port' => (1, 65535),
+    'receiver_max_volume' => (20, 90),
     _ => null,
   };
 

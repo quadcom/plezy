@@ -2082,7 +2082,10 @@
     "testMuted": "Alıcıya ulaşıldı, sessiz",
     "unreachable": "Alıcıya ulaşılamadı",
     "muted": "Sessiz",
-    "badgeLabel": "Alıcı ses düzeyi ${volume}"
+    "badgeLabel": "Alıcı ses düzeyi ${volume}",
+    "maxVolume": "Maksimum ses",
+    "maxVolumeHint": "Plezy alıcının sesini asla ${volume} üzerine çıkarmaz",
+    "atMax": "${volume} (maks.)"
   },
   "pictureTuning": {
     "settingTitle": "Gelişmiş görüntü",

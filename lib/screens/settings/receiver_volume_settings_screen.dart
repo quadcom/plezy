@@ -125,6 +125,14 @@ class _ReceiverVolumeSettingsScreenState extends State<ReceiverVolumeSettingsScr
           labelText: t.receiverVolume.port,
           suffixText: '',
         ),
+        SettingNumberTile(
+          pref: SettingsService.receiverMaxVolume,
+          icon: Symbols.volume_up_rounded,
+          title: t.receiverVolume.maxVolume,
+          subtitleBuilder: (value) => t.receiverVolume.maxVolumeHint(volume: '$value'),
+          labelText: t.receiverVolume.maxVolume,
+          suffixText: '',
+        ),
         SettingNavigationTile(
           icon: Symbols.search_rounded,
           title: t.receiverVolume.find,

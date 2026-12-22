@@ -2088,6 +2088,9 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	@override String get unreachable => 'AV アンプに接続できません';
 	@override String get muted => '消音';
 	@override String badgeLabel({required Object volume}) => 'AV アンプの音量 ${volume}';
+	@override String get maxVolume => '最大音量';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません';
+	@override String atMax({required Object volume}) => '${volume}（最大）';
 }
 
 // Path: pictureTuning
@@ -4813,6 +4816,9 @@ extension on TranslationsJa {
 			'receiverVolume.unreachable' => 'AV アンプに接続できません',
 			'receiverVolume.muted' => '消音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'AV アンプの音量 ${volume}',
+			'receiverVolume.maxVolume' => '最大音量',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
 			'pictureTuning.settingTitle' => '高度な画質',
 			'pictureTuning.settingDescription' => 'プレーヤーに画質調整を追加します: gpu-next のトーンマッピングと出力設定',
 			'pictureTuning.title' => '画質調整',

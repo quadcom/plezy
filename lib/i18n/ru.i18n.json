@@ -2102,7 +2102,10 @@
     "testMuted": "Ресивер ответил, звук выключен",
     "unreachable": "Не удалось связаться с ресивером",
     "muted": "Без звука",
-    "badgeLabel": "Громкость ресивера ${volume}"
+    "badgeLabel": "Громкость ресивера ${volume}",
+    "maxVolume": "Максимальная громкость",
+    "maxVolumeHint": "Plezy никогда не поднимет громкость ресивера выше ${volume}",
+    "atMax": "${volume} (макс.)"
   },
   "pictureTuning": {
     "settingTitle": "Расширенная картинка",

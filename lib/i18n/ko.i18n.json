@@ -2072,7 +2072,10 @@
     "testMuted": "리시버에 연결됨, 음소거",
     "unreachable": "리시버에 연결할 수 없습니다",
     "muted": "음소거",
-    "badgeLabel": "리시버 볼륨 ${volume}"
+    "badgeLabel": "리시버 볼륨 ${volume}",
+    "maxVolume": "최대 볼륨",
+    "maxVolumeHint": "Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다",
+    "atMax": "${volume} (최대)"
   },
   "pictureTuning": {
     "settingTitle": "고급 화질",

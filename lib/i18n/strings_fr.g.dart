@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$fr extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Impossible de joindre l\'amplificateur';
 	@override String get muted => 'Muet';
 	@override String badgeLabel({required Object volume}) => 'Volume de l\'amplificateur ${volume}';
+	@override String get maxVolume => 'Volume maximal';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy ne monte jamais le récepteur au-dessus de ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (max)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsFr {
 			'receiverVolume.unreachable' => 'Impossible de joindre l\'amplificateur',
 			'receiverVolume.muted' => 'Muet',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume de l\'amplificateur ${volume}',
+			'receiverVolume.maxVolume' => 'Volume maximal',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy ne monte jamais le récepteur au-dessus de ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
 			'pictureTuning.settingTitle' => 'Image avancée',
 			'pictureTuning.settingDescription' => 'Ajoute le réglage de l\'image au lecteur : tone mapping et sortie pour gpu-next',
 			'pictureTuning.title' => 'Réglage de l\'image',

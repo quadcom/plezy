@@ -2082,7 +2082,10 @@
     "testMuted": "Receiver bereikt, gedempt",
     "unreachable": "Kan de receiver niet bereiken",
     "muted": "Gedempt",
-    "badgeLabel": "Receivervolume ${volume}"
+    "badgeLabel": "Receivervolume ${volume}",
+    "maxVolume": "Maximaal volume",
+    "maxVolumeHint": "Plezy zet de receiver nooit harder dan ${volume}",
+    "atMax": "${volume} (max.)"
   },
   "pictureTuning": {
     "settingTitle": "Geavanceerd beeld",

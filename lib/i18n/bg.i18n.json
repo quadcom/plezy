@@ -2082,7 +2082,10 @@
     "testMuted": "Ресийвърът отговори, без звук",
     "unreachable": "Ресийвърът не е достъпен",
     "muted": "Без звук",
-    "badgeLabel": "Сила на звука на ресийвъра ${volume}"
+    "badgeLabel": "Сила на звука на ресийвъра ${volume}",
+    "maxVolume": "Максимална сила на звука",
+    "maxVolumeHint": "Plezy никога не усилва ресийвъра над ${volume}",
+    "atMax": "${volume} (макс.)"
   },
   "pictureTuning": {
     "settingTitle": "Разширена картина",

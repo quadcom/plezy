@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$es extends Translations$receiverVolume$en {
 	@override String get unreachable => 'No se pudo conectar con el receptor';
 	@override String get muted => 'Silenciado';
 	@override String badgeLabel({required Object volume}) => 'Volumen del receptor ${volume}';
+	@override String get maxVolume => 'Volumen máximo';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (máx.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsEs {
 			'receiverVolume.unreachable' => 'No se pudo conectar con el receptor',
 			'receiverVolume.muted' => 'Silenciado',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volumen del receptor ${volume}',
+			'receiverVolume.maxVolume' => 'Volumen máximo',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (máx.)',
 			'pictureTuning.settingTitle' => 'Imagen avanzada',
 			'pictureTuning.settingDescription' => 'Añade el ajuste de imagen al reproductor: tone mapping y salida para gpu-next',
 			'pictureTuning.title' => 'Ajuste de imagen',

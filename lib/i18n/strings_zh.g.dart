@@ -2088,6 +2088,9 @@ class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
 	@override String get unreachable => '无法连接功放';
 	@override String get muted => '静音';
 	@override String badgeLabel({required Object volume}) => '功放音量 ${volume}';
+	@override String get maxVolume => '最大音量';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上';
+	@override String atMax({required Object volume}) => '${volume}（最大）';
 }
 
 // Path: pictureTuning
@@ -4813,6 +4816,9 @@ extension on TranslationsZh {
 			'receiverVolume.unreachable' => '无法连接功放',
 			'receiverVolume.muted' => '静音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '功放音量 ${volume}',
+			'receiverVolume.maxVolume' => '最大音量',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
 			'pictureTuning.settingTitle' => '高级画面',
 			'pictureTuning.settingDescription' => '为播放器添加画面调校:gpu-next 的色调映射和输出设置',
 			'pictureTuning.title' => '画面调校',

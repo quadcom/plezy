@@ -2082,7 +2082,10 @@
     "testMuted": "Receiver erreicht, stummgeschaltet",
     "unreachable": "Receiver nicht erreichbar",
     "muted": "Stumm",
-    "badgeLabel": "Receiver-Lautstärke ${volume}"
+    "badgeLabel": "Receiver-Lautstärke ${volume}",
+    "maxVolume": "Maximale Lautstärke",
+    "maxVolumeHint": "Plezy stellt den Receiver nie lauter als ${volume}",
+    "atMax": "${volume} (max.)"
   },
   "pictureTuning": {
     "settingTitle": "Erweitertes Bild",

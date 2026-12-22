@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$da extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kunne ikke nå receiveren';
 	@override String get muted => 'Lydløs';
 	@override String badgeLabel({required Object volume}) => 'Receiverlydstyrke ${volume}';
+	@override String get maxVolume => 'Maksimal lydstyrke';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (maks.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsDa {
 			'receiverVolume.unreachable' => 'Kunne ikke nå receiveren',
 			'receiverVolume.muted' => 'Lydløs',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverlydstyrke ${volume}',
+			'receiverVolume.maxVolume' => 'Maksimal lydstyrke',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
 			'pictureTuning.settingTitle' => 'Avanceret billede',
 			'pictureTuning.settingDescription' => 'Tilføjer billedjustering til afspilleren: tone mapping og output-indstillinger til gpu-next',
 			'pictureTuning.title' => 'Billedjustering',

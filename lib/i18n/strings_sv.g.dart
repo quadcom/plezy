@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$sv extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kunde inte nå receivern';
 	@override String get muted => 'Ljud av';
 	@override String badgeLabel({required Object volume}) => 'Receiverns volym ${volume}';
+	@override String get maxVolume => 'Maximal volym';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy höjer aldrig receivern över ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (max)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsSv {
 			'receiverVolume.unreachable' => 'Kunde inte nå receivern',
 			'receiverVolume.muted' => 'Ljud av',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverns volym ${volume}',
+			'receiverVolume.maxVolume' => 'Maximal volym',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy höjer aldrig receivern över ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
 			'pictureTuning.settingTitle' => 'Avancerad bild',
 			'pictureTuning.settingDescription' => 'Lägger till bildjustering i spelaren: tone mapping och utdatainställningar för gpu-next',
 			'pictureTuning.title' => 'Bildjustering',

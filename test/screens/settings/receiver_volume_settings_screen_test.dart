@@ -56,6 +56,7 @@ void main() {
     expect(find.text(t.receiverVolume.addressNotSet), findsOneWidget);
     expect(find.text('60128'), findsOneWidget);
     expect(find.text(t.receiverVolume.test), findsNothing);
+    expect(find.text(t.receiverVolume.maxVolumeHint(volume: '70')), findsOneWidget);
   });
 
   testWidgets('Find receiver lists what answered; picking one saves its address and port', (tester) async {
@@ -127,6 +128,14 @@ void main() {
       await tester.pump(ReceiverVolumeBadgeView.showFor + const Duration(milliseconds: 10));
       expect(tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity, 0);
       await tester.pumpAndSettle();
+    });
+
+    testWidgets('at the maximum says so', (tester) async {
+      await pumpBadge(tester);
+      service.badge.value = ReceiverVolumeBadge(volume: 140, muted: false, atMax: true);
+      await tester.pump();
+      expect(find.text(t.receiverVolume.atMax(volume: '70')), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 2));
     });
 
     testWidgets('muted says Muted', (tester) async {

@@ -2082,7 +2082,10 @@
     "testMuted": "Receiveren svarte, dempet",
     "unreachable": "Kunne ikke nå receiveren",
     "muted": "Dempet",
-    "badgeLabel": "Receiver-volum ${volume}"
+    "badgeLabel": "Receiver-volum ${volume}",
+    "maxVolume": "Maksimalt volum",
+    "maxVolumeHint": "Plezy skrur aldri receiveren opp over ${volume}",
+    "atMax": "${volume} (maks.)"
   },
   "pictureTuning": {
     "settingTitle": "Avansert bilde",

@@ -2082,7 +2082,10 @@
     "testMuted": "Receivern svarade, ljud av",
     "unreachable": "Kunde inte nå receivern",
     "muted": "Ljud av",
-    "badgeLabel": "Receiverns volym ${volume}"
+    "badgeLabel": "Receiverns volym ${volume}",
+    "maxVolume": "Maximal volym",
+    "maxVolumeHint": "Plezy höjer aldrig receivern över ${volume}",
+    "atMax": "${volume} (max)"
   },
   "pictureTuning": {
     "settingTitle": "Avancerad bild",

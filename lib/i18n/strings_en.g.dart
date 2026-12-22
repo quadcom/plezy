@@ -5963,6 +5963,15 @@ class Translations$receiverVolume$en {
 
 	/// en: 'Receiver volume ${volume}'
 	String badgeLabel({required Object volume}) => 'Receiver volume ${volume}';
+
+	/// en: 'Maximum volume'
+	String get maxVolume => 'Maximum volume';
+
+	/// en: 'Plezy never turns the receiver above ${volume}'
+	String maxVolumeHint({required Object volume}) => 'Plezy never turns the receiver above ${volume}';
+
+	/// en: '${volume} (max)'
+	String atMax({required Object volume}) => '${volume} (max)';
 }
 
 // Path: pictureTuning
@@ -10325,6 +10334,9 @@ extension on Translations {
 			'receiverVolume.unreachable' => 'Couldn\'t reach the receiver',
 			'receiverVolume.muted' => 'Muted',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver volume ${volume}',
+			'receiverVolume.maxVolume' => 'Maximum volume',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy never turns the receiver above ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
 			'pictureTuning.settingTitle' => 'Advanced picture',
 			'pictureTuning.settingDescription' => 'Adds Picture tuning to the player: tone mapping and output settings for gpu-next',
 			'pictureTuning.title' => 'Picture tuning',

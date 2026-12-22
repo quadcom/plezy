@@ -2072,7 +2072,10 @@
     "testMuted": "AV アンプに接続しました。消音中",
     "unreachable": "AV アンプに接続できません",
     "muted": "消音",
-    "badgeLabel": "AV アンプの音量 ${volume}"
+    "badgeLabel": "AV アンプの音量 ${volume}",
+    "maxVolume": "最大音量",
+    "maxVolumeHint": "Plezy はレシーバーの音量を ${volume} より上げません",
+    "atMax": "${volume}（最大）"
   },
   "pictureTuning": {
     "settingTitle": "高度な画質",

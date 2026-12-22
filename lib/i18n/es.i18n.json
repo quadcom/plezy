@@ -2082,7 +2082,10 @@
     "testMuted": "Receptor alcanzado, silenciado",
     "unreachable": "No se pudo conectar con el receptor",
     "muted": "Silenciado",
-    "badgeLabel": "Volumen del receptor ${volume}"
+    "badgeLabel": "Volumen del receptor ${volume}",
+    "maxVolume": "Volumen máximo",
+    "maxVolumeHint": "Plezy nunca sube el receptor por encima de ${volume}",
+    "atMax": "${volume} (máx.)"
   },
   "pictureTuning": {
     "settingTitle": "Imagen avanzada",

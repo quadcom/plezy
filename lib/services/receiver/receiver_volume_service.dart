@@ -23,7 +23,10 @@ enum VolumeKeySource { key, appCommand, hid }
 class ReceiverVolumeBadge {
   final int? volume;
   final bool muted;
-  ReceiverVolumeBadge({required this.volume, required this.muted});
+
+  /// Volume Up was dropped: the receiver is at Plezy's maximum.
+  final bool atMax;
+  ReceiverVolumeBadge({required this.volume, required this.muted, this.atMax = false});
 }
 
 /// The answer to "Test" in settings.
@@ -121,11 +124,32 @@ class ReceiverVolumeService {
   int? _volume;
   bool _muted = false;
 
+  /// The highest raw (half-step) level Plezy turns the receiver up to.
+  int _maxRaw = 70 * 2;
+
+  /// Ups sent since the receiver's last volume report. Each counts as a
+  /// whole step (2 raw), so a fast hold stops at or just under the maximum.
+  int _upsInFlight = 0;
+
+  /// Raw half-steps one Volume Up is assumed to add before the receiver says.
+  static const _assumedUpStep = 2;
+
   /// Whether volume goes to the receiver now (setting on, address set).
   bool get active => _active;
 
   /// Whether a connection to the receiver is open.
   bool get connected => _socket != null;
+
+  /// The receiver's last reported level, raw half-steps (tests).
+  @visibleForTesting
+  int? get debugVolume => _volume;
+
+  /// Pretends the receiver reported [raw] (tests without a network).
+  @visibleForTesting
+  set debugVolume(int? raw) {
+    _volume = raw;
+    _upsInFlight = 0;
+  }
 
   /// Starts following the settings. Windows only; safe to call more than once.
   Future<void> start() async {
@@ -137,6 +161,7 @@ class ReceiverVolumeService {
       settings.listenableOf(SettingsService.receiverVolumeEnabled),
       settings.listenableOf(SettingsService.receiverAddress),
       settings.listenableOf(SettingsService.receiverPort),
+      settings.listenableOf(SettingsService.receiverMaxVolume),
     ]).addListener(() => unawaited(applySettings()));
     await applySettings();
   }
@@ -167,6 +192,7 @@ class ReceiverVolumeService {
     final host = settings.read(SettingsService.receiverAddress).trim();
     final port = settings.read(SettingsService.receiverPort);
     final active = settings.read(SettingsService.receiverVolumeEnabled) && host.isNotEmpty;
+    _maxRaw = settings.read(SettingsService.receiverMaxVolume) * 2;
     final moved = host != _host || port != _port;
     _host = host;
     _port = port;
@@ -213,23 +239,57 @@ class ReceiverVolumeService {
     final last = _lastPress[key];
     if (last != null && last.$1 != source && now.difference(last.$2) < duplicateWindow) return;
     _lastPress[key] = (source, now);
-    _send(_commandFor(key));
+    _press(key);
     if (source == VolumeKeySource.appCommand) return;
     _held[key] = source;
     if (key == VolumeKey.mute) return;
     var repeats = 0;
     _repeatTimers[key] = Timer(repeatDelay, () {
       if (_held[key] != source) return;
-      _send(_commandFor(key));
+      _press(key);
       _repeatTimers[key] = Timer.periodic(repeatEvery, (timer) {
         if (_held[key] != source || ++repeats >= maxRepeats) {
           timer.cancel();
           if (_held[key] == source) _held.remove(key);
           return;
         }
-        _send(_commandFor(key));
+        _press(key);
       });
     });
+  }
+
+  /// One step of [key]. Volume Up is dropped at Plezy's maximum, and until
+  /// the receiver has said where it is (Plezy asks first). Down and Mute
+  /// always go. Plezy never sets a level itself.
+  void _press(VolumeKey key) {
+    if (key == VolumeKey.up) {
+      final volume = _volume;
+      if (volume == null) {
+        _askVolume();
+        return;
+      }
+      if (volume + _upsInFlight * _assumedUpStep >= _maxRaw) {
+        _lastCommand = clock();
+        if (!away) badge.value = ReceiverVolumeBadge(volume: volume, muted: _muted, atMax: true);
+        return;
+      }
+      _upsInFlight++;
+    }
+    _send(_commandFor(key));
+  }
+
+  /// Asks the receiver for its volume (an Up waits for the answer).
+  void _askVolume() {
+    if (_socket == null) {
+      // A new connection asks on its own; no receiver = the usual toast.
+      unawaited(
+        _ensureConnected().then((socket) {
+          if (socket == null) _toastFailure();
+        }),
+      );
+      return;
+    }
+    if (!_queue.contains(Eiscp.volumeQuery)) _send(Eiscp.volumeQuery);
   }
 
   static String _commandFor(VolumeKey key) => switch (key) {
@@ -311,6 +371,9 @@ class ReceiverVolumeService {
         return null;
       }
       _socket = socket;
+      // A write to a connection the receiver reset fails here, not in
+      // listen(); the listener below already handles the close.
+      unawaited(socket.done.then<void>((_) {}, onError: (Object _) {}));
       _failureLogged = false;
       _backoff = const Duration(seconds: 1);
       _reconnectTimer?.cancel();
@@ -349,6 +412,9 @@ class ReceiverVolumeService {
   }
 
   void _disconnect() {
+    // The level may change while Plezy isn't listening (HA, the front knob).
+    _volume = null;
+    _upsInFlight = 0;
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
     unawaited(_socketSub?.cancel());
@@ -361,7 +427,10 @@ class ReceiverVolumeService {
     final volume = Eiscp.volumeOf(message);
     final muted = Eiscp.mutedOf(message);
     if (volume == null && muted == null) return;
-    if (volume != null) _volume = volume;
+    if (volume != null) {
+      _volume = volume;
+      _upsInFlight = 0;
+    }
     if (muted != null) _muted = muted;
     final last = _lastCommand;
     if (away || last == null || clock().difference(last) > badgeWindow) return;

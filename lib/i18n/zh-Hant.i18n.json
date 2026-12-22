@@ -2072,7 +2072,10 @@
     "testMuted": "已連上擴大機，已靜音",
     "unreachable": "無法連上擴大機",
     "muted": "靜音",
-    "badgeLabel": "擴大機音量 ${volume}"
+    "badgeLabel": "擴大機音量 ${volume}",
+    "maxVolume": "最大音量",
+    "maxVolumeHint": "Plezy 不會把擴大機音量調到 ${volume} 以上",
+    "atMax": "${volume}（最大）"
   },
   "pictureTuning": {
     "settingTitle": "進階畫面",

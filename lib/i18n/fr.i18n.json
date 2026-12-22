@@ -2082,7 +2082,10 @@
     "testMuted": "Amplificateur joint, en sourdine",
     "unreachable": "Impossible de joindre l'amplificateur",
     "muted": "Muet",
-    "badgeLabel": "Volume de l'amplificateur ${volume}"
+    "badgeLabel": "Volume de l'amplificateur ${volume}",
+    "maxVolume": "Volume maximal",
+    "maxVolumeHint": "Plezy ne monte jamais le récepteur au-dessus de ${volume}",
+    "atMax": "${volume} (max)"
   },
   "pictureTuning": {
     "settingTitle": "Image avancée",

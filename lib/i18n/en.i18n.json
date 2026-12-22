@@ -2415,7 +2415,10 @@
     "testMuted": "Reached the receiver, muted",
     "unreachable": "Couldn't reach the receiver",
     "muted": "Muted",
-    "badgeLabel": "Receiver volume ${volume}"
+    "badgeLabel": "Receiver volume ${volume}",
+    "maxVolume": "Maximum volume",
+    "maxVolumeHint": "Plezy never turns the receiver above ${volume}",
+    "atMax": "${volume} (max)"
   },
   "pictureTuning": {
     "settingTitle": "Advanced picture",

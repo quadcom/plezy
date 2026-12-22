@@ -2112,6 +2112,9 @@ class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Не удалось связаться с ресивером';
 	@override String get muted => 'Без звука';
 	@override String badgeLabel({required Object volume}) => 'Громкость ресивера ${volume}';
+	@override String get maxVolume => 'Максимальная громкость';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}';
+	@override String atMax({required Object volume}) => '${volume} (макс.)';
 }
 
 // Path: pictureTuning
@@ -4843,6 +4846,9 @@ extension on TranslationsRu {
 			'receiverVolume.unreachable' => 'Не удалось связаться с ресивером',
 			'receiverVolume.muted' => 'Без звука',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Громкость ресивера ${volume}',
+			'receiverVolume.maxVolume' => 'Максимальная громкость',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
 			'pictureTuning.settingTitle' => 'Расширенная картинка',
 			'pictureTuning.settingDescription' => 'Добавляет в плеер настройку изображения: тональное отображение и параметры вывода для gpu-next',
 			'pictureTuning.title' => 'Настройка изображения',

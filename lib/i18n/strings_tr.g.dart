@@ -2096,6 +2096,9 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Alıcıya ulaşılamadı';
 	@override String get muted => 'Sessiz';
 	@override String badgeLabel({required Object volume}) => 'Alıcı ses düzeyi ${volume}';
+	@override String get maxVolume => 'Maksimum ses';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz';
+	@override String atMax({required Object volume}) => '${volume} (maks.)';
 }
 
 // Path: pictureTuning
@@ -4823,6 +4826,9 @@ extension on TranslationsTr {
 			'receiverVolume.unreachable' => 'Alıcıya ulaşılamadı',
 			'receiverVolume.muted' => 'Sessiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Alıcı ses düzeyi ${volume}',
+			'receiverVolume.maxVolume' => 'Maksimum ses',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
 			'pictureTuning.settingTitle' => 'Gelişmiş görüntü',
 			'pictureTuning.settingDescription' => 'Oynatıcıya görüntü ayarı ekler: gpu-next için ton eşleme ve çıkış ayarları',
 			'pictureTuning.title' => 'Görüntü ayarı',

@@ -2088,6 +2088,9 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	@override String get unreachable => '리시버에 연결할 수 없습니다';
 	@override String get muted => '음소거';
 	@override String badgeLabel({required Object volume}) => '리시버 볼륨 ${volume}';
+	@override String get maxVolume => '최대 볼륨';
+	@override String maxVolumeHint({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다';
+	@override String atMax({required Object volume}) => '${volume} (최대)';
 }
 
 // Path: pictureTuning
@@ -4813,6 +4816,9 @@ extension on TranslationsKo {
 			'receiverVolume.unreachable' => '리시버에 연결할 수 없습니다',
 			'receiverVolume.muted' => '음소거',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '리시버 볼륨 ${volume}',
+			'receiverVolume.maxVolume' => '최대 볼륨',
+			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다',
+			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (최대)',
 			'pictureTuning.settingTitle' => '고급 화질',
 			'pictureTuning.settingDescription' => '플레이어에 화질 조정을 추가합니다: gpu-next용 톤 매핑 및 출력 설정',
 			'pictureTuning.title' => '화질 조정',

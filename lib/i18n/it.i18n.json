@@ -2082,7 +2082,10 @@
     "testMuted": "Sintoamplificatore raggiunto, muto",
     "unreachable": "Impossibile raggiungere il sintoamplificatore",
     "muted": "Muto",
-    "badgeLabel": "Volume del sintoamplificatore ${volume}"
+    "badgeLabel": "Volume del sintoamplificatore ${volume}",
+    "maxVolume": "Volume massimo",
+    "maxVolumeHint": "Plezy non alza mai il ricevitore oltre ${volume}",
+    "atMax": "${volume} (max)"
   },
   "pictureTuning": {
     "settingTitle": "Immagine avanzata",
