@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.",
     "redirectInsecure": "De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL",
     "redirectUnsupportedEnterFinal": "De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in."
+  },
+  "remoteVoice": {
+    "title": "Spraakzoeken met de afstandsbediening",
+    "description": "Spraakherkenning voor de microfoonknop van de tv-afstandsbediening",
+    "engine": "Ingebouwde spraakherkenning",
+    "engineNotDownloaded": "Nog niet gedownload (${size} MB). Wordt vanzelf gedownload als een tv-afstandsbediening verbinding maakt",
+    "engineDownloading": "Downloaden… ${percent}%",
+    "engineReady": "Gedownload. Start wanneer de microfoon van de afstandsbediening wordt gebruikt",
+    "engineStarting": "Starten…",
+    "engineRunning": "Actief",
+    "engineFailed": "Werkt niet. Tik om het opnieuw te proberen; de logboeken zeggen meer",
+    "engineNotUsed": "Niet gebruikt: hieronder is een spraakserveradres ingesteld",
+    "downloadFailed": "Downloaden van de spraakherkenning mislukt",
+    "removeTitle": "Spraakherkenning verwijderen?",
+    "removeMessage": "Hij wordt opnieuw gedownload als er weer een tv-afstandsbediening verbinding maakt.",
+    "model": "Spraakmodel",
+    "modelStandard": "Standaard (${size} MB)",
+    "modelStandardHint": "Snel, prima voor de meeste titels",
+    "modelAccurate": "Nauwkeuriger (${size} MB)",
+    "modelAccurateHint": "Beter bij ongewone namen, iets trager",
+    "server": "Adres van de spraakserver",
+    "serverAutomatic": "Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Voer een adres in dat begint met http:// of https://"
   }
 }

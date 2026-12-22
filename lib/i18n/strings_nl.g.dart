@@ -87,6 +87,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
+	@override late final _Translations$remoteVoice$nl remoteVoice = _Translations$remoteVoice$nl._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$nl extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
 	@override String get redirectInsecure => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$nl extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Spraakzoeken met de afstandsbediening';
+	@override String get description => 'Spraakherkenning voor de microfoonknop van de tv-afstandsbediening';
+	@override String get engine => 'Ingebouwde spraakherkenning';
+	@override String engineNotDownloaded({required Object size}) => 'Nog niet gedownload (${size} MB). Wordt vanzelf gedownload als een tv-afstandsbediening verbinding maakt';
+	@override String engineDownloading({required Object percent}) => 'Downloaden… ${percent}%';
+	@override String get engineReady => 'Gedownload. Start wanneer de microfoon van de afstandsbediening wordt gebruikt';
+	@override String get engineStarting => 'Starten…';
+	@override String get engineRunning => 'Actief';
+	@override String get engineFailed => 'Werkt niet. Tik om het opnieuw te proberen; de logboeken zeggen meer';
+	@override String get engineNotUsed => 'Niet gebruikt: hieronder is een spraakserveradres ingesteld';
+	@override String get downloadFailed => 'Downloaden van de spraakherkenning mislukt';
+	@override String get removeTitle => 'Spraakherkenning verwijderen?';
+	@override String get removeMessage => 'Hij wordt opnieuw gedownload als er weer een tv-afstandsbediening verbinding maakt.';
+	@override String get model => 'Spraakmodel';
+	@override String modelStandard({required Object size}) => 'Standaard (${size} MB)';
+	@override String get modelStandardHint => 'Snel, prima voor de meeste titels';
+	@override String modelAccurate({required Object size}) => 'Nauwkeuriger (${size} MB)';
+	@override String get modelAccurateHint => 'Beter bij ongewone namen, iets trager';
+	@override String get server => 'Adres van de spraakserver';
+	@override String get serverAutomatic => 'Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Voer een adres in dat begint met http:// of https://';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsNl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
 			'addServer.redirectInsecure' => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
+			'remoteVoice.title' => 'Spraakzoeken met de afstandsbediening',
+			'remoteVoice.description' => 'Spraakherkenning voor de microfoonknop van de tv-afstandsbediening',
+			'remoteVoice.engine' => 'Ingebouwde spraakherkenning',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Nog niet gedownload (${size} MB). Wordt vanzelf gedownload als een tv-afstandsbediening verbinding maakt',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Downloaden… ${percent}%',
+			'remoteVoice.engineReady' => 'Gedownload. Start wanneer de microfoon van de afstandsbediening wordt gebruikt',
+			'remoteVoice.engineStarting' => 'Starten…',
+			'remoteVoice.engineRunning' => 'Actief',
+			'remoteVoice.engineFailed' => 'Werkt niet. Tik om het opnieuw te proberen; de logboeken zeggen meer',
+			'remoteVoice.engineNotUsed' => 'Niet gebruikt: hieronder is een spraakserveradres ingesteld',
+			'remoteVoice.downloadFailed' => 'Downloaden van de spraakherkenning mislukt',
+			'remoteVoice.removeTitle' => 'Spraakherkenning verwijderen?',
+			'remoteVoice.removeMessage' => 'Hij wordt opnieuw gedownload als er weer een tv-afstandsbediening verbinding maakt.',
+			'remoteVoice.model' => 'Spraakmodel',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standaard (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Snel, prima voor de meeste titels',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Nauwkeuriger (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Beter bij ongewone namen, iets trager',
+			'remoteVoice.server' => 'Adres van de spraakserver',
+			'remoteVoice.serverAutomatic' => 'Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Voer een adres in dat begint met http:// of https://',
 			_ => null,
 		};
 	}

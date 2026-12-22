@@ -87,6 +87,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
+	@override late final _Translations$remoteVoice$ko remoteVoice = _Translations$remoteVoice$ko._(_root);
 }
 
 // Path: app
@@ -2105,6 +2106,37 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
 	@override String get redirectInsecure => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$ko extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '리모컨 음성 검색';
+	@override String get description => 'TV 리모컨 마이크 버튼용 음성 인식';
+	@override String get engine => '내장 음성 인식';
+	@override String engineNotDownloaded({required Object size}) => '아직 다운로드되지 않음(${size}MB). TV 리모컨이 연결되면 자동으로 다운로드됩니다';
+	@override String engineDownloading({required Object percent}) => '다운로드 중… ${percent}%';
+	@override String get engineReady => '다운로드됨. 리모컨 마이크를 사용하면 시작됩니다';
+	@override String get engineStarting => '시작 중…';
+	@override String get engineRunning => '실행 중';
+	@override String get engineFailed => '작동하지 않습니다. 다시 시도하려면 탭하세요. 자세한 내용은 로그에 있습니다';
+	@override String get engineNotUsed => '사용 안 함: 아래에 음성 서버 주소가 설정되어 있습니다';
+	@override String get downloadFailed => '음성 인식 다운로드에 실패했습니다';
+	@override String get removeTitle => '음성 인식을 삭제할까요?';
+	@override String get removeMessage => '다음에 TV 리모컨이 연결되면 다시 다운로드됩니다.';
+	@override String get model => '음성 모델';
+	@override String modelStandard({required Object size}) => '표준(${size}MB)';
+	@override String get modelStandardHint => '빠르며 대부분의 제목에 충분합니다';
+	@override String modelAccurate({required Object size}) => '더 정확함(${size}MB)';
+	@override String get modelAccurateHint => '특이한 이름에 더 좋으며 조금 느립니다';
+	@override String get server => '음성 서버 주소';
+	@override String get serverAutomatic => '자동: 내장 음성 인식 또는 실행 중인 OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// 또는 https://로 시작하는 주소를 입력하세요';
 }
 
 // Path: common.ratingSource
@@ -4753,6 +4785,28 @@ extension on TranslationsKo {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
+			'remoteVoice.title' => '리모컨 음성 검색',
+			'remoteVoice.description' => 'TV 리모컨 마이크 버튼용 음성 인식',
+			'remoteVoice.engine' => '내장 음성 인식',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => '아직 다운로드되지 않음(${size}MB). TV 리모컨이 연결되면 자동으로 다운로드됩니다',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => '다운로드 중… ${percent}%',
+			'remoteVoice.engineReady' => '다운로드됨. 리모컨 마이크를 사용하면 시작됩니다',
+			'remoteVoice.engineStarting' => '시작 중…',
+			'remoteVoice.engineRunning' => '실행 중',
+			'remoteVoice.engineFailed' => '작동하지 않습니다. 다시 시도하려면 탭하세요. 자세한 내용은 로그에 있습니다',
+			'remoteVoice.engineNotUsed' => '사용 안 함: 아래에 음성 서버 주소가 설정되어 있습니다',
+			'remoteVoice.downloadFailed' => '음성 인식 다운로드에 실패했습니다',
+			'remoteVoice.removeTitle' => '음성 인식을 삭제할까요?',
+			'remoteVoice.removeMessage' => '다음에 TV 리모컨이 연결되면 다시 다운로드됩니다.',
+			'remoteVoice.model' => '음성 모델',
+			'remoteVoice.modelStandard' => ({required Object size}) => '표준(${size}MB)',
+			'remoteVoice.modelStandardHint' => '빠르며 대부분의 제목에 충분합니다',
+			'remoteVoice.modelAccurate' => ({required Object size}) => '더 정확함(${size}MB)',
+			'remoteVoice.modelAccurateHint' => '특이한 이름에 더 좋으며 조금 느립니다',
+			'remoteVoice.server' => '음성 서버 주소',
+			'remoteVoice.serverAutomatic' => '자동: 내장 음성 인식 또는 실행 중인 OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// 또는 https://로 시작하는 주소를 입력하세요',
 			_ => null,
 		};
 	}

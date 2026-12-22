@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Le serveur a redirigé vers un hôte différent. Saisissez directement l’URL finale du serveur ${product}.",
     "redirectInsecure": "Le serveur a redirigé de HTTPS vers une URL non sécurisée",
     "redirectUnsupportedEnterFinal": "Le serveur a redirigé vers une URL non prise en charge. Saisissez directement l’URL finale du serveur ${product}."
+  },
+  "remoteVoice": {
+    "title": "Recherche vocale de la télécommande",
+    "description": "Reconnaissance vocale pour le bouton micro de la télécommande TV",
+    "engine": "Moteur vocal intégré",
+    "engineNotDownloaded": "Pas encore téléchargé (${size} Mo). Se télécharge seul quand une télécommande TV se connecte",
+    "engineDownloading": "Téléchargement… ${percent} %",
+    "engineReady": "Téléchargé. Démarre quand le micro de la télécommande est utilisé",
+    "engineStarting": "Démarrage…",
+    "engineRunning": "En marche",
+    "engineFailed": "Ne fonctionne pas. Touchez pour réessayer ; les journaux en disent plus",
+    "engineNotUsed": "Non utilisé : une adresse de serveur vocal est définie ci-dessous",
+    "downloadFailed": "Le téléchargement du moteur vocal a échoué",
+    "removeTitle": "Supprimer le moteur vocal ?",
+    "removeMessage": "Il sera retéléchargé la prochaine fois qu'une télécommande TV se connecte.",
+    "model": "Modèle vocal",
+    "modelStandard": "Standard (${size} Mo)",
+    "modelStandardHint": "Rapide, suffisant pour la plupart des titres",
+    "modelAccurate": "Plus précis (${size} Mo)",
+    "modelAccurateHint": "Meilleur avec les noms inhabituels, un peu plus lent",
+    "server": "Adresse du serveur vocal",
+    "serverAutomatic": "Automatique : moteur intégré, ou OpenWhispr s'il est lancé",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Saisissez une adresse commençant par http:// ou https://"
   }
 }

@@ -87,6 +87,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$da seerr = _Translations$seerr$da._(_root);
 	@override late final _Translations$services$da services = _Translations$services$da._(_root);
 	@override late final _Translations$addServer$da addServer = _Translations$addServer$da._(_root);
+	@override late final _Translations$remoteVoice$da remoteVoice = _Translations$remoteVoice$da._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$da extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.';
 	@override String get redirectInsecure => 'Serveren videresendte fra HTTPS til en usikker URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$da extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Stemmesøgning med fjernbetjeningen';
+	@override String get description => 'Talegenkendelse til tv-fjernbetjeningens mikrofonknap';
+	@override String get engine => 'Indbygget talegenkendelse';
+	@override String engineNotDownloaded({required Object size}) => 'Ikke hentet endnu (${size} MB). Hentes af sig selv, når en tv-fjernbetjening forbindes';
+	@override String engineDownloading({required Object percent}) => 'Henter… ${percent} %';
+	@override String get engineReady => 'Hentet. Starter, når fjernbetjeningens mikrofon bruges';
+	@override String get engineStarting => 'Starter…';
+	@override String get engineRunning => 'Kører';
+	@override String get engineFailed => 'Virker ikke. Tryk for at prøve igen; logfilerne siger mere';
+	@override String get engineNotUsed => 'Bruges ikke: der er angivet en adresse til en taleserver nedenfor';
+	@override String get downloadFailed => 'Hentningen af talegenkendelsen mislykkedes';
+	@override String get removeTitle => 'Slet talegenkendelsen?';
+	@override String get removeMessage => 'Den hentes igen, næste gang en tv-fjernbetjening forbindes.';
+	@override String get model => 'Talemodel';
+	@override String modelStandard({required Object size}) => 'Standard (${size} MB)';
+	@override String get modelStandardHint => 'Hurtig, fin til de fleste titler';
+	@override String modelAccurate({required Object size}) => 'Mere præcis (${size} MB)';
+	@override String get modelAccurateHint => 'Bedre til usædvanlige navne, lidt langsommere';
+	@override String get server => 'Adresse på taleserver';
+	@override String get serverAutomatic => 'Automatisk: den indbyggede talegenkendelse, eller OpenWhispr når det kører';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Indtast en adresse, der starter med http:// eller https://';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsDa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.',
 			'addServer.redirectInsecure' => 'Serveren videresendte fra HTTPS til en usikker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.',
+			'remoteVoice.title' => 'Stemmesøgning med fjernbetjeningen',
+			'remoteVoice.description' => 'Talegenkendelse til tv-fjernbetjeningens mikrofonknap',
+			'remoteVoice.engine' => 'Indbygget talegenkendelse',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Ikke hentet endnu (${size} MB). Hentes af sig selv, når en tv-fjernbetjening forbindes',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Henter… ${percent} %',
+			'remoteVoice.engineReady' => 'Hentet. Starter, når fjernbetjeningens mikrofon bruges',
+			'remoteVoice.engineStarting' => 'Starter…',
+			'remoteVoice.engineRunning' => 'Kører',
+			'remoteVoice.engineFailed' => 'Virker ikke. Tryk for at prøve igen; logfilerne siger mere',
+			'remoteVoice.engineNotUsed' => 'Bruges ikke: der er angivet en adresse til en taleserver nedenfor',
+			'remoteVoice.downloadFailed' => 'Hentningen af talegenkendelsen mislykkedes',
+			'remoteVoice.removeTitle' => 'Slet talegenkendelsen?',
+			'remoteVoice.removeMessage' => 'Den hentes igen, næste gang en tv-fjernbetjening forbindes.',
+			'remoteVoice.model' => 'Talemodel',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standard (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Hurtig, fin til de fleste titler',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Mere præcis (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Bedre til usædvanlige navne, lidt langsommere',
+			'remoteVoice.server' => 'Adresse på taleserver',
+			'remoteVoice.serverAutomatic' => 'Automatisk: den indbyggede talegenkendelse, eller OpenWhispr når det kører',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Indtast en adresse, der starter med http:// eller https://',
 			_ => null,
 		};
 	}

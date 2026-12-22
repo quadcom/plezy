@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Il server ha reindirizzato a un host diverso. Inserisci direttamente l'URL finale del server ${product}.",
     "redirectInsecure": "Il server ha reindirizzato da HTTPS a un URL non sicuro",
     "redirectUnsupportedEnterFinal": "Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l'URL finale del server ${product}."
+  },
+  "remoteVoice": {
+    "title": "Ricerca vocale dal telecomando",
+    "description": "Riconoscimento vocale per il tasto microfono del telecomando TV",
+    "engine": "Motore vocale integrato",
+    "engineNotDownloaded": "Non ancora scaricato (${size} MB). Si scarica da solo quando si collega un telecomando TV",
+    "engineDownloading": "Download in corso… ${percent}%",
+    "engineReady": "Scaricato. Si avvia quando si usa il microfono del telecomando",
+    "engineStarting": "Avvio…",
+    "engineRunning": "In esecuzione",
+    "engineFailed": "Non funziona. Tocca per riprovare; i log dicono di più",
+    "engineNotUsed": "Non usato: sotto è impostato un indirizzo del server vocale",
+    "downloadFailed": "Download del motore vocale non riuscito",
+    "removeTitle": "Eliminare il motore vocale?",
+    "removeMessage": "Verrà riscaricato la prossima volta che si collega un telecomando TV.",
+    "model": "Modello vocale",
+    "modelStandard": "Standard (${size} MB)",
+    "modelStandardHint": "Veloce, va bene per la maggior parte dei titoli",
+    "modelAccurate": "Più preciso (${size} MB)",
+    "modelAccurateHint": "Migliore con nomi insoliti, un po' più lento",
+    "server": "Indirizzo del server vocale",
+    "serverAutomatic": "Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Inserisci un indirizzo che inizia con http:// o https://"
   }
 }

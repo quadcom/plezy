@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.",
     "redirectInsecure": "Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi",
     "redirectUnsupportedEnterFinal": "Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin."
+  },
+  "remoteVoice": {
+    "title": "Pultla səsli axtarış",
+    "description": "TV pultunun mikrofon düyməsi üçün nitqin tanınması",
+    "engine": "Daxili nitq tanıma",
+    "engineNotDownloaded": "Hələ yüklənməyib (${size} MB). TV pultu qoşulanda özü yüklənir",
+    "engineDownloading": "Yüklənir… ${percent}%",
+    "engineReady": "Yükləndi. Pultun mikrofonu istifadə olunanda işə düşür",
+    "engineStarting": "İşə salınır…",
+    "engineRunning": "İşləyir",
+    "engineFailed": "İşləmir. Yenidən cəhd etmək üçün toxunun; ətraflı jurnallarda",
+    "engineNotUsed": "İstifadə olunmur: aşağıda nitq serverinin ünvanı verilib",
+    "downloadFailed": "Nitq tanımanın yüklənməsi alınmadı",
+    "removeTitle": "Nitq tanıma silinsin?",
+    "removeMessage": "Növbəti dəfə TV pultu qoşulanda yenidən yüklənəcək.",
+    "model": "Nitq modeli",
+    "modelStandard": "Standart (${size} MB)",
+    "modelStandardHint": "Sürətli, əksər adlar üçün kifayətdir",
+    "modelAccurate": "Daha dəqiq (${size} MB)",
+    "modelAccurateHint": "Qeyri-adi adlarda daha yaxşı, bir az yavaş",
+    "server": "Nitq serverinin ünvanı",
+    "serverAutomatic": "Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "http:// və ya https:// ilə başlayan ünvan daxil edin"
   }
 }

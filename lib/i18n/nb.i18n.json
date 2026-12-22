@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Serveren omdirigerte til en annen vert. Angi den endelige ${product}-URL-en direkte.",
     "redirectInsecure": "Serveren omdirigerte fra HTTPS til en usikker URL",
     "redirectUnsupportedEnterFinal": "Serveren omdirigerte til en URL som ikke støttes. Angi den endelige ${product}-URL-en direkte."
+  },
+  "remoteVoice": {
+    "title": "Talesøk med fjernkontrollen",
+    "description": "Talegjenkjenning for mikrofonknappen på TV-fjernkontrollen",
+    "engine": "Innebygd talegjenkjenning",
+    "engineNotDownloaded": "Ikke lastet ned ennå (${size} MB). Lastes ned av seg selv når en TV-fjernkontroll kobles til",
+    "engineDownloading": "Laster ned… ${percent} %",
+    "engineReady": "Lastet ned. Starter når fjernkontrollens mikrofon brukes",
+    "engineStarting": "Starter…",
+    "engineRunning": "Kjører",
+    "engineFailed": "Virker ikke. Trykk for å prøve igjen; loggene sier mer",
+    "engineNotUsed": "Brukes ikke: en adresse til en taleserver er satt nedenfor",
+    "downloadFailed": "Nedlastingen av talegjenkjenningen mislyktes",
+    "removeTitle": "Slette talegjenkjenningen?",
+    "removeMessage": "Den lastes ned igjen neste gang en TV-fjernkontroll kobles til.",
+    "model": "Talemodell",
+    "modelStandard": "Standard (${size} MB)",
+    "modelStandardHint": "Rask, holder for de fleste titler",
+    "modelAccurate": "Mer nøyaktig (${size} MB)",
+    "modelAccurateHint": "Bedre på uvanlige navn, litt tregere",
+    "server": "Adresse til taleserver",
+    "serverAutomatic": "Automatisk: den innebygde talegjenkjenningen, eller OpenWhispr når den kjører",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Skriv inn en adresse som starter med http:// eller https://"
   }
 }

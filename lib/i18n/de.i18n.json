@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Der Server hat zu einem anderen Host weitergeleitet. Gib die endgültige ${product}-URL direkt ein.",
     "redirectInsecure": "Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet",
     "redirectUnsupportedEnterFinal": "Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein."
+  },
+  "remoteVoice": {
+    "title": "Sprachsuche mit der Fernbedienung",
+    "description": "Spracherkennung für die Mikrofontaste der TV-Fernbedienung",
+    "engine": "Integrierte Spracherkennung",
+    "engineNotDownloaded": "Noch nicht heruntergeladen (${size} MB). Wird automatisch geladen, wenn eine TV-Fernbedienung verbunden wird",
+    "engineDownloading": "Wird heruntergeladen… ${percent}%",
+    "engineReady": "Heruntergeladen. Startet, wenn das Mikrofon der Fernbedienung benutzt wird",
+    "engineStarting": "Wird gestartet…",
+    "engineRunning": "Läuft",
+    "engineFailed": "Funktioniert nicht. Tippen, um es erneut zu versuchen; Details in den Protokollen",
+    "engineNotUsed": "Nicht verwendet: unten ist eine Spracherkennungs-Serveradresse eingetragen",
+    "downloadFailed": "Download der Spracherkennung fehlgeschlagen",
+    "removeTitle": "Spracherkennung löschen?",
+    "removeMessage": "Sie wird erneut geladen, wenn sich das nächste Mal eine TV-Fernbedienung verbindet.",
+    "model": "Sprachmodell",
+    "modelStandard": "Standard (${size} MB)",
+    "modelStandardHint": "Schnell, reicht für die meisten Titel",
+    "modelAccurate": "Genauer (${size} MB)",
+    "modelAccurateHint": "Besser bei ungewöhnlichen Namen, etwas langsamer",
+    "server": "Adresse des Spracherkennungsservers",
+    "serverAutomatic": "Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Gib eine Adresse ein, die mit http:// oder https:// beginnt"
   }
 }

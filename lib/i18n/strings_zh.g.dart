@@ -87,6 +87,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$zh seerr = Translations$seerr$zh.internal(_root);
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
+	@override late final Translations$remoteVoice$zh remoteVoice = Translations$remoteVoice$zh.internal(_root);
 }
 
 // Path: app
@@ -2105,6 +2106,37 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。';
 	@override String get redirectInsecure => '服务器从 HTTPS 重定向到了不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
+}
+
+// Path: remoteVoice
+class Translations$remoteVoice$zh extends Translations$remoteVoice$en {
+	Translations$remoteVoice$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '遥控器语音搜索';
+	@override String get description => '用于电视遥控器麦克风按钮的语音识别';
+	@override String get engine => '内置语音识别';
+	@override String engineNotDownloaded({required Object size}) => '尚未下载（${size} MB）。电视遥控器连接时会自动下载';
+	@override String engineDownloading({required Object percent}) => '正在下载… ${percent}%';
+	@override String get engineReady => '已下载。使用遥控器麦克风时启动';
+	@override String get engineStarting => '正在启动…';
+	@override String get engineRunning => '运行中';
+	@override String get engineFailed => '无法工作。点按以重试；详情请查看日志';
+	@override String get engineNotUsed => '未使用：下方已设置语音服务器地址';
+	@override String get downloadFailed => '语音识别下载失败';
+	@override String get removeTitle => '删除语音识别？';
+	@override String get removeMessage => '下次电视遥控器连接时会重新下载。';
+	@override String get model => '语音模型';
+	@override String modelStandard({required Object size}) => '标准（${size} MB）';
+	@override String get modelStandardHint => '速度快，适合大多数标题';
+	@override String modelAccurate({required Object size}) => '更准确（${size} MB）';
+	@override String get modelAccurateHint => '对少见名称更好，稍慢';
+	@override String get server => '语音服务器地址';
+	@override String get serverAutomatic => '自动：内置语音识别，或正在运行的 OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => '请输入以 http:// 或 https:// 开头的地址';
 }
 
 // Path: common.ratingSource
@@ -4753,6 +4785,28 @@ extension on TranslationsZh {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。',
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。',
+			'remoteVoice.title' => '遥控器语音搜索',
+			'remoteVoice.description' => '用于电视遥控器麦克风按钮的语音识别',
+			'remoteVoice.engine' => '内置语音识别',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => '尚未下载（${size} MB）。电视遥控器连接时会自动下载',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => '正在下载… ${percent}%',
+			'remoteVoice.engineReady' => '已下载。使用遥控器麦克风时启动',
+			'remoteVoice.engineStarting' => '正在启动…',
+			'remoteVoice.engineRunning' => '运行中',
+			'remoteVoice.engineFailed' => '无法工作。点按以重试；详情请查看日志',
+			'remoteVoice.engineNotUsed' => '未使用：下方已设置语音服务器地址',
+			'remoteVoice.downloadFailed' => '语音识别下载失败',
+			'remoteVoice.removeTitle' => '删除语音识别？',
+			'remoteVoice.removeMessage' => '下次电视遥控器连接时会重新下载。',
+			'remoteVoice.model' => '语音模型',
+			'remoteVoice.modelStandard' => ({required Object size}) => '标准（${size} MB）',
+			'remoteVoice.modelStandardHint' => '速度快，适合大多数标题',
+			'remoteVoice.modelAccurate' => ({required Object size}) => '更准确（${size} MB）',
+			'remoteVoice.modelAccurateHint' => '对少见名称更好，稍慢',
+			'remoteVoice.server' => '语音服务器地址',
+			'remoteVoice.serverAutomatic' => '自动：内置语音识别，或正在运行的 OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => '请输入以 http:// 或 https:// 开头的地址',
 			_ => null,
 		};
 	}

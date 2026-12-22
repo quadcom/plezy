@@ -88,6 +88,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
+	@override late final _Translations$remoteVoice$zh_Hant remoteVoice = _Translations$remoteVoice$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2106,6 +2107,37 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String redirectDifferentHost({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。';
 	@override String get redirectInsecure => '伺服器從 HTTPS 重新導向至不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$zh_Hant extends Translations$remoteVoice$zh {
+	_Translations$remoteVoice$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '遙控器語音搜尋';
+	@override String get description => '用於電視遙控器麥克風按鈕的語音辨識';
+	@override String get engine => '內建語音辨識';
+	@override String engineNotDownloaded({required Object size}) => '尚未下載（${size} MB）。電視遙控器連線時會自動下載';
+	@override String engineDownloading({required Object percent}) => '正在下載… ${percent}%';
+	@override String get engineReady => '已下載。使用遙控器麥克風時啟動';
+	@override String get engineStarting => '正在啟動…';
+	@override String get engineRunning => '執行中';
+	@override String get engineFailed => '無法運作。點一下以重試；詳情請查看記錄';
+	@override String get engineNotUsed => '未使用：下方已設定語音伺服器位址';
+	@override String get downloadFailed => '語音辨識下載失敗';
+	@override String get removeTitle => '刪除語音辨識？';
+	@override String get removeMessage => '下次電視遙控器連線時會重新下載。';
+	@override String get model => '語音模型';
+	@override String modelStandard({required Object size}) => '標準（${size} MB）';
+	@override String get modelStandardHint => '速度快，適合大多數標題';
+	@override String modelAccurate({required Object size}) => '更準確（${size} MB）';
+	@override String get modelAccurateHint => '對少見名稱更好，稍慢';
+	@override String get server => '語音伺服器位址';
+	@override String get serverAutomatic => '自動：內建語音辨識，或正在執行的 OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => '請輸入以 http:// 或 https:// 開頭的位址';
 }
 
 // Path: common.ratingSource
@@ -4754,6 +4786,28 @@ extension on TranslationsZhHant {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。',
 			'addServer.redirectInsecure' => '伺服器從 HTTPS 重新導向至不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。',
+			'remoteVoice.title' => '遙控器語音搜尋',
+			'remoteVoice.description' => '用於電視遙控器麥克風按鈕的語音辨識',
+			'remoteVoice.engine' => '內建語音辨識',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => '尚未下載（${size} MB）。電視遙控器連線時會自動下載',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => '正在下載… ${percent}%',
+			'remoteVoice.engineReady' => '已下載。使用遙控器麥克風時啟動',
+			'remoteVoice.engineStarting' => '正在啟動…',
+			'remoteVoice.engineRunning' => '執行中',
+			'remoteVoice.engineFailed' => '無法運作。點一下以重試；詳情請查看記錄',
+			'remoteVoice.engineNotUsed' => '未使用：下方已設定語音伺服器位址',
+			'remoteVoice.downloadFailed' => '語音辨識下載失敗',
+			'remoteVoice.removeTitle' => '刪除語音辨識？',
+			'remoteVoice.removeMessage' => '下次電視遙控器連線時會重新下載。',
+			'remoteVoice.model' => '語音模型',
+			'remoteVoice.modelStandard' => ({required Object size}) => '標準（${size} MB）',
+			'remoteVoice.modelStandardHint' => '速度快，適合大多數標題',
+			'remoteVoice.modelAccurate' => ({required Object size}) => '更準確（${size} MB）',
+			'remoteVoice.modelAccurateHint' => '對少見名稱更好，稍慢',
+			'remoteVoice.server' => '語音伺服器位址',
+			'remoteVoice.serverAutomatic' => '自動：內建語音辨識，或正在執行的 OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => '請輸入以 http:// 或 https:// 開頭的位址',
 			_ => null,
 		};
 	}

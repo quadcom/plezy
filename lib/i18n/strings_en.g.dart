@@ -94,6 +94,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$upNext$en upNext = Translations$upNext$en.internal(_root);
 	late final Translations$oldSchool$en oldSchool = Translations$oldSchool$en.internal(_root);
 	late final Translations$iptv$en iptv = Translations$iptv$en.internal(_root);
+	late final Translations$remoteVoice$en remoteVoice = Translations$remoteVoice$en.internal(_root);
 }
 
 // Path: app
@@ -6010,6 +6011,81 @@ class Translations$iptv$en {
 	String get noWatchTogether => 'IPTV can\'t be used during Watch Together.';
 }
 
+// Path: remoteVoice
+class Translations$remoteVoice$en {
+	Translations$remoteVoice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Remote voice search'
+	String get title => 'Remote voice search';
+
+	/// en: 'Speech engine for the TV remote's mic button'
+	String get description => 'Speech engine for the TV remote\'s mic button';
+
+	/// en: 'Built-in speech engine'
+	String get engine => 'Built-in speech engine';
+
+	/// en: 'Not downloaded yet (${size} MB). Downloads by itself when a TV remote connects'
+	String engineNotDownloaded({required Object size}) => 'Not downloaded yet (${size} MB). Downloads by itself when a TV remote connects';
+
+	/// en: 'Downloading… ${percent}%'
+	String engineDownloading({required Object percent}) => 'Downloading… ${percent}%';
+
+	/// en: 'Downloaded. Starts when the remote's mic is used'
+	String get engineReady => 'Downloaded. Starts when the remote\'s mic is used';
+
+	/// en: 'Starting…'
+	String get engineStarting => 'Starting…';
+
+	/// en: 'Running'
+	String get engineRunning => 'Running';
+
+	/// en: 'Not working. Tap to try again; the logs say more'
+	String get engineFailed => 'Not working. Tap to try again; the logs say more';
+
+	/// en: 'Not used: a speech server address is set below'
+	String get engineNotUsed => 'Not used: a speech server address is set below';
+
+	/// en: 'The speech engine download failed'
+	String get downloadFailed => 'The speech engine download failed';
+
+	/// en: 'Delete the speech engine?'
+	String get removeTitle => 'Delete the speech engine?';
+
+	/// en: 'It downloads again the next time a TV remote connects.'
+	String get removeMessage => 'It downloads again the next time a TV remote connects.';
+
+	/// en: 'Speech model'
+	String get model => 'Speech model';
+
+	/// en: 'Standard (${size} MB)'
+	String modelStandard({required Object size}) => 'Standard (${size} MB)';
+
+	/// en: 'Fast, fine for most titles'
+	String get modelStandardHint => 'Fast, fine for most titles';
+
+	/// en: 'More accurate (${size} MB)'
+	String modelAccurate({required Object size}) => 'More accurate (${size} MB)';
+
+	/// en: 'Better with unusual names, a little slower'
+	String get modelAccurateHint => 'Better with unusual names, a little slower';
+
+	/// en: 'Speech server address'
+	String get server => 'Speech server address';
+
+	/// en: 'Automatic: the built-in engine, or OpenWhispr when it is running'
+	String get serverAutomatic => 'Automatic: the built-in engine, or OpenWhispr when it is running';
+
+	/// en: 'http://127.0.0.1:8178/inference'
+	String get serverHint => 'http://127.0.0.1:8178/inference';
+
+	/// en: 'Enter an address starting with http:// or https://'
+	String get serverInvalid => 'Enter an address starting with http:// or https://';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -10056,6 +10132,28 @@ extension on Translations {
 			'iptv.guide' => 'Guide',
 			'iptv.noChannelNumber' => ({required Object number}) => 'No channel ${number}',
 			'iptv.noWatchTogether' => 'IPTV can\'t be used during Watch Together.',
+			'remoteVoice.title' => 'Remote voice search',
+			'remoteVoice.description' => 'Speech engine for the TV remote\'s mic button',
+			'remoteVoice.engine' => 'Built-in speech engine',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Not downloaded yet (${size} MB). Downloads by itself when a TV remote connects',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Downloading… ${percent}%',
+			'remoteVoice.engineReady' => 'Downloaded. Starts when the remote\'s mic is used',
+			'remoteVoice.engineStarting' => 'Starting…',
+			'remoteVoice.engineRunning' => 'Running',
+			'remoteVoice.engineFailed' => 'Not working. Tap to try again; the logs say more',
+			'remoteVoice.engineNotUsed' => 'Not used: a speech server address is set below',
+			'remoteVoice.downloadFailed' => 'The speech engine download failed',
+			'remoteVoice.removeTitle' => 'Delete the speech engine?',
+			'remoteVoice.removeMessage' => 'It downloads again the next time a TV remote connects.',
+			'remoteVoice.model' => 'Speech model',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standard (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Fast, fine for most titles',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'More accurate (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Better with unusual names, a little slower',
+			'remoteVoice.server' => 'Speech server address',
+			'remoteVoice.serverAutomatic' => 'Automatic: the built-in engine, or OpenWhispr when it is running',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Enter an address starting with http:// or https://',
 			_ => null,
 		};
 	}

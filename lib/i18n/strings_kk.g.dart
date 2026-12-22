@@ -87,6 +87,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
+	@override late final _Translations$remoteVoice$kk remoteVoice = _Translations$remoteVoice$kk._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
 	@override String get redirectInsecure => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$kk extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Пульт арқылы дауыспен іздеу';
+	@override String get description => 'ТД пультінің микрофон түймесіне арналған сөйлеуді тану';
+	@override String get engine => 'Кіріктірілген сөйлеуді тану';
+	@override String engineNotDownloaded({required Object size}) => 'Әлі жүктелмеген (${size} МБ). ТД пульті қосылғанда өзі жүктеледі';
+	@override String engineDownloading({required Object percent}) => 'Жүктелуде… ${percent}%';
+	@override String get engineReady => 'Жүктелді. Пульттің микрофоны қолданылғанда іске қосылады';
+	@override String get engineStarting => 'Іске қосылуда…';
+	@override String get engineRunning => 'Жұмыс істеп тұр';
+	@override String get engineFailed => 'Жұмыс істемейді. Қайталау үшін түртіңіз; толығырақ журналдарда';
+	@override String get engineNotUsed => 'Қолданылмайды: төменде сөйлеу серверінің мекенжайы берілген';
+	@override String get downloadFailed => 'Сөйлеуді тану жүктелмеді';
+	@override String get removeTitle => 'Сөйлеуді тануды жою керек пе?';
+	@override String get removeMessage => 'Келесі жолы ТД пульті қосылғанда қайта жүктеледі.';
+	@override String get model => 'Сөйлеу моделі';
+	@override String modelStandard({required Object size}) => 'Стандартты (${size} МБ)';
+	@override String get modelStandardHint => 'Жылдам, көп атауларға жеткілікті';
+	@override String modelAccurate({required Object size}) => 'Дәлірек (${size} МБ)';
+	@override String get modelAccurateHint => 'Әдеттен тыс атауларды жақсырақ таниды, сәл баяу';
+	@override String get server => 'Сөйлеу серверінің мекенжайы';
+	@override String get serverAutomatic => 'Автоматты: кіріктірілген тану немесе іске қосылған болса OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// немесе https:// деп басталатын мекенжай енгізіңіз';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsKk {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
 			'addServer.redirectInsecure' => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
+			'remoteVoice.title' => 'Пульт арқылы дауыспен іздеу',
+			'remoteVoice.description' => 'ТД пультінің микрофон түймесіне арналған сөйлеуді тану',
+			'remoteVoice.engine' => 'Кіріктірілген сөйлеуді тану',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Әлі жүктелмеген (${size} МБ). ТД пульті қосылғанда өзі жүктеледі',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Жүктелуде… ${percent}%',
+			'remoteVoice.engineReady' => 'Жүктелді. Пульттің микрофоны қолданылғанда іске қосылады',
+			'remoteVoice.engineStarting' => 'Іске қосылуда…',
+			'remoteVoice.engineRunning' => 'Жұмыс істеп тұр',
+			'remoteVoice.engineFailed' => 'Жұмыс істемейді. Қайталау үшін түртіңіз; толығырақ журналдарда',
+			'remoteVoice.engineNotUsed' => 'Қолданылмайды: төменде сөйлеу серверінің мекенжайы берілген',
+			'remoteVoice.downloadFailed' => 'Сөйлеуді тану жүктелмеді',
+			'remoteVoice.removeTitle' => 'Сөйлеуді тануды жою керек пе?',
+			'remoteVoice.removeMessage' => 'Келесі жолы ТД пульті қосылғанда қайта жүктеледі.',
+			'remoteVoice.model' => 'Сөйлеу моделі',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Стандартты (${size} МБ)',
+			'remoteVoice.modelStandardHint' => 'Жылдам, көп атауларға жеткілікті',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Дәлірек (${size} МБ)',
+			'remoteVoice.modelAccurateHint' => 'Әдеттен тыс атауларды жақсырақ таниды, сәл баяу',
+			'remoteVoice.server' => 'Сөйлеу серверінің мекенжайы',
+			'remoteVoice.serverAutomatic' => 'Автоматты: кіріктірілген тану немесе іске қосылған болса OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// немесе https:// деп басталатын мекенжай енгізіңіз',
 			_ => null,
 		};
 	}

@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL'sini doğrudan girin.",
     "redirectInsecure": "Sunucu HTTPS'den güvenli olmayan bir URL'ye yönlendirdi",
     "redirectUnsupportedEnterFinal": "Sunucu desteklenmeyen bir URL'ye yönlendirdi. Nihai ${product} URL'sini doğrudan girin."
+  },
+  "remoteVoice": {
+    "title": "Kumandayla sesli arama",
+    "description": "TV kumandasının mikrofon düğmesi için konuşma tanıma",
+    "engine": "Yerleşik konuşma tanıma",
+    "engineNotDownloaded": "Henüz indirilmedi (${size} MB). Bir TV kumandası bağlandığında kendiliğinden iner",
+    "engineDownloading": "İndiriliyor… %${percent}",
+    "engineReady": "İndirildi. Kumandanın mikrofonu kullanıldığında başlar",
+    "engineStarting": "Başlatılıyor…",
+    "engineRunning": "Çalışıyor",
+    "engineFailed": "Çalışmıyor. Yeniden denemek için dokunun; ayrıntılar günlüklerde",
+    "engineNotUsed": "Kullanılmıyor: aşağıda bir konuşma sunucusu adresi ayarlı",
+    "downloadFailed": "Konuşma tanıma indirilemedi",
+    "removeTitle": "Konuşma tanıma silinsin mi?",
+    "removeMessage": "Bir dahaki sefere bir TV kumandası bağlandığında yeniden iner.",
+    "model": "Konuşma modeli",
+    "modelStandard": "Standart (${size} MB)",
+    "modelStandardHint": "Hızlı, çoğu başlık için yeterli",
+    "modelAccurate": "Daha doğru (${size} MB)",
+    "modelAccurateHint": "Alışılmadık adlarda daha iyi, biraz daha yavaş",
+    "server": "Konuşma sunucusu adresi",
+    "serverAutomatic": "Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "http:// veya https:// ile başlayan bir adres girin"
   }
 }

@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/voice/remote_voice_service.dart';
+import 'package:plezy/services/voice/speech_download.dart';
+import 'package:plezy/services/voice/speech_engine.dart';
 import 'package:plezy/services/voice/whisper_client.dart';
 import 'package:plezy/services/voice_search_service.dart';
 
@@ -14,11 +16,41 @@ import '../../test_helpers/prefs.dart';
 
 Uint8List _b(List<int> bytes) => Uint8List.fromList(bytes);
 
+/// Plezy's own speech engine without downloads or processes.
+class _FakeEngine extends ManagedSpeechEngine {
+  _FakeEngine() : super(rootDirectory: () async => throw UnimplementedError());
+
+  bool installed = false;
+  Uri? running;
+  final installs = <SpeechModel>[];
+  final starts = <SpeechModel>[];
+
+  @override
+  Uri? endpointFor([SpeechModel? model]) => running;
+
+  @override
+  Future<bool> isInstalled(SpeechModel model) async => installed;
+
+  @override
+  Future<void> install(SpeechModel model) async {
+    installs.add(model);
+    installed = true;
+  }
+
+  @override
+  Future<Uri> start(SpeechModel model) async {
+    starts.add(model);
+    return running = Uri.parse('http://127.0.0.1:40123/inference');
+  }
+}
+
 void main() {
   late RemoteVoiceService service;
   late List<List<int>> writes;
   late List<Uri> endpointsAsked;
   late String spoken;
+  late _FakeEngine engine;
+  late bool openWhispr;
 
   setUp(() async {
     resetSharedPreferencesForTest();
@@ -28,6 +60,10 @@ void main() {
     writes = [];
     endpointsAsked = [];
     spoken = ' Blade Runner.\n';
+    engine = _FakeEngine();
+    openWhispr = true;
+    service.engine = engine;
+    service.openWhisprRunning = () async => openWhispr;
     service.writeToRemote = (bytes) async => writes.add(bytes.toList());
     service.whisperFactory = (endpoint) {
       endpointsAsked.add(endpoint);
@@ -104,5 +140,56 @@ void main() {
     final result = service.nextResult();
     await holdAndSpeak(const Duration(seconds: 1));
     expect((await result).outcome, VoiceSearchOutcome.failed);
+  });
+
+  group('automatic speech server (PLAN_SHA_94 option B)', () {
+    test('OpenWhispr is used when it runs and nothing else is set', () async {
+      expect((await service.speechEndpoint()).toString(), 'http://127.0.0.1:8178/inference');
+      expect(engine.starts, isEmpty);
+    });
+
+    test("Plezy's own engine wins once it runs", () async {
+      engine.running = Uri.parse('http://127.0.0.1:40999/inference');
+      expect((await service.speechEndpoint()).toString(), 'http://127.0.0.1:40999/inference');
+    });
+
+    test('without OpenWhispr the downloaded engine is started', () async {
+      openWhispr = false;
+      engine.installed = true;
+      final result = service.nextResult();
+      await holdAndSpeak(const Duration(seconds: 1));
+      expect((await result).text, 'Blade Runner');
+      expect(engine.starts, [SpeechModel.standard]);
+      expect(endpointsAsked.single.toString(), 'http://127.0.0.1:40123/inference');
+    });
+
+    test('without OpenWhispr or the engine, the press fails and the download starts', () async {
+      openWhispr = false;
+      final result = service.nextResult();
+      await holdAndSpeak(const Duration(seconds: 1));
+      expect((await result).outcome, VoiceSearchOutcome.failed);
+      await pumpEventQueue();
+      expect(engine.installs, [SpeechModel.standard]);
+      expect(endpointsAsked, isEmpty);
+    });
+
+    test('a found remote gets the engine ready when OpenWhispr is not running', () async {
+      openWhispr = false;
+      final settings = await SettingsService.getInstance();
+      await settings.write(SettingsService.voiceSpeechModel, SpeechModel.accurate);
+      await service.prepareSpeech();
+      expect(engine.installs, [SpeechModel.accurate]);
+      expect(engine.starts, [SpeechModel.accurate]);
+    });
+
+    test('a found remote downloads nothing when OpenWhispr runs or an address is set', () async {
+      await service.prepareSpeech();
+      openWhispr = false;
+      final settings = await SettingsService.getInstance();
+      await settings.write(SettingsService.voiceSpeechServer, 'http://192.0.2.5:9000/inference');
+      await service.prepareSpeech();
+      expect(engine.installs, isEmpty);
+      expect(engine.starts, isEmpty);
+    });
   });
 }

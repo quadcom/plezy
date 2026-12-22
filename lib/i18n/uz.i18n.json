@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.",
     "redirectInsecure": "Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi",
     "redirectUnsupportedEnterFinal": "Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting."
+  },
+  "remoteVoice": {
+    "title": "Pult orqali ovozli qidiruv",
+    "description": "TV pultining mikrofon tugmasi uchun nutqni aniqlash",
+    "engine": "Ichki nutqni aniqlash",
+    "engineNotDownloaded": "Hali yuklab olinmagan (${size} MB). TV pulti ulanganda o'zi yuklab olinadi",
+    "engineDownloading": "Yuklab olinmoqda… ${percent}%",
+    "engineReady": "Yuklab olindi. Pult mikrofoni ishlatilganda ishga tushadi",
+    "engineStarting": "Ishga tushmoqda…",
+    "engineRunning": "Ishlamoqda",
+    "engineFailed": "Ishlamayapti. Qayta urinish uchun bosing; batafsil jurnallarda",
+    "engineNotUsed": "Ishlatilmaydi: quyida nutq serveri manzili kiritilgan",
+    "downloadFailed": "Nutqni aniqlashni yuklab olib bo'lmadi",
+    "removeTitle": "Nutqni aniqlash o'chirilsinmi?",
+    "removeMessage": "Keyingi safar TV pulti ulanganda qayta yuklab olinadi.",
+    "model": "Nutq modeli",
+    "modelStandard": "Standart (${size} MB)",
+    "modelStandardHint": "Tez, ko'p nomlar uchun yetarli",
+    "modelAccurate": "Aniqroq (${size} MB)",
+    "modelAccurateHint": "Noodatiy nomlarda yaxshiroq, biroz sekinroq",
+    "server": "Nutq serveri manzili",
+    "serverAutomatic": "Avtomatik: ichki aniqlash yoki ishlayotgan bo'lsa OpenWhispr",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "http:// yoki https:// bilan boshlanadigan manzil kiriting"
   }
 }

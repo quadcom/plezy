@@ -2161,5 +2161,29 @@
     "redirectDifferentHost": "Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.",
     "redirectInsecure": "Serwer przekierował z HTTPS do niezabezpieczonego adresu URL",
     "redirectUnsupportedEnterFinal": "Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}."
+  },
+  "remoteVoice": {
+    "title": "Wyszukiwanie głosowe z pilota",
+    "description": "Rozpoznawanie mowy dla przycisku mikrofonu na pilocie TV",
+    "engine": "Wbudowane rozpoznawanie mowy",
+    "engineNotDownloaded": "Jeszcze nie pobrano (${size} MB). Pobierze się samo, gdy połączy się pilot TV",
+    "engineDownloading": "Pobieranie… ${percent}%",
+    "engineReady": "Pobrano. Uruchamia się po użyciu mikrofonu pilota",
+    "engineStarting": "Uruchamianie…",
+    "engineRunning": "Działa",
+    "engineFailed": "Nie działa. Dotknij, aby spróbować ponownie; więcej w logach",
+    "engineNotUsed": "Nieużywane: poniżej ustawiono adres serwera mowy",
+    "downloadFailed": "Pobieranie rozpoznawania mowy nie powiodło się",
+    "removeTitle": "Usunąć rozpoznawanie mowy?",
+    "removeMessage": "Zostanie pobrane ponownie, gdy następnym razem połączy się pilot TV.",
+    "model": "Model mowy",
+    "modelStandard": "Standardowy (${size} MB)",
+    "modelStandardHint": "Szybki, wystarczy dla większości tytułów",
+    "modelAccurate": "Dokładniejszy (${size} MB)",
+    "modelAccurateHint": "Lepszy przy nietypowych nazwach, nieco wolniejszy",
+    "server": "Adres serwera mowy",
+    "serverAutomatic": "Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Wpisz adres zaczynający się od http:// lub https://"
   }
 }

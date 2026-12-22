@@ -324,9 +324,34 @@ void FlutterWindow::RegisterWindowChannel() {
 // The remote's mic uses Google's own Bluetooth voice service, which Windows
 // ignores. voice::AtvvRemote holds the link; Dart (lib/services/voice/) runs the
 // protocol, decodes the audio and asks a Whisper server for the words.
-//   Dart -> native: "start" (look for the remote), "write" (Uint8List command)
+//   Dart -> native: "start" (look for the remote), "write" (Uint8List command),
+//                   "adoptChild" (pid: end that child when Plezy ends)
 //   native -> Dart: "onEvent" {kind, data, text, value}
 // ---------------------------------------------------------------------------
+// Ties a child Plezy started (the speech server, PLAN_SHA_94 option B) to
+// Plezy's lifetime: the job object is never closed by hand, so Windows closes
+// it when Plezy ends - normally or not - and the job's kill-on-close limit
+// ends the child with it.
+static bool AdoptChildProcess(DWORD pid) {
+  static HANDLE job = nullptr;
+  if (!job) {
+    job = CreateJobObjectW(nullptr, nullptr);
+    if (!job) return false;
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION info{};
+    info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    if (!SetInformationJobObject(job, JobObjectExtendedLimitInformation, &info, sizeof(info))) {
+      CloseHandle(job);
+      job = nullptr;
+      return false;
+    }
+  }
+  HANDLE process = OpenProcess(PROCESS_SET_QUOTA | PROCESS_TERMINATE, FALSE, pid);
+  if (!process) return false;
+  const BOOL assigned = AssignProcessToJobObject(job, process);
+  CloseHandle(process);
+  return assigned != FALSE;
+}
+
 void FlutterWindow::RegisterAtvvChannel() {
   auto messenger = flutter_controller_->engine()->messenger();
   atvv_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
@@ -354,6 +379,11 @@ void FlutterWindow::RegisterAtvvChannel() {
       result->Success(flutter::EncodableValue(remote_away_));
     } else if (name == "isAttached") {
       result->Success(flutter::EncodableValue(atvv_remote_ && atvv_remote_->attached()));
+    } else if (name == "adoptChild") {
+      int64_t pid = 0;
+      if (const auto* p32 = std::get_if<int32_t>(call.arguments())) pid = *p32;
+      if (const auto* p64 = std::get_if<int64_t>(call.arguments())) pid = *p64;
+      result->Success(flutter::EncodableValue(pid > 0 && AdoptChildProcess(static_cast<DWORD>(pid))));
     } else {
       result->NotImplemented();
     }

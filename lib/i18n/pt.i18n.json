@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.",
     "redirectInsecure": "O servidor redirecionou de HTTPS para uma URL insegura",
     "redirectUnsupportedEnterFinal": "O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}."
+  },
+  "remoteVoice": {
+    "title": "Pesquisa por voz do comando",
+    "description": "Reconhecimento de voz para o botão de microfone do comando da TV",
+    "engine": "Motor de voz integrado",
+    "engineNotDownloaded": "Ainda não transferido (${size} MB). Transfere sozinho quando um comando de TV se liga",
+    "engineDownloading": "A transferir… ${percent}%",
+    "engineReady": "Transferido. Inicia quando o microfone do comando é usado",
+    "engineStarting": "A iniciar…",
+    "engineRunning": "Em execução",
+    "engineFailed": "Não está a funcionar. Toque para tentar de novo; os registos dizem mais",
+    "engineNotUsed": "Não usado: está definido abaixo um endereço de servidor de voz",
+    "downloadFailed": "A transferência do motor de voz falhou",
+    "removeTitle": "Eliminar o motor de voz?",
+    "removeMessage": "Volta a ser transferido da próxima vez que um comando de TV se ligar.",
+    "model": "Modelo de voz",
+    "modelStandard": "Padrão (${size} MB)",
+    "modelStandardHint": "Rápido, serve para a maioria dos títulos",
+    "modelAccurate": "Mais preciso (${size} MB)",
+    "modelAccurateHint": "Melhor com nomes invulgares, um pouco mais lento",
+    "server": "Endereço do servidor de voz",
+    "serverAutomatic": "Automático: o motor integrado, ou o OpenWhispr quando está em execução",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Introduza um endereço que comece por http:// ou https://"
   }
 }

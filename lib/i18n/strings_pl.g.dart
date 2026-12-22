@@ -87,6 +87,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$pl seerr = _Translations$seerr$pl._(_root);
 	@override late final _Translations$services$pl services = _Translations$services$pl._(_root);
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
+	@override late final _Translations$remoteVoice$pl remoteVoice = _Translations$remoteVoice$pl._(_root);
 }
 
 // Path: app
@@ -2132,6 +2133,37 @@ class _Translations$addServer$pl extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
 	@override String get redirectInsecure => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$pl extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wyszukiwanie głosowe z pilota';
+	@override String get description => 'Rozpoznawanie mowy dla przycisku mikrofonu na pilocie TV';
+	@override String get engine => 'Wbudowane rozpoznawanie mowy';
+	@override String engineNotDownloaded({required Object size}) => 'Jeszcze nie pobrano (${size} MB). Pobierze się samo, gdy połączy się pilot TV';
+	@override String engineDownloading({required Object percent}) => 'Pobieranie… ${percent}%';
+	@override String get engineReady => 'Pobrano. Uruchamia się po użyciu mikrofonu pilota';
+	@override String get engineStarting => 'Uruchamianie…';
+	@override String get engineRunning => 'Działa';
+	@override String get engineFailed => 'Nie działa. Dotknij, aby spróbować ponownie; więcej w logach';
+	@override String get engineNotUsed => 'Nieużywane: poniżej ustawiono adres serwera mowy';
+	@override String get downloadFailed => 'Pobieranie rozpoznawania mowy nie powiodło się';
+	@override String get removeTitle => 'Usunąć rozpoznawanie mowy?';
+	@override String get removeMessage => 'Zostanie pobrane ponownie, gdy następnym razem połączy się pilot TV.';
+	@override String get model => 'Model mowy';
+	@override String modelStandard({required Object size}) => 'Standardowy (${size} MB)';
+	@override String get modelStandardHint => 'Szybki, wystarczy dla większości tytułów';
+	@override String modelAccurate({required Object size}) => 'Dokładniejszy (${size} MB)';
+	@override String get modelAccurateHint => 'Lepszy przy nietypowych nazwach, nieco wolniejszy';
+	@override String get server => 'Adres serwera mowy';
+	@override String get serverAutomatic => 'Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Wpisz adres zaczynający się od http:// lub https://';
 }
 
 // Path: common.ratingSource
@@ -4786,6 +4818,28 @@ extension on TranslationsPl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
 			'addServer.redirectInsecure' => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
+			'remoteVoice.title' => 'Wyszukiwanie głosowe z pilota',
+			'remoteVoice.description' => 'Rozpoznawanie mowy dla przycisku mikrofonu na pilocie TV',
+			'remoteVoice.engine' => 'Wbudowane rozpoznawanie mowy',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Jeszcze nie pobrano (${size} MB). Pobierze się samo, gdy połączy się pilot TV',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Pobieranie… ${percent}%',
+			'remoteVoice.engineReady' => 'Pobrano. Uruchamia się po użyciu mikrofonu pilota',
+			'remoteVoice.engineStarting' => 'Uruchamianie…',
+			'remoteVoice.engineRunning' => 'Działa',
+			'remoteVoice.engineFailed' => 'Nie działa. Dotknij, aby spróbować ponownie; więcej w logach',
+			'remoteVoice.engineNotUsed' => 'Nieużywane: poniżej ustawiono adres serwera mowy',
+			'remoteVoice.downloadFailed' => 'Pobieranie rozpoznawania mowy nie powiodło się',
+			'remoteVoice.removeTitle' => 'Usunąć rozpoznawanie mowy?',
+			'remoteVoice.removeMessage' => 'Zostanie pobrane ponownie, gdy następnym razem połączy się pilot TV.',
+			'remoteVoice.model' => 'Model mowy',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standardowy (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Szybki, wystarczy dla większości tytułów',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Dokładniejszy (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Lepszy przy nietypowych nazwach, nieco wolniejszy',
+			'remoteVoice.server' => 'Adres serwera mowy',
+			'remoteVoice.serverAutomatic' => 'Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Wpisz adres zaczynający się od http:// lub https://',
 			_ => null,
 		};
 	}

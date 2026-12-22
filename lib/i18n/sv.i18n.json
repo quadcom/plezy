@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.",
     "redirectInsecure": "Servern omdirigerade från HTTPS till en osäker URL",
     "redirectUnsupportedEnterFinal": "Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt."
+  },
+  "remoteVoice": {
+    "title": "Röstsökning med fjärrkontrollen",
+    "description": "Taligenkänning för tv-fjärrkontrollens mikrofonknapp",
+    "engine": "Inbyggd taligenkänning",
+    "engineNotDownloaded": "Inte nedladdad än (${size} MB). Laddas ned av sig själv när en tv-fjärrkontroll ansluts",
+    "engineDownloading": "Laddar ned… ${percent} %",
+    "engineReady": "Nedladdad. Startar när fjärrkontrollens mikrofon används",
+    "engineStarting": "Startar…",
+    "engineRunning": "Igång",
+    "engineFailed": "Fungerar inte. Tryck för att försöka igen; loggarna säger mer",
+    "engineNotUsed": "Används inte: en adress till en taligenkänningsserver anges nedan",
+    "downloadFailed": "Nedladdningen av taligenkänningen misslyckades",
+    "removeTitle": "Ta bort taligenkänningen?",
+    "removeMessage": "Den laddas ned igen nästa gång en tv-fjärrkontroll ansluts.",
+    "model": "Talmodell",
+    "modelStandard": "Standard (${size} MB)",
+    "modelStandardHint": "Snabb, räcker för de flesta titlar",
+    "modelAccurate": "Noggrannare (${size} MB)",
+    "modelAccurateHint": "Bättre på ovanliga namn, lite långsammare",
+    "server": "Adress till taligenkänningsserver",
+    "serverAutomatic": "Automatiskt: den inbyggda taligenkänningen, eller OpenWhispr när det körs",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Ange en adress som börjar med http:// eller https://"
   }
 }

@@ -2139,5 +2139,29 @@
     "redirectDifferentHost": "A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.",
     "redirectInsecure": "A szerver HTTPS-ről nem biztonságos URL-re irányított át",
     "redirectUnsupportedEnterFinal": "A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t."
+  },
+  "remoteVoice": {
+    "title": "Hangalapú keresés a távirányítóval",
+    "description": "Beszédfelismerés a TV-távirányító mikrofongombjához",
+    "engine": "Beépített beszédfelismerő",
+    "engineNotDownloaded": "Még nincs letöltve (${size} MB). Magától letöltődik, amikor TV-távirányító csatlakozik",
+    "engineDownloading": "Letöltés… ${percent}%",
+    "engineReady": "Letöltve. Akkor indul, amikor a távirányító mikrofonját használják",
+    "engineStarting": "Indítás…",
+    "engineRunning": "Fut",
+    "engineFailed": "Nem működik. Koppints az újrapróbáláshoz; a naplók többet mondanak",
+    "engineNotUsed": "Nincs használatban: lent beszédszerver-cím van megadva",
+    "downloadFailed": "A beszédfelismerő letöltése nem sikerült",
+    "removeTitle": "Törlöd a beszédfelismerőt?",
+    "removeMessage": "Újra letöltődik, amikor legközelebb TV-távirányító csatlakozik.",
+    "model": "Beszédmodell",
+    "modelStandard": "Normál (${size} MB)",
+    "modelStandardHint": "Gyors, a legtöbb címhez elég",
+    "modelAccurate": "Pontosabb (${size} MB)",
+    "modelAccurateHint": "Jobb szokatlan neveknél, kicsit lassabb",
+    "server": "Beszédszerver címe",
+    "serverAutomatic": "Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Adj meg egy http:// vagy https:// kezdetű címet"
   }
 }

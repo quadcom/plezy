@@ -2128,5 +2128,29 @@
     "redirectDifferentHost": "サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。",
     "redirectInsecure": "サーバーからHTTPSではない安全でないURLにリダイレクトされました",
     "redirectUnsupportedEnterFinal": "サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。"
+  },
+  "remoteVoice": {
+    "title": "リモコンの音声検索",
+    "description": "テレビリモコンのマイクボタン用の音声認識",
+    "engine": "内蔵の音声認識",
+    "engineNotDownloaded": "まだダウンロードされていません（${size} MB）。テレビリモコンが接続されると自動でダウンロードします",
+    "engineDownloading": "ダウンロード中… ${percent}%",
+    "engineReady": "ダウンロード済み。リモコンのマイクを使うと起動します",
+    "engineStarting": "起動中…",
+    "engineRunning": "実行中",
+    "engineFailed": "動作していません。タップして再試行してください。詳しくはログを確認してください",
+    "engineNotUsed": "未使用：下に音声サーバーのアドレスが設定されています",
+    "downloadFailed": "音声認識のダウンロードに失敗しました",
+    "removeTitle": "音声認識を削除しますか？",
+    "removeMessage": "次にテレビリモコンが接続されたときに再びダウンロードされます。",
+    "model": "音声モデル",
+    "modelStandard": "標準（${size} MB）",
+    "modelStandardHint": "高速で、ほとんどのタイトルに十分です",
+    "modelAccurate": "高精度（${size} MB）",
+    "modelAccurateHint": "珍しい名前に強く、少し遅くなります",
+    "server": "音声サーバーのアドレス",
+    "serverAutomatic": "自動：内蔵の音声認識、または起動中の OpenWhispr",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "http:// または https:// で始まるアドレスを入力してください"
   }
 }

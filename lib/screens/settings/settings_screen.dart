@@ -71,6 +71,7 @@ import 'settings_search.dart';
 import 'settings_utils.dart';
 import 'tracker_service_info.dart';
 import '../../widgets/loading_indicator_box.dart';
+import 'remote_voice_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -117,6 +118,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   static const _kVideoPlayerNavigation = 'video_player_navigation';
   static const _kCompanionRemoteServer = 'companion_remote_server';
   static const _kPairedRemotes = 'paired_remotes';
+  static const _kRemoteVoice = 'remote_voice';
   static const _kCrashReporting = 'crash_reporting';
   static const _kDebugLogging = 'debug_logging';
   static const _kDevLogToFile = 'dev_log_to_file';
@@ -586,6 +588,16 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           title: t.companionRemote.paired.devices,
           subtitle: t.companionRemote.paired.devicesDescription,
           onTap: _showPairedRemotes,
+        ),
+      // Speech for the Google TV remote's mic (PLAN_SHA_94); the remote link
+      // is Windows-only.
+      if (Platform.isWindows)
+        SettingNavigationTile(
+          focusNode: _focusTracker.get(_kRemoteVoice),
+          icon: Symbols.mic_rounded,
+          title: t.remoteVoice.title,
+          subtitle: t.remoteVoice.description,
+          destinationBuilder: (context) => const RemoteVoiceSettingsScreen(),
         ),
     ];
     // Keyboard platforms render nothing until the shortcuts service loads; an

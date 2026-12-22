@@ -87,6 +87,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
+	@override late final _Translations$remoteVoice$az remoteVoice = _Translations$remoteVoice$az._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
 	@override String get redirectInsecure => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$az extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pultla səsli axtarış';
+	@override String get description => 'TV pultunun mikrofon düyməsi üçün nitqin tanınması';
+	@override String get engine => 'Daxili nitq tanıma';
+	@override String engineNotDownloaded({required Object size}) => 'Hələ yüklənməyib (${size} MB). TV pultu qoşulanda özü yüklənir';
+	@override String engineDownloading({required Object percent}) => 'Yüklənir… ${percent}%';
+	@override String get engineReady => 'Yükləndi. Pultun mikrofonu istifadə olunanda işə düşür';
+	@override String get engineStarting => 'İşə salınır…';
+	@override String get engineRunning => 'İşləyir';
+	@override String get engineFailed => 'İşləmir. Yenidən cəhd etmək üçün toxunun; ətraflı jurnallarda';
+	@override String get engineNotUsed => 'İstifadə olunmur: aşağıda nitq serverinin ünvanı verilib';
+	@override String get downloadFailed => 'Nitq tanımanın yüklənməsi alınmadı';
+	@override String get removeTitle => 'Nitq tanıma silinsin?';
+	@override String get removeMessage => 'Növbəti dəfə TV pultu qoşulanda yenidən yüklənəcək.';
+	@override String get model => 'Nitq modeli';
+	@override String modelStandard({required Object size}) => 'Standart (${size} MB)';
+	@override String get modelStandardHint => 'Sürətli, əksər adlar üçün kifayətdir';
+	@override String modelAccurate({required Object size}) => 'Daha dəqiq (${size} MB)';
+	@override String get modelAccurateHint => 'Qeyri-adi adlarda daha yaxşı, bir az yavaş';
+	@override String get server => 'Nitq serverinin ünvanı';
+	@override String get serverAutomatic => 'Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// və ya https:// ilə başlayan ünvan daxil edin';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsAz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
 			'addServer.redirectInsecure' => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
+			'remoteVoice.title' => 'Pultla səsli axtarış',
+			'remoteVoice.description' => 'TV pultunun mikrofon düyməsi üçün nitqin tanınması',
+			'remoteVoice.engine' => 'Daxili nitq tanıma',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Hələ yüklənməyib (${size} MB). TV pultu qoşulanda özü yüklənir',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Yüklənir… ${percent}%',
+			'remoteVoice.engineReady' => 'Yükləndi. Pultun mikrofonu istifadə olunanda işə düşür',
+			'remoteVoice.engineStarting' => 'İşə salınır…',
+			'remoteVoice.engineRunning' => 'İşləyir',
+			'remoteVoice.engineFailed' => 'İşləmir. Yenidən cəhd etmək üçün toxunun; ətraflı jurnallarda',
+			'remoteVoice.engineNotUsed' => 'İstifadə olunmur: aşağıda nitq serverinin ünvanı verilib',
+			'remoteVoice.downloadFailed' => 'Nitq tanımanın yüklənməsi alınmadı',
+			'remoteVoice.removeTitle' => 'Nitq tanıma silinsin?',
+			'remoteVoice.removeMessage' => 'Növbəti dəfə TV pultu qoşulanda yenidən yüklənəcək.',
+			'remoteVoice.model' => 'Nitq modeli',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standart (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Sürətli, əksər adlar üçün kifayətdir',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Daha dəqiq (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Qeyri-adi adlarda daha yaxşı, bir az yavaş',
+			'remoteVoice.server' => 'Nitq serverinin ünvanı',
+			'remoteVoice.serverAutomatic' => 'Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// və ya https:// ilə başlayan ünvan daxil edin',
 			_ => null,
 		};
 	}

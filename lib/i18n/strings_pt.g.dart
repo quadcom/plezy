@@ -87,6 +87,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$pt seerr = _Translations$seerr$pt._(_root);
 	@override late final _Translations$services$pt services = _Translations$services$pt._(_root);
 	@override late final _Translations$addServer$pt addServer = _Translations$addServer$pt._(_root);
+	@override late final _Translations$remoteVoice$pt remoteVoice = _Translations$remoteVoice$pt._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$pt extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.';
 	@override String get redirectInsecure => 'O servidor redirecionou de HTTPS para uma URL insegura';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$pt extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pesquisa por voz do comando';
+	@override String get description => 'Reconhecimento de voz para o botão de microfone do comando da TV';
+	@override String get engine => 'Motor de voz integrado';
+	@override String engineNotDownloaded({required Object size}) => 'Ainda não transferido (${size} MB). Transfere sozinho quando um comando de TV se liga';
+	@override String engineDownloading({required Object percent}) => 'A transferir… ${percent}%';
+	@override String get engineReady => 'Transferido. Inicia quando o microfone do comando é usado';
+	@override String get engineStarting => 'A iniciar…';
+	@override String get engineRunning => 'Em execução';
+	@override String get engineFailed => 'Não está a funcionar. Toque para tentar de novo; os registos dizem mais';
+	@override String get engineNotUsed => 'Não usado: está definido abaixo um endereço de servidor de voz';
+	@override String get downloadFailed => 'A transferência do motor de voz falhou';
+	@override String get removeTitle => 'Eliminar o motor de voz?';
+	@override String get removeMessage => 'Volta a ser transferido da próxima vez que um comando de TV se ligar.';
+	@override String get model => 'Modelo de voz';
+	@override String modelStandard({required Object size}) => 'Padrão (${size} MB)';
+	@override String get modelStandardHint => 'Rápido, serve para a maioria dos títulos';
+	@override String modelAccurate({required Object size}) => 'Mais preciso (${size} MB)';
+	@override String get modelAccurateHint => 'Melhor com nomes invulgares, um pouco mais lento';
+	@override String get server => 'Endereço do servidor de voz';
+	@override String get serverAutomatic => 'Automático: o motor integrado, ou o OpenWhispr quando está em execução';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Introduza um endereço que comece por http:// ou https://';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsPt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.',
 			'addServer.redirectInsecure' => 'O servidor redirecionou de HTTPS para uma URL insegura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.',
+			'remoteVoice.title' => 'Pesquisa por voz do comando',
+			'remoteVoice.description' => 'Reconhecimento de voz para o botão de microfone do comando da TV',
+			'remoteVoice.engine' => 'Motor de voz integrado',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Ainda não transferido (${size} MB). Transfere sozinho quando um comando de TV se liga',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'A transferir… ${percent}%',
+			'remoteVoice.engineReady' => 'Transferido. Inicia quando o microfone do comando é usado',
+			'remoteVoice.engineStarting' => 'A iniciar…',
+			'remoteVoice.engineRunning' => 'Em execução',
+			'remoteVoice.engineFailed' => 'Não está a funcionar. Toque para tentar de novo; os registos dizem mais',
+			'remoteVoice.engineNotUsed' => 'Não usado: está definido abaixo um endereço de servidor de voz',
+			'remoteVoice.downloadFailed' => 'A transferência do motor de voz falhou',
+			'remoteVoice.removeTitle' => 'Eliminar o motor de voz?',
+			'remoteVoice.removeMessage' => 'Volta a ser transferido da próxima vez que um comando de TV se ligar.',
+			'remoteVoice.model' => 'Modelo de voz',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Padrão (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Rápido, serve para a maioria dos títulos',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Mais preciso (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Melhor com nomes invulgares, um pouco mais lento',
+			'remoteVoice.server' => 'Endereço do servidor de voz',
+			'remoteVoice.serverAutomatic' => 'Automático: o motor integrado, ou o OpenWhispr quando está em execução',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Introduza um endereço que comece por http:// ou https://',
 			_ => null,
 		};
 	}

@@ -41,6 +41,7 @@ import '../utils/platform_detector.dart';
 import 'trackers/tracker_constants.dart';
 import '../profiles/profile.dart';
 import '../watch_together/services/watch_together_relay_endpoint.dart';
+import 'voice/speech_download.dart';
 
 enum ThemeMode { system, light, dark, oled }
 
@@ -894,10 +895,18 @@ class SettingsService extends BaseSharedPreferencesService {
   static const startInFullscreen = BoolPref('start_in_fullscreen');
   static const exitFullscreenOnPlayerClose = BoolPref('exit_fullscreen_on_player_close');
 
-  /// Windows: the whisper.cpp-compatible speech-to-text endpoint that Google TV
-  /// remote voice search posts its clips to (PLAN_SHA_94). The default is the
-  /// server OpenWhispr runs on Adrian's desk PC.
-  static const voiceSpeechServer = StringPref('voice_speech_server', defaultValue: 'http://127.0.0.1:8178/inference');
+  /// Windows: a whisper.cpp-compatible speech-to-text endpoint that Google TV
+  /// remote voice search posts its clips to (PLAN_SHA_94). Empty = automatic:
+  /// Plezy's own speech engine, or OpenWhispr's server on 127.0.0.1:8178 when
+  /// that is running (Adrian's desk PC).
+  static const voiceSpeechServer = StringPref('voice_speech_server', defaultValue: '');
+
+  /// Windows: the model Plezy's own speech engine loads (PLAN_SHA_94 option B).
+  static const voiceSpeechModel = EnumPref<SpeechModel>(
+    'voice_speech_model',
+    values: SpeechModel.values,
+    defaultValue: SpeechModel.standard,
+  );
 
   /// Windows: URLs Plezy POSTs to when the TV remote's YouTube or Netflix button
   /// is pressed (PLAN_SHA_94b) - Home Assistant webhooks that switch the
@@ -1524,6 +1533,7 @@ class SettingsService extends BaseSharedPreferencesService {
     companionRemoteLastHostAddress,
     rememberedBrightnessLevel,
     voiceSpeechServer,
+    voiceSpeechModel,
     remoteYoutubeButtonUrl,
     remoteNetflixButtonUrl,
   ];

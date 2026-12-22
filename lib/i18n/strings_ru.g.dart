@@ -87,6 +87,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ru seerr = _Translations$seerr$ru._(_root);
 	@override late final _Translations$services$ru services = _Translations$services$ru._(_root);
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
+	@override late final _Translations$remoteVoice$ru remoteVoice = _Translations$remoteVoice$ru._(_root);
 }
 
 // Path: app
@@ -2132,6 +2133,37 @@ class _Translations$addServer$ru extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сервер перенаправил на другой хост. Введите конечный URL ${product} напрямую.';
 	@override String get redirectInsecure => 'Сервер перенаправил с HTTPS на небезопасный URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$ru extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Голосовой поиск с пульта';
+	@override String get description => 'Распознавание речи для кнопки микрофона на ТВ-пульте';
+	@override String get engine => 'Встроенное распознавание речи';
+	@override String engineNotDownloaded({required Object size}) => 'Ещё не загружено (${size} МБ). Загрузится само, когда подключится ТВ-пульт';
+	@override String engineDownloading({required Object percent}) => 'Загрузка… ${percent}%';
+	@override String get engineReady => 'Загружено. Запускается, когда используется микрофон пульта';
+	@override String get engineStarting => 'Запуск…';
+	@override String get engineRunning => 'Работает';
+	@override String get engineFailed => 'Не работает. Нажмите, чтобы повторить; подробности в журналах';
+	@override String get engineNotUsed => 'Не используется: ниже указан адрес сервера распознавания';
+	@override String get downloadFailed => 'Не удалось загрузить распознавание речи';
+	@override String get removeTitle => 'Удалить распознавание речи?';
+	@override String get removeMessage => 'Оно снова загрузится при следующем подключении ТВ-пульта.';
+	@override String get model => 'Модель речи';
+	@override String modelStandard({required Object size}) => 'Стандартная (${size} МБ)';
+	@override String get modelStandardHint => 'Быстрая, подходит для большинства названий';
+	@override String modelAccurate({required Object size}) => 'Точнее (${size} МБ)';
+	@override String get modelAccurateHint => 'Лучше с необычными названиями, чуть медленнее';
+	@override String get server => 'Адрес сервера распознавания речи';
+	@override String get serverAutomatic => 'Автоматически: встроенное распознавание или OpenWhispr, если он запущен';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Введите адрес, начинающийся с http:// или https://';
 }
 
 // Path: common.ratingSource
@@ -4786,6 +4818,28 @@ extension on TranslationsRu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер перенаправил на другой хост. Введите конечный URL ${product} напрямую.',
 			'addServer.redirectInsecure' => 'Сервер перенаправил с HTTPS на небезопасный URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.',
+			'remoteVoice.title' => 'Голосовой поиск с пульта',
+			'remoteVoice.description' => 'Распознавание речи для кнопки микрофона на ТВ-пульте',
+			'remoteVoice.engine' => 'Встроенное распознавание речи',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Ещё не загружено (${size} МБ). Загрузится само, когда подключится ТВ-пульт',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Загрузка… ${percent}%',
+			'remoteVoice.engineReady' => 'Загружено. Запускается, когда используется микрофон пульта',
+			'remoteVoice.engineStarting' => 'Запуск…',
+			'remoteVoice.engineRunning' => 'Работает',
+			'remoteVoice.engineFailed' => 'Не работает. Нажмите, чтобы повторить; подробности в журналах',
+			'remoteVoice.engineNotUsed' => 'Не используется: ниже указан адрес сервера распознавания',
+			'remoteVoice.downloadFailed' => 'Не удалось загрузить распознавание речи',
+			'remoteVoice.removeTitle' => 'Удалить распознавание речи?',
+			'remoteVoice.removeMessage' => 'Оно снова загрузится при следующем подключении ТВ-пульта.',
+			'remoteVoice.model' => 'Модель речи',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Стандартная (${size} МБ)',
+			'remoteVoice.modelStandardHint' => 'Быстрая, подходит для большинства названий',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Точнее (${size} МБ)',
+			'remoteVoice.modelAccurateHint' => 'Лучше с необычными названиями, чуть медленнее',
+			'remoteVoice.server' => 'Адрес сервера распознавания речи',
+			'remoteVoice.serverAutomatic' => 'Автоматически: встроенное распознавание или OpenWhispr, если он запущен',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Введите адрес, начинающийся с http:// или https://',
 			_ => null,
 		};
 	}

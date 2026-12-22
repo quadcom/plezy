@@ -87,6 +87,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$hu seerr = _Translations$seerr$hu._(_root);
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
+	@override late final _Translations$remoteVoice$hu remoteVoice = _Translations$remoteVoice$hu._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
 	@override String get redirectInsecure => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$hu extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hangalapú keresés a távirányítóval';
+	@override String get description => 'Beszédfelismerés a TV-távirányító mikrofongombjához';
+	@override String get engine => 'Beépített beszédfelismerő';
+	@override String engineNotDownloaded({required Object size}) => 'Még nincs letöltve (${size} MB). Magától letöltődik, amikor TV-távirányító csatlakozik';
+	@override String engineDownloading({required Object percent}) => 'Letöltés… ${percent}%';
+	@override String get engineReady => 'Letöltve. Akkor indul, amikor a távirányító mikrofonját használják';
+	@override String get engineStarting => 'Indítás…';
+	@override String get engineRunning => 'Fut';
+	@override String get engineFailed => 'Nem működik. Koppints az újrapróbáláshoz; a naplók többet mondanak';
+	@override String get engineNotUsed => 'Nincs használatban: lent beszédszerver-cím van megadva';
+	@override String get downloadFailed => 'A beszédfelismerő letöltése nem sikerült';
+	@override String get removeTitle => 'Törlöd a beszédfelismerőt?';
+	@override String get removeMessage => 'Újra letöltődik, amikor legközelebb TV-távirányító csatlakozik.';
+	@override String get model => 'Beszédmodell';
+	@override String modelStandard({required Object size}) => 'Normál (${size} MB)';
+	@override String get modelStandardHint => 'Gyors, a legtöbb címhez elég';
+	@override String modelAccurate({required Object size}) => 'Pontosabb (${size} MB)';
+	@override String get modelAccurateHint => 'Jobb szokatlan neveknél, kicsit lassabb';
+	@override String get server => 'Beszédszerver címe';
+	@override String get serverAutomatic => 'Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Adj meg egy http:// vagy https:// kezdetű címet';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsHu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
 			'addServer.redirectInsecure' => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
+			'remoteVoice.title' => 'Hangalapú keresés a távirányítóval',
+			'remoteVoice.description' => 'Beszédfelismerés a TV-távirányító mikrofongombjához',
+			'remoteVoice.engine' => 'Beépített beszédfelismerő',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Még nincs letöltve (${size} MB). Magától letöltődik, amikor TV-távirányító csatlakozik',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Letöltés… ${percent}%',
+			'remoteVoice.engineReady' => 'Letöltve. Akkor indul, amikor a távirányító mikrofonját használják',
+			'remoteVoice.engineStarting' => 'Indítás…',
+			'remoteVoice.engineRunning' => 'Fut',
+			'remoteVoice.engineFailed' => 'Nem működik. Koppints az újrapróbáláshoz; a naplók többet mondanak',
+			'remoteVoice.engineNotUsed' => 'Nincs használatban: lent beszédszerver-cím van megadva',
+			'remoteVoice.downloadFailed' => 'A beszédfelismerő letöltése nem sikerült',
+			'remoteVoice.removeTitle' => 'Törlöd a beszédfelismerőt?',
+			'remoteVoice.removeMessage' => 'Újra letöltődik, amikor legközelebb TV-távirányító csatlakozik.',
+			'remoteVoice.model' => 'Beszédmodell',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Normál (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Gyors, a legtöbb címhez elég',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Pontosabb (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Jobb szokatlan neveknél, kicsit lassabb',
+			'remoteVoice.server' => 'Beszédszerver címe',
+			'remoteVoice.serverAutomatic' => 'Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Adj meg egy http:// vagy https:// kezdetű címet',
 			_ => null,
 		};
 	}

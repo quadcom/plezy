@@ -87,6 +87,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$de seerr = _Translations$seerr$de._(_root);
 	@override late final _Translations$services$de services = _Translations$services$de._(_root);
 	@override late final _Translations$addServer$de addServer = _Translations$addServer$de._(_root);
+	@override late final _Translations$remoteVoice$de remoteVoice = _Translations$remoteVoice$de._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$de extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Der Server hat zu einem anderen Host weitergeleitet. Gib die endgültige ${product}-URL direkt ein.';
 	@override String get redirectInsecure => 'Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$de extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sprachsuche mit der Fernbedienung';
+	@override String get description => 'Spracherkennung für die Mikrofontaste der TV-Fernbedienung';
+	@override String get engine => 'Integrierte Spracherkennung';
+	@override String engineNotDownloaded({required Object size}) => 'Noch nicht heruntergeladen (${size} MB). Wird automatisch geladen, wenn eine TV-Fernbedienung verbunden wird';
+	@override String engineDownloading({required Object percent}) => 'Wird heruntergeladen… ${percent}%';
+	@override String get engineReady => 'Heruntergeladen. Startet, wenn das Mikrofon der Fernbedienung benutzt wird';
+	@override String get engineStarting => 'Wird gestartet…';
+	@override String get engineRunning => 'Läuft';
+	@override String get engineFailed => 'Funktioniert nicht. Tippen, um es erneut zu versuchen; Details in den Protokollen';
+	@override String get engineNotUsed => 'Nicht verwendet: unten ist eine Spracherkennungs-Serveradresse eingetragen';
+	@override String get downloadFailed => 'Download der Spracherkennung fehlgeschlagen';
+	@override String get removeTitle => 'Spracherkennung löschen?';
+	@override String get removeMessage => 'Sie wird erneut geladen, wenn sich das nächste Mal eine TV-Fernbedienung verbindet.';
+	@override String get model => 'Sprachmodell';
+	@override String modelStandard({required Object size}) => 'Standard (${size} MB)';
+	@override String get modelStandardHint => 'Schnell, reicht für die meisten Titel';
+	@override String modelAccurate({required Object size}) => 'Genauer (${size} MB)';
+	@override String get modelAccurateHint => 'Besser bei ungewöhnlichen Namen, etwas langsamer';
+	@override String get server => 'Adresse des Spracherkennungsservers';
+	@override String get serverAutomatic => 'Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Gib eine Adresse ein, die mit http:// oder https:// beginnt';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsDe {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Der Server hat zu einem anderen Host weitergeleitet. Gib die endgültige ${product}-URL direkt ein.',
 			'addServer.redirectInsecure' => 'Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein.',
+			'remoteVoice.title' => 'Sprachsuche mit der Fernbedienung',
+			'remoteVoice.description' => 'Spracherkennung für die Mikrofontaste der TV-Fernbedienung',
+			'remoteVoice.engine' => 'Integrierte Spracherkennung',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Noch nicht heruntergeladen (${size} MB). Wird automatisch geladen, wenn eine TV-Fernbedienung verbunden wird',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Wird heruntergeladen… ${percent}%',
+			'remoteVoice.engineReady' => 'Heruntergeladen. Startet, wenn das Mikrofon der Fernbedienung benutzt wird',
+			'remoteVoice.engineStarting' => 'Wird gestartet…',
+			'remoteVoice.engineRunning' => 'Läuft',
+			'remoteVoice.engineFailed' => 'Funktioniert nicht. Tippen, um es erneut zu versuchen; Details in den Protokollen',
+			'remoteVoice.engineNotUsed' => 'Nicht verwendet: unten ist eine Spracherkennungs-Serveradresse eingetragen',
+			'remoteVoice.downloadFailed' => 'Download der Spracherkennung fehlgeschlagen',
+			'remoteVoice.removeTitle' => 'Spracherkennung löschen?',
+			'remoteVoice.removeMessage' => 'Sie wird erneut geladen, wenn sich das nächste Mal eine TV-Fernbedienung verbindet.',
+			'remoteVoice.model' => 'Sprachmodell',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standard (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Schnell, reicht für die meisten Titel',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Genauer (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Besser bei ungewöhnlichen Namen, etwas langsamer',
+			'remoteVoice.server' => 'Adresse des Spracherkennungsservers',
+			'remoteVoice.serverAutomatic' => 'Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Gib eine Adresse ein, die mit http:// oder https:// beginnt',
 			_ => null,
 		};
 	}

@@ -2128,5 +2128,29 @@
     "redirectDifferentHost": "服务器重定向到了其他主机。请直接输入最终的 ${product} URL。",
     "redirectInsecure": "服务器从 HTTPS 重定向到了不安全的 URL",
     "redirectUnsupportedEnterFinal": "服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。"
+  },
+  "remoteVoice": {
+    "title": "遥控器语音搜索",
+    "description": "用于电视遥控器麦克风按钮的语音识别",
+    "engine": "内置语音识别",
+    "engineNotDownloaded": "尚未下载（${size} MB）。电视遥控器连接时会自动下载",
+    "engineDownloading": "正在下载… ${percent}%",
+    "engineReady": "已下载。使用遥控器麦克风时启动",
+    "engineStarting": "正在启动…",
+    "engineRunning": "运行中",
+    "engineFailed": "无法工作。点按以重试；详情请查看日志",
+    "engineNotUsed": "未使用：下方已设置语音服务器地址",
+    "downloadFailed": "语音识别下载失败",
+    "removeTitle": "删除语音识别？",
+    "removeMessage": "下次电视遥控器连接时会重新下载。",
+    "model": "语音模型",
+    "modelStandard": "标准（${size} MB）",
+    "modelStandardHint": "速度快，适合大多数标题",
+    "modelAccurate": "更准确（${size} MB）",
+    "modelAccurateHint": "对少见名称更好，稍慢",
+    "server": "语音服务器地址",
+    "serverAutomatic": "自动：内置语音识别，或正在运行的 OpenWhispr",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "请输入以 http:// 或 https:// 开头的地址"
   }
 }

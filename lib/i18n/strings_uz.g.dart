@@ -87,6 +87,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$uz seerr = _Translations$seerr$uz._(_root);
 	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
+	@override late final _Translations$remoteVoice$uz remoteVoice = _Translations$remoteVoice$uz._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
 	@override String get redirectInsecure => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$uz extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pult orqali ovozli qidiruv';
+	@override String get description => 'TV pultining mikrofon tugmasi uchun nutqni aniqlash';
+	@override String get engine => 'Ichki nutqni aniqlash';
+	@override String engineNotDownloaded({required Object size}) => 'Hali yuklab olinmagan (${size} MB). TV pulti ulanganda o\'zi yuklab olinadi';
+	@override String engineDownloading({required Object percent}) => 'Yuklab olinmoqda… ${percent}%';
+	@override String get engineReady => 'Yuklab olindi. Pult mikrofoni ishlatilganda ishga tushadi';
+	@override String get engineStarting => 'Ishga tushmoqda…';
+	@override String get engineRunning => 'Ishlamoqda';
+	@override String get engineFailed => 'Ishlamayapti. Qayta urinish uchun bosing; batafsil jurnallarda';
+	@override String get engineNotUsed => 'Ishlatilmaydi: quyida nutq serveri manzili kiritilgan';
+	@override String get downloadFailed => 'Nutqni aniqlashni yuklab olib bo\'lmadi';
+	@override String get removeTitle => 'Nutqni aniqlash o\'chirilsinmi?';
+	@override String get removeMessage => 'Keyingi safar TV pulti ulanganda qayta yuklab olinadi.';
+	@override String get model => 'Nutq modeli';
+	@override String modelStandard({required Object size}) => 'Standart (${size} MB)';
+	@override String get modelStandardHint => 'Tez, ko\'p nomlar uchun yetarli';
+	@override String modelAccurate({required Object size}) => 'Aniqroq (${size} MB)';
+	@override String get modelAccurateHint => 'Noodatiy nomlarda yaxshiroq, biroz sekinroq';
+	@override String get server => 'Nutq serveri manzili';
+	@override String get serverAutomatic => 'Avtomatik: ichki aniqlash yoki ishlayotgan bo\'lsa OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// yoki https:// bilan boshlanadigan manzil kiriting';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsUz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
 			'addServer.redirectInsecure' => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
+			'remoteVoice.title' => 'Pult orqali ovozli qidiruv',
+			'remoteVoice.description' => 'TV pultining mikrofon tugmasi uchun nutqni aniqlash',
+			'remoteVoice.engine' => 'Ichki nutqni aniqlash',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Hali yuklab olinmagan (${size} MB). TV pulti ulanganda o\'zi yuklab olinadi',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Yuklab olinmoqda… ${percent}%',
+			'remoteVoice.engineReady' => 'Yuklab olindi. Pult mikrofoni ishlatilganda ishga tushadi',
+			'remoteVoice.engineStarting' => 'Ishga tushmoqda…',
+			'remoteVoice.engineRunning' => 'Ishlamoqda',
+			'remoteVoice.engineFailed' => 'Ishlamayapti. Qayta urinish uchun bosing; batafsil jurnallarda',
+			'remoteVoice.engineNotUsed' => 'Ishlatilmaydi: quyida nutq serveri manzili kiritilgan',
+			'remoteVoice.downloadFailed' => 'Nutqni aniqlashni yuklab olib bo\'lmadi',
+			'remoteVoice.removeTitle' => 'Nutqni aniqlash o\'chirilsinmi?',
+			'remoteVoice.removeMessage' => 'Keyingi safar TV pulti ulanganda qayta yuklab olinadi.',
+			'remoteVoice.model' => 'Nutq modeli',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standart (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Tez, ko\'p nomlar uchun yetarli',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Aniqroq (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Noodatiy nomlarda yaxshiroq, biroz sekinroq',
+			'remoteVoice.server' => 'Nutq serveri manzili',
+			'remoteVoice.serverAutomatic' => 'Avtomatik: ichki aniqlash yoki ishlayotgan bo\'lsa OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// yoki https:// bilan boshlanadigan manzil kiriting',
 			_ => null,
 		};
 	}

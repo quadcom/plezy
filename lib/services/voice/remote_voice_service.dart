@@ -8,6 +8,8 @@ import '../../utils/app_logger.dart';
 import '../settings_service.dart';
 import '../voice_search_service.dart';
 import 'atvv_protocol.dart';
+import 'speech_download.dart';
+import 'speech_engine.dart';
 import 'whisper_client.dart';
 
 /// What happened with one press of the remote's mic.
@@ -93,6 +95,18 @@ class RemoteVoiceService {
   @visibleForTesting
   WhisperClient Function(Uri endpoint) whisperFactory = WhisperClient.new;
 
+  /// Plezy's own whisper.cpp server (PLAN_SHA_94 option B).
+  @visibleForTesting
+  ManagedSpeechEngine engine = ManagedSpeechEngine.instance;
+
+  /// Whether OpenWhispr's server answers on this PC (its port, 8178).
+  @visibleForTesting
+  Future<bool> Function() openWhisprRunning = () => localPortAnswers(openWhisprPort);
+
+  static const openWhisprPort = 8178;
+
+  bool _engineFailureLogged = false;
+
   @visibleForTesting
   Future<void> Function(Uint8List bytes) writeToRemote = (bytes) async {
     await _channel.invokeMethod<bool>('write', bytes);
@@ -150,6 +164,7 @@ class RemoteVoiceService {
     switch (kind) {
       case 'attached':
         appLogger.i('Remote voice: found "$text"');
+        unawaited(prepareSpeech());
       case 'subscribed':
         if (value == 1) {
           // Asking for the capabilities also tells the remote a voice host is
@@ -214,14 +229,9 @@ class RemoteVoiceService {
       return;
     }
     _events.add(const RemoteVoiceTranscribing());
-    final settings = await SettingsService.getInstance();
-    final endpoint = Uri.tryParse(settings.read(SettingsService.voiceSpeechServer).trim());
-    if (endpoint == null || !endpoint.hasScheme) {
-      _events.add(const RemoteVoiceFailed('the speech server address is not a URL'));
-      return;
-    }
     final started = DateTime.now();
     try {
+      final endpoint = await speechEndpoint();
       final text = await whisperFactory(endpoint).transcribe(pcmToWav(clip.samples, clip.sampleRate));
       // Length only: what someone says stays out of the log.
       appLogger.i(
@@ -232,6 +242,63 @@ class RemoteVoiceService {
     } on WhisperUnavailableException catch (e) {
       appLogger.w('Remote voice: speech server failed: ${e.message}');
       _events.add(RemoteVoiceFailed(e.message));
+    }
+  }
+
+  /// Where this clip goes: the address in settings when one is set; otherwise
+  /// Plezy's own engine when it runs, OpenWhispr's server when that runs, or
+  /// Plezy's own engine started now. When the engine isn't downloaded yet the
+  /// download starts and this press fails.
+  @visibleForTesting
+  Future<Uri> speechEndpoint() async {
+    final settings = await SettingsService.getInstance();
+    final custom = settings.read(SettingsService.voiceSpeechServer).trim();
+    if (custom.isNotEmpty) {
+      final endpoint = Uri.tryParse(custom);
+      if (endpoint == null || !endpoint.hasScheme) {
+        throw const WhisperUnavailableException('the speech server address is not a URL');
+      }
+      return endpoint;
+    }
+    final model = settings.read(SettingsService.voiceSpeechModel);
+    final running = engine.endpointFor(model);
+    if (running != null) return running;
+    if (await openWhisprRunning()) return Uri.parse(WhisperClient.defaultEndpoint);
+    if (await engine.isInstalled(model)) {
+      try {
+        return await engine.start(model);
+      } on SpeechEngineException catch (e) {
+        throw WhisperUnavailableException('the built-in speech engine did not start: ${e.message}');
+      }
+    }
+    unawaited(_prepareEngine(model));
+    throw const WhisperUnavailableException('the built-in speech engine is still downloading');
+  }
+
+  /// Gets speech ready when a remote turns up, so the first press doesn't wait
+  /// for a download: nothing when an address is set or OpenWhispr runs;
+  /// otherwise download (first time only) and start Plezy's own engine.
+  Future<void> prepareSpeech() async {
+    final settings = await SettingsService.getInstance();
+    if (settings.read(SettingsService.voiceSpeechServer).trim().isNotEmpty) return;
+    final model = settings.read(SettingsService.voiceSpeechModel);
+    if (engine.endpointFor(model) != null) return;
+    if (await openWhisprRunning()) {
+      appLogger.i('Remote voice: using OpenWhispr\'s speech server');
+      return;
+    }
+    await _prepareEngine(model);
+  }
+
+  Future<void> _prepareEngine(SpeechModel model) async {
+    try {
+      await engine.install(model);
+      await engine.start(model);
+      _engineFailureLogged = false;
+    } on SpeechEngineException catch (e) {
+      // The engine logs the details; say it here once, not on every press.
+      if (!_engineFailureLogged) appLogger.w('Remote voice: built-in speech engine unavailable: ${e.message}');
+      _engineFailureLogged = true;
     }
   }
 

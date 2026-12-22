@@ -2472,5 +2472,29 @@
     "guide": "Guide",
     "noChannelNumber": "No channel ${number}",
     "noWatchTogether": "IPTV can't be used during Watch Together."
+  },
+  "remoteVoice": {
+    "title": "Remote voice search",
+    "description": "Speech engine for the TV remote's mic button",
+    "engine": "Built-in speech engine",
+    "engineNotDownloaded": "Not downloaded yet (${size} MB). Downloads by itself when a TV remote connects",
+    "engineDownloading": "Downloading… ${percent}%",
+    "engineReady": "Downloaded. Starts when the remote's mic is used",
+    "engineStarting": "Starting…",
+    "engineRunning": "Running",
+    "engineFailed": "Not working. Tap to try again; the logs say more",
+    "engineNotUsed": "Not used: a speech server address is set below",
+    "downloadFailed": "The speech engine download failed",
+    "removeTitle": "Delete the speech engine?",
+    "removeMessage": "It downloads again the next time a TV remote connects.",
+    "model": "Speech model",
+    "modelStandard": "Standard (${size} MB)",
+    "modelStandardHint": "Fast, fine for most titles",
+    "modelAccurate": "More accurate (${size} MB)",
+    "modelAccurateHint": "Better with unusual names, a little slower",
+    "server": "Speech server address",
+    "serverAutomatic": "Automatic: the built-in engine, or OpenWhispr when it is running",
+    "serverHint": "http://127.0.0.1:8178/inference",
+    "serverInvalid": "Enter an address starting with http:// or https://"
   }
 }

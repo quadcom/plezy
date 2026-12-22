@@ -87,6 +87,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$it seerr = _Translations$seerr$it._(_root);
 	@override late final _Translations$services$it services = _Translations$services$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
+	@override late final _Translations$remoteVoice$it remoteVoice = _Translations$remoteVoice$it._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$it extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Il server ha reindirizzato a un host diverso. Inserisci direttamente l\'URL finale del server ${product}.';
 	@override String get redirectInsecure => 'Il server ha reindirizzato da HTTPS a un URL non sicuro';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$it extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ricerca vocale dal telecomando';
+	@override String get description => 'Riconoscimento vocale per il tasto microfono del telecomando TV';
+	@override String get engine => 'Motore vocale integrato';
+	@override String engineNotDownloaded({required Object size}) => 'Non ancora scaricato (${size} MB). Si scarica da solo quando si collega un telecomando TV';
+	@override String engineDownloading({required Object percent}) => 'Download in corso… ${percent}%';
+	@override String get engineReady => 'Scaricato. Si avvia quando si usa il microfono del telecomando';
+	@override String get engineStarting => 'Avvio…';
+	@override String get engineRunning => 'In esecuzione';
+	@override String get engineFailed => 'Non funziona. Tocca per riprovare; i log dicono di più';
+	@override String get engineNotUsed => 'Non usato: sotto è impostato un indirizzo del server vocale';
+	@override String get downloadFailed => 'Download del motore vocale non riuscito';
+	@override String get removeTitle => 'Eliminare il motore vocale?';
+	@override String get removeMessage => 'Verrà riscaricato la prossima volta che si collega un telecomando TV.';
+	@override String get model => 'Modello vocale';
+	@override String modelStandard({required Object size}) => 'Standard (${size} MB)';
+	@override String get modelStandardHint => 'Veloce, va bene per la maggior parte dei titoli';
+	@override String modelAccurate({required Object size}) => 'Più preciso (${size} MB)';
+	@override String get modelAccurateHint => 'Migliore con nomi insoliti, un po\' più lento';
+	@override String get server => 'Indirizzo del server vocale';
+	@override String get serverAutomatic => 'Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Inserisci un indirizzo che inizia con http:// o https://';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsIt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Il server ha reindirizzato a un host diverso. Inserisci direttamente l\'URL finale del server ${product}.',
 			'addServer.redirectInsecure' => 'Il server ha reindirizzato da HTTPS a un URL non sicuro',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.',
+			'remoteVoice.title' => 'Ricerca vocale dal telecomando',
+			'remoteVoice.description' => 'Riconoscimento vocale per il tasto microfono del telecomando TV',
+			'remoteVoice.engine' => 'Motore vocale integrato',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Non ancora scaricato (${size} MB). Si scarica da solo quando si collega un telecomando TV',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Download in corso… ${percent}%',
+			'remoteVoice.engineReady' => 'Scaricato. Si avvia quando si usa il microfono del telecomando',
+			'remoteVoice.engineStarting' => 'Avvio…',
+			'remoteVoice.engineRunning' => 'In esecuzione',
+			'remoteVoice.engineFailed' => 'Non funziona. Tocca per riprovare; i log dicono di più',
+			'remoteVoice.engineNotUsed' => 'Non usato: sotto è impostato un indirizzo del server vocale',
+			'remoteVoice.downloadFailed' => 'Download del motore vocale non riuscito',
+			'remoteVoice.removeTitle' => 'Eliminare il motore vocale?',
+			'remoteVoice.removeMessage' => 'Verrà riscaricato la prossima volta che si collega un telecomando TV.',
+			'remoteVoice.model' => 'Modello vocale',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standard (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Veloce, va bene per la maggior parte dei titoli',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Più preciso (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Migliore con nomi insoliti, un po\' più lento',
+			'remoteVoice.server' => 'Indirizzo del server vocale',
+			'remoteVoice.serverAutomatic' => 'Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Inserisci un indirizzo che inizia con http:// o https://',
 			_ => null,
 		};
 	}

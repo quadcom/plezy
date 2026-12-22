@@ -87,6 +87,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
 	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
+	@override late final _Translations$remoteVoice$bg remoteVoice = _Translations$remoteVoice$bg._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.';
 	@override String get redirectInsecure => 'Сървърът пренасочи от HTTPS към незащитен URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$bg extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Гласово търсене от дистанционното';
+	@override String get description => 'Разпознаване на реч за бутона за микрофон на ТВ дистанционното';
+	@override String get engine => 'Вградено разпознаване на реч';
+	@override String engineNotDownloaded({required Object size}) => 'Още не е изтеглено (${size} MB). Изтегля се само, когато се свърже ТВ дистанционно';
+	@override String engineDownloading({required Object percent}) => 'Изтегляне… ${percent}%';
+	@override String get engineReady => 'Изтеглено. Стартира, когато се използва микрофонът на дистанционното';
+	@override String get engineStarting => 'Стартиране…';
+	@override String get engineRunning => 'Работи';
+	@override String get engineFailed => 'Не работи. Докоснете, за да опитате отново; повече има в дневниците';
+	@override String get engineNotUsed => 'Не се използва: по-долу е зададен адрес на сървър за реч';
+	@override String get downloadFailed => 'Изтеглянето на разпознаването на реч не успя';
+	@override String get removeTitle => 'Да се изтрие ли разпознаването на реч?';
+	@override String get removeMessage => 'Ще се изтегли отново следващия път, когато се свърже ТВ дистанционно.';
+	@override String get model => 'Модел за реч';
+	@override String modelStandard({required Object size}) => 'Стандартен (${size} MB)';
+	@override String get modelStandardHint => 'Бърз, стига за повечето заглавия';
+	@override String modelAccurate({required Object size}) => 'По-точен (${size} MB)';
+	@override String get modelAccurateHint => 'По-добър с необичайни имена, малко по-бавен';
+	@override String get server => 'Адрес на сървъра за реч';
+	@override String get serverAutomatic => 'Автоматично: вграденото разпознаване или OpenWhispr, когато работи';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'Въведете адрес, който започва с http:// или https://';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsBg {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.',
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.',
+			'remoteVoice.title' => 'Гласово търсене от дистанционното',
+			'remoteVoice.description' => 'Разпознаване на реч за бутона за микрофон на ТВ дистанционното',
+			'remoteVoice.engine' => 'Вградено разпознаване на реч',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Още не е изтеглено (${size} MB). Изтегля се само, когато се свърже ТВ дистанционно',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'Изтегляне… ${percent}%',
+			'remoteVoice.engineReady' => 'Изтеглено. Стартира, когато се използва микрофонът на дистанционното',
+			'remoteVoice.engineStarting' => 'Стартиране…',
+			'remoteVoice.engineRunning' => 'Работи',
+			'remoteVoice.engineFailed' => 'Не работи. Докоснете, за да опитате отново; повече има в дневниците',
+			'remoteVoice.engineNotUsed' => 'Не се използва: по-долу е зададен адрес на сървър за реч',
+			'remoteVoice.downloadFailed' => 'Изтеглянето на разпознаването на реч не успя',
+			'remoteVoice.removeTitle' => 'Да се изтрие ли разпознаването на реч?',
+			'remoteVoice.removeMessage' => 'Ще се изтегли отново следващия път, когато се свърже ТВ дистанционно.',
+			'remoteVoice.model' => 'Модел за реч',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Стандартен (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Бърз, стига за повечето заглавия',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'По-точен (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'По-добър с необичайни имена, малко по-бавен',
+			'remoteVoice.server' => 'Адрес на сървъра за реч',
+			'remoteVoice.serverAutomatic' => 'Автоматично: вграденото разпознаване или OpenWhispr, когато работи',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'Въведете адрес, който започва с http:// или https://',
 			_ => null,
 		};
 	}

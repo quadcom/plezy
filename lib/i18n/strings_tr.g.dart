@@ -87,6 +87,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$tr seerr = _Translations$seerr$tr._(_root);
 	@override late final _Translations$services$tr services = _Translations$services$tr._(_root);
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
+	@override late final _Translations$remoteVoice$tr remoteVoice = _Translations$remoteVoice$tr._(_root);
 }
 
 // Path: app
@@ -2114,6 +2115,37 @@ class _Translations$addServer$tr extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
 	@override String get redirectInsecure => 'Sunucu HTTPS\'den güvenli olmayan bir URL\'ye yönlendirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$tr extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kumandayla sesli arama';
+	@override String get description => 'TV kumandasının mikrofon düğmesi için konuşma tanıma';
+	@override String get engine => 'Yerleşik konuşma tanıma';
+	@override String engineNotDownloaded({required Object size}) => 'Henüz indirilmedi (${size} MB). Bir TV kumandası bağlandığında kendiliğinden iner';
+	@override String engineDownloading({required Object percent}) => 'İndiriliyor… %${percent}';
+	@override String get engineReady => 'İndirildi. Kumandanın mikrofonu kullanıldığında başlar';
+	@override String get engineStarting => 'Başlatılıyor…';
+	@override String get engineRunning => 'Çalışıyor';
+	@override String get engineFailed => 'Çalışmıyor. Yeniden denemek için dokunun; ayrıntılar günlüklerde';
+	@override String get engineNotUsed => 'Kullanılmıyor: aşağıda bir konuşma sunucusu adresi ayarlı';
+	@override String get downloadFailed => 'Konuşma tanıma indirilemedi';
+	@override String get removeTitle => 'Konuşma tanıma silinsin mi?';
+	@override String get removeMessage => 'Bir dahaki sefere bir TV kumandası bağlandığında yeniden iner.';
+	@override String get model => 'Konuşma modeli';
+	@override String modelStandard({required Object size}) => 'Standart (${size} MB)';
+	@override String get modelStandardHint => 'Hızlı, çoğu başlık için yeterli';
+	@override String modelAccurate({required Object size}) => 'Daha doğru (${size} MB)';
+	@override String get modelAccurateHint => 'Alışılmadık adlarda daha iyi, biraz daha yavaş';
+	@override String get server => 'Konuşma sunucusu adresi';
+	@override String get serverAutomatic => 'Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// veya https:// ile başlayan bir adres girin';
 }
 
 // Path: common.ratingSource
@@ -4764,6 +4796,28 @@ extension on TranslationsTr {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
 			'addServer.redirectInsecure' => 'Sunucu HTTPS\'den güvenli olmayan bir URL\'ye yönlendirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
+			'remoteVoice.title' => 'Kumandayla sesli arama',
+			'remoteVoice.description' => 'TV kumandasının mikrofon düğmesi için konuşma tanıma',
+			'remoteVoice.engine' => 'Yerleşik konuşma tanıma',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'Henüz indirilmedi (${size} MB). Bir TV kumandası bağlandığında kendiliğinden iner',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'İndiriliyor… %${percent}',
+			'remoteVoice.engineReady' => 'İndirildi. Kumandanın mikrofonu kullanıldığında başlar',
+			'remoteVoice.engineStarting' => 'Başlatılıyor…',
+			'remoteVoice.engineRunning' => 'Çalışıyor',
+			'remoteVoice.engineFailed' => 'Çalışmıyor. Yeniden denemek için dokunun; ayrıntılar günlüklerde',
+			'remoteVoice.engineNotUsed' => 'Kullanılmıyor: aşağıda bir konuşma sunucusu adresi ayarlı',
+			'remoteVoice.downloadFailed' => 'Konuşma tanıma indirilemedi',
+			'remoteVoice.removeTitle' => 'Konuşma tanıma silinsin mi?',
+			'remoteVoice.removeMessage' => 'Bir dahaki sefere bir TV kumandası bağlandığında yeniden iner.',
+			'remoteVoice.model' => 'Konuşma modeli',
+			'remoteVoice.modelStandard' => ({required Object size}) => 'Standart (${size} MB)',
+			'remoteVoice.modelStandardHint' => 'Hızlı, çoğu başlık için yeterli',
+			'remoteVoice.modelAccurate' => ({required Object size}) => 'Daha doğru (${size} MB)',
+			'remoteVoice.modelAccurateHint' => 'Alışılmadık adlarda daha iyi, biraz daha yavaş',
+			'remoteVoice.server' => 'Konuşma sunucusu adresi',
+			'remoteVoice.serverAutomatic' => 'Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// veya https:// ile başlayan bir adres girin',
 			_ => null,
 		};
 	}

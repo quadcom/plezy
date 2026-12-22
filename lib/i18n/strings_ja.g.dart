@@ -87,6 +87,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
+	@override late final _Translations$remoteVoice$ja remoteVoice = _Translations$remoteVoice$ja._(_root);
 }
 
 // Path: app
@@ -2105,6 +2106,37 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
 	@override String get redirectInsecure => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
+}
+
+// Path: remoteVoice
+class _Translations$remoteVoice$ja extends Translations$remoteVoice$en {
+	_Translations$remoteVoice$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'リモコンの音声検索';
+	@override String get description => 'テレビリモコンのマイクボタン用の音声認識';
+	@override String get engine => '内蔵の音声認識';
+	@override String engineNotDownloaded({required Object size}) => 'まだダウンロードされていません（${size} MB）。テレビリモコンが接続されると自動でダウンロードします';
+	@override String engineDownloading({required Object percent}) => 'ダウンロード中… ${percent}%';
+	@override String get engineReady => 'ダウンロード済み。リモコンのマイクを使うと起動します';
+	@override String get engineStarting => '起動中…';
+	@override String get engineRunning => '実行中';
+	@override String get engineFailed => '動作していません。タップして再試行してください。詳しくはログを確認してください';
+	@override String get engineNotUsed => '未使用：下に音声サーバーのアドレスが設定されています';
+	@override String get downloadFailed => '音声認識のダウンロードに失敗しました';
+	@override String get removeTitle => '音声認識を削除しますか？';
+	@override String get removeMessage => '次にテレビリモコンが接続されたときに再びダウンロードされます。';
+	@override String get model => '音声モデル';
+	@override String modelStandard({required Object size}) => '標準（${size} MB）';
+	@override String get modelStandardHint => '高速で、ほとんどのタイトルに十分です';
+	@override String modelAccurate({required Object size}) => '高精度（${size} MB）';
+	@override String get modelAccurateHint => '珍しい名前に強く、少し遅くなります';
+	@override String get server => '音声サーバーのアドレス';
+	@override String get serverAutomatic => '自動：内蔵の音声認識、または起動中の OpenWhispr';
+	@override String get serverHint => 'http://127.0.0.1:8178/inference';
+	@override String get serverInvalid => 'http:// または https:// で始まるアドレスを入力してください';
 }
 
 // Path: common.ratingSource
@@ -4753,6 +4785,28 @@ extension on TranslationsJa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
+			'remoteVoice.title' => 'リモコンの音声検索',
+			'remoteVoice.description' => 'テレビリモコンのマイクボタン用の音声認識',
+			'remoteVoice.engine' => '内蔵の音声認識',
+			'remoteVoice.engineNotDownloaded' => ({required Object size}) => 'まだダウンロードされていません（${size} MB）。テレビリモコンが接続されると自動でダウンロードします',
+			'remoteVoice.engineDownloading' => ({required Object percent}) => 'ダウンロード中… ${percent}%',
+			'remoteVoice.engineReady' => 'ダウンロード済み。リモコンのマイクを使うと起動します',
+			'remoteVoice.engineStarting' => '起動中…',
+			'remoteVoice.engineRunning' => '実行中',
+			'remoteVoice.engineFailed' => '動作していません。タップして再試行してください。詳しくはログを確認してください',
+			'remoteVoice.engineNotUsed' => '未使用：下に音声サーバーのアドレスが設定されています',
+			'remoteVoice.downloadFailed' => '音声認識のダウンロードに失敗しました',
+			'remoteVoice.removeTitle' => '音声認識を削除しますか？',
+			'remoteVoice.removeMessage' => '次にテレビリモコンが接続されたときに再びダウンロードされます。',
+			'remoteVoice.model' => '音声モデル',
+			'remoteVoice.modelStandard' => ({required Object size}) => '標準（${size} MB）',
+			'remoteVoice.modelStandardHint' => '高速で、ほとんどのタイトルに十分です',
+			'remoteVoice.modelAccurate' => ({required Object size}) => '高精度（${size} MB）',
+			'remoteVoice.modelAccurateHint' => '珍しい名前に強く、少し遅くなります',
+			'remoteVoice.server' => '音声サーバーのアドレス',
+			'remoteVoice.serverAutomatic' => '自動：内蔵の音声認識、または起動中の OpenWhispr',
+			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
+			'remoteVoice.serverInvalid' => 'http:// または https:// で始まるアドレスを入力してください',
 			_ => null,
 		};
 	}
