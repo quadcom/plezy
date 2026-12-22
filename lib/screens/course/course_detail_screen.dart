@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../focus/input_mode_tracker.dart';
+import '../../focus/page_back_scope.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/ids.dart';
 import '../../media/media_course.dart';
@@ -204,42 +205,46 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final client = _client;
-    return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final size = constraints.biggest;
-          final stills = [
-            for (final lesson in _lessons)
-              if (lesson.thumbPath?.isNotEmpty == true) lesson.thumbPath!,
-          ];
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: CyclingMediaBackdrop(
-                  mediaKey: '${_course.globalKey}:${stills.length}',
-                  imagePaths: stills,
-                  fallbackImagePaths: [if (_course.thumbPath != null) _course.thumbPath!],
-                  client: client,
-                  width: size.width,
-                  height: size.height,
-                  fallbackColor: theme.colorScheme.surface,
-                  rotationInterval: _stillInterval,
-                  fadeDuration: _stillFade,
-                ),
-              ),
-              Positioned.fill(child: RailScrim(color: theme.colorScheme.surface)),
-              SafeArea(child: _buildBody(context, client, size)),
-              if (!PlatformDetector.isTV())
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: AppBarBackButton(onPressed: () => Navigator.pop(context)),
+    // The remote's Back leaves the page; the on-screen arrow is hidden on TVs
+    // (local/plans/episode-detail-back.md).
+    return PageBackScope(
+      child: Scaffold(
+        backgroundColor: theme.colorScheme.surface,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = constraints.biggest;
+            final stills = [
+              for (final lesson in _lessons)
+                if (lesson.thumbPath?.isNotEmpty == true) lesson.thumbPath!,
+            ];
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: CyclingMediaBackdrop(
+                    mediaKey: '${_course.globalKey}:${stills.length}',
+                    imagePaths: stills,
+                    fallbackImagePaths: [if (_course.thumbPath != null) _course.thumbPath!],
+                    client: client,
+                    width: size.width,
+                    height: size.height,
+                    fallbackColor: theme.colorScheme.surface,
+                    rotationInterval: _stillInterval,
+                    fadeDuration: _stillFade,
                   ),
                 ),
-            ],
-          );
-        },
+                Positioned.fill(child: RailScrim(color: theme.colorScheme.surface)),
+                SafeArea(child: _buildBody(context, client, size)),
+                if (!PlatformDetector.isTV())
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: AppBarBackButton(onPressed: () => Navigator.pop(context)),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

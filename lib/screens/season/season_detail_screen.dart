@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../focus/focusable_button.dart';
 import '../../focus/input_mode_tracker.dart';
 import '../../focus/locked_hub_controller.dart';
+import '../../focus/page_back_scope.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/episode_collection.dart';
 import '../../media/ids.dart';
@@ -503,52 +504,56 @@ class _SeasonDetailScreenState extends State<SeasonDetailScreen> {
     final theme = Theme.of(context);
     final client = _client;
     final hideSpoilers = SettingsService.instanceOrNull?.read(SettingsService.hideSpoilers) ?? false;
-    return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final size = constraints.biggest;
-          final show = _show ?? widget.metadata;
-          final fanArt = show.heroBackdropPaths;
-          final stills = [
-            // An upcoming episode's image is never the page background.
-            for (final episode in _episodes)
-              if (!episode.isUpcoming &&
-                  episode.thumbPath?.isNotEmpty == true &&
-                  !(hideSpoilers && episode.shouldHideSpoiler))
-                episode.thumbPath!,
-          ];
-          final images = fanArt.length > 1 ? fanArt : [...fanArt, ...stills];
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: CyclingMediaBackdrop(
-                  mediaKey: '${show.globalKey}:${images.length}',
-                  imagePaths: images,
-                  fallbackImagePaths: [?_subject.thumbPath, ?show.thumbPath],
-                  client: client,
-                  width: size.width,
-                  height: size.height,
-                  fallbackColor: theme.colorScheme.surface,
-                  rotationInterval: _artInterval,
-                  fadeDuration: _artFade,
-                  // Big screens: the art glides slowly sideways, like the item
-                  // page's (off on low-end devices).
-                  drift: _driftsArt(context) ? 0.04 : 0,
-                ),
-              ),
-              Positioned.fill(child: RailScrim(color: theme.colorScheme.surface)),
-              SafeArea(child: _buildBody(context, client, size, hideSpoilers)),
-              if (!PlatformDetector.isTV())
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: AppBarBackButton(onPressed: () => Navigator.pop(context)),
+    // The remote's Back leaves the page; the on-screen arrow is hidden on TVs
+    // (local/plans/episode-detail-back.md).
+    return PageBackScope(
+      child: Scaffold(
+        backgroundColor: theme.colorScheme.surface,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = constraints.biggest;
+            final show = _show ?? widget.metadata;
+            final fanArt = show.heroBackdropPaths;
+            final stills = [
+              // An upcoming episode's image is never the page background.
+              for (final episode in _episodes)
+                if (!episode.isUpcoming &&
+                    episode.thumbPath?.isNotEmpty == true &&
+                    !(hideSpoilers && episode.shouldHideSpoiler))
+                  episode.thumbPath!,
+            ];
+            final images = fanArt.length > 1 ? fanArt : [...fanArt, ...stills];
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: CyclingMediaBackdrop(
+                    mediaKey: '${show.globalKey}:${images.length}',
+                    imagePaths: images,
+                    fallbackImagePaths: [?_subject.thumbPath, ?show.thumbPath],
+                    client: client,
+                    width: size.width,
+                    height: size.height,
+                    fallbackColor: theme.colorScheme.surface,
+                    rotationInterval: _artInterval,
+                    fadeDuration: _artFade,
+                    // Big screens: the art glides slowly sideways, like the item
+                    // page's (off on low-end devices).
+                    drift: _driftsArt(context) ? 0.04 : 0,
                   ),
                 ),
-            ],
-          );
-        },
+                Positioned.fill(child: RailScrim(color: theme.colorScheme.surface)),
+                SafeArea(child: _buildBody(context, client, size, hideSpoilers)),
+                if (!PlatformDetector.isTV())
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: AppBarBackButton(onPressed: () => Navigator.pop(context)),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
+import 'package:plezy/focus/page_back_scope.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/library_query.dart';
@@ -16,6 +17,8 @@ import 'package:plezy/screens/season/season_poster_row.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
+import 'package:plezy/utils/platform_detector.dart';
+import 'package:plezy/widgets/app_bar_back_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
@@ -573,5 +576,71 @@ void main() {
     }
     final tile = tester.getRect(find.text('Season 4'));
     expect(tile.right, lessThanOrEqualTo(1920 - 1400));
+  });
+
+  // The theater PC, 2026-12-22: an episode opened "for details" lands here, and
+  // the remote's Back did nothing (local/plans/episode-detail-back.md).
+  group('Back leaves the season page on a TV', () {
+    setUp(() {
+      TvDetectionService.debugSetTvOverride(true);
+      DesktopBackFallback.debugEnabledOverride = false;
+    });
+    tearDown(() {
+      TvDetectionService.debugSetTvOverride(null);
+      DesktopBackFallback.debugEnabledOverride = null;
+    });
+
+    Future<void> openSeason(WidgetTester tester) async {
+      await pump(
+        tester,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SeasonDetailScreen(metadata: _show, initialSeasonId: 's2'),
+                    ),
+                  ),
+                  child: const Text('show page'),
+                ),
+              ),
+            ),
+            child: const Text('home'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('home'));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.tap(find.text('show page'));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(SeasonDetailScreen), findsOneWidget);
+      expect(find.byType(AppBarBackButton), findsNothing);
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    // The theater remote's Back arrives as browserBack (windows runner); Escape is a keyboard's.
+    for (final key in [LogicalKeyboardKey.browserBack, LogicalKeyboardKey.escape]) {
+      testWidgets('${key.keyLabel} goes back one page, once', (tester) async {
+        await openSeason(tester);
+        expect(FocusManager.instance.primaryFocus?.debugLabel, startsWith('Season:'));
+
+        await tester.sendKeyEvent(key, platform: 'windows');
+        await settle(tester);
+
+        expect(find.byType(SeasonDetailScreen), findsNothing);
+        expect(find.text('show page'), findsOneWidget);
+      });
+    }
   });
 }

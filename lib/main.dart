@@ -87,6 +87,7 @@ import 'i18n/strings.g.dart';
 import 'widgets/app_icon.dart';
 import 'focus/input_mode_tracker.dart';
 import 'focus/key_event_utils.dart';
+import 'focus/page_back_scope.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'utils/navigation_transitions.dart';
 import 'utils/log_redaction_manager.dart';
@@ -1835,7 +1836,11 @@ Widget rootShell(Widget? child) {
         backgroundColor: Colors.transparent,
         // The receiver's volume after the theater remote's volume buttons
         // (Windows, local/plans/onkyo-volume.md).
-        body: ReceiverVolumeBadgeHost(child: OldSchoolReminderHost(child: child ?? const SizedBox.shrink())),
+        // A Back no page used goes back one page on computers
+        // (local/plans/episode-detail-back.md).
+        body: ReceiverVolumeBadgeHost(
+          child: OldSchoolReminderHost(child: DesktopBackFallback(child: child ?? const SizedBox.shrink())),
+        ),
       ),
     ),
   );

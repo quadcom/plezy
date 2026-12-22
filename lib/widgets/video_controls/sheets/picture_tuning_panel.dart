@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/dpad_navigator.dart';
 import '../../../focus/key_event_utils.dart';
@@ -13,6 +14,7 @@ import '../../../services/picture_tuning/picture_tuning_presets.dart';
 import '../../../services/settings_service.dart';
 import '../../../utils/dialogs.dart';
 import '../../../utils/snackbar_helper.dart';
+import '../../app_icon.dart';
 import '../../overlay_sheet.dart';
 
 const _panelBackground = Color(0xDB0E0F12);
@@ -99,6 +101,12 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     super.initState();
     _edits = Map.of(_controller.liveValues);
     _controller.contentType.addListener(_onContentTypeChanged);
+    // The remote's Back only reaches the panel when focus is inside it; the
+    // first row's autofocus can lose to the player underneath (plan 93
+    // Amendment 2), so claim it once the panel is up.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_hasFocusInside) _firstRowFocus.requestFocus();
+    });
     unawaited(_loadFacts());
     unawaited(
       _controller.ensureBaseline().then((_) {
@@ -286,6 +294,11 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   // ---- Leaving -------------------------------------------------------------
 
   void _close() => OverlaySheetController.maybeOf(context)?.close();
+
+  bool get _hasFocusInside {
+    final focused = FocusManager.instance.primaryFocus?.context;
+    return focused != null && focused.findAncestorStateOfType<PictureTuningPanelState>() == this;
+  }
 
   void _onBack() {
     if (_confirmingExit) {
@@ -487,8 +500,25 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(22, 22, 22, 4),
-                child: Text(t.pictureTuning.title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600)),
+                padding: const EdgeInsets.fromLTRB(22, 16, 14, 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.pictureTuning.title,
+                        style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    // A way out besides Save (Adrian, 2026-12-22; plan 93 Amendment 2).
+                    // Unsaved edits ask first, as Back does.
+                    _PanelButton(
+                      key: const ValueKey('picture-tuning-close'),
+                      label: t.common.close,
+                      icon: Symbols.close_rounded,
+                      onPressed: () async => _onBack(),
+                    ),
+                  ],
+                ),
               ),
               _Meta(
                 chips: [if (type != null) _typeLabel(type), ?_videoFacts],
@@ -785,14 +815,19 @@ class _TunerRowState extends State<_TunerRow> {
 
 class _PanelButton extends StatefulWidget {
   const _PanelButton({
+    super.key,
     required this.label,
     required this.onPressed,
     this.primary = false,
     this.active = false,
     this.focusNode,
+    this.icon,
   });
 
   final String label;
+
+  /// Shown instead of [label], which then only names the button for screen readers.
+  final IconData? icon;
   final Future<void> Function()? onPressed;
   final bool primary;
   final bool active;
@@ -837,7 +872,15 @@ class _PanelButtonState extends State<_PanelButton> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             color: background,
-            child: Text(widget.label, style: TextStyle(color: foreground, fontSize: 15)),
+            child: switch (widget.icon) {
+              final icon? => Semantics(
+                label: widget.label,
+                button: true,
+                excludeSemantics: true,
+                child: AppIcon(icon, size: 20, color: foreground),
+              ),
+              null => Text(widget.label, style: TextStyle(color: foreground, fontSize: 15)),
+            },
           ),
         ),
       ),

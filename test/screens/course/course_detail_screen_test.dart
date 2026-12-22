@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/focus/page_back_scope.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_item.dart';
@@ -8,6 +10,7 @@ import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/screens/course/course_detail_screen.dart';
 import 'package:plezy/theme/mono_theme.dart';
+import 'package:plezy/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
@@ -62,7 +65,7 @@ class _CourseClient implements MediaServerClient {
 void main() {
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Future<void> pumpCourse(WidgetTester tester, {List<MediaItem> extras = const []}) async {
+  Future<void> pumpCourse(WidgetTester tester, {List<MediaItem> extras = const [], bool overHome = false}) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -90,7 +93,16 @@ void main() {
         child: TranslationProvider(
           child: MaterialApp(
             theme: monoTheme(dark: true),
-            home: const CourseDetailScreen(metadata: course),
+            home: overHome
+                ? Builder(
+                    builder: (context) => TextButton(
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).push(MaterialPageRoute<void>(builder: (_) => const CourseDetailScreen(metadata: course))),
+                      child: const Text('home'),
+                    ),
+                  )
+                : const CourseDetailScreen(metadata: course),
           ),
         ),
       ),
@@ -153,5 +165,33 @@ void main() {
       ],
     );
     expect(find.text('Watch trailer'), findsOneWidget);
+  });
+
+  // Same gap as the season page (local/plans/episode-detail-back.md).
+  testWidgets("the remote's Back leaves the course page on a TV", (tester) async {
+    TvDetectionService.debugSetTvOverride(true);
+    DesktopBackFallback.debugEnabledOverride = false;
+    addTearDown(() {
+      TvDetectionService.debugSetTvOverride(null);
+      DesktopBackFallback.debugEnabledOverride = null;
+    });
+    await pumpCourse(tester, overHome: true);
+    await tester.tap(find.text('home'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(CourseDetailScreen), findsOneWidget);
+    // Focus something on the page, as the remote would.
+    final scope = FocusScope.of(tester.element(find.byType(CourseDetailScreen)));
+    scope.nextFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.browserBack, platform: 'windows');
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.byType(CourseDetailScreen), findsNothing);
+    expect(find.text('home'), findsOneWidget);
   });
 }

@@ -163,6 +163,35 @@ void main() {
     expect(find.byType(PictureTuningPanel), findsNothing);
   });
 
+  // Plan 93 Amendment 2 (Adrian on the theater PC, 2026-12-22): only Save
+  // looked like a way out.
+  testWidgets('the Close button closes the panel', (tester) async {
+    await open(tester);
+    await tester.tap(find.byKey(const ValueKey('picture-tuning-close')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PictureTuningPanel), findsNothing);
+  });
+
+  testWidgets('the Close button asks first when there are unsaved edits', (tester) async {
+    await open(tester);
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    await press(tester, LogicalKeyboardKey.arrowRight);
+
+    await tester.tap(find.byKey(const ValueKey('picture-tuning-close')));
+    await tester.pump();
+
+    expect(find.text(t.pictureTuning.unsavedTitle), findsOneWidget);
+    expect(find.text(t.pictureTuning.keepForFilm), findsOneWidget);
+    expect(find.byType(PictureTuningPanel), findsOneWidget);
+  });
+
+  testWidgets("the theater remote's Back (browser back on Windows) closes it", (tester) async {
+    await open(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.browserBack, platform: 'windows');
+    await tester.pumpAndSettle();
+    expect(find.byType(PictureTuningPanel), findsNothing);
+  });
+
   testWidgets('Back with nothing changed just closes', (tester) async {
     await open(tester);
     await press(tester, LogicalKeyboardKey.escape);
