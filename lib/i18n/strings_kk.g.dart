@@ -91,6 +91,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$kk receiverVolume = _Translations$receiverVolume$kk._(_root);
 	@override late final _Translations$pictureTuning$kk pictureTuning = _Translations$pictureTuning$kk._(_root);
 	@override late final _Translations$calibration$kk calibration = _Translations$calibration$kk._(_root);
+	@override late final _Translations$plezyfinPeople$kk plezyfinPeople = _Translations$plezyfinPeople$kk._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$kk extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды';
 	@override String stopped({required Object error}) => 'Калибрлеу тоқтады: ${error}';
 	@override String get noModel => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$kk extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server} серверіндегі адамдар';
+	@override String lockedUntil({required Object time}) => '${time} дейін құлыпталған';
+	@override String get lockedNoTime => 'Әзірге құлыпталған. Кейінірек қайталаңыз.';
+	@override String get adminNeedsPin => 'Біреу осы адамға ауысуы үшін оның PIN коды болуы керек.';
+	@override String get pinMustBe4 => 'PIN 4 саннан тұруы керек.';
+	@override String get personGone => 'Бұл адам енді серверде жоқ.';
+	@override String get requestFailed => 'PlezyFin-ге қосылу мүмкін болмады. Қайталаңыз.';
+	@override String get pinSectionTitle => 'PlezyFin PIN коды';
+	@override String get pinSectionHint => 'Біреу сізді ортақ экранда таңдағанда сұралады.';
+	@override String get currentPinTitle => 'Ағымдағы PIN';
+	@override String get pinSaved => 'PIN сақталды';
+	@override String get pinRemoved => 'PIN жойылды';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsKk {
 			'calibration.saved' => ({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды',
 			'calibration.stopped' => ({required Object error}) => 'Калибрлеу тоқтады: ${error}',
 			'calibration.noModel' => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.',
+			'plezyfinPeople.title' => ({required Object server}) => '${server} серверіндегі адамдар',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} дейін құлыпталған',
+			'plezyfinPeople.lockedNoTime' => 'Әзірге құлыпталған. Кейінірек қайталаңыз.',
+			'plezyfinPeople.adminNeedsPin' => 'Біреу осы адамға ауысуы үшін оның PIN коды болуы керек.',
+			'plezyfinPeople.pinMustBe4' => 'PIN 4 саннан тұруы керек.',
+			'plezyfinPeople.personGone' => 'Бұл адам енді серверде жоқ.',
+			'plezyfinPeople.requestFailed' => 'PlezyFin-ге қосылу мүмкін болмады. Қайталаңыз.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN коды',
+			'plezyfinPeople.pinSectionHint' => 'Біреу сізді ортақ экранда таңдағанда сұралады.',
+			'plezyfinPeople.currentPinTitle' => 'Ағымдағы PIN',
+			'plezyfinPeople.pinSaved' => 'PIN сақталды',
+			'plezyfinPeople.pinRemoved' => 'PIN жойылды',
 			_ => null,
 		};
 	}

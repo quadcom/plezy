@@ -2325,5 +2325,19 @@
     "saved": "Kalibrasyon “${name}” içine kaydedildi",
     "stopped": "Kalibrasyon durdu: ${error}",
     "noModel": "Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin."
+  },
+  "plezyfinPeople": {
+    "title": "${server} üzerindeki kişiler",
+    "lockedUntil": "${time} saatine kadar kilitli",
+    "lockedNoTime": "Şimdilik kilitli. Daha sonra tekrar deneyin.",
+    "adminNeedsPin": "Birinin bu kişiye geçebilmesi için önce bir PIN gerekli.",
+    "pinMustBe4": "PIN 4 haneli olmalıdır.",
+    "personGone": "Bu kişi artık sunucuda değil.",
+    "requestFailed": "PlezyFin'e ulaşılamadı. Tekrar deneyin.",
+    "pinSectionTitle": "PlezyFin PIN'i",
+    "pinSectionHint": "Biri sizi ortak bir ekranda seçtiğinde sorulur.",
+    "currentPinTitle": "Mevcut PIN",
+    "pinSaved": "PIN kaydedildi",
+    "pinRemoved": "PIN kaldırıldı"
   }
 }

@@ -2658,5 +2658,19 @@
     "saved": "Calibration saved to “${name}”",
     "stopped": "Calibration stopped: ${error}",
     "noModel": "The readings can't describe the screen. Check where the meter points and try again."
+  },
+  "plezyfinPeople": {
+    "title": "People on ${server}",
+    "lockedUntil": "Locked until ${time}",
+    "lockedNoTime": "Locked for now. Try again later.",
+    "adminNeedsPin": "This person needs a PIN before anyone can switch to them.",
+    "pinMustBe4": "The PIN must be 4 digits.",
+    "personGone": "This person is no longer on the server.",
+    "requestFailed": "Couldn't reach PlezyFin. Try again.",
+    "pinSectionTitle": "PlezyFin PIN",
+    "pinSectionHint": "Asked when someone picks you on a shared screen.",
+    "currentPinTitle": "Current PIN",
+    "pinSaved": "PIN saved",
+    "pinRemoved": "PIN removed"
   }
 }

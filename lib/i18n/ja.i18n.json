@@ -2314,5 +2314,19 @@
     "saved": "校正を「${name}」に保存しました",
     "stopped": "校正を中止しました：${error}",
     "noModel": "測定値から画面を特定できません。測色器の向きを確認してやり直してください。"
+  },
+  "plezyfinPeople": {
+    "title": "${server} のユーザー",
+    "lockedUntil": "${time} までロック中",
+    "lockedNoTime": "現在ロックされています。後でもう一度お試しください。",
+    "adminNeedsPin": "このユーザーに切り替えるには、先に PIN の設定が必要です。",
+    "pinMustBe4": "PIN は 4 桁で入力してください。",
+    "personGone": "このユーザーはサーバーにもういません。",
+    "requestFailed": "PlezyFin に接続できません。もう一度お試しください。",
+    "pinSectionTitle": "PlezyFin の PIN",
+    "pinSectionHint": "共有画面で誰かがあなたを選んだときに入力を求めます。",
+    "currentPinTitle": "現在の PIN",
+    "pinSaved": "PIN を保存しました",
+    "pinRemoved": "PIN を削除しました"
   }
 }

@@ -91,6 +91,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$da receiverVolume = _Translations$receiverVolume$da._(_root);
 	@override late final _Translations$pictureTuning$da pictureTuning = _Translations$pictureTuning$da._(_root);
 	@override late final _Translations$calibration$da calibration = _Translations$calibration$da._(_root);
+	@override late final _Translations$plezyfinPeople$da plezyfinPeople = _Translations$plezyfinPeople$da._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$da extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrering gemt i “${name}”';
 	@override String stopped({required Object error}) => 'Kalibrering stoppet: ${error}';
 	@override String get noModel => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$da extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Personer på ${server}';
+	@override String lockedUntil({required Object time}) => 'Låst indtil ${time}';
+	@override String get lockedNoTime => 'Låst for nu. Prøv igen senere.';
+	@override String get adminNeedsPin => 'Denne person skal have en PIN, før nogen kan skifte til dem.';
+	@override String get pinMustBe4 => 'PIN-koden skal være 4 cifre.';
+	@override String get personGone => 'Denne person er ikke længere på serveren.';
+	@override String get requestFailed => 'Kunne ikke nå PlezyFin. Prøv igen.';
+	@override String get pinSectionTitle => 'PlezyFin-PIN';
+	@override String get pinSectionHint => 'Bliver spurgt, når nogen vælger dig på en delt skærm.';
+	@override String get currentPinTitle => 'Nuværende PIN';
+	@override String get pinSaved => 'PIN gemt';
+	@override String get pinRemoved => 'PIN fjernet';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsDa {
 			'calibration.saved' => ({required Object name}) => 'Kalibrering gemt i “${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
 			'calibration.noModel' => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Låst indtil ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Låst for nu. Prøv igen senere.',
+			'plezyfinPeople.adminNeedsPin' => 'Denne person skal have en PIN, før nogen kan skifte til dem.',
+			'plezyfinPeople.pinMustBe4' => 'PIN-koden skal være 4 cifre.',
+			'plezyfinPeople.personGone' => 'Denne person er ikke længere på serveren.',
+			'plezyfinPeople.requestFailed' => 'Kunne ikke nå PlezyFin. Prøv igen.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin-PIN',
+			'plezyfinPeople.pinSectionHint' => 'Bliver spurgt, når nogen vælger dig på en delt skærm.',
+			'plezyfinPeople.currentPinTitle' => 'Nuværende PIN',
+			'plezyfinPeople.pinSaved' => 'PIN gemt',
+			'plezyfinPeople.pinRemoved' => 'PIN fjernet',
 			_ => null,
 		};
 	}

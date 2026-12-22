@@ -2347,5 +2347,19 @@
     "saved": "Kalibrację zapisano w „${name}”",
     "stopped": "Kalibracja przerwana: ${error}",
     "noModel": "Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie."
+  },
+  "plezyfinPeople": {
+    "title": "Osoby na ${server}",
+    "lockedUntil": "Zablokowane do ${time}",
+    "lockedNoTime": "Na razie zablokowane. Spróbuj później.",
+    "adminNeedsPin": "Ta osoba musi mieć PIN, zanim ktoś będzie mógł się na nią przełączyć.",
+    "pinMustBe4": "PIN musi mieć 4 cyfry.",
+    "personGone": "Tej osoby nie ma już na serwerze.",
+    "requestFailed": "Nie można połączyć się z PlezyFin. Spróbuj ponownie.",
+    "pinSectionTitle": "PIN PlezyFin",
+    "pinSectionHint": "Pytany, gdy ktoś wybierze cię na wspólnym ekranie.",
+    "currentPinTitle": "Obecny PIN",
+    "pinSaved": "PIN zapisany",
+    "pinRemoved": "PIN usunięty"
   }
 }

@@ -25,6 +25,7 @@ import '../../widgets/profile_switching_overlay.dart';
 import '../libraries/state_messages.dart';
 import 'add_local_profile_screen.dart';
 import 'pin_entry_dialog.dart';
+import 'plezyfin_people_section.dart';
 import 'profile_teardown.dart';
 import 'profile_detail_screen.dart';
 
@@ -98,6 +99,16 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
                 )
               else
                 ..._buildSections(activeProvider, activeId),
+              // PlezyFin people (PLAN_PFN_95): hidden for a single-user server and on the start-up picker.
+              if (!widget.requireSelection && activeId != null)
+                SliverToBoxAdapter(
+                  child: PlezyFinPeopleSection(
+                    key: ValueKey('plezyfin-people-$activeId'),
+                    enabled: !_switching,
+                    onBusyChanged: (busy) => setStateIfMounted(() => _switching = busy),
+                    onSwitched: _popIfCurrent,
+                  ),
+                ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 sliver: SliverToBoxAdapter(
@@ -310,6 +321,12 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
 
   Future<void> _addLocalProfile() async {
     await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const AddLocalProfileScreen()));
+  }
+
+  void _popIfCurrent() {
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    if (route != null && route.isCurrent) Navigator.of(context, rootNavigator: true).pop(true);
   }
 
   Future<void> _switchTo(Profile profile) async {

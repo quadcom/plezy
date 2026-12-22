@@ -91,6 +91,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$pl receiverVolume = _Translations$receiverVolume$pl._(_root);
 	@override late final _Translations$pictureTuning$pl pictureTuning = _Translations$pictureTuning$pl._(_root);
 	@override late final _Translations$calibration$pl calibration = _Translations$calibration$pl._(_root);
+	@override late final _Translations$plezyfinPeople$pl plezyfinPeople = _Translations$plezyfinPeople$pl._(_root);
 }
 
 // Path: app
@@ -2320,6 +2321,27 @@ class _Translations$calibration$pl extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrację zapisano w „${name}”';
 	@override String stopped({required Object error}) => 'Kalibracja przerwana: ${error}';
 	@override String get noModel => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$pl extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Osoby na ${server}';
+	@override String lockedUntil({required Object time}) => 'Zablokowane do ${time}';
+	@override String get lockedNoTime => 'Na razie zablokowane. Spróbuj później.';
+	@override String get adminNeedsPin => 'Ta osoba musi mieć PIN, zanim ktoś będzie mógł się na nią przełączyć.';
+	@override String get pinMustBe4 => 'PIN musi mieć 4 cyfry.';
+	@override String get personGone => 'Tej osoby nie ma już na serwerze.';
+	@override String get requestFailed => 'Nie można połączyć się z PlezyFin. Spróbuj ponownie.';
+	@override String get pinSectionTitle => 'PIN PlezyFin';
+	@override String get pinSectionHint => 'Pytany, gdy ktoś wybierze cię na wspólnym ekranie.';
+	@override String get currentPinTitle => 'Obecny PIN';
+	@override String get pinSaved => 'PIN zapisany';
+	@override String get pinRemoved => 'PIN usunięty';
 }
 
 // Path: common.ratingSource
@@ -5196,6 +5218,18 @@ extension on TranslationsPl {
 			'calibration.saved' => ({required Object name}) => 'Kalibrację zapisano w „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibracja przerwana: ${error}',
 			'calibration.noModel' => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Osoby na ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zablokowane do ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Na razie zablokowane. Spróbuj później.',
+			'plezyfinPeople.adminNeedsPin' => 'Ta osoba musi mieć PIN, zanim ktoś będzie mógł się na nią przełączyć.',
+			'plezyfinPeople.pinMustBe4' => 'PIN musi mieć 4 cyfry.',
+			'plezyfinPeople.personGone' => 'Tej osoby nie ma już na serwerze.',
+			'plezyfinPeople.requestFailed' => 'Nie można połączyć się z PlezyFin. Spróbuj ponownie.',
+			'plezyfinPeople.pinSectionTitle' => 'PIN PlezyFin',
+			'plezyfinPeople.pinSectionHint' => 'Pytany, gdy ktoś wybierze cię na wspólnym ekranie.',
+			'plezyfinPeople.currentPinTitle' => 'Obecny PIN',
+			'plezyfinPeople.pinSaved' => 'PIN zapisany',
+			'plezyfinPeople.pinRemoved' => 'PIN usunięty',
 			_ => null,
 		};
 	}

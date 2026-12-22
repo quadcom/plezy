@@ -91,6 +91,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$hu receiverVolume = _Translations$receiverVolume$hu._(_root);
 	@override late final _Translations$pictureTuning$hu pictureTuning = _Translations$pictureTuning$hu._(_root);
 	@override late final _Translations$calibration$hu calibration = _Translations$calibration$hu._(_root);
+	@override late final _Translations$plezyfinPeople$hu plezyfinPeople = _Translations$plezyfinPeople$hu._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$hu extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrálás mentve ide: „${name}”';
 	@override String stopped({required Object error}) => 'Kalibrálás leállt: ${error}';
 	@override String get noModel => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$hu extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Személyek itt: ${server}';
+	@override String lockedUntil({required Object time}) => 'Zárolva eddig: ${time}';
+	@override String get lockedNoTime => 'Egyelőre zárolva. Próbáld újra később.';
+	@override String get adminNeedsPin => 'Ennek a személynek PIN-kód kell, mielőtt bárki átválthatna rá.';
+	@override String get pinMustBe4 => 'A PIN-kódnak 4 számjegyűnek kell lennie.';
+	@override String get personGone => 'Ez a személy már nincs a szerveren.';
+	@override String get requestFailed => 'A PlezyFin nem érhető el. Próbáld újra.';
+	@override String get pinSectionTitle => 'PlezyFin PIN-kód';
+	@override String get pinSectionHint => 'Akkor kérdezi, amikor valaki kiválaszt egy közös képernyőn.';
+	@override String get currentPinTitle => 'Jelenlegi PIN-kód';
+	@override String get pinSaved => 'PIN-kód mentve';
+	@override String get pinRemoved => 'PIN-kód eltávolítva';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsHu {
 			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
 			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zárolva eddig: ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Egyelőre zárolva. Próbáld újra később.',
+			'plezyfinPeople.adminNeedsPin' => 'Ennek a személynek PIN-kód kell, mielőtt bárki átválthatna rá.',
+			'plezyfinPeople.pinMustBe4' => 'A PIN-kódnak 4 számjegyűnek kell lennie.',
+			'plezyfinPeople.personGone' => 'Ez a személy már nincs a szerveren.',
+			'plezyfinPeople.requestFailed' => 'A PlezyFin nem érhető el. Próbáld újra.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN-kód',
+			'plezyfinPeople.pinSectionHint' => 'Akkor kérdezi, amikor valaki kiválaszt egy közös képernyőn.',
+			'plezyfinPeople.currentPinTitle' => 'Jelenlegi PIN-kód',
+			'plezyfinPeople.pinSaved' => 'PIN-kód mentve',
+			'plezyfinPeople.pinRemoved' => 'PIN-kód eltávolítva',
 			_ => null,
 		};
 	}

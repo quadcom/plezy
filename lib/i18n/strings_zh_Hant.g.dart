@@ -92,6 +92,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$receiverVolume$zh_Hant receiverVolume = _Translations$receiverVolume$zh_Hant._(_root);
 	@override late final _Translations$pictureTuning$zh_Hant pictureTuning = _Translations$pictureTuning$zh_Hant._(_root);
 	@override late final _Translations$calibration$zh_Hant calibration = _Translations$calibration$zh_Hant._(_root);
+	@override late final _Translations$plezyfinPeople$zh_Hant plezyfinPeople = _Translations$plezyfinPeople$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2294,6 +2295,27 @@ class _Translations$calibration$zh_Hant extends Translations$calibration$zh {
 	@override String saved({required Object name}) => '校正已儲存到「${name}」';
 	@override String stopped({required Object error}) => '校正已停止：${error}';
 	@override String get noModel => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$zh_Hant extends Translations$plezyfinPeople$zh {
+	_Translations$plezyfinPeople$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server} 上的使用者';
+	@override String lockedUntil({required Object time}) => '鎖定至 ${time}';
+	@override String get lockedNoTime => '暫時已鎖定，請稍後再試。';
+	@override String get adminNeedsPin => '此使用者需要先設定 PIN，其他人才能切換到該使用者。';
+	@override String get pinMustBe4 => 'PIN 必須是 4 位數字。';
+	@override String get personGone => '此使用者已不在伺服器上。';
+	@override String get requestFailed => '無法連線到 PlezyFin，請再試一次。';
+	@override String get pinSectionTitle => 'PlezyFin PIN';
+	@override String get pinSectionHint => '有人在共用螢幕上選擇你時會要求輸入。';
+	@override String get currentPinTitle => '目前的 PIN';
+	@override String get pinSaved => 'PIN 已儲存';
+	@override String get pinRemoved => 'PIN 已移除';
 }
 
 // Path: common.ratingSource
@@ -5164,6 +5186,18 @@ extension on TranslationsZhHant {
 			'calibration.saved' => ({required Object name}) => '校正已儲存到「${name}」',
 			'calibration.stopped' => ({required Object error}) => '校正已停止：${error}',
 			'calibration.noModel' => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。',
+			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的使用者',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '鎖定至 ${time}',
+			'plezyfinPeople.lockedNoTime' => '暫時已鎖定，請稍後再試。',
+			'plezyfinPeople.adminNeedsPin' => '此使用者需要先設定 PIN，其他人才能切換到該使用者。',
+			'plezyfinPeople.pinMustBe4' => 'PIN 必須是 4 位數字。',
+			'plezyfinPeople.personGone' => '此使用者已不在伺服器上。',
+			'plezyfinPeople.requestFailed' => '無法連線到 PlezyFin，請再試一次。',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN',
+			'plezyfinPeople.pinSectionHint' => '有人在共用螢幕上選擇你時會要求輸入。',
+			'plezyfinPeople.currentPinTitle' => '目前的 PIN',
+			'plezyfinPeople.pinSaved' => 'PIN 已儲存',
+			'plezyfinPeople.pinRemoved' => 'PIN 已移除',
 			_ => null,
 		};
 	}

@@ -98,6 +98,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$receiverVolume$en receiverVolume = Translations$receiverVolume$en.internal(_root);
 	late final Translations$pictureTuning$en pictureTuning = Translations$pictureTuning$en.internal(_root);
 	late final Translations$calibration$en calibration = Translations$calibration$en.internal(_root);
+	late final Translations$plezyfinPeople$en plezyfinPeople = Translations$plezyfinPeople$en.internal(_root);
 }
 
 // Path: app
@@ -6491,6 +6492,51 @@ class Translations$calibration$en {
 	String get noModel => 'The readings can\'t describe the screen. Check where the meter points and try again.';
 }
 
+// Path: plezyfinPeople
+class Translations$plezyfinPeople$en {
+	Translations$plezyfinPeople$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'People on ${server}'
+	String title({required Object server}) => 'People on ${server}';
+
+	/// en: 'Locked until ${time}'
+	String lockedUntil({required Object time}) => 'Locked until ${time}';
+
+	/// en: 'Locked for now. Try again later.'
+	String get lockedNoTime => 'Locked for now. Try again later.';
+
+	/// en: 'This person needs a PIN before anyone can switch to them.'
+	String get adminNeedsPin => 'This person needs a PIN before anyone can switch to them.';
+
+	/// en: 'The PIN must be 4 digits.'
+	String get pinMustBe4 => 'The PIN must be 4 digits.';
+
+	/// en: 'This person is no longer on the server.'
+	String get personGone => 'This person is no longer on the server.';
+
+	/// en: 'Couldn't reach PlezyFin. Try again.'
+	String get requestFailed => 'Couldn\'t reach PlezyFin. Try again.';
+
+	/// en: 'PlezyFin PIN'
+	String get pinSectionTitle => 'PlezyFin PIN';
+
+	/// en: 'Asked when someone picks you on a shared screen.'
+	String get pinSectionHint => 'Asked when someone picks you on a shared screen.';
+
+	/// en: 'Current PIN'
+	String get currentPinTitle => 'Current PIN';
+
+	/// en: 'PIN saved'
+	String get pinSaved => 'PIN saved';
+
+	/// en: 'PIN removed'
+	String get pinRemoved => 'PIN removed';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -10813,6 +10859,18 @@ extension on Translations {
 			'calibration.saved' => ({required Object name}) => 'Calibration saved to “${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Calibration stopped: ${error}',
 			'calibration.noModel' => 'The readings can\'t describe the screen. Check where the meter points and try again.',
+			'plezyfinPeople.title' => ({required Object server}) => 'People on ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Locked until ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Locked for now. Try again later.',
+			'plezyfinPeople.adminNeedsPin' => 'This person needs a PIN before anyone can switch to them.',
+			'plezyfinPeople.pinMustBe4' => 'The PIN must be 4 digits.',
+			'plezyfinPeople.personGone' => 'This person is no longer on the server.',
+			'plezyfinPeople.requestFailed' => 'Couldn\'t reach PlezyFin. Try again.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN',
+			'plezyfinPeople.pinSectionHint' => 'Asked when someone picks you on a shared screen.',
+			'plezyfinPeople.currentPinTitle' => 'Current PIN',
+			'plezyfinPeople.pinSaved' => 'PIN saved',
+			'plezyfinPeople.pinRemoved' => 'PIN removed',
 			_ => null,
 		};
 	}

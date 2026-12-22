@@ -91,6 +91,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$ko receiverVolume = _Translations$receiverVolume$ko._(_root);
 	@override late final _Translations$pictureTuning$ko pictureTuning = _Translations$pictureTuning$ko._(_root);
 	@override late final _Translations$calibration$ko calibration = _Translations$calibration$ko._(_root);
+	@override late final _Translations$plezyfinPeople$ko plezyfinPeople = _Translations$plezyfinPeople$ko._(_root);
 }
 
 // Path: app
@@ -2293,6 +2294,27 @@ class _Translations$calibration$ko extends Translations$calibration$en {
 	@override String saved({required Object name}) => '보정을 “${name}”에 저장했습니다';
 	@override String stopped({required Object error}) => '보정이 중단됨: ${error}';
 	@override String get noModel => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$ko extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server}의 사용자';
+	@override String lockedUntil({required Object time}) => '${time}까지 잠김';
+	@override String get lockedNoTime => '지금은 잠겨 있습니다. 나중에 다시 시도하세요.';
+	@override String get adminNeedsPin => '이 사용자로 전환하려면 먼저 PIN이 있어야 합니다.';
+	@override String get pinMustBe4 => 'PIN은 4자리여야 합니다.';
+	@override String get personGone => '이 사용자는 더 이상 서버에 없습니다.';
+	@override String get requestFailed => 'PlezyFin에 연결할 수 없습니다. 다시 시도하세요.';
+	@override String get pinSectionTitle => 'PlezyFin PIN';
+	@override String get pinSectionHint => '공유 화면에서 누군가 나를 선택할 때 묻습니다.';
+	@override String get currentPinTitle => '현재 PIN';
+	@override String get pinSaved => 'PIN을 저장했습니다';
+	@override String get pinRemoved => 'PIN을 삭제했습니다';
 }
 
 // Path: common.ratingSource
@@ -5163,6 +5185,18 @@ extension on TranslationsKo {
 			'calibration.saved' => ({required Object name}) => '보정을 “${name}”에 저장했습니다',
 			'calibration.stopped' => ({required Object error}) => '보정이 중단됨: ${error}',
 			'calibration.noModel' => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.',
+			'plezyfinPeople.title' => ({required Object server}) => '${server}의 사용자',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time}까지 잠김',
+			'plezyfinPeople.lockedNoTime' => '지금은 잠겨 있습니다. 나중에 다시 시도하세요.',
+			'plezyfinPeople.adminNeedsPin' => '이 사용자로 전환하려면 먼저 PIN이 있어야 합니다.',
+			'plezyfinPeople.pinMustBe4' => 'PIN은 4자리여야 합니다.',
+			'plezyfinPeople.personGone' => '이 사용자는 더 이상 서버에 없습니다.',
+			'plezyfinPeople.requestFailed' => 'PlezyFin에 연결할 수 없습니다. 다시 시도하세요.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN',
+			'plezyfinPeople.pinSectionHint' => '공유 화면에서 누군가 나를 선택할 때 묻습니다.',
+			'plezyfinPeople.currentPinTitle' => '현재 PIN',
+			'plezyfinPeople.pinSaved' => 'PIN을 저장했습니다',
+			'plezyfinPeople.pinRemoved' => 'PIN을 삭제했습니다',
 			_ => null,
 		};
 	}

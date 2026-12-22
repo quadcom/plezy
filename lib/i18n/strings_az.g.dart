@@ -91,6 +91,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$az receiverVolume = _Translations$receiverVolume$az._(_root);
 	@override late final _Translations$pictureTuning$az pictureTuning = _Translations$pictureTuning$az._(_root);
 	@override late final _Translations$calibration$az calibration = _Translations$calibration$az._(_root);
+	@override late final _Translations$plezyfinPeople$az plezyfinPeople = _Translations$plezyfinPeople$az._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$az extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı';
 	@override String stopped({required Object error}) => 'Kalibrləmə dayandı: ${error}';
 	@override String get noModel => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$az extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server} serverindəki insanlar';
+	@override String lockedUntil({required Object time}) => '${time} qədər kilidlənib';
+	@override String get lockedNoTime => 'Hələlik kilidlənib. Sonra yenidən cəhd edin.';
+	@override String get adminNeedsPin => 'Kiminsə bu şəxsə keçməsi üçün onun PIN-i olmalıdır.';
+	@override String get pinMustBe4 => 'PIN 4 rəqəmdən ibarət olmalıdır.';
+	@override String get personGone => 'Bu şəxs artıq serverdə deyil.';
+	@override String get requestFailed => 'PlezyFin ilə əlaqə qurulmadı. Yenidən cəhd edin.';
+	@override String get pinSectionTitle => 'PlezyFin PIN';
+	@override String get pinSectionHint => 'Kimsə sizi ortaq ekranda seçəndə soruşulur.';
+	@override String get currentPinTitle => 'Cari PIN';
+	@override String get pinSaved => 'PIN yadda saxlanıldı';
+	@override String get pinRemoved => 'PIN silindi';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsAz {
 			'calibration.saved' => ({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrləmə dayandı: ${error}',
 			'calibration.noModel' => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.',
+			'plezyfinPeople.title' => ({required Object server}) => '${server} serverindəki insanlar',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} qədər kilidlənib',
+			'plezyfinPeople.lockedNoTime' => 'Hələlik kilidlənib. Sonra yenidən cəhd edin.',
+			'plezyfinPeople.adminNeedsPin' => 'Kiminsə bu şəxsə keçməsi üçün onun PIN-i olmalıdır.',
+			'plezyfinPeople.pinMustBe4' => 'PIN 4 rəqəmdən ibarət olmalıdır.',
+			'plezyfinPeople.personGone' => 'Bu şəxs artıq serverdə deyil.',
+			'plezyfinPeople.requestFailed' => 'PlezyFin ilə əlaqə qurulmadı. Yenidən cəhd edin.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN',
+			'plezyfinPeople.pinSectionHint' => 'Kimsə sizi ortaq ekranda seçəndə soruşulur.',
+			'plezyfinPeople.currentPinTitle' => 'Cari PIN',
+			'plezyfinPeople.pinSaved' => 'PIN yadda saxlanıldı',
+			'plezyfinPeople.pinRemoved' => 'PIN silindi',
 			_ => null,
 		};
 	}

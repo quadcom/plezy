@@ -2325,5 +2325,19 @@
     "saved": "Calibração guardada em «${name}»",
     "stopped": "Calibração parada: ${error}",
     "noModel": "As leituras não descrevem o ecrã. Verifica para onde aponta o medidor e tenta de novo."
+  },
+  "plezyfinPeople": {
+    "title": "Pessoas em ${server}",
+    "lockedUntil": "Bloqueado até ${time}",
+    "lockedNoTime": "Bloqueado por enquanto. Tente mais tarde.",
+    "adminNeedsPin": "Esta pessoa precisa de um PIN antes que alguém possa trocar para ela.",
+    "pinMustBe4": "O PIN deve ter 4 dígitos.",
+    "personGone": "Esta pessoa não está mais no servidor.",
+    "requestFailed": "Não foi possível alcançar o PlezyFin. Tente novamente.",
+    "pinSectionTitle": "PIN do PlezyFin",
+    "pinSectionHint": "Pedido quando alguém escolhe você numa tela compartilhada.",
+    "currentPinTitle": "PIN atual",
+    "pinSaved": "PIN salvo",
+    "pinRemoved": "PIN removido"
   }
 }

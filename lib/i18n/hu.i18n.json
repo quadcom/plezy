@@ -2325,5 +2325,19 @@
     "saved": "Kalibrálás mentve ide: „${name}”",
     "stopped": "Kalibrálás leállt: ${error}",
     "noModel": "A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra."
+  },
+  "plezyfinPeople": {
+    "title": "Személyek itt: ${server}",
+    "lockedUntil": "Zárolva eddig: ${time}",
+    "lockedNoTime": "Egyelőre zárolva. Próbáld újra később.",
+    "adminNeedsPin": "Ennek a személynek PIN-kód kell, mielőtt bárki átválthatna rá.",
+    "pinMustBe4": "A PIN-kódnak 4 számjegyűnek kell lennie.",
+    "personGone": "Ez a személy már nincs a szerveren.",
+    "requestFailed": "A PlezyFin nem érhető el. Próbáld újra.",
+    "pinSectionTitle": "PlezyFin PIN-kód",
+    "pinSectionHint": "Akkor kérdezi, amikor valaki kiválaszt egy közös képernyőn.",
+    "currentPinTitle": "Jelenlegi PIN-kód",
+    "pinSaved": "PIN-kód mentve",
+    "pinRemoved": "PIN-kód eltávolítva"
   }
 }

@@ -2325,5 +2325,19 @@
     "saved": "Kalibrlash “${name}” ga saqlandi",
     "stopped": "Kalibrlash to‘xtadi: ${error}",
     "noModel": "O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring."
+  },
+  "plezyfinPeople": {
+    "title": "${server} dagi odamlar",
+    "lockedUntil": "${time} gacha qulflangan",
+    "lockedNoTime": "Hozircha qulflangan. Keyinroq urinib ko‘ring.",
+    "adminNeedsPin": "Kimdir bu odamga o‘tishi uchun unda PIN bo‘lishi kerak.",
+    "pinMustBe4": "PIN 4 ta raqamdan iborat bo‘lishi kerak.",
+    "personGone": "Bu odam endi serverda yo‘q.",
+    "requestFailed": "PlezyFin bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ring.",
+    "pinSectionTitle": "PlezyFin PIN",
+    "pinSectionHint": "Kimdir sizni umumiy ekranda tanlaganda so‘raladi.",
+    "currentPinTitle": "Joriy PIN",
+    "pinSaved": "PIN saqlandi",
+    "pinRemoved": "PIN olib tashlandi"
   }
 }

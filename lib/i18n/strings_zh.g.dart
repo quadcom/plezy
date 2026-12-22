@@ -91,6 +91,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$receiverVolume$zh receiverVolume = Translations$receiverVolume$zh.internal(_root);
 	@override late final Translations$pictureTuning$zh pictureTuning = Translations$pictureTuning$zh.internal(_root);
 	@override late final Translations$calibration$zh calibration = Translations$calibration$zh.internal(_root);
+	@override late final Translations$plezyfinPeople$zh plezyfinPeople = Translations$plezyfinPeople$zh.internal(_root);
 }
 
 // Path: app
@@ -2293,6 +2294,27 @@ class Translations$calibration$zh extends Translations$calibration$en {
 	@override String saved({required Object name}) => '校准已保存到“${name}”';
 	@override String stopped({required Object error}) => '校准已停止：${error}';
 	@override String get noModel => '读数无法描述屏幕。请检查校色仪的朝向后重试。';
+}
+
+// Path: plezyfinPeople
+class Translations$plezyfinPeople$zh extends Translations$plezyfinPeople$en {
+	Translations$plezyfinPeople$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server} 上的用户';
+	@override String lockedUntil({required Object time}) => '锁定至 ${time}';
+	@override String get lockedNoTime => '暂时已锁定，请稍后再试。';
+	@override String get adminNeedsPin => '此用户需要先设置 PIN，其他人才能切换到该用户。';
+	@override String get pinMustBe4 => 'PIN 必须是 4 位数字。';
+	@override String get personGone => '此用户已不在服务器上。';
+	@override String get requestFailed => '无法连接 PlezyFin，请重试。';
+	@override String get pinSectionTitle => 'PlezyFin PIN';
+	@override String get pinSectionHint => '有人在共享屏幕上选择你时会要求输入。';
+	@override String get currentPinTitle => '当前 PIN';
+	@override String get pinSaved => 'PIN 已保存';
+	@override String get pinRemoved => 'PIN 已移除';
 }
 
 // Path: common.ratingSource
@@ -5163,6 +5185,18 @@ extension on TranslationsZh {
 			'calibration.saved' => ({required Object name}) => '校准已保存到“${name}”',
 			'calibration.stopped' => ({required Object error}) => '校准已停止：${error}',
 			'calibration.noModel' => '读数无法描述屏幕。请检查校色仪的朝向后重试。',
+			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的用户',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '锁定至 ${time}',
+			'plezyfinPeople.lockedNoTime' => '暂时已锁定，请稍后再试。',
+			'plezyfinPeople.adminNeedsPin' => '此用户需要先设置 PIN，其他人才能切换到该用户。',
+			'plezyfinPeople.pinMustBe4' => 'PIN 必须是 4 位数字。',
+			'plezyfinPeople.personGone' => '此用户已不在服务器上。',
+			'plezyfinPeople.requestFailed' => '无法连接 PlezyFin，请重试。',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin PIN',
+			'plezyfinPeople.pinSectionHint' => '有人在共享屏幕上选择你时会要求输入。',
+			'plezyfinPeople.currentPinTitle' => '当前 PIN',
+			'plezyfinPeople.pinSaved' => 'PIN 已保存',
+			'plezyfinPeople.pinRemoved' => 'PIN 已移除',
 			_ => null,
 		};
 	}

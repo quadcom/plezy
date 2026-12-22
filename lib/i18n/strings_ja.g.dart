@@ -91,6 +91,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$ja receiverVolume = _Translations$receiverVolume$ja._(_root);
 	@override late final _Translations$pictureTuning$ja pictureTuning = _Translations$pictureTuning$ja._(_root);
 	@override late final _Translations$calibration$ja calibration = _Translations$calibration$ja._(_root);
+	@override late final _Translations$plezyfinPeople$ja plezyfinPeople = _Translations$plezyfinPeople$ja._(_root);
 }
 
 // Path: app
@@ -2293,6 +2294,27 @@ class _Translations$calibration$ja extends Translations$calibration$en {
 	@override String saved({required Object name}) => '校正を「${name}」に保存しました';
 	@override String stopped({required Object error}) => '校正を中止しました：${error}';
 	@override String get noModel => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$ja extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => '${server} のユーザー';
+	@override String lockedUntil({required Object time}) => '${time} までロック中';
+	@override String get lockedNoTime => '現在ロックされています。後でもう一度お試しください。';
+	@override String get adminNeedsPin => 'このユーザーに切り替えるには、先に PIN の設定が必要です。';
+	@override String get pinMustBe4 => 'PIN は 4 桁で入力してください。';
+	@override String get personGone => 'このユーザーはサーバーにもういません。';
+	@override String get requestFailed => 'PlezyFin に接続できません。もう一度お試しください。';
+	@override String get pinSectionTitle => 'PlezyFin の PIN';
+	@override String get pinSectionHint => '共有画面で誰かがあなたを選んだときに入力を求めます。';
+	@override String get currentPinTitle => '現在の PIN';
+	@override String get pinSaved => 'PIN を保存しました';
+	@override String get pinRemoved => 'PIN を削除しました';
 }
 
 // Path: common.ratingSource
@@ -5163,6 +5185,18 @@ extension on TranslationsJa {
 			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
 			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
 			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',
+			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} までロック中',
+			'plezyfinPeople.lockedNoTime' => '現在ロックされています。後でもう一度お試しください。',
+			'plezyfinPeople.adminNeedsPin' => 'このユーザーに切り替えるには、先に PIN の設定が必要です。',
+			'plezyfinPeople.pinMustBe4' => 'PIN は 4 桁で入力してください。',
+			'plezyfinPeople.personGone' => 'このユーザーはサーバーにもういません。',
+			'plezyfinPeople.requestFailed' => 'PlezyFin に接続できません。もう一度お試しください。',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin の PIN',
+			'plezyfinPeople.pinSectionHint' => '共有画面で誰かがあなたを選んだときに入力を求めます。',
+			'plezyfinPeople.currentPinTitle' => '現在の PIN',
+			'plezyfinPeople.pinSaved' => 'PIN を保存しました',
+			'plezyfinPeople.pinRemoved' => 'PIN を削除しました',
 			_ => null,
 		};
 	}

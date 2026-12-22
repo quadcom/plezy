@@ -2314,5 +2314,19 @@
     "saved": "보정을 “${name}”에 저장했습니다",
     "stopped": "보정이 중단됨: ${error}",
     "noModel": "측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요."
+  },
+  "plezyfinPeople": {
+    "title": "${server}의 사용자",
+    "lockedUntil": "${time}까지 잠김",
+    "lockedNoTime": "지금은 잠겨 있습니다. 나중에 다시 시도하세요.",
+    "adminNeedsPin": "이 사용자로 전환하려면 먼저 PIN이 있어야 합니다.",
+    "pinMustBe4": "PIN은 4자리여야 합니다.",
+    "personGone": "이 사용자는 더 이상 서버에 없습니다.",
+    "requestFailed": "PlezyFin에 연결할 수 없습니다. 다시 시도하세요.",
+    "pinSectionTitle": "PlezyFin PIN",
+    "pinSectionHint": "공유 화면에서 누군가 나를 선택할 때 묻습니다.",
+    "currentPinTitle": "현재 PIN",
+    "pinSaved": "PIN을 저장했습니다",
+    "pinRemoved": "PIN을 삭제했습니다"
   }
 }

@@ -29,6 +29,7 @@ import '../settings/add_connection_screen.dart';
 import '../settings/edit_jellyfin_connection_screen.dart';
 import 'pin_entry_dialog.dart';
 import 'pin_status_row.dart';
+import 'plezyfin_pin_section.dart';
 import 'profile_teardown.dart';
 import 'profile_name_field.dart';
 
@@ -238,7 +239,9 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isLocal = _profile.isLocal;
-    final avatarUrl = context.watch<ActiveProfileProvider>().avatarUrlFor(_profile.id);
+    final activeProvider = context.watch<ActiveProfileProvider>();
+    final avatarUrl = activeProvider.avatarUrlFor(_profile.id);
+    final isActive = activeProvider.activeId == _profile.id;
 
     return FocusedScrollScaffold(
       title: Text(_profile.displayName),
@@ -297,6 +300,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
                 )
               else
                 PinStatusRow(onChange: _setPin, onRemove: _clearPin, changeFocusNode: _changePinFocusNode),
+              if (isActive) PlezyFinPinSection(key: ValueKey('plezyfin-pin-${_profile.id}')),
               const SizedBox(height: 32),
               Row(
                 children: [

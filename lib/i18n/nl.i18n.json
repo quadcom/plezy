@@ -2325,5 +2325,19 @@
     "saved": "Kalibratie opgeslagen in ‘${name}’",
     "stopped": "Kalibratie gestopt: ${error}",
     "noModel": "De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw."
+  },
+  "plezyfinPeople": {
+    "title": "Personen op ${server}",
+    "lockedUntil": "Vergrendeld tot ${time}",
+    "lockedNoTime": "Voorlopig vergrendeld. Probeer het later opnieuw.",
+    "adminNeedsPin": "Deze persoon heeft een pincode nodig voordat iemand naar hem kan wisselen.",
+    "pinMustBe4": "De pincode moet 4 cijfers hebben.",
+    "personGone": "Deze persoon staat niet meer op de server.",
+    "requestFailed": "PlezyFin is niet bereikbaar. Probeer het opnieuw.",
+    "pinSectionTitle": "PlezyFin-pincode",
+    "pinSectionHint": "Gevraagd als iemand jou kiest op een gedeeld scherm.",
+    "currentPinTitle": "Huidige pincode",
+    "pinSaved": "Pincode opgeslagen",
+    "pinRemoved": "Pincode verwijderd"
   }
 }

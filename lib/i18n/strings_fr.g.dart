@@ -91,6 +91,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$fr receiverVolume = _Translations$receiverVolume$fr._(_root);
 	@override late final _Translations$pictureTuning$fr pictureTuning = _Translations$pictureTuning$fr._(_root);
 	@override late final _Translations$calibration$fr calibration = _Translations$calibration$fr._(_root);
+	@override late final _Translations$plezyfinPeople$fr plezyfinPeople = _Translations$plezyfinPeople$fr._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$fr extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Calibration enregistrée dans « ${name} »';
 	@override String stopped({required Object error}) => 'Calibration arrêtée : ${error}';
 	@override String get noModel => 'Les mesures ne décrivent pas l\'écran. Vérifiez où vise la sonde et réessayez.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$fr extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Personnes sur ${server}';
+	@override String lockedUntil({required Object time}) => 'Verrouillé jusqu\'à ${time}';
+	@override String get lockedNoTime => 'Verrouillé pour le moment. Réessayez plus tard.';
+	@override String get adminNeedsPin => 'Cette personne doit avoir un code PIN avant qu\'on puisse passer à son profil.';
+	@override String get pinMustBe4 => 'Le code PIN doit comporter 4 chiffres.';
+	@override String get personGone => 'Cette personne n\'est plus sur le serveur.';
+	@override String get requestFailed => 'Impossible de joindre PlezyFin. Réessayez.';
+	@override String get pinSectionTitle => 'Code PIN PlezyFin';
+	@override String get pinSectionHint => 'Demandé quand quelqu\'un vous choisit sur un écran partagé.';
+	@override String get currentPinTitle => 'Code PIN actuel';
+	@override String get pinSaved => 'Code PIN enregistré';
+	@override String get pinRemoved => 'Code PIN supprimé';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsFr {
 			'calibration.saved' => ({required Object name}) => 'Calibration enregistrée dans « ${name} »',
 			'calibration.stopped' => ({required Object error}) => 'Calibration arrêtée : ${error}',
 			'calibration.noModel' => 'Les mesures ne décrivent pas l\'écran. Vérifiez où vise la sonde et réessayez.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Personnes sur ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Verrouillé jusqu\'à ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Verrouillé pour le moment. Réessayez plus tard.',
+			'plezyfinPeople.adminNeedsPin' => 'Cette personne doit avoir un code PIN avant qu\'on puisse passer à son profil.',
+			'plezyfinPeople.pinMustBe4' => 'Le code PIN doit comporter 4 chiffres.',
+			'plezyfinPeople.personGone' => 'Cette personne n\'est plus sur le serveur.',
+			'plezyfinPeople.requestFailed' => 'Impossible de joindre PlezyFin. Réessayez.',
+			'plezyfinPeople.pinSectionTitle' => 'Code PIN PlezyFin',
+			'plezyfinPeople.pinSectionHint' => 'Demandé quand quelqu\'un vous choisit sur un écran partagé.',
+			'plezyfinPeople.currentPinTitle' => 'Code PIN actuel',
+			'plezyfinPeople.pinSaved' => 'Code PIN enregistré',
+			'plezyfinPeople.pinRemoved' => 'Code PIN supprimé',
 			_ => null,
 		};
 	}

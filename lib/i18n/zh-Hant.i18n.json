@@ -2314,5 +2314,19 @@
     "saved": "校正已儲存到「${name}」",
     "stopped": "校正已停止：${error}",
     "noModel": "讀數無法描述螢幕。請檢查校色器的方向後再試一次。"
+  },
+  "plezyfinPeople": {
+    "title": "${server} 上的使用者",
+    "lockedUntil": "鎖定至 ${time}",
+    "lockedNoTime": "暫時已鎖定，請稍後再試。",
+    "adminNeedsPin": "此使用者需要先設定 PIN，其他人才能切換到該使用者。",
+    "pinMustBe4": "PIN 必須是 4 位數字。",
+    "personGone": "此使用者已不在伺服器上。",
+    "requestFailed": "無法連線到 PlezyFin，請再試一次。",
+    "pinSectionTitle": "PlezyFin PIN",
+    "pinSectionHint": "有人在共用螢幕上選擇你時會要求輸入。",
+    "currentPinTitle": "目前的 PIN",
+    "pinSaved": "PIN 已儲存",
+    "pinRemoved": "PIN 已移除"
   }
 }

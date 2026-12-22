@@ -2325,5 +2325,19 @@
     "saved": "Kalibreringen sparades i ”${name}”",
     "stopped": "Kalibreringen stoppades: ${error}",
     "noModel": "Värdena beskriver inte skärmen. Kontrollera vart mätaren pekar och försök igen."
+  },
+  "plezyfinPeople": {
+    "title": "Personer på ${server}",
+    "lockedUntil": "Låst till ${time}",
+    "lockedNoTime": "Låst för tillfället. Försök igen senare.",
+    "adminNeedsPin": "Den här personen behöver en PIN innan någon kan byta till dem.",
+    "pinMustBe4": "PIN-koden måste ha 4 siffror.",
+    "personGone": "Den här personen finns inte längre på servern.",
+    "requestFailed": "Kunde inte nå PlezyFin. Försök igen.",
+    "pinSectionTitle": "PlezyFin-PIN",
+    "pinSectionHint": "Efterfrågas när någon väljer dig på en delad skärm.",
+    "currentPinTitle": "Nuvarande PIN",
+    "pinSaved": "PIN sparad",
+    "pinRemoved": "PIN borttagen"
   }
 }

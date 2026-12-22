@@ -91,6 +91,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$bg receiverVolume = _Translations$receiverVolume$bg._(_root);
 	@override late final _Translations$pictureTuning$bg pictureTuning = _Translations$pictureTuning$bg._(_root);
 	@override late final _Translations$calibration$bg calibration = _Translations$calibration$bg._(_root);
+	@override late final _Translations$plezyfinPeople$bg plezyfinPeople = _Translations$plezyfinPeople$bg._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$bg extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Калибрирането е запазено в „${name}“';
 	@override String stopped({required Object error}) => 'Калибрирането е спряно: ${error}';
 	@override String get noModel => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$bg extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Хора в ${server}';
+	@override String lockedUntil({required Object time}) => 'Заключено до ${time}';
+	@override String get lockedNoTime => 'Засега е заключено. Опитайте по-късно.';
+	@override String get adminNeedsPin => 'Този човек трябва да има ПИН, преди някой да може да превключи към него.';
+	@override String get pinMustBe4 => 'ПИН кодът трябва да е от 4 цифри.';
+	@override String get personGone => 'Този човек вече не е на сървъра.';
+	@override String get requestFailed => 'Няма връзка с PlezyFin. Опитайте отново.';
+	@override String get pinSectionTitle => 'ПИН за PlezyFin';
+	@override String get pinSectionHint => 'Иска се, когато някой ви избере на общ екран.';
+	@override String get currentPinTitle => 'Текущ ПИН';
+	@override String get pinSaved => 'ПИНът е запазен';
+	@override String get pinRemoved => 'ПИНът е премахнат';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsBg {
 			'calibration.saved' => ({required Object name}) => 'Калибрирането е запазено в „${name}“',
 			'calibration.stopped' => ({required Object error}) => 'Калибрирането е спряно: ${error}',
 			'calibration.noModel' => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Хора в ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заключено до ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Засега е заключено. Опитайте по-късно.',
+			'plezyfinPeople.adminNeedsPin' => 'Този човек трябва да има ПИН, преди някой да може да превключи към него.',
+			'plezyfinPeople.pinMustBe4' => 'ПИН кодът трябва да е от 4 цифри.',
+			'plezyfinPeople.personGone' => 'Този човек вече не е на сървъра.',
+			'plezyfinPeople.requestFailed' => 'Няма връзка с PlezyFin. Опитайте отново.',
+			'plezyfinPeople.pinSectionTitle' => 'ПИН за PlezyFin',
+			'plezyfinPeople.pinSectionHint' => 'Иска се, когато някой ви избере на общ екран.',
+			'plezyfinPeople.currentPinTitle' => 'Текущ ПИН',
+			'plezyfinPeople.pinSaved' => 'ПИНът е запазен',
+			'plezyfinPeople.pinRemoved' => 'ПИНът е премахнат',
 			_ => null,
 		};
 	}

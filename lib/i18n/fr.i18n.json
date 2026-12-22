@@ -2325,5 +2325,19 @@
     "saved": "Calibration enregistrée dans « ${name} »",
     "stopped": "Calibration arrêtée : ${error}",
     "noModel": "Les mesures ne décrivent pas l'écran. Vérifiez où vise la sonde et réessayez."
+  },
+  "plezyfinPeople": {
+    "title": "Personnes sur ${server}",
+    "lockedUntil": "Verrouillé jusqu'à ${time}",
+    "lockedNoTime": "Verrouillé pour le moment. Réessayez plus tard.",
+    "adminNeedsPin": "Cette personne doit avoir un code PIN avant qu'on puisse passer à son profil.",
+    "pinMustBe4": "Le code PIN doit comporter 4 chiffres.",
+    "personGone": "Cette personne n'est plus sur le serveur.",
+    "requestFailed": "Impossible de joindre PlezyFin. Réessayez.",
+    "pinSectionTitle": "Code PIN PlezyFin",
+    "pinSectionHint": "Demandé quand quelqu'un vous choisit sur un écran partagé.",
+    "currentPinTitle": "Code PIN actuel",
+    "pinSaved": "Code PIN enregistré",
+    "pinRemoved": "Code PIN supprimé"
   }
 }

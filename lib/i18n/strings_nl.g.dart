@@ -91,6 +91,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$receiverVolume$nl receiverVolume = _Translations$receiverVolume$nl._(_root);
 	@override late final _Translations$pictureTuning$nl pictureTuning = _Translations$pictureTuning$nl._(_root);
 	@override late final _Translations$calibration$nl calibration = _Translations$calibration$nl._(_root);
+	@override late final _Translations$plezyfinPeople$nl plezyfinPeople = _Translations$plezyfinPeople$nl._(_root);
 }
 
 // Path: app
@@ -2302,6 +2303,27 @@ class _Translations$calibration$nl extends Translations$calibration$en {
 	@override String saved({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’';
 	@override String stopped({required Object error}) => 'Kalibratie gestopt: ${error}';
 	@override String get noModel => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.';
+}
+
+// Path: plezyfinPeople
+class _Translations$plezyfinPeople$nl extends Translations$plezyfinPeople$en {
+	_Translations$plezyfinPeople$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object server}) => 'Personen op ${server}';
+	@override String lockedUntil({required Object time}) => 'Vergrendeld tot ${time}';
+	@override String get lockedNoTime => 'Voorlopig vergrendeld. Probeer het later opnieuw.';
+	@override String get adminNeedsPin => 'Deze persoon heeft een pincode nodig voordat iemand naar hem kan wisselen.';
+	@override String get pinMustBe4 => 'De pincode moet 4 cijfers hebben.';
+	@override String get personGone => 'Deze persoon staat niet meer op de server.';
+	@override String get requestFailed => 'PlezyFin is niet bereikbaar. Probeer het opnieuw.';
+	@override String get pinSectionTitle => 'PlezyFin-pincode';
+	@override String get pinSectionHint => 'Gevraagd als iemand jou kiest op een gedeeld scherm.';
+	@override String get currentPinTitle => 'Huidige pincode';
+	@override String get pinSaved => 'Pincode opgeslagen';
+	@override String get pinRemoved => 'Pincode verwijderd';
 }
 
 // Path: common.ratingSource
@@ -5174,6 +5196,18 @@ extension on TranslationsNl {
 			'calibration.saved' => ({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’',
 			'calibration.stopped' => ({required Object error}) => 'Kalibratie gestopt: ${error}',
 			'calibration.noModel' => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.',
+			'plezyfinPeople.title' => ({required Object server}) => 'Personen op ${server}',
+			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Vergrendeld tot ${time}',
+			'plezyfinPeople.lockedNoTime' => 'Voorlopig vergrendeld. Probeer het later opnieuw.',
+			'plezyfinPeople.adminNeedsPin' => 'Deze persoon heeft een pincode nodig voordat iemand naar hem kan wisselen.',
+			'plezyfinPeople.pinMustBe4' => 'De pincode moet 4 cijfers hebben.',
+			'plezyfinPeople.personGone' => 'Deze persoon staat niet meer op de server.',
+			'plezyfinPeople.requestFailed' => 'PlezyFin is niet bereikbaar. Probeer het opnieuw.',
+			'plezyfinPeople.pinSectionTitle' => 'PlezyFin-pincode',
+			'plezyfinPeople.pinSectionHint' => 'Gevraagd als iemand jou kiest op een gedeeld scherm.',
+			'plezyfinPeople.currentPinTitle' => 'Huidige pincode',
+			'plezyfinPeople.pinSaved' => 'Pincode opgeslagen',
+			'plezyfinPeople.pinRemoved' => 'Pincode verwijderd',
 			_ => null,
 		};
 	}

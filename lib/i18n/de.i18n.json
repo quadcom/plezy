@@ -2325,5 +2325,19 @@
     "saved": "Kalibrierung in „${name}“ gespeichert",
     "stopped": "Kalibrierung gestoppt: ${error}",
     "noModel": "Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut."
+  },
+  "plezyfinPeople": {
+    "title": "Personen auf ${server}",
+    "lockedUntil": "Gesperrt bis ${time}",
+    "lockedNoTime": "Vorerst gesperrt. Versuche es später erneut.",
+    "adminNeedsPin": "Diese Person braucht eine PIN, bevor jemand zu ihr wechseln kann.",
+    "pinMustBe4": "Die PIN muss 4 Ziffern haben.",
+    "personGone": "Diese Person ist nicht mehr auf dem Server.",
+    "requestFailed": "PlezyFin nicht erreichbar. Versuche es erneut.",
+    "pinSectionTitle": "PlezyFin-PIN",
+    "pinSectionHint": "Wird abgefragt, wenn jemand dich auf einem gemeinsamen Bildschirm auswählt.",
+    "currentPinTitle": "Aktuelle PIN",
+    "pinSaved": "PIN gespeichert",
+    "pinRemoved": "PIN entfernt"
   }
 }

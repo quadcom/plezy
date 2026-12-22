@@ -9,13 +9,15 @@ import '../../widgets/app_icon.dart';
 /// and detail screens after a local PIN has been configured.
 class PinStatusRow extends StatelessWidget {
   final VoidCallback onChange;
-  final VoidCallback onRemove;
+
+  /// Null hides Remove (a PlezyFin administrator must keep a PIN).
+  final VoidCallback? onRemove;
 
   /// Owned by the parent so it can restore DPAD focus when this row swaps
   /// in for the Set PIN button (whose node leaves the tree with it).
   final FocusNode? changeFocusNode;
 
-  const PinStatusRow({super.key, required this.onChange, required this.onRemove, this.changeFocusNode});
+  const PinStatusRow({super.key, required this.onChange, this.onRemove, this.changeFocusNode});
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +46,12 @@ class PinStatusRow extends StatelessWidget {
           onPressed: onChange,
           child: TextButton(onPressed: onChange, child: Text(t.profiles.changePin)),
         ),
-        FocusableButton(
-          useBackgroundFocus: true,
-          onPressed: onRemove,
-          child: TextButton(onPressed: onRemove, child: Text(t.profiles.removePin)),
-        ),
+        if (onRemove != null)
+          FocusableButton(
+            useBackgroundFocus: true,
+            onPressed: onRemove,
+            child: TextButton(onPressed: onRemove, child: Text(t.profiles.removePin)),
+          ),
       ],
     );
   }

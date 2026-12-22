@@ -1424,7 +1424,6 @@
     "watchChannel": "Kanala bax",
     "favorites": "Sevimlilər",
     "watchlist": "İzləmə siyahısı",
-    "watchlist": "İzləmə siyahısı",
     "reorderFavorites": "Sevimliləri yenidən sırala",
     "noFavoriteChannels": "Sevimli kanal yoxdur",
     "noFavoriteChannelsHint": "Bütün kanalları göstərin, sonra kanalı sevimlilərə əlavə etmək üçün üzərinə uzun basın.",
@@ -2326,5 +2325,19 @@
     "saved": "Kalibrləmə “${name}” daxilində saxlanıldı",
     "stopped": "Kalibrləmə dayandı: ${error}",
     "noModel": "Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin."
+  },
+  "plezyfinPeople": {
+    "title": "${server} serverindəki insanlar",
+    "lockedUntil": "${time} qədər kilidlənib",
+    "lockedNoTime": "Hələlik kilidlənib. Sonra yenidən cəhd edin.",
+    "adminNeedsPin": "Kiminsə bu şəxsə keçməsi üçün onun PIN-i olmalıdır.",
+    "pinMustBe4": "PIN 4 rəqəmdən ibarət olmalıdır.",
+    "personGone": "Bu şəxs artıq serverdə deyil.",
+    "requestFailed": "PlezyFin ilə əlaqə qurulmadı. Yenidən cəhd edin.",
+    "pinSectionTitle": "PlezyFin PIN",
+    "pinSectionHint": "Kimsə sizi ortaq ekranda seçəndə soruşulur.",
+    "currentPinTitle": "Cari PIN",
+    "pinSaved": "PIN yadda saxlanıldı",
+    "pinRemoved": "PIN silindi"
   }
 }
