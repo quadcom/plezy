@@ -89,6 +89,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 	@override late final _Translations$remoteVoice$kk remoteVoice = _Translations$remoteVoice$kk._(_root);
 	@override late final _Translations$receiverVolume$kk receiverVolume = _Translations$receiverVolume$kk._(_root);
+	@override late final _Translations$pictureTuning$kk pictureTuning = _Translations$pictureTuning$kk._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Ресивер дыбысы ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$kk extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Кеңейтілген сурет';
+	@override String get settingDescription => 'Ойнатқышқа сурет баптауын қосады: gpu-next үшін тондық бейнелеу және шығыс параметрлері';
+	@override String get title => 'Сурет баптауы';
+	@override String get preset => 'Алдын ала орнату';
+	@override String get notSet => 'Әдепкі';
+	@override late final _Translations$pictureTuning$groups$kk groups = _Translations$pictureTuning$groups$kk._(_root);
+	@override late final _Translations$pictureTuning$rows$kk rows = _Translations$pictureTuning$rows$kk._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Суретті күту…';
+	@override String mastered({required Object nits}) => '${nits} нит мастерингі';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Шығыс: HDR';
+	@override String get outputSdr => 'Шығыс: SDR';
+	@override String get hdrHintNote => 'Windows HDR қосулы, сондықтан мақсатты түстер мен гамма тек кеңес';
+	@override String get gpuPerFrame => 'Кадрға GPU';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} мс / ${budget} мс';
+	@override String get tooHeavy => 'Кадрлар түсіп қалуда. Бұл баптаулар осы компьютерге тым ауыр болуы мүмкін.';
+	@override String get compare => 'A/B салыстыру';
+	@override String get showingEdits => 'Көрсетілген: сіздің өзгерістеріңіз (A)';
+	@override String get showingSaved => 'Көрсетілген: сақталған көрініс (B)';
+	@override String get showCurve => 'Қисықты көрсету';
+	@override String get save => 'Сақтау';
+	@override String get saveAs => 'Басқаша сақтау…';
+	@override String get saveAsTitle => 'Жаңа алдын ала орнату ретінде сақтау';
+	@override String get presetName => 'Алдын ала орнату атауы';
+	@override String get reset => 'Қалпына келтіру';
+	@override String saved({required Object name}) => '${name} ішіне сақталды';
+	@override String get unsavedTitle => 'Бұл өзгерістер қалсын ба?';
+	@override String get keepForFilm => 'Осы фильм үшін қалдыру';
+	@override String get discard => 'Бас тарту';
+	@override String get okResetsHint => 'Сандағы OK оны әдепкіге қайтарады';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$kk extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$kk extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Тек төменде таңдалған кітапханаларды синхрондау.';
 	@override String get libraries => 'Кітапханалар';
 	@override String get noLibraries => 'Кітапханалар жоқ';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$kk extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Шығыс';
+	@override String get toneCurve => 'Тон қисығы';
+	@override String get sceneMeasuring => 'Сахнаны өлшеу';
+	@override String get contrast => 'Контраст';
+	@override String get colour => 'Түс';
+	@override String get cleanUp => 'Тазалау';
+	@override String get basic => 'Негізгі';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$kk extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Мақсатты шың';
+	@override String get targetContrast => 'Мақсатты контраст';
+	@override String get targetPrim => 'Мақсатты түстер';
+	@override String get targetTrc => 'Мақсатты гамма';
+	@override String get toneMapping => 'Қисық';
+	@override String get toneMappingParam => 'Қисық күші';
+	@override String get hdrComputePeak => 'Әр сахнаны өлшеу';
+	@override String get hdrPeakPercentile => 'Шың перцентилі';
+	@override String get hdrPeakDecayRate => 'Шыңды тегістеу';
+	@override String get hdrSceneThresholdLow => 'Сахна ауысуы, төмен';
+	@override String get hdrSceneThresholdHigh => 'Сахна ауысуы, жоғары';
+	@override String get hdrContrastRecovery => 'Контрастты қалпына келтіру';
+	@override String get hdrContrastSmoothness => 'Қалпына келтіру жұмсақтығы';
+	@override String get gamutMappingMode => 'Гамутты бейнелеу';
+	@override String get deband => 'Дебандинг';
+	@override String get debandIterations => 'Дебандинг өтулері';
+	@override String get debandThreshold => 'Дебандинг күші';
+	@override String get brightness => 'Жарықтық';
+	@override String get contrast => 'Контраст';
+	@override String get saturation => 'Қанықтық';
+	@override String get gamma => 'Гамма';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -4870,6 +4960,66 @@ extension on TranslationsKk {
 			'receiverVolume.unreachable' => 'Ресиверге қосылу мүмкін болмады',
 			'receiverVolume.muted' => 'Дыбыссыз',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Ресивер дыбысы ${volume}',
+			'pictureTuning.settingTitle' => 'Кеңейтілген сурет',
+			'pictureTuning.settingDescription' => 'Ойнатқышқа сурет баптауын қосады: gpu-next үшін тондық бейнелеу және шығыс параметрлері',
+			'pictureTuning.title' => 'Сурет баптауы',
+			'pictureTuning.preset' => 'Алдын ала орнату',
+			'pictureTuning.notSet' => 'Әдепкі',
+			'pictureTuning.groups.output' => 'Шығыс',
+			'pictureTuning.groups.toneCurve' => 'Тон қисығы',
+			'pictureTuning.groups.sceneMeasuring' => 'Сахнаны өлшеу',
+			'pictureTuning.groups.contrast' => 'Контраст',
+			'pictureTuning.groups.colour' => 'Түс',
+			'pictureTuning.groups.cleanUp' => 'Тазалау',
+			'pictureTuning.groups.basic' => 'Негізгі',
+			'pictureTuning.rows.targetPeak' => 'Мақсатты шың',
+			'pictureTuning.rows.targetContrast' => 'Мақсатты контраст',
+			'pictureTuning.rows.targetPrim' => 'Мақсатты түстер',
+			'pictureTuning.rows.targetTrc' => 'Мақсатты гамма',
+			'pictureTuning.rows.toneMapping' => 'Қисық',
+			'pictureTuning.rows.toneMappingParam' => 'Қисық күші',
+			'pictureTuning.rows.hdrComputePeak' => 'Әр сахнаны өлшеу',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Шың перцентилі',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Шыңды тегістеу',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Сахна ауысуы, төмен',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Сахна ауысуы, жоғары',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Контрастты қалпына келтіру',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Қалпына келтіру жұмсақтығы',
+			'pictureTuning.rows.gamutMappingMode' => 'Гамутты бейнелеу',
+			'pictureTuning.rows.deband' => 'Дебандинг',
+			'pictureTuning.rows.debandIterations' => 'Дебандинг өтулері',
+			'pictureTuning.rows.debandThreshold' => 'Дебандинг күші',
+			'pictureTuning.rows.brightness' => 'Жарықтық',
+			'pictureTuning.rows.contrast' => 'Контраст',
+			'pictureTuning.rows.saturation' => 'Қанықтық',
+			'pictureTuning.rows.gamma' => 'Гамма',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Суретті күту…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits} нит мастерингі',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Шығыс: HDR',
+			'pictureTuning.outputSdr' => 'Шығыс: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR қосулы, сондықтан мақсатты түстер мен гамма тек кеңес',
+			'pictureTuning.gpuPerFrame' => 'Кадрға GPU',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} мс / ${budget} мс',
+			'pictureTuning.tooHeavy' => 'Кадрлар түсіп қалуда. Бұл баптаулар осы компьютерге тым ауыр болуы мүмкін.',
+			'pictureTuning.compare' => 'A/B салыстыру',
+			'pictureTuning.showingEdits' => 'Көрсетілген: сіздің өзгерістеріңіз (A)',
+			'pictureTuning.showingSaved' => 'Көрсетілген: сақталған көрініс (B)',
+			'pictureTuning.showCurve' => 'Қисықты көрсету',
+			'pictureTuning.save' => 'Сақтау',
+			'pictureTuning.saveAs' => 'Басқаша сақтау…',
+			'pictureTuning.saveAsTitle' => 'Жаңа алдын ала орнату ретінде сақтау',
+			'pictureTuning.presetName' => 'Алдын ала орнату атауы',
+			'pictureTuning.reset' => 'Қалпына келтіру',
+			'pictureTuning.saved' => ({required Object name}) => '${name} ішіне сақталды',
+			'pictureTuning.unsavedTitle' => 'Бұл өзгерістер қалсын ба?',
+			'pictureTuning.keepForFilm' => 'Осы фильм үшін қалдыру',
+			'pictureTuning.discard' => 'Бас тарту',
+			'pictureTuning.okResetsHint' => 'Сандағы OK оны әдепкіге қайтарады',
 			_ => null,
 		};
 	}

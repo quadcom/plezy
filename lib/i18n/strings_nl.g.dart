@@ -89,6 +89,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 	@override late final _Translations$remoteVoice$nl remoteVoice = _Translations$remoteVoice$nl._(_root);
 	@override late final _Translations$receiverVolume$nl receiverVolume = _Translations$receiverVolume$nl._(_root);
+	@override late final _Translations$pictureTuning$nl pictureTuning = _Translations$pictureTuning$nl._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Receivervolume ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$nl extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Geavanceerd beeld';
+	@override String get settingDescription => 'Voegt beeldafstemming toe aan de speler: tone mapping en uitvoerinstellingen voor gpu-next';
+	@override String get title => 'Beeldafstemming';
+	@override String get preset => 'Voorinstelling';
+	@override String get notSet => 'Standaard';
+	@override late final _Translations$pictureTuning$groups$nl groups = _Translations$pictureTuning$groups$nl._(_root);
+	@override late final _Translations$pictureTuning$rows$nl rows = _Translations$pictureTuning$rows$nl._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Wachten op het beeld…';
+	@override String mastered({required Object nits}) => 'Gemasterd op ${nits} nits';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Uitvoer: HDR';
+	@override String get outputSdr => 'Uitvoer: SDR';
+	@override String get hdrHintNote => 'Windows-HDR staat aan, dus doelkleuren en gamma zijn alleen hints';
+	@override String get gpuPerFrame => 'GPU per beeld';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms van ${budget} ms';
+	@override String get tooHeavy => 'Er vallen beelden weg. Deze instellingen zijn misschien te zwaar voor deze pc.';
+	@override String get compare => 'A/B vergelijken';
+	@override String get showingEdits => 'Getoond: jouw wijzigingen (A)';
+	@override String get showingSaved => 'Getoond: opgeslagen look (B)';
+	@override String get showCurve => 'Kromme tonen';
+	@override String get save => 'Opslaan';
+	@override String get saveAs => 'Opslaan als…';
+	@override String get saveAsTitle => 'Opslaan als nieuwe voorinstelling';
+	@override String get presetName => 'Naam van voorinstelling';
+	@override String get reset => 'Herstellen';
+	@override String saved({required Object name}) => 'Opgeslagen in ${name}';
+	@override String get unsavedTitle => 'Deze wijzigingen houden?';
+	@override String get keepForFilm => 'Houden voor deze film';
+	@override String get discard => 'Verwerpen';
+	@override String get okResetsHint => 'OK op een getal zet het terug naar de standaard';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$nl extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$nl extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.';
 	@override String get libraries => 'Bibliotheken';
 	@override String get noLibraries => 'Geen bibliotheken beschikbaar';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$nl extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Uitvoer';
+	@override String get toneCurve => 'Toonkromme';
+	@override String get sceneMeasuring => 'Scènemeting';
+	@override String get contrast => 'Contrast';
+	@override String get colour => 'Kleur';
+	@override String get cleanUp => 'Opschonen';
+	@override String get basic => 'Basis';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$nl extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Doelpiek';
+	@override String get targetContrast => 'Doelcontrast';
+	@override String get targetPrim => 'Doelkleuren';
+	@override String get targetTrc => 'Doelgamma';
+	@override String get toneMapping => 'Kromme';
+	@override String get toneMappingParam => 'Sterkte van de kromme';
+	@override String get hdrComputePeak => 'Elke scène meten';
+	@override String get hdrPeakPercentile => 'Piekpercentiel';
+	@override String get hdrPeakDecayRate => 'Piekafvlakking';
+	@override String get hdrSceneThresholdLow => 'Scènewissel, laag';
+	@override String get hdrSceneThresholdHigh => 'Scènewissel, hoog';
+	@override String get hdrContrastRecovery => 'Contrastherstel';
+	@override String get hdrContrastSmoothness => 'Zachtheid van herstel';
+	@override String get gamutMappingMode => 'Gamut-mapping';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Debanding-rondes';
+	@override String get debandThreshold => 'Debanding-sterkte';
+	@override String get brightness => 'Helderheid';
+	@override String get contrast => 'Contrast';
+	@override String get saturation => 'Verzadiging';
+	@override String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -4870,6 +4960,66 @@ extension on TranslationsNl {
 			'receiverVolume.unreachable' => 'Kan de receiver niet bereiken',
 			'receiverVolume.muted' => 'Gedempt',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receivervolume ${volume}',
+			'pictureTuning.settingTitle' => 'Geavanceerd beeld',
+			'pictureTuning.settingDescription' => 'Voegt beeldafstemming toe aan de speler: tone mapping en uitvoerinstellingen voor gpu-next',
+			'pictureTuning.title' => 'Beeldafstemming',
+			'pictureTuning.preset' => 'Voorinstelling',
+			'pictureTuning.notSet' => 'Standaard',
+			'pictureTuning.groups.output' => 'Uitvoer',
+			'pictureTuning.groups.toneCurve' => 'Toonkromme',
+			'pictureTuning.groups.sceneMeasuring' => 'Scènemeting',
+			'pictureTuning.groups.contrast' => 'Contrast',
+			'pictureTuning.groups.colour' => 'Kleur',
+			'pictureTuning.groups.cleanUp' => 'Opschonen',
+			'pictureTuning.groups.basic' => 'Basis',
+			'pictureTuning.rows.targetPeak' => 'Doelpiek',
+			'pictureTuning.rows.targetContrast' => 'Doelcontrast',
+			'pictureTuning.rows.targetPrim' => 'Doelkleuren',
+			'pictureTuning.rows.targetTrc' => 'Doelgamma',
+			'pictureTuning.rows.toneMapping' => 'Kromme',
+			'pictureTuning.rows.toneMappingParam' => 'Sterkte van de kromme',
+			'pictureTuning.rows.hdrComputePeak' => 'Elke scène meten',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Piekpercentiel',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Piekafvlakking',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Scènewissel, laag',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Scènewissel, hoog',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Contrastherstel',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Zachtheid van herstel',
+			'pictureTuning.rows.gamutMappingMode' => 'Gamut-mapping',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Debanding-rondes',
+			'pictureTuning.rows.debandThreshold' => 'Debanding-sterkte',
+			'pictureTuning.rows.brightness' => 'Helderheid',
+			'pictureTuning.rows.contrast' => 'Contrast',
+			'pictureTuning.rows.saturation' => 'Verzadiging',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Wachten op het beeld…',
+			'pictureTuning.mastered' => ({required Object nits}) => 'Gemasterd op ${nits} nits',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Uitvoer: HDR',
+			'pictureTuning.outputSdr' => 'Uitvoer: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows-HDR staat aan, dus doelkleuren en gamma zijn alleen hints',
+			'pictureTuning.gpuPerFrame' => 'GPU per beeld',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms van ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Er vallen beelden weg. Deze instellingen zijn misschien te zwaar voor deze pc.',
+			'pictureTuning.compare' => 'A/B vergelijken',
+			'pictureTuning.showingEdits' => 'Getoond: jouw wijzigingen (A)',
+			'pictureTuning.showingSaved' => 'Getoond: opgeslagen look (B)',
+			'pictureTuning.showCurve' => 'Kromme tonen',
+			'pictureTuning.save' => 'Opslaan',
+			'pictureTuning.saveAs' => 'Opslaan als…',
+			'pictureTuning.saveAsTitle' => 'Opslaan als nieuwe voorinstelling',
+			'pictureTuning.presetName' => 'Naam van voorinstelling',
+			'pictureTuning.reset' => 'Herstellen',
+			'pictureTuning.saved' => ({required Object name}) => 'Opgeslagen in ${name}',
+			'pictureTuning.unsavedTitle' => 'Deze wijzigingen houden?',
+			'pictureTuning.keepForFilm' => 'Houden voor deze film',
+			'pictureTuning.discard' => 'Verwerpen',
+			'pictureTuning.okResetsHint' => 'OK op een getal zet het terug naar de standaard',
 			_ => null,
 		};
 	}

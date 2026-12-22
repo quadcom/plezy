@@ -1,0 +1,190 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../mpv/player/player.dart';
+import '../../utils/app_logger.dart';
+import '../settings_service.dart';
+import 'picture_tuning_catalog.dart';
+import 'picture_tuning_presets.dart';
+
+/// Applies the picture tuner's active preset to one player and lets the tuner
+/// panel change the picture live (local/plans/tone-map-tuner.md, PLAN_SHA_93).
+///
+/// Created by the player screen only on Windows with "Advanced picture" on.
+/// It still does nothing until mpv confirms the output is gpu-next, and it only
+/// ever writes properties a preset (or the panel) sets: with no preset, mpv
+/// keeps exactly the values Plezy and the custom config gave it.
+class PictureTuningController {
+  PictureTuningController({required this.player, required this.settings});
+
+  final Player player;
+  final SettingsService settings;
+
+  static final Expando<PictureTuningController> _byPlayer = Expando('PictureTuningController');
+
+  /// The controller attached to [player], if the tuner is on for it.
+  static PictureTuningController? forPlayer(Player player) => _byPlayer[player];
+
+  /// True once mpv reports vo=gpu-next; the tuner row stays hidden until then.
+  final ValueNotifier<bool> available = ValueNotifier(false);
+
+  /// The kind of picture playing now, known after the first frame of each file.
+  final ValueNotifier<PictureContentType?> contentType = ValueNotifier(null);
+
+  final List<StreamSubscription<void>> _subscriptions = [];
+  bool _disposed = false;
+
+  /// What mpv held for each tuner property before the tuner wrote anything:
+  /// "not set" restores to these.
+  final Map<String, String> _baseline = {};
+  bool _baselineCaptured = false;
+
+  /// The values the tuner has written and that are in force now.
+  Map<String, String> _live = const {};
+
+  int _fileGeneration = 0;
+  int? _appliedGeneration;
+  Future<void> _queue = Future.value();
+
+  Map<String, String> get baseline => Map.unmodifiable(_baseline);
+  Map<String, String> get liveValues => Map.unmodifiable(_live);
+
+  PictureTuningPresets get presets => settings.read(SettingsService.pictureTuningPresets);
+
+  Future<void> savePresets(PictureTuningPresets value) => settings.write(SettingsService.pictureTuningPresets, value);
+
+  /// The saved values of the active preset for the content playing now.
+  Map<String, String> savedValuesForCurrent() {
+    final type = contentType.value;
+    if (type == null) return const {};
+    return presets.activePreset.valuesFor(type);
+  }
+
+  void attach() {
+    _byPlayer[player] = this;
+    _subscriptions
+      ..add(player.streams.fileLoaded.listen((_) => _fileGeneration++))
+      ..add(player.streams.playbackRestart.listen((_) => _onPlaybackRestart()));
+    unawaited(_checkOutput());
+  }
+
+  Future<void> _checkOutput() async {
+    try {
+      final vo = await player.getProperty('current-vo');
+      if (_disposed) return;
+      available.value = vo == 'gpu-next';
+      if (!available.value) {
+        appLogger.i('Picture tuner: output is ${vo ?? 'unknown'}, not gpu-next; tuner hidden');
+      }
+    } catch (e) {
+      appLogger.w('Picture tuner: could not read the video output', error: e);
+    }
+  }
+
+  void _onPlaybackRestart() {
+    // Seeks also restart playback; the preset is applied once per file.
+    if (_appliedGeneration == _fileGeneration) return;
+    final generation = _fileGeneration;
+    _appliedGeneration = generation;
+    _enqueue(() async {
+      if (!available.value) await _checkOutput();
+      if (_disposed || !available.value || generation != _fileGeneration) return;
+      final type = await _detectContentType();
+      if (_disposed || generation != _fileGeneration) return;
+      contentType.value = type;
+      final values = presets.activePreset.valuesFor(type);
+      if (values.isEmpty && _live.isEmpty) return;
+      await _applyInternal(values);
+      appLogger.d('Picture tuner: applied "${presets.active}" for ${type.name} (${values.length} values)');
+    });
+  }
+
+  Future<PictureContentType> _detectContentType() async {
+    final results = await Future.wait([
+      _read('video-params/gamma'),
+      _read('current-tracks/video/dolby-vision-profile'),
+      _read('video-params/scene-max-r'),
+      _read('video-params/scene-max-g'),
+      _read('video-params/scene-max-b'),
+    ]);
+    return detectPictureContentType(gamma: results[0], dolbyVisionProfile: results[1], sceneMax: results.sublist(2));
+  }
+
+  Future<String?> _read(String property) async {
+    try {
+      return await player.getProperty(property);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Reads a property for the panel (stats, video facts); null when mpv has none.
+  Future<String?> read(String property) => _read(property);
+
+  /// Reads what mpv holds now for every tuner row, once, before the tuner
+  /// writes anything; the panel shows these as the defaults.
+  Future<void> ensureBaseline() => _enqueue(_captureBaseline);
+
+  Future<void> _captureBaseline() async {
+    if (_baselineCaptured) return;
+    _baselineCaptured = true;
+    for (final row in pictureTuningRows) {
+      final value = await _read(row.property);
+      if (value != null) _baseline[row.property] = value;
+    }
+  }
+
+  /// Makes [values] the tuner's values in force: writes what changed, and puts
+  /// back the baseline for anything the tuner had set that [values] leaves out.
+  Future<void> applyLive(Map<String, String> values) => _enqueue(() => _applyInternal(values));
+
+  Future<void> _applyInternal(Map<String, String> values) async {
+    if (_disposed) return;
+    await _captureBaseline();
+    final previous = _live;
+    final next = <String, String>{};
+    for (final row in pictureTuningRows) {
+      final property = row.property;
+      final value = values[property];
+      if (value != null) {
+        next[property] = value;
+        if (previous[property] != value) await _write(property, value);
+      } else if (previous.containsKey(property)) {
+        final restore = _baseline[property];
+        if (restore != null) await _write(property, restore);
+      }
+    }
+    _live = Map.unmodifiable(next);
+  }
+
+  Future<void> _write(String property, String value) async {
+    try {
+      await player.setProperty(property, value);
+    } catch (e) {
+      appLogger.w('Picture tuner: mpv refused $property=$value', error: e);
+    }
+  }
+
+  /// Turns mpv's live tone-curve drawing on or off (the panel's "Show curve").
+  Future<void> setShowCurve(bool show) => _enqueue(() => _write(toneMappingVisualizeProperty, show ? 'yes' : 'no'));
+
+  Future<void> _enqueue(Future<void> Function() action) {
+    final next = _queue.then((_) => action()).catchError((Object e, StackTrace st) {
+      appLogger.w('Picture tuner: apply failed', error: e, stackTrace: st);
+    });
+    _queue = next;
+    return next;
+  }
+
+  void dispose() {
+    _disposed = true;
+    for (final subscription in _subscriptions) {
+      unawaited(subscription.cancel());
+    }
+    _subscriptions.clear();
+    if (identical(_byPlayer[player], this)) _byPlayer[player] = null;
+    available.dispose();
+    contentType.dispose();
+  }
+}

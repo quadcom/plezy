@@ -90,6 +90,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
 	@override late final _Translations$remoteVoice$zh_Hant remoteVoice = _Translations$remoteVoice$zh_Hant._(_root);
 	@override late final _Translations$receiverVolume$zh_Hant receiverVolume = _Translations$receiverVolume$zh_Hant._(_root);
+	@override late final _Translations$pictureTuning$zh_Hant pictureTuning = _Translations$pictureTuning$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2171,6 +2172,49 @@ class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$z
 	@override String badgeLabel({required Object volume}) => '擴大機音量 ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$zh_Hant extends Translations$pictureTuning$zh {
+	_Translations$pictureTuning$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => '進階畫面';
+	@override String get settingDescription => '為播放器加入畫面調校:gpu-next 的色調映射與輸出設定';
+	@override String get title => '畫面調校';
+	@override String get preset => '預設組合';
+	@override String get notSet => '預設';
+	@override late final _Translations$pictureTuning$groups$zh_Hant groups = _Translations$pictureTuning$groups$zh_Hant._(_root);
+	@override late final _Translations$pictureTuning$rows$zh_Hant rows = _Translations$pictureTuning$rows$zh_Hant._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => '正在等待畫面…';
+	@override String mastered({required Object nits}) => '母帶 ${nits} 尼特';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => '輸出:HDR';
+	@override String get outputSdr => '輸出:SDR';
+	@override String get hdrHintNote => 'Windows HDR 已開啟,目標色域與伽瑪僅作提示';
+	@override String get gpuPerFrame => '每格 GPU';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} 毫秒 / ${budget} 毫秒';
+	@override String get tooHeavy => '正在掉格。這些設定對這台電腦可能太重。';
+	@override String get compare => 'A/B 比較';
+	@override String get showingEdits => '顯示:你的修改 (A)';
+	@override String get showingSaved => '顯示:已儲存的畫面 (B)';
+	@override String get showCurve => '顯示曲線';
+	@override String get save => '儲存';
+	@override String get saveAs => '另存為…';
+	@override String get saveAsTitle => '另存為新的預設組合';
+	@override String get presetName => '預設組合名稱';
+	@override String get reset => '重設';
+	@override String saved({required Object name}) => '已儲存至 ${name}';
+	@override String get unsavedTitle => '保留這些修改嗎?';
+	@override String get keepForFilm => '僅此片保留';
+	@override String get discard => '捨棄';
+	@override String get okResetsHint => '在數值上按 OK 可恢復預設';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$zh_Hant extends Translations$common$ratingSource$zh {
 	_Translations$common$ratingSource$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2893,6 +2937,52 @@ class _Translations$services$libraryFilter$zh_Hant extends Translations$services
 	@override String get modeHintWhitelist => '僅同步下方已勾選的媒體庫。';
 	@override String get libraries => '媒體庫';
 	@override String get noLibraries => '沒有可用的媒體庫';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$zh_Hant extends Translations$pictureTuning$groups$zh {
+	_Translations$pictureTuning$groups$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => '輸出';
+	@override String get toneCurve => '色調曲線';
+	@override String get sceneMeasuring => '場景測量';
+	@override String get contrast => '對比';
+	@override String get colour => '色彩';
+	@override String get cleanUp => '清理';
+	@override String get basic => '基本';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$zh_Hant extends Translations$pictureTuning$rows$zh {
+	_Translations$pictureTuning$rows$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => '目標峰值';
+	@override String get targetContrast => '目標對比';
+	@override String get targetPrim => '目標色域';
+	@override String get targetTrc => '目標伽瑪';
+	@override String get toneMapping => '曲線';
+	@override String get toneMappingParam => '曲線強度';
+	@override String get hdrComputePeak => '逐場景測量';
+	@override String get hdrPeakPercentile => '峰值百分位';
+	@override String get hdrPeakDecayRate => '峰值平滑';
+	@override String get hdrSceneThresholdLow => '場景切換(低)';
+	@override String get hdrSceneThresholdHigh => '場景切換(高)';
+	@override String get hdrContrastRecovery => '對比恢復';
+	@override String get hdrContrastSmoothness => '恢復平滑度';
+	@override String get gamutMappingMode => '色域映射';
+	@override String get deband => '去色帶';
+	@override String get debandIterations => '去色帶次數';
+	@override String get debandThreshold => '去色帶強度';
+	@override String get brightness => '亮度';
+	@override String get contrast => '對比';
+	@override String get saturation => '飽和度';
+	@override String get gamma => '伽瑪';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -4860,6 +4950,66 @@ extension on TranslationsZhHant {
 			'receiverVolume.unreachable' => '無法連上擴大機',
 			'receiverVolume.muted' => '靜音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '擴大機音量 ${volume}',
+			'pictureTuning.settingTitle' => '進階畫面',
+			'pictureTuning.settingDescription' => '為播放器加入畫面調校:gpu-next 的色調映射與輸出設定',
+			'pictureTuning.title' => '畫面調校',
+			'pictureTuning.preset' => '預設組合',
+			'pictureTuning.notSet' => '預設',
+			'pictureTuning.groups.output' => '輸出',
+			'pictureTuning.groups.toneCurve' => '色調曲線',
+			'pictureTuning.groups.sceneMeasuring' => '場景測量',
+			'pictureTuning.groups.contrast' => '對比',
+			'pictureTuning.groups.colour' => '色彩',
+			'pictureTuning.groups.cleanUp' => '清理',
+			'pictureTuning.groups.basic' => '基本',
+			'pictureTuning.rows.targetPeak' => '目標峰值',
+			'pictureTuning.rows.targetContrast' => '目標對比',
+			'pictureTuning.rows.targetPrim' => '目標色域',
+			'pictureTuning.rows.targetTrc' => '目標伽瑪',
+			'pictureTuning.rows.toneMapping' => '曲線',
+			'pictureTuning.rows.toneMappingParam' => '曲線強度',
+			'pictureTuning.rows.hdrComputePeak' => '逐場景測量',
+			'pictureTuning.rows.hdrPeakPercentile' => '峰值百分位',
+			'pictureTuning.rows.hdrPeakDecayRate' => '峰值平滑',
+			'pictureTuning.rows.hdrSceneThresholdLow' => '場景切換(低)',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => '場景切換(高)',
+			'pictureTuning.rows.hdrContrastRecovery' => '對比恢復',
+			'pictureTuning.rows.hdrContrastSmoothness' => '恢復平滑度',
+			'pictureTuning.rows.gamutMappingMode' => '色域映射',
+			'pictureTuning.rows.deband' => '去色帶',
+			'pictureTuning.rows.debandIterations' => '去色帶次數',
+			'pictureTuning.rows.debandThreshold' => '去色帶強度',
+			'pictureTuning.rows.brightness' => '亮度',
+			'pictureTuning.rows.contrast' => '對比',
+			'pictureTuning.rows.saturation' => '飽和度',
+			'pictureTuning.rows.gamma' => '伽瑪',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => '正在等待畫面…',
+			'pictureTuning.mastered' => ({required Object nits}) => '母帶 ${nits} 尼特',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => '輸出:HDR',
+			'pictureTuning.outputSdr' => '輸出:SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR 已開啟,目標色域與伽瑪僅作提示',
+			'pictureTuning.gpuPerFrame' => '每格 GPU',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} 毫秒 / ${budget} 毫秒',
+			'pictureTuning.tooHeavy' => '正在掉格。這些設定對這台電腦可能太重。',
+			'pictureTuning.compare' => 'A/B 比較',
+			'pictureTuning.showingEdits' => '顯示:你的修改 (A)',
+			'pictureTuning.showingSaved' => '顯示:已儲存的畫面 (B)',
+			'pictureTuning.showCurve' => '顯示曲線',
+			'pictureTuning.save' => '儲存',
+			'pictureTuning.saveAs' => '另存為…',
+			'pictureTuning.saveAsTitle' => '另存為新的預設組合',
+			'pictureTuning.presetName' => '預設組合名稱',
+			'pictureTuning.reset' => '重設',
+			'pictureTuning.saved' => ({required Object name}) => '已儲存至 ${name}',
+			'pictureTuning.unsavedTitle' => '保留這些修改嗎?',
+			'pictureTuning.keepForFilm' => '僅此片保留',
+			'pictureTuning.discard' => '捨棄',
+			'pictureTuning.okResetsHint' => '在數值上按 OK 可恢復預設',
 			_ => null,
 		};
 	}

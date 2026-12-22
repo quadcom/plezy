@@ -20,6 +20,7 @@ import 'base_shared_preferences_service.dart';
 import 'sensitive_prefs.dart';
 import 'device_performance.dart';
 import 'shortcut_action.dart';
+import 'picture_tuning/picture_tuning_presets.dart';
 export 'base_shared_preferences_service.dart'
     show
         Pref,
@@ -922,6 +923,20 @@ class SettingsService extends BaseSharedPreferencesService {
   static const receiverAddress = StringPref('receiver_address', defaultValue: '');
   static const receiverPort = IntPref('receiver_port', defaultValue: 60128);
 
+  /// Windows, gpu-next only: shows the player's picture tuner (PLAN_SHA_93).
+  /// Off = no tuner row and today's playback exactly; only the theater PC turns
+  /// it on.
+  static const advancedPicture = BoolPref('advanced_picture');
+
+  /// The picture tuner's presets (PLAN_SHA_93): which one is active and the
+  /// values each holds per content type. Device-local, never exported.
+  static final pictureTuningPresets = JsonPref<PictureTuningPresets>(
+    'picture_tuning_presets',
+    defaultValue: PictureTuningPresets.empty,
+    encode: (v) => json.encode(v.toJson()),
+    decode: PictureTuningPresets.fromJson,
+  );
+
   static const playbackBufferTier = EnumPref<PlaybackBufferTier>(
     'playback_buffer_tier',
     values: PlaybackBufferTier.values,
@@ -1546,6 +1561,8 @@ class SettingsService extends BaseSharedPreferencesService {
     receiverVolumeEnabled,
     receiverAddress,
     receiverPort,
+    advancedPicture,
+    pictureTuningPresets,
   ];
 
   /// Settings that "Reset All Settings" actually resets.

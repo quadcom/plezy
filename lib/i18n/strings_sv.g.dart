@@ -89,6 +89,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
 	@override late final _Translations$remoteVoice$sv remoteVoice = _Translations$remoteVoice$sv._(_root);
 	@override late final _Translations$receiverVolume$sv receiverVolume = _Translations$receiverVolume$sv._(_root);
+	@override late final _Translations$pictureTuning$sv pictureTuning = _Translations$pictureTuning$sv._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$sv extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Receiverns volym ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$sv extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Avancerad bild';
+	@override String get settingDescription => 'Lägger till bildjustering i spelaren: tone mapping och utdatainställningar för gpu-next';
+	@override String get title => 'Bildjustering';
+	@override String get preset => 'Förinställning';
+	@override String get notSet => 'Standard';
+	@override late final _Translations$pictureTuning$groups$sv groups = _Translations$pictureTuning$groups$sv._(_root);
+	@override late final _Translations$pictureTuning$rows$sv rows = _Translations$pictureTuning$rows$sv._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Väntar på bilden…';
+	@override String mastered({required Object nits}) => 'Mastrad i ${nits} nits';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Utdata: HDR';
+	@override String get outputSdr => 'Utdata: SDR';
+	@override String get hdrHintNote => 'Windows HDR är på, så målfärger och gamma är bara tips';
+	@override String get gpuPerFrame => 'GPU per bildruta';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms av ${budget} ms';
+	@override String get tooHeavy => 'Bildrutor tappas. Inställningarna kan vara för tunga för den här datorn.';
+	@override String get compare => 'Jämför A/B';
+	@override String get showingEdits => 'Visar: dina ändringar (A)';
+	@override String get showingSaved => 'Visar: sparat utseende (B)';
+	@override String get showCurve => 'Visa kurva';
+	@override String get save => 'Spara';
+	@override String get saveAs => 'Spara som…';
+	@override String get saveAsTitle => 'Spara som ny förinställning';
+	@override String get presetName => 'Namn på förinställning';
+	@override String get reset => 'Återställ';
+	@override String saved({required Object name}) => 'Sparat i ${name}';
+	@override String get unsavedTitle => 'Behålla ändringarna?';
+	@override String get keepForFilm => 'Behåll för den här filmen';
+	@override String get discard => 'Kasta';
+	@override String get okResetsHint => 'OK på ett tal återställer det till standard';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$sv extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$sv extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synkronisera endast de bibliotek som markeras nedan.';
 	@override String get libraries => 'Bibliotek';
 	@override String get noLibraries => 'Inga bibliotek tillgängliga';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$sv extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Utdata';
+	@override String get toneCurve => 'Tonkurva';
+	@override String get sceneMeasuring => 'Scenmätning';
+	@override String get contrast => 'Kontrast';
+	@override String get colour => 'Färg';
+	@override String get cleanUp => 'Uppstädning';
+	@override String get basic => 'Grundläggande';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$sv extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Måltopp';
+	@override String get targetContrast => 'Målkontrast';
+	@override String get targetPrim => 'Målfärger';
+	@override String get targetTrc => 'Målgamma';
+	@override String get toneMapping => 'Kurva';
+	@override String get toneMappingParam => 'Kurvstyrka';
+	@override String get hdrComputePeak => 'Mät varje scen';
+	@override String get hdrPeakPercentile => 'Topppercentil';
+	@override String get hdrPeakDecayRate => 'Toppdämpning';
+	@override String get hdrSceneThresholdLow => 'Scenbyte, låg';
+	@override String get hdrSceneThresholdHigh => 'Scenbyte, hög';
+	@override String get hdrContrastRecovery => 'Kontraståterställning';
+	@override String get hdrContrastSmoothness => 'Mjukhet för återställning';
+	@override String get gamutMappingMode => 'Gamutmappning';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Debanding-pass';
+	@override String get debandThreshold => 'Debanding-styrka';
+	@override String get brightness => 'Ljusstyrka';
+	@override String get contrast => 'Kontrast';
+	@override String get saturation => 'Mättnad';
+	@override String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <sv>.
@@ -4870,6 +4960,66 @@ extension on TranslationsSv {
 			'receiverVolume.unreachable' => 'Kunde inte nå receivern',
 			'receiverVolume.muted' => 'Ljud av',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverns volym ${volume}',
+			'pictureTuning.settingTitle' => 'Avancerad bild',
+			'pictureTuning.settingDescription' => 'Lägger till bildjustering i spelaren: tone mapping och utdatainställningar för gpu-next',
+			'pictureTuning.title' => 'Bildjustering',
+			'pictureTuning.preset' => 'Förinställning',
+			'pictureTuning.notSet' => 'Standard',
+			'pictureTuning.groups.output' => 'Utdata',
+			'pictureTuning.groups.toneCurve' => 'Tonkurva',
+			'pictureTuning.groups.sceneMeasuring' => 'Scenmätning',
+			'pictureTuning.groups.contrast' => 'Kontrast',
+			'pictureTuning.groups.colour' => 'Färg',
+			'pictureTuning.groups.cleanUp' => 'Uppstädning',
+			'pictureTuning.groups.basic' => 'Grundläggande',
+			'pictureTuning.rows.targetPeak' => 'Måltopp',
+			'pictureTuning.rows.targetContrast' => 'Målkontrast',
+			'pictureTuning.rows.targetPrim' => 'Målfärger',
+			'pictureTuning.rows.targetTrc' => 'Målgamma',
+			'pictureTuning.rows.toneMapping' => 'Kurva',
+			'pictureTuning.rows.toneMappingParam' => 'Kurvstyrka',
+			'pictureTuning.rows.hdrComputePeak' => 'Mät varje scen',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Topppercentil',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Toppdämpning',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Scenbyte, låg',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Scenbyte, hög',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Kontraståterställning',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Mjukhet för återställning',
+			'pictureTuning.rows.gamutMappingMode' => 'Gamutmappning',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Debanding-pass',
+			'pictureTuning.rows.debandThreshold' => 'Debanding-styrka',
+			'pictureTuning.rows.brightness' => 'Ljusstyrka',
+			'pictureTuning.rows.contrast' => 'Kontrast',
+			'pictureTuning.rows.saturation' => 'Mättnad',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Väntar på bilden…',
+			'pictureTuning.mastered' => ({required Object nits}) => 'Mastrad i ${nits} nits',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Utdata: HDR',
+			'pictureTuning.outputSdr' => 'Utdata: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR är på, så målfärger och gamma är bara tips',
+			'pictureTuning.gpuPerFrame' => 'GPU per bildruta',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms av ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Bildrutor tappas. Inställningarna kan vara för tunga för den här datorn.',
+			'pictureTuning.compare' => 'Jämför A/B',
+			'pictureTuning.showingEdits' => 'Visar: dina ändringar (A)',
+			'pictureTuning.showingSaved' => 'Visar: sparat utseende (B)',
+			'pictureTuning.showCurve' => 'Visa kurva',
+			'pictureTuning.save' => 'Spara',
+			'pictureTuning.saveAs' => 'Spara som…',
+			'pictureTuning.saveAsTitle' => 'Spara som ny förinställning',
+			'pictureTuning.presetName' => 'Namn på förinställning',
+			'pictureTuning.reset' => 'Återställ',
+			'pictureTuning.saved' => ({required Object name}) => 'Sparat i ${name}',
+			'pictureTuning.unsavedTitle' => 'Behålla ändringarna?',
+			'pictureTuning.keepForFilm' => 'Behåll för den här filmen',
+			'pictureTuning.discard' => 'Kasta',
+			'pictureTuning.okResetsHint' => 'OK på ett tal återställer det till standard',
 			_ => null,
 		};
 	}

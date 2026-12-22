@@ -89,6 +89,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
 	@override late final _Translations$remoteVoice$tr remoteVoice = _Translations$remoteVoice$tr._(_root);
 	@override late final _Translations$receiverVolume$tr receiverVolume = _Translations$receiverVolume$tr._(_root);
+	@override late final _Translations$pictureTuning$tr pictureTuning = _Translations$pictureTuning$tr._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Alıcı ses düzeyi ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$tr extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Gelişmiş görüntü';
+	@override String get settingDescription => 'Oynatıcıya görüntü ayarı ekler: gpu-next için ton eşleme ve çıkış ayarları';
+	@override String get title => 'Görüntü ayarı';
+	@override String get preset => 'Ön ayar';
+	@override String get notSet => 'Varsayılan';
+	@override late final _Translations$pictureTuning$groups$tr groups = _Translations$pictureTuning$groups$tr._(_root);
+	@override late final _Translations$pictureTuning$rows$tr rows = _Translations$pictureTuning$rows$tr._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Görüntü bekleniyor…';
+	@override String mastered({required Object nits}) => '${nits} nit ile masterlandı';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Çıkış: HDR';
+	@override String get outputSdr => 'Çıkış: SDR';
+	@override String get hdrHintNote => 'Windows HDR açık, bu yüzden hedef renkler ve gama yalnızca ipucudur';
+	@override String get gpuPerFrame => 'Kare başına GPU';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms / ${budget} ms';
+	@override String get tooHeavy => 'Kareler düşüyor. Bu ayarlar bu bilgisayar için fazla ağır olabilir.';
+	@override String get compare => 'A/B karşılaştır';
+	@override String get showingEdits => 'Gösterilen: değişiklikleriniz (A)';
+	@override String get showingSaved => 'Gösterilen: kayıtlı görünüm (B)';
+	@override String get showCurve => 'Eğriyi göster';
+	@override String get save => 'Kaydet';
+	@override String get saveAs => 'Farklı kaydet…';
+	@override String get saveAsTitle => 'Yeni ön ayar olarak kaydet';
+	@override String get presetName => 'Ön ayar adı';
+	@override String get reset => 'Sıfırla';
+	@override String saved({required Object name}) => '${name} içine kaydedildi';
+	@override String get unsavedTitle => 'Bu değişiklikler kalsın mı?';
+	@override String get keepForFilm => 'Bu film için kalsın';
+	@override String get discard => 'Vazgeç';
+	@override String get okResetsHint => 'Bir sayıda OK onu varsayılana döndürür';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$tr extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$tr extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Yalnızca aşağıda işaretlenen kitaplıkları eşitle.';
 	@override String get libraries => 'Kitaplıklar';
 	@override String get noLibraries => 'Kitaplık bulunmuyor';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$tr extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Çıkış';
+	@override String get toneCurve => 'Ton eğrisi';
+	@override String get sceneMeasuring => 'Sahne ölçümü';
+	@override String get contrast => 'Kontrast';
+	@override String get colour => 'Renk';
+	@override String get cleanUp => 'Temizleme';
+	@override String get basic => 'Temel';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$tr extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Hedef tepe';
+	@override String get targetContrast => 'Hedef kontrast';
+	@override String get targetPrim => 'Hedef renkler';
+	@override String get targetTrc => 'Hedef gama';
+	@override String get toneMapping => 'Eğri';
+	@override String get toneMappingParam => 'Eğri gücü';
+	@override String get hdrComputePeak => 'Her sahneyi ölç';
+	@override String get hdrPeakPercentile => 'Tepe yüzdeliği';
+	@override String get hdrPeakDecayRate => 'Tepe yumuşatma';
+	@override String get hdrSceneThresholdLow => 'Sahne geçişi, alt';
+	@override String get hdrSceneThresholdHigh => 'Sahne geçişi, üst';
+	@override String get hdrContrastRecovery => 'Kontrast kurtarma';
+	@override String get hdrContrastSmoothness => 'Kurtarma yumuşaklığı';
+	@override String get gamutMappingMode => 'Gamut eşleme';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Debanding geçişleri';
+	@override String get debandThreshold => 'Debanding gücü';
+	@override String get brightness => 'Parlaklık';
+	@override String get contrast => 'Kontrast';
+	@override String get saturation => 'Doygunluk';
+	@override String get gamma => 'Gama';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -4870,6 +4960,66 @@ extension on TranslationsTr {
 			'receiverVolume.unreachable' => 'Alıcıya ulaşılamadı',
 			'receiverVolume.muted' => 'Sessiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Alıcı ses düzeyi ${volume}',
+			'pictureTuning.settingTitle' => 'Gelişmiş görüntü',
+			'pictureTuning.settingDescription' => 'Oynatıcıya görüntü ayarı ekler: gpu-next için ton eşleme ve çıkış ayarları',
+			'pictureTuning.title' => 'Görüntü ayarı',
+			'pictureTuning.preset' => 'Ön ayar',
+			'pictureTuning.notSet' => 'Varsayılan',
+			'pictureTuning.groups.output' => 'Çıkış',
+			'pictureTuning.groups.toneCurve' => 'Ton eğrisi',
+			'pictureTuning.groups.sceneMeasuring' => 'Sahne ölçümü',
+			'pictureTuning.groups.contrast' => 'Kontrast',
+			'pictureTuning.groups.colour' => 'Renk',
+			'pictureTuning.groups.cleanUp' => 'Temizleme',
+			'pictureTuning.groups.basic' => 'Temel',
+			'pictureTuning.rows.targetPeak' => 'Hedef tepe',
+			'pictureTuning.rows.targetContrast' => 'Hedef kontrast',
+			'pictureTuning.rows.targetPrim' => 'Hedef renkler',
+			'pictureTuning.rows.targetTrc' => 'Hedef gama',
+			'pictureTuning.rows.toneMapping' => 'Eğri',
+			'pictureTuning.rows.toneMappingParam' => 'Eğri gücü',
+			'pictureTuning.rows.hdrComputePeak' => 'Her sahneyi ölç',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Tepe yüzdeliği',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Tepe yumuşatma',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Sahne geçişi, alt',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Sahne geçişi, üst',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Kontrast kurtarma',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Kurtarma yumuşaklığı',
+			'pictureTuning.rows.gamutMappingMode' => 'Gamut eşleme',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Debanding geçişleri',
+			'pictureTuning.rows.debandThreshold' => 'Debanding gücü',
+			'pictureTuning.rows.brightness' => 'Parlaklık',
+			'pictureTuning.rows.contrast' => 'Kontrast',
+			'pictureTuning.rows.saturation' => 'Doygunluk',
+			'pictureTuning.rows.gamma' => 'Gama',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Görüntü bekleniyor…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits} nit ile masterlandı',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Çıkış: HDR',
+			'pictureTuning.outputSdr' => 'Çıkış: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR açık, bu yüzden hedef renkler ve gama yalnızca ipucudur',
+			'pictureTuning.gpuPerFrame' => 'Kare başına GPU',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms / ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Kareler düşüyor. Bu ayarlar bu bilgisayar için fazla ağır olabilir.',
+			'pictureTuning.compare' => 'A/B karşılaştır',
+			'pictureTuning.showingEdits' => 'Gösterilen: değişiklikleriniz (A)',
+			'pictureTuning.showingSaved' => 'Gösterilen: kayıtlı görünüm (B)',
+			'pictureTuning.showCurve' => 'Eğriyi göster',
+			'pictureTuning.save' => 'Kaydet',
+			'pictureTuning.saveAs' => 'Farklı kaydet…',
+			'pictureTuning.saveAsTitle' => 'Yeni ön ayar olarak kaydet',
+			'pictureTuning.presetName' => 'Ön ayar adı',
+			'pictureTuning.reset' => 'Sıfırla',
+			'pictureTuning.saved' => ({required Object name}) => '${name} içine kaydedildi',
+			'pictureTuning.unsavedTitle' => 'Bu değişiklikler kalsın mı?',
+			'pictureTuning.keepForFilm' => 'Bu film için kalsın',
+			'pictureTuning.discard' => 'Vazgeç',
+			'pictureTuning.okResetsHint' => 'Bir sayıda OK onu varsayılana döndürür',
 			_ => null,
 		};
 	}

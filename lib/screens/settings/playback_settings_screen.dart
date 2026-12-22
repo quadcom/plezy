@@ -79,6 +79,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
                 if (Platform.isAndroid && PlatformDetector.isTV()) _oldSchoolMatchSourceOnBarTile(),
                 if (Platform.isWindows) _matchRefreshRateTile(),
                 if (Platform.isWindows) _matchDynamicRangeTile(),
+                if (Platform.isWindows) _advancedPictureTile(),
                 if (showDisplaySwitchDelay) _displaySwitchDelayTile(),
                 if (Platform.isAndroid) _dvConversionModeTile(),
                 // mpv-only (#2149): ExoPlayer has no filter chain, so the
@@ -503,6 +504,13 @@ class PlaybackSettingsScreen extends StatelessWidget {
     icon: Symbols.hdr_on_rounded,
     title: t.settings.matchDynamicRange,
     subtitle: t.settings.matchDynamicRangeDescription,
+  );
+
+  Widget _advancedPictureTile() => SettingSwitchTile(
+    pref: SettingsService.advancedPicture,
+    icon: Symbols.tune_rounded,
+    title: t.pictureTuning.settingTitle,
+    subtitle: t.pictureTuning.settingDescription,
   );
 
   Widget _deinterlaceTile() => SettingSwitchTile(

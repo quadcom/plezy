@@ -96,6 +96,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$iptv$en iptv = Translations$iptv$en.internal(_root);
 	late final Translations$remoteVoice$en remoteVoice = Translations$remoteVoice$en.internal(_root);
 	late final Translations$receiverVolume$en receiverVolume = Translations$receiverVolume$en.internal(_root);
+	late final Translations$pictureTuning$en pictureTuning = Translations$pictureTuning$en.internal(_root);
 }
 
 // Path: app
@@ -6159,6 +6160,114 @@ class Translations$receiverVolume$en {
 	String badgeLabel({required Object volume}) => 'Receiver volume ${volume}';
 }
 
+// Path: pictureTuning
+class Translations$pictureTuning$en {
+	Translations$pictureTuning$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Advanced picture'
+	String get settingTitle => 'Advanced picture';
+
+	/// en: 'Adds Picture tuning to the player: tone mapping and output settings for gpu-next'
+	String get settingDescription => 'Adds Picture tuning to the player: tone mapping and output settings for gpu-next';
+
+	/// en: 'Picture tuning'
+	String get title => 'Picture tuning';
+
+	/// en: 'Preset'
+	String get preset => 'Preset';
+
+	/// en: 'Default'
+	String get notSet => 'Default';
+
+	late final Translations$pictureTuning$groups$en groups = Translations$pictureTuning$groups$en.internal(_root);
+	late final Translations$pictureTuning$rows$en rows = Translations$pictureTuning$rows$en.internal(_root);
+
+	/// en: 'SDR'
+	String get typeSdr => 'SDR';
+
+	/// en: 'HDR10'
+	String get typeHdr => 'HDR10';
+
+	/// en: 'HDR10+'
+	String get typeHdr10Plus => 'HDR10+';
+
+	/// en: 'Dolby Vision'
+	String get typeDolbyVision => 'Dolby Vision';
+
+	/// en: 'Waiting for the picture…'
+	String get waiting => 'Waiting for the picture…';
+
+	/// en: 'Mastered ${nits} nits'
+	String mastered({required Object nits}) => 'Mastered ${nits} nits';
+
+	/// en: 'MaxCLL ${value}'
+	String maxCll({required Object value}) => 'MaxCLL ${value}';
+
+	/// en: 'Output: HDR'
+	String get outputHdr => 'Output: HDR';
+
+	/// en: 'Output: SDR'
+	String get outputSdr => 'Output: SDR';
+
+	/// en: 'Windows HDR is on, so target colours and gamma are only hints'
+	String get hdrHintNote => 'Windows HDR is on, so target colours and gamma are only hints';
+
+	/// en: 'GPU per frame'
+	String get gpuPerFrame => 'GPU per frame';
+
+	/// en: '${used} ms of ${budget} ms'
+	String gpuTime({required Object used, required Object budget}) => '${used} ms of ${budget} ms';
+
+	/// en: 'Frames are being dropped. These settings may be too heavy for this PC.'
+	String get tooHeavy => 'Frames are being dropped. These settings may be too heavy for this PC.';
+
+	/// en: 'Compare A/B'
+	String get compare => 'Compare A/B';
+
+	/// en: 'Showing: your edits (A)'
+	String get showingEdits => 'Showing: your edits (A)';
+
+	/// en: 'Showing: saved look (B)'
+	String get showingSaved => 'Showing: saved look (B)';
+
+	/// en: 'Show curve'
+	String get showCurve => 'Show curve';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Save as…'
+	String get saveAs => 'Save as…';
+
+	/// en: 'Save as a new preset'
+	String get saveAsTitle => 'Save as a new preset';
+
+	/// en: 'Preset name'
+	String get presetName => 'Preset name';
+
+	/// en: 'Reset'
+	String get reset => 'Reset';
+
+	/// en: 'Saved to ${name}'
+	String saved({required Object name}) => 'Saved to ${name}';
+
+	/// en: 'Keep these changes?'
+	String get unsavedTitle => 'Keep these changes?';
+
+	/// en: 'Keep for this film'
+	String get keepForFilm => 'Keep for this film';
+
+	/// en: 'Discard'
+	String get discard => 'Discard';
+
+	/// en: 'OK on a number puts it back to the default'
+	String get okResetsHint => 'OK on a number puts it back to the default';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -7948,6 +8057,108 @@ class Translations$services$libraryFilter$en {
 
 	/// en: 'No libraries available'
 	String get noLibraries => 'No libraries available';
+}
+
+// Path: pictureTuning.groups
+class Translations$pictureTuning$groups$en {
+	Translations$pictureTuning$groups$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Output'
+	String get output => 'Output';
+
+	/// en: 'Tone curve'
+	String get toneCurve => 'Tone curve';
+
+	/// en: 'Scene measuring'
+	String get sceneMeasuring => 'Scene measuring';
+
+	/// en: 'Contrast'
+	String get contrast => 'Contrast';
+
+	/// en: 'Colour'
+	String get colour => 'Colour';
+
+	/// en: 'Clean-up'
+	String get cleanUp => 'Clean-up';
+
+	/// en: 'Basic'
+	String get basic => 'Basic';
+}
+
+// Path: pictureTuning.rows
+class Translations$pictureTuning$rows$en {
+	Translations$pictureTuning$rows$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Target peak'
+	String get targetPeak => 'Target peak';
+
+	/// en: 'Target contrast'
+	String get targetContrast => 'Target contrast';
+
+	/// en: 'Target colours'
+	String get targetPrim => 'Target colours';
+
+	/// en: 'Target gamma'
+	String get targetTrc => 'Target gamma';
+
+	/// en: 'Curve'
+	String get toneMapping => 'Curve';
+
+	/// en: 'Curve strength'
+	String get toneMappingParam => 'Curve strength';
+
+	/// en: 'Measure each scene'
+	String get hdrComputePeak => 'Measure each scene';
+
+	/// en: 'Peak percentile'
+	String get hdrPeakPercentile => 'Peak percentile';
+
+	/// en: 'Peak smoothing'
+	String get hdrPeakDecayRate => 'Peak smoothing';
+
+	/// en: 'Scene cut, low'
+	String get hdrSceneThresholdLow => 'Scene cut, low';
+
+	/// en: 'Scene cut, high'
+	String get hdrSceneThresholdHigh => 'Scene cut, high';
+
+	/// en: 'Contrast recovery'
+	String get hdrContrastRecovery => 'Contrast recovery';
+
+	/// en: 'Recovery smoothness'
+	String get hdrContrastSmoothness => 'Recovery smoothness';
+
+	/// en: 'Gamut mapping'
+	String get gamutMappingMode => 'Gamut mapping';
+
+	/// en: 'Deband'
+	String get deband => 'Deband';
+
+	/// en: 'Deband passes'
+	String get debandIterations => 'Deband passes';
+
+	/// en: 'Deband strength'
+	String get debandThreshold => 'Deband strength';
+
+	/// en: 'Brightness'
+	String get brightness => 'Brightness';
+
+	/// en: 'Contrast'
+	String get contrast => 'Contrast';
+
+	/// en: 'Saturation'
+	String get saturation => 'Saturation';
+
+	/// en: 'Gamma'
+	String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10248,6 +10459,66 @@ extension on Translations {
 			'receiverVolume.unreachable' => 'Couldn\'t reach the receiver',
 			'receiverVolume.muted' => 'Muted',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver volume ${volume}',
+			'pictureTuning.settingTitle' => 'Advanced picture',
+			'pictureTuning.settingDescription' => 'Adds Picture tuning to the player: tone mapping and output settings for gpu-next',
+			'pictureTuning.title' => 'Picture tuning',
+			'pictureTuning.preset' => 'Preset',
+			'pictureTuning.notSet' => 'Default',
+			'pictureTuning.groups.output' => 'Output',
+			'pictureTuning.groups.toneCurve' => 'Tone curve',
+			'pictureTuning.groups.sceneMeasuring' => 'Scene measuring',
+			'pictureTuning.groups.contrast' => 'Contrast',
+			'pictureTuning.groups.colour' => 'Colour',
+			'pictureTuning.groups.cleanUp' => 'Clean-up',
+			'pictureTuning.groups.basic' => 'Basic',
+			'pictureTuning.rows.targetPeak' => 'Target peak',
+			'pictureTuning.rows.targetContrast' => 'Target contrast',
+			'pictureTuning.rows.targetPrim' => 'Target colours',
+			'pictureTuning.rows.targetTrc' => 'Target gamma',
+			'pictureTuning.rows.toneMapping' => 'Curve',
+			'pictureTuning.rows.toneMappingParam' => 'Curve strength',
+			'pictureTuning.rows.hdrComputePeak' => 'Measure each scene',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Peak percentile',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Peak smoothing',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Scene cut, low',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Scene cut, high',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Contrast recovery',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Recovery smoothness',
+			'pictureTuning.rows.gamutMappingMode' => 'Gamut mapping',
+			'pictureTuning.rows.deband' => 'Deband',
+			'pictureTuning.rows.debandIterations' => 'Deband passes',
+			'pictureTuning.rows.debandThreshold' => 'Deband strength',
+			'pictureTuning.rows.brightness' => 'Brightness',
+			'pictureTuning.rows.contrast' => 'Contrast',
+			'pictureTuning.rows.saturation' => 'Saturation',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Waiting for the picture…',
+			'pictureTuning.mastered' => ({required Object nits}) => 'Mastered ${nits} nits',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Output: HDR',
+			'pictureTuning.outputSdr' => 'Output: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR is on, so target colours and gamma are only hints',
+			'pictureTuning.gpuPerFrame' => 'GPU per frame',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms of ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Frames are being dropped. These settings may be too heavy for this PC.',
+			'pictureTuning.compare' => 'Compare A/B',
+			'pictureTuning.showingEdits' => 'Showing: your edits (A)',
+			'pictureTuning.showingSaved' => 'Showing: saved look (B)',
+			'pictureTuning.showCurve' => 'Show curve',
+			'pictureTuning.save' => 'Save',
+			'pictureTuning.saveAs' => 'Save as…',
+			'pictureTuning.saveAsTitle' => 'Save as a new preset',
+			'pictureTuning.presetName' => 'Preset name',
+			'pictureTuning.reset' => 'Reset',
+			'pictureTuning.saved' => ({required Object name}) => 'Saved to ${name}',
+			'pictureTuning.unsavedTitle' => 'Keep these changes?',
+			'pictureTuning.keepForFilm' => 'Keep for this film',
+			'pictureTuning.discard' => 'Discard',
+			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default',
 			_ => null,
 		};
 	}

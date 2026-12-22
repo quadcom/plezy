@@ -89,6 +89,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
 	@override late final _Translations$remoteVoice$ja remoteVoice = _Translations$remoteVoice$ja._(_root);
 	@override late final _Translations$receiverVolume$ja receiverVolume = _Translations$receiverVolume$ja._(_root);
+	@override late final _Translations$pictureTuning$ja pictureTuning = _Translations$pictureTuning$ja._(_root);
 }
 
 // Path: app
@@ -2170,6 +2171,49 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'AV アンプの音量 ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$ja extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => '高度な画質';
+	@override String get settingDescription => 'プレーヤーに画質調整を追加します: gpu-next のトーンマッピングと出力設定';
+	@override String get title => '画質調整';
+	@override String get preset => 'プリセット';
+	@override String get notSet => '既定';
+	@override late final _Translations$pictureTuning$groups$ja groups = _Translations$pictureTuning$groups$ja._(_root);
+	@override late final _Translations$pictureTuning$rows$ja rows = _Translations$pictureTuning$rows$ja._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => '映像を待っています…';
+	@override String mastered({required Object nits}) => '${nits} nits でマスタリング';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => '出力: HDR';
+	@override String get outputSdr => '出力: SDR';
+	@override String get hdrHintNote => 'Windows の HDR がオンのため、目標色域とガンマはヒント扱いです';
+	@override String get gpuPerFrame => '1 フレームあたりの GPU';
+	@override String gpuTime({required Object budget, required Object used}) => '${budget} ms 中 ${used} ms';
+	@override String get tooHeavy => 'フレームが落ちています。この設定はこの PC には重すぎる可能性があります。';
+	@override String get compare => 'A/B 比較';
+	@override String get showingEdits => '表示中: あなたの変更 (A)';
+	@override String get showingSaved => '表示中: 保存した画質 (B)';
+	@override String get showCurve => 'カーブを表示';
+	@override String get save => '保存';
+	@override String get saveAs => '名前を付けて保存…';
+	@override String get saveAsTitle => '新しいプリセットとして保存';
+	@override String get presetName => 'プリセット名';
+	@override String get reset => 'リセット';
+	@override String saved({required Object name}) => '${name} に保存しました';
+	@override String get unsavedTitle => 'この変更を残しますか?';
+	@override String get keepForFilm => 'この作品だけ残す';
+	@override String get discard => '破棄';
+	@override String get okResetsHint => '数値で OK を押すと既定に戻ります';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ja extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2892,6 +2936,52 @@ class _Translations$services$libraryFilter$ja extends Translations$services$libr
 	@override String get modeHintWhitelist => '下でチェックしたライブラリのみ同期します。';
 	@override String get libraries => 'ライブラリ';
 	@override String get noLibraries => '利用できるライブラリがありません';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$ja extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => '出力';
+	@override String get toneCurve => 'トーンカーブ';
+	@override String get sceneMeasuring => 'シーン測定';
+	@override String get contrast => 'コントラスト';
+	@override String get colour => '色';
+	@override String get cleanUp => 'クリーンアップ';
+	@override String get basic => '基本';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$ja extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => '目標ピーク';
+	@override String get targetContrast => '目標コントラスト';
+	@override String get targetPrim => '目標色域';
+	@override String get targetTrc => '目標ガンマ';
+	@override String get toneMapping => 'カーブ';
+	@override String get toneMappingParam => 'カーブの強さ';
+	@override String get hdrComputePeak => 'シーンごとに測定';
+	@override String get hdrPeakPercentile => 'ピークのパーセンタイル';
+	@override String get hdrPeakDecayRate => 'ピークの平滑化';
+	@override String get hdrSceneThresholdLow => 'シーン切替 (下限)';
+	@override String get hdrSceneThresholdHigh => 'シーン切替 (上限)';
+	@override String get hdrContrastRecovery => 'コントラスト回復';
+	@override String get hdrContrastSmoothness => '回復のなめらかさ';
+	@override String get gamutMappingMode => '色域マッピング';
+	@override String get deband => 'デバンド';
+	@override String get debandIterations => 'デバンドの回数';
+	@override String get debandThreshold => 'デバンドの強さ';
+	@override String get brightness => '明るさ';
+	@override String get contrast => 'コントラスト';
+	@override String get saturation => '彩度';
+	@override String get gamma => 'ガンマ';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -4859,6 +4949,66 @@ extension on TranslationsJa {
 			'receiverVolume.unreachable' => 'AV アンプに接続できません',
 			'receiverVolume.muted' => '消音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'AV アンプの音量 ${volume}',
+			'pictureTuning.settingTitle' => '高度な画質',
+			'pictureTuning.settingDescription' => 'プレーヤーに画質調整を追加します: gpu-next のトーンマッピングと出力設定',
+			'pictureTuning.title' => '画質調整',
+			'pictureTuning.preset' => 'プリセット',
+			'pictureTuning.notSet' => '既定',
+			'pictureTuning.groups.output' => '出力',
+			'pictureTuning.groups.toneCurve' => 'トーンカーブ',
+			'pictureTuning.groups.sceneMeasuring' => 'シーン測定',
+			'pictureTuning.groups.contrast' => 'コントラスト',
+			'pictureTuning.groups.colour' => '色',
+			'pictureTuning.groups.cleanUp' => 'クリーンアップ',
+			'pictureTuning.groups.basic' => '基本',
+			'pictureTuning.rows.targetPeak' => '目標ピーク',
+			'pictureTuning.rows.targetContrast' => '目標コントラスト',
+			'pictureTuning.rows.targetPrim' => '目標色域',
+			'pictureTuning.rows.targetTrc' => '目標ガンマ',
+			'pictureTuning.rows.toneMapping' => 'カーブ',
+			'pictureTuning.rows.toneMappingParam' => 'カーブの強さ',
+			'pictureTuning.rows.hdrComputePeak' => 'シーンごとに測定',
+			'pictureTuning.rows.hdrPeakPercentile' => 'ピークのパーセンタイル',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'ピークの平滑化',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'シーン切替 (下限)',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'シーン切替 (上限)',
+			'pictureTuning.rows.hdrContrastRecovery' => 'コントラスト回復',
+			'pictureTuning.rows.hdrContrastSmoothness' => '回復のなめらかさ',
+			'pictureTuning.rows.gamutMappingMode' => '色域マッピング',
+			'pictureTuning.rows.deband' => 'デバンド',
+			'pictureTuning.rows.debandIterations' => 'デバンドの回数',
+			'pictureTuning.rows.debandThreshold' => 'デバンドの強さ',
+			'pictureTuning.rows.brightness' => '明るさ',
+			'pictureTuning.rows.contrast' => 'コントラスト',
+			'pictureTuning.rows.saturation' => '彩度',
+			'pictureTuning.rows.gamma' => 'ガンマ',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => '映像を待っています…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits} nits でマスタリング',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => '出力: HDR',
+			'pictureTuning.outputSdr' => '出力: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows の HDR がオンのため、目標色域とガンマはヒント扱いです',
+			'pictureTuning.gpuPerFrame' => '1 フレームあたりの GPU',
+			'pictureTuning.gpuTime' => ({required Object budget, required Object used}) => '${budget} ms 中 ${used} ms',
+			'pictureTuning.tooHeavy' => 'フレームが落ちています。この設定はこの PC には重すぎる可能性があります。',
+			'pictureTuning.compare' => 'A/B 比較',
+			'pictureTuning.showingEdits' => '表示中: あなたの変更 (A)',
+			'pictureTuning.showingSaved' => '表示中: 保存した画質 (B)',
+			'pictureTuning.showCurve' => 'カーブを表示',
+			'pictureTuning.save' => '保存',
+			'pictureTuning.saveAs' => '名前を付けて保存…',
+			'pictureTuning.saveAsTitle' => '新しいプリセットとして保存',
+			'pictureTuning.presetName' => 'プリセット名',
+			'pictureTuning.reset' => 'リセット',
+			'pictureTuning.saved' => ({required Object name}) => '${name} に保存しました',
+			'pictureTuning.unsavedTitle' => 'この変更を残しますか?',
+			'pictureTuning.keepForFilm' => 'この作品だけ残す',
+			'pictureTuning.discard' => '破棄',
+			'pictureTuning.okResetsHint' => '数値で OK を押すと既定に戻ります',
 			_ => null,
 		};
 	}

@@ -1,5 +1,6 @@
 import 'dart:async';
 import '../services/playback_launch_observer.dart';
+import '../services/picture_tuning/picture_tuning_controller.dart';
 import '../media/ids.dart';
 import 'dart:io';
 
@@ -573,6 +574,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// known, so the last stretch of the item counts as the credits).
   Duration? _creditsStart;
   VideoVolumeController? _volumeController;
+
+  /// The picture tuner for the current player (Windows, "Advanced picture" on;
+  /// local/plans/tone-map-tuner.md).
+  PictureTuningController? _pictureTuning;
   bool _isPlayerInitialized = false;
   String? _playerInitializationError;
 
@@ -1697,6 +1702,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     controller.dispose();
   }
 
+  void _disposePictureTuningForPlayer(Player currentPlayer) {
+    final controller = _pictureTuning;
+    if (controller == null || !identical(controller.player, currentPlayer)) return;
+    _pictureTuning = null;
+    controller.dispose();
+  }
+
   Future<void> _disposePlayerInitializationAttempt(Player attemptPlayer) async {
     if (!mounted || _shuttingDown) {
       // The route's teardown owns collaborators now. A late initializer may
@@ -1707,6 +1719,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     }
     _transitionGate.bumpGeneration();
     _disposeVolumeControllerForPlayer(attemptPlayer);
+    _disposePictureTuningForPlayer(attemptPlayer);
     if (identical(player, attemptPlayer)) {
       player = null;
     }
@@ -2150,6 +2163,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         } catch (e) {
           appLogger.w('Failed to set MPV property ${entry.key}', error: e);
         }
+      }
+
+      // The picture tuner applies its preset after the first frame of each
+      // file, so it always lands on top of the custom config above.
+      if (Platform.isWindows && settingsService.read(SettingsService.advancedPicture)) {
+        _pictureTuning?.dispose();
+        _pictureTuning = PictureTuningController(player: currentPlayer, settings: settingsService)..attach();
       }
 
       final maxVolume = settingsService.read(SettingsService.maxVolume);
@@ -2627,6 +2647,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     final volumeController = _volumeController;
     _volumeController = null;
     volumeController?.dispose();
+    final pictureTuning = _pictureTuning;
+    _pictureTuning = null;
+    pictureTuning?.dispose();
     final playerToDispose = player;
     player = null;
     if (playerToDispose != null) {

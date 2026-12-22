@@ -89,6 +89,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
 	@override late final _Translations$remoteVoice$pl remoteVoice = _Translations$remoteVoice$pl._(_root);
 	@override late final _Translations$receiverVolume$pl receiverVolume = _Translations$receiverVolume$pl._(_root);
+	@override late final _Translations$pictureTuning$pl pictureTuning = _Translations$pictureTuning$pl._(_root);
 }
 
 // Path: app
@@ -2197,6 +2198,49 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Głośność amplitunera ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$pl extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Zaawansowany obraz';
+	@override String get settingDescription => 'Dodaje do odtwarzacza strojenie obrazu: tone mapping i ustawienia wyjścia dla gpu-next';
+	@override String get title => 'Strojenie obrazu';
+	@override String get preset => 'Ustawienie wstępne';
+	@override String get notSet => 'Domyślne';
+	@override late final _Translations$pictureTuning$groups$pl groups = _Translations$pictureTuning$groups$pl._(_root);
+	@override late final _Translations$pictureTuning$rows$pl rows = _Translations$pictureTuning$rows$pl._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Czekanie na obraz…';
+	@override String mastered({required Object nits}) => 'Zmasterowano przy ${nits} nitach';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Wyjście: HDR';
+	@override String get outputSdr => 'Wyjście: SDR';
+	@override String get hdrHintNote => 'HDR w Windows jest włączony, więc docelowe kolory i gamma są tylko wskazówkami';
+	@override String get gpuPerFrame => 'GPU na klatkę';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms z ${budget} ms';
+	@override String get tooHeavy => 'Gubione są klatki. Te ustawienia mogą być za ciężkie dla tego komputera.';
+	@override String get compare => 'Porównaj A/B';
+	@override String get showingEdits => 'Pokazano: twoje zmiany (A)';
+	@override String get showingSaved => 'Pokazano: zapisany wygląd (B)';
+	@override String get showCurve => 'Pokaż krzywą';
+	@override String get save => 'Zapisz';
+	@override String get saveAs => 'Zapisz jako…';
+	@override String get saveAsTitle => 'Zapisz jako nowe ustawienie';
+	@override String get presetName => 'Nazwa ustawienia';
+	@override String get reset => 'Resetuj';
+	@override String saved({required Object name}) => 'Zapisano w ${name}';
+	@override String get unsavedTitle => 'Zachować te zmiany?';
+	@override String get keepForFilm => 'Zachowaj dla tego filmu';
+	@override String get discard => 'Odrzuć';
+	@override String get okResetsHint => 'OK na liczbie przywraca wartość domyślną';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$pl extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -2925,6 +2969,52 @@ class _Translations$services$libraryFilter$pl extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synchronizuj tylko biblioteki zaznaczone poniżej.';
 	@override String get libraries => 'Biblioteki';
 	@override String get noLibraries => 'Brak dostępnych bibliotek';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$pl extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Wyjście';
+	@override String get toneCurve => 'Krzywa tonów';
+	@override String get sceneMeasuring => 'Pomiar scen';
+	@override String get contrast => 'Kontrast';
+	@override String get colour => 'Kolor';
+	@override String get cleanUp => 'Oczyszczanie';
+	@override String get basic => 'Podstawowe';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$pl extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Docelowy szczyt';
+	@override String get targetContrast => 'Docelowy kontrast';
+	@override String get targetPrim => 'Docelowe kolory';
+	@override String get targetTrc => 'Docelowa gamma';
+	@override String get toneMapping => 'Krzywa';
+	@override String get toneMappingParam => 'Siła krzywej';
+	@override String get hdrComputePeak => 'Mierz każdą scenę';
+	@override String get hdrPeakPercentile => 'Percentyl szczytu';
+	@override String get hdrPeakDecayRate => 'Wygładzanie szczytu';
+	@override String get hdrSceneThresholdLow => 'Zmiana sceny, nisko';
+	@override String get hdrSceneThresholdHigh => 'Zmiana sceny, wysoko';
+	@override String get hdrContrastRecovery => 'Odzyskiwanie kontrastu';
+	@override String get hdrContrastSmoothness => 'Gładkość odzyskiwania';
+	@override String get gamutMappingMode => 'Mapowanie gamutu';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Przebiegi debandingu';
+	@override String get debandThreshold => 'Siła debandingu';
+	@override String get brightness => 'Jasność';
+	@override String get contrast => 'Kontrast';
+	@override String get saturation => 'Nasycenie';
+	@override String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -4892,6 +4982,66 @@ extension on TranslationsPl {
 			'receiverVolume.unreachable' => 'Nie można połączyć się z amplitunerem',
 			'receiverVolume.muted' => 'Wyciszony',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Głośność amplitunera ${volume}',
+			'pictureTuning.settingTitle' => 'Zaawansowany obraz',
+			'pictureTuning.settingDescription' => 'Dodaje do odtwarzacza strojenie obrazu: tone mapping i ustawienia wyjścia dla gpu-next',
+			'pictureTuning.title' => 'Strojenie obrazu',
+			'pictureTuning.preset' => 'Ustawienie wstępne',
+			'pictureTuning.notSet' => 'Domyślne',
+			'pictureTuning.groups.output' => 'Wyjście',
+			'pictureTuning.groups.toneCurve' => 'Krzywa tonów',
+			'pictureTuning.groups.sceneMeasuring' => 'Pomiar scen',
+			'pictureTuning.groups.contrast' => 'Kontrast',
+			'pictureTuning.groups.colour' => 'Kolor',
+			'pictureTuning.groups.cleanUp' => 'Oczyszczanie',
+			'pictureTuning.groups.basic' => 'Podstawowe',
+			'pictureTuning.rows.targetPeak' => 'Docelowy szczyt',
+			'pictureTuning.rows.targetContrast' => 'Docelowy kontrast',
+			'pictureTuning.rows.targetPrim' => 'Docelowe kolory',
+			'pictureTuning.rows.targetTrc' => 'Docelowa gamma',
+			'pictureTuning.rows.toneMapping' => 'Krzywa',
+			'pictureTuning.rows.toneMappingParam' => 'Siła krzywej',
+			'pictureTuning.rows.hdrComputePeak' => 'Mierz każdą scenę',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Percentyl szczytu',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Wygładzanie szczytu',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Zmiana sceny, nisko',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Zmiana sceny, wysoko',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Odzyskiwanie kontrastu',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Gładkość odzyskiwania',
+			'pictureTuning.rows.gamutMappingMode' => 'Mapowanie gamutu',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Przebiegi debandingu',
+			'pictureTuning.rows.debandThreshold' => 'Siła debandingu',
+			'pictureTuning.rows.brightness' => 'Jasność',
+			'pictureTuning.rows.contrast' => 'Kontrast',
+			'pictureTuning.rows.saturation' => 'Nasycenie',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Czekanie na obraz…',
+			'pictureTuning.mastered' => ({required Object nits}) => 'Zmasterowano przy ${nits} nitach',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Wyjście: HDR',
+			'pictureTuning.outputSdr' => 'Wyjście: SDR',
+			'pictureTuning.hdrHintNote' => 'HDR w Windows jest włączony, więc docelowe kolory i gamma są tylko wskazówkami',
+			'pictureTuning.gpuPerFrame' => 'GPU na klatkę',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms z ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Gubione są klatki. Te ustawienia mogą być za ciężkie dla tego komputera.',
+			'pictureTuning.compare' => 'Porównaj A/B',
+			'pictureTuning.showingEdits' => 'Pokazano: twoje zmiany (A)',
+			'pictureTuning.showingSaved' => 'Pokazano: zapisany wygląd (B)',
+			'pictureTuning.showCurve' => 'Pokaż krzywą',
+			'pictureTuning.save' => 'Zapisz',
+			'pictureTuning.saveAs' => 'Zapisz jako…',
+			'pictureTuning.saveAsTitle' => 'Zapisz jako nowe ustawienie',
+			'pictureTuning.presetName' => 'Nazwa ustawienia',
+			'pictureTuning.reset' => 'Resetuj',
+			'pictureTuning.saved' => ({required Object name}) => 'Zapisano w ${name}',
+			'pictureTuning.unsavedTitle' => 'Zachować te zmiany?',
+			'pictureTuning.keepForFilm' => 'Zachowaj dla tego filmu',
+			'pictureTuning.discard' => 'Odrzuć',
+			'pictureTuning.okResetsHint' => 'OK na liczbie przywraca wartość domyślną',
 			_ => null,
 		};
 	}

@@ -89,6 +89,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
 	@override late final _Translations$remoteVoice$ru remoteVoice = _Translations$remoteVoice$ru._(_root);
 	@override late final _Translations$receiverVolume$ru receiverVolume = _Translations$receiverVolume$ru._(_root);
+	@override late final _Translations$pictureTuning$ru pictureTuning = _Translations$pictureTuning$ru._(_root);
 }
 
 // Path: app
@@ -2197,6 +2198,49 @@ class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Громкость ресивера ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$ru extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Расширенная картинка';
+	@override String get settingDescription => 'Добавляет в плеер настройку изображения: тональное отображение и параметры вывода для gpu-next';
+	@override String get title => 'Настройка изображения';
+	@override String get preset => 'Пресет';
+	@override String get notSet => 'По умолчанию';
+	@override late final _Translations$pictureTuning$groups$ru groups = _Translations$pictureTuning$groups$ru._(_root);
+	@override late final _Translations$pictureTuning$rows$ru rows = _Translations$pictureTuning$rows$ru._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Ожидание изображения…';
+	@override String mastered({required Object nits}) => 'Мастеринг ${nits} нит';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Вывод: HDR';
+	@override String get outputSdr => 'Вывод: SDR';
+	@override String get hdrHintNote => 'HDR в Windows включён, поэтому целевые цвета и гамма — лишь подсказки';
+	@override String get gpuPerFrame => 'GPU на кадр';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} мс из ${budget} мс';
+	@override String get tooHeavy => 'Кадры пропускаются. Эти настройки могут быть слишком тяжёлыми для этого ПК.';
+	@override String get compare => 'Сравнить A/B';
+	@override String get showingEdits => 'Показано: ваши правки (A)';
+	@override String get showingSaved => 'Показано: сохранённый вид (B)';
+	@override String get showCurve => 'Показать кривую';
+	@override String get save => 'Сохранить';
+	@override String get saveAs => 'Сохранить как…';
+	@override String get saveAsTitle => 'Сохранить как новый пресет';
+	@override String get presetName => 'Название пресета';
+	@override String get reset => 'Сбросить';
+	@override String saved({required Object name}) => 'Сохранено в ${name}';
+	@override String get unsavedTitle => 'Сохранить эти изменения?';
+	@override String get keepForFilm => 'Оставить для этого фильма';
+	@override String get discard => 'Отменить';
+	@override String get okResetsHint => 'OK на числе возвращает значение по умолчанию';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ru extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2925,6 +2969,52 @@ class _Translations$services$libraryFilter$ru extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Синхронизировать только библиотеки, отмеченные ниже.';
 	@override String get libraries => 'Библиотеки';
 	@override String get noLibraries => 'Библиотеки недоступны';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$ru extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Вывод';
+	@override String get toneCurve => 'Тональная кривая';
+	@override String get sceneMeasuring => 'Замер сцен';
+	@override String get contrast => 'Контраст';
+	@override String get colour => 'Цвет';
+	@override String get cleanUp => 'Очистка';
+	@override String get basic => 'Основные';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$ru extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Целевой пик';
+	@override String get targetContrast => 'Целевой контраст';
+	@override String get targetPrim => 'Целевые цвета';
+	@override String get targetTrc => 'Целевая гамма';
+	@override String get toneMapping => 'Кривая';
+	@override String get toneMappingParam => 'Сила кривой';
+	@override String get hdrComputePeak => 'Замерять каждую сцену';
+	@override String get hdrPeakPercentile => 'Перцентиль пика';
+	@override String get hdrPeakDecayRate => 'Сглаживание пика';
+	@override String get hdrSceneThresholdLow => 'Смена сцены, низ';
+	@override String get hdrSceneThresholdHigh => 'Смена сцены, верх';
+	@override String get hdrContrastRecovery => 'Восстановление контраста';
+	@override String get hdrContrastSmoothness => 'Плавность восстановления';
+	@override String get gamutMappingMode => 'Отображение гаммы цветов';
+	@override String get deband => 'Дебандинг';
+	@override String get debandIterations => 'Проходы дебандинга';
+	@override String get debandThreshold => 'Сила дебандинга';
+	@override String get brightness => 'Яркость';
+	@override String get contrast => 'Контраст';
+	@override String get saturation => 'Насыщенность';
+	@override String get gamma => 'Гамма';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -4892,6 +4982,66 @@ extension on TranslationsRu {
 			'receiverVolume.unreachable' => 'Не удалось связаться с ресивером',
 			'receiverVolume.muted' => 'Без звука',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Громкость ресивера ${volume}',
+			'pictureTuning.settingTitle' => 'Расширенная картинка',
+			'pictureTuning.settingDescription' => 'Добавляет в плеер настройку изображения: тональное отображение и параметры вывода для gpu-next',
+			'pictureTuning.title' => 'Настройка изображения',
+			'pictureTuning.preset' => 'Пресет',
+			'pictureTuning.notSet' => 'По умолчанию',
+			'pictureTuning.groups.output' => 'Вывод',
+			'pictureTuning.groups.toneCurve' => 'Тональная кривая',
+			'pictureTuning.groups.sceneMeasuring' => 'Замер сцен',
+			'pictureTuning.groups.contrast' => 'Контраст',
+			'pictureTuning.groups.colour' => 'Цвет',
+			'pictureTuning.groups.cleanUp' => 'Очистка',
+			'pictureTuning.groups.basic' => 'Основные',
+			'pictureTuning.rows.targetPeak' => 'Целевой пик',
+			'pictureTuning.rows.targetContrast' => 'Целевой контраст',
+			'pictureTuning.rows.targetPrim' => 'Целевые цвета',
+			'pictureTuning.rows.targetTrc' => 'Целевая гамма',
+			'pictureTuning.rows.toneMapping' => 'Кривая',
+			'pictureTuning.rows.toneMappingParam' => 'Сила кривой',
+			'pictureTuning.rows.hdrComputePeak' => 'Замерять каждую сцену',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Перцентиль пика',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Сглаживание пика',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Смена сцены, низ',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Смена сцены, верх',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Восстановление контраста',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Плавность восстановления',
+			'pictureTuning.rows.gamutMappingMode' => 'Отображение гаммы цветов',
+			'pictureTuning.rows.deband' => 'Дебандинг',
+			'pictureTuning.rows.debandIterations' => 'Проходы дебандинга',
+			'pictureTuning.rows.debandThreshold' => 'Сила дебандинга',
+			'pictureTuning.rows.brightness' => 'Яркость',
+			'pictureTuning.rows.contrast' => 'Контраст',
+			'pictureTuning.rows.saturation' => 'Насыщенность',
+			'pictureTuning.rows.gamma' => 'Гамма',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Ожидание изображения…',
+			'pictureTuning.mastered' => ({required Object nits}) => 'Мастеринг ${nits} нит',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Вывод: HDR',
+			'pictureTuning.outputSdr' => 'Вывод: SDR',
+			'pictureTuning.hdrHintNote' => 'HDR в Windows включён, поэтому целевые цвета и гамма — лишь подсказки',
+			'pictureTuning.gpuPerFrame' => 'GPU на кадр',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} мс из ${budget} мс',
+			'pictureTuning.tooHeavy' => 'Кадры пропускаются. Эти настройки могут быть слишком тяжёлыми для этого ПК.',
+			'pictureTuning.compare' => 'Сравнить A/B',
+			'pictureTuning.showingEdits' => 'Показано: ваши правки (A)',
+			'pictureTuning.showingSaved' => 'Показано: сохранённый вид (B)',
+			'pictureTuning.showCurve' => 'Показать кривую',
+			'pictureTuning.save' => 'Сохранить',
+			'pictureTuning.saveAs' => 'Сохранить как…',
+			'pictureTuning.saveAsTitle' => 'Сохранить как новый пресет',
+			'pictureTuning.presetName' => 'Название пресета',
+			'pictureTuning.reset' => 'Сбросить',
+			'pictureTuning.saved' => ({required Object name}) => 'Сохранено в ${name}',
+			'pictureTuning.unsavedTitle' => 'Сохранить эти изменения?',
+			'pictureTuning.keepForFilm' => 'Оставить для этого фильма',
+			'pictureTuning.discard' => 'Отменить',
+			'pictureTuning.okResetsHint' => 'OK на числе возвращает значение по умолчанию',
 			_ => null,
 		};
 	}

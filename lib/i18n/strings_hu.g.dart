@@ -89,6 +89,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
 	@override late final _Translations$remoteVoice$hu remoteVoice = _Translations$remoteVoice$hu._(_root);
 	@override late final _Translations$receiverVolume$hu receiverVolume = _Translations$receiverVolume$hu._(_root);
+	@override late final _Translations$pictureTuning$hu pictureTuning = _Translations$pictureTuning$hu._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Erősítő hangereje: ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$hu extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Speciális kép';
+	@override String get settingDescription => 'Képhangolást ad a lejátszóhoz: tone mapping és kimeneti beállítások a gpu-next számára';
+	@override String get title => 'Képhangolás';
+	@override String get preset => 'Előbeállítás';
+	@override String get notSet => 'Alapértelmezett';
+	@override late final _Translations$pictureTuning$groups$hu groups = _Translations$pictureTuning$groups$hu._(_root);
+	@override late final _Translations$pictureTuning$rows$hu rows = _Translations$pictureTuning$rows$hu._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Várakozás a képre…';
+	@override String mastered({required Object nits}) => '${nits} nitre masterelve';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Kimenet: HDR';
+	@override String get outputSdr => 'Kimenet: SDR';
+	@override String get hdrHintNote => 'A Windows HDR be van kapcsolva, így a cél színek és a gamma csak javaslatok';
+	@override String get gpuPerFrame => 'GPU képkockánként';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms / ${budget} ms';
+	@override String get tooHeavy => 'Képkockák esnek ki. Ezek a beállítások talán túl nehezek ennek a gépnek.';
+	@override String get compare => 'A/B összehasonlítás';
+	@override String get showingEdits => 'Látható: a módosításaid (A)';
+	@override String get showingSaved => 'Látható: mentett kép (B)';
+	@override String get showCurve => 'Görbe mutatása';
+	@override String get save => 'Mentés';
+	@override String get saveAs => 'Mentés másként…';
+	@override String get saveAsTitle => 'Mentés új előbeállításként';
+	@override String get presetName => 'Előbeállítás neve';
+	@override String get reset => 'Visszaállítás';
+	@override String saved({required Object name}) => 'Mentve ide: ${name}';
+	@override String get unsavedTitle => 'Megtartod a módosításokat?';
+	@override String get keepForFilm => 'Megtartás ehhez a filmhez';
+	@override String get discard => 'Elvetés';
+	@override String get okResetsHint => 'Az OK egy számon visszaállítja az alapértékre';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$hu extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$hu extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Csak az alább bejelölt könyvtárak szinkronizálása.';
 	@override String get libraries => 'Könyvtárak';
 	@override String get noLibraries => 'Nincsenek elérhető könyvtárak';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$hu extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Kimenet';
+	@override String get toneCurve => 'Tónusgörbe';
+	@override String get sceneMeasuring => 'Jelenetmérés';
+	@override String get contrast => 'Kontraszt';
+	@override String get colour => 'Szín';
+	@override String get cleanUp => 'Tisztítás';
+	@override String get basic => 'Alap';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$hu extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Cél csúcsfényerő';
+	@override String get targetContrast => 'Cél kontraszt';
+	@override String get targetPrim => 'Cél színek';
+	@override String get targetTrc => 'Cél gamma';
+	@override String get toneMapping => 'Görbe';
+	@override String get toneMappingParam => 'Görbe erőssége';
+	@override String get hdrComputePeak => 'Minden jelenet mérése';
+	@override String get hdrPeakPercentile => 'Csúcs percentilis';
+	@override String get hdrPeakDecayRate => 'Csúcs simítása';
+	@override String get hdrSceneThresholdLow => 'Jelenetváltás, alsó';
+	@override String get hdrSceneThresholdHigh => 'Jelenetváltás, felső';
+	@override String get hdrContrastRecovery => 'Kontraszt-visszaállítás';
+	@override String get hdrContrastSmoothness => 'Visszaállítás simasága';
+	@override String get gamutMappingMode => 'Színtér-leképezés';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Debanding menetek';
+	@override String get debandThreshold => 'Debanding erőssége';
+	@override String get brightness => 'Fényerő';
+	@override String get contrast => 'Kontraszt';
+	@override String get saturation => 'Telítettség';
+	@override String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -4870,6 +4960,66 @@ extension on TranslationsHu {
 			'receiverVolume.unreachable' => 'Az erősítő nem érhető el',
 			'receiverVolume.muted' => 'Némítva',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Erősítő hangereje: ${volume}',
+			'pictureTuning.settingTitle' => 'Speciális kép',
+			'pictureTuning.settingDescription' => 'Képhangolást ad a lejátszóhoz: tone mapping és kimeneti beállítások a gpu-next számára',
+			'pictureTuning.title' => 'Képhangolás',
+			'pictureTuning.preset' => 'Előbeállítás',
+			'pictureTuning.notSet' => 'Alapértelmezett',
+			'pictureTuning.groups.output' => 'Kimenet',
+			'pictureTuning.groups.toneCurve' => 'Tónusgörbe',
+			'pictureTuning.groups.sceneMeasuring' => 'Jelenetmérés',
+			'pictureTuning.groups.contrast' => 'Kontraszt',
+			'pictureTuning.groups.colour' => 'Szín',
+			'pictureTuning.groups.cleanUp' => 'Tisztítás',
+			'pictureTuning.groups.basic' => 'Alap',
+			'pictureTuning.rows.targetPeak' => 'Cél csúcsfényerő',
+			'pictureTuning.rows.targetContrast' => 'Cél kontraszt',
+			'pictureTuning.rows.targetPrim' => 'Cél színek',
+			'pictureTuning.rows.targetTrc' => 'Cél gamma',
+			'pictureTuning.rows.toneMapping' => 'Görbe',
+			'pictureTuning.rows.toneMappingParam' => 'Görbe erőssége',
+			'pictureTuning.rows.hdrComputePeak' => 'Minden jelenet mérése',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Csúcs percentilis',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Csúcs simítása',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Jelenetváltás, alsó',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Jelenetváltás, felső',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Kontraszt-visszaállítás',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Visszaállítás simasága',
+			'pictureTuning.rows.gamutMappingMode' => 'Színtér-leképezés',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Debanding menetek',
+			'pictureTuning.rows.debandThreshold' => 'Debanding erőssége',
+			'pictureTuning.rows.brightness' => 'Fényerő',
+			'pictureTuning.rows.contrast' => 'Kontraszt',
+			'pictureTuning.rows.saturation' => 'Telítettség',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Várakozás a képre…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits} nitre masterelve',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Kimenet: HDR',
+			'pictureTuning.outputSdr' => 'Kimenet: SDR',
+			'pictureTuning.hdrHintNote' => 'A Windows HDR be van kapcsolva, így a cél színek és a gamma csak javaslatok',
+			'pictureTuning.gpuPerFrame' => 'GPU képkockánként',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms / ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Képkockák esnek ki. Ezek a beállítások talán túl nehezek ennek a gépnek.',
+			'pictureTuning.compare' => 'A/B összehasonlítás',
+			'pictureTuning.showingEdits' => 'Látható: a módosításaid (A)',
+			'pictureTuning.showingSaved' => 'Látható: mentett kép (B)',
+			'pictureTuning.showCurve' => 'Görbe mutatása',
+			'pictureTuning.save' => 'Mentés',
+			'pictureTuning.saveAs' => 'Mentés másként…',
+			'pictureTuning.saveAsTitle' => 'Mentés új előbeállításként',
+			'pictureTuning.presetName' => 'Előbeállítás neve',
+			'pictureTuning.reset' => 'Visszaállítás',
+			'pictureTuning.saved' => ({required Object name}) => 'Mentve ide: ${name}',
+			'pictureTuning.unsavedTitle' => 'Megtartod a módosításokat?',
+			'pictureTuning.keepForFilm' => 'Megtartás ehhez a filmhez',
+			'pictureTuning.discard' => 'Elvetés',
+			'pictureTuning.okResetsHint' => 'Az OK egy számon visszaállítja az alapértékre',
 			_ => null,
 		};
 	}

@@ -89,6 +89,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
 	@override late final _Translations$remoteVoice$ko remoteVoice = _Translations$remoteVoice$ko._(_root);
 	@override late final _Translations$receiverVolume$ko receiverVolume = _Translations$receiverVolume$ko._(_root);
+	@override late final _Translations$pictureTuning$ko pictureTuning = _Translations$pictureTuning$ko._(_root);
 }
 
 // Path: app
@@ -2170,6 +2171,49 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => '리시버 볼륨 ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$ko extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => '고급 화질';
+	@override String get settingDescription => '플레이어에 화질 조정을 추가합니다: gpu-next용 톤 매핑 및 출력 설정';
+	@override String get title => '화질 조정';
+	@override String get preset => '프리셋';
+	@override String get notSet => '기본값';
+	@override late final _Translations$pictureTuning$groups$ko groups = _Translations$pictureTuning$groups$ko._(_root);
+	@override late final _Translations$pictureTuning$rows$ko rows = _Translations$pictureTuning$rows$ko._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => '화면을 기다리는 중…';
+	@override String mastered({required Object nits}) => '${nits}니트로 마스터링';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => '출력: HDR';
+	@override String get outputSdr => '출력: SDR';
+	@override String get hdrHintNote => 'Windows HDR이 켜져 있어 목표 색역과 감마는 참고값일 뿐입니다';
+	@override String get gpuPerFrame => '프레임당 GPU';
+	@override String gpuTime({required Object budget, required Object used}) => '${budget} ms 중 ${used} ms';
+	@override String get tooHeavy => '프레임이 누락되고 있습니다. 이 설정이 이 PC에는 너무 무거울 수 있습니다.';
+	@override String get compare => 'A/B 비교';
+	@override String get showingEdits => '표시 중: 내 변경 사항 (A)';
+	@override String get showingSaved => '표시 중: 저장된 화질 (B)';
+	@override String get showCurve => '커브 보기';
+	@override String get save => '저장';
+	@override String get saveAs => '다른 이름으로 저장…';
+	@override String get saveAsTitle => '새 프리셋으로 저장';
+	@override String get presetName => '프리셋 이름';
+	@override String get reset => '초기화';
+	@override String saved({required Object name}) => '${name}에 저장됨';
+	@override String get unsavedTitle => '변경 사항을 유지할까요?';
+	@override String get keepForFilm => '이 영화에만 유지';
+	@override String get discard => '취소';
+	@override String get okResetsHint => '숫자에서 OK를 누르면 기본값으로 돌아갑니다';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ko extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2892,6 +2936,52 @@ class _Translations$services$libraryFilter$ko extends Translations$services$libr
 	@override String get modeHintWhitelist => '아래에 선택한 라이브러리만 동기화합니다.';
 	@override String get libraries => '라이브러리';
 	@override String get noLibraries => '사용 가능한 라이브러리가 없습니다';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$ko extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => '출력';
+	@override String get toneCurve => '톤 커브';
+	@override String get sceneMeasuring => '장면 측정';
+	@override String get contrast => '명암비';
+	@override String get colour => '색상';
+	@override String get cleanUp => '정리';
+	@override String get basic => '기본';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$ko extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => '목표 피크';
+	@override String get targetContrast => '목표 명암비';
+	@override String get targetPrim => '목표 색역';
+	@override String get targetTrc => '목표 감마';
+	@override String get toneMapping => '커브';
+	@override String get toneMappingParam => '커브 강도';
+	@override String get hdrComputePeak => '장면마다 측정';
+	@override String get hdrPeakPercentile => '피크 백분위';
+	@override String get hdrPeakDecayRate => '피크 완화';
+	@override String get hdrSceneThresholdLow => '장면 전환, 낮음';
+	@override String get hdrSceneThresholdHigh => '장면 전환, 높음';
+	@override String get hdrContrastRecovery => '명암 복원';
+	@override String get hdrContrastSmoothness => '복원 부드러움';
+	@override String get gamutMappingMode => '색역 매핑';
+	@override String get deband => '디밴딩';
+	@override String get debandIterations => '디밴딩 횟수';
+	@override String get debandThreshold => '디밴딩 강도';
+	@override String get brightness => '밝기';
+	@override String get contrast => '명암';
+	@override String get saturation => '채도';
+	@override String get gamma => '감마';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -4859,6 +4949,66 @@ extension on TranslationsKo {
 			'receiverVolume.unreachable' => '리시버에 연결할 수 없습니다',
 			'receiverVolume.muted' => '음소거',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '리시버 볼륨 ${volume}',
+			'pictureTuning.settingTitle' => '고급 화질',
+			'pictureTuning.settingDescription' => '플레이어에 화질 조정을 추가합니다: gpu-next용 톤 매핑 및 출력 설정',
+			'pictureTuning.title' => '화질 조정',
+			'pictureTuning.preset' => '프리셋',
+			'pictureTuning.notSet' => '기본값',
+			'pictureTuning.groups.output' => '출력',
+			'pictureTuning.groups.toneCurve' => '톤 커브',
+			'pictureTuning.groups.sceneMeasuring' => '장면 측정',
+			'pictureTuning.groups.contrast' => '명암비',
+			'pictureTuning.groups.colour' => '색상',
+			'pictureTuning.groups.cleanUp' => '정리',
+			'pictureTuning.groups.basic' => '기본',
+			'pictureTuning.rows.targetPeak' => '목표 피크',
+			'pictureTuning.rows.targetContrast' => '목표 명암비',
+			'pictureTuning.rows.targetPrim' => '목표 색역',
+			'pictureTuning.rows.targetTrc' => '목표 감마',
+			'pictureTuning.rows.toneMapping' => '커브',
+			'pictureTuning.rows.toneMappingParam' => '커브 강도',
+			'pictureTuning.rows.hdrComputePeak' => '장면마다 측정',
+			'pictureTuning.rows.hdrPeakPercentile' => '피크 백분위',
+			'pictureTuning.rows.hdrPeakDecayRate' => '피크 완화',
+			'pictureTuning.rows.hdrSceneThresholdLow' => '장면 전환, 낮음',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => '장면 전환, 높음',
+			'pictureTuning.rows.hdrContrastRecovery' => '명암 복원',
+			'pictureTuning.rows.hdrContrastSmoothness' => '복원 부드러움',
+			'pictureTuning.rows.gamutMappingMode' => '색역 매핑',
+			'pictureTuning.rows.deband' => '디밴딩',
+			'pictureTuning.rows.debandIterations' => '디밴딩 횟수',
+			'pictureTuning.rows.debandThreshold' => '디밴딩 강도',
+			'pictureTuning.rows.brightness' => '밝기',
+			'pictureTuning.rows.contrast' => '명암',
+			'pictureTuning.rows.saturation' => '채도',
+			'pictureTuning.rows.gamma' => '감마',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => '화면을 기다리는 중…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits}니트로 마스터링',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => '출력: HDR',
+			'pictureTuning.outputSdr' => '출력: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR이 켜져 있어 목표 색역과 감마는 참고값일 뿐입니다',
+			'pictureTuning.gpuPerFrame' => '프레임당 GPU',
+			'pictureTuning.gpuTime' => ({required Object budget, required Object used}) => '${budget} ms 중 ${used} ms',
+			'pictureTuning.tooHeavy' => '프레임이 누락되고 있습니다. 이 설정이 이 PC에는 너무 무거울 수 있습니다.',
+			'pictureTuning.compare' => 'A/B 비교',
+			'pictureTuning.showingEdits' => '표시 중: 내 변경 사항 (A)',
+			'pictureTuning.showingSaved' => '표시 중: 저장된 화질 (B)',
+			'pictureTuning.showCurve' => '커브 보기',
+			'pictureTuning.save' => '저장',
+			'pictureTuning.saveAs' => '다른 이름으로 저장…',
+			'pictureTuning.saveAsTitle' => '새 프리셋으로 저장',
+			'pictureTuning.presetName' => '프리셋 이름',
+			'pictureTuning.reset' => '초기화',
+			'pictureTuning.saved' => ({required Object name}) => '${name}에 저장됨',
+			'pictureTuning.unsavedTitle' => '변경 사항을 유지할까요?',
+			'pictureTuning.keepForFilm' => '이 영화에만 유지',
+			'pictureTuning.discard' => '취소',
+			'pictureTuning.okResetsHint' => '숫자에서 OK를 누르면 기본값으로 돌아갑니다',
 			_ => null,
 		};
 	}

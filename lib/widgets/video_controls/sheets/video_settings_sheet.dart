@@ -17,6 +17,7 @@ import '../../../mpv/mpv.dart';
 import '../../../mpv/player/player_native.dart';
 import '../../../providers/shader_provider.dart';
 import '../../../services/file_picker_service.dart';
+import '../../../services/picture_tuning/picture_tuning_controller.dart';
 import '../../../services/scoped_player_prefs.dart';
 import '../../../services/settings_service.dart';
 import '../../../services/sleep_timer_service.dart';
@@ -37,6 +38,7 @@ import '../widgets/sync_offset_control.dart';
 import '../widgets/sleep_timer_content.dart';
 import '../../../i18n/strings.g.dart';
 import 'base_video_control_sheet.dart';
+import 'picture_tuning_panel.dart';
 import 'version_quality_sheet.dart';
 
 enum _SettingsView { menu, speed, zoom, versionQuality, sleep, audioDevice, shader, dvConversion, hdrToneMapping }
@@ -514,6 +516,39 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     OverlaySheetController.maybeOf(context)?.refocus();
   }
 
+  // The picture tuner replaces the sheet with a narrow panel on the right, with
+  // the player controls hidden, so the picture can be judged while tuning.
+  void _openPictureTuning(PictureTuningController tuning) {
+    final controller = OverlaySheetController.maybeOf(context);
+    if (controller == null) return;
+    final size = MediaQuery.sizeOf(context);
+    final state = _state;
+    controller
+        .show(
+          alignment: Alignment.centerRight,
+          bare: true,
+          barrierDismissible: false,
+          constraints: BoxConstraints(maxWidth: PictureTuningPanel.widthFor(size.width), maxHeight: size.height),
+          builder: (_) => PictureTuningPanel(controller: tuning, statsInterval: const Duration(seconds: 1)),
+        )
+        .whenComplete(() {
+          final showControls = state.onShowControls;
+          if (showControls != null) {
+            showControls();
+          } else {
+            state.onStartAutoHide?.call();
+          }
+        });
+    Future.microtask(() {
+      final hideControls = state.onHideControls;
+      if (hideControls != null) {
+        hideControls();
+      } else {
+        state.onCancelAutoHide?.call();
+      }
+    });
+  }
+
   // Sync adjustments open as a compact top bar instead of a sub-view.
   void _openSyncBar({required bool isSubtitle}) {
     final controller = OverlaySheetController.maybeOf(context);
@@ -818,6 +853,22 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             title: t.videoSettings.hdrToneMapping,
             valueText: _formatHdrToneMapping(_hdrToneMapping),
             onTap: () => _navigateTo(_SettingsView.hdrToneMapping),
+          ),
+
+        // Picture tuning (Windows gpu-next, "Advanced picture" on;
+        // local/plans/tone-map-tuner.md). The controller only exists when the
+        // setting is on, and says available once mpv reports gpu-next.
+        if (PictureTuningController.forPlayer(widget.player) case final tuning?)
+          ValueListenableBuilder<bool>(
+            valueListenable: tuning.available,
+            builder: (context, available, _) => available
+                ? _SettingsMenuItem(
+                    icon: Symbols.tune_rounded,
+                    title: t.pictureTuning.title,
+                    valueText: tuning.presets.active,
+                    onTap: () => _openPictureTuning(tuning),
+                  )
+                : const SizedBox.shrink(),
           ),
 
         _SettingsToggleItem(

@@ -89,6 +89,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
 	@override late final _Translations$remoteVoice$uz remoteVoice = _Translations$remoteVoice$uz._(_root);
 	@override late final _Translations$receiverVolume$uz receiverVolume = _Translations$receiverVolume$uz._(_root);
+	@override late final _Translations$pictureTuning$uz pictureTuning = _Translations$pictureTuning$uz._(_root);
 }
 
 // Path: app
@@ -2179,6 +2180,49 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	@override String badgeLabel({required Object volume}) => 'Resiver ovozi ${volume}';
 }
 
+// Path: pictureTuning
+class _Translations$pictureTuning$uz extends Translations$pictureTuning$en {
+	_Translations$pictureTuning$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get settingTitle => 'Kengaytirilgan tasvir';
+	@override String get settingDescription => 'Pleyerga tasvirni sozlashni qo\'shadi: gpu-next uchun ton xaritalash va chiqish sozlamalari';
+	@override String get title => 'Tasvirni sozlash';
+	@override String get preset => 'Andoza';
+	@override String get notSet => 'Standart';
+	@override late final _Translations$pictureTuning$groups$uz groups = _Translations$pictureTuning$groups$uz._(_root);
+	@override late final _Translations$pictureTuning$rows$uz rows = _Translations$pictureTuning$rows$uz._(_root);
+	@override String get typeSdr => 'SDR';
+	@override String get typeHdr => 'HDR10';
+	@override String get typeHdr10Plus => 'HDR10+';
+	@override String get typeDolbyVision => 'Dolby Vision';
+	@override String get waiting => 'Tasvir kutilmoqda…';
+	@override String mastered({required Object nits}) => '${nits} nitda masteringlangan';
+	@override String maxCll({required Object value}) => 'MaxCLL ${value}';
+	@override String get outputHdr => 'Chiqish: HDR';
+	@override String get outputSdr => 'Chiqish: SDR';
+	@override String get hdrHintNote => 'Windows HDR yoqilgan, shuning uchun maqsadli ranglar va gamma faqat maslahat';
+	@override String get gpuPerFrame => 'Kadr uchun GPU';
+	@override String gpuTime({required Object used, required Object budget}) => '${used} ms / ${budget} ms';
+	@override String get tooHeavy => 'Kadrlar tushib qolmoqda. Bu sozlamalar ushbu kompyuter uchun juda og\'ir bo\'lishi mumkin.';
+	@override String get compare => 'A/B solishtirish';
+	@override String get showingEdits => 'Ko\'rsatilmoqda: o\'zgarishlaringiz (A)';
+	@override String get showingSaved => 'Ko\'rsatilmoqda: saqlangan ko\'rinish (B)';
+	@override String get showCurve => 'Egri chiziqni ko\'rsatish';
+	@override String get save => 'Saqlash';
+	@override String get saveAs => 'Boshqacha saqlash…';
+	@override String get saveAsTitle => 'Yangi andoza sifatida saqlash';
+	@override String get presetName => 'Andoza nomi';
+	@override String get reset => 'Tiklash';
+	@override String saved({required Object name}) => '${name} ga saqlandi';
+	@override String get unsavedTitle => 'Bu o\'zgarishlar qolsinmi?';
+	@override String get keepForFilm => 'Bu film uchun qoldirish';
+	@override String get discard => 'Bekor qilish';
+	@override String get okResetsHint => 'Raqamda OK uni standartga qaytaradi';
+}
+
 // Path: common.ratingSource
 class _Translations$common$ratingSource$uz extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -2903,6 +2947,52 @@ class _Translations$services$libraryFilter$uz extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Faqat quyida tanlangan kutubxonalarni sinxronlash.';
 	@override String get libraries => 'Kutubxonalar';
 	@override String get noLibraries => 'Kutubxonalar yoʻq';
+}
+
+// Path: pictureTuning.groups
+class _Translations$pictureTuning$groups$uz extends Translations$pictureTuning$groups$en {
+	_Translations$pictureTuning$groups$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get output => 'Chiqish';
+	@override String get toneCurve => 'Ton egri chizig\'i';
+	@override String get sceneMeasuring => 'Sahnani o\'lchash';
+	@override String get contrast => 'Kontrast';
+	@override String get colour => 'Rang';
+	@override String get cleanUp => 'Tozalash';
+	@override String get basic => 'Asosiy';
+}
+
+// Path: pictureTuning.rows
+class _Translations$pictureTuning$rows$uz extends Translations$pictureTuning$rows$en {
+	_Translations$pictureTuning$rows$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get targetPeak => 'Maqsadli cho\'qqi';
+	@override String get targetContrast => 'Maqsadli kontrast';
+	@override String get targetPrim => 'Maqsadli ranglar';
+	@override String get targetTrc => 'Maqsadli gamma';
+	@override String get toneMapping => 'Egri chiziq';
+	@override String get toneMappingParam => 'Egri chiziq kuchi';
+	@override String get hdrComputePeak => 'Har bir sahnani o\'lchash';
+	@override String get hdrPeakPercentile => 'Cho\'qqi persentili';
+	@override String get hdrPeakDecayRate => 'Cho\'qqini silliqlash';
+	@override String get hdrSceneThresholdLow => 'Sahna almashishi, past';
+	@override String get hdrSceneThresholdHigh => 'Sahna almashishi, yuqori';
+	@override String get hdrContrastRecovery => 'Kontrastni tiklash';
+	@override String get hdrContrastSmoothness => 'Tiklash silliqligi';
+	@override String get gamutMappingMode => 'Gamut xaritalash';
+	@override String get deband => 'Debanding';
+	@override String get debandIterations => 'Debanding o\'tishlari';
+	@override String get debandThreshold => 'Debanding kuchi';
+	@override String get brightness => 'Yorqinlik';
+	@override String get contrast => 'Kontrast';
+	@override String get saturation => 'To\'yinganlik';
+	@override String get gamma => 'Gamma';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -4870,6 +4960,66 @@ extension on TranslationsUz {
 			'receiverVolume.unreachable' => 'Resiverga ulanib bo\'lmadi',
 			'receiverVolume.muted' => 'Ovozsiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiver ovozi ${volume}',
+			'pictureTuning.settingTitle' => 'Kengaytirilgan tasvir',
+			'pictureTuning.settingDescription' => 'Pleyerga tasvirni sozlashni qo\'shadi: gpu-next uchun ton xaritalash va chiqish sozlamalari',
+			'pictureTuning.title' => 'Tasvirni sozlash',
+			'pictureTuning.preset' => 'Andoza',
+			'pictureTuning.notSet' => 'Standart',
+			'pictureTuning.groups.output' => 'Chiqish',
+			'pictureTuning.groups.toneCurve' => 'Ton egri chizig\'i',
+			'pictureTuning.groups.sceneMeasuring' => 'Sahnani o\'lchash',
+			'pictureTuning.groups.contrast' => 'Kontrast',
+			'pictureTuning.groups.colour' => 'Rang',
+			'pictureTuning.groups.cleanUp' => 'Tozalash',
+			'pictureTuning.groups.basic' => 'Asosiy',
+			'pictureTuning.rows.targetPeak' => 'Maqsadli cho\'qqi',
+			'pictureTuning.rows.targetContrast' => 'Maqsadli kontrast',
+			'pictureTuning.rows.targetPrim' => 'Maqsadli ranglar',
+			'pictureTuning.rows.targetTrc' => 'Maqsadli gamma',
+			'pictureTuning.rows.toneMapping' => 'Egri chiziq',
+			'pictureTuning.rows.toneMappingParam' => 'Egri chiziq kuchi',
+			'pictureTuning.rows.hdrComputePeak' => 'Har bir sahnani o\'lchash',
+			'pictureTuning.rows.hdrPeakPercentile' => 'Cho\'qqi persentili',
+			'pictureTuning.rows.hdrPeakDecayRate' => 'Cho\'qqini silliqlash',
+			'pictureTuning.rows.hdrSceneThresholdLow' => 'Sahna almashishi, past',
+			'pictureTuning.rows.hdrSceneThresholdHigh' => 'Sahna almashishi, yuqori',
+			'pictureTuning.rows.hdrContrastRecovery' => 'Kontrastni tiklash',
+			'pictureTuning.rows.hdrContrastSmoothness' => 'Tiklash silliqligi',
+			'pictureTuning.rows.gamutMappingMode' => 'Gamut xaritalash',
+			'pictureTuning.rows.deband' => 'Debanding',
+			'pictureTuning.rows.debandIterations' => 'Debanding o\'tishlari',
+			'pictureTuning.rows.debandThreshold' => 'Debanding kuchi',
+			'pictureTuning.rows.brightness' => 'Yorqinlik',
+			'pictureTuning.rows.contrast' => 'Kontrast',
+			'pictureTuning.rows.saturation' => 'To\'yinganlik',
+			'pictureTuning.rows.gamma' => 'Gamma',
+			'pictureTuning.typeSdr' => 'SDR',
+			'pictureTuning.typeHdr' => 'HDR10',
+			'pictureTuning.typeHdr10Plus' => 'HDR10+',
+			'pictureTuning.typeDolbyVision' => 'Dolby Vision',
+			'pictureTuning.waiting' => 'Tasvir kutilmoqda…',
+			'pictureTuning.mastered' => ({required Object nits}) => '${nits} nitda masteringlangan',
+			'pictureTuning.maxCll' => ({required Object value}) => 'MaxCLL ${value}',
+			'pictureTuning.outputHdr' => 'Chiqish: HDR',
+			'pictureTuning.outputSdr' => 'Chiqish: SDR',
+			'pictureTuning.hdrHintNote' => 'Windows HDR yoqilgan, shuning uchun maqsadli ranglar va gamma faqat maslahat',
+			'pictureTuning.gpuPerFrame' => 'Kadr uchun GPU',
+			'pictureTuning.gpuTime' => ({required Object used, required Object budget}) => '${used} ms / ${budget} ms',
+			'pictureTuning.tooHeavy' => 'Kadrlar tushib qolmoqda. Bu sozlamalar ushbu kompyuter uchun juda og\'ir bo\'lishi mumkin.',
+			'pictureTuning.compare' => 'A/B solishtirish',
+			'pictureTuning.showingEdits' => 'Ko\'rsatilmoqda: o\'zgarishlaringiz (A)',
+			'pictureTuning.showingSaved' => 'Ko\'rsatilmoqda: saqlangan ko\'rinish (B)',
+			'pictureTuning.showCurve' => 'Egri chiziqni ko\'rsatish',
+			'pictureTuning.save' => 'Saqlash',
+			'pictureTuning.saveAs' => 'Boshqacha saqlash…',
+			'pictureTuning.saveAsTitle' => 'Yangi andoza sifatida saqlash',
+			'pictureTuning.presetName' => 'Andoza nomi',
+			'pictureTuning.reset' => 'Tiklash',
+			'pictureTuning.saved' => ({required Object name}) => '${name} ga saqlandi',
+			'pictureTuning.unsavedTitle' => 'Bu o\'zgarishlar qolsinmi?',
+			'pictureTuning.keepForFilm' => 'Bu film uchun qoldirish',
+			'pictureTuning.discard' => 'Bekor qilish',
+			'pictureTuning.okResetsHint' => 'Raqamda OK uni standartga qaytaradi',
 			_ => null,
 		};
 	}
