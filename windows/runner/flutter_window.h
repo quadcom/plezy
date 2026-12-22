@@ -7,6 +7,7 @@
 #include <flutter/standard_method_codec.h>
 
 #include <memory>
+#include <string>
 
 #include "voice/atvv_remote.h"
 #include "voice/remote_buttons.h"
@@ -16,6 +17,13 @@ class FlutterWindow : public Win32Window {
  public:
   explicit FlutterWindow(const flutter::DartProject& project);
   virtual ~FlutterWindow();
+
+  // WM_COPYDATA tag a second Plezy uses to hand its plezy:// link to this one
+  // (PLAN_SHA_98 pick #22).
+  static constexpr ULONG_PTR kDeepLinkCopyData = 0x504C5A59;  // 'PLZY'
+
+  // The plezy:// link Plezy was started with, kept until Dart asks for it.
+  void SetInitialDeepLink(std::string link) { pending_deep_link_ = std::move(link); }
 
  protected:
   bool OnCreate() override;
@@ -63,6 +71,15 @@ class FlutterWindow : public Win32Window {
   void RegisterReceiverChannel();
   bool SetVolumeCapture(bool capture);
   void SendVolumeKeyToDart(const char* key, bool pressed, const char* source);
+
+  // plezy:// links (PLAN_SHA_98 pick #22), "com.plezy/deep_link". A link that
+  // arrives before Dart has asked for the start link waits in
+  // pending_deep_link_ (latest wins).
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> deep_link_channel_;
+  std::string pending_deep_link_;
+  bool deep_link_ready_ = false;
+  void RegisterDeepLinkChannel();
+  void DeliverDeepLink(std::string link);
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

@@ -176,6 +176,7 @@ bool FlutterWindow::OnCreate() {
   RegisterWindowChannel();
   RegisterAtvvChannel();
   RegisterReceiverChannel();
+  RegisterDeepLinkChannel();
   voice::RemoteButtons::Register(GetHandle());
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
@@ -278,6 +279,14 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
         return 0;
       }
       break;
+    case WM_COPYDATA: {
+      const auto* data = reinterpret_cast<const COPYDATASTRUCT*>(lparam);
+      if (data && data->dwData == kDeepLinkCopyData && data->lpData && data->cbData > 0 && data->cbData < 8192) {
+        DeliverDeepLink(std::string(static_cast<const char*>(data->lpData), data->cbData));
+        return TRUE;
+      }
+      break;
+    }
     case WM_DISPLAYCHANGE:
       // One bounded, serialized retry for a display that may have reconnected.
       mpv::DisplayModeManager::RecoverIfNeeded();
@@ -577,6 +586,33 @@ void FlutterWindow::SendVolumeKeyToDart(const char* key, bool pressed, const cha
       {flutter::EncodableValue("source"), flutter::EncodableValue(source)},
   };
   receiver_channel_->InvokeMethod("onVolumeKey", std::make_unique<flutter::EncodableValue>(std::move(map)));
+}
+
+void FlutterWindow::RegisterDeepLinkChannel() {
+  auto messenger = flutter_controller_->engine()->messenger();
+  deep_link_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      messenger, "com.plezy/deep_link", &flutter::StandardMethodCodec::GetInstance());
+
+  deep_link_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+        if (call.method_name() == "takeInitialLink") {
+          deep_link_ready_ = true;
+          std::string link = std::move(pending_deep_link_);
+          pending_deep_link_.clear();
+          result->Success(link.empty() ? flutter::EncodableValue() : flutter::EncodableValue(link));
+        } else {
+          result->NotImplemented();
+        }
+      });
+}
+
+void FlutterWindow::DeliverDeepLink(std::string link) {
+  if (deep_link_ready_ && deep_link_channel_) {
+    deep_link_channel_->InvokeMethod("onLink", std::make_unique<flutter::EncodableValue>(std::move(link)));
+  } else {
+    pending_deep_link_ = std::move(link);
+  }
 }
 
 void FlutterWindow::NotifyFullScreenChanged() {

@@ -6,6 +6,19 @@
 #include "mpv/display_mode_manager.h"
 #include "utils.h"
 
+namespace {
+
+// The plezy:// link among the arguments (Windows starts Plezy with it when a
+// link is opened, PLAN_SHA_98 pick #22), or empty.
+std::string FindDeepLinkArgument(const std::vector<std::string>& arguments) {
+  for (const auto& argument : arguments) {
+    if (argument.size() > 6 && _strnicmp(argument.c_str(), "plezy:", 6) == 0) return argument;
+  }
+  return std::string();
+}
+
+}  // namespace
+
 int APIENTRY
 wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command_line, _In_ int show_command) {
   // Plezy requires the bundled flutter-plezy engine, which presents the Flutter
@@ -20,6 +33,15 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
   if (GetLastError() == ERROR_ALREADY_EXISTS) {
     HWND existing = FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Plezy");
     if (existing) {
+      // Hand a plezy:// link to the running Plezy, which acts on it.
+      const std::string link = FindDeepLinkArgument(GetCommandLineArguments());
+      if (!link.empty()) {
+        COPYDATASTRUCT data{FlutterWindow::kDeepLinkCopyData, static_cast<DWORD>(link.size()),
+                            const_cast<char*>(link.data())};
+        DWORD_PTR ignored = 0;
+        ::SendMessageTimeoutW(existing, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&data), SMTO_ABORTIFHUNG, 3000,
+                              &ignored);
+      }
       ShowWindow(existing, SW_RESTORE);
       SetForegroundWindow(existing);
     }
@@ -50,6 +72,7 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
   project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);
 
   std::vector<std::string> command_line_arguments = GetCommandLineArguments();
+  const std::string start_link = FindDeepLinkArgument(command_line_arguments);
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
@@ -60,6 +83,7 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
+  if (!start_link.empty()) window.SetInitialDeepLink(start_link);
 
   // Recover display mode if a prior crash left it changed.
   mpv::DisplayModeManager::RecoverIfNeeded();

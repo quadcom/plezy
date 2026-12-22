@@ -83,6 +83,14 @@ Name: "{group}\{#Name}"; Filename: "{app}\{#ExeName}"
 Name: "{group}\{cm:UninstallProgram,{#Name}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
 
+[Registry]
+; plezy:// links (PLAN_SHA_98 pick #22): Home Assistant or a shortcut can open
+; plezy://play?... to start a title in Plezy.
+Root: HKA; Subkey: "Software\Classes\plezy"; ValueType: string; ValueName: ""; ValueData: "URL:Plezy"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\plezy"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\plezy\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#ExeName},0"
+Root: HKA; Subkey: "Software\Classes\plezy\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#ExeName}"" ""%1"""
+
 [Run]
 Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall; Check: not IsNoRun
 

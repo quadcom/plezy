@@ -1,5 +1,10 @@
 import 'dart:async';
 import '../media/ids.dart';
+import '../media/media_kind.dart';
+import '../services/deep_links/deep_link.dart';
+import '../services/deep_links/deep_link_service.dart';
+import '../utils/external_ids.dart';
+import '../utils/media_navigation_helper.dart';
 import '../media/media_server_client.dart';
 import '../navigation/main_screen_scope.dart';
 import '../navigation/page_refresh_shortcut.dart';
@@ -582,6 +587,7 @@ class _MainScreenState extends State<MainScreen>
     if (!_isOffline) {
       _setupWatchTogetherCallback();
       _setupSystemShelfDeepLink();
+      _setupDesktopDeepLinks();
     }
 
     // Wire profile binder + tracker bootstrap (skip in offline mode)
@@ -921,6 +927,9 @@ class _MainScreenState extends State<MainScreen>
   Future<void> _handleShelfContentId(String contentId) async {
     if (!mounted) return;
 
+    // A full plezy:// link (PLAN_SHA_98 pick #22) rides the same channel.
+    if (contentId.startsWith('plezy:')) return _handleDeepLink(contentId);
+
     final parsed = SystemShelfService.parseContentId(contentId);
     if (parsed == null) {
       appLogger.w('System shelf: invalid content ID: $contentId');
@@ -929,6 +938,71 @@ class _MainScreenState extends State<MainScreen>
 
     final (serverId, ratingKey) = parsed;
     await _playRequestedItem(serverId, ratingKey, source: 'System shelf');
+  }
+
+  StreamSubscription<String>? _deepLinkSub;
+
+  /// `plezy://` links on Windows: the one Plezy was started with, and any
+  /// opened while it runs (PLAN_SHA_98 pick #22).
+  void _setupDesktopDeepLinks() {
+    if (!Platform.isWindows) return;
+    final service = DeepLinkService.instance;
+    _deepLinkSub = service.links.listen((link) => unawaited(_handleDeepLink(link)));
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final link = await service.takeInitialLink();
+      if (link != null && mounted) unawaited(_handleDeepLink(link));
+    });
+  }
+
+  /// Acts on a `plezy://` link: play an item, or find a title by its
+  /// TMDB/TVDB/IMDb id (a movie plays, a show opens its page).
+  Future<void> _handleDeepLink(String raw) async {
+    if (!mounted) return;
+    final link = DeepLink.parse(raw);
+    appLogger.d('Deep link: ${link.runtimeType}');
+    switch (link) {
+      case null:
+        appLogger.w('Deep link not understood');
+      case OpenDeepLink():
+        return;
+      case PlayItemDeepLink(:final serverId, :final itemId):
+        if (serverId != null) {
+          await _playRequestedItem(ServerId(serverId), itemId, source: 'Deep link');
+          return;
+        }
+        final serverIds = context.read<MultiServerProvider>().onlineServerIds;
+        for (final id in serverIds) {
+          if (!mounted) return;
+          if (await _playRequestedItem(ServerId(id), itemId, source: 'Deep link') == null) return;
+        }
+      case PlayCatalogDeepLink():
+        await _openCatalogDeepLink(link);
+    }
+  }
+
+  Future<void> _openCatalogDeepLink(PlayCatalogDeepLink link) async {
+    final multiServer = context.read<MultiServerProvider>();
+    final kind = link.kind == CatalogLinkKind.movie ? MediaKind.movie : MediaKind.show;
+    try {
+      final result = await multiServer.aggregationService.findByExternalIdsAcrossServers(
+        ExternalIds(imdb: link.imdb, tmdb: link.tmdb, tvdb: link.tvdb),
+        kind: kind,
+        serverIds: multiServer.onlineServerIds.toSet(),
+      );
+      if (!mounted) return;
+      final item = result.items.firstOrNull;
+      if (item == null) {
+        appLogger.w('Deep link: no ${kind.name} with those ids on this account');
+        return;
+      }
+      if (kind == MediaKind.movie) {
+        unawaited(navigateToVideoPlayer(context, metadata: item));
+      } else {
+        unawaited(navigateToMediaItem(context, item));
+      }
+    } catch (e) {
+      appLogger.e('Deep link: lookup failed', error: e);
+    }
   }
 
   /// Resolves an item by server and rating key and opens the player on it.
@@ -1224,6 +1298,7 @@ class _MainScreenState extends State<MainScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_remoteVoiceSub?.cancel());
+    unawaited(_deepLinkSub?.cancel());
     _profileRouteObserver?.unsubscribe(this);
     if (PlatformDetector.isDesktopOS()) {
       windowManager.removeListener(this);

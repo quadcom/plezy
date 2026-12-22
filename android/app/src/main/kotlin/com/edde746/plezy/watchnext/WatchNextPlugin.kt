@@ -27,12 +27,21 @@ class WatchNextPlugin() :
     internal const val SCHEMA_VERSION = 3
     private var pendingDeepLink: String? = null
 
+    /**
+     * The launcher shelf's content id for a plain `plezy://play?content_id=` tap, or the whole
+     * link for any other `plezy://play` / `plezy://open` link, which Dart parses itself
+     * (PLAN_SHA_98 pick #22: links from automations such as Home Assistant).
+     */
     fun handleIntent(intent: Intent?): String? {
       val data = intent?.data ?: return null
-      return if (data.scheme == "plezy" && data.authority == "play") {
-        data.getQueryParameter("content_id")
-      } else {
-        null
+      if (data.scheme != "plezy") return null
+      return when (data.authority) {
+        "play" -> {
+          val contentId = data.getQueryParameter("content_id")
+          if (contentId != null && data.queryParameterNames.size == 1) contentId else data.toString()
+        }
+        "open" -> data.toString()
+        else -> null
       }
     }
   }
