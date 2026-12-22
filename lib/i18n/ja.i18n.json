@@ -2152,5 +2152,28 @@
     "serverAutomatic": "自動：内蔵の音声認識、または起動中の OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "http:// または https:// で始まるアドレスを入力してください"
+  },
+  "receiverVolume": {
+    "title": "AVアンプの音量",
+    "description": "リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る",
+    "enable": "リモコンの音量を AV アンプに送る",
+    "enableHint": "音量 +、音量 -、消音で Windows ではなく AV アンプを操作します",
+    "address": "AV アンプのアドレス",
+    "addressHint": "IP アドレスまたは名前（例: 192.168.1.50）",
+    "addressNotSet": "未設定",
+    "addressInvalid": "http:// を付けずに IP アドレスまたは名前を入力してください",
+    "port": "ポート",
+    "find": "AV アンプを探す",
+    "findHint": "このネットワークで Onkyo / Integra の AV アンプを探します",
+    "searching": "検索中…",
+    "noneFound": "応答した AV アンプはありません",
+    "pickTitle": "AV アンプを選択",
+    "test": "テスト",
+    "testHint": "AV アンプに音量を問い合わせます",
+    "testOk": "AV アンプに接続しました。音量 ${volume}",
+    "testMuted": "AV アンプに接続しました。消音中",
+    "unreachable": "AV アンプに接続できません",
+    "muted": "消音",
+    "badgeLabel": "AV アンプの音量 ${volume}"
   }
 }

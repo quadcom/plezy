@@ -2185,5 +2185,28 @@
     "serverAutomatic": "Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Wpisz adres zaczynający się od http:// lub https://"
+  },
+  "receiverVolume": {
+    "title": "Głośność amplitunera",
+    "description": "Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra",
+    "enable": "Wysyłaj głośność pilota do amplitunera",
+    "enableHint": "Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows",
+    "address": "Adres amplitunera",
+    "addressHint": "Adres IP lub nazwa, np. 192.168.1.50",
+    "addressNotSet": "Nie ustawiono",
+    "addressInvalid": "Wpisz adres IP lub nazwę, bez http://",
+    "port": "Port",
+    "find": "Znajdź amplituner",
+    "findHint": "Szukaj amplitunerów Onkyo i Integra w tej sieci",
+    "searching": "Szukanie…",
+    "noneFound": "Żaden amplituner nie odpowiedział",
+    "pickTitle": "Wybierz amplituner",
+    "test": "Testuj",
+    "testHint": "Zapytaj amplituner o głośność",
+    "testOk": "Połączono z amplitunerem, głośność ${volume}",
+    "testMuted": "Połączono z amplitunerem, wyciszony",
+    "unreachable": "Nie można połączyć się z amplitunerem",
+    "muted": "Wyciszony",
+    "badgeLabel": "Głośność amplitunera ${volume}"
   }
 }

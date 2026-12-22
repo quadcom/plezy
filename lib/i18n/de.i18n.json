@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Gib eine Adresse ein, die mit http:// oder https:// beginnt"
+  },
+  "receiverVolume": {
+    "title": "Receiver-Lautstärke",
+    "description": "Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden",
+    "enable": "Fernbedienungslautstärke an den Receiver senden",
+    "enableHint": "Lauter, Leiser und Stumm steuern den Receiver statt Windows",
+    "address": "Receiver-Adresse",
+    "addressHint": "IP-Adresse oder Name, z. B. 192.168.1.50",
+    "addressNotSet": "Nicht festgelegt",
+    "addressInvalid": "Gib eine IP-Adresse oder einen Namen ohne http:// ein",
+    "port": "Port",
+    "find": "Receiver suchen",
+    "findHint": "Nach Onkyo- und Integra-Receivern in diesem Netzwerk suchen",
+    "searching": "Suche läuft…",
+    "noneFound": "Kein Receiver hat geantwortet",
+    "pickTitle": "Receiver auswählen",
+    "test": "Testen",
+    "testHint": "Den Receiver nach seiner Lautstärke fragen",
+    "testOk": "Receiver erreicht, Lautstärke ${volume}",
+    "testMuted": "Receiver erreicht, stummgeschaltet",
+    "unreachable": "Receiver nicht erreichbar",
+    "muted": "Stumm",
+    "badgeLabel": "Receiver-Lautstärke ${volume}"
   }
 }

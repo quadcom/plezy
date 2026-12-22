@@ -88,6 +88,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$nb services = _Translations$services$nb._(_root);
 	@override late final _Translations$addServer$nb addServer = _Translations$addServer$nb._(_root);
 	@override late final _Translations$remoteVoice$nb remoteVoice = _Translations$remoteVoice$nb._(_root);
+	@override late final _Translations$receiverVolume$nb receiverVolume = _Translations$receiverVolume$nb._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$nb extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatisk: den innebygde talegjenkjenningen, eller OpenWhispr når den kjører';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Skriv inn en adresse som starter med http:// eller https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$nb extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receiver-volum';
+	@override String get description => 'Send fjernkontrollens volumknapper til en Onkyo- eller Integra-receiver';
+	@override String get enable => 'Send fjernkontrollens volum til receiveren';
+	@override String get enableHint => 'Volum +, Volum - og Demp styrer receiveren i stedet for Windows';
+	@override String get address => 'Receiverens adresse';
+	@override String get addressHint => 'IP-adresse eller navn, f.eks. 192.168.1.50';
+	@override String get addressNotSet => 'Ikke angitt';
+	@override String get addressInvalid => 'Skriv inn en IP-adresse eller et navn uten http://';
+	@override String get port => 'Port';
+	@override String get find => 'Finn receiver';
+	@override String get findHint => 'Se etter Onkyo- og Integra-receivere på dette nettverket';
+	@override String get searching => 'Søker…';
+	@override String get noneFound => 'Ingen receiver svarte';
+	@override String get pickTitle => 'Velg en receiver';
+	@override String get test => 'Test';
+	@override String get testHint => 'Spør receiveren om volumet';
+	@override String testOk({required Object volume}) => 'Receiveren svarte, volum ${volume}';
+	@override String get testMuted => 'Receiveren svarte, dempet';
+	@override String get unreachable => 'Kunne ikke nå receiveren';
+	@override String get muted => 'Dempet';
+	@override String badgeLabel({required Object volume}) => 'Receiver-volum ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsNb {
 			'remoteVoice.serverAutomatic' => 'Automatisk: den innebygde talegjenkjenningen, eller OpenWhispr når den kjører',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Skriv inn en adresse som starter med http:// eller https://',
+			'receiverVolume.title' => 'Receiver-volum',
+			'receiverVolume.description' => 'Send fjernkontrollens volumknapper til en Onkyo- eller Integra-receiver',
+			'receiverVolume.enable' => 'Send fjernkontrollens volum til receiveren',
+			'receiverVolume.enableHint' => 'Volum +, Volum - og Demp styrer receiveren i stedet for Windows',
+			'receiverVolume.address' => 'Receiverens adresse',
+			'receiverVolume.addressHint' => 'IP-adresse eller navn, f.eks. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Ikke angitt',
+			'receiverVolume.addressInvalid' => 'Skriv inn en IP-adresse eller et navn uten http://',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Finn receiver',
+			'receiverVolume.findHint' => 'Se etter Onkyo- og Integra-receivere på dette nettverket',
+			'receiverVolume.searching' => 'Søker…',
+			'receiverVolume.noneFound' => 'Ingen receiver svarte',
+			'receiverVolume.pickTitle' => 'Velg en receiver',
+			'receiverVolume.test' => 'Test',
+			'receiverVolume.testHint' => 'Spør receiveren om volumet',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Receiveren svarte, volum ${volume}',
+			'receiverVolume.testMuted' => 'Receiveren svarte, dempet',
+			'receiverVolume.unreachable' => 'Kunne ikke nå receiveren',
+			'receiverVolume.muted' => 'Dempet',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver-volum ${volume}',
 			_ => null,
 		};
 	}

@@ -2152,5 +2152,28 @@
     "serverAutomatic": "自动：内置语音识别，或正在运行的 OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "请输入以 http:// 或 https:// 开头的地址"
+  },
+  "receiverVolume": {
+    "title": "功放音量",
+    "description": "将遥控器的音量键发送到 Onkyo 或 Integra 功放",
+    "enable": "将遥控器音量发送到功放",
+    "enableHint": "音量 +、音量 - 和静音将控制功放而不是 Windows",
+    "address": "功放地址",
+    "addressHint": "IP 地址或名称，例如 192.168.1.50",
+    "addressNotSet": "未设置",
+    "addressInvalid": "请输入 IP 地址或名称，不要带 http://",
+    "port": "端口",
+    "find": "查找功放",
+    "findHint": "在此网络中查找 Onkyo 和 Integra 功放",
+    "searching": "正在搜索…",
+    "noneFound": "没有功放响应",
+    "pickTitle": "选择功放",
+    "test": "测试",
+    "testHint": "向功放询问当前音量",
+    "testOk": "已连接功放，音量 ${volume}",
+    "testMuted": "已连接功放，已静音",
+    "unreachable": "无法连接功放",
+    "muted": "静音",
+    "badgeLabel": "功放音量 ${volume}"
   }
 }

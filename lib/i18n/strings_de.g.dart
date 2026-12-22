@@ -88,6 +88,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$de services = _Translations$services$de._(_root);
 	@override late final _Translations$addServer$de addServer = _Translations$addServer$de._(_root);
 	@override late final _Translations$remoteVoice$de remoteVoice = _Translations$remoteVoice$de._(_root);
+	@override late final _Translations$receiverVolume$de receiverVolume = _Translations$receiverVolume$de._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$de extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Gib eine Adresse ein, die mit http:// oder https:// beginnt';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$de extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receiver-Lautstärke';
+	@override String get description => 'Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden';
+	@override String get enable => 'Fernbedienungslautstärke an den Receiver senden';
+	@override String get enableHint => 'Lauter, Leiser und Stumm steuern den Receiver statt Windows';
+	@override String get address => 'Receiver-Adresse';
+	@override String get addressHint => 'IP-Adresse oder Name, z. B. 192.168.1.50';
+	@override String get addressNotSet => 'Nicht festgelegt';
+	@override String get addressInvalid => 'Gib eine IP-Adresse oder einen Namen ohne http:// ein';
+	@override String get port => 'Port';
+	@override String get find => 'Receiver suchen';
+	@override String get findHint => 'Nach Onkyo- und Integra-Receivern in diesem Netzwerk suchen';
+	@override String get searching => 'Suche läuft…';
+	@override String get noneFound => 'Kein Receiver hat geantwortet';
+	@override String get pickTitle => 'Receiver auswählen';
+	@override String get test => 'Testen';
+	@override String get testHint => 'Den Receiver nach seiner Lautstärke fragen';
+	@override String testOk({required Object volume}) => 'Receiver erreicht, Lautstärke ${volume}';
+	@override String get testMuted => 'Receiver erreicht, stummgeschaltet';
+	@override String get unreachable => 'Receiver nicht erreichbar';
+	@override String get muted => 'Stumm';
+	@override String badgeLabel({required Object volume}) => 'Receiver-Lautstärke ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsDe {
 			'remoteVoice.serverAutomatic' => 'Automatisch: integrierte Spracherkennung oder OpenWhispr, wenn es läuft',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Gib eine Adresse ein, die mit http:// oder https:// beginnt',
+			'receiverVolume.title' => 'Receiver-Lautstärke',
+			'receiverVolume.description' => 'Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden',
+			'receiverVolume.enable' => 'Fernbedienungslautstärke an den Receiver senden',
+			'receiverVolume.enableHint' => 'Lauter, Leiser und Stumm steuern den Receiver statt Windows',
+			'receiverVolume.address' => 'Receiver-Adresse',
+			'receiverVolume.addressHint' => 'IP-Adresse oder Name, z. B. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Nicht festgelegt',
+			'receiverVolume.addressInvalid' => 'Gib eine IP-Adresse oder einen Namen ohne http:// ein',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Receiver suchen',
+			'receiverVolume.findHint' => 'Nach Onkyo- und Integra-Receivern in diesem Netzwerk suchen',
+			'receiverVolume.searching' => 'Suche läuft…',
+			'receiverVolume.noneFound' => 'Kein Receiver hat geantwortet',
+			'receiverVolume.pickTitle' => 'Receiver auswählen',
+			'receiverVolume.test' => 'Testen',
+			'receiverVolume.testHint' => 'Den Receiver nach seiner Lautstärke fragen',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Receiver erreicht, Lautstärke ${volume}',
+			'receiverVolume.testMuted' => 'Receiver erreicht, stummgeschaltet',
+			'receiverVolume.unreachable' => 'Receiver nicht erreichbar',
+			'receiverVolume.muted' => 'Stumm',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver-Lautstärke ${volume}',
 			_ => null,
 		};
 	}

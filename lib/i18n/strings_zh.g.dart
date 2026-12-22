@@ -88,6 +88,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
 	@override late final Translations$remoteVoice$zh remoteVoice = Translations$remoteVoice$zh.internal(_root);
+	@override late final Translations$receiverVolume$zh receiverVolume = Translations$receiverVolume$zh.internal(_root);
 }
 
 // Path: app
@@ -2137,6 +2138,36 @@ class Translations$remoteVoice$zh extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => '自动：内置语音识别，或正在运行的 OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => '请输入以 http:// 或 https:// 开头的地址';
+}
+
+// Path: receiverVolume
+class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
+	Translations$receiverVolume$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '功放音量';
+	@override String get description => '将遥控器的音量键发送到 Onkyo 或 Integra 功放';
+	@override String get enable => '将遥控器音量发送到功放';
+	@override String get enableHint => '音量 +、音量 - 和静音将控制功放而不是 Windows';
+	@override String get address => '功放地址';
+	@override String get addressHint => 'IP 地址或名称，例如 192.168.1.50';
+	@override String get addressNotSet => '未设置';
+	@override String get addressInvalid => '请输入 IP 地址或名称，不要带 http://';
+	@override String get port => '端口';
+	@override String get find => '查找功放';
+	@override String get findHint => '在此网络中查找 Onkyo 和 Integra 功放';
+	@override String get searching => '正在搜索…';
+	@override String get noneFound => '没有功放响应';
+	@override String get pickTitle => '选择功放';
+	@override String get test => '测试';
+	@override String get testHint => '向功放询问当前音量';
+	@override String testOk({required Object volume}) => '已连接功放，音量 ${volume}';
+	@override String get testMuted => '已连接功放，已静音';
+	@override String get unreachable => '无法连接功放';
+	@override String get muted => '静音';
+	@override String badgeLabel({required Object volume}) => '功放音量 ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4807,6 +4838,27 @@ extension on TranslationsZh {
 			'remoteVoice.serverAutomatic' => '自动：内置语音识别，或正在运行的 OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => '请输入以 http:// 或 https:// 开头的地址',
+			'receiverVolume.title' => '功放音量',
+			'receiverVolume.description' => '将遥控器的音量键发送到 Onkyo 或 Integra 功放',
+			'receiverVolume.enable' => '将遥控器音量发送到功放',
+			'receiverVolume.enableHint' => '音量 +、音量 - 和静音将控制功放而不是 Windows',
+			'receiverVolume.address' => '功放地址',
+			'receiverVolume.addressHint' => 'IP 地址或名称，例如 192.168.1.50',
+			'receiverVolume.addressNotSet' => '未设置',
+			'receiverVolume.addressInvalid' => '请输入 IP 地址或名称，不要带 http://',
+			'receiverVolume.port' => '端口',
+			'receiverVolume.find' => '查找功放',
+			'receiverVolume.findHint' => '在此网络中查找 Onkyo 和 Integra 功放',
+			'receiverVolume.searching' => '正在搜索…',
+			'receiverVolume.noneFound' => '没有功放响应',
+			'receiverVolume.pickTitle' => '选择功放',
+			'receiverVolume.test' => '测试',
+			'receiverVolume.testHint' => '向功放询问当前音量',
+			'receiverVolume.testOk' => ({required Object volume}) => '已连接功放，音量 ${volume}',
+			'receiverVolume.testMuted' => '已连接功放，已静音',
+			'receiverVolume.unreachable' => '无法连接功放',
+			'receiverVolume.muted' => '静音',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => '功放音量 ${volume}',
 			_ => null,
 		};
 	}

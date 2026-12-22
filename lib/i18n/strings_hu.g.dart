@@ -88,6 +88,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
 	@override late final _Translations$remoteVoice$hu remoteVoice = _Translations$remoteVoice$hu._(_root);
+	@override late final _Translations$receiverVolume$hu receiverVolume = _Translations$receiverVolume$hu._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$hu extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Adj meg egy http:// vagy https:// kezdetű címet';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Erősítő hangereje';
+	@override String get description => 'A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre';
+	@override String get enable => 'Távirányító hangerejének küldése az erősítőre';
+	@override String get enableHint => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett';
+	@override String get address => 'Erősítő címe';
+	@override String get addressHint => 'IP-cím vagy név, pl. 192.168.1.50';
+	@override String get addressNotSet => 'Nincs megadva';
+	@override String get addressInvalid => 'Adj meg egy IP-címet vagy nevet, http:// nélkül';
+	@override String get port => 'Port';
+	@override String get find => 'Erősítő keresése';
+	@override String get findHint => 'Onkyo és Integra erősítők keresése ezen a hálózaton';
+	@override String get searching => 'Keresés…';
+	@override String get noneFound => 'Egy erősítő sem válaszolt';
+	@override String get pickTitle => 'Válassz erősítőt';
+	@override String get test => 'Teszt';
+	@override String get testHint => 'Az erősítő hangerejének lekérdezése';
+	@override String testOk({required Object volume}) => 'Erősítő elérve, hangerő: ${volume}';
+	@override String get testMuted => 'Erősítő elérve, némítva';
+	@override String get unreachable => 'Az erősítő nem érhető el';
+	@override String get muted => 'Némítva';
+	@override String badgeLabel({required Object volume}) => 'Erősítő hangereje: ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsHu {
 			'remoteVoice.serverAutomatic' => 'Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Adj meg egy http:// vagy https:// kezdetű címet',
+			'receiverVolume.title' => 'Erősítő hangereje',
+			'receiverVolume.description' => 'A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre',
+			'receiverVolume.enable' => 'Távirányító hangerejének küldése az erősítőre',
+			'receiverVolume.enableHint' => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett',
+			'receiverVolume.address' => 'Erősítő címe',
+			'receiverVolume.addressHint' => 'IP-cím vagy név, pl. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Nincs megadva',
+			'receiverVolume.addressInvalid' => 'Adj meg egy IP-címet vagy nevet, http:// nélkül',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Erősítő keresése',
+			'receiverVolume.findHint' => 'Onkyo és Integra erősítők keresése ezen a hálózaton',
+			'receiverVolume.searching' => 'Keresés…',
+			'receiverVolume.noneFound' => 'Egy erősítő sem válaszolt',
+			'receiverVolume.pickTitle' => 'Válassz erősítőt',
+			'receiverVolume.test' => 'Teszt',
+			'receiverVolume.testHint' => 'Az erősítő hangerejének lekérdezése',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Erősítő elérve, hangerő: ${volume}',
+			'receiverVolume.testMuted' => 'Erősítő elérve, némítva',
+			'receiverVolume.unreachable' => 'Az erősítő nem érhető el',
+			'receiverVolume.muted' => 'Némítva',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Erősítő hangereje: ${volume}',
 			_ => null,
 		};
 	}

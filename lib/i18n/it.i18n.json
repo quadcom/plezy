@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Inserisci un indirizzo che inizia con http:// o https://"
+  },
+  "receiverVolume": {
+    "title": "Volume del sintoamplificatore",
+    "description": "Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra",
+    "enable": "Invia il volume del telecomando al sintoamplificatore",
+    "enableHint": "Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows",
+    "address": "Indirizzo del sintoamplificatore",
+    "addressHint": "Indirizzo IP o nome, ad es. 192.168.1.50",
+    "addressNotSet": "Non impostato",
+    "addressInvalid": "Inserisci un indirizzo IP o un nome, senza http://",
+    "port": "Porta",
+    "find": "Trova sintoamplificatore",
+    "findHint": "Cerca sintoamplificatori Onkyo e Integra in questa rete",
+    "searching": "Ricerca in corso…",
+    "noneFound": "Nessun sintoamplificatore ha risposto",
+    "pickTitle": "Scegli un sintoamplificatore",
+    "test": "Prova",
+    "testHint": "Chiedi il volume al sintoamplificatore",
+    "testOk": "Sintoamplificatore raggiunto, volume ${volume}",
+    "testMuted": "Sintoamplificatore raggiunto, muto",
+    "unreachable": "Impossibile raggiungere il sintoamplificatore",
+    "muted": "Muto",
+    "badgeLabel": "Volume del sintoamplificatore ${volume}"
   }
 }

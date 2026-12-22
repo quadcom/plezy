@@ -54,6 +54,15 @@ class FlutterWindow : public Win32Window {
   bool remote_away_ = false;
   void HandleRemoteButton(const voice::RemoteButtonChange& change);
   void SendRemoteButtonToDart(uint16_t usage);
+
+  // Volume +/-/Mute -> an Onkyo receiver over the network, handled in Dart
+  // (PLAN_SHA_100, "com.plezy/receiver_volume"). While capture is on the
+  // volume keys are caught before Windows changes its own volume.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> receiver_channel_;
+  bool volume_capture_ = false;
+  void RegisterReceiverChannel();
+  bool SetVolumeCapture(bool capture);
+  void SendVolumeKeyToDart(const char* key, bool pressed, const char* source);
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

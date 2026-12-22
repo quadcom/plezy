@@ -88,6 +88,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$tr services = _Translations$services$tr._(_root);
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
 	@override late final _Translations$remoteVoice$tr remoteVoice = _Translations$remoteVoice$tr._(_root);
+	@override late final _Translations$receiverVolume$tr receiverVolume = _Translations$receiverVolume$tr._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$tr extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// veya https:// ile başlayan bir adres girin';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alıcı ses düzeyi';
+	@override String get description => 'Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder';
+	@override String get enable => 'Kumanda ses düzeyini alıcıya gönder';
+	@override String get enableHint => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder';
+	@override String get address => 'Alıcı adresi';
+	@override String get addressHint => 'IP adresi veya ad, ör. 192.168.1.50';
+	@override String get addressNotSet => 'Ayarlanmadı';
+	@override String get addressInvalid => 'http:// olmadan bir IP adresi veya ad girin';
+	@override String get port => 'Bağlantı noktası';
+	@override String get find => 'Alıcıyı bul';
+	@override String get findHint => 'Bu ağda Onkyo ve Integra alıcıları ara';
+	@override String get searching => 'Aranıyor…';
+	@override String get noneFound => 'Hiçbir alıcı yanıt vermedi';
+	@override String get pickTitle => 'Bir alıcı seçin';
+	@override String get test => 'Test et';
+	@override String get testHint => 'Alıcıdan ses düzeyini iste';
+	@override String testOk({required Object volume}) => 'Alıcıya ulaşıldı, ses ${volume}';
+	@override String get testMuted => 'Alıcıya ulaşıldı, sessiz';
+	@override String get unreachable => 'Alıcıya ulaşılamadı';
+	@override String get muted => 'Sessiz';
+	@override String badgeLabel({required Object volume}) => 'Alıcı ses düzeyi ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsTr {
 			'remoteVoice.serverAutomatic' => 'Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// veya https:// ile başlayan bir adres girin',
+			'receiverVolume.title' => 'Alıcı ses düzeyi',
+			'receiverVolume.description' => 'Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder',
+			'receiverVolume.enable' => 'Kumanda ses düzeyini alıcıya gönder',
+			'receiverVolume.enableHint' => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder',
+			'receiverVolume.address' => 'Alıcı adresi',
+			'receiverVolume.addressHint' => 'IP adresi veya ad, ör. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Ayarlanmadı',
+			'receiverVolume.addressInvalid' => 'http:// olmadan bir IP adresi veya ad girin',
+			'receiverVolume.port' => 'Bağlantı noktası',
+			'receiverVolume.find' => 'Alıcıyı bul',
+			'receiverVolume.findHint' => 'Bu ağda Onkyo ve Integra alıcıları ara',
+			'receiverVolume.searching' => 'Aranıyor…',
+			'receiverVolume.noneFound' => 'Hiçbir alıcı yanıt vermedi',
+			'receiverVolume.pickTitle' => 'Bir alıcı seçin',
+			'receiverVolume.test' => 'Test et',
+			'receiverVolume.testHint' => 'Alıcıdan ses düzeyini iste',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Alıcıya ulaşıldı, ses ${volume}',
+			'receiverVolume.testMuted' => 'Alıcıya ulaşıldı, sessiz',
+			'receiverVolume.unreachable' => 'Alıcıya ulaşılamadı',
+			'receiverVolume.muted' => 'Sessiz',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Alıcı ses düzeyi ${volume}',
 			_ => null,
 		};
 	}

@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "http:// və ya https:// ilə başlayan ünvan daxil edin"
+  },
+  "receiverVolume": {
+    "title": "Resiverin səsi",
+    "description": "Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər",
+    "enable": "Pultun səsini resiverə göndər",
+    "enableHint": "Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir",
+    "address": "Resiverin ünvanı",
+    "addressHint": "IP ünvanı və ya ad, məsələn 192.168.1.50",
+    "addressNotSet": "Təyin edilməyib",
+    "addressInvalid": "IP ünvanı və ya adı http:// olmadan daxil edin",
+    "port": "Port",
+    "find": "Resiveri tap",
+    "findHint": "Bu şəbəkədə Onkyo və Integra resiverlərini axtar",
+    "searching": "Axtarılır…",
+    "noneFound": "Heç bir resiver cavab vermədi",
+    "pickTitle": "Resiver seçin",
+    "test": "Yoxla",
+    "testHint": "Resiverdən səs səviyyəsini soruş",
+    "testOk": "Resiverə qoşuldu, səs ${volume}",
+    "testMuted": "Resiverə qoşuldu, səssiz",
+    "unreachable": "Resiverə qoşulmaq mümkün olmadı",
+    "muted": "Səssiz",
+    "badgeLabel": "Resiverin səsi ${volume}"
   }
 }

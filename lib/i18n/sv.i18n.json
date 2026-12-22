@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatiskt: den inbyggda taligenkänningen, eller OpenWhispr när det körs",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Ange en adress som börjar med http:// eller https://"
+  },
+  "receiverVolume": {
+    "title": "Receiverns volym",
+    "description": "Skicka fjärrkontrollens volymknappar till en Onkyo- eller Integra-receiver",
+    "enable": "Skicka fjärrkontrollens volym till receivern",
+    "enableHint": "Volym +, Volym - och Ljud av styr receivern i stället för Windows",
+    "address": "Receiverns adress",
+    "addressHint": "IP-adress eller namn, t.ex. 192.168.1.50",
+    "addressNotSet": "Inte angiven",
+    "addressInvalid": "Ange en IP-adress eller ett namn utan http://",
+    "port": "Port",
+    "find": "Hitta receiver",
+    "findHint": "Leta efter Onkyo- och Integra-receivrar i det här nätverket",
+    "searching": "Söker…",
+    "noneFound": "Ingen receiver svarade",
+    "pickTitle": "Välj en receiver",
+    "test": "Testa",
+    "testHint": "Fråga receivern om volymen",
+    "testOk": "Receivern svarade, volym ${volume}",
+    "testMuted": "Receivern svarade, ljud av",
+    "unreachable": "Kunde inte nå receivern",
+    "muted": "Ljud av",
+    "badgeLabel": "Receiverns volym ${volume}"
   }
 }

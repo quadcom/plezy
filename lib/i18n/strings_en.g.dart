@@ -95,6 +95,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$oldSchool$en oldSchool = Translations$oldSchool$en.internal(_root);
 	late final Translations$iptv$en iptv = Translations$iptv$en.internal(_root);
 	late final Translations$remoteVoice$en remoteVoice = Translations$remoteVoice$en.internal(_root);
+	late final Translations$receiverVolume$en receiverVolume = Translations$receiverVolume$en.internal(_root);
 }
 
 // Path: app
@@ -6086,6 +6087,78 @@ class Translations$remoteVoice$en {
 	String get serverInvalid => 'Enter an address starting with http:// or https://';
 }
 
+// Path: receiverVolume
+class Translations$receiverVolume$en {
+	Translations$receiverVolume$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Receiver volume'
+	String get title => 'Receiver volume';
+
+	/// en: 'Send the remote's volume buttons to an Onkyo or Integra receiver'
+	String get description => 'Send the remote\'s volume buttons to an Onkyo or Integra receiver';
+
+	/// en: 'Send remote volume to the receiver'
+	String get enable => 'Send remote volume to the receiver';
+
+	/// en: 'Volume +, Volume - and Mute change the receiver instead of Windows'
+	String get enableHint => 'Volume +, Volume - and Mute change the receiver instead of Windows';
+
+	/// en: 'Receiver address'
+	String get address => 'Receiver address';
+
+	/// en: 'IP address or name, e.g. 192.168.1.50'
+	String get addressHint => 'IP address or name, e.g. 192.168.1.50';
+
+	/// en: 'Not set'
+	String get addressNotSet => 'Not set';
+
+	/// en: 'Enter an IP address or a name, without http://'
+	String get addressInvalid => 'Enter an IP address or a name, without http://';
+
+	/// en: 'Port'
+	String get port => 'Port';
+
+	/// en: 'Find receiver'
+	String get find => 'Find receiver';
+
+	/// en: 'Look for Onkyo and Integra receivers on this network'
+	String get findHint => 'Look for Onkyo and Integra receivers on this network';
+
+	/// en: 'Searching…'
+	String get searching => 'Searching…';
+
+	/// en: 'No receiver answered'
+	String get noneFound => 'No receiver answered';
+
+	/// en: 'Pick a receiver'
+	String get pickTitle => 'Pick a receiver';
+
+	/// en: 'Test'
+	String get test => 'Test';
+
+	/// en: 'Ask the receiver for its volume'
+	String get testHint => 'Ask the receiver for its volume';
+
+	/// en: 'Reached the receiver, volume ${volume}'
+	String testOk({required Object volume}) => 'Reached the receiver, volume ${volume}';
+
+	/// en: 'Reached the receiver, muted'
+	String get testMuted => 'Reached the receiver, muted';
+
+	/// en: 'Couldn't reach the receiver'
+	String get unreachable => 'Couldn\'t reach the receiver';
+
+	/// en: 'Muted'
+	String get muted => 'Muted';
+
+	/// en: 'Receiver volume ${volume}'
+	String badgeLabel({required Object volume}) => 'Receiver volume ${volume}';
+}
+
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -10154,6 +10227,27 @@ extension on Translations {
 			'remoteVoice.serverAutomatic' => 'Automatic: the built-in engine, or OpenWhispr when it is running',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Enter an address starting with http:// or https://',
+			'receiverVolume.title' => 'Receiver volume',
+			'receiverVolume.description' => 'Send the remote\'s volume buttons to an Onkyo or Integra receiver',
+			'receiverVolume.enable' => 'Send remote volume to the receiver',
+			'receiverVolume.enableHint' => 'Volume +, Volume - and Mute change the receiver instead of Windows',
+			'receiverVolume.address' => 'Receiver address',
+			'receiverVolume.addressHint' => 'IP address or name, e.g. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Not set',
+			'receiverVolume.addressInvalid' => 'Enter an IP address or a name, without http://',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Find receiver',
+			'receiverVolume.findHint' => 'Look for Onkyo and Integra receivers on this network',
+			'receiverVolume.searching' => 'Searching…',
+			'receiverVolume.noneFound' => 'No receiver answered',
+			'receiverVolume.pickTitle' => 'Pick a receiver',
+			'receiverVolume.test' => 'Test',
+			'receiverVolume.testHint' => 'Ask the receiver for its volume',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Reached the receiver, volume ${volume}',
+			'receiverVolume.testMuted' => 'Reached the receiver, muted',
+			'receiverVolume.unreachable' => 'Couldn\'t reach the receiver',
+			'receiverVolume.muted' => 'Muted',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver volume ${volume}',
 			_ => null,
 		};
 	}

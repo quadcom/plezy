@@ -88,6 +88,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$ru services = _Translations$services$ru._(_root);
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
 	@override late final _Translations$remoteVoice$ru remoteVoice = _Translations$remoteVoice$ru._(_root);
+	@override late final _Translations$receiverVolume$ru receiverVolume = _Translations$receiverVolume$ru._(_root);
 }
 
 // Path: app
@@ -2164,6 +2165,36 @@ class _Translations$remoteVoice$ru extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Автоматически: встроенное распознавание или OpenWhispr, если он запущен';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Введите адрес, начинающийся с http:// или https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Громкость ресивера';
+	@override String get description => 'Отправлять кнопки громкости пульта на ресивер Onkyo или Integra';
+	@override String get enable => 'Отправлять громкость пульта на ресивер';
+	@override String get enableHint => 'Громкость +, Громкость - и Без звука управляют ресивером вместо Windows';
+	@override String get address => 'Адрес ресивера';
+	@override String get addressHint => 'IP-адрес или имя, например 192.168.1.50';
+	@override String get addressNotSet => 'Не задан';
+	@override String get addressInvalid => 'Введите IP-адрес или имя без http://';
+	@override String get port => 'Порт';
+	@override String get find => 'Найти ресивер';
+	@override String get findHint => 'Искать ресиверы Onkyo и Integra в этой сети';
+	@override String get searching => 'Поиск…';
+	@override String get noneFound => 'Ни один ресивер не ответил';
+	@override String get pickTitle => 'Выберите ресивер';
+	@override String get test => 'Проверить';
+	@override String get testHint => 'Запросить у ресивера громкость';
+	@override String testOk({required Object volume}) => 'Ресивер ответил, громкость ${volume}';
+	@override String get testMuted => 'Ресивер ответил, звук выключен';
+	@override String get unreachable => 'Не удалось связаться с ресивером';
+	@override String get muted => 'Без звука';
+	@override String badgeLabel({required Object volume}) => 'Громкость ресивера ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4840,6 +4871,27 @@ extension on TranslationsRu {
 			'remoteVoice.serverAutomatic' => 'Автоматически: встроенное распознавание или OpenWhispr, если он запущен',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Введите адрес, начинающийся с http:// или https://',
+			'receiverVolume.title' => 'Громкость ресивера',
+			'receiverVolume.description' => 'Отправлять кнопки громкости пульта на ресивер Onkyo или Integra',
+			'receiverVolume.enable' => 'Отправлять громкость пульта на ресивер',
+			'receiverVolume.enableHint' => 'Громкость +, Громкость - и Без звука управляют ресивером вместо Windows',
+			'receiverVolume.address' => 'Адрес ресивера',
+			'receiverVolume.addressHint' => 'IP-адрес или имя, например 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Не задан',
+			'receiverVolume.addressInvalid' => 'Введите IP-адрес или имя без http://',
+			'receiverVolume.port' => 'Порт',
+			'receiverVolume.find' => 'Найти ресивер',
+			'receiverVolume.findHint' => 'Искать ресиверы Onkyo и Integra в этой сети',
+			'receiverVolume.searching' => 'Поиск…',
+			'receiverVolume.noneFound' => 'Ни один ресивер не ответил',
+			'receiverVolume.pickTitle' => 'Выберите ресивер',
+			'receiverVolume.test' => 'Проверить',
+			'receiverVolume.testHint' => 'Запросить у ресивера громкость',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Ресивер ответил, громкость ${volume}',
+			'receiverVolume.testMuted' => 'Ресивер ответил, звук выключен',
+			'receiverVolume.unreachable' => 'Не удалось связаться с ресивером',
+			'receiverVolume.muted' => 'Без звука',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Громкость ресивера ${volume}',
 			_ => null,
 		};
 	}

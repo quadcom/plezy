@@ -88,6 +88,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
 	@override late final _Translations$remoteVoice$uz remoteVoice = _Translations$remoteVoice$uz._(_root);
+	@override late final _Translations$receiverVolume$uz receiverVolume = _Translations$receiverVolume$uz._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$uz extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Avtomatik: ichki aniqlash yoki ishlayotgan bo\'lsa OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// yoki https:// bilan boshlanadigan manzil kiriting';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Resiver ovozi';
+	@override String get description => 'Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish';
+	@override String get enable => 'Pult ovozini resiverga yuborish';
+	@override String get enableHint => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi';
+	@override String get address => 'Resiver manzili';
+	@override String get addressHint => 'IP manzil yoki nom, masalan 192.168.1.50';
+	@override String get addressNotSet => 'O\'rnatilmagan';
+	@override String get addressInvalid => 'IP manzil yoki nomni http:// siz kiriting';
+	@override String get port => 'Port';
+	@override String get find => 'Resiverni topish';
+	@override String get findHint => 'Ushbu tarmoqda Onkyo va Integra resiverlarini qidirish';
+	@override String get searching => 'Qidirilmoqda…';
+	@override String get noneFound => 'Hech qaysi resiver javob bermadi';
+	@override String get pickTitle => 'Resiverni tanlang';
+	@override String get test => 'Sinash';
+	@override String get testHint => 'Resiverdan ovoz darajasini so\'rash';
+	@override String testOk({required Object volume}) => 'Resiver javob berdi, ovoz ${volume}';
+	@override String get testMuted => 'Resiver javob berdi, ovozsiz';
+	@override String get unreachable => 'Resiverga ulanib bo\'lmadi';
+	@override String get muted => 'Ovozsiz';
+	@override String badgeLabel({required Object volume}) => 'Resiver ovozi ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsUz {
 			'remoteVoice.serverAutomatic' => 'Avtomatik: ichki aniqlash yoki ishlayotgan bo\'lsa OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// yoki https:// bilan boshlanadigan manzil kiriting',
+			'receiverVolume.title' => 'Resiver ovozi',
+			'receiverVolume.description' => 'Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish',
+			'receiverVolume.enable' => 'Pult ovozini resiverga yuborish',
+			'receiverVolume.enableHint' => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi',
+			'receiverVolume.address' => 'Resiver manzili',
+			'receiverVolume.addressHint' => 'IP manzil yoki nom, masalan 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'O\'rnatilmagan',
+			'receiverVolume.addressInvalid' => 'IP manzil yoki nomni http:// siz kiriting',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Resiverni topish',
+			'receiverVolume.findHint' => 'Ushbu tarmoqda Onkyo va Integra resiverlarini qidirish',
+			'receiverVolume.searching' => 'Qidirilmoqda…',
+			'receiverVolume.noneFound' => 'Hech qaysi resiver javob bermadi',
+			'receiverVolume.pickTitle' => 'Resiverni tanlang',
+			'receiverVolume.test' => 'Sinash',
+			'receiverVolume.testHint' => 'Resiverdan ovoz darajasini so\'rash',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Resiver javob berdi, ovoz ${volume}',
+			'receiverVolume.testMuted' => 'Resiver javob berdi, ovozsiz',
+			'receiverVolume.unreachable' => 'Resiverga ulanib bo\'lmadi',
+			'receiverVolume.muted' => 'Ovozsiz',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiver ovozi ${volume}',
 			_ => null,
 		};
 	}

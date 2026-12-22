@@ -88,6 +88,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 	@override late final _Translations$remoteVoice$kk remoteVoice = _Translations$remoteVoice$kk._(_root);
+	@override late final _Translations$receiverVolume$kk receiverVolume = _Translations$receiverVolume$kk._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$kk extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Автоматты: кіріктірілген тану немесе іске қосылған болса OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// немесе https:// деп басталатын мекенжай енгізіңіз';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ресивер дыбысы';
+	@override String get description => 'Пульттің дыбыс түймелерін Onkyo немесе Integra ресиверіне жіберу';
+	@override String get enable => 'Пульт дыбысын ресиверге жіберу';
+	@override String get enableHint => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады';
+	@override String get address => 'Ресивер мекенжайы';
+	@override String get addressHint => 'IP мекенжайы немесе атауы, мысалы 192.168.1.50';
+	@override String get addressNotSet => 'Орнатылмаған';
+	@override String get addressInvalid => 'IP мекенжайын немесе атауын http:// жоқ енгізіңіз';
+	@override String get port => 'Порт';
+	@override String get find => 'Ресиверді табу';
+	@override String get findHint => 'Осы желіден Onkyo және Integra ресиверлерін іздеу';
+	@override String get searching => 'Іздеуде…';
+	@override String get noneFound => 'Ешбір ресивер жауап бермеді';
+	@override String get pickTitle => 'Ресиверді таңдаңыз';
+	@override String get test => 'Тексеру';
+	@override String get testHint => 'Ресиверден дыбыс деңгейін сұрау';
+	@override String testOk({required Object volume}) => 'Ресивер жауап берді, дыбыс ${volume}';
+	@override String get testMuted => 'Ресивер жауап берді, дыбыссыз';
+	@override String get unreachable => 'Ресиверге қосылу мүмкін болмады';
+	@override String get muted => 'Дыбыссыз';
+	@override String badgeLabel({required Object volume}) => 'Ресивер дыбысы ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsKk {
 			'remoteVoice.serverAutomatic' => 'Автоматты: кіріктірілген тану немесе іске қосылған болса OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// немесе https:// деп басталатын мекенжай енгізіңіз',
+			'receiverVolume.title' => 'Ресивер дыбысы',
+			'receiverVolume.description' => 'Пульттің дыбыс түймелерін Onkyo немесе Integra ресиверіне жіберу',
+			'receiverVolume.enable' => 'Пульт дыбысын ресиверге жіберу',
+			'receiverVolume.enableHint' => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады',
+			'receiverVolume.address' => 'Ресивер мекенжайы',
+			'receiverVolume.addressHint' => 'IP мекенжайы немесе атауы, мысалы 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Орнатылмаған',
+			'receiverVolume.addressInvalid' => 'IP мекенжайын немесе атауын http:// жоқ енгізіңіз',
+			'receiverVolume.port' => 'Порт',
+			'receiverVolume.find' => 'Ресиверді табу',
+			'receiverVolume.findHint' => 'Осы желіден Onkyo және Integra ресиверлерін іздеу',
+			'receiverVolume.searching' => 'Іздеуде…',
+			'receiverVolume.noneFound' => 'Ешбір ресивер жауап бермеді',
+			'receiverVolume.pickTitle' => 'Ресиверді таңдаңыз',
+			'receiverVolume.test' => 'Тексеру',
+			'receiverVolume.testHint' => 'Ресиверден дыбыс деңгейін сұрау',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Ресивер жауап берді, дыбыс ${volume}',
+			'receiverVolume.testMuted' => 'Ресивер жауап берді, дыбыссыз',
+			'receiverVolume.unreachable' => 'Ресиверге қосылу мүмкін болмады',
+			'receiverVolume.muted' => 'Дыбыссыз',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Ресивер дыбысы ${volume}',
 			_ => null,
 		};
 	}

@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automático: o motor integrado, ou o OpenWhispr quando está em execução",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Introduza um endereço que comece por http:// ou https://"
+  },
+  "receiverVolume": {
+    "title": "Volume do receiver",
+    "description": "Enviar os botões de volume do controle para um receiver Onkyo ou Integra",
+    "enable": "Enviar o volume do controle para o receiver",
+    "enableHint": "Volume +, Volume - e Mudo controlam o receiver em vez do Windows",
+    "address": "Endereço do receiver",
+    "addressHint": "Endereço IP ou nome, ex.: 192.168.1.50",
+    "addressNotSet": "Não definido",
+    "addressInvalid": "Digite um endereço IP ou um nome, sem http://",
+    "port": "Porta",
+    "find": "Procurar receiver",
+    "findHint": "Procurar receivers Onkyo e Integra nesta rede",
+    "searching": "Procurando…",
+    "noneFound": "Nenhum receiver respondeu",
+    "pickTitle": "Escolha um receiver",
+    "test": "Testar",
+    "testHint": "Pedir ao receiver o volume atual",
+    "testOk": "Receiver encontrado, volume ${volume}",
+    "testMuted": "Receiver encontrado, sem som",
+    "unreachable": "Não foi possível alcançar o receiver",
+    "muted": "Mudo",
+    "badgeLabel": "Volume do receiver ${volume}"
   }
 }

@@ -78,6 +78,7 @@ import 'database/download_operations.dart';
 import 'database/tvos_database_recovery_store.dart';
 import 'screens/video_player_screen.dart';
 import 'screens/old_school/old_school_reminder_host.dart';
+import 'widgets/receiver_volume_badge.dart';
 import 'utils/app_logger.dart';
 import 'utils/flight_recorder.dart';
 import 'utils/certificate_trust.dart';
@@ -1901,7 +1902,9 @@ Widget rootShell(Widget? child) {
       // (local/plans/old-school-future-details.md).
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        body: OldSchoolReminderHost(child: child ?? const SizedBox.shrink()),
+        // The receiver's volume after the theater remote's volume buttons
+        // (Windows, local/plans/onkyo-volume.md).
+        body: ReceiverVolumeBadgeHost(child: OldSchoolReminderHost(child: child ?? const SizedBox.shrink())),
       ),
     ),
   );

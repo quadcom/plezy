@@ -57,6 +57,7 @@ import '../providers/offline_mode_provider.dart';
 import '../services/companion_remote/companion_remote_host_controller.dart';
 import '../models/companion_remote/remote_command.dart';
 import '../services/companion_remote/companion_remote_receiver.dart';
+import '../services/receiver/receiver_volume_service.dart';
 import '../services/voice/remote_voice_service.dart';
 import '../services/voice_search_service.dart';
 import '../widgets/voice_listening_dialog.dart';
@@ -530,6 +531,8 @@ class _MainScreenState extends State<MainScreen>
     if (Platform.isWindows) {
       unawaited(RemoteVoiceService.instance.start());
       _remoteVoiceSub = RemoteVoiceService.instance.events.listen(_onRemoteVoice);
+      // The remote's volume buttons -> the receiver, when set (PLAN_SHA_100).
+      unawaited(ReceiverVolumeService.instance.start());
     }
 
     // Synchronize _lastHasLiveTv with provider before building screens
@@ -1179,6 +1182,7 @@ class _MainScreenState extends State<MainScreen>
     _remoteAway = away;
     appLogger.i('Remote buttons: ${away ? 'another source has the screen; d-pad paused' : 'back on Plezy'}');
     unawaited(RemoteVoiceService.instance.setAway(away));
+    ReceiverVolumeService.instance.away = away;
   }
 
   /// POSTs to the URL set for a remote button; true when it answered 2xx.

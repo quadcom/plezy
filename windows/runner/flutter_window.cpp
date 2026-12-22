@@ -10,6 +10,9 @@
 static constexpr UINT kAtvvEventsMessage = WM_APP + 0x0610;
 // Key repeat for a held TV-remote d-pad button.
 static constexpr UINT_PTR kRemoteRepeatTimer = 0x0611;
+// A volume key caught by the low-level keyboard hook (PLAN_SHA_100):
+// wparam = virtual key, lparam = 1 pressed / 0 released.
+static constexpr UINT kVolumeKeyMessage = WM_APP + 0x0612;
 static void InjectKey(WORD vk, bool down);
 
 static constexpr wchar_t kWindowPlacementKey[] = L"Software\\Plezy";
@@ -172,6 +175,7 @@ bool FlutterWindow::OnCreate() {
 
   RegisterWindowChannel();
   RegisterAtvvChannel();
+  RegisterReceiverChannel();
   voice::RemoteButtons::Register(GetHandle());
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
@@ -209,6 +213,8 @@ void FlutterWindow::OnDestroy() {
   // Joins the Bluetooth worker before the channel it reports to goes away.
   atvv_remote_ = nullptr;
   atvv_channel_ = nullptr;
+  SetVolumeCapture(false);
+  receiver_channel_ = nullptr;
 
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -234,12 +240,27 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
     case WM_INPUT:
       for (const auto& change : remote_buttons_.HandleRawInput(lparam)) HandleRemoteButton(change);
       break;  // DefWindowProc must still see WM_INPUT
+    case kVolumeKeyMessage: {
+      const char* key = wparam == VK_VOLUME_UP ? "up" : wparam == VK_VOLUME_DOWN ? "down" : "mute";
+      SendVolumeKeyToDart(key, lparam != 0, "key");
+      return 0;
+    }
     case WM_APPCOMMAND: {
       // A TV remote's Home and Search (HID AC Home / AC Search) also arrive as
       // browser commands; left unhandled, Windows passes them on and the shell
       // opens the web browser over Plezy (Adrian, 2026-12-21). Plezy acts on
       // those buttons itself (HandleRemoteButton), so claim the commands here.
       const int command = GET_APPCOMMAND_LPARAM(lparam);
+      // Volume as a command (no release): a single step to the receiver while
+      // capture is on (PLAN_SHA_100); otherwise Windows' own volume as before.
+      if (volume_capture_ && (command == APPCOMMAND_VOLUME_UP || command == APPCOMMAND_VOLUME_DOWN ||
+                              command == APPCOMMAND_VOLUME_MUTE)) {
+        const char* key = command == APPCOMMAND_VOLUME_UP     ? "up"
+                          : command == APPCOMMAND_VOLUME_DOWN ? "down"
+                                                              : "mute";
+        SendVolumeKeyToDart(key, true, "appcommand");
+        return TRUE;
+      }
       if (command == APPCOMMAND_BROWSER_HOME || command == APPCOMMAND_BROWSER_SEARCH ||
           command == APPCOMMAND_BROWSER_BACKWARD) {
         return TRUE;
@@ -418,6 +439,17 @@ static void InjectKey(WORD vk, bool down) {
 // TV remote d-pad -> arrow keys / Enter with repeat while held; the other
 // buttons go to Dart (PLAN_SHA_94b).
 void FlutterWindow::HandleRemoteButton(const voice::RemoteButtonChange& change) {
+  if (change.usage == voice::usage::kVolumeUp || change.usage == voice::usage::kVolumeDown ||
+      change.usage == voice::usage::kMute) {
+    // Windows also makes volume keys of these; Dart drops the twin.
+    if (volume_capture_) {
+      const char* key = change.usage == voice::usage::kVolumeUp     ? "up"
+                        : change.usage == voice::usage::kVolumeDown ? "down"
+                                                                    : "mute";
+      SendVolumeKeyToDart(key, change.pressed, "hid");
+    }
+    return;
+  }
   WORD vk = 0;
   switch (change.usage) {
     case voice::usage::kMenuUp:
@@ -476,6 +508,75 @@ void FlutterWindow::SendRemoteButtonToDart(uint16_t usage) {
       {flutter::EncodableValue("value"), flutter::EncodableValue(static_cast<int64_t>(usage))},
   };
   atvv_channel_->InvokeMethod("onEvent", std::make_unique<flutter::EncodableValue>(std::move(map)));
+}
+
+// ---------------------------------------------------------------------------
+// Receiver volume (com.plezy/receiver_volume, PLAN_SHA_100)
+//
+// Dart -> native: "setCapture" (bool) - catch Volume +/-/Mute before Windows
+//                 acts on them; answers whether the hook is in place.
+// native -> Dart: "onVolumeKey" {key: up|down|mute, pressed, source:
+//                 key|appcommand|hid}
+//
+// A low-level keyboard hook sees the volume keys from every keyboard and
+// remote, whichever window is in front (the SHIELD may have the screen), and
+// swallowing them there keeps Windows' volume and its pop-up still. It only
+// posts a message, so it never holds up typing.
+// ---------------------------------------------------------------------------
+static HHOOK g_volumeHook = nullptr;
+static HWND g_volumeHwnd = nullptr;
+
+static LRESULT CALLBACK VolumeKeyHookProc(int code, WPARAM wparam, LPARAM lparam) {
+  if (code == HC_ACTION && g_volumeHwnd) {
+    const auto* info = reinterpret_cast<const KBDLLHOOKSTRUCT*>(lparam);
+    const DWORD vk = info->vkCode;
+    if ((vk == VK_VOLUME_UP || vk == VK_VOLUME_DOWN || vk == VK_VOLUME_MUTE) && !(info->flags & LLKHF_INJECTED)) {
+      const bool down = wparam == WM_KEYDOWN || wparam == WM_SYSKEYDOWN;
+      ::PostMessageW(g_volumeHwnd, kVolumeKeyMessage, vk, down ? 1 : 0);
+      return 1;
+    }
+  }
+  return ::CallNextHookEx(g_volumeHook, code, wparam, lparam);
+}
+
+bool FlutterWindow::SetVolumeCapture(bool capture) {
+  if (capture && !g_volumeHook) {
+    g_volumeHwnd = GetHandle();
+    g_volumeHook = ::SetWindowsHookExW(WH_KEYBOARD_LL, VolumeKeyHookProc, ::GetModuleHandleW(nullptr), 0);
+  } else if (!capture && g_volumeHook) {
+    ::UnhookWindowsHookEx(g_volumeHook);
+    g_volumeHook = nullptr;
+    g_volumeHwnd = nullptr;
+  }
+  volume_capture_ = capture;
+  return !capture || g_volumeHook != nullptr;
+}
+
+void FlutterWindow::RegisterReceiverChannel() {
+  auto messenger = flutter_controller_->engine()->messenger();
+  receiver_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      messenger, "com.plezy/receiver_volume", &flutter::StandardMethodCodec::GetInstance());
+
+  receiver_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+        if (call.method_name() == "setCapture") {
+          const auto* capture = std::get_if<bool>(call.arguments());
+          result->Success(flutter::EncodableValue(SetVolumeCapture(capture && *capture)));
+        } else {
+          result->NotImplemented();
+        }
+      });
+}
+
+void FlutterWindow::SendVolumeKeyToDart(const char* key, bool pressed, const char* source) {
+  if (!receiver_channel_) return;
+  flutter::EncodableMap map{
+      {flutter::EncodableValue("key"), flutter::EncodableValue(key)},
+      {flutter::EncodableValue("pressed"), flutter::EncodableValue(pressed)},
+      {flutter::EncodableValue("source"), flutter::EncodableValue(source)},
+  };
+  receiver_channel_->InvokeMethod("onVolumeKey", std::make_unique<flutter::EncodableValue>(std::move(map)));
 }
 
 void FlutterWindow::NotifyFullScreenChanged() {

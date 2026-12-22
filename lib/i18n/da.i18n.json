@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatisk: den indbyggede talegenkendelse, eller OpenWhispr når det kører",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Indtast en adresse, der starter med http:// eller https://"
+  },
+  "receiverVolume": {
+    "title": "Receiverlydstyrke",
+    "description": "Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver",
+    "enable": "Send fjernbetjeningens lydstyrke til receiveren",
+    "enableHint": "Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows",
+    "address": "Receiverens adresse",
+    "addressHint": "IP-adresse eller navn, f.eks. 192.168.1.50",
+    "addressNotSet": "Ikke angivet",
+    "addressInvalid": "Indtast en IP-adresse eller et navn uden http://",
+    "port": "Port",
+    "find": "Find receiver",
+    "findHint": "Søg efter Onkyo- og Integra-receivere på dette netværk",
+    "searching": "Søger…",
+    "noneFound": "Ingen receiver svarede",
+    "pickTitle": "Vælg en receiver",
+    "test": "Test",
+    "testHint": "Spørg receiveren om dens lydstyrke",
+    "testOk": "Receiveren svarede, lydstyrke ${volume}",
+    "testMuted": "Receiveren svarede, lydløs",
+    "unreachable": "Kunne ikke nå receiveren",
+    "muted": "Lydløs",
+    "badgeLabel": "Receiverlydstyrke ${volume}"
   }
 }

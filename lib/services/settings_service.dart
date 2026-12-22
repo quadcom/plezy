@@ -915,6 +915,13 @@ class SettingsService extends BaseSharedPreferencesService {
   static const remoteYoutubeButtonUrl = StringPref('remote_youtube_button_url', defaultValue: '');
   static const remoteNetflixButtonUrl = StringPref('remote_netflix_button_url', defaultValue: '');
 
+  /// Windows: send the TV remote's Volume +, Volume - and Mute to an Onkyo /
+  /// Integra receiver over the network (eISCP) instead of Windows' own volume
+  /// (PLAN_SHA_100). Off until turned on and [receiverAddress] is set.
+  static const receiverVolumeEnabled = BoolPref('receiver_volume_enabled');
+  static const receiverAddress = StringPref('receiver_address', defaultValue: '');
+  static const receiverPort = IntPref('receiver_port', defaultValue: 60128);
+
   static const playbackBufferTier = EnumPref<PlaybackBufferTier>(
     'playback_buffer_tier',
     values: PlaybackBufferTier.values,
@@ -1536,6 +1543,9 @@ class SettingsService extends BaseSharedPreferencesService {
     voiceSpeechModel,
     remoteYoutubeButtonUrl,
     remoteNetflixButtonUrl,
+    receiverVolumeEnabled,
+    receiverAddress,
+    receiverPort,
   ];
 
   /// Settings that "Reset All Settings" actually resets.
@@ -1579,6 +1589,7 @@ class SettingsService extends BaseSharedPreferencesService {
     'library_density' => (LibraryDensity.min, LibraryDensity.max),
     'automotive_ui_scale' => (AutomotiveUiScale.min, AutomotiveUiScale.max),
     'remembered_brightness_level' => (-1, 1),
+    'receiver_port' => (1, 65535),
     _ => null,
   };
 

@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Otomatik: yerleşik tanıma ya da çalışıyorsa OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "http:// veya https:// ile başlayan bir adres girin"
+  },
+  "receiverVolume": {
+    "title": "Alıcı ses düzeyi",
+    "description": "Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder",
+    "enable": "Kumanda ses düzeyini alıcıya gönder",
+    "enableHint": "Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder",
+    "address": "Alıcı adresi",
+    "addressHint": "IP adresi veya ad, ör. 192.168.1.50",
+    "addressNotSet": "Ayarlanmadı",
+    "addressInvalid": "http:// olmadan bir IP adresi veya ad girin",
+    "port": "Bağlantı noktası",
+    "find": "Alıcıyı bul",
+    "findHint": "Bu ağda Onkyo ve Integra alıcıları ara",
+    "searching": "Aranıyor…",
+    "noneFound": "Hiçbir alıcı yanıt vermedi",
+    "pickTitle": "Bir alıcı seçin",
+    "test": "Test et",
+    "testHint": "Alıcıdan ses düzeyini iste",
+    "testOk": "Alıcıya ulaşıldı, ses ${volume}",
+    "testMuted": "Alıcıya ulaşıldı, sessiz",
+    "unreachable": "Alıcıya ulaşılamadı",
+    "muted": "Sessiz",
+    "badgeLabel": "Alıcı ses düzeyi ${volume}"
   }
 }

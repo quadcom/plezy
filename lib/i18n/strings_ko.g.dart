@@ -88,6 +88,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
 	@override late final _Translations$remoteVoice$ko remoteVoice = _Translations$remoteVoice$ko._(_root);
+	@override late final _Translations$receiverVolume$ko receiverVolume = _Translations$receiverVolume$ko._(_root);
 }
 
 // Path: app
@@ -2137,6 +2138,36 @@ class _Translations$remoteVoice$ko extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => '자동: 내장 음성 인식 또는 실행 중인 OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// 또는 https://로 시작하는 주소를 입력하세요';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '리시버 볼륨';
+	@override String get description => '리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다';
+	@override String get enable => '리모컨 볼륨을 리시버로 보내기';
+	@override String get enableHint => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다';
+	@override String get address => '리시버 주소';
+	@override String get addressHint => 'IP 주소 또는 이름 (예: 192.168.1.50)';
+	@override String get addressNotSet => '설정 안 됨';
+	@override String get addressInvalid => 'http:// 없이 IP 주소나 이름을 입력하세요';
+	@override String get port => '포트';
+	@override String get find => '리시버 찾기';
+	@override String get findHint => '이 네트워크에서 Onkyo 및 Integra 리시버를 찾습니다';
+	@override String get searching => '찾는 중…';
+	@override String get noneFound => '응답한 리시버가 없습니다';
+	@override String get pickTitle => '리시버 선택';
+	@override String get test => '테스트';
+	@override String get testHint => '리시버에 현재 볼륨을 묻습니다';
+	@override String testOk({required Object volume}) => '리시버에 연결됨, 볼륨 ${volume}';
+	@override String get testMuted => '리시버에 연결됨, 음소거';
+	@override String get unreachable => '리시버에 연결할 수 없습니다';
+	@override String get muted => '음소거';
+	@override String badgeLabel({required Object volume}) => '리시버 볼륨 ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4807,6 +4838,27 @@ extension on TranslationsKo {
 			'remoteVoice.serverAutomatic' => '자동: 내장 음성 인식 또는 실행 중인 OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// 또는 https://로 시작하는 주소를 입력하세요',
+			'receiverVolume.title' => '리시버 볼륨',
+			'receiverVolume.description' => '리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다',
+			'receiverVolume.enable' => '리모컨 볼륨을 리시버로 보내기',
+			'receiverVolume.enableHint' => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다',
+			'receiverVolume.address' => '리시버 주소',
+			'receiverVolume.addressHint' => 'IP 주소 또는 이름 (예: 192.168.1.50)',
+			'receiverVolume.addressNotSet' => '설정 안 됨',
+			'receiverVolume.addressInvalid' => 'http:// 없이 IP 주소나 이름을 입력하세요',
+			'receiverVolume.port' => '포트',
+			'receiverVolume.find' => '리시버 찾기',
+			'receiverVolume.findHint' => '이 네트워크에서 Onkyo 및 Integra 리시버를 찾습니다',
+			'receiverVolume.searching' => '찾는 중…',
+			'receiverVolume.noneFound' => '응답한 리시버가 없습니다',
+			'receiverVolume.pickTitle' => '리시버 선택',
+			'receiverVolume.test' => '테스트',
+			'receiverVolume.testHint' => '리시버에 현재 볼륨을 묻습니다',
+			'receiverVolume.testOk' => ({required Object volume}) => '리시버에 연결됨, 볼륨 ${volume}',
+			'receiverVolume.testMuted' => '리시버에 연결됨, 음소거',
+			'receiverVolume.unreachable' => '리시버에 연결할 수 없습니다',
+			'receiverVolume.muted' => '음소거',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => '리시버 볼륨 ${volume}',
 			_ => null,
 		};
 	}

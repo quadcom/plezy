@@ -88,6 +88,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
 	@override late final _Translations$remoteVoice$ja remoteVoice = _Translations$remoteVoice$ja._(_root);
+	@override late final _Translations$receiverVolume$ja receiverVolume = _Translations$receiverVolume$ja._(_root);
 }
 
 // Path: app
@@ -2137,6 +2138,36 @@ class _Translations$remoteVoice$ja extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => '自動：内蔵の音声認識、または起動中の OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// または https:// で始まるアドレスを入力してください';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'AVアンプの音量';
+	@override String get description => 'リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る';
+	@override String get enable => 'リモコンの音量を AV アンプに送る';
+	@override String get enableHint => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します';
+	@override String get address => 'AV アンプのアドレス';
+	@override String get addressHint => 'IP アドレスまたは名前（例: 192.168.1.50）';
+	@override String get addressNotSet => '未設定';
+	@override String get addressInvalid => 'http:// を付けずに IP アドレスまたは名前を入力してください';
+	@override String get port => 'ポート';
+	@override String get find => 'AV アンプを探す';
+	@override String get findHint => 'このネットワークで Onkyo / Integra の AV アンプを探します';
+	@override String get searching => '検索中…';
+	@override String get noneFound => '応答した AV アンプはありません';
+	@override String get pickTitle => 'AV アンプを選択';
+	@override String get test => 'テスト';
+	@override String get testHint => 'AV アンプに音量を問い合わせます';
+	@override String testOk({required Object volume}) => 'AV アンプに接続しました。音量 ${volume}';
+	@override String get testMuted => 'AV アンプに接続しました。消音中';
+	@override String get unreachable => 'AV アンプに接続できません';
+	@override String get muted => '消音';
+	@override String badgeLabel({required Object volume}) => 'AV アンプの音量 ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4807,6 +4838,27 @@ extension on TranslationsJa {
 			'remoteVoice.serverAutomatic' => '自動：内蔵の音声認識、または起動中の OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// または https:// で始まるアドレスを入力してください',
+			'receiverVolume.title' => 'AVアンプの音量',
+			'receiverVolume.description' => 'リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る',
+			'receiverVolume.enable' => 'リモコンの音量を AV アンプに送る',
+			'receiverVolume.enableHint' => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します',
+			'receiverVolume.address' => 'AV アンプのアドレス',
+			'receiverVolume.addressHint' => 'IP アドレスまたは名前（例: 192.168.1.50）',
+			'receiverVolume.addressNotSet' => '未設定',
+			'receiverVolume.addressInvalid' => 'http:// を付けずに IP アドレスまたは名前を入力してください',
+			'receiverVolume.port' => 'ポート',
+			'receiverVolume.find' => 'AV アンプを探す',
+			'receiverVolume.findHint' => 'このネットワークで Onkyo / Integra の AV アンプを探します',
+			'receiverVolume.searching' => '検索中…',
+			'receiverVolume.noneFound' => '応答した AV アンプはありません',
+			'receiverVolume.pickTitle' => 'AV アンプを選択',
+			'receiverVolume.test' => 'テスト',
+			'receiverVolume.testHint' => 'AV アンプに音量を問い合わせます',
+			'receiverVolume.testOk' => ({required Object volume}) => 'AV アンプに接続しました。音量 ${volume}',
+			'receiverVolume.testMuted' => 'AV アンプに接続しました。消音中',
+			'receiverVolume.unreachable' => 'AV アンプに接続できません',
+			'receiverVolume.muted' => '消音',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'AV アンプの音量 ${volume}',
 			_ => null,
 		};
 	}

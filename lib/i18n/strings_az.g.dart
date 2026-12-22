@@ -88,6 +88,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
 	@override late final _Translations$remoteVoice$az remoteVoice = _Translations$remoteVoice$az._(_root);
+	@override late final _Translations$receiverVolume$az receiverVolume = _Translations$receiverVolume$az._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$az extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'http:// və ya https:// ilə başlayan ünvan daxil edin';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Resiverin səsi';
+	@override String get description => 'Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər';
+	@override String get enable => 'Pultun səsini resiverə göndər';
+	@override String get enableHint => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir';
+	@override String get address => 'Resiverin ünvanı';
+	@override String get addressHint => 'IP ünvanı və ya ad, məsələn 192.168.1.50';
+	@override String get addressNotSet => 'Təyin edilməyib';
+	@override String get addressInvalid => 'IP ünvanı və ya adı http:// olmadan daxil edin';
+	@override String get port => 'Port';
+	@override String get find => 'Resiveri tap';
+	@override String get findHint => 'Bu şəbəkədə Onkyo və Integra resiverlərini axtar';
+	@override String get searching => 'Axtarılır…';
+	@override String get noneFound => 'Heç bir resiver cavab vermədi';
+	@override String get pickTitle => 'Resiver seçin';
+	@override String get test => 'Yoxla';
+	@override String get testHint => 'Resiverdən səs səviyyəsini soruş';
+	@override String testOk({required Object volume}) => 'Resiverə qoşuldu, səs ${volume}';
+	@override String get testMuted => 'Resiverə qoşuldu, səssiz';
+	@override String get unreachable => 'Resiverə qoşulmaq mümkün olmadı';
+	@override String get muted => 'Səssiz';
+	@override String badgeLabel({required Object volume}) => 'Resiverin səsi ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsAz {
 			'remoteVoice.serverAutomatic' => 'Avtomatik: daxili tanıma və ya işləyirsə OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'http:// və ya https:// ilə başlayan ünvan daxil edin',
+			'receiverVolume.title' => 'Resiverin səsi',
+			'receiverVolume.description' => 'Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər',
+			'receiverVolume.enable' => 'Pultun səsini resiverə göndər',
+			'receiverVolume.enableHint' => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir',
+			'receiverVolume.address' => 'Resiverin ünvanı',
+			'receiverVolume.addressHint' => 'IP ünvanı və ya ad, məsələn 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Təyin edilməyib',
+			'receiverVolume.addressInvalid' => 'IP ünvanı və ya adı http:// olmadan daxil edin',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Resiveri tap',
+			'receiverVolume.findHint' => 'Bu şəbəkədə Onkyo və Integra resiverlərini axtar',
+			'receiverVolume.searching' => 'Axtarılır…',
+			'receiverVolume.noneFound' => 'Heç bir resiver cavab vermədi',
+			'receiverVolume.pickTitle' => 'Resiver seçin',
+			'receiverVolume.test' => 'Yoxla',
+			'receiverVolume.testHint' => 'Resiverdən səs səviyyəsini soruş',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Resiverə qoşuldu, səs ${volume}',
+			'receiverVolume.testMuted' => 'Resiverə qoşuldu, səssiz',
+			'receiverVolume.unreachable' => 'Resiverə qoşulmaq mümkün olmadı',
+			'receiverVolume.muted' => 'Səssiz',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiverin səsi ${volume}',
 			_ => null,
 		};
 	}

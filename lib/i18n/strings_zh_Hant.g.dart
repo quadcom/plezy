@@ -89,6 +89,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
 	@override late final _Translations$remoteVoice$zh_Hant remoteVoice = _Translations$remoteVoice$zh_Hant._(_root);
+	@override late final _Translations$receiverVolume$zh_Hant receiverVolume = _Translations$receiverVolume$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2138,6 +2139,36 @@ class _Translations$remoteVoice$zh_Hant extends Translations$remoteVoice$zh {
 	@override String get serverAutomatic => '自動：內建語音辨識，或正在執行的 OpenWhispr';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => '請輸入以 http:// 或 https:// 開頭的位址';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$zh {
+	_Translations$receiverVolume$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '擴大機音量';
+	@override String get description => '將遙控器的音量鍵傳送到 Onkyo 或 Integra 擴大機';
+	@override String get enable => '將遙控器音量傳送到擴大機';
+	@override String get enableHint => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows';
+	@override String get address => '擴大機位址';
+	@override String get addressHint => 'IP 位址或名稱，例如 192.168.1.50';
+	@override String get addressNotSet => '未設定';
+	@override String get addressInvalid => '請輸入 IP 位址或名稱，不要加 http://';
+	@override String get port => '連接埠';
+	@override String get find => '尋找擴大機';
+	@override String get findHint => '在此網路中尋找 Onkyo 和 Integra 擴大機';
+	@override String get searching => '正在搜尋…';
+	@override String get noneFound => '沒有擴大機回應';
+	@override String get pickTitle => '選擇擴大機';
+	@override String get test => '測試';
+	@override String get testHint => '向擴大機詢問目前音量';
+	@override String testOk({required Object volume}) => '已連上擴大機，音量 ${volume}';
+	@override String get testMuted => '已連上擴大機，已靜音';
+	@override String get unreachable => '無法連上擴大機';
+	@override String get muted => '靜音';
+	@override String badgeLabel({required Object volume}) => '擴大機音量 ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4808,6 +4839,27 @@ extension on TranslationsZhHant {
 			'remoteVoice.serverAutomatic' => '自動：內建語音辨識，或正在執行的 OpenWhispr',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => '請輸入以 http:// 或 https:// 開頭的位址',
+			'receiverVolume.title' => '擴大機音量',
+			'receiverVolume.description' => '將遙控器的音量鍵傳送到 Onkyo 或 Integra 擴大機',
+			'receiverVolume.enable' => '將遙控器音量傳送到擴大機',
+			'receiverVolume.enableHint' => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows',
+			'receiverVolume.address' => '擴大機位址',
+			'receiverVolume.addressHint' => 'IP 位址或名稱，例如 192.168.1.50',
+			'receiverVolume.addressNotSet' => '未設定',
+			'receiverVolume.addressInvalid' => '請輸入 IP 位址或名稱，不要加 http://',
+			'receiverVolume.port' => '連接埠',
+			'receiverVolume.find' => '尋找擴大機',
+			'receiverVolume.findHint' => '在此網路中尋找 Onkyo 和 Integra 擴大機',
+			'receiverVolume.searching' => '正在搜尋…',
+			'receiverVolume.noneFound' => '沒有擴大機回應',
+			'receiverVolume.pickTitle' => '選擇擴大機',
+			'receiverVolume.test' => '測試',
+			'receiverVolume.testHint' => '向擴大機詢問目前音量',
+			'receiverVolume.testOk' => ({required Object volume}) => '已連上擴大機，音量 ${volume}',
+			'receiverVolume.testMuted' => '已連上擴大機，已靜音',
+			'receiverVolume.unreachable' => '無法連上擴大機',
+			'receiverVolume.muted' => '靜音',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => '擴大機音量 ${volume}',
 			_ => null,
 		};
 	}

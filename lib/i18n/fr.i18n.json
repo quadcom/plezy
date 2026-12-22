@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatique : moteur intégré, ou OpenWhispr s'il est lancé",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Saisissez une adresse commençant par http:// ou https://"
+  },
+  "receiverVolume": {
+    "title": "Volume de l'amplificateur",
+    "description": "Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra",
+    "enable": "Envoyer le volume de la télécommande à l'amplificateur",
+    "enableHint": "Volume +, Volume - et Muet règlent l'amplificateur au lieu de Windows",
+    "address": "Adresse de l'amplificateur",
+    "addressHint": "Adresse IP ou nom, p. ex. 192.168.1.50",
+    "addressNotSet": "Non défini",
+    "addressInvalid": "Saisissez une adresse IP ou un nom, sans http://",
+    "port": "Port",
+    "find": "Trouver l'amplificateur",
+    "findHint": "Chercher les amplificateurs Onkyo et Integra sur ce réseau",
+    "searching": "Recherche…",
+    "noneFound": "Aucun amplificateur n'a répondu",
+    "pickTitle": "Choisir un amplificateur",
+    "test": "Tester",
+    "testHint": "Demander son volume à l'amplificateur",
+    "testOk": "Amplificateur joint, volume ${volume}",
+    "testMuted": "Amplificateur joint, en sourdine",
+    "unreachable": "Impossible de joindre l'amplificateur",
+    "muted": "Muet",
+    "badgeLabel": "Volume de l'amplificateur ${volume}"
   }
 }

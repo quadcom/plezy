@@ -21,6 +21,11 @@ constexpr uint16_t kMenuRight = 0x45;
 constexpr uint16_t kAcSearch = 0x221;
 constexpr uint16_t kAcHome = 0x223;
 constexpr uint16_t kAcBack = 0x224;
+// Volume (PLAN_SHA_100): only seen when the remote sends volume to the PC
+// rather than by IR; Windows also turns these into volume keys.
+constexpr uint16_t kMute = 0xE2;
+constexpr uint16_t kVolumeUp = 0xE9;
+constexpr uint16_t kVolumeDown = 0xEA;
 }  // namespace usage
 
 struct RemoteButtonChange {

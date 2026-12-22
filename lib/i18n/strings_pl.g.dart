@@ -88,6 +88,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$pl services = _Translations$services$pl._(_root);
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
 	@override late final _Translations$remoteVoice$pl remoteVoice = _Translations$remoteVoice$pl._(_root);
+	@override late final _Translations$receiverVolume$pl receiverVolume = _Translations$receiverVolume$pl._(_root);
 }
 
 // Path: app
@@ -2164,6 +2165,36 @@ class _Translations$remoteVoice$pl extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Wpisz adres zaczynający się od http:// lub https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Głośność amplitunera';
+	@override String get description => 'Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra';
+	@override String get enable => 'Wysyłaj głośność pilota do amplitunera';
+	@override String get enableHint => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows';
+	@override String get address => 'Adres amplitunera';
+	@override String get addressHint => 'Adres IP lub nazwa, np. 192.168.1.50';
+	@override String get addressNotSet => 'Nie ustawiono';
+	@override String get addressInvalid => 'Wpisz adres IP lub nazwę, bez http://';
+	@override String get port => 'Port';
+	@override String get find => 'Znajdź amplituner';
+	@override String get findHint => 'Szukaj amplitunerów Onkyo i Integra w tej sieci';
+	@override String get searching => 'Szukanie…';
+	@override String get noneFound => 'Żaden amplituner nie odpowiedział';
+	@override String get pickTitle => 'Wybierz amplituner';
+	@override String get test => 'Testuj';
+	@override String get testHint => 'Zapytaj amplituner o głośność';
+	@override String testOk({required Object volume}) => 'Połączono z amplitunerem, głośność ${volume}';
+	@override String get testMuted => 'Połączono z amplitunerem, wyciszony';
+	@override String get unreachable => 'Nie można połączyć się z amplitunerem';
+	@override String get muted => 'Wyciszony';
+	@override String badgeLabel({required Object volume}) => 'Głośność amplitunera ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4840,6 +4871,27 @@ extension on TranslationsPl {
 			'remoteVoice.serverAutomatic' => 'Automatycznie: wbudowane rozpoznawanie mowy lub OpenWhispr, gdy działa',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Wpisz adres zaczynający się od http:// lub https://',
+			'receiverVolume.title' => 'Głośność amplitunera',
+			'receiverVolume.description' => 'Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra',
+			'receiverVolume.enable' => 'Wysyłaj głośność pilota do amplitunera',
+			'receiverVolume.enableHint' => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows',
+			'receiverVolume.address' => 'Adres amplitunera',
+			'receiverVolume.addressHint' => 'Adres IP lub nazwa, np. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Nie ustawiono',
+			'receiverVolume.addressInvalid' => 'Wpisz adres IP lub nazwę, bez http://',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Znajdź amplituner',
+			'receiverVolume.findHint' => 'Szukaj amplitunerów Onkyo i Integra w tej sieci',
+			'receiverVolume.searching' => 'Szukanie…',
+			'receiverVolume.noneFound' => 'Żaden amplituner nie odpowiedział',
+			'receiverVolume.pickTitle' => 'Wybierz amplituner',
+			'receiverVolume.test' => 'Testuj',
+			'receiverVolume.testHint' => 'Zapytaj amplituner o głośność',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Połączono z amplitunerem, głośność ${volume}',
+			'receiverVolume.testMuted' => 'Połączono z amplitunerem, wyciszony',
+			'receiverVolume.unreachable' => 'Nie można połączyć się z amplitunerem',
+			'receiverVolume.muted' => 'Wyciszony',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Głośność amplitunera ${volume}',
 			_ => null,
 		};
 	}

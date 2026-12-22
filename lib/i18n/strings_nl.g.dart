@@ -88,6 +88,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 	@override late final _Translations$remoteVoice$nl remoteVoice = _Translations$remoteVoice$nl._(_root);
+	@override late final _Translations$receiverVolume$nl receiverVolume = _Translations$receiverVolume$nl._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$nl extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Voer een adres in dat begint met http:// of https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receivervolume';
+	@override String get description => 'Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver';
+	@override String get enable => 'Volume van de afstandsbediening naar de receiver sturen';
+	@override String get enableHint => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows';
+	@override String get address => 'Adres van de receiver';
+	@override String get addressHint => 'IP-adres of naam, bijv. 192.168.1.50';
+	@override String get addressNotSet => 'Niet ingesteld';
+	@override String get addressInvalid => 'Voer een IP-adres of naam in, zonder http://';
+	@override String get port => 'Poort';
+	@override String get find => 'Receiver zoeken';
+	@override String get findHint => 'Zoek naar Onkyo- en Integra-receivers op dit netwerk';
+	@override String get searching => 'Zoeken…';
+	@override String get noneFound => 'Geen receiver heeft geantwoord';
+	@override String get pickTitle => 'Kies een receiver';
+	@override String get test => 'Testen';
+	@override String get testHint => 'Vraag de receiver om zijn volume';
+	@override String testOk({required Object volume}) => 'Receiver bereikt, volume ${volume}';
+	@override String get testMuted => 'Receiver bereikt, gedempt';
+	@override String get unreachable => 'Kan de receiver niet bereiken';
+	@override String get muted => 'Gedempt';
+	@override String badgeLabel({required Object volume}) => 'Receivervolume ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsNl {
 			'remoteVoice.serverAutomatic' => 'Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Voer een adres in dat begint met http:// of https://',
+			'receiverVolume.title' => 'Receivervolume',
+			'receiverVolume.description' => 'Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver',
+			'receiverVolume.enable' => 'Volume van de afstandsbediening naar de receiver sturen',
+			'receiverVolume.enableHint' => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows',
+			'receiverVolume.address' => 'Adres van de receiver',
+			'receiverVolume.addressHint' => 'IP-adres of naam, bijv. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Niet ingesteld',
+			'receiverVolume.addressInvalid' => 'Voer een IP-adres of naam in, zonder http://',
+			'receiverVolume.port' => 'Poort',
+			'receiverVolume.find' => 'Receiver zoeken',
+			'receiverVolume.findHint' => 'Zoek naar Onkyo- en Integra-receivers op dit netwerk',
+			'receiverVolume.searching' => 'Zoeken…',
+			'receiverVolume.noneFound' => 'Geen receiver heeft geantwoord',
+			'receiverVolume.pickTitle' => 'Kies een receiver',
+			'receiverVolume.test' => 'Testen',
+			'receiverVolume.testHint' => 'Vraag de receiver om zijn volume',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Receiver bereikt, volume ${volume}',
+			'receiverVolume.testMuted' => 'Receiver bereikt, gedempt',
+			'receiverVolume.unreachable' => 'Kan de receiver niet bereiken',
+			'receiverVolume.muted' => 'Gedempt',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receivervolume ${volume}',
 			_ => null,
 		};
 	}

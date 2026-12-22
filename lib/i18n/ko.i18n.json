@@ -2152,5 +2152,28 @@
     "serverAutomatic": "자동: 내장 음성 인식 또는 실행 중인 OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "http:// 또는 https://로 시작하는 주소를 입력하세요"
+  },
+  "receiverVolume": {
+    "title": "리시버 볼륨",
+    "description": "리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다",
+    "enable": "리모컨 볼륨을 리시버로 보내기",
+    "enableHint": "볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다",
+    "address": "리시버 주소",
+    "addressHint": "IP 주소 또는 이름 (예: 192.168.1.50)",
+    "addressNotSet": "설정 안 됨",
+    "addressInvalid": "http:// 없이 IP 주소나 이름을 입력하세요",
+    "port": "포트",
+    "find": "리시버 찾기",
+    "findHint": "이 네트워크에서 Onkyo 및 Integra 리시버를 찾습니다",
+    "searching": "찾는 중…",
+    "noneFound": "응답한 리시버가 없습니다",
+    "pickTitle": "리시버 선택",
+    "test": "테스트",
+    "testHint": "리시버에 현재 볼륨을 묻습니다",
+    "testOk": "리시버에 연결됨, 볼륨 ${volume}",
+    "testMuted": "리시버에 연결됨, 음소거",
+    "unreachable": "리시버에 연결할 수 없습니다",
+    "muted": "음소거",
+    "badgeLabel": "리시버 볼륨 ${volume}"
   }
 }

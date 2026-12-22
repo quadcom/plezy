@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatikus: a beépített felismerő, vagy az OpenWhispr, ha fut",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Adj meg egy http:// vagy https:// kezdetű címet"
+  },
+  "receiverVolume": {
+    "title": "Erősítő hangereje",
+    "description": "A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre",
+    "enable": "Távirányító hangerejének küldése az erősítőre",
+    "enableHint": "A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett",
+    "address": "Erősítő címe",
+    "addressHint": "IP-cím vagy név, pl. 192.168.1.50",
+    "addressNotSet": "Nincs megadva",
+    "addressInvalid": "Adj meg egy IP-címet vagy nevet, http:// nélkül",
+    "port": "Port",
+    "find": "Erősítő keresése",
+    "findHint": "Onkyo és Integra erősítők keresése ezen a hálózaton",
+    "searching": "Keresés…",
+    "noneFound": "Egy erősítő sem válaszolt",
+    "pickTitle": "Válassz erősítőt",
+    "test": "Teszt",
+    "testHint": "Az erősítő hangerejének lekérdezése",
+    "testOk": "Erősítő elérve, hangerő: ${volume}",
+    "testMuted": "Erősítő elérve, némítva",
+    "unreachable": "Az erősítő nem érhető el",
+    "muted": "Némítva",
+    "badgeLabel": "Erősítő hangereje: ${volume}"
   }
 }

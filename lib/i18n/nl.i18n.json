@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Automatisch: de ingebouwde spraakherkenning, of OpenWhispr als dat draait",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "Voer een adres in dat begint met http:// of https://"
+  },
+  "receiverVolume": {
+    "title": "Receivervolume",
+    "description": "Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver",
+    "enable": "Volume van de afstandsbediening naar de receiver sturen",
+    "enableHint": "Volume +, Volume - en Dempen regelen de receiver in plaats van Windows",
+    "address": "Adres van de receiver",
+    "addressHint": "IP-adres of naam, bijv. 192.168.1.50",
+    "addressNotSet": "Niet ingesteld",
+    "addressInvalid": "Voer een IP-adres of naam in, zonder http://",
+    "port": "Poort",
+    "find": "Receiver zoeken",
+    "findHint": "Zoek naar Onkyo- en Integra-receivers op dit netwerk",
+    "searching": "Zoeken…",
+    "noneFound": "Geen receiver heeft geantwoord",
+    "pickTitle": "Kies een receiver",
+    "test": "Testen",
+    "testHint": "Vraag de receiver om zijn volume",
+    "testOk": "Receiver bereikt, volume ${volume}",
+    "testMuted": "Receiver bereikt, gedempt",
+    "unreachable": "Kan de receiver niet bereiken",
+    "muted": "Gedempt",
+    "badgeLabel": "Receivervolume ${volume}"
   }
 }

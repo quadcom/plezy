@@ -71,6 +71,7 @@ import 'settings_search.dart';
 import 'settings_utils.dart';
 import 'tracker_service_info.dart';
 import '../../widgets/loading_indicator_box.dart';
+import 'receiver_volume_settings_screen.dart';
 import 'remote_voice_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -119,6 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   static const _kCompanionRemoteServer = 'companion_remote_server';
   static const _kPairedRemotes = 'paired_remotes';
   static const _kRemoteVoice = 'remote_voice';
+  static const _kReceiverVolume = 'receiver_volume';
   static const _kCrashReporting = 'crash_reporting';
   static const _kDebugLogging = 'debug_logging';
   static const _kDevLogToFile = 'dev_log_to_file';
@@ -598,6 +600,16 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           title: t.remoteVoice.title,
           subtitle: t.remoteVoice.description,
           destinationBuilder: (context) => const RemoteVoiceSettingsScreen(),
+        ),
+      // The remote's volume buttons -> an Onkyo / Integra receiver over the
+      // network (PLAN_SHA_100); the volume keys are caught on Windows only.
+      if (Platform.isWindows)
+        SettingNavigationTile(
+          focusNode: _focusTracker.get(_kReceiverVolume),
+          icon: Symbols.speaker_rounded,
+          title: t.receiverVolume.title,
+          subtitle: t.receiverVolume.description,
+          destinationBuilder: (context) => const ReceiverVolumeSettingsScreen(),
         ),
     ];
     // Keyboard platforms render nothing until the shortcuts service loads; an

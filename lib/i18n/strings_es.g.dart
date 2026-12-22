@@ -88,6 +88,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$es services = _Translations$services$es._(_root);
 	@override late final _Translations$addServer$es addServer = _Translations$addServer$es._(_root);
 	@override late final _Translations$remoteVoice$es remoteVoice = _Translations$remoteVoice$es._(_root);
+	@override late final _Translations$receiverVolume$es receiverVolume = _Translations$receiverVolume$es._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$es extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automático: el motor integrado, u OpenWhispr si está en marcha';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Introduce una dirección que empiece por http:// o https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$es extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Volumen del receptor';
+	@override String get description => 'Enviar los botones de volumen del mando a un receptor Onkyo o Integra';
+	@override String get enable => 'Enviar el volumen del mando al receptor';
+	@override String get enableHint => 'Subir, Bajar y Silencio controlan el receptor en lugar de Windows';
+	@override String get address => 'Dirección del receptor';
+	@override String get addressHint => 'Dirección IP o nombre, p. ej. 192.168.1.50';
+	@override String get addressNotSet => 'Sin configurar';
+	@override String get addressInvalid => 'Introduce una dirección IP o un nombre, sin http://';
+	@override String get port => 'Puerto';
+	@override String get find => 'Buscar receptor';
+	@override String get findHint => 'Buscar receptores Onkyo e Integra en esta red';
+	@override String get searching => 'Buscando…';
+	@override String get noneFound => 'Ningún receptor respondió';
+	@override String get pickTitle => 'Elige un receptor';
+	@override String get test => 'Probar';
+	@override String get testHint => 'Pedir al receptor su volumen';
+	@override String testOk({required Object volume}) => 'Receptor alcanzado, volumen ${volume}';
+	@override String get testMuted => 'Receptor alcanzado, silenciado';
+	@override String get unreachable => 'No se pudo conectar con el receptor';
+	@override String get muted => 'Silenciado';
+	@override String badgeLabel({required Object volume}) => 'Volumen del receptor ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsEs {
 			'remoteVoice.serverAutomatic' => 'Automático: el motor integrado, u OpenWhispr si está en marcha',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Introduce una dirección que empiece por http:// o https://',
+			'receiverVolume.title' => 'Volumen del receptor',
+			'receiverVolume.description' => 'Enviar los botones de volumen del mando a un receptor Onkyo o Integra',
+			'receiverVolume.enable' => 'Enviar el volumen del mando al receptor',
+			'receiverVolume.enableHint' => 'Subir, Bajar y Silencio controlan el receptor en lugar de Windows',
+			'receiverVolume.address' => 'Dirección del receptor',
+			'receiverVolume.addressHint' => 'Dirección IP o nombre, p. ej. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Sin configurar',
+			'receiverVolume.addressInvalid' => 'Introduce una dirección IP o un nombre, sin http://',
+			'receiverVolume.port' => 'Puerto',
+			'receiverVolume.find' => 'Buscar receptor',
+			'receiverVolume.findHint' => 'Buscar receptores Onkyo e Integra en esta red',
+			'receiverVolume.searching' => 'Buscando…',
+			'receiverVolume.noneFound' => 'Ningún receptor respondió',
+			'receiverVolume.pickTitle' => 'Elige un receptor',
+			'receiverVolume.test' => 'Probar',
+			'receiverVolume.testHint' => 'Pedir al receptor su volumen',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Receptor alcanzado, volumen ${volume}',
+			'receiverVolume.testMuted' => 'Receptor alcanzado, silenciado',
+			'receiverVolume.unreachable' => 'No se pudo conectar con el receptor',
+			'receiverVolume.muted' => 'Silenciado',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volumen del receptor ${volume}',
 			_ => null,
 		};
 	}

@@ -88,6 +88,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$it services = _Translations$services$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
 	@override late final _Translations$remoteVoice$it remoteVoice = _Translations$remoteVoice$it._(_root);
+	@override late final _Translations$receiverVolume$it receiverVolume = _Translations$receiverVolume$it._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$it extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Inserisci un indirizzo che inizia con http:// o https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$it extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Volume del sintoamplificatore';
+	@override String get description => 'Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra';
+	@override String get enable => 'Invia il volume del telecomando al sintoamplificatore';
+	@override String get enableHint => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows';
+	@override String get address => 'Indirizzo del sintoamplificatore';
+	@override String get addressHint => 'Indirizzo IP o nome, ad es. 192.168.1.50';
+	@override String get addressNotSet => 'Non impostato';
+	@override String get addressInvalid => 'Inserisci un indirizzo IP o un nome, senza http://';
+	@override String get port => 'Porta';
+	@override String get find => 'Trova sintoamplificatore';
+	@override String get findHint => 'Cerca sintoamplificatori Onkyo e Integra in questa rete';
+	@override String get searching => 'Ricerca in corso…';
+	@override String get noneFound => 'Nessun sintoamplificatore ha risposto';
+	@override String get pickTitle => 'Scegli un sintoamplificatore';
+	@override String get test => 'Prova';
+	@override String get testHint => 'Chiedi il volume al sintoamplificatore';
+	@override String testOk({required Object volume}) => 'Sintoamplificatore raggiunto, volume ${volume}';
+	@override String get testMuted => 'Sintoamplificatore raggiunto, muto';
+	@override String get unreachable => 'Impossibile raggiungere il sintoamplificatore';
+	@override String get muted => 'Muto';
+	@override String badgeLabel({required Object volume}) => 'Volume del sintoamplificatore ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsIt {
 			'remoteVoice.serverAutomatic' => 'Automatico: il motore integrato, oppure OpenWhispr se è in esecuzione',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Inserisci un indirizzo che inizia con http:// o https://',
+			'receiverVolume.title' => 'Volume del sintoamplificatore',
+			'receiverVolume.description' => 'Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra',
+			'receiverVolume.enable' => 'Invia il volume del telecomando al sintoamplificatore',
+			'receiverVolume.enableHint' => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows',
+			'receiverVolume.address' => 'Indirizzo del sintoamplificatore',
+			'receiverVolume.addressHint' => 'Indirizzo IP o nome, ad es. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Non impostato',
+			'receiverVolume.addressInvalid' => 'Inserisci un indirizzo IP o un nome, senza http://',
+			'receiverVolume.port' => 'Porta',
+			'receiverVolume.find' => 'Trova sintoamplificatore',
+			'receiverVolume.findHint' => 'Cerca sintoamplificatori Onkyo e Integra in questa rete',
+			'receiverVolume.searching' => 'Ricerca in corso…',
+			'receiverVolume.noneFound' => 'Nessun sintoamplificatore ha risposto',
+			'receiverVolume.pickTitle' => 'Scegli un sintoamplificatore',
+			'receiverVolume.test' => 'Prova',
+			'receiverVolume.testHint' => 'Chiedi il volume al sintoamplificatore',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Sintoamplificatore raggiunto, volume ${volume}',
+			'receiverVolume.testMuted' => 'Sintoamplificatore raggiunto, muto',
+			'receiverVolume.unreachable' => 'Impossibile raggiungere il sintoamplificatore',
+			'receiverVolume.muted' => 'Muto',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume del sintoamplificatore ${volume}',
 			_ => null,
 		};
 	}

@@ -88,6 +88,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$fr services = _Translations$services$fr._(_root);
 	@override late final _Translations$addServer$fr addServer = _Translations$addServer$fr._(_root);
 	@override late final _Translations$remoteVoice$fr remoteVoice = _Translations$remoteVoice$fr._(_root);
+	@override late final _Translations$receiverVolume$fr receiverVolume = _Translations$receiverVolume$fr._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$fr extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatique : moteur intégré, ou OpenWhispr s\'il est lancé';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Saisissez une adresse commençant par http:// ou https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$fr extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Volume de l\'amplificateur';
+	@override String get description => 'Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra';
+	@override String get enable => 'Envoyer le volume de la télécommande à l\'amplificateur';
+	@override String get enableHint => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows';
+	@override String get address => 'Adresse de l\'amplificateur';
+	@override String get addressHint => 'Adresse IP ou nom, p. ex. 192.168.1.50';
+	@override String get addressNotSet => 'Non défini';
+	@override String get addressInvalid => 'Saisissez une adresse IP ou un nom, sans http://';
+	@override String get port => 'Port';
+	@override String get find => 'Trouver l\'amplificateur';
+	@override String get findHint => 'Chercher les amplificateurs Onkyo et Integra sur ce réseau';
+	@override String get searching => 'Recherche…';
+	@override String get noneFound => 'Aucun amplificateur n\'a répondu';
+	@override String get pickTitle => 'Choisir un amplificateur';
+	@override String get test => 'Tester';
+	@override String get testHint => 'Demander son volume à l\'amplificateur';
+	@override String testOk({required Object volume}) => 'Amplificateur joint, volume ${volume}';
+	@override String get testMuted => 'Amplificateur joint, en sourdine';
+	@override String get unreachable => 'Impossible de joindre l\'amplificateur';
+	@override String get muted => 'Muet';
+	@override String badgeLabel({required Object volume}) => 'Volume de l\'amplificateur ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsFr {
 			'remoteVoice.serverAutomatic' => 'Automatique : moteur intégré, ou OpenWhispr s\'il est lancé',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Saisissez une adresse commençant par http:// ou https://',
+			'receiverVolume.title' => 'Volume de l\'amplificateur',
+			'receiverVolume.description' => 'Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra',
+			'receiverVolume.enable' => 'Envoyer le volume de la télécommande à l\'amplificateur',
+			'receiverVolume.enableHint' => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows',
+			'receiverVolume.address' => 'Adresse de l\'amplificateur',
+			'receiverVolume.addressHint' => 'Adresse IP ou nom, p. ex. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Non défini',
+			'receiverVolume.addressInvalid' => 'Saisissez une adresse IP ou un nom, sans http://',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Trouver l\'amplificateur',
+			'receiverVolume.findHint' => 'Chercher les amplificateurs Onkyo et Integra sur ce réseau',
+			'receiverVolume.searching' => 'Recherche…',
+			'receiverVolume.noneFound' => 'Aucun amplificateur n\'a répondu',
+			'receiverVolume.pickTitle' => 'Choisir un amplificateur',
+			'receiverVolume.test' => 'Tester',
+			'receiverVolume.testHint' => 'Demander son volume à l\'amplificateur',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Amplificateur joint, volume ${volume}',
+			'receiverVolume.testMuted' => 'Amplificateur joint, en sourdine',
+			'receiverVolume.unreachable' => 'Impossible de joindre l\'amplificateur',
+			'receiverVolume.muted' => 'Muet',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume de l\'amplificateur ${volume}',
 			_ => null,
 		};
 	}

@@ -88,6 +88,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$da services = _Translations$services$da._(_root);
 	@override late final _Translations$addServer$da addServer = _Translations$addServer$da._(_root);
 	@override late final _Translations$remoteVoice$da remoteVoice = _Translations$remoteVoice$da._(_root);
+	@override late final _Translations$receiverVolume$da receiverVolume = _Translations$receiverVolume$da._(_root);
 }
 
 // Path: app
@@ -2146,6 +2147,36 @@ class _Translations$remoteVoice$da extends Translations$remoteVoice$en {
 	@override String get serverAutomatic => 'Automatisk: den indbyggede talegenkendelse, eller OpenWhispr når det kører';
 	@override String get serverHint => 'http://127.0.0.1:8178/inference';
 	@override String get serverInvalid => 'Indtast en adresse, der starter med http:// eller https://';
+}
+
+// Path: receiverVolume
+class _Translations$receiverVolume$da extends Translations$receiverVolume$en {
+	_Translations$receiverVolume$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receiverlydstyrke';
+	@override String get description => 'Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver';
+	@override String get enable => 'Send fjernbetjeningens lydstyrke til receiveren';
+	@override String get enableHint => 'Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows';
+	@override String get address => 'Receiverens adresse';
+	@override String get addressHint => 'IP-adresse eller navn, f.eks. 192.168.1.50';
+	@override String get addressNotSet => 'Ikke angivet';
+	@override String get addressInvalid => 'Indtast en IP-adresse eller et navn uden http://';
+	@override String get port => 'Port';
+	@override String get find => 'Find receiver';
+	@override String get findHint => 'Søg efter Onkyo- og Integra-receivere på dette netværk';
+	@override String get searching => 'Søger…';
+	@override String get noneFound => 'Ingen receiver svarede';
+	@override String get pickTitle => 'Vælg en receiver';
+	@override String get test => 'Test';
+	@override String get testHint => 'Spørg receiveren om dens lydstyrke';
+	@override String testOk({required Object volume}) => 'Receiveren svarede, lydstyrke ${volume}';
+	@override String get testMuted => 'Receiveren svarede, lydløs';
+	@override String get unreachable => 'Kunne ikke nå receiveren';
+	@override String get muted => 'Lydløs';
+	@override String badgeLabel({required Object volume}) => 'Receiverlydstyrke ${volume}';
 }
 
 // Path: common.ratingSource
@@ -4818,6 +4849,27 @@ extension on TranslationsDa {
 			'remoteVoice.serverAutomatic' => 'Automatisk: den indbyggede talegenkendelse, eller OpenWhispr når det kører',
 			'remoteVoice.serverHint' => 'http://127.0.0.1:8178/inference',
 			'remoteVoice.serverInvalid' => 'Indtast en adresse, der starter med http:// eller https://',
+			'receiverVolume.title' => 'Receiverlydstyrke',
+			'receiverVolume.description' => 'Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver',
+			'receiverVolume.enable' => 'Send fjernbetjeningens lydstyrke til receiveren',
+			'receiverVolume.enableHint' => 'Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows',
+			'receiverVolume.address' => 'Receiverens adresse',
+			'receiverVolume.addressHint' => 'IP-adresse eller navn, f.eks. 192.168.1.50',
+			'receiverVolume.addressNotSet' => 'Ikke angivet',
+			'receiverVolume.addressInvalid' => 'Indtast en IP-adresse eller et navn uden http://',
+			'receiverVolume.port' => 'Port',
+			'receiverVolume.find' => 'Find receiver',
+			'receiverVolume.findHint' => 'Søg efter Onkyo- og Integra-receivere på dette netværk',
+			'receiverVolume.searching' => 'Søger…',
+			'receiverVolume.noneFound' => 'Ingen receiver svarede',
+			'receiverVolume.pickTitle' => 'Vælg en receiver',
+			'receiverVolume.test' => 'Test',
+			'receiverVolume.testHint' => 'Spørg receiveren om dens lydstyrke',
+			'receiverVolume.testOk' => ({required Object volume}) => 'Receiveren svarede, lydstyrke ${volume}',
+			'receiverVolume.testMuted' => 'Receiveren svarede, lydløs',
+			'receiverVolume.unreachable' => 'Kunne ikke nå receiveren',
+			'receiverVolume.muted' => 'Lydløs',
+			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverlydstyrke ${volume}',
 			_ => null,
 		};
 	}

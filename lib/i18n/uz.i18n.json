@@ -2163,5 +2163,28 @@
     "serverAutomatic": "Avtomatik: ichki aniqlash yoki ishlayotgan bo'lsa OpenWhispr",
     "serverHint": "http://127.0.0.1:8178/inference",
     "serverInvalid": "http:// yoki https:// bilan boshlanadigan manzil kiriting"
+  },
+  "receiverVolume": {
+    "title": "Resiver ovozi",
+    "description": "Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish",
+    "enable": "Pult ovozini resiverga yuborish",
+    "enableHint": "Ovoz +, Ovoz - va Ovozsiz Windows o'rniga resiverni boshqaradi",
+    "address": "Resiver manzili",
+    "addressHint": "IP manzil yoki nom, masalan 192.168.1.50",
+    "addressNotSet": "O'rnatilmagan",
+    "addressInvalid": "IP manzil yoki nomni http:// siz kiriting",
+    "port": "Port",
+    "find": "Resiverni topish",
+    "findHint": "Ushbu tarmoqda Onkyo va Integra resiverlarini qidirish",
+    "searching": "Qidirilmoqda…",
+    "noneFound": "Hech qaysi resiver javob bermadi",
+    "pickTitle": "Resiverni tanlang",
+    "test": "Sinash",
+    "testHint": "Resiverdan ovoz darajasini so'rash",
+    "testOk": "Resiver javob berdi, ovoz ${volume}",
+    "testMuted": "Resiver javob berdi, ovozsiz",
+    "unreachable": "Resiverga ulanib bo'lmadi",
+    "muted": "Ovozsiz",
+    "badgeLabel": "Resiver ovozi ${volume}"
   }
 }
