@@ -2097,6 +2097,7 @@ class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
 	@override String get maxVolume => '最大音量';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上';
 	@override String atMax({required Object volume}) => '${volume}（最大）';
+	@override String get receiverControls => '在功放上调节';
 }
 
 // Path: pictureTuning
@@ -2226,6 +2227,9 @@ class Translations$calibration$zh extends Translations$calibration$en {
 	@override String stopped({required Object error}) => '校准已停止：${error}';
 	@override String get noModel => '读数无法描述屏幕。请检查校色仪的朝向后重试。';
 	@override late final Translations$calibration$checklist$zh checklist = Translations$calibration$checklist$zh.internal(_root);
+	@override String get useAnyway => '仍然使用';
+	@override late final Translations$calibration$checks$zh checks = Translations$calibration$checks$zh.internal(_root);
+	@override late final Translations$calibration$report$zh report = Translations$calibration$report$zh.internal(_root);
 }
 
 // Path: plezyfinPeople
@@ -3016,6 +3020,45 @@ class Translations$calibration$checklist$zh extends Translations$calibration$che
 	@override String ticked({required Object done, required Object count}) => '已完成 ${done}/${count}';
 	@override String get continueAction => '继续';
 	@override String sonyMenu({required Object path}) => 'Sony 菜单：${path}';
+}
+
+// Path: calibration.checks
+class Translations$calibration$checks$zh extends Translations$calibration$checks$en {
+	Translations$calibration$checks$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '检查';
+	@override String get ok => '未发现问题。可以使用此校正。';
+	@override String afterWorse({required Object before, required Object after}) => '校正使灰阶变差了（${before} → ${after}）。请勿使用。';
+	@override String afterHigh({required Object value}) => '即使校正后灰阶仍偏差很大（平均 ${value}）。设置有问题。';
+	@override String blackHigh({required Object black, required Object contrast}) => '黑色为 ${black} cd/m²（对比度 ${contrast} : 1）。房间是否黑暗、测色仪是否贴紧屏幕、显卡是否设为完整范围？';
+	@override String get greysNotRising => '部分灰阶比下一级更暗：测量不稳定。';
+	@override String get primaryOutside => '某个原色超出了可见色范围：测色仪读数有误。';
+	@override String get notVerified => '尚未在开启校正的情况下检查。使用前请运行验证。';
+	@override String whiteOff({required Object kelvin}) => '校正前白色偏离 D65 较远（${kelvin} K）。';
+}
+
+// Path: calibration.report
+class Translations$calibration$report$zh extends Translations$calibration$report$en {
+	Translations$calibration$report$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => '色域（CIE 1931）';
+	@override String get measuredGamut => '绿色三角形：此屏幕';
+	@override String coverage({required Object name, required Object percent}) => '覆盖 ${name}：${percent}%';
+	@override String get gamutTip => '这是屏幕当时模式下的色域。要查看投影机的最大色域，请将其色彩空间设为 BT.2020 测量一次。';
+	@override String get whitePoint => '白点';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => '与 D65 的偏差（Δu′v′）';
+	@override String get changeTitle => '校正前 → 校正后';
+	@override String get deltaLegend => '色差（ΔE）：小于 1 看不出，小于 3 难以察觉，大于 5 很明显。';
+	@override String get greySteps => '灰阶';
+	@override String get save => '保存报告';
+	@override String saved({required Object path}) => '报告已保存：${path}';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -4906,6 +4949,7 @@ extension on TranslationsZh {
 			'receiverVolume.maxVolume' => '最大音量',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
+			'receiverVolume.receiverControls' => '在功放上调节',
 			'pictureTuning.settingTitle' => '高级画面',
 			'pictureTuning.settingDescription' => '为播放器添加画面调校:gpu-next 的色调映射和输出设置',
 			'pictureTuning.title' => '画面调校',
@@ -5079,9 +5123,9 @@ extension on TranslationsZh {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control 会自行改变亮度，测量结果会出错。',
 			'calibration.checklist.enhancersTitle' => '关闭画面增强',
 			'calibration.checklist.enhancersWhy' => '它们会改变测试色块，Plezy 会校正错的东西。',
-			'calibration.checklist.colourTempTitle' => '色温 D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => '色温 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 是电影制作所用的白色。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空间 ${space}，伽马 ${gamma}',
 			'calibration.checklist.spaceWhy' => '必须与你接下来选择的目标一致。如果选择其他目标，请更改。',
@@ -5093,6 +5137,28 @@ extension on TranslationsZh {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',
 			'calibration.checklist.continueAction' => '继续',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 菜单：${path}',
+			'calibration.useAnyway' => '仍然使用',
+			'calibration.checks.title' => '检查',
+			'calibration.checks.ok' => '未发现问题。可以使用此校正。',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => '校正使灰阶变差了（${before} → ${after}）。请勿使用。',
+			'calibration.checks.afterHigh' => ({required Object value}) => '即使校正后灰阶仍偏差很大（平均 ${value}）。设置有问题。',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => '黑色为 ${black} cd/m²（对比度 ${contrast} : 1）。房间是否黑暗、测色仪是否贴紧屏幕、显卡是否设为完整范围？',
+			'calibration.checks.greysNotRising' => '部分灰阶比下一级更暗：测量不稳定。',
+			'calibration.checks.primaryOutside' => '某个原色超出了可见色范围：测色仪读数有误。',
+			'calibration.checks.notVerified' => '尚未在开启校正的情况下检查。使用前请运行验证。',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => '校正前白色偏离 D65 较远（${kelvin} K）。',
+			'calibration.report.gamutTitle' => '色域（CIE 1931）',
+			'calibration.report.measuredGamut' => '绿色三角形：此屏幕',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '覆盖 ${name}：${percent}%',
+			'calibration.report.gamutTip' => '这是屏幕当时模式下的色域。要查看投影机的最大色域，请将其色彩空间设为 BT.2020 测量一次。',
+			'calibration.report.whitePoint' => '白点',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => '与 D65 的偏差（Δu′v′）',
+			'calibration.report.changeTitle' => '校正前 → 校正后',
+			'calibration.report.deltaLegend' => '色差（ΔE）：小于 1 看不出，小于 3 难以察觉，大于 5 很明显。',
+			'calibration.report.greySteps' => '灰阶',
+			'calibration.report.save' => '保存报告',
+			'calibration.report.saved' => ({required Object path}) => '报告已保存：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的用户',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '锁定至 ${time}',
 			'plezyfinPeople.lockedNoTime' => '暂时已锁定，请稍后再试。',

@@ -14,6 +14,20 @@ import 'package:plezy/services/calibration/calibration_run.dart';
 import 'package:plezy/services/calibration/calibration_store.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
 
+/// A meter that returns [reads] in order, then repeats the last one.
+class _SequenceMeter extends CalibrationMeter {
+  _SequenceMeter(this.reads);
+
+  final List<Xyz> reads;
+  int count = 0;
+
+  @override
+  String get name => 'sequence';
+
+  @override
+  Future<Xyz> read() async => reads[math.min(count++, reads.length - 1)];
+}
+
 class _RecordingDisplay implements PatchDisplay {
   final shown = <(String, double)>[];
 
@@ -252,6 +266,60 @@ void main() {
     });
   });
 
+  group('two readings per patch (Amendment 5)', () {
+    final white = Xyz.fromxyY(d65x, d65y, 100);
+    test('readings agree within 2% luminance and 0.003 in x and y', () {
+      expect(readingsAgree(white, Xyz.fromxyY(d65x, d65y, 101.5)), isTrue);
+      expect(readingsAgree(white, Xyz.fromxyY(d65x, d65y, 103)), isFalse);
+      expect(readingsAgree(white, Xyz.fromxyY(d65x + 0.004, d65y, 100)), isFalse);
+      // Dark patches: 0.05 cd/m² slack and no chromaticity check.
+      expect(readingsAgree(Xyz.fromxyY(0.3, 0.3, 0.10), Xyz.fromxyY(0.4, 0.4, 0.14)), isTrue);
+    });
+
+    test('two agreeing reads stop there and keep their mean', () async {
+      final meter = _SequenceMeter([white, Xyz.fromxyY(d65x, d65y, 101)]);
+      final logs = <String>[];
+      final runner = CalibrationRunner(
+        meter: meter,
+        display: _RecordingDisplay(),
+        settle: Duration.zero,
+        log: logs.add,
+      );
+      final out = await runner.measure([PatchSet.quick.patches.first], 25);
+      expect(meter.count, 2);
+      expect(out.values.single.y, closeTo(100.5, 1e-9));
+      expect(logs, hasLength(2));
+      expect(logs.first, contains('grey100'));
+    });
+
+    test('a stray first read is replaced by two that agree', () async {
+      final meter = _SequenceMeter([Xyz.fromxyY(d65x, d65y, 20), white, Xyz.fromxyY(d65x, d65y, 100.5)]);
+      final runner = CalibrationRunner(meter: meter, display: _RecordingDisplay(), settle: Duration.zero);
+      final out = await runner.measure([PatchSet.quick.patches.first], 25);
+      expect(meter.count, 3);
+      expect(out.values.single.y, closeTo(100.25, 1e-9));
+    });
+
+    test('readings that never agree keep the median, logged', () async {
+      final meter = _SequenceMeter([
+        Xyz.fromxyY(d65x, d65y, 20),
+        Xyz.fromxyY(d65x, d65y, 100),
+        Xyz.fromxyY(d65x, d65y, 60),
+      ]);
+      final logs = <String>[];
+      final runner = CalibrationRunner(
+        meter: meter,
+        display: _RecordingDisplay(),
+        settle: Duration.zero,
+        log: logs.add,
+      );
+      final out = await runner.measure([PatchSet.quick.patches.first], 25);
+      expect(meter.count, 3);
+      expect(out.values.single.y, closeTo(60, 1e-9));
+      expect(logs.last, contains('never agreed'));
+    });
+  });
+
   group('store', () {
     test('applying a calibration writes the same values for every content type', () {
       final presets = const PictureTuningPresets().withPreset(
@@ -301,5 +369,17 @@ void main() {
       expect(back.preset, 'Theater');
       expect(CalibrationSummary.fromJson('nope'), isNull);
     });
+  });
+
+  test('"Save for this film" keeps only what differs from the preset, never a LUT (Amendment 6)', () {
+    final preset = {
+      'target-peak': '141',
+      'target-lut': 'C:/luts/a.cube',
+      'target-prim': 'bt.709',
+      'tone-mapping': 'spline',
+    };
+    final edits = {...preset, 'target-peak': '50', 'target-lut': 'C:/luts/b.cube', 'hdr-contrast-recovery': '0.3'};
+    expect(filmValuesToKeep(edits, preset), {'target-peak': '50', 'hdr-contrast-recovery': '0.3'});
+    expect(filmValuesToKeep(preset, preset), isEmpty);
   });
 }

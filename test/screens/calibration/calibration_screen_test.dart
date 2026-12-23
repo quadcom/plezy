@@ -46,6 +46,14 @@ class _FakeEnvironment implements CalibrationEnvironment {
 
   @override
   Future<void> deleteLut(String path) async => deleted.add(path);
+
+  final reports = <String, String>{};
+
+  @override
+  Future<String> saveReport(String fileName, String contents) async {
+    reports[fileName] = contents;
+    return 'C:/reports/$fileName';
+  }
 }
 
 void main() {
@@ -106,9 +114,12 @@ void main() {
 
     await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
     expect(env.saved, hasLength(1));
-    expect(find.text(t.calibration.use), findsOneWidget);
+    final use = find.text(t.calibration.use).evaluate().isNotEmpty
+        ? find.text(t.calibration.use)
+        : find.text(t.calibration.useAnyway);
+    expect(use, findsOneWidget);
 
-    await tester.tap(find.text(t.calibration.use));
+    await tester.tap(use);
     await tester.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
 
@@ -216,5 +227,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(env.deleted, hasLength(1));
     expect(settings.read(SettingsService.lastCalibration), isNull);
+  });
+
+  testWidgets('a run verifies by default, shows the checks and the gamut, and saves a report', (tester) async {
+    final env = _FakeEnvironment();
+    await open(tester, env);
+    await tester.tap(find.text(t.calibration.start));
+    await tester.pump();
+    await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
+    // Verify ran on its own: the legend names the "after" run, not "pending".
+    expect(find.textContaining(t.calibration.after), findsWidgets);
+    expect(find.textContaining(t.calibration.afterPending), findsNothing);
+    expect(find.text(t.calibration.checks.title), findsOneWidget);
+    expect(find.text(t.calibration.report.gamutTitle), findsOneWidget);
+    expect(find.textContaining('BT.2020'), findsWidgets);
+
+    await tester.tap(find.text(t.calibration.report.save));
+    await tester.pumpAndSettle();
+    expect(env.reports, hasLength(1));
+    expect(env.reports.values.single, contains('<svg'));
+    expect(find.textContaining('C:/reports/'), findsWidgets);
   });
 }

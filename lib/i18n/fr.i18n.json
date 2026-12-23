@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Volume de Windows ${volume}",
     "maxVolume": "Volume maximal",
     "maxVolumeHint": "Plezy ne monte jamais le récepteur au-dessus de ${volume}",
-    "atMax": "${volume} (max)"
+    "atMax": "${volume} (max)",
+    "receiverControls": "Réglé sur l'ampli"
   },
   "pictureTuning": {
     "settingTitle": "Image avancée",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} sur ${count} faits",
       "continueAction": "Continuer",
       "sonyMenu": "Menu Sony : ${path}"
+    },
+    "useAnyway": "Utiliser quand même",
+    "checks": {
+      "title": "Vérifications",
+      "ok": "Aucun problème. La correction peut être utilisée.",
+      "afterWorse": "La correction a empiré les gris (${before} → ${after}). Ne l'utilisez pas.",
+      "afterHigh": "Même corrigés, les gris restent très décalés (moyenne ${value}). Quelque chose cloche dans l'installation.",
+      "blackHigh": "Le noir mesure ${black} cd/m² (contraste ${contrast} : 1). La pièce est-elle sombre, la sonde à plat et la carte graphique en plage complète ?",
+      "greysNotRising": "Certains gris sont plus sombres que le palier inférieur : les mesures étaient instables.",
+      "primaryOutside": "Une couleur primaire est hors des couleurs visibles : la sonde a mal mesuré.",
+      "notVerified": "Pas vérifié avec la correction active. Lancez Vérifier avant de l'utiliser.",
+      "whiteOff": "Avant correction, le blanc était loin de D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Gamut (CIE 1931)",
+      "measuredGamut": "Triangle vert : cet écran",
+      "coverage": "Couvre ${name} : ${percent} %",
+      "gamutTip": "C'est le gamut du mode d'image utilisé. Pour le gamut le plus large du projecteur, réglez son espace colorimétrique sur BT.2020 pour une mesure.",
+      "whitePoint": "Point blanc",
+      "kelvin": "${value} K",
+      "offD65": "Écart à D65 (Δu′v′)",
+      "changeTitle": "Avant → après",
+      "deltaLegend": "Erreur de couleur (ΔE) : sous 1 invisible, sous 3 difficile à voir, au-dessus de 5 évidente.",
+      "greySteps": "Paliers de gris",
+      "save": "Enregistrer le rapport",
+      "saved": "Rapport enregistré : ${path}"
     }
   },
   "plezyfinPeople": {

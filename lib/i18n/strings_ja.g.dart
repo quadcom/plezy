@@ -2097,6 +2097,7 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	@override String get maxVolume => '最大音量';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません';
 	@override String atMax({required Object volume}) => '${volume}（最大）';
+	@override String get receiverControls => 'AVアンプで調整';
 }
 
 // Path: pictureTuning
@@ -2226,6 +2227,9 @@ class _Translations$calibration$ja extends Translations$calibration$en {
 	@override String stopped({required Object error}) => '校正を中止しました：${error}';
 	@override String get noModel => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。';
 	@override late final _Translations$calibration$checklist$ja checklist = _Translations$calibration$checklist$ja._(_root);
+	@override String get useAnyway => 'それでも使用';
+	@override late final _Translations$calibration$checks$ja checks = _Translations$calibration$checks$ja._(_root);
+	@override late final _Translations$calibration$report$ja report = _Translations$calibration$report$ja._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3016,6 +3020,45 @@ class _Translations$calibration$checklist$ja extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} 項目中 ${done} 完了';
 	@override String get continueAction => '続ける';
 	@override String sonyMenu({required Object path}) => 'Sony メニュー：${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$ja extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'チェック';
+	@override String get ok => '問題は見つかりませんでした。補正を使用できます。';
+	@override String afterWorse({required Object before, required Object after}) => '補正によってグレーが悪化しました（${before} → ${after}）。使用しないでください。';
+	@override String afterHigh({required Object value}) => '補正後もグレーが大きくずれています（平均 ${value}）。設定に問題があります。';
+	@override String blackHigh({required Object black, required Object contrast}) => '黒が ${black} cd/m²（コントラスト ${contrast} : 1）です。部屋は暗いですか？測色器は画面に密着していますか？グラフィックカードはフルレンジですか？';
+	@override String get greysNotRising => '一部のグレーが一つ下の段より暗く測定されました。測定が不安定です。';
+	@override String get primaryOutside => '原色が可視範囲の外に出ました。測色器の読み取りミスです。';
+	@override String get notVerified => '補正を有効にした確認がまだです。使用前に「確認」を実行してください。';
+	@override String whiteOff({required Object kelvin}) => '補正前の白は D65 から大きく離れていました（${kelvin} K）。';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$ja extends Translations$calibration$report$en {
+	_Translations$calibration$report$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => '色域（CIE 1931）';
+	@override String get measuredGamut => '緑の三角形：この画面';
+	@override String coverage({required Object name, required Object percent}) => '${name} カバー率：${percent}%';
+	@override String get gamutTip => 'これは測定時の画面モードでの色域です。プロジェクターの最大色域を見るには、1回だけカラースペースを BT.2020 にしてください。';
+	@override String get whitePoint => '白色点';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65 からのずれ（Δu′v′）';
+	@override String get changeTitle => '補正前 → 補正後';
+	@override String get deltaLegend => '色差（ΔE）：1未満は見えない、3未満は気づきにくい、5を超えると明らか。';
+	@override String get greySteps => 'グレーステップ';
+	@override String get save => 'レポートを保存';
+	@override String saved({required Object path}) => 'レポートを保存しました：${path}';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -4906,6 +4949,7 @@ extension on TranslationsJa {
 			'receiverVolume.maxVolume' => '最大音量',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
+			'receiverVolume.receiverControls' => 'AVアンプで調整',
 			'pictureTuning.settingTitle' => '高度な画質',
 			'pictureTuning.settingDescription' => 'プレーヤーに画質調整を追加します: gpu-next のトーンマッピングと出力設定',
 			'pictureTuning.title' => '画質調整',
@@ -5079,9 +5123,9 @@ extension on TranslationsJa {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。',
 			'calibration.checklist.enhancersTitle' => '画質補正をオフ',
 			'calibration.checklist.enhancersWhy' => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。',
-			'calibration.checklist.colourTempTitle' => '色温度 D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => '色温度 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',
 			'calibration.checklist.spaceWhy' => '次に選ぶターゲットと一致させる必要があります。別のターゲットを選ぶ場合は変更してください。',
@@ -5093,6 +5137,28 @@ extension on TranslationsJa {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} 項目中 ${done} 完了',
 			'calibration.checklist.continueAction' => '続ける',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony メニュー：${path}',
+			'calibration.useAnyway' => 'それでも使用',
+			'calibration.checks.title' => 'チェック',
+			'calibration.checks.ok' => '問題は見つかりませんでした。補正を使用できます。',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => '補正によってグレーが悪化しました（${before} → ${after}）。使用しないでください。',
+			'calibration.checks.afterHigh' => ({required Object value}) => '補正後もグレーが大きくずれています（平均 ${value}）。設定に問題があります。',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => '黒が ${black} cd/m²（コントラスト ${contrast} : 1）です。部屋は暗いですか？測色器は画面に密着していますか？グラフィックカードはフルレンジですか？',
+			'calibration.checks.greysNotRising' => '一部のグレーが一つ下の段より暗く測定されました。測定が不安定です。',
+			'calibration.checks.primaryOutside' => '原色が可視範囲の外に出ました。測色器の読み取りミスです。',
+			'calibration.checks.notVerified' => '補正を有効にした確認がまだです。使用前に「確認」を実行してください。',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => '補正前の白は D65 から大きく離れていました（${kelvin} K）。',
+			'calibration.report.gamutTitle' => '色域（CIE 1931）',
+			'calibration.report.measuredGamut' => '緑の三角形：この画面',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} カバー率：${percent}%',
+			'calibration.report.gamutTip' => 'これは測定時の画面モードでの色域です。プロジェクターの最大色域を見るには、1回だけカラースペースを BT.2020 にしてください。',
+			'calibration.report.whitePoint' => '白色点',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65 からのずれ（Δu′v′）',
+			'calibration.report.changeTitle' => '補正前 → 補正後',
+			'calibration.report.deltaLegend' => '色差（ΔE）：1未満は見えない、3未満は気づきにくい、5を超えると明らか。',
+			'calibration.report.greySteps' => 'グレーステップ',
+			'calibration.report.save' => 'レポートを保存',
+			'calibration.report.saved' => ({required Object path}) => 'レポートを保存しました：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} までロック中',
 			'plezyfinPeople.lockedNoTime' => '現在ロックされています。後でもう一度お試しください。',

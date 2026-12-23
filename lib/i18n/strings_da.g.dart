@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$da extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maksimal lydstyrke';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
+	@override String get receiverControls => 'Indstilles på receiveren';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$da extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibrering stoppet: ${error}';
 	@override String get noModel => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.';
 	@override late final _Translations$calibration$checklist$da checklist = _Translations$calibration$checklist$da._(_root);
+	@override String get useAnyway => 'Brug alligevel';
+	@override late final _Translations$calibration$checks$da checks = _Translations$calibration$checks$da._(_root);
+	@override late final _Translations$calibration$report$da report = _Translations$calibration$report$da._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$da extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} af ${count} klaret';
 	@override String get continueAction => 'Fortsæt';
 	@override String sonyMenu({required Object path}) => 'Sony-menu: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$da extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kontroller';
+	@override String get ok => 'Ingen problemer fundet. Korrektionen kan bruges.';
+	@override String afterWorse({required Object before, required Object after}) => 'Korrektionen gjorde gråtonerne værre (${before} → ${after}). Brug den ikke.';
+	@override String afterHigh({required Object value}) => 'Selv med korrektion afviger gråtonerne meget (gennemsnit ${value}). Noget er galt i opstillingen.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Sort måler ${black} cd/m² (kontrast ${contrast} : 1). Er rummet mørkt, ligger måleren fladt på skærmen, og står grafikkortet på fuldt område?';
+	@override String get greysNotRising => 'Nogle gråtoner målte mørkere end trinnet under: målingerne var ustabile.';
+	@override String get primaryOutside => 'En primærfarve lå uden for de synlige farver: måleren målte forkert.';
+	@override String get notVerified => 'Ikke kontrolleret med korrektionen slået til. Kør Kontrollér før brug.';
+	@override String whiteOff({required Object kelvin}) => 'Før korrektion lå hvid langt fra D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$da extends Translations$calibration$report$en {
+	_Translations$calibration$report$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Farveområde (CIE 1931)';
+	@override String get measuredGamut => 'Grøn trekant: denne skærm';
+	@override String coverage({required Object name, required Object percent}) => 'Dækker ${name}: ${percent} %';
+	@override String get gamutTip => 'Dette er området i skærmens aktuelle billedtilstand. For projektorens største område skal farverummet sættes til BT.2020 for en måling.';
+	@override String get whitePoint => 'Hvidpunkt';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Afstand fra D65 (Δu′v′)';
+	@override String get changeTitle => 'Før → efter';
+	@override String get deltaLegend => 'Farvefejl (ΔE): under 1 usynlig, under 3 svær at se, over 5 tydelig.';
+	@override String get greySteps => 'Gråtrin';
+	@override String get save => 'Gem rapport';
+	@override String saved({required Object path}) => 'Rapport gemt: ${path}';
 }
 
 /// The flat map containing all translations for locale <da>.
@@ -4916,6 +4959,7 @@ extension on TranslationsDa {
 			'receiverVolume.maxVolume' => 'Maksimal lydstyrke',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
+			'receiverVolume.receiverControls' => 'Indstilles på receiveren',
 			'pictureTuning.settingTitle' => 'Avanceret billede',
 			'pictureTuning.settingDescription' => 'Tilføjer billedjustering til afspilleren: tone mapping og output-indstillinger til gpu-next',
 			'pictureTuning.title' => 'Billedjustering',
@@ -5089,9 +5133,9 @@ extension on TranslationsDa {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.',
 			'calibration.checklist.enhancersTitle' => 'Billedforbedringer fra',
 			'calibration.checklist.enhancersWhy' => 'De ændrer testfelterne, så Plezy ville rette det forkerte.',
-			'calibration.checklist.colourTempTitle' => 'Farvetemperatur D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Farvetemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 er den hvide, film laves til.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Farverum ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'De skal passe til det mål, du vælger bagefter. Ændr dem, hvis du vælger et andet mål.',
@@ -5103,6 +5147,28 @@ extension on TranslationsDa {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} af ${count} klaret',
 			'calibration.checklist.continueAction' => 'Fortsæt',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
+			'calibration.useAnyway' => 'Brug alligevel',
+			'calibration.checks.title' => 'Kontroller',
+			'calibration.checks.ok' => 'Ingen problemer fundet. Korrektionen kan bruges.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Korrektionen gjorde gråtonerne værre (${before} → ${after}). Brug den ikke.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Selv med korrektion afviger gråtonerne meget (gennemsnit ${value}). Noget er galt i opstillingen.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Sort måler ${black} cd/m² (kontrast ${contrast} : 1). Er rummet mørkt, ligger måleren fladt på skærmen, og står grafikkortet på fuldt område?',
+			'calibration.checks.greysNotRising' => 'Nogle gråtoner målte mørkere end trinnet under: målingerne var ustabile.',
+			'calibration.checks.primaryOutside' => 'En primærfarve lå uden for de synlige farver: måleren målte forkert.',
+			'calibration.checks.notVerified' => 'Ikke kontrolleret med korrektionen slået til. Kør Kontrollér før brug.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Før korrektion lå hvid langt fra D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Farveområde (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Grøn trekant: denne skærm',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Dækker ${name}: ${percent} %',
+			'calibration.report.gamutTip' => 'Dette er området i skærmens aktuelle billedtilstand. For projektorens største område skal farverummet sættes til BT.2020 for en måling.',
+			'calibration.report.whitePoint' => 'Hvidpunkt',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Afstand fra D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'Før → efter',
+			'calibration.report.deltaLegend' => 'Farvefejl (ΔE): under 1 usynlig, under 3 svær at se, over 5 tydelig.',
+			'calibration.report.greySteps' => 'Gråtrin',
+			'calibration.report.save' => 'Gem rapport',
+			'calibration.report.saved' => ({required Object path}) => 'Rapport gemt: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Låst indtil ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Låst for nu. Prøv igen senere.',

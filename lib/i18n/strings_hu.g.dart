@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maximális hangerő';
 	@override String maxVolumeHint({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé';
 	@override String atMax({required Object volume}) => '${volume} (max.)';
+	@override String get receiverControls => 'Az erősítőn állítható';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$hu extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibrálás leállt: ${error}';
 	@override String get noModel => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.';
 	@override late final _Translations$calibration$checklist$hu checklist = _Translations$calibration$checklist$hu._(_root);
+	@override String get useAnyway => 'Használat mégis';
+	@override late final _Translations$calibration$checks$hu checks = _Translations$calibration$checks$hu._(_root);
+	@override late final _Translations$calibration$report$hu report = _Translations$calibration$report$hu._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$hu extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done}/${count} kész';
 	@override String get continueAction => 'Tovább';
 	@override String sonyMenu({required Object path}) => 'Sony menü: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$hu extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ellenőrzések';
+	@override String get ok => 'Nem található probléma. A korrekció használható.';
+	@override String afterWorse({required Object before, required Object after}) => 'A korrekció rontott a szürkéken (${before} → ${after}). Ne használja.';
+	@override String afterHigh({required Object value}) => 'Korrekcióval is erősen eltérnek a szürkék (átlag ${value}). Valami nem jó a beállításban.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'A fekete ${black} cd/m² (kontraszt ${contrast} : 1). Sötét a szoba, a mérő simán felfekszik a képernyőn, és a videokártya teljes tartományon van?';
+	@override String get greysNotRising => 'Néhány szürke sötétebb lett az alatta lévő lépésnél: a mérések ingadoztak.';
+	@override String get primaryOutside => 'Egy alapszín a látható színeken kívül esett: a mérő hibásan mért.';
+	@override String get notVerified => 'Nincs ellenőrizve bekapcsolt korrekcióval. Használat előtt futtassa az Ellenőrzést.';
+	@override String whiteOff({required Object kelvin}) => 'Korrekció előtt a fehér messze volt a D65-től (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$hu extends Translations$calibration$report$en {
+	_Translations$calibration$report$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Színtartomány (CIE 1931)';
+	@override String get measuredGamut => 'Zöld háromszög: ez a képernyő';
+	@override String coverage({required Object name, required Object percent}) => 'Lefedi: ${name} – ${percent}%';
+	@override String get gamutTip => 'Ez a képernyő akkori módjának tartománya. A projektor legszélesebb tartományához egy méréshez állítsa a színteret BT.2020-ra.';
+	@override String get whitePoint => 'Fehérpont';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Eltérés a D65-től (Δu′v′)';
+	@override String get changeTitle => 'Előtte → utána';
+	@override String get deltaLegend => 'Színhiba (ΔE): 1 alatt láthatatlan, 3 alatt alig észrevehető, 5 felett nyilvánvaló.';
+	@override String get greySteps => 'Szürkelépcsők';
+	@override String get save => 'Jelentés mentése';
+	@override String saved({required Object path}) => 'Jelentés mentve: ${path}';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -4916,6 +4959,7 @@ extension on TranslationsHu {
 			'receiverVolume.maxVolume' => 'Maximális hangerő',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
+			'receiverVolume.receiverControls' => 'Az erősítőn állítható',
 			'pictureTuning.settingTitle' => 'Speciális kép',
 			'pictureTuning.settingDescription' => 'Képhangolást ad a lejátszóhoz: tone mapping és kimeneti beállítások a gpu-next számára',
 			'pictureTuning.title' => 'Képhangolás',
@@ -5089,9 +5133,9 @@ extension on TranslationsHu {
 			'calibration.checklist.dynamicWhy' => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.',
 			'calibration.checklist.enhancersTitle' => 'Képjavítók ki',
 			'calibration.checklist.enhancersWhy' => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.',
-			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
 			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Egyezniük kell a következőnek választott céllal. Változtasd meg őket, ha más célt választasz.',
@@ -5103,6 +5147,28 @@ extension on TranslationsHu {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done}/${count} kész',
 			'calibration.checklist.continueAction' => 'Tovább',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menü: ${path}',
+			'calibration.useAnyway' => 'Használat mégis',
+			'calibration.checks.title' => 'Ellenőrzések',
+			'calibration.checks.ok' => 'Nem található probléma. A korrekció használható.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'A korrekció rontott a szürkéken (${before} → ${after}). Ne használja.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Korrekcióval is erősen eltérnek a szürkék (átlag ${value}). Valami nem jó a beállításban.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'A fekete ${black} cd/m² (kontraszt ${contrast} : 1). Sötét a szoba, a mérő simán felfekszik a képernyőn, és a videokártya teljes tartományon van?',
+			'calibration.checks.greysNotRising' => 'Néhány szürke sötétebb lett az alatta lévő lépésnél: a mérések ingadoztak.',
+			'calibration.checks.primaryOutside' => 'Egy alapszín a látható színeken kívül esett: a mérő hibásan mért.',
+			'calibration.checks.notVerified' => 'Nincs ellenőrizve bekapcsolt korrekcióval. Használat előtt futtassa az Ellenőrzést.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Korrekció előtt a fehér messze volt a D65-től (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Színtartomány (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Zöld háromszög: ez a képernyő',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Lefedi: ${name} – ${percent}%',
+			'calibration.report.gamutTip' => 'Ez a képernyő akkori módjának tartománya. A projektor legszélesebb tartományához egy méréshez állítsa a színteret BT.2020-ra.',
+			'calibration.report.whitePoint' => 'Fehérpont',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Eltérés a D65-től (Δu′v′)',
+			'calibration.report.changeTitle' => 'Előtte → utána',
+			'calibration.report.deltaLegend' => 'Színhiba (ΔE): 1 alatt láthatatlan, 3 alatt alig észrevehető, 5 felett nyilvánvaló.',
+			'calibration.report.greySteps' => 'Szürkelépcsők',
+			'calibration.report.save' => 'Jelentés mentése',
+			'calibration.report.saved' => ({required Object path}) => 'Jelentés mentve: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zárolva eddig: ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Egyelőre zárolva. Próbáld újra később.',

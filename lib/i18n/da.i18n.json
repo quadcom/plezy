@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows-lydstyrke ${volume}",
     "maxVolume": "Maksimal lydstyrke",
     "maxVolumeHint": "Plezy skruer aldrig receiveren op over ${volume}",
-    "atMax": "${volume} (maks.)"
+    "atMax": "${volume} (maks.)",
+    "receiverControls": "Indstilles på receiveren"
   },
   "pictureTuning": {
     "settingTitle": "Avanceret billede",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} af ${count} klaret",
       "continueAction": "Fortsæt",
       "sonyMenu": "Sony-menu: ${path}"
+    },
+    "useAnyway": "Brug alligevel",
+    "checks": {
+      "title": "Kontroller",
+      "ok": "Ingen problemer fundet. Korrektionen kan bruges.",
+      "afterWorse": "Korrektionen gjorde gråtonerne værre (${before} → ${after}). Brug den ikke.",
+      "afterHigh": "Selv med korrektion afviger gråtonerne meget (gennemsnit ${value}). Noget er galt i opstillingen.",
+      "blackHigh": "Sort måler ${black} cd/m² (kontrast ${contrast} : 1). Er rummet mørkt, ligger måleren fladt på skærmen, og står grafikkortet på fuldt område?",
+      "greysNotRising": "Nogle gråtoner målte mørkere end trinnet under: målingerne var ustabile.",
+      "primaryOutside": "En primærfarve lå uden for de synlige farver: måleren målte forkert.",
+      "notVerified": "Ikke kontrolleret med korrektionen slået til. Kør Kontrollér før brug.",
+      "whiteOff": "Før korrektion lå hvid langt fra D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Farveområde (CIE 1931)",
+      "measuredGamut": "Grøn trekant: denne skærm",
+      "coverage": "Dækker ${name}: ${percent} %",
+      "gamutTip": "Dette er området i skærmens aktuelle billedtilstand. For projektorens største område skal farverummet sættes til BT.2020 for en måling.",
+      "whitePoint": "Hvidpunkt",
+      "kelvin": "${value} K",
+      "offD65": "Afstand fra D65 (Δu′v′)",
+      "changeTitle": "Før → efter",
+      "deltaLegend": "Farvefejl (ΔE): under 1 usynlig, under 3 svær at se, over 5 tydelig.",
+      "greySteps": "Gråtrin",
+      "save": "Gem rapport",
+      "saved": "Rapport gemt: ${path}"
     }
   },
   "plezyfinPeople": {

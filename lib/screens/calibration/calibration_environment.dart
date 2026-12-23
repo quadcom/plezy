@@ -41,6 +41,9 @@ abstract class CalibrationEnvironment {
   Future<String> saveLut(String fileName, String contents);
 
   Future<void> deleteLut(String path);
+
+  /// Saves a report (HTML) and returns its path.
+  Future<String> saveReport(String fileName, String contents);
 }
 
 /// The real one: ArgyllCMS for the meter, mpv for the patches.
@@ -71,6 +74,15 @@ class AppCalibrationEnvironment implements CalibrationEnvironment {
   @override
   Future<String> saveLut(String fileName, String contents) async {
     final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'calibration', 'luts'));
+    await dir.create(recursive: true);
+    final file = File(p.join(dir.path, fileName));
+    await file.writeAsString(contents, flush: true);
+    return file.path;
+  }
+
+  @override
+  Future<String> saveReport(String fileName, String contents) async {
+    final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'calibration', 'reports'));
     await dir.create(recursive: true);
     final file = File(p.join(dir.path, fileName));
     await file.writeAsString(contents, flush: true);

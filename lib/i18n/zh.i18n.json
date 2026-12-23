@@ -2081,7 +2081,8 @@
     "windowsBadgeLabel": "Windows 音量 ${volume}",
     "maxVolume": "最大音量",
     "maxVolumeHint": "Plezy 不会把功放音量调到 ${volume} 以上",
-    "atMax": "${volume}（最大）"
+    "atMax": "${volume}（最大）",
+    "receiverControls": "在功放上调节"
   },
   "pictureTuning": {
     "settingTitle": "高级画面",
@@ -2278,6 +2279,32 @@
       "ticked": "已完成 ${done}/${count}",
       "continueAction": "继续",
       "sonyMenu": "Sony 菜单：${path}"
+    },
+    "useAnyway": "仍然使用",
+    "checks": {
+      "title": "检查",
+      "ok": "未发现问题。可以使用此校正。",
+      "afterWorse": "校正使灰阶变差了（${before} → ${after}）。请勿使用。",
+      "afterHigh": "即使校正后灰阶仍偏差很大（平均 ${value}）。设置有问题。",
+      "blackHigh": "黑色为 ${black} cd/m²（对比度 ${contrast} : 1）。房间是否黑暗、测色仪是否贴紧屏幕、显卡是否设为完整范围？",
+      "greysNotRising": "部分灰阶比下一级更暗：测量不稳定。",
+      "primaryOutside": "某个原色超出了可见色范围：测色仪读数有误。",
+      "notVerified": "尚未在开启校正的情况下检查。使用前请运行验证。",
+      "whiteOff": "校正前白色偏离 D65 较远（${kelvin} K）。"
+    },
+    "report": {
+      "gamutTitle": "色域（CIE 1931）",
+      "measuredGamut": "绿色三角形：此屏幕",
+      "coverage": "覆盖 ${name}：${percent}%",
+      "gamutTip": "这是屏幕当时模式下的色域。要查看投影机的最大色域，请将其色彩空间设为 BT.2020 测量一次。",
+      "whitePoint": "白点",
+      "kelvin": "${value} K",
+      "offD65": "与 D65 的偏差（Δu′v′）",
+      "changeTitle": "校正前 → 校正后",
+      "deltaLegend": "色差（ΔE）：小于 1 看不出，小于 3 难以察觉，大于 5 很明显。",
+      "greySteps": "灰阶",
+      "save": "保存报告",
+      "saved": "报告已保存：${path}"
     }
   },
   "plezyfinPeople": {

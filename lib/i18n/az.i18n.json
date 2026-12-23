@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows səsi ${volume}",
     "maxVolume": "Maksimum səs",
     "maxVolumeHint": "Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır",
-    "atMax": "${volume} (maks)"
+    "atMax": "${volume} (maks)",
+    "receiverControls": "Qəbuledicidə tənzimlənir"
   },
   "pictureTuning": {
     "settingTitle": "Qabaqcıl görüntü",
@@ -2288,6 +2289,32 @@
       "ticked": "${count} bənddən ${done} hazır",
       "continueAction": "Davam et",
       "sonyMenu": "Sony menyusu: ${path}"
+    },
+    "useAnyway": "Yenə də istifadə et",
+    "checks": {
+      "title": "Yoxlamalar",
+      "ok": "Problem tapılmadı. Düzəlişdən istifadə etmək olar.",
+      "afterWorse": "Düzəliş boz tonları pisləşdirdi (${before} → ${after}). İstifadə etməyin.",
+      "afterHigh": "Düzəlişlə belə boz tonlar çox kənardadır (orta ${value}). Quraşdırmada nəsə səhvdir.",
+      "blackHigh": "Qara ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Otaq qaranlıqdırmı, ölçən ekrana düz söykənibmi, videokart tam diapazondadırmı?",
+      "greysNotRising": "Bəzi boz tonlar aşağı pillədən tünd ölçüldü: ölçmələr qeyri-sabit idi.",
+      "primaryOutside": "Əsas rənglərdən biri görünən rənglərdən kənara çıxdı: ölçən səhv oxudu.",
+      "notVerified": "Düzəliş açıq halda yoxlanmayıb. İstifadədən əvvəl Yoxla əmrini işə salın.",
+      "whiteOff": "Düzəlişdən əvvəl ağ D65-dən uzaq idi (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Rəng diapazonu (CIE 1931)",
+      "measuredGamut": "Yaşıl üçbucaq: bu ekran",
+      "coverage": "${name} əhatəsi: ${percent}%",
+      "gamutTip": "Bu, ekranın o anki rejimindəki diapazondur. Proyektorun ən geniş diapazonu üçün bir ölçmədə rəng fəzasını BT.2020 edin.",
+      "whitePoint": "Ağ nöqtə",
+      "kelvin": "${value} K",
+      "offD65": "D65-dən fərq (Δu′v′)",
+      "changeTitle": "Əvvəl → sonra",
+      "deltaLegend": "Rəng xətası (ΔE): 1-dən aşağı görünmür, 3-dən aşağı çətin seçilir, 5-dən yuxarı aydındır.",
+      "greySteps": "Boz pillələr",
+      "save": "Hesabatı saxla",
+      "saved": "Hesabat saxlandı: ${path}"
     }
   },
   "plezyfinPeople": {

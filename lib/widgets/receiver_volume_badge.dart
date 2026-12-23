@@ -87,7 +87,11 @@ class _ReceiverVolumeBadgeViewState extends State<ReceiverVolumeBadgeView> {
     final volume = badge.volume;
     final percent = badge.percent;
     final level = percent != null ? '$percent%' : (volume == null ? '-' : Eiscp.displayVolume(volume));
-    final label = badge.muted ? t.receiverVolume.muted : (badge.atMax ? t.receiverVolume.atMax(volume: level) : level);
+    final label = badge.receiverControls
+        ? t.receiverVolume.receiverControls
+        : badge.muted
+        ? t.receiverVolume.muted
+        : (badge.atMax ? t.receiverVolume.atMax(volume: level) : level);
     return AnimatedOpacity(
       opacity: _visible ? 1 : 0,
       duration: const Duration(milliseconds: 200),

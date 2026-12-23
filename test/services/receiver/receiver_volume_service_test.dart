@@ -475,5 +475,67 @@ void main() {
       expect(actions, ['down']);
       expect(service.badge.value, isNull);
     });
+
+    test('while a film plays the keys move the player volume, not Windows', () async {
+      final film = _FakeFilm(volume: 50);
+      service.playback = film;
+      await service.applySettings();
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
+      service.handleKey(VolumeKey.up, pressed: false, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, isEmpty);
+      expect(film.volume, 52);
+      expect(service.badge.value?.percent, 52);
+      service.handleKey(VolumeKey.mute, pressed: true, source: VolumeKeySource.hid);
+      await Future<void>.delayed(Duration.zero);
+      expect(film.mutes, 1);
+      expect(service.badge.value?.muted, isTrue);
+    });
+
+    test('with the sound passed through untouched the badge says the receiver controls it', () async {
+      final film = _FakeFilm(volume: 50, bitstream: true);
+      service.playback = film;
+      await service.applySettings();
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(film.volume, 50);
+      expect(actions, isEmpty);
+      expect(service.badge.value?.receiverControls, isTrue);
+    });
+
+    test('no film playing: Windows volume again', () async {
+      service.playback = null;
+      await service.applySettings();
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, ['down']);
+    });
   });
+}
+
+class _FakeFilm implements PlaybackVolumeTarget {
+  _FakeFilm({required this.volume, this.bitstream = false});
+
+  @override
+  double volume;
+  final bool bitstream;
+  int mutes = 0;
+  double _beforeMute = 0;
+
+  @override
+  void adjust(double delta) => volume = (volume + delta).clamp(0, 100);
+
+  @override
+  void toggleMute() {
+    mutes++;
+    if (volume > 0) {
+      _beforeMute = volume;
+      volume = 0;
+    } else {
+      volume = _beforeMute;
+    }
+  }
+
+  @override
+  Future<bool> bitstreaming() async => bitstream;
 }

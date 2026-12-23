@@ -2097,6 +2097,7 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	@override String get maxVolume => '최대 볼륨';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다';
 	@override String atMax({required Object volume}) => '${volume} (최대)';
+	@override String get receiverControls => '리시버에서 조절';
 }
 
 // Path: pictureTuning
@@ -2226,6 +2227,9 @@ class _Translations$calibration$ko extends Translations$calibration$en {
 	@override String stopped({required Object error}) => '보정이 중단됨: ${error}';
 	@override String get noModel => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.';
 	@override late final _Translations$calibration$checklist$ko checklist = _Translations$calibration$checklist$ko._(_root);
+	@override String get useAnyway => '그래도 사용';
+	@override late final _Translations$calibration$checks$ko checks = _Translations$calibration$checks$ko._(_root);
+	@override late final _Translations$calibration$report$ko report = _Translations$calibration$report$ko._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3016,6 +3020,45 @@ class _Translations$calibration$checklist$ko extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count}개 중 ${done}개 완료';
 	@override String get continueAction => '계속';
 	@override String sonyMenu({required Object path}) => 'Sony 메뉴: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$ko extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '점검';
+	@override String get ok => '문제가 없습니다. 보정을 사용해도 됩니다.';
+	@override String afterWorse({required Object before, required Object after}) => '보정으로 회색이 더 나빠졌습니다(${before} → ${after}). 사용하지 마세요.';
+	@override String afterHigh({required Object value}) => '보정 후에도 회색이 크게 벗어나 있습니다(평균 ${value}). 설정에 문제가 있습니다.';
+	@override String blackHigh({required Object black, required Object contrast}) => '검정이 ${black} cd/m²입니다(명암비 ${contrast} : 1). 방이 어둡고, 측정기가 화면에 밀착되어 있고, 그래픽 카드가 전체 범위로 설정되어 있나요?';
+	@override String get greysNotRising => '일부 회색이 한 단계 아래보다 어둡게 측정되었습니다. 측정이 불안정했습니다.';
+	@override String get primaryOutside => '원색이 보이는 색 범위를 벗어났습니다. 측정기가 잘못 읽었습니다.';
+	@override String get notVerified => '보정을 켠 상태로 확인하지 않았습니다. 사용 전에 확인을 실행하세요.';
+	@override String whiteOff({required Object kelvin}) => '보정 전 흰색이 D65에서 많이 벗어나 있었습니다(${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$ko extends Translations$calibration$report$en {
+	_Translations$calibration$report$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => '색 영역(CIE 1931)';
+	@override String get measuredGamut => '녹색 삼각형: 이 화면';
+	@override String coverage({required Object name, required Object percent}) => '${name} 포함률: ${percent}%';
+	@override String get gamutTip => '측정할 때 화면 모드의 색 영역입니다. 프로젝터의 가장 넓은 색 영역을 보려면 한 번 색 공간을 BT.2020으로 설정하세요.';
+	@override String get whitePoint => '백색점';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65와의 차이(Δu′v′)';
+	@override String get changeTitle => '보정 전 → 보정 후';
+	@override String get deltaLegend => '색차(ΔE): 1 미만은 안 보이고, 3 미만은 알아채기 어렵고, 5 초과는 뚜렷합니다.';
+	@override String get greySteps => '회색 단계';
+	@override String get save => '보고서 저장';
+	@override String saved({required Object path}) => '보고서 저장됨: ${path}';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -4906,6 +4949,7 @@ extension on TranslationsKo {
 			'receiverVolume.maxVolume' => '최대 볼륨',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (최대)',
+			'receiverVolume.receiverControls' => '리시버에서 조절',
 			'pictureTuning.settingTitle' => '고급 화질',
 			'pictureTuning.settingDescription' => '플레이어에 화질 조정을 추가합니다: gpu-next용 톤 매핑 및 출력 설정',
 			'pictureTuning.title' => '화질 조정',
@@ -5079,9 +5123,9 @@ extension on TranslationsKo {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.',
 			'calibration.checklist.enhancersTitle' => '화질 개선 기능 끄기',
 			'calibration.checklist.enhancersWhy' => '테스트 패치를 바꾸므로 Plezy가 엉뚱한 것을 보정하게 됩니다.',
-			'calibration.checklist.colourTempTitle' => '색온도 D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => '색온도 D65',
 			'calibration.checklist.colourTempWhy' => 'D65는 영화가 기준으로 삼는 흰색입니다.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '색 공간 ${space}, 감마 ${gamma}',
 			'calibration.checklist.spaceWhy' => '다음에 고를 목표와 같아야 합니다. 다른 목표를 고르면 바꾸세요.',
@@ -5093,6 +5137,28 @@ extension on TranslationsKo {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count}개 중 ${done}개 완료',
 			'calibration.checklist.continueAction' => '계속',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 메뉴: ${path}',
+			'calibration.useAnyway' => '그래도 사용',
+			'calibration.checks.title' => '점검',
+			'calibration.checks.ok' => '문제가 없습니다. 보정을 사용해도 됩니다.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => '보정으로 회색이 더 나빠졌습니다(${before} → ${after}). 사용하지 마세요.',
+			'calibration.checks.afterHigh' => ({required Object value}) => '보정 후에도 회색이 크게 벗어나 있습니다(평균 ${value}). 설정에 문제가 있습니다.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => '검정이 ${black} cd/m²입니다(명암비 ${contrast} : 1). 방이 어둡고, 측정기가 화면에 밀착되어 있고, 그래픽 카드가 전체 범위로 설정되어 있나요?',
+			'calibration.checks.greysNotRising' => '일부 회색이 한 단계 아래보다 어둡게 측정되었습니다. 측정이 불안정했습니다.',
+			'calibration.checks.primaryOutside' => '원색이 보이는 색 범위를 벗어났습니다. 측정기가 잘못 읽었습니다.',
+			'calibration.checks.notVerified' => '보정을 켠 상태로 확인하지 않았습니다. 사용 전에 확인을 실행하세요.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => '보정 전 흰색이 D65에서 많이 벗어나 있었습니다(${kelvin} K).',
+			'calibration.report.gamutTitle' => '색 영역(CIE 1931)',
+			'calibration.report.measuredGamut' => '녹색 삼각형: 이 화면',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} 포함률: ${percent}%',
+			'calibration.report.gamutTip' => '측정할 때 화면 모드의 색 영역입니다. 프로젝터의 가장 넓은 색 영역을 보려면 한 번 색 공간을 BT.2020으로 설정하세요.',
+			'calibration.report.whitePoint' => '백색점',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65와의 차이(Δu′v′)',
+			'calibration.report.changeTitle' => '보정 전 → 보정 후',
+			'calibration.report.deltaLegend' => '색차(ΔE): 1 미만은 안 보이고, 3 미만은 알아채기 어렵고, 5 초과는 뚜렷합니다.',
+			'calibration.report.greySteps' => '회색 단계',
+			'calibration.report.save' => '보고서 저장',
+			'calibration.report.saved' => ({required Object path}) => '보고서 저장됨: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server}의 사용자',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time}까지 잠김',
 			'plezyfinPeople.lockedNoTime' => '지금은 잠겨 있습니다. 나중에 다시 시도하세요.',

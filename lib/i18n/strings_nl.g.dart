@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maximaal volume';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max.)';
+	@override String get receiverControls => 'Instellen op de receiver';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$nl extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibratie gestopt: ${error}';
 	@override String get noModel => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.';
 	@override late final _Translations$calibration$checklist$nl checklist = _Translations$calibration$checklist$nl._(_root);
+	@override String get useAnyway => 'Toch gebruiken';
+	@override late final _Translations$calibration$checks$nl checks = _Translations$calibration$checks$nl._(_root);
+	@override late final _Translations$calibration$report$nl report = _Translations$calibration$report$nl._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$nl extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} van ${count} klaar';
 	@override String get continueAction => 'Doorgaan';
 	@override String sonyMenu({required Object path}) => 'Sony-menu: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$nl extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Controles';
+	@override String get ok => 'Geen problemen gevonden. De correctie kan gebruikt worden.';
+	@override String afterWorse({required Object before, required Object after}) => 'De correctie maakte de grijstinten slechter (${before} → ${after}). Niet gebruiken.';
+	@override String afterHigh({required Object value}) => 'Ook met correctie wijken de grijstinten sterk af (gemiddeld ${value}). Er klopt iets niet in de opstelling.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Zwart meet ${black} cd/m² (contrast ${contrast} : 1). Is de ruimte donker, ligt de meter plat op het scherm en staat de videokaart op volledig bereik?';
+	@override String get greysNotRising => 'Sommige grijstinten waren donkerder dan de stap eronder: de metingen waren onrustig.';
+	@override String get primaryOutside => 'Een primaire kleur viel buiten de zichtbare kleuren: de meter mat verkeerd.';
+	@override String get notVerified => 'Niet gecontroleerd met de correctie aan. Voer Controleren uit voor gebruik.';
+	@override String whiteOff({required Object kelvin}) => 'Voor de correctie lag het wit ver van D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$nl extends Translations$calibration$report$en {
+	_Translations$calibration$report$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Kleurbereik (CIE 1931)';
+	@override String get measuredGamut => 'Groene driehoek: dit scherm';
+	@override String coverage({required Object name, required Object percent}) => 'Dekt ${name}: ${percent}%';
+	@override String get gamutTip => 'Dit is het bereik in de beeldstand van dat moment. Zet voor het grootste bereik van de projector de kleurruimte op BT.2020 voor een meting.';
+	@override String get whitePoint => 'Witpunt';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Afwijking van D65 (Δu′v′)';
+	@override String get changeTitle => 'Voor → na';
+	@override String get deltaLegend => 'Kleurfout (ΔE): onder 1 onzichtbaar, onder 3 nauwelijks merkbaar, boven 5 duidelijk.';
+	@override String get greySteps => 'Grijsstappen';
+	@override String get save => 'Rapport opslaan';
+	@override String saved({required Object path}) => 'Rapport opgeslagen: ${path}';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -4916,6 +4959,7 @@ extension on TranslationsNl {
 			'receiverVolume.maxVolume' => 'Maximaal volume',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
+			'receiverVolume.receiverControls' => 'Instellen op de receiver',
 			'pictureTuning.settingTitle' => 'Geavanceerd beeld',
 			'pictureTuning.settingDescription' => 'Voegt beeldafstemming toe aan de speler: tone mapping en uitvoerinstellingen voor gpu-next',
 			'pictureTuning.title' => 'Beeldafstemming',
@@ -5089,9 +5133,9 @@ extension on TranslationsNl {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.',
 			'calibration.checklist.enhancersTitle' => 'Beeldverbeteraars uit',
 			'calibration.checklist.enhancersWhy' => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.',
-			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Deze moeten passen bij het doel dat je hierna kiest. Wijzig ze als je een ander doel kiest.',
@@ -5103,6 +5147,28 @@ extension on TranslationsNl {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} van ${count} klaar',
 			'calibration.checklist.continueAction' => 'Doorgaan',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
+			'calibration.useAnyway' => 'Toch gebruiken',
+			'calibration.checks.title' => 'Controles',
+			'calibration.checks.ok' => 'Geen problemen gevonden. De correctie kan gebruikt worden.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'De correctie maakte de grijstinten slechter (${before} → ${after}). Niet gebruiken.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Ook met correctie wijken de grijstinten sterk af (gemiddeld ${value}). Er klopt iets niet in de opstelling.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Zwart meet ${black} cd/m² (contrast ${contrast} : 1). Is de ruimte donker, ligt de meter plat op het scherm en staat de videokaart op volledig bereik?',
+			'calibration.checks.greysNotRising' => 'Sommige grijstinten waren donkerder dan de stap eronder: de metingen waren onrustig.',
+			'calibration.checks.primaryOutside' => 'Een primaire kleur viel buiten de zichtbare kleuren: de meter mat verkeerd.',
+			'calibration.checks.notVerified' => 'Niet gecontroleerd met de correctie aan. Voer Controleren uit voor gebruik.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Voor de correctie lag het wit ver van D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Kleurbereik (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Groene driehoek: dit scherm',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Dekt ${name}: ${percent}%',
+			'calibration.report.gamutTip' => 'Dit is het bereik in de beeldstand van dat moment. Zet voor het grootste bereik van de projector de kleurruimte op BT.2020 voor een meting.',
+			'calibration.report.whitePoint' => 'Witpunt',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Afwijking van D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'Voor → na',
+			'calibration.report.deltaLegend' => 'Kleurfout (ΔE): onder 1 onzichtbaar, onder 3 nauwelijks merkbaar, boven 5 duidelijk.',
+			'calibration.report.greySteps' => 'Grijsstappen',
+			'calibration.report.save' => 'Rapport opslaan',
+			'calibration.report.saved' => ({required Object path}) => 'Rapport opgeslagen: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen op ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Vergrendeld tot ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Voorlopig vergrendeld. Probeer het later opnieuw.',

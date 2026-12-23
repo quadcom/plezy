@@ -87,6 +87,15 @@ class PictureTuningPreset {
 /// purpose: they never show in the preset list (Adrian, 2026-12-22: "The list
 /// could grow to ridiculous levels"); the only place they surface is that
 /// film's own panel. The oldest are dropped past [maxFilms].
+/// What "Save for this film" keeps (plan 95 Amendment 6): only the values
+/// that differ from the film's content-type preset, and never a calibration
+/// LUT - so a later calibration still reaches the film, and the film's entry
+/// holds only what the user really changed for it.
+Map<String, String> filmValuesToKeep(Map<String, String> edits, Map<String, String> preset) => {
+  for (final entry in edits.entries)
+    if (entry.key != calibrationLutProperty && preset[entry.key] != entry.value) entry.key: entry.value,
+};
+
 class PictureTuningFilmSettings {
   static const int maxFilms = 500;
 

@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import '../../focus/dpad_navigator.dart';
 import '../../focus/key_event_utils.dart';
+import '../../services/calibration/calibration_math.dart';
+import '../../services/calibration/calibration_report.dart';
 
 /// Colours of the calibration screens (the 2026-12-21 mock-up, which Adrian has
 /// not reviewed yet).
@@ -294,4 +296,95 @@ class _GammaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GammaPainter old) => old.before != before || old.after != after || old.target != target;
+}
+
+/// The colour each standard is drawn in on the gamut chart.
+Color gamutChartColour(GamutStandard standard) => switch (standard) {
+  GamutStandard.bt709 => const Color(0xFFE6E6E6),
+  GamutStandard.dciP3 => const Color(0xFFF0B44C),
+  GamutStandard.bt2020 => const Color(0xFF6AA8FF),
+};
+
+/// The CIE 1931 chart: the visible colours, BT.709 / DCI-P3 / BT.2020 and the
+/// screen's measured triangle (plan 95 Amendment 7).
+class GamutChart extends StatelessWidget {
+  const GamutChart({super.key, required this.measured, this.white, this.size = 300});
+
+  final List<Xy>? measured;
+  final Xy? white;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: size,
+    height: size,
+    child: CustomPaint(painter: _GamutPainter(measured, white)),
+  );
+}
+
+class _GamutPainter extends CustomPainter {
+  _GamutPainter(this.measured, this.white);
+
+  final List<Xy>? measured;
+  final Xy? white;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const pad = 16.0;
+    final w = size.width - pad * 2;
+    final h = size.height - pad * 2;
+    Offset at(Xy p) => Offset(pad + p.x / 0.8 * w, pad + (0.9 - p.y) / 0.9 * h);
+    Path path(List<Xy> points) {
+      final out = Path()..moveTo(at(points.first).dx, at(points.first).dy);
+      for (final p in points.skip(1)) {
+        out.lineTo(at(p).dx, at(p).dy);
+      }
+      return out..close();
+    }
+
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF15171C));
+    canvas.drawPath(path(spectralLocus), Paint()..color = const Color(0xFF22252C));
+    canvas.drawPath(
+      path(spectralLocus),
+      Paint()
+        ..color = const Color(0xFF8A8F99)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+    for (final standard in GamutStandard.values) {
+      canvas.drawPath(
+        path(standard.primaries),
+        Paint()
+          ..color = gamutChartColour(standard)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+    }
+    final m = measured;
+    if (m != null) {
+      canvas.drawPath(path(m), Paint()..color = calGood.withValues(alpha: 0.18));
+      canvas.drawPath(
+        path(m),
+        Paint()
+          ..color = calGood
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5,
+      );
+    }
+    canvas.drawCircle(at((x: d65x, y: d65y)), 3, Paint()..color = Colors.white);
+    final wp = white;
+    if (wp != null) {
+      canvas.drawCircle(
+        at(wp),
+        4.5,
+        Paint()
+          ..color = calGood
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GamutPainter old) => old.measured != measured || old.white != white;
 }

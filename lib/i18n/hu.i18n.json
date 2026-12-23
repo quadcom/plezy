@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows hangerő ${volume}",
     "maxVolume": "Maximális hangerő",
     "maxVolumeHint": "A Plezy sosem hangosítja a receivert ${volume} fölé",
-    "atMax": "${volume} (max.)"
+    "atMax": "${volume} (max.)",
+    "receiverControls": "Az erősítőn állítható"
   },
   "pictureTuning": {
     "settingTitle": "Speciális kép",
@@ -2288,6 +2289,32 @@
       "ticked": "${done}/${count} kész",
       "continueAction": "Tovább",
       "sonyMenu": "Sony menü: ${path}"
+    },
+    "useAnyway": "Használat mégis",
+    "checks": {
+      "title": "Ellenőrzések",
+      "ok": "Nem található probléma. A korrekció használható.",
+      "afterWorse": "A korrekció rontott a szürkéken (${before} → ${after}). Ne használja.",
+      "afterHigh": "Korrekcióval is erősen eltérnek a szürkék (átlag ${value}). Valami nem jó a beállításban.",
+      "blackHigh": "A fekete ${black} cd/m² (kontraszt ${contrast} : 1). Sötét a szoba, a mérő simán felfekszik a képernyőn, és a videokártya teljes tartományon van?",
+      "greysNotRising": "Néhány szürke sötétebb lett az alatta lévő lépésnél: a mérések ingadoztak.",
+      "primaryOutside": "Egy alapszín a látható színeken kívül esett: a mérő hibásan mért.",
+      "notVerified": "Nincs ellenőrizve bekapcsolt korrekcióval. Használat előtt futtassa az Ellenőrzést.",
+      "whiteOff": "Korrekció előtt a fehér messze volt a D65-től (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Színtartomány (CIE 1931)",
+      "measuredGamut": "Zöld háromszög: ez a képernyő",
+      "coverage": "Lefedi: ${name} – ${percent}%",
+      "gamutTip": "Ez a képernyő akkori módjának tartománya. A projektor legszélesebb tartományához egy méréshez állítsa a színteret BT.2020-ra.",
+      "whitePoint": "Fehérpont",
+      "kelvin": "${value} K",
+      "offD65": "Eltérés a D65-től (Δu′v′)",
+      "changeTitle": "Előtte → utána",
+      "deltaLegend": "Színhiba (ΔE): 1 alatt láthatatlan, 3 alatt alig észrevehető, 5 felett nyilvánvaló.",
+      "greySteps": "Szürkelépcsők",
+      "save": "Jelentés mentése",
+      "saved": "Jelentés mentve: ${path}"
     }
   },
   "plezyfinPeople": {

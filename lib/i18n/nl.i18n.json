@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows-volume ${volume}",
     "maxVolume": "Maximaal volume",
     "maxVolumeHint": "Plezy zet de receiver nooit harder dan ${volume}",
-    "atMax": "${volume} (max.)"
+    "atMax": "${volume} (max.)",
+    "receiverControls": "Instellen op de receiver"
   },
   "pictureTuning": {
     "settingTitle": "Geavanceerd beeld",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} van ${count} klaar",
       "continueAction": "Doorgaan",
       "sonyMenu": "Sony-menu: ${path}"
+    },
+    "useAnyway": "Toch gebruiken",
+    "checks": {
+      "title": "Controles",
+      "ok": "Geen problemen gevonden. De correctie kan gebruikt worden.",
+      "afterWorse": "De correctie maakte de grijstinten slechter (${before} → ${after}). Niet gebruiken.",
+      "afterHigh": "Ook met correctie wijken de grijstinten sterk af (gemiddeld ${value}). Er klopt iets niet in de opstelling.",
+      "blackHigh": "Zwart meet ${black} cd/m² (contrast ${contrast} : 1). Is de ruimte donker, ligt de meter plat op het scherm en staat de videokaart op volledig bereik?",
+      "greysNotRising": "Sommige grijstinten waren donkerder dan de stap eronder: de metingen waren onrustig.",
+      "primaryOutside": "Een primaire kleur viel buiten de zichtbare kleuren: de meter mat verkeerd.",
+      "notVerified": "Niet gecontroleerd met de correctie aan. Voer Controleren uit voor gebruik.",
+      "whiteOff": "Voor de correctie lag het wit ver van D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Kleurbereik (CIE 1931)",
+      "measuredGamut": "Groene driehoek: dit scherm",
+      "coverage": "Dekt ${name}: ${percent}%",
+      "gamutTip": "Dit is het bereik in de beeldstand van dat moment. Zet voor het grootste bereik van de projector de kleurruimte op BT.2020 voor een meting.",
+      "whitePoint": "Witpunt",
+      "kelvin": "${value} K",
+      "offD65": "Afwijking van D65 (Δu′v′)",
+      "changeTitle": "Voor → na",
+      "deltaLegend": "Kleurfout (ΔE): onder 1 onzichtbaar, onder 3 nauwelijks merkbaar, boven 5 duidelijk.",
+      "greySteps": "Grijsstappen",
+      "save": "Rapport opslaan",
+      "saved": "Rapport opgeslagen: ${path}"
     }
   },
   "plezyfinPeople": {

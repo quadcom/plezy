@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maksimal ovoz';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
+	@override String get receiverControls => 'Resiverda sozlanadi';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$uz extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibrlash to‘xtadi: ${error}';
 	@override String get noModel => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.';
 	@override late final _Translations$calibration$checklist$uz checklist = _Translations$calibration$checklist$uz._(_root);
+	@override String get useAnyway => 'Baribir ishlatish';
+	@override late final _Translations$calibration$checks$uz checks = _Translations$calibration$checks$uz._(_root);
+	@override late final _Translations$calibration$report$uz report = _Translations$calibration$report$uz._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$uz extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor';
 	@override String get continueAction => 'Davom etish';
 	@override String sonyMenu({required Object path}) => 'Sony menyusi: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$uz extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tekshiruvlar';
+	@override String get ok => 'Muammo topilmadi. Tuzatishdan foydalanish mumkin.';
+	@override String afterWorse({required Object before, required Object after}) => 'Tuzatish kulrang tonlarni yomonlashtirdi (${before} → ${after}). Ishlatmang.';
+	@override String afterHigh({required Object value}) => 'Tuzatish bilan ham kulrang tonlar juda chetga chiqqan (o\'rtacha ${value}). Sozlashda xato bor.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Qora ${black} cd/m² o\'lchandi (kontrast ${contrast} : 1). Xona qorong\'imi, o\'lchagich ekranga tekis tegib turibdimi, videokarta to\'liq diapazondami?';
+	@override String get greysNotRising => 'Ba\'zi kulrang tonlar pastki bosqichdan qoraroq o\'lchandi: o\'lchovlar beqaror edi.';
+	@override String get primaryOutside => 'Asosiy rang ko\'rinadigan ranglardan tashqariga chiqdi: o\'lchagich xato o\'qidi.';
+	@override String get notVerified => 'Tuzatish yoqilgan holda tekshirilmagan. Ishlatishdan oldin Tekshirishni ishga tushiring.';
+	@override String whiteOff({required Object kelvin}) => 'Tuzatishdan oldin oq rang D65 dan uzoq edi (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$uz extends Translations$calibration$report$en {
+	_Translations$calibration$report$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Rang diapazoni (CIE 1931)';
+	@override String get measuredGamut => 'Yashil uchburchak: bu ekran';
+	@override String coverage({required Object name, required Object percent}) => '${name} qamrovi: ${percent}%';
+	@override String get gamutTip => 'Bu ekranning o\'sha paytdagi rejimidagi diapazon. Proyektorning eng keng diapazoni uchun bir o\'lchovda rang fazosini BT.2020 qiling.';
+	@override String get whitePoint => 'Oq nuqta';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65 dan farq (Δu′v′)';
+	@override String get changeTitle => 'Oldin → keyin';
+	@override String get deltaLegend => 'Rang xatosi (ΔE): 1 dan past ko\'rinmaydi, 3 dan past sezilishi qiyin, 5 dan yuqori aniq.';
+	@override String get greySteps => 'Kulrang bosqichlar';
+	@override String get save => 'Hisobotni saqlash';
+	@override String saved({required Object path}) => 'Hisobot saqlandi: ${path}';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -4916,6 +4959,7 @@ extension on TranslationsUz {
 			'receiverVolume.maxVolume' => 'Maksimal ovoz',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
+			'receiverVolume.receiverControls' => 'Resiverda sozlanadi',
 			'pictureTuning.settingTitle' => 'Kengaytirilgan tasvir',
 			'pictureTuning.settingDescription' => 'Pleyerga tasvirni sozlashni qo\'shadi: gpu-next uchun ton xaritalash va chiqish sozlamalari',
 			'pictureTuning.title' => 'Tasvirni sozlash',
@@ -5089,9 +5133,9 @@ extension on TranslationsUz {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.',
 			'calibration.checklist.enhancersTitle' => 'Tasvir yaxshilagichlari o\'chiq',
 			'calibration.checklist.enhancersWhy' => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.',
-			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Keyin tanlaydigan maqsadga mos bo\'lishi kerak. Boshqa maqsad tanlasangiz, o\'zgartiring.',
@@ -5103,6 +5147,28 @@ extension on TranslationsUz {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor',
 			'calibration.checklist.continueAction' => 'Davom etish',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusi: ${path}',
+			'calibration.useAnyway' => 'Baribir ishlatish',
+			'calibration.checks.title' => 'Tekshiruvlar',
+			'calibration.checks.ok' => 'Muammo topilmadi. Tuzatishdan foydalanish mumkin.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Tuzatish kulrang tonlarni yomonlashtirdi (${before} → ${after}). Ishlatmang.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Tuzatish bilan ham kulrang tonlar juda chetga chiqqan (o\'rtacha ${value}). Sozlashda xato bor.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Qora ${black} cd/m² o\'lchandi (kontrast ${contrast} : 1). Xona qorong\'imi, o\'lchagich ekranga tekis tegib turibdimi, videokarta to\'liq diapazondami?',
+			'calibration.checks.greysNotRising' => 'Ba\'zi kulrang tonlar pastki bosqichdan qoraroq o\'lchandi: o\'lchovlar beqaror edi.',
+			'calibration.checks.primaryOutside' => 'Asosiy rang ko\'rinadigan ranglardan tashqariga chiqdi: o\'lchagich xato o\'qidi.',
+			'calibration.checks.notVerified' => 'Tuzatish yoqilgan holda tekshirilmagan. Ishlatishdan oldin Tekshirishni ishga tushiring.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Tuzatishdan oldin oq rang D65 dan uzoq edi (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Rang diapazoni (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Yashil uchburchak: bu ekran',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} qamrovi: ${percent}%',
+			'calibration.report.gamutTip' => 'Bu ekranning o\'sha paytdagi rejimidagi diapazon. Proyektorning eng keng diapazoni uchun bir o\'lchovda rang fazosini BT.2020 qiling.',
+			'calibration.report.whitePoint' => 'Oq nuqta',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65 dan farq (Δu′v′)',
+			'calibration.report.changeTitle' => 'Oldin → keyin',
+			'calibration.report.deltaLegend' => 'Rang xatosi (ΔE): 1 dan past ko\'rinmaydi, 3 dan past sezilishi qiyin, 5 dan yuqori aniq.',
+			'calibration.report.greySteps' => 'Kulrang bosqichlar',
+			'calibration.report.save' => 'Hisobotni saqlash',
+			'calibration.report.saved' => ({required Object path}) => 'Hisobot saqlandi: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} dagi odamlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} gacha qulflangan',
 			'plezyfinPeople.lockedNoTime' => 'Hozircha qulflangan. Keyinroq urinib ko‘ring.',

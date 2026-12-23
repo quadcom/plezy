@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Volume di Windows ${volume}",
     "maxVolume": "Volume massimo",
     "maxVolumeHint": "Plezy non alza mai il ricevitore oltre ${volume}",
-    "atMax": "${volume} (max)"
+    "atMax": "${volume} (max)",
+    "receiverControls": "Si regola sul ricevitore"
   },
   "pictureTuning": {
     "settingTitle": "Immagine avanzata",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} di ${count} fatti",
       "continueAction": "Continua",
       "sonyMenu": "Menu Sony: ${path}"
+    },
+    "useAnyway": "Usa comunque",
+    "checks": {
+      "title": "Controlli",
+      "ok": "Nessun problema. La correzione si può usare.",
+      "afterWorse": "La correzione ha peggiorato i grigi (${before} → ${after}). Non usarla.",
+      "afterHigh": "Anche con la correzione i grigi sono molto sbagliati (media ${value}). Qualcosa non va nell'impianto.",
+      "blackHigh": "Il nero misura ${black} cd/m² (contrasto ${contrast} : 1). La stanza è buia, la sonda è appoggiata bene e la scheda video è a gamma completa?",
+      "greysNotRising": "Alcuni grigi risultano più scuri del passo precedente: le letture erano instabili.",
+      "primaryOutside": "Un colore primario è fuori dai colori visibili: la sonda ha letto male.",
+      "notVerified": "Non verificata con la correzione attiva. Esegui Verifica prima di usarla.",
+      "whiteOff": "Prima della correzione il bianco era lontano da D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Gamut (CIE 1931)",
+      "measuredGamut": "Triangolo verde: questo schermo",
+      "coverage": "Copre ${name}: ${percent}%",
+      "gamutTip": "È il gamut della modalità in uso. Per il gamut più ampio del proiettore, imposta lo spazio colore su BT.2020 per una misura.",
+      "whitePoint": "Punto di bianco",
+      "kelvin": "${value} K",
+      "offD65": "Distanza da D65 (Δu′v′)",
+      "changeTitle": "Prima → dopo",
+      "deltaLegend": "Errore di colore (ΔE): sotto 1 invisibile, sotto 3 difficile da notare, sopra 5 evidente.",
+      "greySteps": "Scala di grigi",
+      "save": "Salva rapporto",
+      "saved": "Rapporto salvato: ${path}"
     }
   },
   "plezyfinPeople": {

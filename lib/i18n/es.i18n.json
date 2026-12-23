@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Volumen de Windows ${volume}",
     "maxVolume": "Volumen máximo",
     "maxVolumeHint": "Plezy nunca sube el receptor por encima de ${volume}",
-    "atMax": "${volume} (máx.)"
+    "atMax": "${volume} (máx.)",
+    "receiverControls": "Se ajusta en el receptor"
   },
   "pictureTuning": {
     "settingTitle": "Imagen avanzada",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} de ${count} hechos",
       "continueAction": "Continuar",
       "sonyMenu": "Menú Sony: ${path}"
+    },
+    "useAnyway": "Usar de todos modos",
+    "checks": {
+      "title": "Comprobaciones",
+      "ok": "No hay problemas. La corrección se puede usar.",
+      "afterWorse": "La corrección empeoró los grises (${before} → ${after}). No la uses.",
+      "afterHigh": "Incluso con la corrección los grises están muy desviados (media ${value}). Algo falla en la instalación.",
+      "blackHigh": "El negro mide ${black} cd/m² (contraste ${contrast} : 1). ¿Está la sala a oscuras, el medidor plano sobre la pantalla y la tarjeta gráfica en rango completo?",
+      "greysNotRising": "Algunos grises midieron más oscuros que el paso anterior: las lecturas fueron inestables.",
+      "primaryOutside": "Un color primario quedó fuera de los colores visibles: el medidor leyó mal.",
+      "notVerified": "No se comprobó con la corrección activa. Ejecuta Verificar antes de usarla.",
+      "whiteOff": "Antes de corregir, el blanco estaba lejos de D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Gama de color (CIE 1931)",
+      "measuredGamut": "Triángulo verde: esta pantalla",
+      "coverage": "Cubre ${name}: ${percent} %",
+      "gamutTip": "Es la gama del modo en que estaba la pantalla. Para la gama más amplia del proyector, pon su espacio de color en BT.2020 para una medición.",
+      "whitePoint": "Punto blanco",
+      "kelvin": "${value} K",
+      "offD65": "Desvío de D65 (Δu′v′)",
+      "changeTitle": "Antes → después",
+      "deltaLegend": "Error de color (ΔE): menos de 1 no se ve, menos de 3 cuesta notarlo, más de 5 es evidente.",
+      "greySteps": "Pasos de gris",
+      "save": "Guardar informe",
+      "saved": "Informe guardado: ${path}"
     }
   },
   "plezyfinPeople": {

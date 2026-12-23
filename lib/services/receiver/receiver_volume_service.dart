@@ -30,7 +30,33 @@ class ReceiverVolumeBadge {
   /// Windows' own volume, 0-100, when Plezy changed it itself (the kiosk,
   /// no Explorer); then [volume] is null.
   final int? percent;
-  ReceiverVolumeBadge({required this.volume, required this.muted, this.atMax = false, this.percent});
+
+  /// The film's sound goes to the receiver untouched (passthrough), so only
+  /// the receiver can change its volume.
+  final bool receiverControls;
+  ReceiverVolumeBadge({
+    required this.volume,
+    required this.muted,
+    this.atMax = false,
+    this.percent,
+    this.receiverControls = false,
+  });
+}
+
+/// The film playing now, so the kiosk's volume keys change the player's own
+/// volume (onkyo-volume.md, note 2026-12-22 evening): with audio passthrough
+/// on, mpv holds the speakers in exclusive mode and Windows' volume doesn't
+/// reach the sound.
+abstract class PlaybackVolumeTarget {
+  /// The player's volume, 0-100 (mpv's scale).
+  double get volume;
+
+  void adjust(double delta);
+
+  void toggleMute();
+
+  /// Whether the sound goes out untouched (bitstream) to a receiver.
+  Future<bool> bitstreaming();
 }
 
 /// The answer to "Test" in settings.
@@ -127,6 +153,12 @@ class ReceiverVolumeService {
   /// While another source (the SHIELD) has the screen the badge stays hidden;
   /// the volume still goes to the receiver.
   bool away = false;
+
+  /// The film playing now, set by the player screen; null when nothing plays.
+  PlaybackVolumeTarget? playback;
+
+  /// How far one press moves the player's volume (mpv's 0-100 scale).
+  static const playbackStep = 2.0;
 
   bool _started = false;
   bool _active = false;
@@ -337,7 +369,32 @@ class ReceiverVolumeService {
   }
 
   /// One step of Windows' own volume, and the badge with the new level.
+  /// While a film plays the player's own volume moves instead, and with the
+  /// sound passed through untouched the badge says the receiver controls it.
   Future<void> _pressWindows(VolumeKey key) async {
+    final film = playback;
+    if (film != null) {
+      try {
+        if (await film.bitstreaming()) {
+          if (!away) badge.value = ReceiverVolumeBadge(volume: null, muted: false, receiverControls: true);
+          return;
+        }
+        switch (key) {
+          case VolumeKey.up:
+            film.adjust(playbackStep);
+          case VolumeKey.down:
+            film.adjust(-playbackStep);
+          case VolumeKey.mute:
+            film.toggleMute();
+        }
+        final level = film.volume;
+        if (!away) badge.value = ReceiverVolumeBadge(volume: null, percent: level.round(), muted: level <= 0);
+        return;
+      } on Object catch (e) {
+        appLogger.w('Volume keys: changing the player volume failed', error: e);
+        return;
+      }
+    }
     try {
       final result = await systemVolume(key.name);
       if (result == null || away) return;

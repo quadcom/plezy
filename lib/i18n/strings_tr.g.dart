@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maksimum ses';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
+	@override String get receiverControls => 'Alıcıdan ayarlanır';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$tr extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibrasyon durdu: ${error}';
 	@override String get noModel => 'Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.';
 	@override late final _Translations$calibration$checklist$tr checklist = _Translations$calibration$checklist$tr._(_root);
+	@override String get useAnyway => 'Yine de kullan';
+	@override late final _Translations$calibration$checks$tr checks = _Translations$calibration$checks$tr._(_root);
+	@override late final _Translations$calibration$report$tr report = _Translations$calibration$report$tr._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$tr extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} maddeden ${done} tamam';
 	@override String get continueAction => 'Devam';
 	@override String sonyMenu({required Object path}) => 'Sony menüsü: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$tr extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kontroller';
+	@override String get ok => 'Sorun bulunamadı. Düzeltme kullanılabilir.';
+	@override String afterWorse({required Object before, required Object after}) => 'Düzeltme grileri kötüleştirdi (${before} → ${after}). Kullanmayın.';
+	@override String afterHigh({required Object value}) => 'Düzeltmeyle bile griler çok sapıyor (ortalama ${value}). Kurulumda bir sorun var.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Siyah ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Oda karanlık mı, ölçer ekrana düz mü dayalı, ekran kartı tam aralıkta mı?';
+	@override String get greysNotRising => 'Bazı griler alttaki adımdan daha koyu ölçüldü: ölçümler kararsızdı.';
+	@override String get primaryOutside => 'Bir ana renk görünür renklerin dışında çıktı: ölçer yanlış okudu.';
+	@override String get notVerified => 'Düzeltme açıkken kontrol edilmedi. Kullanmadan önce Doğrula\'yı çalıştırın.';
+	@override String whiteOff({required Object kelvin}) => 'Düzeltmeden önce beyaz D65\'ten uzaktı (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$tr extends Translations$calibration$report$en {
+	_Translations$calibration$report$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Renk aralığı (CIE 1931)';
+	@override String get measuredGamut => 'Yeşil üçgen: bu ekran';
+	@override String coverage({required Object name, required Object percent}) => '${name} kapsamı: %${percent}';
+	@override String get gamutTip => 'Bu, ekranın o andaki modundaki aralıktır. Projektörün en geniş aralığı için bir ölçümde renk alanını BT.2020 yapın.';
+	@override String get whitePoint => 'Beyaz noktası';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65\'ten sapma (Δu′v′)';
+	@override String get changeTitle => 'Önce → sonra';
+	@override String get deltaLegend => 'Renk hatası (ΔE): 1\'in altı görünmez, 3\'ün altı zor fark edilir, 5\'in üstü belirgindir.';
+	@override String get greySteps => 'Gri adımları';
+	@override String get save => 'Raporu kaydet';
+	@override String saved({required Object path}) => 'Rapor kaydedildi: ${path}';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -4916,6 +4959,7 @@ extension on TranslationsTr {
 			'receiverVolume.maxVolume' => 'Maksimum ses',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
+			'receiverVolume.receiverControls' => 'Alıcıdan ayarlanır',
 			'pictureTuning.settingTitle' => 'Gelişmiş görüntü',
 			'pictureTuning.settingDescription' => 'Oynatıcıya görüntü ayarı ekler: gpu-next için ton eşleme ve çıkış ayarları',
 			'pictureTuning.title' => 'Görüntü ayarı',
@@ -5089,9 +5133,9 @@ extension on TranslationsTr {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.',
 			'calibration.checklist.enhancersTitle' => 'Görüntü iyileştiriciler kapalı',
 			'calibration.checklist.enhancersWhy' => 'Test alanlarını değiştirirler, Plezy yanlış şeyi düzeltir.',
-			'calibration.checklist.colourTempTitle' => 'Renk sıcaklığı D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Renk sıcaklığı D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlerin yapıldığı beyazdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Renk alanı ${space}, gama ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Sonra seçeceğin hedefle eşleşmeli. Başka hedef seçersen bunları değiştir.',
@@ -5103,6 +5147,28 @@ extension on TranslationsTr {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} maddeden ${done} tamam',
 			'calibration.checklist.continueAction' => 'Devam',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menüsü: ${path}',
+			'calibration.useAnyway' => 'Yine de kullan',
+			'calibration.checks.title' => 'Kontroller',
+			'calibration.checks.ok' => 'Sorun bulunamadı. Düzeltme kullanılabilir.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Düzeltme grileri kötüleştirdi (${before} → ${after}). Kullanmayın.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Düzeltmeyle bile griler çok sapıyor (ortalama ${value}). Kurulumda bir sorun var.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Siyah ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Oda karanlık mı, ölçer ekrana düz mü dayalı, ekran kartı tam aralıkta mı?',
+			'calibration.checks.greysNotRising' => 'Bazı griler alttaki adımdan daha koyu ölçüldü: ölçümler kararsızdı.',
+			'calibration.checks.primaryOutside' => 'Bir ana renk görünür renklerin dışında çıktı: ölçer yanlış okudu.',
+			'calibration.checks.notVerified' => 'Düzeltme açıkken kontrol edilmedi. Kullanmadan önce Doğrula\'yı çalıştırın.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Düzeltmeden önce beyaz D65\'ten uzaktı (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Renk aralığı (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Yeşil üçgen: bu ekran',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} kapsamı: %${percent}',
+			'calibration.report.gamutTip' => 'Bu, ekranın o andaki modundaki aralıktır. Projektörün en geniş aralığı için bir ölçümde renk alanını BT.2020 yapın.',
+			'calibration.report.whitePoint' => 'Beyaz noktası',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65\'ten sapma (Δu′v′)',
+			'calibration.report.changeTitle' => 'Önce → sonra',
+			'calibration.report.deltaLegend' => 'Renk hatası (ΔE): 1\'in altı görünmez, 3\'ün altı zor fark edilir, 5\'in üstü belirgindir.',
+			'calibration.report.greySteps' => 'Gri adımları',
+			'calibration.report.save' => 'Raporu kaydet',
+			'calibration.report.saved' => ({required Object path}) => 'Rapor kaydedildi: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} üzerindeki kişiler',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} saatine kadar kilitli',
 			'plezyfinPeople.lockedNoTime' => 'Şimdilik kilitli. Daha sonra tekrar deneyin.',

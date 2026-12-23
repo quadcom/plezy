@@ -2081,7 +2081,8 @@
     "windowsBadgeLabel": "Windows 볼륨 ${volume}",
     "maxVolume": "최대 볼륨",
     "maxVolumeHint": "Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다",
-    "atMax": "${volume} (최대)"
+    "atMax": "${volume} (최대)",
+    "receiverControls": "리시버에서 조절"
   },
   "pictureTuning": {
     "settingTitle": "고급 화질",
@@ -2278,6 +2279,32 @@
       "ticked": "${count}개 중 ${done}개 완료",
       "continueAction": "계속",
       "sonyMenu": "Sony 메뉴: ${path}"
+    },
+    "useAnyway": "그래도 사용",
+    "checks": {
+      "title": "점검",
+      "ok": "문제가 없습니다. 보정을 사용해도 됩니다.",
+      "afterWorse": "보정으로 회색이 더 나빠졌습니다(${before} → ${after}). 사용하지 마세요.",
+      "afterHigh": "보정 후에도 회색이 크게 벗어나 있습니다(평균 ${value}). 설정에 문제가 있습니다.",
+      "blackHigh": "검정이 ${black} cd/m²입니다(명암비 ${contrast} : 1). 방이 어둡고, 측정기가 화면에 밀착되어 있고, 그래픽 카드가 전체 범위로 설정되어 있나요?",
+      "greysNotRising": "일부 회색이 한 단계 아래보다 어둡게 측정되었습니다. 측정이 불안정했습니다.",
+      "primaryOutside": "원색이 보이는 색 범위를 벗어났습니다. 측정기가 잘못 읽었습니다.",
+      "notVerified": "보정을 켠 상태로 확인하지 않았습니다. 사용 전에 확인을 실행하세요.",
+      "whiteOff": "보정 전 흰색이 D65에서 많이 벗어나 있었습니다(${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "색 영역(CIE 1931)",
+      "measuredGamut": "녹색 삼각형: 이 화면",
+      "coverage": "${name} 포함률: ${percent}%",
+      "gamutTip": "측정할 때 화면 모드의 색 영역입니다. 프로젝터의 가장 넓은 색 영역을 보려면 한 번 색 공간을 BT.2020으로 설정하세요.",
+      "whitePoint": "백색점",
+      "kelvin": "${value} K",
+      "offD65": "D65와의 차이(Δu′v′)",
+      "changeTitle": "보정 전 → 보정 후",
+      "deltaLegend": "색차(ΔE): 1 미만은 안 보이고, 3 미만은 알아채기 어렵고, 5 초과는 뚜렷합니다.",
+      "greySteps": "회색 단계",
+      "save": "보고서 저장",
+      "saved": "보고서 저장됨: ${path}"
     }
   },
   "plezyfinPeople": {

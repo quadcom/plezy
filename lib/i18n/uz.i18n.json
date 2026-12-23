@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows ovozi ${volume}",
     "maxVolume": "Maksimal ovoz",
     "maxVolumeHint": "Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi",
-    "atMax": "${volume} (maks.)"
+    "atMax": "${volume} (maks.)",
+    "receiverControls": "Resiverda sozlanadi"
   },
   "pictureTuning": {
     "settingTitle": "Kengaytirilgan tasvir",
@@ -2288,6 +2289,32 @@
       "ticked": "${count} tadan ${done} tasi tayyor",
       "continueAction": "Davom etish",
       "sonyMenu": "Sony menyusi: ${path}"
+    },
+    "useAnyway": "Baribir ishlatish",
+    "checks": {
+      "title": "Tekshiruvlar",
+      "ok": "Muammo topilmadi. Tuzatishdan foydalanish mumkin.",
+      "afterWorse": "Tuzatish kulrang tonlarni yomonlashtirdi (${before} → ${after}). Ishlatmang.",
+      "afterHigh": "Tuzatish bilan ham kulrang tonlar juda chetga chiqqan (o'rtacha ${value}). Sozlashda xato bor.",
+      "blackHigh": "Qora ${black} cd/m² o'lchandi (kontrast ${contrast} : 1). Xona qorong'imi, o'lchagich ekranga tekis tegib turibdimi, videokarta to'liq diapazondami?",
+      "greysNotRising": "Ba'zi kulrang tonlar pastki bosqichdan qoraroq o'lchandi: o'lchovlar beqaror edi.",
+      "primaryOutside": "Asosiy rang ko'rinadigan ranglardan tashqariga chiqdi: o'lchagich xato o'qidi.",
+      "notVerified": "Tuzatish yoqilgan holda tekshirilmagan. Ishlatishdan oldin Tekshirishni ishga tushiring.",
+      "whiteOff": "Tuzatishdan oldin oq rang D65 dan uzoq edi (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Rang diapazoni (CIE 1931)",
+      "measuredGamut": "Yashil uchburchak: bu ekran",
+      "coverage": "${name} qamrovi: ${percent}%",
+      "gamutTip": "Bu ekranning o'sha paytdagi rejimidagi diapazon. Proyektorning eng keng diapazoni uchun bir o'lchovda rang fazosini BT.2020 qiling.",
+      "whitePoint": "Oq nuqta",
+      "kelvin": "${value} K",
+      "offD65": "D65 dan farq (Δu′v′)",
+      "changeTitle": "Oldin → keyin",
+      "deltaLegend": "Rang xatosi (ΔE): 1 dan past ko'rinmaydi, 3 dan past sezilishi qiyin, 5 dan yuqori aniq.",
+      "greySteps": "Kulrang bosqichlar",
+      "save": "Hisobotni saqlash",
+      "saved": "Hisobot saqlandi: ${path}"
     }
   },
   "plezyfinPeople": {

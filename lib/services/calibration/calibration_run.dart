@@ -72,12 +72,45 @@ bool readingsSteady(List<double> values, {double tolerance = 0.03}) {
   return spread / mean <= tolerance;
 }
 
+/// Whether two readings of the same patch agree (plan 95 Amendment 5): Y within
+/// 2% (or 0.05 cd/m² on dark patches), and on patches brighter than 1 cd/m²
+/// the chromaticity within 0.003 in x and y.
+bool readingsAgree(Xyz a, Xyz b) {
+  final mean = (a.y + b.y) / 2;
+  if ((a.y - b.y).abs() > math.max(mean * 0.02, 0.05)) return false;
+  if (mean < 1) return true;
+  return (a.cx - b.cx).abs() <= 0.003 && (a.cy - b.cy).abs() <= 0.003;
+}
+
+/// The reading to keep from [reads]: the mean of the last two when they agree,
+/// otherwise the median by luminance.
+Xyz settledReading(List<Xyz> reads) {
+  if (reads.length == 1) return reads.single;
+  final last = reads[reads.length - 1];
+  final previous = reads[reads.length - 2];
+  if (readingsAgree(previous, last)) return (previous + last).scale(0.5);
+  final sorted = [...reads]..sort((a, b) => a.y.compareTo(b.y));
+  return sorted[sorted.length ~/ 2];
+}
+
 class CalibrationRunner {
-  CalibrationRunner({required this.meter, required this.display, this.settle = const Duration(milliseconds: 1200)});
+  CalibrationRunner({
+    required this.meter,
+    required this.display,
+    this.settle = const Duration(milliseconds: 1200),
+    this.maxReads = 3,
+    this.log,
+  });
 
   final CalibrationMeter meter;
   final PatchDisplay display;
   final Duration settle;
+
+  /// Each patch is read until two readings agree, at most this many times.
+  final int maxReads;
+
+  /// Every single reading, for the log (patch id, codes, the reading).
+  final void Function(String message)? log;
 
   bool _cancelled = false;
 
@@ -99,10 +132,23 @@ class CalibrationRunner {
     final signal = appliedCorrection?.call(patch.rgb) ?? patch.rgb;
     meter.onPatch(signal, window);
     await Future<void>.delayed(settle);
+    final reads = <Xyz>[];
+    for (var i = 0; i < maxReads; i++) {
+      _check();
+      final xyz = await meter.read();
+      reads.add(xyz);
+      log?.call(
+        'Calibration read ${patch.id} ${patch.codes.join('/')} window ${window.round()}% #${i + 1}: '
+        'Y ${xyz.y.toStringAsFixed(4)} x ${xyz.cx.toStringAsFixed(4)} y ${xyz.cy.toStringAsFixed(4)}',
+      );
+      if (reads.length >= 2 && readingsAgree(reads[reads.length - 2], xyz)) break;
+    }
     _check();
-    final xyz = await meter.read();
-    _check();
-    return xyz;
+    final kept = settledReading(reads);
+    if (reads.length >= 2 && !readingsAgree(reads[reads.length - 2], reads.last)) {
+      log?.call('Calibration read ${patch.id}: readings never agreed, kept the median');
+    }
+    return kept;
   }
 
   Future<AimResult> aimCheck({void Function(int windowPercent, double luminance)? onReading}) async {

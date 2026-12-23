@@ -9,6 +9,7 @@ import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_math.dart';
 import '../../services/calibration/calibration_meter.dart';
 import '../../services/calibration/calibration_patches.dart';
+import '../../services/calibration/calibration_report.dart';
 import '../../services/calibration/calibration_run.dart';
 import '../../services/calibration/calibration_store.dart';
 import '../../services/settings_service.dart';
@@ -78,6 +79,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   int _patchCount = 0;
   String _meterName = '';
   SpotreadPort? _meterPort;
+  Map<String, Xyz> _readings = const {};
+  String? _reportPath;
 
   bool get _simulatedAllowed => widget.allowSimulated ?? SettingsService.instance.read(SettingsService.devLogToFile);
 
@@ -228,7 +231,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         await stage.close();
         return;
       }
-      final runner = CalibrationRunner(meter: meter, display: stage);
+      final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d);
       setState(() {
         _patchStage = stage;
         _runner = runner;
@@ -266,11 +269,16 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         _model = model;
         _lutPath = lutPath;
         _before = before;
+        _readings = readings;
+        _reportPath = null;
         _patchCount = patches.length + aimWindowSizes.length + 3;
         _runTime = DateTime.now().difference(_started!);
         _stage = _Stage.result;
         _runner = null;
       });
+      // Verify runs by default (Amendment 4): the result then shows what the
+      // correction really does before "Use" is offered.
+      await _verify();
     } on CalibrationCancelled {
       await _closeStage();
       if (mounted) setState(() => _stage = _Stage.setup);
@@ -307,7 +315,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         return;
       }
       final white = model.maxD65White;
-      final runner = CalibrationRunner(meter: meter, display: stage)
+      final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d)
         ..appliedCorrection = simulated ? (rgb) => correctSignal(model, _target, rgb, white: white) : null;
       setState(() {
         _patchStage = stage;
@@ -325,6 +333,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       if (!mounted) return;
       setState(() {
         _after = CalibrationReport.evaluate(patches, readings, _target);
+        _reportPath = null;
         _stage = _Stage.result;
         _runner = null;
       });
@@ -377,6 +386,86 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (!mounted) return;
     showSuccessSnackBar(context, t.calibration.saved(name: presets.active));
     Navigator.of(context).pop();
+  }
+
+  List<CalibrationWarning> get _warnings {
+    final before = _before;
+    if (before == null) return const [];
+    return checkCalibration(before: before, after: _after, readings: _readings);
+  }
+
+  String _warningText(CalibrationWarning warning) {
+    final before = _before!;
+    final c = t.calibration.checks;
+    switch (warning) {
+      case CalibrationWarning.afterWorse:
+        return c.afterWorse(
+          before: before.averageGreyError.toStringAsFixed(1),
+          after: (_after?.averageGreyError ?? 0).toStringAsFixed(1),
+        );
+      case CalibrationWarning.afterHigh:
+        return c.afterHigh(value: (_after?.averageGreyError ?? 0).toStringAsFixed(1));
+      case CalibrationWarning.blackHigh:
+        return c.blackHigh(
+          black: before.black.toStringAsFixed(2),
+          contrast: before.contrast.isFinite ? before.contrast.round().toString() : '∞',
+        );
+      case CalibrationWarning.greysNotRising:
+        return c.greysNotRising;
+      case CalibrationWarning.primaryOutside:
+        return c.primaryOutside;
+      case CalibrationWarning.notVerified:
+        return c.notVerified;
+      case CalibrationWarning.whiteOff:
+        final white = _readings['grey100'];
+        return c.whiteOff(kelvin: white == null ? '-' : colourTemperature(xyOf(white)).round().toString());
+    }
+  }
+
+  CalibrationReportData _reportData() {
+    final r = t.calibration.report;
+    final white = _readings['grey100'];
+    return CalibrationReportData(
+      date: _started ?? DateTime.now(),
+      meter: _meterName,
+      target: _target.label,
+      before: _before!,
+      after: _after,
+      gamut: measuredGamut(_readings),
+      white: white == null ? null : xyOf(white),
+      warnings: [for (final w in _warnings) _warningText(w)],
+      labels: {
+        'title': t.calibration.resultTitle,
+        'gamut': r.gamutTitle,
+        'numbers': t.calibration.measured,
+        'before': t.calibration.before,
+        'after': t.calibration.after,
+        'white': t.calibration.white,
+        'black': t.calibration.black,
+        'contrast': t.calibration.contrast,
+        'whitePoint': r.whitePoint,
+        'offD65': r.offD65,
+        'avgGreys': t.calibration.avgGreys,
+        'avgColours': t.calibration.avgColours,
+        'maxError': t.calibration.maxError,
+        'greys': r.greySteps,
+        'legend': r.deltaLegend,
+      },
+    );
+  }
+
+  Future<void> _saveReport() async {
+    if (_before == null) return;
+    final stamp = (_started ?? DateTime.now()).toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
+    try {
+      final path = await _env.saveReport('calibration-report-$stamp.html', buildCalibrationReportHtml(_reportData()));
+      if (!mounted) return;
+      setState(() => _reportPath = path);
+      showSuccessSnackBar(context, t.calibration.report.saved(path: path));
+    } catch (e) {
+      appLogger.w('Calibration: report not saved', error: e);
+      if (mounted) showErrorSnackBar(context, t.calibration.stopped(error: e.toString()));
+    }
   }
 
   Future<void> _discard() async {
@@ -774,6 +863,14 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       minutes: (_runTime.inSeconds / 60).ceil().clamp(1, 999),
     );
     const valueStyle = TextStyle(color: Colors.white);
+    final warnings = _warnings;
+    final severe = warnings.any((w) => w.severe);
+    final gamut = measuredGamut(_readings);
+    final whiteReading = _readings['grey100'];
+    final whiteXy = whiteReading == null ? null : xyOf(whiteReading);
+    final r = t.calibration.report;
+    String change(double b, double? a) =>
+        a == null ? b.toStringAsFixed(1) : '${b.toStringAsFixed(1)} → ${a.toStringAsFixed(1)}';
     return FocusTraversalGroup(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(64, 48, 64, 40),
@@ -786,6 +883,128 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
             ),
             const SizedBox(height: 6),
             Text(sub, style: const TextStyle(fontSize: 18, color: calDim)),
+            const SizedBox(height: 20),
+            // The checks (Amendment 4), then the choices: with a serious
+            // problem "Use" becomes "Use anyway" and Discard takes the focus.
+            Container(
+              color: calPanel,
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t.calibration.checks.title,
+                    style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, color: calText),
+                  ),
+                  const SizedBox(height: 8),
+                  if (warnings.isEmpty)
+                    Text(t.calibration.checks.ok, style: const TextStyle(fontSize: 18, color: calGood))
+                  else
+                    for (final w in warnings)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text(
+                          '• ${_warningText(w)}',
+                          style: TextStyle(fontSize: 18, color: w.severe ? calAmber : calDim),
+                        ),
+                      ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                CalibrationButton(
+                  autofocus: !severe,
+                  label: severe ? t.calibration.useAnyway : t.calibration.use,
+                  onPressed: () => unawaited(_use()),
+                ),
+                CalibrationButton(label: t.calibration.verify, onPressed: () => unawaited(_verify())),
+                CalibrationButton(label: r.save, onPressed: () => unawaited(_saveReport())),
+                CalibrationButton(
+                  autofocus: severe,
+                  label: t.calibration.discard,
+                  onPressed: () => unawaited(_discard()),
+                ),
+              ],
+            ),
+            if (_reportPath case final path?) ...[
+              const SizedBox(height: 10),
+              Text(
+                r.saved(path: path),
+                style: const TextStyle(fontSize: 16, color: calDim),
+              ),
+            ],
+            const SizedBox(height: 24),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _card(
+                    r.gamutTitle,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        GamutChart(measured: gamut, white: whiteXy),
+                        const SizedBox(width: 24),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final standard in GamutStandard.values)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Text(
+                                    r.coverage(
+                                      name: standard.label,
+                                      percent: gamut == null ? '-' : gamutCoverage(gamut, standard).round().toString(),
+                                    ),
+                                    style: TextStyle(fontSize: 19, color: gamutChartColour(standard)),
+                                  ),
+                                ),
+                              Text(r.measuredGamut, style: const TextStyle(fontSize: 17, color: calGood)),
+                              const SizedBox(height: 14),
+                              Text(r.gamutTip, style: const TextStyle(fontSize: 15, color: calDim, height: 1.4)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 32),
+                Expanded(
+                  child: _card(
+                    r.changeTitle,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          spacing: 40,
+                          runSpacing: 18,
+                          children: [
+                            _number(t.calibration.avgGreys, change(before.averageGreyError, after?.averageGreyError)),
+                            _number(
+                              t.calibration.avgColours,
+                              change(before.averageColourError, after?.averageColourError),
+                            ),
+                            _number(t.calibration.maxError, change(before.maxError, after?.maxError)),
+                            if (whiteXy != null) ...[
+                              _number(r.whitePoint, r.kelvin(value: colourTemperature(whiteXy).round())),
+                              _number(r.offD65, distanceFromD65(whiteXy).toStringAsFixed(4)),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Text(r.deltaLegend, style: const TextStyle(fontSize: 16, color: calDim, height: 1.4)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 24),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -871,16 +1090,6 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     ),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 28),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                CalibrationButton(autofocus: true, label: t.calibration.use, onPressed: () => unawaited(_use())),
-                CalibrationButton(label: t.calibration.verify, onPressed: () => unawaited(_verify())),
-                CalibrationButton(label: t.calibration.discard, onPressed: () => unawaited(_discard())),
               ],
             ),
           ],

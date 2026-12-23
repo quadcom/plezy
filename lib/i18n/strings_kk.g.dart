@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Ең жоғары дыбыс деңгейі';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді';
 	@override String atMax({required Object volume}) => '${volume} (макс.)';
+	@override String get receiverControls => 'Ресиверде реттеледі';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$kk extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Калибрлеу тоқтады: ${error}';
 	@override String get noModel => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.';
 	@override late final _Translations$calibration$checklist$kk checklist = _Translations$calibration$checklist$kk._(_root);
+	@override String get useAnyway => 'Бәрібір қолдану';
+	@override late final _Translations$calibration$checks$kk checks = _Translations$calibration$checks$kk._(_root);
+	@override late final _Translations$calibration$report$kk report = _Translations$calibration$report$kk._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$kk extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} ішінен ${done} дайын';
 	@override String get continueAction => 'Жалғастыру';
 	@override String sonyMenu({required Object path}) => 'Sony мәзірі: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$kk extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Тексерулер';
+	@override String get ok => 'Мәселе табылмады. Түзетуді қолдануға болады.';
+	@override String afterWorse({required Object before, required Object after}) => 'Түзету сұр түстерді нашарлатты (${before} → ${after}). Қолданбаңыз.';
+	@override String afterHigh({required Object value}) => 'Түзетумен де сұр түстер қатты ауытқиды (орташа ${value}). Баптауда бір қате бар.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Қара ${black} кд/м² (контраст ${contrast} : 1). Бөлме қараңғы ма, өлшегіш экранға тығыз жатыр ма, бейнекарта толық ауқымда ма?';
+	@override String get greysNotRising => 'Кейбір сұр түстер төменгі сатыдан күңгірт өлшенді: өлшеулер тұрақсыз болды.';
+	@override String get primaryOutside => 'Негізгі түс көрінетін түстерден тыс шықты: өлшегіш қате оқыды.';
+	@override String get notVerified => 'Түзету қосулы күйде тексерілмеді. Қолданар алдында Тексеруді іске қосыңыз.';
+	@override String whiteOff({required Object kelvin}) => 'Түзетуге дейін ақ түс D65-тен алыс болды (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$kk extends Translations$calibration$report$en {
+	_Translations$calibration$report$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Түс ауқымы (CIE 1931)';
+	@override String get measuredGamut => 'Жасыл үшбұрыш: осы экран';
+	@override String coverage({required Object name, required Object percent}) => '${name} қамтуы: ${percent}%';
+	@override String get gamutTip => 'Бұл экранның сол кездегі режиміндегі ауқым. Проектордың ең кең ауқымы үшін бір өлшеуге түс кеңістігін BT.2020 етіңіз.';
+	@override String get whitePoint => 'Ақ нүкте';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65-тен ауытқу (Δu′v′)';
+	@override String get changeTitle => 'Бұрын → кейін';
+	@override String get deltaLegend => 'Түс қатесі (ΔE): 1-ден төмен көрінбейді, 3-тен төмен байқау қиын, 5-тен жоғары анық.';
+	@override String get greySteps => 'Сұр сатылары';
+	@override String get save => 'Есепті сақтау';
+	@override String saved({required Object path}) => 'Есеп сақталды: ${path}';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -4916,6 +4959,7 @@ extension on TranslationsKk {
 			'receiverVolume.maxVolume' => 'Ең жоғары дыбыс деңгейі',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
+			'receiverVolume.receiverControls' => 'Ресиверде реттеледі',
 			'pictureTuning.settingTitle' => 'Кеңейтілген сурет',
 			'pictureTuning.settingDescription' => 'Ойнатқышқа сурет баптауын қосады: gpu-next үшін тондық бейнелеу және шығыс параметрлері',
 			'pictureTuning.title' => 'Сурет баптауы',
@@ -5089,9 +5133,9 @@ extension on TranslationsKk {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.',
 			'calibration.checklist.enhancersTitle' => 'Сурет жақсартқыштары өшірулі',
 			'calibration.checklist.enhancersWhy' => 'Олар сынақ өрістерін өзгертеді, Plezy қате нәрсені түзетер еді.',
-			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — фильмдер жасалатын ақ.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Түс кеңістігі ${space}, гамма ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Келесі таңдайтын мақсатқа сай болуы керек. Басқа мақсат таңдасаңыз, өзгертіңіз.',
@@ -5103,6 +5147,28 @@ extension on TranslationsKk {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} ішінен ${done} дайын',
 			'calibration.checklist.continueAction' => 'Жалғастыру',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony мәзірі: ${path}',
+			'calibration.useAnyway' => 'Бәрібір қолдану',
+			'calibration.checks.title' => 'Тексерулер',
+			'calibration.checks.ok' => 'Мәселе табылмады. Түзетуді қолдануға болады.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Түзету сұр түстерді нашарлатты (${before} → ${after}). Қолданбаңыз.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Түзетумен де сұр түстер қатты ауытқиды (орташа ${value}). Баптауда бір қате бар.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Қара ${black} кд/м² (контраст ${contrast} : 1). Бөлме қараңғы ма, өлшегіш экранға тығыз жатыр ма, бейнекарта толық ауқымда ма?',
+			'calibration.checks.greysNotRising' => 'Кейбір сұр түстер төменгі сатыдан күңгірт өлшенді: өлшеулер тұрақсыз болды.',
+			'calibration.checks.primaryOutside' => 'Негізгі түс көрінетін түстерден тыс шықты: өлшегіш қате оқыды.',
+			'calibration.checks.notVerified' => 'Түзету қосулы күйде тексерілмеді. Қолданар алдында Тексеруді іске қосыңыз.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Түзетуге дейін ақ түс D65-тен алыс болды (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Түс ауқымы (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Жасыл үшбұрыш: осы экран',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} қамтуы: ${percent}%',
+			'calibration.report.gamutTip' => 'Бұл экранның сол кездегі режиміндегі ауқым. Проектордың ең кең ауқымы үшін бір өлшеуге түс кеңістігін BT.2020 етіңіз.',
+			'calibration.report.whitePoint' => 'Ақ нүкте',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65-тен ауытқу (Δu′v′)',
+			'calibration.report.changeTitle' => 'Бұрын → кейін',
+			'calibration.report.deltaLegend' => 'Түс қатесі (ΔE): 1-ден төмен көрінбейді, 3-тен төмен байқау қиын, 5-тен жоғары анық.',
+			'calibration.report.greySteps' => 'Сұр сатылары',
+			'calibration.report.save' => 'Есепті сақтау',
+			'calibration.report.saved' => ({required Object path}) => 'Есеп сақталды: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} серверіндегі адамдар',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} дейін құлыпталған',
 			'plezyfinPeople.lockedNoTime' => 'Әзірге құлыпталған. Кейінірек қайталаңыз.',

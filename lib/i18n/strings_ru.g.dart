@@ -2121,6 +2121,7 @@ class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Максимальная громкость';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (макс.)';
+	@override String get receiverControls => 'Регулируется на ресивере';
 }
 
 // Path: pictureTuning
@@ -2250,6 +2251,9 @@ class _Translations$calibration$ru extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Калибровка остановлена: ${error}';
 	@override String get noModel => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.';
 	@override late final _Translations$calibration$checklist$ru checklist = _Translations$calibration$checklist$ru._(_root);
+	@override String get useAnyway => 'Всё равно использовать';
+	@override late final _Translations$calibration$checks$ru checks = _Translations$calibration$checks$ru._(_root);
+	@override late final _Translations$calibration$report$ru report = _Translations$calibration$report$ru._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3046,6 +3050,45 @@ class _Translations$calibration$checklist$ru extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => 'Готово ${done} из ${count}';
 	@override String get continueAction => 'Продолжить';
 	@override String sonyMenu({required Object path}) => 'Меню Sony: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$ru extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Проверки';
+	@override String get ok => 'Проблем не найдено. Коррекцию можно использовать.';
+	@override String afterWorse({required Object before, required Object after}) => 'Коррекция ухудшила серые (${before} → ${after}). Не используйте её.';
+	@override String afterHigh({required Object value}) => 'Даже с коррекцией серые сильно отклоняются (в среднем ${value}). В настройке что-то не так.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Чёрный — ${black} кд/м² (контраст ${contrast} : 1). Комната тёмная, датчик плотно прилегает к экрану, видеокарта в полном диапазоне?';
+	@override String get greysNotRising => 'Некоторые серые оказались темнее ступени ниже: измерения были нестабильны.';
+	@override String get primaryOutside => 'Основной цвет оказался вне видимых цветов: датчик ошибся.';
+	@override String get notVerified => 'Не проверено с включённой коррекцией. Перед использованием запустите проверку.';
+	@override String whiteOff({required Object kelvin}) => 'До коррекции белый был далёк от D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$ru extends Translations$calibration$report$en {
+	_Translations$calibration$report$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Цветовой охват (CIE 1931)';
+	@override String get measuredGamut => 'Зелёный треугольник: этот экран';
+	@override String coverage({required Object name, required Object percent}) => 'Покрывает ${name}: ${percent}%';
+	@override String get gamutTip => 'Это охват в текущем режиме экрана. Чтобы увидеть самый широкий охват проектора, на одно измерение поставьте цветовое пространство BT.2020.';
+	@override String get whitePoint => 'Точка белого';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Отклонение от D65 (Δu′v′)';
+	@override String get changeTitle => 'До → после';
+	@override String get deltaLegend => 'Ошибка цвета (ΔE): меньше 1 незаметна, меньше 3 трудно заметить, больше 5 очевидна.';
+	@override String get greySteps => 'Ступени серого';
+	@override String get save => 'Сохранить отчёт';
+	@override String saved({required Object path}) => 'Отчёт сохранён: ${path}';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -4936,6 +4979,7 @@ extension on TranslationsRu {
 			'receiverVolume.maxVolume' => 'Максимальная громкость',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
+			'receiverVolume.receiverControls' => 'Регулируется на ресивере',
 			'pictureTuning.settingTitle' => 'Расширенная картинка',
 			'pictureTuning.settingDescription' => 'Добавляет в плеер настройку изображения: тональное отображение и параметры вывода для gpu-next',
 			'pictureTuning.title' => 'Настройка изображения',
@@ -5109,9 +5153,9 @@ extension on TranslationsRu {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.',
 			'calibration.checklist.enhancersTitle' => 'Улучшения изображения выключены',
 			'calibration.checklist.enhancersWhy' => 'Они меняют тестовые поля, и Plezy исправил бы не то.',
-			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Они должны совпадать с целью, которую вы выберете дальше. Измените их, если выберете другую цель.',
@@ -5123,6 +5167,28 @@ extension on TranslationsRu {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => 'Готово ${done} из ${count}',
 			'calibration.checklist.continueAction' => 'Продолжить',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Меню Sony: ${path}',
+			'calibration.useAnyway' => 'Всё равно использовать',
+			'calibration.checks.title' => 'Проверки',
+			'calibration.checks.ok' => 'Проблем не найдено. Коррекцию можно использовать.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Коррекция ухудшила серые (${before} → ${after}). Не используйте её.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Даже с коррекцией серые сильно отклоняются (в среднем ${value}). В настройке что-то не так.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Чёрный — ${black} кд/м² (контраст ${contrast} : 1). Комната тёмная, датчик плотно прилегает к экрану, видеокарта в полном диапазоне?',
+			'calibration.checks.greysNotRising' => 'Некоторые серые оказались темнее ступени ниже: измерения были нестабильны.',
+			'calibration.checks.primaryOutside' => 'Основной цвет оказался вне видимых цветов: датчик ошибся.',
+			'calibration.checks.notVerified' => 'Не проверено с включённой коррекцией. Перед использованием запустите проверку.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'До коррекции белый был далёк от D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Цветовой охват (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Зелёный треугольник: этот экран',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Покрывает ${name}: ${percent}%',
+			'calibration.report.gamutTip' => 'Это охват в текущем режиме экрана. Чтобы увидеть самый широкий охват проектора, на одно измерение поставьте цветовое пространство BT.2020.',
+			'calibration.report.whitePoint' => 'Точка белого',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Отклонение от D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'До → после',
+			'calibration.report.deltaLegend' => 'Ошибка цвета (ΔE): меньше 1 незаметна, меньше 3 трудно заметить, больше 5 очевидна.',
+			'calibration.report.greySteps' => 'Ступени серого',
+			'calibration.report.save' => 'Сохранить отчёт',
+			'calibration.report.saved' => ({required Object path}) => 'Отчёт сохранён: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Люди на ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заблокировано до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Пока заблокировано. Попробуйте позже.',

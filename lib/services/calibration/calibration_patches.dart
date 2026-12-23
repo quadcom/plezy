@@ -121,8 +121,9 @@ enum PatchSet {
     }
   }
 
-  /// Rough length, for the set-up screen: the meter is slower on dark patches.
-  Duration get estimate => Duration(seconds: (patches.length * 5.5).round() + 40);
+  /// Rough length, for the set-up screen: the meter is slower on dark patches,
+  /// and each patch is read at least twice (Amendment 5).
+  Duration get estimate => Duration(seconds: (patches.length * 9.5).round() + 40);
 }
 
 /// Window sizes the aim check tries, as a share of the screen's area.

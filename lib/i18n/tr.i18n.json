@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows ses düzeyi ${volume}",
     "maxVolume": "Maksimum ses",
     "maxVolumeHint": "Plezy alıcının sesini asla ${volume} üzerine çıkarmaz",
-    "atMax": "${volume} (maks.)"
+    "atMax": "${volume} (maks.)",
+    "receiverControls": "Alıcıdan ayarlanır"
   },
   "pictureTuning": {
     "settingTitle": "Gelişmiş görüntü",
@@ -2288,6 +2289,32 @@
       "ticked": "${count} maddeden ${done} tamam",
       "continueAction": "Devam",
       "sonyMenu": "Sony menüsü: ${path}"
+    },
+    "useAnyway": "Yine de kullan",
+    "checks": {
+      "title": "Kontroller",
+      "ok": "Sorun bulunamadı. Düzeltme kullanılabilir.",
+      "afterWorse": "Düzeltme grileri kötüleştirdi (${before} → ${after}). Kullanmayın.",
+      "afterHigh": "Düzeltmeyle bile griler çok sapıyor (ortalama ${value}). Kurulumda bir sorun var.",
+      "blackHigh": "Siyah ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Oda karanlık mı, ölçer ekrana düz mü dayalı, ekran kartı tam aralıkta mı?",
+      "greysNotRising": "Bazı griler alttaki adımdan daha koyu ölçüldü: ölçümler kararsızdı.",
+      "primaryOutside": "Bir ana renk görünür renklerin dışında çıktı: ölçer yanlış okudu.",
+      "notVerified": "Düzeltme açıkken kontrol edilmedi. Kullanmadan önce Doğrula'yı çalıştırın.",
+      "whiteOff": "Düzeltmeden önce beyaz D65'ten uzaktı (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Renk aralığı (CIE 1931)",
+      "measuredGamut": "Yeşil üçgen: bu ekran",
+      "coverage": "${name} kapsamı: %${percent}",
+      "gamutTip": "Bu, ekranın o andaki modundaki aralıktır. Projektörün en geniş aralığı için bir ölçümde renk alanını BT.2020 yapın.",
+      "whitePoint": "Beyaz noktası",
+      "kelvin": "${value} K",
+      "offD65": "D65'ten sapma (Δu′v′)",
+      "changeTitle": "Önce → sonra",
+      "deltaLegend": "Renk hatası (ΔE): 1'in altı görünmez, 3'ün altı zor fark edilir, 5'in üstü belirgindir.",
+      "greySteps": "Gri adımları",
+      "save": "Raporu kaydet",
+      "saved": "Rapor kaydedildi: ${path}"
     }
   },
   "plezyfinPeople": {

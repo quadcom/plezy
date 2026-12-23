@@ -2081,7 +2081,8 @@
     "windowsBadgeLabel": "Windows の音量 ${volume}",
     "maxVolume": "最大音量",
     "maxVolumeHint": "Plezy はレシーバーの音量を ${volume} より上げません",
-    "atMax": "${volume}（最大）"
+    "atMax": "${volume}（最大）",
+    "receiverControls": "AVアンプで調整"
   },
   "pictureTuning": {
     "settingTitle": "高度な画質",
@@ -2278,6 +2279,32 @@
       "ticked": "${count} 項目中 ${done} 完了",
       "continueAction": "続ける",
       "sonyMenu": "Sony メニュー：${path}"
+    },
+    "useAnyway": "それでも使用",
+    "checks": {
+      "title": "チェック",
+      "ok": "問題は見つかりませんでした。補正を使用できます。",
+      "afterWorse": "補正によってグレーが悪化しました（${before} → ${after}）。使用しないでください。",
+      "afterHigh": "補正後もグレーが大きくずれています（平均 ${value}）。設定に問題があります。",
+      "blackHigh": "黒が ${black} cd/m²（コントラスト ${contrast} : 1）です。部屋は暗いですか？測色器は画面に密着していますか？グラフィックカードはフルレンジですか？",
+      "greysNotRising": "一部のグレーが一つ下の段より暗く測定されました。測定が不安定です。",
+      "primaryOutside": "原色が可視範囲の外に出ました。測色器の読み取りミスです。",
+      "notVerified": "補正を有効にした確認がまだです。使用前に「確認」を実行してください。",
+      "whiteOff": "補正前の白は D65 から大きく離れていました（${kelvin} K）。"
+    },
+    "report": {
+      "gamutTitle": "色域（CIE 1931）",
+      "measuredGamut": "緑の三角形：この画面",
+      "coverage": "${name} カバー率：${percent}%",
+      "gamutTip": "これは測定時の画面モードでの色域です。プロジェクターの最大色域を見るには、1回だけカラースペースを BT.2020 にしてください。",
+      "whitePoint": "白色点",
+      "kelvin": "${value} K",
+      "offD65": "D65 からのずれ（Δu′v′）",
+      "changeTitle": "補正前 → 補正後",
+      "deltaLegend": "色差（ΔE）：1未満は見えない、3未満は気づきにくい、5を超えると明らか。",
+      "greySteps": "グレーステップ",
+      "save": "レポートを保存",
+      "saved": "レポートを保存しました：${path}"
     }
   },
   "plezyfinPeople": {

@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$es extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Volumen máximo';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (máx.)';
+	@override String get receiverControls => 'Se ajusta en el receptor';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$es extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Calibración detenida: ${error}';
 	@override String get noModel => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.';
 	@override late final _Translations$calibration$checklist$es checklist = _Translations$calibration$checklist$es._(_root);
+	@override String get useAnyway => 'Usar de todos modos';
+	@override late final _Translations$calibration$checks$es checks = _Translations$calibration$checks$es._(_root);
+	@override late final _Translations$calibration$report$es report = _Translations$calibration$report$es._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$es extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} de ${count} hechos';
 	@override String get continueAction => 'Continuar';
 	@override String sonyMenu({required Object path}) => 'Menú Sony: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$es extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Comprobaciones';
+	@override String get ok => 'No hay problemas. La corrección se puede usar.';
+	@override String afterWorse({required Object before, required Object after}) => 'La corrección empeoró los grises (${before} → ${after}). No la uses.';
+	@override String afterHigh({required Object value}) => 'Incluso con la corrección los grises están muy desviados (media ${value}). Algo falla en la instalación.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'El negro mide ${black} cd/m² (contraste ${contrast} : 1). ¿Está la sala a oscuras, el medidor plano sobre la pantalla y la tarjeta gráfica en rango completo?';
+	@override String get greysNotRising => 'Algunos grises midieron más oscuros que el paso anterior: las lecturas fueron inestables.';
+	@override String get primaryOutside => 'Un color primario quedó fuera de los colores visibles: el medidor leyó mal.';
+	@override String get notVerified => 'No se comprobó con la corrección activa. Ejecuta Verificar antes de usarla.';
+	@override String whiteOff({required Object kelvin}) => 'Antes de corregir, el blanco estaba lejos de D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$es extends Translations$calibration$report$en {
+	_Translations$calibration$report$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Gama de color (CIE 1931)';
+	@override String get measuredGamut => 'Triángulo verde: esta pantalla';
+	@override String coverage({required Object name, required Object percent}) => 'Cubre ${name}: ${percent} %';
+	@override String get gamutTip => 'Es la gama del modo en que estaba la pantalla. Para la gama más amplia del proyector, pon su espacio de color en BT.2020 para una medición.';
+	@override String get whitePoint => 'Punto blanco';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Desvío de D65 (Δu′v′)';
+	@override String get changeTitle => 'Antes → después';
+	@override String get deltaLegend => 'Error de color (ΔE): menos de 1 no se ve, menos de 3 cuesta notarlo, más de 5 es evidente.';
+	@override String get greySteps => 'Pasos de gris';
+	@override String get save => 'Guardar informe';
+	@override String saved({required Object path}) => 'Informe guardado: ${path}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -4916,6 +4959,7 @@ extension on TranslationsEs {
 			'receiverVolume.maxVolume' => 'Volumen máximo',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (máx.)',
+			'receiverVolume.receiverControls' => 'Se ajusta en el receptor',
 			'pictureTuning.settingTitle' => 'Imagen avanzada',
 			'pictureTuning.settingDescription' => 'Añade el ajuste de imagen al reproductor: tone mapping y salida para gpu-next',
 			'pictureTuning.title' => 'Ajuste de imagen',
@@ -5089,9 +5133,9 @@ extension on TranslationsEs {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.',
 			'calibration.checklist.enhancersTitle' => 'Mejoras de imagen apagadas',
 			'calibration.checklist.enhancersWhy' => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.',
-			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',
 			'calibration.checklist.colourTempWhy' => 'D65 es el blanco para el que se hacen las películas.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espacio de color ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Deben coincidir con el objetivo que elijas a continuación. Cámbialos si eliges otro objetivo.',
@@ -5103,6 +5147,28 @@ extension on TranslationsEs {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} hechos',
 			'calibration.checklist.continueAction' => 'Continuar',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menú Sony: ${path}',
+			'calibration.useAnyway' => 'Usar de todos modos',
+			'calibration.checks.title' => 'Comprobaciones',
+			'calibration.checks.ok' => 'No hay problemas. La corrección se puede usar.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'La corrección empeoró los grises (${before} → ${after}). No la uses.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Incluso con la corrección los grises están muy desviados (media ${value}). Algo falla en la instalación.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'El negro mide ${black} cd/m² (contraste ${contrast} : 1). ¿Está la sala a oscuras, el medidor plano sobre la pantalla y la tarjeta gráfica en rango completo?',
+			'calibration.checks.greysNotRising' => 'Algunos grises midieron más oscuros que el paso anterior: las lecturas fueron inestables.',
+			'calibration.checks.primaryOutside' => 'Un color primario quedó fuera de los colores visibles: el medidor leyó mal.',
+			'calibration.checks.notVerified' => 'No se comprobó con la corrección activa. Ejecuta Verificar antes de usarla.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Antes de corregir, el blanco estaba lejos de D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Gama de color (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Triángulo verde: esta pantalla',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Cubre ${name}: ${percent} %',
+			'calibration.report.gamutTip' => 'Es la gama del modo en que estaba la pantalla. Para la gama más amplia del proyector, pon su espacio de color en BT.2020 para una medición.',
+			'calibration.report.whitePoint' => 'Punto blanco',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Desvío de D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'Antes → después',
+			'calibration.report.deltaLegend' => 'Error de color (ΔE): menos de 1 no se ve, menos de 3 cuesta notarlo, más de 5 es evidente.',
+			'calibration.report.greySteps' => 'Pasos de gris',
+			'calibration.report.save' => 'Guardar informe',
+			'calibration.report.saved' => ({required Object path}) => 'Informe guardado: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personas en ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloqueado hasta las ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloqueado por ahora. Inténtalo más tarde.',

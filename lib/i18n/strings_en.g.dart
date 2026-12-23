@@ -5990,6 +5990,9 @@ class Translations$receiverVolume$en {
 
 	/// en: '${volume} (max)'
 	String atMax({required Object volume}) => '${volume} (max)';
+
+	/// en: 'Set on the receiver'
+	String get receiverControls => 'Set on the receiver';
 }
 
 // Path: pictureTuning
@@ -6336,6 +6339,12 @@ class Translations$calibration$en {
 	String get noModel => 'The readings can\'t describe the screen. Check where the meter points and try again.';
 
 	late final Translations$calibration$checklist$en checklist = Translations$calibration$checklist$en.internal(_root);
+
+	/// en: 'Use anyway'
+	String get useAnyway => 'Use anyway';
+
+	late final Translations$calibration$checks$en checks = Translations$calibration$checks$en.internal(_root);
+	late final Translations$calibration$report$en report = Translations$calibration$report$en.internal(_root);
 }
 
 // Path: plezyfinPeople
@@ -8325,6 +8334,87 @@ class Translations$calibration$checklist$en {
 
 	/// en: 'Sony menu: ${path}'
 	String sonyMenu({required Object path}) => 'Sony menu: ${path}';
+}
+
+// Path: calibration.checks
+class Translations$calibration$checks$en {
+	Translations$calibration$checks$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Checks'
+	String get title => 'Checks';
+
+	/// en: 'No problems found. The correction looks safe to use.'
+	String get ok => 'No problems found. The correction looks safe to use.';
+
+	/// en: 'The correction made the greys worse (${before} → ${after}). Don't use it.'
+	String afterWorse({required Object before, required Object after}) => 'The correction made the greys worse (${before} → ${after}). Don\'t use it.';
+
+	/// en: 'Even with the correction the greys are well off (average ${value}). Something in the set-up is wrong.'
+	String afterHigh({required Object value}) => 'Even with the correction the greys are well off (average ${value}). Something in the set-up is wrong.';
+
+	/// en: 'Black reads ${black} cd/m² (contrast ${contrast} : 1). Is the room dark, the meter flat on the screen, and the graphics card set to Full range?'
+	String blackHigh({required Object black, required Object contrast}) => 'Black reads ${black} cd/m² (contrast ${contrast} : 1). Is the room dark, the meter flat on the screen, and the graphics card set to Full range?';
+
+	/// en: 'Some greys read darker than the step below, so the readings were unsteady.'
+	String get greysNotRising => 'Some greys read darker than the step below, so the readings were unsteady.';
+
+	/// en: 'A primary colour read outside the visible colours, so the meter mis-read it.'
+	String get primaryOutside => 'A primary colour read outside the visible colours, so the meter mis-read it.';
+
+	/// en: 'Not checked with the correction on. Run Verify before using it.'
+	String get notVerified => 'Not checked with the correction on. Run Verify before using it.';
+
+	/// en: 'Before correction the white was far from D65 (${kelvin} K).'
+	String whiteOff({required Object kelvin}) => 'Before correction the white was far from D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class Translations$calibration$report$en {
+	Translations$calibration$report$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Colour range (CIE 1931)'
+	String get gamutTitle => 'Colour range (CIE 1931)';
+
+	/// en: 'Green triangle: this screen'
+	String get measuredGamut => 'Green triangle: this screen';
+
+	/// en: 'Covers ${name}: ${percent}%'
+	String coverage({required Object name, required Object percent}) => 'Covers ${name}: ${percent}%';
+
+	/// en: 'This is the range in the mode the screen was in. For the projector's widest range, set its Color Space to BT.2020 for a run.'
+	String get gamutTip => 'This is the range in the mode the screen was in. For the projector\'s widest range, set its Color Space to BT.2020 for a run.';
+
+	/// en: 'White point'
+	String get whitePoint => 'White point';
+
+	/// en: '${value} K'
+	String kelvin({required Object value}) => '${value} K';
+
+	/// en: 'Off D65 (Δu′v′)'
+	String get offD65 => 'Off D65 (Δu′v′)';
+
+	/// en: 'Before → after'
+	String get changeTitle => 'Before → after';
+
+	/// en: 'Colour error (ΔE): under 1 can't be seen, under 3 is hard to notice, over 5 is obvious.'
+	String get deltaLegend => 'Colour error (ΔE): under 1 can\'t be seen, under 3 is hard to notice, over 5 is obvious.';
+
+	/// en: 'Grey steps'
+	String get greySteps => 'Grey steps';
+
+	/// en: 'Save report'
+	String get save => 'Save report';
+
+	/// en: 'Report saved: ${path}'
+	String saved({required Object path}) => 'Report saved: ${path}';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10548,6 +10638,7 @@ extension on Translations {
 			'receiverVolume.maxVolume' => 'Maximum volume',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy never turns the receiver above ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
+			'receiverVolume.receiverControls' => 'Set on the receiver',
 			'pictureTuning.settingTitle' => 'Advanced picture',
 			'pictureTuning.settingDescription' => 'Adds Picture tuning to the player: tone mapping and output settings for gpu-next',
 			'pictureTuning.title' => 'Picture tuning',
@@ -10733,6 +10824,28 @@ extension on Translations {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} of ${count} done',
 			'calibration.checklist.continueAction' => 'Continue',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menu: ${path}',
+			'calibration.useAnyway' => 'Use anyway',
+			'calibration.checks.title' => 'Checks',
+			'calibration.checks.ok' => 'No problems found. The correction looks safe to use.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'The correction made the greys worse (${before} → ${after}). Don\'t use it.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Even with the correction the greys are well off (average ${value}). Something in the set-up is wrong.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Black reads ${black} cd/m² (contrast ${contrast} : 1). Is the room dark, the meter flat on the screen, and the graphics card set to Full range?',
+			'calibration.checks.greysNotRising' => 'Some greys read darker than the step below, so the readings were unsteady.',
+			'calibration.checks.primaryOutside' => 'A primary colour read outside the visible colours, so the meter mis-read it.',
+			'calibration.checks.notVerified' => 'Not checked with the correction on. Run Verify before using it.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Before correction the white was far from D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Colour range (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Green triangle: this screen',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Covers ${name}: ${percent}%',
+			'calibration.report.gamutTip' => 'This is the range in the mode the screen was in. For the projector\'s widest range, set its Color Space to BT.2020 for a run.',
+			'calibration.report.whitePoint' => 'White point',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Off D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'Before → after',
+			'calibration.report.deltaLegend' => 'Colour error (ΔE): under 1 can\'t be seen, under 3 is hard to notice, over 5 is obvious.',
+			'calibration.report.greySteps' => 'Grey steps',
+			'calibration.report.save' => 'Save report',
+			'calibration.report.saved' => ({required Object path}) => 'Report saved: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'People on ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Locked until ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Locked for now. Try again later.',

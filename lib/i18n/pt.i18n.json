@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Volume do Windows ${volume}",
     "maxVolume": "Volume máximo",
     "maxVolumeHint": "O Plezy nunca aumenta o recetor acima de ${volume}",
-    "atMax": "${volume} (máx.)"
+    "atMax": "${volume} (máx.)",
+    "receiverControls": "Ajusta-se no recetor"
   },
   "pictureTuning": {
     "settingTitle": "Imagem avançada",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} de ${count} feitos",
       "continueAction": "Continuar",
       "sonyMenu": "Menu Sony: ${path}"
+    },
+    "useAnyway": "Usar mesmo assim",
+    "checks": {
+      "title": "Verificações",
+      "ok": "Nenhum problema encontrado. A correção pode ser usada.",
+      "afterWorse": "A correção piorou os cinzentos (${before} → ${after}). Não a use.",
+      "afterHigh": "Mesmo com a correção os cinzentos estão muito desviados (média ${value}). Algo está errado na montagem.",
+      "blackHigh": "O preto mede ${black} cd/m² (contraste ${contrast} : 1). A sala está escura, o medidor encostado ao ecrã e a placa gráfica em gama completa?",
+      "greysNotRising": "Alguns cinzentos mediram mais escuros do que o passo anterior: as leituras foram instáveis.",
+      "primaryOutside": "Uma cor primária ficou fora das cores visíveis: o medidor leu mal.",
+      "notVerified": "Não verificada com a correção ativa. Execute Verificar antes de a usar.",
+      "whiteOff": "Antes da correção o branco estava longe de D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Gama de cores (CIE 1931)",
+      "measuredGamut": "Triângulo verde: este ecrã",
+      "coverage": "Cobre ${name}: ${percent}%",
+      "gamutTip": "É a gama do modo em que o ecrã estava. Para a gama mais larga do projetor, defina o espaço de cor como BT.2020 numa medição.",
+      "whitePoint": "Ponto branco",
+      "kelvin": "${value} K",
+      "offD65": "Desvio de D65 (Δu′v′)",
+      "changeTitle": "Antes → depois",
+      "deltaLegend": "Erro de cor (ΔE): abaixo de 1 invisível, abaixo de 3 difícil de notar, acima de 5 evidente.",
+      "greySteps": "Degraus de cinzento",
+      "save": "Guardar relatório",
+      "saved": "Relatório guardado: ${path}"
     }
   },
   "plezyfinPeople": {

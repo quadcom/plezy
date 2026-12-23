@@ -2121,6 +2121,7 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maksymalna głośność';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
+	@override String get receiverControls => 'Ustawiane na amplitunerze';
 }
 
 // Path: pictureTuning
@@ -2250,6 +2251,9 @@ class _Translations$calibration$pl extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibracja przerwana: ${error}';
 	@override String get noModel => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.';
 	@override late final _Translations$calibration$checklist$pl checklist = _Translations$calibration$checklist$pl._(_root);
+	@override String get useAnyway => 'Użyj mimo to';
+	@override late final _Translations$calibration$checks$pl checks = _Translations$calibration$checks$pl._(_root);
+	@override late final _Translations$calibration$report$pl report = _Translations$calibration$report$pl._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3046,6 +3050,45 @@ class _Translations$calibration$checklist$pl extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} z ${count} gotowe';
 	@override String get continueAction => 'Dalej';
 	@override String sonyMenu({required Object path}) => 'Menu Sony: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$pl extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kontrole';
+	@override String get ok => 'Nie znaleziono problemów. Korekcji można użyć.';
+	@override String afterWorse({required Object before, required Object after}) => 'Korekcja pogorszyła szarości (${before} → ${after}). Nie używaj jej.';
+	@override String afterHigh({required Object value}) => 'Nawet z korekcją szarości mocno odbiegają (średnio ${value}). Coś jest nie tak z ustawieniem.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Czerń mierzy ${black} cd/m² (kontrast ${contrast} : 1). Czy pokój jest ciemny, miernik leży płasko na ekranie, a karta graficzna ma pełny zakres?';
+	@override String get greysNotRising => 'Niektóre szarości były ciemniejsze niż krok niżej: pomiary były niestabilne.';
+	@override String get primaryOutside => 'Kolor podstawowy wypadł poza widzialne kolory: miernik źle zmierzył.';
+	@override String get notVerified => 'Nie sprawdzono z włączoną korekcją. Przed użyciem uruchom Sprawdź.';
+	@override String whiteOff({required Object kelvin}) => 'Przed korekcją biel była daleko od D65 (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$pl extends Translations$calibration$report$en {
+	_Translations$calibration$report$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Gamut (CIE 1931)';
+	@override String get measuredGamut => 'Zielony trójkąt: ten ekran';
+	@override String coverage({required Object name, required Object percent}) => 'Pokrywa ${name}: ${percent}%';
+	@override String get gamutTip => 'To zakres w trybie, w którym był ekran. Aby zobaczyć najszerszy zakres projektora, ustaw przestrzeń barw na BT.2020 na jeden pomiar.';
+	@override String get whitePoint => 'Punkt bieli';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'Odległość od D65 (Δu′v′)';
+	@override String get changeTitle => 'Przed → po';
+	@override String get deltaLegend => 'Błąd koloru (ΔE): poniżej 1 niewidoczny, poniżej 3 trudny do zauważenia, powyżej 5 wyraźny.';
+	@override String get greySteps => 'Stopnie szarości';
+	@override String get save => 'Zapisz raport';
+	@override String saved({required Object path}) => 'Raport zapisany: ${path}';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -4936,6 +4979,7 @@ extension on TranslationsPl {
 			'receiverVolume.maxVolume' => 'Maksymalna głośność',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
+			'receiverVolume.receiverControls' => 'Ustawiane na amplitunerze',
 			'pictureTuning.settingTitle' => 'Zaawansowany obraz',
 			'pictureTuning.settingDescription' => 'Dodaje do odtwarzacza strojenie obrazu: tone mapping i ustawienia wyjścia dla gpu-next',
 			'pictureTuning.title' => 'Strojenie obrazu',
@@ -5109,9 +5153,9 @@ extension on TranslationsPl {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.',
 			'calibration.checklist.enhancersTitle' => 'Ulepszacze obrazu wyłączone',
 			'calibration.checklist.enhancersWhy' => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.',
-			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',
 			'calibration.checklist.colourTempWhy' => 'D65 to biel, dla której robi się filmy.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Muszą pasować do celu, który wybierzesz dalej. Zmień je, jeśli wybierzesz inny cel.',
@@ -5123,6 +5167,28 @@ extension on TranslationsPl {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} z ${count} gotowe',
 			'calibration.checklist.continueAction' => 'Dalej',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
+			'calibration.useAnyway' => 'Użyj mimo to',
+			'calibration.checks.title' => 'Kontrole',
+			'calibration.checks.ok' => 'Nie znaleziono problemów. Korekcji można użyć.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Korekcja pogorszyła szarości (${before} → ${after}). Nie używaj jej.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Nawet z korekcją szarości mocno odbiegają (średnio ${value}). Coś jest nie tak z ustawieniem.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Czerń mierzy ${black} cd/m² (kontrast ${contrast} : 1). Czy pokój jest ciemny, miernik leży płasko na ekranie, a karta graficzna ma pełny zakres?',
+			'calibration.checks.greysNotRising' => 'Niektóre szarości były ciemniejsze niż krok niżej: pomiary były niestabilne.',
+			'calibration.checks.primaryOutside' => 'Kolor podstawowy wypadł poza widzialne kolory: miernik źle zmierzył.',
+			'calibration.checks.notVerified' => 'Nie sprawdzono z włączoną korekcją. Przed użyciem uruchom Sprawdź.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Przed korekcją biel była daleko od D65 (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Gamut (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Zielony trójkąt: ten ekran',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Pokrywa ${name}: ${percent}%',
+			'calibration.report.gamutTip' => 'To zakres w trybie, w którym był ekran. Aby zobaczyć najszerszy zakres projektora, ustaw przestrzeń barw na BT.2020 na jeden pomiar.',
+			'calibration.report.whitePoint' => 'Punkt bieli',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'Odległość od D65 (Δu′v′)',
+			'calibration.report.changeTitle' => 'Przed → po',
+			'calibration.report.deltaLegend' => 'Błąd koloru (ΔE): poniżej 1 niewidoczny, poniżej 3 trudny do zauważenia, powyżej 5 wyraźny.',
+			'calibration.report.greySteps' => 'Stopnie szarości',
+			'calibration.report.save' => 'Zapisz raport',
+			'calibration.report.saved' => ({required Object path}) => 'Raport zapisany: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Osoby na ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zablokowane do ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Na razie zablokowane. Spróbuj później.',

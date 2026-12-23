@@ -73,7 +73,9 @@ class PictureTuningController {
   /// values on top: what the tuner applies when the film starts.
   Map<String, String> _savedFor(PictureContentType type) => {
     ...presets.activePreset.valuesFor(type),
-    ...filmSettings.valuesFor(currentItemKey),
+    // A film's own values never carry a LUT (older entries might).
+    for (final entry in filmSettings.valuesFor(currentItemKey).entries)
+      if (entry.key != calibrationLutProperty) entry.key: entry.value,
   };
 
   /// The saved look for what is playing now (type preset + this film's own).

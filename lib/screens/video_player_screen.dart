@@ -71,6 +71,7 @@ import '../services/media_control_router.dart';
 import '../services/read_ahead_ramp.dart';
 import '../services/old_school_reminders.dart';
 import '../services/scoped_player_prefs.dart';
+import '../services/receiver/receiver_volume_service.dart';
 import '../services/settings_service.dart';
 import '../services/sleep_timer_service.dart';
 import '../services/subtitle_preference.dart';
@@ -1686,7 +1687,17 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     final controller = _volumeController;
     if (controller == null || !controller.ownsPlayer(currentPlayer)) return;
     _volumeController = null;
+    _releasePlaybackVolume(controller);
     controller.dispose();
+  }
+
+  /// Hands the kiosk's volume keys back to Windows' volume when this film's
+  /// controller goes (only if it is still the one registered).
+  void _releasePlaybackVolume(VideoVolumeController controller) {
+    final current = ReceiverVolumeService.instance.playback;
+    if (current is _PlaybackVolume && identical(current.controller, controller)) {
+      ReceiverVolumeService.instance.playback = null;
+    }
   }
 
   void _disposePictureTuningForPlayer(Player currentPlayer) {
@@ -2174,6 +2185,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         initialVolume: savedVolume,
         onUserChange: _announceVolumeCommand,
       );
+      if (Platform.isWindows) {
+        ReceiverVolumeService.instance.playback = _PlaybackVolume(_volumeController!, currentPlayer);
+      }
 
       player = currentPlayer;
       _playerBackendLabel = currentPlayer.playerType;
@@ -2630,6 +2644,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     Sentry.addBreadcrumb(Breadcrumb(message: 'Player dispose', category: 'player'));
     final volumeController = _volumeController;
     _volumeController = null;
+    if (volumeController != null) _releasePlaybackVolume(volumeController);
     volumeController?.dispose();
     final pictureTuning = _pictureTuning;
     _pictureTuning = null;
@@ -3221,5 +3236,34 @@ String _getHwdecValue(bool enabled) {
     return 'mediacodec,mediacodec-copy';
   } else {
     return 'auto'; // Windows, Linux
+  }
+}
+
+/// The film's own volume for the kiosk's volume keys (onkyo-volume.md note
+/// 2026-12-22 evening): passthrough puts the speakers in exclusive mode, so
+/// Windows' volume can't reach the sound.
+class _PlaybackVolume implements PlaybackVolumeTarget {
+  _PlaybackVolume(this.controller, this.player);
+
+  final VideoVolumeController controller;
+  final Player player;
+
+  @override
+  double get volume => controller.value;
+
+  @override
+  void adjust(double delta) => controller.adjust(delta);
+
+  @override
+  void toggleMute() => controller.toggleMute();
+
+  @override
+  Future<bool> bitstreaming() async {
+    try {
+      final format = await player.getProperty('audio-out-params/format');
+      return format != null && format.startsWith('spdif');
+    } catch (_) {
+      return false;
+    }
   }
 }

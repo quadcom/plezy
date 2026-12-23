@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows-volum ${volume}",
     "maxVolume": "Maksimalt volum",
     "maxVolumeHint": "Plezy skrur aldri receiveren opp over ${volume}",
-    "atMax": "${volume} (maks.)"
+    "atMax": "${volume} (maks.)",
+    "receiverControls": "Stilles på receiveren"
   },
   "pictureTuning": {
     "settingTitle": "Avansert bilde",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} av ${count} ferdig",
       "continueAction": "Fortsett",
       "sonyMenu": "Sony-meny: ${path}"
+    },
+    "useAnyway": "Bruk likevel",
+    "checks": {
+      "title": "Kontroller",
+      "ok": "Ingen problemer funnet. Korreksjonen kan brukes.",
+      "afterWorse": "Korreksjonen gjorde gråtonene verre (${before} → ${after}). Ikke bruk den.",
+      "afterHigh": "Selv med korreksjon avviker gråtonene mye (snitt ${value}). Noe er galt i oppsettet.",
+      "blackHigh": "Svart måler ${black} cd/m² (kontrast ${contrast} : 1). Er rommet mørkt, ligger måleren flatt mot skjermen, og står skjermkortet på fullt område?",
+      "greysNotRising": "Noen gråtoner målte mørkere enn trinnet under: målingene var ustabile.",
+      "primaryOutside": "En primærfarge havnet utenfor de synlige fargene: måleren målte feil.",
+      "notVerified": "Ikke kontrollert med korreksjonen på. Kjør Kontroller før bruk.",
+      "whiteOff": "Før korreksjon lå hvitt langt fra D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Fargeområde (CIE 1931)",
+      "measuredGamut": "Grønn trekant: denne skjermen",
+      "coverage": "Dekker ${name}: ${percent} %",
+      "gamutTip": "Dette er området i bildemodusen skjermen sto i. For projektorens største område, sett fargerommet til BT.2020 for en måling.",
+      "whitePoint": "Hvitpunkt",
+      "kelvin": "${value} K",
+      "offD65": "Avstand fra D65 (Δu′v′)",
+      "changeTitle": "Før → etter",
+      "deltaLegend": "Fargefeil (ΔE): under 1 usynlig, under 3 vanskelig å se, over 5 tydelig.",
+      "greySteps": "Gråtrinn",
+      "save": "Lagre rapport",
+      "saved": "Rapport lagret: ${path}"
     }
   },
   "plezyfinPeople": {

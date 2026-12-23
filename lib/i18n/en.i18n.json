@@ -2424,7 +2424,8 @@
     "windowsBadgeLabel": "Windows volume ${volume}",
     "maxVolume": "Maximum volume",
     "maxVolumeHint": "Plezy never turns the receiver above ${volume}",
-    "atMax": "${volume} (max)"
+    "atMax": "${volume} (max)",
+    "receiverControls": "Set on the receiver"
   },
   "pictureTuning": {
     "settingTitle": "Advanced picture",
@@ -2621,6 +2622,32 @@
       "ticked": "${done} of ${count} done",
       "continueAction": "Continue",
       "sonyMenu": "Sony menu: ${path}"
+    },
+    "useAnyway": "Use anyway",
+    "checks": {
+      "title": "Checks",
+      "ok": "No problems found. The correction looks safe to use.",
+      "afterWorse": "The correction made the greys worse (${before} → ${after}). Don't use it.",
+      "afterHigh": "Even with the correction the greys are well off (average ${value}). Something in the set-up is wrong.",
+      "blackHigh": "Black reads ${black} cd/m² (contrast ${contrast} : 1). Is the room dark, the meter flat on the screen, and the graphics card set to Full range?",
+      "greysNotRising": "Some greys read darker than the step below, so the readings were unsteady.",
+      "primaryOutside": "A primary colour read outside the visible colours, so the meter mis-read it.",
+      "notVerified": "Not checked with the correction on. Run Verify before using it.",
+      "whiteOff": "Before correction the white was far from D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Colour range (CIE 1931)",
+      "measuredGamut": "Green triangle: this screen",
+      "coverage": "Covers ${name}: ${percent}%",
+      "gamutTip": "This is the range in the mode the screen was in. For the projector's widest range, set its Color Space to BT.2020 for a run.",
+      "whitePoint": "White point",
+      "kelvin": "${value} K",
+      "offD65": "Off D65 (Δu′v′)",
+      "changeTitle": "Before → after",
+      "deltaLegend": "Colour error (ΔE): under 1 can't be seen, under 3 is hard to notice, over 5 is obvious.",
+      "greySteps": "Grey steps",
+      "save": "Save report",
+      "saved": "Report saved: ${path}"
     }
   },
   "plezyfinPeople": {

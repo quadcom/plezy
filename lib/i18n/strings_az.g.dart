@@ -2105,6 +2105,7 @@ class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
 	@override String get maxVolume => 'Maksimum səs';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır';
 	@override String atMax({required Object volume}) => '${volume} (maks)';
+	@override String get receiverControls => 'Qəbuledicidə tənzimlənir';
 }
 
 // Path: pictureTuning
@@ -2234,6 +2235,9 @@ class _Translations$calibration$az extends Translations$calibration$en {
 	@override String stopped({required Object error}) => 'Kalibrləmə dayandı: ${error}';
 	@override String get noModel => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.';
 	@override late final _Translations$calibration$checklist$az checklist = _Translations$calibration$checklist$az._(_root);
+	@override String get useAnyway => 'Yenə də istifadə et';
+	@override late final _Translations$calibration$checks$az checks = _Translations$calibration$checks$az._(_root);
+	@override late final _Translations$calibration$report$az report = _Translations$calibration$report$az._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3026,6 +3030,45 @@ class _Translations$calibration$checklist$az extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} bənddən ${done} hazır';
 	@override String get continueAction => 'Davam et';
 	@override String sonyMenu({required Object path}) => 'Sony menyusu: ${path}';
+}
+
+// Path: calibration.checks
+class _Translations$calibration$checks$az extends Translations$calibration$checks$en {
+	_Translations$calibration$checks$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yoxlamalar';
+	@override String get ok => 'Problem tapılmadı. Düzəlişdən istifadə etmək olar.';
+	@override String afterWorse({required Object before, required Object after}) => 'Düzəliş boz tonları pisləşdirdi (${before} → ${after}). İstifadə etməyin.';
+	@override String afterHigh({required Object value}) => 'Düzəlişlə belə boz tonlar çox kənardadır (orta ${value}). Quraşdırmada nəsə səhvdir.';
+	@override String blackHigh({required Object black, required Object contrast}) => 'Qara ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Otaq qaranlıqdırmı, ölçən ekrana düz söykənibmi, videokart tam diapazondadırmı?';
+	@override String get greysNotRising => 'Bəzi boz tonlar aşağı pillədən tünd ölçüldü: ölçmələr qeyri-sabit idi.';
+	@override String get primaryOutside => 'Əsas rənglərdən biri görünən rənglərdən kənara çıxdı: ölçən səhv oxudu.';
+	@override String get notVerified => 'Düzəliş açıq halda yoxlanmayıb. İstifadədən əvvəl Yoxla əmrini işə salın.';
+	@override String whiteOff({required Object kelvin}) => 'Düzəlişdən əvvəl ağ D65-dən uzaq idi (${kelvin} K).';
+}
+
+// Path: calibration.report
+class _Translations$calibration$report$az extends Translations$calibration$report$en {
+	_Translations$calibration$report$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get gamutTitle => 'Rəng diapazonu (CIE 1931)';
+	@override String get measuredGamut => 'Yaşıl üçbucaq: bu ekran';
+	@override String coverage({required Object name, required Object percent}) => '${name} əhatəsi: ${percent}%';
+	@override String get gamutTip => 'Bu, ekranın o anki rejimindəki diapazondur. Proyektorun ən geniş diapazonu üçün bir ölçmədə rəng fəzasını BT.2020 edin.';
+	@override String get whitePoint => 'Ağ nöqtə';
+	@override String kelvin({required Object value}) => '${value} K';
+	@override String get offD65 => 'D65-dən fərq (Δu′v′)';
+	@override String get changeTitle => 'Əvvəl → sonra';
+	@override String get deltaLegend => 'Rəng xətası (ΔE): 1-dən aşağı görünmür, 3-dən aşağı çətin seçilir, 5-dən yuxarı aydındır.';
+	@override String get greySteps => 'Boz pillələr';
+	@override String get save => 'Hesabatı saxla';
+	@override String saved({required Object path}) => 'Hesabat saxlandı: ${path}';
 }
 
 /// The flat map containing all translations for locale <az>.
@@ -4916,6 +4959,7 @@ extension on TranslationsAz {
 			'receiverVolume.maxVolume' => 'Maksimum səs',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks)',
+			'receiverVolume.receiverControls' => 'Qəbuledicidə tənzimlənir',
 			'pictureTuning.settingTitle' => 'Qabaqcıl görüntü',
 			'pictureTuning.settingDescription' => 'Pleyerə görüntü tənzimləməsi əlavə edir: gpu-next üçün ton xəritələmə və çıxış ayarları',
 			'pictureTuning.title' => 'Görüntü tənzimləməsi',
@@ -5089,9 +5133,9 @@ extension on TranslationsAz {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaqlığı özü dəyişir, ölçmələr səhv olardı.',
 			'calibration.checklist.enhancersTitle' => 'Şəkil yaxşılaşdırıcıları söndürülüb',
 			'calibration.checklist.enhancersWhy' => 'Onlar test sahələrini dəyişir, Plezy səhv şeyi düzəldərdi.',
-			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlərin hazırlandığı ağdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rəng fəzası ${space}, qamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Növbəti seçəcəyin hədəfə uyğun olmalıdır. Başqa hədəf seçsən, bunları dəyiş.',
@@ -5103,6 +5147,28 @@ extension on TranslationsAz {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} bənddən ${done} hazır',
 			'calibration.checklist.continueAction' => 'Davam et',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusu: ${path}',
+			'calibration.useAnyway' => 'Yenə də istifadə et',
+			'calibration.checks.title' => 'Yoxlamalar',
+			'calibration.checks.ok' => 'Problem tapılmadı. Düzəlişdən istifadə etmək olar.',
+			'calibration.checks.afterWorse' => ({required Object before, required Object after}) => 'Düzəliş boz tonları pisləşdirdi (${before} → ${after}). İstifadə etməyin.',
+			'calibration.checks.afterHigh' => ({required Object value}) => 'Düzəlişlə belə boz tonlar çox kənardadır (orta ${value}). Quraşdırmada nəsə səhvdir.',
+			'calibration.checks.blackHigh' => ({required Object black, required Object contrast}) => 'Qara ${black} cd/m² ölçüldü (kontrast ${contrast} : 1). Otaq qaranlıqdırmı, ölçən ekrana düz söykənibmi, videokart tam diapazondadırmı?',
+			'calibration.checks.greysNotRising' => 'Bəzi boz tonlar aşağı pillədən tünd ölçüldü: ölçmələr qeyri-sabit idi.',
+			'calibration.checks.primaryOutside' => 'Əsas rənglərdən biri görünən rənglərdən kənara çıxdı: ölçən səhv oxudu.',
+			'calibration.checks.notVerified' => 'Düzəliş açıq halda yoxlanmayıb. İstifadədən əvvəl Yoxla əmrini işə salın.',
+			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Düzəlişdən əvvəl ağ D65-dən uzaq idi (${kelvin} K).',
+			'calibration.report.gamutTitle' => 'Rəng diapazonu (CIE 1931)',
+			'calibration.report.measuredGamut' => 'Yaşıl üçbucaq: bu ekran',
+			'calibration.report.coverage' => ({required Object name, required Object percent}) => '${name} əhatəsi: ${percent}%',
+			'calibration.report.gamutTip' => 'Bu, ekranın o anki rejimindəki diapazondur. Proyektorun ən geniş diapazonu üçün bir ölçmədə rəng fəzasını BT.2020 edin.',
+			'calibration.report.whitePoint' => 'Ağ nöqtə',
+			'calibration.report.kelvin' => ({required Object value}) => '${value} K',
+			'calibration.report.offD65' => 'D65-dən fərq (Δu′v′)',
+			'calibration.report.changeTitle' => 'Əvvəl → sonra',
+			'calibration.report.deltaLegend' => 'Rəng xətası (ΔE): 1-dən aşağı görünmür, 3-dən aşağı çətin seçilir, 5-dən yuxarı aydındır.',
+			'calibration.report.greySteps' => 'Boz pillələr',
+			'calibration.report.save' => 'Hesabatı saxla',
+			'calibration.report.saved' => ({required Object path}) => 'Hesabat saxlandı: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} serverindəki insanlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} qədər kilidlənib',
 			'plezyfinPeople.lockedNoTime' => 'Hələlik kilidlənib. Sonra yenidən cəhd edin.',

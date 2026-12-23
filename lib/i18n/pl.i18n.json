@@ -2111,7 +2111,8 @@
     "windowsBadgeLabel": "Głośność Windows ${volume}",
     "maxVolume": "Maksymalna głośność",
     "maxVolumeHint": "Plezy nigdy nie podgłośni amplitunera powyżej ${volume}",
-    "atMax": "${volume} (maks.)"
+    "atMax": "${volume} (maks.)",
+    "receiverControls": "Ustawiane na amplitunerze"
   },
   "pictureTuning": {
     "settingTitle": "Zaawansowany obraz",
@@ -2308,6 +2309,32 @@
       "ticked": "${done} z ${count} gotowe",
       "continueAction": "Dalej",
       "sonyMenu": "Menu Sony: ${path}"
+    },
+    "useAnyway": "Użyj mimo to",
+    "checks": {
+      "title": "Kontrole",
+      "ok": "Nie znaleziono problemów. Korekcji można użyć.",
+      "afterWorse": "Korekcja pogorszyła szarości (${before} → ${after}). Nie używaj jej.",
+      "afterHigh": "Nawet z korekcją szarości mocno odbiegają (średnio ${value}). Coś jest nie tak z ustawieniem.",
+      "blackHigh": "Czerń mierzy ${black} cd/m² (kontrast ${contrast} : 1). Czy pokój jest ciemny, miernik leży płasko na ekranie, a karta graficzna ma pełny zakres?",
+      "greysNotRising": "Niektóre szarości były ciemniejsze niż krok niżej: pomiary były niestabilne.",
+      "primaryOutside": "Kolor podstawowy wypadł poza widzialne kolory: miernik źle zmierzył.",
+      "notVerified": "Nie sprawdzono z włączoną korekcją. Przed użyciem uruchom Sprawdź.",
+      "whiteOff": "Przed korekcją biel była daleko od D65 (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Gamut (CIE 1931)",
+      "measuredGamut": "Zielony trójkąt: ten ekran",
+      "coverage": "Pokrywa ${name}: ${percent}%",
+      "gamutTip": "To zakres w trybie, w którym był ekran. Aby zobaczyć najszerszy zakres projektora, ustaw przestrzeń barw na BT.2020 na jeden pomiar.",
+      "whitePoint": "Punkt bieli",
+      "kelvin": "${value} K",
+      "offD65": "Odległość od D65 (Δu′v′)",
+      "changeTitle": "Przed → po",
+      "deltaLegend": "Błąd koloru (ΔE): poniżej 1 niewidoczny, poniżej 3 trudny do zauważenia, powyżej 5 wyraźny.",
+      "greySteps": "Stopnie szarości",
+      "save": "Zapisz raport",
+      "saved": "Raport zapisany: ${path}"
     }
   },
   "plezyfinPeople": {

@@ -292,7 +292,10 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   Future<void> saveForFilm() async {
     final key = _controller.currentItemKey;
     if (_type == null || key == null) return;
-    await _controller.saveFilmSettings(_controller.filmSettings.withFilm(key, _edits));
+    final keep = filmValuesToKeep(_edits, _controller.presetValuesForCurrent());
+    await _controller.saveFilmSettings(
+      keep.isEmpty ? _controller.filmSettings.without(key) : _controller.filmSettings.withFilm(key, keep),
+    );
     if (!mounted) return;
     setState(() {});
     showSuccessSnackBar(context, t.pictureTuning.savedForFilm);

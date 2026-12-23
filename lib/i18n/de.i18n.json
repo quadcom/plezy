@@ -2091,7 +2091,8 @@
     "windowsBadgeLabel": "Windows-Lautstärke ${volume}",
     "maxVolume": "Maximale Lautstärke",
     "maxVolumeHint": "Plezy stellt den Receiver nie lauter als ${volume}",
-    "atMax": "${volume} (max.)"
+    "atMax": "${volume} (max.)",
+    "receiverControls": "Am Receiver einstellen"
   },
   "pictureTuning": {
     "settingTitle": "Erweitertes Bild",
@@ -2288,6 +2289,32 @@
       "ticked": "${done} von ${count} erledigt",
       "continueAction": "Weiter",
       "sonyMenu": "Sony-Menü: ${path}"
+    },
+    "useAnyway": "Trotzdem verwenden",
+    "checks": {
+      "title": "Prüfungen",
+      "ok": "Keine Probleme gefunden. Die Korrektur kann verwendet werden.",
+      "afterWorse": "Die Korrektur hat die Grautöne verschlechtert (${before} → ${after}). Nicht verwenden.",
+      "afterHigh": "Auch mit Korrektur weichen die Grautöne stark ab (Mittel ${value}). Am Aufbau stimmt etwas nicht.",
+      "blackHigh": "Schwarz misst ${black} cd/m² (Kontrast ${contrast} : 1). Ist der Raum dunkel, liegt das Messgerät flach auf und ist die Grafikkarte auf vollen Bereich gestellt?",
+      "greysNotRising": "Einige Grautöne waren dunkler als die Stufe darunter – die Messungen waren unruhig.",
+      "primaryOutside": "Eine Grundfarbe lag außerhalb der sichtbaren Farben – das Messgerät hat falsch gemessen.",
+      "notVerified": "Nicht mit eingeschalteter Korrektur geprüft. Vor dem Verwenden Prüfen ausführen.",
+      "whiteOff": "Vor der Korrektur lag das Weiß weit von D65 entfernt (${kelvin} K)."
+    },
+    "report": {
+      "gamutTitle": "Farbumfang (CIE 1931)",
+      "measuredGamut": "Grünes Dreieck: dieser Bildschirm",
+      "coverage": "Deckt ${name} ab: ${percent} %",
+      "gamutTip": "Das ist der Umfang im aktuellen Bildmodus. Für den größten Umfang des Projektors für einen Durchgang den Farbraum auf BT.2020 stellen.",
+      "whitePoint": "Weißpunkt",
+      "kelvin": "${value} K",
+      "offD65": "Abstand zu D65 (Δu′v′)",
+      "changeTitle": "Vorher → nachher",
+      "deltaLegend": "Farbfehler (ΔE): unter 1 unsichtbar, unter 3 kaum zu bemerken, über 5 deutlich.",
+      "greySteps": "Graustufen",
+      "save": "Bericht speichern",
+      "saved": "Bericht gespeichert: ${path}"
     }
   },
   "plezyfinPeople": {
