@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$nl extends Translations$calibration$repor
 	@override String get greySteps => 'Grijsstappen';
 	@override String get save => 'Rapport opslaan';
 	@override String saved({required Object path}) => 'Rapport opgeslagen: ${path}';
+	@override String get readings => 'Alle metingen';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -5169,6 +5170,7 @@ extension on TranslationsNl {
 			'calibration.report.greySteps' => 'Grijsstappen',
 			'calibration.report.save' => 'Rapport opslaan',
 			'calibration.report.saved' => ({required Object path}) => 'Rapport opgeslagen: ${path}',
+			'calibration.report.readings' => 'Alle metingen',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen op ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Vergrendeld tot ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Voorlopig vergrendeld. Probeer het later opnieuw.',

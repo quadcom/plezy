@@ -3089,6 +3089,7 @@ class _Translations$calibration$report$pl extends Translations$calibration$repor
 	@override String get greySteps => 'Stopnie szarości';
 	@override String get save => 'Zapisz raport';
 	@override String saved({required Object path}) => 'Raport zapisany: ${path}';
+	@override String get readings => 'Wszystkie odczyty';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -5189,6 +5190,7 @@ extension on TranslationsPl {
 			'calibration.report.greySteps' => 'Stopnie szarości',
 			'calibration.report.save' => 'Zapisz raport',
 			'calibration.report.saved' => ({required Object path}) => 'Raport zapisany: ${path}',
+			'calibration.report.readings' => 'Wszystkie odczyty',
 			'plezyfinPeople.title' => ({required Object server}) => 'Osoby na ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zablokowane do ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Na razie zablokowane. Spróbuj później.',

@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$it extends Translations$calibration$repor
 	@override String get greySteps => 'Scala di grigi';
 	@override String get save => 'Salva rapporto';
 	@override String saved({required Object path}) => 'Rapporto salvato: ${path}';
+	@override String get readings => 'Tutte le letture';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5169,6 +5170,7 @@ extension on TranslationsIt {
 			'calibration.report.greySteps' => 'Scala di grigi',
 			'calibration.report.save' => 'Salva rapporto',
 			'calibration.report.saved' => ({required Object path}) => 'Rapporto salvato: ${path}',
+			'calibration.report.readings' => 'Tutte le letture',
 			'plezyfinPeople.title' => ({required Object server}) => 'Persone su ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloccato fino alle ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloccato per ora. Riprova più tardi.',

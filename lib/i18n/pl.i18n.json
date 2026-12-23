@@ -2334,7 +2334,8 @@
       "deltaLegend": "Błąd koloru (ΔE): poniżej 1 niewidoczny, poniżej 3 trudny do zauważenia, powyżej 5 wyraźny.",
       "greySteps": "Stopnie szarości",
       "save": "Zapisz raport",
-      "saved": "Raport zapisany: ${path}"
+      "saved": "Raport zapisany: ${path}",
+      "readings": "Wszystkie odczyty"
     }
   },
   "plezyfinPeople": {

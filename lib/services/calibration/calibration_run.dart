@@ -286,6 +286,7 @@ DisplayModel? fitDisplay(List<CalibrationPatch> patches, Map<String, Xyz> readin
     red: red,
     green: green,
     blue: blue,
+    white: readings['grey100'],
     greys: pick(PatchKind.grey),
     redRamp: pick(PatchKind.redRamp),
     greenRamp: pick(PatchKind.greenRamp),

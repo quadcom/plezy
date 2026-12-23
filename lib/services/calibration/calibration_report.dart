@@ -10,6 +10,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'calibration_math.dart';
+import 'calibration_patches.dart';
 import 'calibration_run.dart';
 
 /// A chromaticity point in CIE 1931 xy.
@@ -292,6 +293,10 @@ class CalibrationReportData {
   final List<String> warnings;
   final Map<String, String> labels;
 
+  /// Every kept reading of the run, and of the verify pass (plan 95 Amendment 8).
+  final Map<String, Xyz> readings;
+  final Map<String, Xyz> afterReadings;
+
   const CalibrationReportData({
     required this.date,
     required this.meter,
@@ -302,6 +307,8 @@ class CalibrationReportData {
     required this.white,
     required this.warnings,
     required this.labels,
+    this.readings = const {},
+    this.afterReadings = const {},
   });
 
   String label(String key) => labels[key] ?? key;
@@ -400,7 +407,50 @@ String buildCalibrationReportHtml(CalibrationReportData data) {
   }
   html
     ..writeln('</table>')
-    ..writeln('<p>${_esc(data.label('legend'))}</p>')
-    ..writeln('</body></html>');
+    ..writeln('<p>${_esc(data.label('legend'))}</p>');
+  final rows = calibrationReadingRows(data);
+  if (rows.isNotEmpty) {
+    html
+      ..writeln('<h2>${_esc(data.label('readings'))}</h2><table>')
+      ..writeln('<tr><th></th><th></th><th>R/G/B</th><th>X</th><th>Y</th><th>Z</th><th>x</th><th>y</th></tr>');
+    for (final r in rows) {
+      html.writeln('<tr>${r.map((c) => '<td>${_esc(c)}</td>').join()}</tr>');
+    }
+    html.writeln('</table>');
+  }
+  html.writeln('</body></html>');
   return html.toString();
+}
+
+/// One row per kept reading: set (the run's label for before/after), patch id,
+/// codes, X, Y, Z, x, y.
+List<List<String>> calibrationReadingRows(CalibrationReportData data) {
+  final codes = {
+    for (final set in PatchSet.values)
+      for (final patch in set.patches) patch.id: patch.codes.join('/'),
+  };
+  List<String> row(String set, String id, Xyz v) => [
+    set,
+    id,
+    codes[id] ?? '',
+    v.x.toStringAsFixed(4),
+    v.y.toStringAsFixed(4),
+    v.z.toStringAsFixed(4),
+    v.cx.toStringAsFixed(4),
+    v.cy.toStringAsFixed(4),
+  ];
+  return [
+    for (final e in data.readings.entries) row(data.label('before'), e.key, e.value),
+    for (final e in data.afterReadings.entries) row(data.label('after'), e.key, e.value),
+  ];
+}
+
+/// The same readings as a CSV file, for a spreadsheet.
+String buildCalibrationReadingsCsv(CalibrationReportData data) {
+  String cell(String s) => s.contains(',') || s.contains('"') ? '"${s.replaceAll('"', '""')}"' : s;
+  final out = StringBuffer('set,patch,codes,X,Y,Z,x,y\n');
+  for (final r in calibrationReadingRows(data)) {
+    out.writeln(r.map(cell).join(','));
+  }
+  return out.toString();
 }

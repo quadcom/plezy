@@ -2314,7 +2314,8 @@
       "deltaLegend": "Erro de cor (ΔE): abaixo de 1 invisível, abaixo de 3 difícil de notar, acima de 5 evidente.",
       "greySteps": "Degraus de cinzento",
       "save": "Guardar relatório",
-      "saved": "Relatório guardado: ${path}"
+      "saved": "Relatório guardado: ${path}",
+      "readings": "Todas as leituras"
     }
   },
   "plezyfinPeople": {

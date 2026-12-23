@@ -3059,6 +3059,7 @@ class _Translations$calibration$report$ja extends Translations$calibration$repor
 	@override String get greySteps => 'グレーステップ';
 	@override String get save => 'レポートを保存';
 	@override String saved({required Object path}) => 'レポートを保存しました：${path}';
+	@override String get readings => 'すべての測定値';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5159,6 +5160,7 @@ extension on TranslationsJa {
 			'calibration.report.greySteps' => 'グレーステップ',
 			'calibration.report.save' => 'レポートを保存',
 			'calibration.report.saved' => ({required Object path}) => 'レポートを保存しました：${path}',
+			'calibration.report.readings' => 'すべての測定値',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} までロック中',
 			'plezyfinPeople.lockedNoTime' => '現在ロックされています。後でもう一度お試しください。',

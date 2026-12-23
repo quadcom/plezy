@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$nb extends Translations$calibration$repor
 	@override String get greySteps => 'Gråtrinn';
 	@override String get save => 'Lagre rapport';
 	@override String saved({required Object path}) => 'Rapport lagret: ${path}';
+	@override String get readings => 'Alle målinger';
 }
 
 /// The flat map containing all translations for locale <nb>.
@@ -5169,6 +5170,7 @@ extension on TranslationsNb {
 			'calibration.report.greySteps' => 'Gråtrinn',
 			'calibration.report.save' => 'Lagre rapport',
 			'calibration.report.saved' => ({required Object path}) => 'Rapport lagret: ${path}',
+			'calibration.report.readings' => 'Alle målinger',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Låst til ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Låst for nå. Prøv igjen senere.',

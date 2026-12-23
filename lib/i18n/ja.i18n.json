@@ -2304,7 +2304,8 @@
       "deltaLegend": "色差（ΔE）：1未満は見えない、3未満は気づきにくい、5を超えると明らか。",
       "greySteps": "グレーステップ",
       "save": "レポートを保存",
-      "saved": "レポートを保存しました：${path}"
+      "saved": "レポートを保存しました：${path}",
+      "readings": "すべての測定値"
     }
   },
   "plezyfinPeople": {

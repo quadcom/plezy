@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$hu extends Translations$calibration$repor
 	@override String get greySteps => 'Szürkelépcsők';
 	@override String get save => 'Jelentés mentése';
 	@override String saved({required Object path}) => 'Jelentés mentve: ${path}';
+	@override String get readings => 'Minden mérés';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -5169,6 +5170,7 @@ extension on TranslationsHu {
 			'calibration.report.greySteps' => 'Szürkelépcsők',
 			'calibration.report.save' => 'Jelentés mentése',
 			'calibration.report.saved' => ({required Object path}) => 'Jelentés mentve: ${path}',
+			'calibration.report.readings' => 'Minden mérés',
 			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zárolva eddig: ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Egyelőre zárolva. Próbáld újra később.',

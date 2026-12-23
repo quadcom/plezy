@@ -343,8 +343,20 @@ class ChannelCurve {
 }
 
 /// The screen as measured: black, the three primaries at full, and one curve per
-/// channel. Light adds up (red + green + blue = white), which holds well for a
-/// projector and is the plan's "quick mode" (no Argyll profile).
+/// channel.
+///
+/// Real panels don't quite add up: on Adrian's desk LCD (plan 95, 2026-12-23)
+/// red + green + blue came to 95.5% of the measured white and greener than it,
+/// with or without a surround, at every window size. A model built on that
+/// assumption puts greys off the neutral axis, worst where all three channels
+/// are high. So:
+/// - the matrix keeps the primaries' measured colours but is scaled so the three
+///   channels at full make exactly the measured [white];
+/// - the curves come from the greys, split into the three channels' shares,
+///   whenever there are at least three greys, so the grey axis is the one the
+///   correction gets right. The per-channel ramps are only a fallback (and a
+///   report item); building curves from them was what made the Full run's
+///   correction worse than none (greys 4.5 -> 13.5, worst at 60-80%).
 class DisplayModel {
   final Xyz black;
   final Mat3 toXyz;
@@ -360,14 +372,35 @@ class DisplayModel {
     required Xyz red,
     required Xyz green,
     required Xyz blue,
+    Xyz? white,
     Map<double, Xyz> greys = const {},
     Map<double, Xyz> redRamp = const {},
     Map<double, Xyz> greenRamp = const {},
     Map<double, Xyz> blueRamp = const {},
   }) {
-    final toXyz = Mat3.columns((red - black).toList(), (green - black).toList(), (blue - black).toList());
-    final fromXyz = toXyz.inverse();
+    var toXyz = Mat3.columns((red - black).toList(), (green - black).toList(), (blue - black).toList());
+    var fromXyz = toXyz.inverse();
     if (fromXyz == null) return null;
+    if (white != null && white.y > black.y) {
+      final shares = fromXyz.apply((white - black).toList());
+      if (shares.every((s) => s.isFinite && s > 0.5 && s < 2)) {
+        final m = toXyz.m;
+        toXyz = Mat3([
+          m[0] * shares[0],
+          m[1] * shares[1],
+          m[2] * shares[2],
+          m[3] * shares[0],
+          m[4] * shares[1],
+          m[5] * shares[2],
+          m[6] * shares[0],
+          m[7] * shares[1],
+          m[8] * shares[2],
+        ]);
+        fromXyz = toXyz.inverse();
+        if (fromXyz == null) return null;
+      }
+    }
+    final from = fromXyz;
 
     ChannelCurve fromRamp(Map<double, Xyz> ramp, Xyz full) {
       final top = full.y - black.y;
@@ -378,20 +411,22 @@ class DisplayModel {
     }
 
     List<ChannelCurve> curves;
-    if (redRamp.length >= 3 && greenRamp.length >= 3 && blueRamp.length >= 3) {
-      curves = [fromRamp(redRamp, red), fromRamp(greenRamp, green), fromRamp(blueRamp, blue)];
-    } else {
-      // Quick set: split each grey into the three channels' shares.
+    if (greys.length >= 3) {
+      // Split each grey into the three channels' shares.
       final points = [<double, double>{}, <double, double>{}, <double, double>{}];
       for (final entry in greys.entries) {
-        final lin = fromXyz.apply((entry.value - black).toList());
+        final lin = from.apply((entry.value - black).toList());
         for (var c = 0; c < 3; c++) {
           points[c][entry.key] = lin[c];
         }
       }
       curves = [for (final p in points) ChannelCurve.fromPoints(p)];
+    } else if (redRamp.length >= 3 && greenRamp.length >= 3 && blueRamp.length >= 3) {
+      curves = [fromRamp(redRamp, red), fromRamp(greenRamp, green), fromRamp(blueRamp, blue)];
+    } else {
+      curves = [for (var c = 0; c < 3; c++) ChannelCurve.fromPoints(const {})];
     }
-    return DisplayModel._(black, toXyz, fromXyz, List.unmodifiable(curves));
+    return DisplayModel._(black, toXyz, from, List.unmodifiable(curves));
   }
 
   /// What the screen shows for signal [rgb], by this model.

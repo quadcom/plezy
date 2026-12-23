@@ -2314,7 +2314,8 @@
       "deltaLegend": "Renk hatası (ΔE): 1'in altı görünmez, 3'ün altı zor fark edilir, 5'in üstü belirgindir.",
       "greySteps": "Gri adımları",
       "save": "Raporu kaydet",
-      "saved": "Rapor kaydedildi: ${path}"
+      "saved": "Rapor kaydedildi: ${path}",
+      "readings": "Tüm ölçümler"
     }
   },
   "plezyfinPeople": {

@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$de extends Translations$calibration$repor
 	@override String get greySteps => 'Graustufen';
 	@override String get save => 'Bericht speichern';
 	@override String saved({required Object path}) => 'Bericht gespeichert: ${path}';
+	@override String get readings => 'Alle Messwerte';
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -5169,6 +5170,7 @@ extension on TranslationsDe {
 			'calibration.report.greySteps' => 'Graustufen',
 			'calibration.report.save' => 'Bericht speichern',
 			'calibration.report.saved' => ({required Object path}) => 'Bericht gespeichert: ${path}',
+			'calibration.report.readings' => 'Alle Messwerte',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen auf ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Gesperrt bis ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Vorerst gesperrt. Versuche es später erneut.',

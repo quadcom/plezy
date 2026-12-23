@@ -2314,7 +2314,8 @@
       "deltaLegend": "Farbfehler (ΔE): unter 1 unsichtbar, unter 3 kaum zu bemerken, über 5 deutlich.",
       "greySteps": "Graustufen",
       "save": "Bericht speichern",
-      "saved": "Bericht gespeichert: ${path}"
+      "saved": "Bericht gespeichert: ${path}",
+      "readings": "Alle Messwerte"
     }
   },
   "plezyfinPeople": {

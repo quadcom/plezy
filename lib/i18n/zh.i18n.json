@@ -2304,7 +2304,8 @@
       "deltaLegend": "色差（ΔE）：小于 1 看不出，小于 3 难以察觉，大于 5 很明显。",
       "greySteps": "灰阶",
       "save": "保存报告",
-      "saved": "报告已保存：${path}"
+      "saved": "报告已保存：${path}",
+      "readings": "全部读数"
     }
   },
   "plezyfinPeople": {

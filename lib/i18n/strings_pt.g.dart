@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$pt extends Translations$calibration$repor
 	@override String get greySteps => 'Degraus de cinzento';
 	@override String get save => 'Guardar relatório';
 	@override String saved({required Object path}) => 'Relatório guardado: ${path}';
+	@override String get readings => 'Todas as leituras';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5169,6 +5170,7 @@ extension on TranslationsPt {
 			'calibration.report.greySteps' => 'Degraus de cinzento',
 			'calibration.report.save' => 'Guardar relatório',
 			'calibration.report.saved' => ({required Object path}) => 'Relatório guardado: ${path}',
+			'calibration.report.readings' => 'Todas as leituras',
 			'plezyfinPeople.title' => ({required Object server}) => 'Pessoas em ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloqueado até ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloqueado por enquanto. Tente mais tarde.',

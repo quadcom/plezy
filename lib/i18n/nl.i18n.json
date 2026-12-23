@@ -2314,7 +2314,8 @@
       "deltaLegend": "Kleurfout (ΔE): onder 1 onzichtbaar, onder 3 nauwelijks merkbaar, boven 5 duidelijk.",
       "greySteps": "Grijsstappen",
       "save": "Rapport opslaan",
-      "saved": "Rapport opgeslagen: ${path}"
+      "saved": "Rapport opgeslagen: ${path}",
+      "readings": "Alle metingen"
     }
   },
   "plezyfinPeople": {

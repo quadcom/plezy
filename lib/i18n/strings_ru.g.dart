@@ -3089,6 +3089,7 @@ class _Translations$calibration$report$ru extends Translations$calibration$repor
 	@override String get greySteps => 'Ступени серого';
 	@override String get save => 'Сохранить отчёт';
 	@override String saved({required Object path}) => 'Отчёт сохранён: ${path}';
+	@override String get readings => 'Все измерения';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5189,6 +5190,7 @@ extension on TranslationsRu {
 			'calibration.report.greySteps' => 'Ступени серого',
 			'calibration.report.save' => 'Сохранить отчёт',
 			'calibration.report.saved' => ({required Object path}) => 'Отчёт сохранён: ${path}',
+			'calibration.report.readings' => 'Все измерения',
 			'plezyfinPeople.title' => ({required Object server}) => 'Люди на ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заблокировано до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Пока заблокировано. Попробуйте позже.',

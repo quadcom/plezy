@@ -2314,7 +2314,8 @@
       "deltaLegend": "Erreur de couleur (ΔE) : sous 1 invisible, sous 3 difficile à voir, au-dessus de 5 évidente.",
       "greySteps": "Paliers de gris",
       "save": "Enregistrer le rapport",
-      "saved": "Rapport enregistré : ${path}"
+      "saved": "Rapport enregistré : ${path}",
+      "readings": "Toutes les mesures"
     }
   },
   "plezyfinPeople": {

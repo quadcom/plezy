@@ -3060,6 +3060,7 @@ class _Translations$calibration$report$zh_Hant extends Translations$calibration$
 	@override String get greySteps => '灰階';
 	@override String get save => '儲存報告';
 	@override String saved({required Object path}) => '報告已儲存：${path}';
+	@override String get readings => '全部讀數';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -5160,6 +5161,7 @@ extension on TranslationsZhHant {
 			'calibration.report.greySteps' => '灰階',
 			'calibration.report.save' => '儲存報告',
 			'calibration.report.saved' => ({required Object path}) => '報告已儲存：${path}',
+			'calibration.report.readings' => '全部讀數',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的使用者',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '鎖定至 ${time}',
 			'plezyfinPeople.lockedNoTime' => '暫時已鎖定，請稍後再試。',

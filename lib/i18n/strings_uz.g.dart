@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$uz extends Translations$calibration$repor
 	@override String get greySteps => 'Kulrang bosqichlar';
 	@override String get save => 'Hisobotni saqlash';
 	@override String saved({required Object path}) => 'Hisobot saqlandi: ${path}';
+	@override String get readings => 'Barcha o‘lchovlar';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -5169,6 +5170,7 @@ extension on TranslationsUz {
 			'calibration.report.greySteps' => 'Kulrang bosqichlar',
 			'calibration.report.save' => 'Hisobotni saqlash',
 			'calibration.report.saved' => ({required Object path}) => 'Hisobot saqlandi: ${path}',
+			'calibration.report.readings' => 'Barcha o‘lchovlar',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} dagi odamlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} gacha qulflangan',
 			'plezyfinPeople.lockedNoTime' => 'Hozircha qulflangan. Keyinroq urinib ko‘ring.',

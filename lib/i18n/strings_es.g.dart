@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$es extends Translations$calibration$repor
 	@override String get greySteps => 'Pasos de gris';
 	@override String get save => 'Guardar informe';
 	@override String saved({required Object path}) => 'Informe guardado: ${path}';
+	@override String get readings => 'Todas las lecturas';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -5169,6 +5170,7 @@ extension on TranslationsEs {
 			'calibration.report.greySteps' => 'Pasos de gris',
 			'calibration.report.save' => 'Guardar informe',
 			'calibration.report.saved' => ({required Object path}) => 'Informe guardado: ${path}',
+			'calibration.report.readings' => 'Todas las lecturas',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personas en ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloqueado hasta las ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloqueado por ahora. Inténtalo más tarde.',

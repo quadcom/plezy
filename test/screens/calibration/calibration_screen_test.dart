@@ -244,8 +244,13 @@ void main() {
 
     await tester.tap(find.text(t.calibration.report.save));
     await tester.pumpAndSettle();
-    expect(env.reports, hasLength(1));
-    expect(env.reports.values.single, contains('<svg'));
+    expect(env.reports, hasLength(2));
+    final html = env.reports.entries.singleWhere((e) => e.key.endsWith('.html')).value;
+    expect(html, contains('<svg'));
+    expect(html, contains('grey100'));
+    final csv = env.reports.entries.singleWhere((e) => e.key.endsWith('.csv')).value;
+    expect(csv, startsWith('set,patch,codes,X,Y,Z,x,y'));
+    expect(csv, contains(',grey100,255/255/255,'));
     expect(find.textContaining('C:/reports/'), findsWidgets);
   });
 }

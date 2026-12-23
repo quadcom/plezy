@@ -2314,7 +2314,8 @@
       "deltaLegend": "Färgfel (ΔE): under 1 osynligt, under 3 svårt att se, över 5 tydligt.",
       "greySteps": "Gråsteg",
       "save": "Spara rapport",
-      "saved": "Rapport sparad: ${path}"
+      "saved": "Rapport sparad: ${path}",
+      "readings": "Alla mätvärden"
     }
   },
   "plezyfinPeople": {

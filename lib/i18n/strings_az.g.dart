@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$az extends Translations$calibration$repor
 	@override String get greySteps => 'Boz pillələr';
 	@override String get save => 'Hesabatı saxla';
 	@override String saved({required Object path}) => 'Hesabat saxlandı: ${path}';
+	@override String get readings => 'Bütün ölçmələr';
 }
 
 /// The flat map containing all translations for locale <az>.
@@ -5169,6 +5170,7 @@ extension on TranslationsAz {
 			'calibration.report.greySteps' => 'Boz pillələr',
 			'calibration.report.save' => 'Hesabatı saxla',
 			'calibration.report.saved' => ({required Object path}) => 'Hesabat saxlandı: ${path}',
+			'calibration.report.readings' => 'Bütün ölçmələr',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} serverindəki insanlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} qədər kilidlənib',
 			'plezyfinPeople.lockedNoTime' => 'Hələlik kilidlənib. Sonra yenidən cəhd edin.',

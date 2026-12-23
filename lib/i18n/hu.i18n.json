@@ -2314,7 +2314,8 @@
       "deltaLegend": "Színhiba (ΔE): 1 alatt láthatatlan, 3 alatt alig észrevehető, 5 felett nyilvánvaló.",
       "greySteps": "Szürkelépcsők",
       "save": "Jelentés mentése",
-      "saved": "Jelentés mentve: ${path}"
+      "saved": "Jelentés mentve: ${path}",
+      "readings": "Minden mérés"
     }
   },
   "plezyfinPeople": {

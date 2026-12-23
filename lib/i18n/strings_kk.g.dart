@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$kk extends Translations$calibration$repor
 	@override String get greySteps => 'Сұр сатылары';
 	@override String get save => 'Есепті сақтау';
 	@override String saved({required Object path}) => 'Есеп сақталды: ${path}';
+	@override String get readings => 'Барлық өлшемдер';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -5169,6 +5170,7 @@ extension on TranslationsKk {
 			'calibration.report.greySteps' => 'Сұр сатылары',
 			'calibration.report.save' => 'Есепті сақтау',
 			'calibration.report.saved' => ({required Object path}) => 'Есеп сақталды: ${path}',
+			'calibration.report.readings' => 'Барлық өлшемдер',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} серверіндегі адамдар',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} дейін құлыпталған',
 			'plezyfinPeople.lockedNoTime' => 'Әзірге құлыпталған. Кейінірек қайталаңыз.',

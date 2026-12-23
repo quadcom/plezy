@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$bg extends Translations$calibration$repor
 	@override String get greySteps => 'Стъпки на сивото';
 	@override String get save => 'Запази отчета';
 	@override String saved({required Object path}) => 'Отчетът е запазен: ${path}';
+	@override String get readings => 'Всички измервания';
 }
 
 /// The flat map containing all translations for locale <bg>.
@@ -5169,6 +5170,7 @@ extension on TranslationsBg {
 			'calibration.report.greySteps' => 'Стъпки на сивото',
 			'calibration.report.save' => 'Запази отчета',
 			'calibration.report.saved' => ({required Object path}) => 'Отчетът е запазен: ${path}',
+			'calibration.report.readings' => 'Всички измервания',
 			'plezyfinPeople.title' => ({required Object server}) => 'Хора в ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заключено до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Засега е заключено. Опитайте по-късно.',

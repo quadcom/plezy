@@ -80,6 +80,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   String _meterName = '';
   SpotreadPort? _meterPort;
   Map<String, Xyz> _readings = const {};
+  Map<String, Xyz> _afterReadings = const {};
   String? _reportPath;
 
   bool get _simulatedAllowed => widget.allowSimulated ?? SettingsService.instance.read(SettingsService.devLogToFile);
@@ -204,6 +205,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _aim = null;
       _before = null;
       _after = null;
+      _afterReadings = const {};
     });
     final simulated = _simulatedChosen;
     try {
@@ -333,6 +335,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       if (!mounted) return;
       setState(() {
         _after = CalibrationReport.evaluate(patches, readings, _target);
+        _afterReadings = readings;
         _reportPath = null;
         _stage = _Stage.result;
         _runner = null;
@@ -434,6 +437,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       gamut: measuredGamut(_readings),
       white: white == null ? null : xyOf(white),
       warnings: [for (final w in _warnings) _warningText(w)],
+      readings: _readings,
+      afterReadings: _afterReadings,
       labels: {
         'title': t.calibration.resultTitle,
         'gamut': r.gamutTitle,
@@ -450,6 +455,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         'maxError': t.calibration.maxError,
         'greys': r.greySteps,
         'legend': r.deltaLegend,
+        'readings': r.readings,
       },
     );
   }
@@ -458,7 +464,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (_before == null) return;
     final stamp = (_started ?? DateTime.now()).toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
     try {
-      final path = await _env.saveReport('calibration-report-$stamp.html', buildCalibrationReportHtml(_reportData()));
+      final data = _reportData();
+      final path = await _env.saveReport('calibration-report-$stamp.html', buildCalibrationReportHtml(data));
+      await _env.saveReport('calibration-readings-$stamp.csv', buildCalibrationReadingsCsv(data));
       if (!mounted) return;
       setState(() => _reportPath = path);
       showSuccessSnackBar(context, t.calibration.report.saved(path: path));

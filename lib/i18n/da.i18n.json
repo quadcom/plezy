@@ -2314,7 +2314,8 @@
       "deltaLegend": "Farvefejl (ΔE): under 1 usynlig, under 3 svær at se, over 5 tydelig.",
       "greySteps": "Gråtrin",
       "save": "Gem rapport",
-      "saved": "Rapport gemt: ${path}"
+      "saved": "Rapport gemt: ${path}",
+      "readings": "Alle målinger"
     }
   },
   "plezyfinPeople": {

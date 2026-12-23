@@ -2304,7 +2304,8 @@
       "deltaLegend": "색차(ΔE): 1 미만은 안 보이고, 3 미만은 알아채기 어렵고, 5 초과는 뚜렷합니다.",
       "greySteps": "회색 단계",
       "save": "보고서 저장",
-      "saved": "보고서 저장됨: ${path}"
+      "saved": "보고서 저장됨: ${path}",
+      "readings": "모든 측정값"
     }
   },
   "plezyfinPeople": {

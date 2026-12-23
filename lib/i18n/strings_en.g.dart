@@ -8415,6 +8415,9 @@ class Translations$calibration$report$en {
 
 	/// en: 'Report saved: ${path}'
 	String saved({required Object path}) => 'Report saved: ${path}';
+
+	/// en: 'Every reading'
+	String get readings => 'Every reading';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10846,6 +10849,7 @@ extension on Translations {
 			'calibration.report.greySteps' => 'Grey steps',
 			'calibration.report.save' => 'Save report',
 			'calibration.report.saved' => ({required Object path}) => 'Report saved: ${path}',
+			'calibration.report.readings' => 'Every reading',
 			'plezyfinPeople.title' => ({required Object server}) => 'People on ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Locked until ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Locked for now. Try again later.',

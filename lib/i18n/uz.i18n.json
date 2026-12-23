@@ -2314,7 +2314,8 @@
       "deltaLegend": "Rang xatosi (ΔE): 1 dan past ko'rinmaydi, 3 dan past sezilishi qiyin, 5 dan yuqori aniq.",
       "greySteps": "Kulrang bosqichlar",
       "save": "Hisobotni saqlash",
-      "saved": "Hisobot saqlandi: ${path}"
+      "saved": "Hisobot saqlandi: ${path}",
+      "readings": "Barcha o‘lchovlar"
     }
   },
   "plezyfinPeople": {

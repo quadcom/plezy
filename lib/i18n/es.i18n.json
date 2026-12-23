@@ -2314,7 +2314,8 @@
       "deltaLegend": "Error de color (ΔE): menos de 1 no se ve, menos de 3 cuesta notarlo, más de 5 es evidente.",
       "greySteps": "Pasos de gris",
       "save": "Guardar informe",
-      "saved": "Informe guardado: ${path}"
+      "saved": "Informe guardado: ${path}",
+      "readings": "Todas las lecturas"
     }
   },
   "plezyfinPeople": {

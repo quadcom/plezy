@@ -2314,7 +2314,8 @@
       "deltaLegend": "Rəng xətası (ΔE): 1-dən aşağı görünmür, 3-dən aşağı çətin seçilir, 5-dən yuxarı aydındır.",
       "greySteps": "Boz pillələr",
       "save": "Hesabatı saxla",
-      "saved": "Hesabat saxlandı: ${path}"
+      "saved": "Hesabat saxlandı: ${path}",
+      "readings": "Bütün ölçmələr"
     }
   },
   "plezyfinPeople": {

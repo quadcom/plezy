@@ -3059,6 +3059,7 @@ class _Translations$calibration$report$ko extends Translations$calibration$repor
 	@override String get greySteps => '회색 단계';
 	@override String get save => '보고서 저장';
 	@override String saved({required Object path}) => '보고서 저장됨: ${path}';
+	@override String get readings => '모든 측정값';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -5159,6 +5160,7 @@ extension on TranslationsKo {
 			'calibration.report.greySteps' => '회색 단계',
 			'calibration.report.save' => '보고서 저장',
 			'calibration.report.saved' => ({required Object path}) => '보고서 저장됨: ${path}',
+			'calibration.report.readings' => '모든 측정값',
 			'plezyfinPeople.title' => ({required Object server}) => '${server}의 사용자',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time}까지 잠김',
 			'plezyfinPeople.lockedNoTime' => '지금은 잠겨 있습니다. 나중에 다시 시도하세요.',

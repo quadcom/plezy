@@ -2647,7 +2647,8 @@
       "deltaLegend": "Colour error (ΔE): under 1 can't be seen, under 3 is hard to notice, over 5 is obvious.",
       "greySteps": "Grey steps",
       "save": "Save report",
-      "saved": "Report saved: ${path}"
+      "saved": "Report saved: ${path}",
+      "readings": "Every reading"
     }
   },
   "plezyfinPeople": {

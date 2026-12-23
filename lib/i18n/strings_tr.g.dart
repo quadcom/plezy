@@ -3069,6 +3069,7 @@ class _Translations$calibration$report$tr extends Translations$calibration$repor
 	@override String get greySteps => 'Gri adımları';
 	@override String get save => 'Raporu kaydet';
 	@override String saved({required Object path}) => 'Rapor kaydedildi: ${path}';
+	@override String get readings => 'Tüm ölçümler';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -5169,6 +5170,7 @@ extension on TranslationsTr {
 			'calibration.report.greySteps' => 'Gri adımları',
 			'calibration.report.save' => 'Raporu kaydet',
 			'calibration.report.saved' => ({required Object path}) => 'Rapor kaydedildi: ${path}',
+			'calibration.report.readings' => 'Tüm ölçümler',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} üzerindeki kişiler',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} saatine kadar kilitli',
 			'plezyfinPeople.lockedNoTime' => 'Şimdilik kilitli. Daha sonra tekrar deneyin.',
