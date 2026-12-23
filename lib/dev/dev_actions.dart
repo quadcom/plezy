@@ -26,6 +26,7 @@ import '../utils/app_logger.dart' show MemoryLogOutput;
 import '../utils/dev_log_file.dart';
 import '../utils/key_event_simulator.dart' as key_sim;
 import '../utils/media_navigation_helper.dart';
+import 'dev_calibration.dart';
 import 'server_write_guard.dart';
 import 'startup_timeline.dart';
 
@@ -385,6 +386,39 @@ class DevActions {
       description: 'Stops the video or music and leaves the player.',
       changes: true,
       run: (_) => agent('playback.stop', const {}),
+    ),
+    DevAction(
+      name: 'calibration.measure',
+      group: 'player',
+      description:
+          'Measures patches with the calibration meter through the wizard\'s mpv patch stage and writes every '
+          'reading to calibration/raw/*.csv. Never builds or applies a correction.',
+      inputs: const [
+        DevActionInput(
+          'patches',
+          'string',
+          'Patch ids (grey50,redRamp30), a set (quick, full, verify), or c:R/G/B.',
+          required: true,
+        ),
+        DevActionInput('window', 'number', 'Patch window, % of the screen (default 18; 100 = full screen).'),
+        DevActionInput('surround', 'choice', 'constant (the wizard\'s grey) or black.', choices: ['constant', 'black']),
+        DevActionInput('lut', 'string', 'A .cube to apply while measuring (a verify run).'),
+        DevActionInput('label', 'string', 'Name for the output files.'),
+      ],
+      changes: true,
+      run: (args) async {
+        final root = _rootContext();
+        final navigator = root != null && root.mounted ? Navigator.maybeOf(root, rootNavigator: true) : null;
+        if (navigator == null) throw StateError('No navigator.');
+        return DevCalibration.run(
+          navigator: navigator,
+          patches: args['patches'] as String,
+          window: (args['window'] as double?) ?? 18,
+          blackSurround: args['surround'] == 'black',
+          lutPath: (args['lut'] as String?)?.isEmpty ?? true ? null : args['lut'] as String,
+          label: (args['label'] as String?) ?? 'run',
+        );
+      },
     ),
     DevAction(
       name: 'player.tracks',

@@ -107,6 +107,10 @@ class MpvPatchStage implements PatchStage {
   final Player player;
   final Directory _dir;
   final CalibrationTarget _target;
+
+  /// The surround around the patch window (developer runs can switch it to
+  /// black to compare; the wizard always uses the constant-light grey).
+  bool blackSurround = false;
   File? _current;
   var _counter = 0;
 
@@ -159,12 +163,15 @@ class MpvPatchStage implements PatchStage {
   @override
   Future<void> show(CalibrationPatch patch, double windowPercent) async {
     final file = File(p.join(_dir.path, 'patch-${_counter++}.png'));
-    final surround = constantLightSurround(
-      codes: patch.codes,
-      windowPercent: windowPercent,
-      gamma: _target.gamma.nominal,
-      lumaWeights: _target.primaries == CalibrationPrimaries.bt2020 ? rec2020Luma : rec709Luma,
-    );
+    final surround = blackSurround
+        ? 0
+        : constantLightSurround(
+            codes: patch.codes,
+            windowPercent: windowPercent,
+            gamma: _target.gamma.nominal,
+            lumaWeights: _target.primaries == CalibrationPrimaries.bt2020 ? rec2020Luma : rec709Luma,
+          );
+    lastSurround = surround;
     await file.writeAsBytes(
       encodePatchPng(codes: patch.codes, windowPercent: windowPercent, surround: surround),
       flush: true,
@@ -176,6 +183,9 @@ class MpvPatchStage implements PatchStage {
     _current = file;
     if (previous != null) unawaited(previous.delete().catchError((_) => previous));
   }
+
+  /// The surround code of the patch on screen now (for raw-reading logs).
+  int lastSurround = 0;
 
   @override
   Widget buildView(BuildContext context) => Video(player: player);
