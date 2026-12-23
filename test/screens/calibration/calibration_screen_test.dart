@@ -122,6 +122,21 @@ void main() {
     expect(last!.preset, presets.active);
   });
 
+  testWidgets('while measuring the screen is see-through, so the native patch video shows', (tester) async {
+    // On Windows mpv's video sits below Flutter's UI layer; an opaque
+    // Scaffold hid every patch on the theater PC (2026-12-22).
+    final env = _FakeEnvironment();
+    await open(tester, env);
+    await tester.tap(find.text(t.calibration.start));
+    await tester.pump(const Duration(seconds: 1));
+    final scaffold = tester.widget<Scaffold>(
+      find.descendant(of: find.byType(CalibrationScreen), matching: find.byType(Scaffold)).first,
+    );
+    expect(scaffold.backgroundColor, Colors.transparent);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await pumpUntilFound(tester, find.text(t.calibration.title));
+  });
+
   testWidgets('Back while measuring cancels and returns to set-up without saving', (tester) async {
     final env = _FakeEnvironment();
     await open(tester, env);

@@ -428,7 +428,13 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: running ? Colors.black : const Color(0xFF0E0F12),
+        // While measuring, the patch is mpv's native video, which sits BELOW
+        // Flutter's UI layer on Windows (mpv_player.cpp: child of the view,
+        // under the engine's topmost DComp visual). An opaque Scaffold hid it:
+        // the meter read the black UI, not the patch (theater PC, 2026-12-22).
+        // The player screen leaves its Scaffold transparent for the same
+        // reason; the Video widget paints black until its first frame.
+        backgroundColor: running ? Colors.transparent : const Color(0xFF0E0F12),
         body: switch (_stage) {
           _Stage.checklist => CalibrationChecklist(
             meterStatus: _meterStatus,
@@ -636,7 +642,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       },
       child: Stack(
         children: [
-          if (stage != null) Positioned.fill(child: stage.buildView(context)),
+          Positioned.fill(child: stage != null ? stage.buildView(context) : const ColoredBox(color: Colors.black)),
           Positioned(
             left: 0,
             right: 0,

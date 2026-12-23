@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -60,6 +61,49 @@ void main() {
       expect(_pixel(png, 63, 35), [0, 0, 0]);
       final full = encodePatchPng(codes: const [9, 9, 9], windowPercent: 100, width: 16, height: 9);
       expect(_pixel(full, 0, 0), [9, 9, 9]);
+    });
+
+    test('the surround keeps the frame at the same average light for every patch', () {
+      double lin(int code) => math.pow(code / 255, 2.4).toDouble();
+      double frameAverage(List<int> codes, double window, int surround) {
+        final w = window / 100;
+        final lp = rec709Luma[0] * lin(codes[0]) + rec709Luma[1] * lin(codes[1]) + rec709Luma[2] * lin(codes[2]);
+        return w * lp + (1 - w) * lin(surround);
+      }
+
+      // Black window: all the light comes from the surround.
+      expect(constantLightSurround(codes: const [0, 0, 0], windowPercent: 25, gamma: 2.4), 147);
+      // A mid grey and the colours stay balanced at 20%.
+      for (final codes in const [
+        [0, 0, 0],
+        [128, 128, 128],
+        [255, 0, 0],
+        [0, 0, 255],
+        [90, 140, 60],
+      ]) {
+        final grey = constantLightSurround(codes: codes, windowPercent: 25, gamma: 2.4);
+        expect(frameAverage(codes, 25, grey), closeTo(patchAverageLight, 0.005), reason: '$codes');
+      }
+      // Brighter than the average: the surround goes black and stays there.
+      expect(constantLightSurround(codes: const [255, 255, 255], windowPercent: 25, gamma: 2.4), 0);
+      // A full-screen patch has no surround.
+      expect(constantLightSurround(codes: const [0, 0, 0], windowPercent: 100, gamma: 2.4), 0);
+      // BT.2020 weights a pure green less than BT.709 does, so its surround is brighter.
+      final g709 = constantLightSurround(codes: const [0, 255, 0], windowPercent: 10, gamma: 2.4);
+      final g2020 = constantLightSurround(
+        codes: const [0, 255, 0],
+        windowPercent: 10,
+        gamma: 2.4,
+        lumaWeights: rec2020Luma,
+      );
+      expect(g2020, greaterThan(g709));
+    });
+
+    test('the PNG surround is the given grey', () {
+      final png = encodePatchPng(codes: const [200, 100, 50], windowPercent: 25, surround: 147, width: 64, height: 36);
+      expect(_pixel(png, 32, 18), [200, 100, 50]);
+      expect(_pixel(png, 1, 1), [147, 147, 147]);
+      expect(_pixel(png, 63, 35), [147, 147, 147]);
     });
   });
 

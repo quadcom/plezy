@@ -128,11 +128,50 @@ enum PatchSet {
 /// Window sizes the aim check tries, as a share of the screen's area.
 const List<int> aimWindowSizes = [10, 18, 25, 50, 100];
 
-/// A [width] x [height] PNG: black, with a centred window of [codes] covering
-/// [windowPercent] of the area.
+/// Luminance weights (share of Y from linear R, G, B) for the two targets.
+const List<double> rec709Luma = [0.2126, 0.7152, 0.0722];
+const List<double> rec2020Luma = [0.2627, 0.6780, 0.0593];
+
+/// The whole frame's average light, as a share of white, that every patch
+/// keeps (Adrian 2026-12-22, plan 95 Amendment 2 option c). Film scenes sit
+/// around this level; a constant average keeps screen-to-room-to-screen
+/// reflections and any light-output tracking the same for every reading.
+const double patchAverageLight = 0.20;
+
+/// The grey code (0..255, same on all channels) for the surround of a patch
+/// window, so the frame's average linear light stays [averageLight].
+///
+/// With window share w (0..1), the patch's linear light Lp and the surround's
+/// Ls, the frame average is w*Lp + (1-w)*Ls. Solving for a constant average A:
+///   Ls = (A - w*Lp) / (1 - w), clamped to 0..1.
+/// Lp = weights . (code/255)^gamma (relative luminance for the target's
+/// primaries); the surround code is round(255 * Ls^(1/gamma)). A patch brighter
+/// than the average makes the surround darker, down to black (a large white
+/// window can't be balanced, so the frame is a little above A then). A full
+/// screen patch has no surround (0).
+int constantLightSurround({
+  required List<int> codes,
+  required double windowPercent,
+  required double gamma,
+  List<double> lumaWeights = rec709Luma,
+  double averageLight = patchAverageLight,
+}) {
+  final w = windowPercent.clamp(0, 100) / 100;
+  if (w >= 1) return 0;
+  var lp = 0.0;
+  for (var i = 0; i < 3; i++) {
+    lp += lumaWeights[i] * math.pow(codes[i].clamp(0, 255) / 255, gamma);
+  }
+  final ls = ((averageLight - w * lp) / (1 - w)).clamp(0.0, 1.0);
+  return (255 * math.pow(ls, 1 / gamma)).round().clamp(0, 255);
+}
+
+/// A [width] x [height] PNG: the grey [surround] code (black by default), with
+/// a centred window of [codes] covering [windowPercent] of the area.
 Uint8List encodePatchPng({
   required List<int> codes,
   required double windowPercent,
+  int surround = 0,
   int width = 1920,
   int height = 1080,
 }) {
@@ -147,6 +186,7 @@ Uint8List encodePatchPng({
   for (var y = 0; y < height; y++) {
     final row = y * stride;
     raw[row] = 0; // filter: none
+    if (surround != 0) raw.fillRange(row + 1, row + stride, surround);
     if (y < y0 || y >= y0 + wh) continue;
     for (var x = x0; x < x0 + ww; x++) {
       final o = row + 1 + x * 3;

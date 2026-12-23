@@ -90,10 +90,11 @@ class AppCalibrationEnvironment implements CalibrationEnvironment {
 /// change a colour switched off: the patch is tagged in the target colour space
 /// so mpv passes its values straight through.
 class MpvPatchStage implements PatchStage {
-  MpvPatchStage._(this.player, this._dir);
+  MpvPatchStage._(this.player, this._dir, this._target);
 
   final Player player;
   final Directory _dir;
+  final CalibrationTarget _target;
   File? _current;
   var _counter = 0;
 
@@ -132,7 +133,7 @@ class MpvPatchStage implements PatchStage {
       await _set(player, entry.key, entry.value);
     }
     final dir = await Directory.systemTemp.createTemp('plezy-calibration-');
-    return MpvPatchStage._(player, dir);
+    return MpvPatchStage._(player, dir, target);
   }
 
   static Future<void> _set(Player player, String name, String value) async {
@@ -146,7 +147,16 @@ class MpvPatchStage implements PatchStage {
   @override
   Future<void> show(CalibrationPatch patch, double windowPercent) async {
     final file = File(p.join(_dir.path, 'patch-${_counter++}.png'));
-    await file.writeAsBytes(encodePatchPng(codes: patch.codes, windowPercent: windowPercent), flush: true);
+    final surround = constantLightSurround(
+      codes: patch.codes,
+      windowPercent: windowPercent,
+      gamma: _target.gamma.nominal,
+      lumaWeights: _target.primaries == CalibrationPrimaries.bt2020 ? rec2020Luma : rec709Luma,
+    );
+    await file.writeAsBytes(
+      encodePatchPng(codes: patch.codes, windowPercent: windowPercent, surround: surround),
+      flush: true,
+    );
     final shown = player.streams.playbackRestart.first.timeout(const Duration(seconds: 10));
     await player.open(Media(file.path, title: 'Plezy calibration'));
     await shown;
@@ -186,8 +196,9 @@ class FlutterPatchStage implements PatchStage {
       if (value == null) return const ColoredBox(color: Color(0xFF000000));
       final (patch, window) = value;
       final side = math.sqrt(window / 100);
+      final grey = constantLightSurround(codes: patch.codes, windowPercent: window, gamma: 2.4);
       return ColoredBox(
-        color: const Color(0xFF000000),
+        color: Color.fromARGB(255, grey, grey, grey),
         child: Center(
           child: FractionallySizedBox(
             widthFactor: side,
