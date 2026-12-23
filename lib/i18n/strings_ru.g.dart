@@ -2156,13 +2156,15 @@ class _Translations$pictureTuning$ru extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Показать кривую';
 	@override String get save => 'Сохранить';
 	@override String get saveAs => 'Сохранить как…';
+	@override String get saveForFilm => 'Сохранить для этого фильма';
+	@override String get forgetFilm => 'Забыть настройки этого фильма';
+	@override String get filmHasOwn => 'У этого фильма свои настройки';
+	@override String get savedForFilm => 'Сохранено для этого фильма';
+	@override String get forgotFilm => 'Настройки этого фильма забыты';
 	@override String get saveAsTitle => 'Сохранить как новый пресет';
 	@override String get presetName => 'Название пресета';
 	@override String get reset => 'Сбросить';
 	@override String saved({required Object name}) => 'Сохранено в ${name}';
-	@override String get unsavedTitle => 'Сохранить эти изменения?';
-	@override String get keepForFilm => 'Оставить для этого фильма';
-	@override String get discard => 'Отменить';
 	@override String get okResetsHint => 'OK на числе возвращает значение по умолчанию';
 	@override String get mostUseful => 'Самое полезное';
 	@override String get advanced => 'Дополнительно';
@@ -4986,13 +4988,15 @@ extension on TranslationsRu {
 			'pictureTuning.showCurve' => 'Показать кривую',
 			'pictureTuning.save' => 'Сохранить',
 			'pictureTuning.saveAs' => 'Сохранить как…',
+			'pictureTuning.saveForFilm' => 'Сохранить для этого фильма',
+			'pictureTuning.forgetFilm' => 'Забыть настройки этого фильма',
+			'pictureTuning.filmHasOwn' => 'У этого фильма свои настройки',
+			'pictureTuning.savedForFilm' => 'Сохранено для этого фильма',
+			'pictureTuning.forgotFilm' => 'Настройки этого фильма забыты',
 			'pictureTuning.saveAsTitle' => 'Сохранить как новый пресет',
 			'pictureTuning.presetName' => 'Название пресета',
 			'pictureTuning.reset' => 'Сбросить',
 			'pictureTuning.saved' => ({required Object name}) => 'Сохранено в ${name}',
-			'pictureTuning.unsavedTitle' => 'Сохранить эти изменения?',
-			'pictureTuning.keepForFilm' => 'Оставить для этого фильма',
-			'pictureTuning.discard' => 'Отменить',
 			'pictureTuning.okResetsHint' => 'OK на числе возвращает значение по умолчанию',
 			'pictureTuning.mostUseful' => 'Самое полезное',
 			'pictureTuning.advanced' => 'Дополнительно',
@@ -5106,10 +5110,10 @@ extension on TranslationsRu {
 			'calibration.checklist.enhancersTitle' => 'Улучшения изображения выключены',
 			'calibration.checklist.enhancersWhy' => 'Они меняют тестовые поля, и Plezy исправил бы не то.',
 			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
-			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Они должны совпадать с целью, которую вы выберете дальше. Измените их, если выберете другую цель.',
 			'calibration.checklist.darkWhy' => 'Свет на экране делает чёрный при замере слишком светлым.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-вывод Plezy: ${state}',

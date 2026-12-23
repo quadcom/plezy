@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$bg extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Покажи кривата';
 	@override String get save => 'Запази';
 	@override String get saveAs => 'Запази като…';
+	@override String get saveForFilm => 'Запази за този филм';
+	@override String get forgetFilm => 'Забрави настройките на този филм';
+	@override String get filmHasOwn => 'Този филм има собствени настройки';
+	@override String get savedForFilm => 'Запазено за този филм';
+	@override String get forgotFilm => 'Настройките на този филм са забравени';
 	@override String get saveAsTitle => 'Запази като нов профил';
 	@override String get presetName => 'Име на профила';
 	@override String get reset => 'Нулирай';
 	@override String saved({required Object name}) => 'Запазено в ${name}';
-	@override String get unsavedTitle => 'Да се запазят ли промените?';
-	@override String get keepForFilm => 'Запази за този филм';
-	@override String get discard => 'Откажи';
 	@override String get okResetsHint => 'OK върху число го връща по подразбиране';
 	@override String get mostUseful => 'Най-полезни';
 	@override String get advanced => 'Разширени';
@@ -4966,13 +4968,15 @@ extension on TranslationsBg {
 			'pictureTuning.showCurve' => 'Покажи кривата',
 			'pictureTuning.save' => 'Запази',
 			'pictureTuning.saveAs' => 'Запази като…',
+			'pictureTuning.saveForFilm' => 'Запази за този филм',
+			'pictureTuning.forgetFilm' => 'Забрави настройките на този филм',
+			'pictureTuning.filmHasOwn' => 'Този филм има собствени настройки',
+			'pictureTuning.savedForFilm' => 'Запазено за този филм',
+			'pictureTuning.forgotFilm' => 'Настройките на този филм са забравени',
 			'pictureTuning.saveAsTitle' => 'Запази като нов профил',
 			'pictureTuning.presetName' => 'Име на профила',
 			'pictureTuning.reset' => 'Нулирай',
 			'pictureTuning.saved' => ({required Object name}) => 'Запазено в ${name}',
-			'pictureTuning.unsavedTitle' => 'Да се запазят ли промените?',
-			'pictureTuning.keepForFilm' => 'Запази за този филм',
-			'pictureTuning.discard' => 'Откажи',
 			'pictureTuning.okResetsHint' => 'OK върху число го връща по подразбиране',
 			'pictureTuning.mostUseful' => 'Най-полезни',
 			'pictureTuning.advanced' => 'Разширени',
@@ -5086,10 +5090,10 @@ extension on TranslationsBg {
 			'calibration.checklist.enhancersTitle' => 'Подобрителите на картината изключени',
 			'calibration.checklist.enhancersWhy' => 'Те променят тестовите полета, така че Plezy би коригирал грешното.',
 			'calibration.checklist.colourTempTitle' => 'Цветна температура D65',
-			'calibration.checklist.colourTempWhy' => 'D65 е бялото, за което се правят филмите.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветово пространство ${space}, гама ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 е бялото, за което се правят филмите.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветово пространство ${space}, гама ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Трябва да съвпадат с целта, която изберете след това. Сменете ги, ако изберете друга цел.',
 			'calibration.checklist.darkWhy' => 'Светлина върху екрана кара черното да се измерва твърде светло.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR изход на Plezy: ${state}',

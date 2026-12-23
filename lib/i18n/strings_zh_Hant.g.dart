@@ -2133,13 +2133,15 @@ class _Translations$pictureTuning$zh_Hant extends Translations$pictureTuning$zh 
 	@override String get showCurve => '顯示曲線';
 	@override String get save => '儲存';
 	@override String get saveAs => '另存為…';
+	@override String get saveForFilm => '為這部影片儲存';
+	@override String get forgetFilm => '忘記這部影片的設定';
+	@override String get filmHasOwn => '這部影片有自己的設定';
+	@override String get savedForFilm => '已為這部影片儲存';
+	@override String get forgotFilm => '已忘記這部影片的設定';
 	@override String get saveAsTitle => '另存為新的預設組合';
 	@override String get presetName => '預設組合名稱';
 	@override String get reset => '重設';
 	@override String saved({required Object name}) => '已儲存至 ${name}';
-	@override String get unsavedTitle => '保留這些修改嗎?';
-	@override String get keepForFilm => '僅此片保留';
-	@override String get discard => '捨棄';
 	@override String get okResetsHint => '在數值上按 OK 可恢復預設';
 	@override String get mostUseful => '最常用';
 	@override String get advanced => '進階';
@@ -4957,13 +4959,15 @@ extension on TranslationsZhHant {
 			'pictureTuning.showCurve' => '顯示曲線',
 			'pictureTuning.save' => '儲存',
 			'pictureTuning.saveAs' => '另存為…',
+			'pictureTuning.saveForFilm' => '為這部影片儲存',
+			'pictureTuning.forgetFilm' => '忘記這部影片的設定',
+			'pictureTuning.filmHasOwn' => '這部影片有自己的設定',
+			'pictureTuning.savedForFilm' => '已為這部影片儲存',
+			'pictureTuning.forgotFilm' => '已忘記這部影片的設定',
 			'pictureTuning.saveAsTitle' => '另存為新的預設組合',
 			'pictureTuning.presetName' => '預設組合名稱',
 			'pictureTuning.reset' => '重設',
 			'pictureTuning.saved' => ({required Object name}) => '已儲存至 ${name}',
-			'pictureTuning.unsavedTitle' => '保留這些修改嗎?',
-			'pictureTuning.keepForFilm' => '僅此片保留',
-			'pictureTuning.discard' => '捨棄',
 			'pictureTuning.okResetsHint' => '在數值上按 OK 可恢復預設',
 			'pictureTuning.mostUseful' => '最常用',
 			'pictureTuning.advanced' => '進階',
@@ -5077,10 +5081,10 @@ extension on TranslationsZhHant {
 			'calibration.checklist.enhancersTitle' => '關閉畫面增強',
 			'calibration.checklist.enhancersWhy' => '它們會改變測試色塊，Plezy 會校正錯的東西。',
 			'calibration.checklist.colourTempTitle' => '色溫 D65',
-			'calibration.checklist.colourTempWhy' => 'D65 是電影製作所用的白色。',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 是電影製作所用的白色。',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}',
 			'calibration.checklist.spaceWhy' => '必須與你接下來選擇的目標一致。如果選擇其他目標，請更改。',
 			'calibration.checklist.darkWhy' => '照在螢幕上的光會讓黑色測得過亮。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 輸出：${state}',

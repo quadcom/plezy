@@ -2132,13 +2132,15 @@ class _Translations$pictureTuning$ko extends Translations$pictureTuning$en {
 	@override String get showCurve => '커브 보기';
 	@override String get save => '저장';
 	@override String get saveAs => '다른 이름으로 저장…';
+	@override String get saveForFilm => '이 영화에 저장';
+	@override String get forgetFilm => '이 영화의 설정 지우기';
+	@override String get filmHasOwn => '이 영화에는 전용 설정이 있습니다';
+	@override String get savedForFilm => '이 영화에 저장됨';
+	@override String get forgotFilm => '이 영화의 설정을 지웠습니다';
 	@override String get saveAsTitle => '새 프리셋으로 저장';
 	@override String get presetName => '프리셋 이름';
 	@override String get reset => '초기화';
 	@override String saved({required Object name}) => '${name}에 저장됨';
-	@override String get unsavedTitle => '변경 사항을 유지할까요?';
-	@override String get keepForFilm => '이 영화에만 유지';
-	@override String get discard => '취소';
 	@override String get okResetsHint => '숫자에서 OK를 누르면 기본값으로 돌아갑니다';
 	@override String get mostUseful => '가장 유용함';
 	@override String get advanced => '고급';
@@ -4956,13 +4958,15 @@ extension on TranslationsKo {
 			'pictureTuning.showCurve' => '커브 보기',
 			'pictureTuning.save' => '저장',
 			'pictureTuning.saveAs' => '다른 이름으로 저장…',
+			'pictureTuning.saveForFilm' => '이 영화에 저장',
+			'pictureTuning.forgetFilm' => '이 영화의 설정 지우기',
+			'pictureTuning.filmHasOwn' => '이 영화에는 전용 설정이 있습니다',
+			'pictureTuning.savedForFilm' => '이 영화에 저장됨',
+			'pictureTuning.forgotFilm' => '이 영화의 설정을 지웠습니다',
 			'pictureTuning.saveAsTitle' => '새 프리셋으로 저장',
 			'pictureTuning.presetName' => '프리셋 이름',
 			'pictureTuning.reset' => '초기화',
 			'pictureTuning.saved' => ({required Object name}) => '${name}에 저장됨',
-			'pictureTuning.unsavedTitle' => '변경 사항을 유지할까요?',
-			'pictureTuning.keepForFilm' => '이 영화에만 유지',
-			'pictureTuning.discard' => '취소',
 			'pictureTuning.okResetsHint' => '숫자에서 OK를 누르면 기본값으로 돌아갑니다',
 			'pictureTuning.mostUseful' => '가장 유용함',
 			'pictureTuning.advanced' => '고급',
@@ -5076,10 +5080,10 @@ extension on TranslationsKo {
 			'calibration.checklist.enhancersTitle' => '화질 개선 기능 끄기',
 			'calibration.checklist.enhancersWhy' => '테스트 패치를 바꾸므로 Plezy가 엉뚱한 것을 보정하게 됩니다.',
 			'calibration.checklist.colourTempTitle' => '색온도 D65',
-			'calibration.checklist.colourTempWhy' => 'D65는 영화가 기준으로 삼는 흰색입니다.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '색 공간 ${space}, 감마 ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65는 영화가 기준으로 삼는 흰색입니다.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '색 공간 ${space}, 감마 ${gamma}',
 			'calibration.checklist.spaceWhy' => '다음에 고를 목표와 같아야 합니다. 다른 목표를 고르면 바꾸세요.',
 			'calibration.checklist.darkWhy' => '화면에 빛이 비치면 검정이 너무 밝게 측정됩니다.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR 출력: ${state}',

@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$kk extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Қисықты көрсету';
 	@override String get save => 'Сақтау';
 	@override String get saveAs => 'Басқаша сақтау…';
+	@override String get saveForFilm => 'Осы фильм үшін сақтау';
+	@override String get forgetFilm => 'Осы фильмнің баптауларын ұмыту';
+	@override String get filmHasOwn => 'Бұл фильмнің өз баптаулары бар';
+	@override String get savedForFilm => 'Осы фильм үшін сақталды';
+	@override String get forgotFilm => 'Осы фильмнің баптаулары ұмытылды';
 	@override String get saveAsTitle => 'Жаңа алдын ала орнату ретінде сақтау';
 	@override String get presetName => 'Алдын ала орнату атауы';
 	@override String get reset => 'Қалпына келтіру';
 	@override String saved({required Object name}) => '${name} ішіне сақталды';
-	@override String get unsavedTitle => 'Бұл өзгерістер қалсын ба?';
-	@override String get keepForFilm => 'Осы фильм үшін қалдыру';
-	@override String get discard => 'Бас тарту';
 	@override String get okResetsHint => 'Сандағы OK оны әдепкіге қайтарады';
 	@override String get mostUseful => 'Ең пайдалы';
 	@override String get advanced => 'Қосымша';
@@ -4966,13 +4968,15 @@ extension on TranslationsKk {
 			'pictureTuning.showCurve' => 'Қисықты көрсету',
 			'pictureTuning.save' => 'Сақтау',
 			'pictureTuning.saveAs' => 'Басқаша сақтау…',
+			'pictureTuning.saveForFilm' => 'Осы фильм үшін сақтау',
+			'pictureTuning.forgetFilm' => 'Осы фильмнің баптауларын ұмыту',
+			'pictureTuning.filmHasOwn' => 'Бұл фильмнің өз баптаулары бар',
+			'pictureTuning.savedForFilm' => 'Осы фильм үшін сақталды',
+			'pictureTuning.forgotFilm' => 'Осы фильмнің баптаулары ұмытылды',
 			'pictureTuning.saveAsTitle' => 'Жаңа алдын ала орнату ретінде сақтау',
 			'pictureTuning.presetName' => 'Алдын ала орнату атауы',
 			'pictureTuning.reset' => 'Қалпына келтіру',
 			'pictureTuning.saved' => ({required Object name}) => '${name} ішіне сақталды',
-			'pictureTuning.unsavedTitle' => 'Бұл өзгерістер қалсын ба?',
-			'pictureTuning.keepForFilm' => 'Осы фильм үшін қалдыру',
-			'pictureTuning.discard' => 'Бас тарту',
 			'pictureTuning.okResetsHint' => 'Сандағы OK оны әдепкіге қайтарады',
 			'pictureTuning.mostUseful' => 'Ең пайдалы',
 			'pictureTuning.advanced' => 'Қосымша',
@@ -5086,10 +5090,10 @@ extension on TranslationsKk {
 			'calibration.checklist.enhancersTitle' => 'Сурет жақсартқыштары өшірулі',
 			'calibration.checklist.enhancersWhy' => 'Олар сынақ өрістерін өзгертеді, Plezy қате нәрсені түзетер еді.',
 			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',
-			'calibration.checklist.colourTempWhy' => 'D65 — фильмдер жасалатын ақ.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Түс кеңістігі ${space}, гамма ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 — фильмдер жасалатын ақ.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Түс кеңістігі ${space}, гамма ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Келесі таңдайтын мақсатқа сай болуы керек. Басқа мақсат таңдасаңыз, өзгертіңіз.',
 			'calibration.checklist.darkWhy' => 'Экранға түскен жарық қараны тым ашық етіп өлшетеді.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR шығысы: ${state}',

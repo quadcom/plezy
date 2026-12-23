@@ -14,8 +14,8 @@ void main() {
     settings = await SettingsService.getInstance();
   });
 
-  Future<PictureTuningController> attach(FakeTuningPlayer player) async {
-    final controller = PictureTuningController(player: player, settings: settings)..attach();
+  Future<PictureTuningController> attach(FakeTuningPlayer player, {String? Function()? itemKey}) async {
+    final controller = PictureTuningController(player: player, settings: settings, itemKey: itemKey)..attach();
     addTearDown(controller.dispose);
     await Future<void>.delayed(Duration.zero);
     return controller;
@@ -138,5 +138,67 @@ void main() {
     await controller.setShowCurve(true);
     await controller.setShowCurve(false);
     expect(player.writes, [('tone-mapping-visualize', 'yes'), ('tone-mapping-visualize', 'no')]);
+  });
+
+  // Plan 93 Amendment 3: edits are for this playback; per-film values come back.
+  test('edits made during one file are gone when the next file starts', () async {
+    await savePreset({
+      PictureContentType.hdr: {'target-peak': '110'},
+    });
+    final player = FakeTuningPlayer();
+    final controller = await attach(player);
+    await player.loadFile();
+    await player.restart();
+    await controller.applyLive({'target-peak': '200'});
+    expect(controller.liveValues, {'target-peak': '200'});
+
+    await player.loadFile();
+    await player.restart();
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.liveValues, {'target-peak': '110'});
+  });
+
+  test("a film's own values apply over the preset for that film and not another", () async {
+    await savePreset({
+      PictureContentType.hdr: {'target-peak': '110', 'brightness': '1'},
+    });
+    await settings.write(
+      SettingsService.pictureTuningFilmSettings,
+      const PictureTuningFilmSettings().withFilm('s:film-a', {'target-peak': '90'}),
+    );
+    var key = 's:film-a';
+    final player = FakeTuningPlayer();
+    final controller = await attach(player, itemKey: () => key);
+    await player.loadFile();
+    await player.restart();
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.liveValues, {'target-peak': '90', 'brightness': '1'});
+    expect(controller.currentFilmHasOwnSettings, isTrue);
+    expect(controller.presetValuesForCurrent(), {'target-peak': '110', 'brightness': '1'});
+
+    key = 's:film-b';
+    await player.loadFile();
+    await player.restart();
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.liveValues, {'target-peak': '110', 'brightness': '1'});
+    expect(controller.currentFilmHasOwnSettings, isFalse);
+  });
+
+  test('film settings keep only tuner properties and drop the oldest past the cap', () {
+    final parsed = PictureTuningFilmSettings.fromJson({
+      'a': {'target-peak': '90', 'vf': 'evil'},
+      'b': 'broken',
+    });
+    expect(parsed.films, {
+      'a': {'target-peak': '90'},
+    });
+    var films = PictureTuningFilmSettings.empty;
+    for (var i = 0; i <= PictureTuningFilmSettings.maxFilms; i++) {
+      films = films.withFilm('f$i', {'target-peak': '90'});
+    }
+    expect(films.films.length, PictureTuningFilmSettings.maxFilms);
+    expect(films.has('f0'), isFalse);
+    expect(films.has('f${PictureTuningFilmSettings.maxFilms}'), isTrue);
+    expect(PictureTuningFilmSettings.fromJson(films.toJson()).films.length, PictureTuningFilmSettings.maxFilms);
   });
 }

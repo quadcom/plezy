@@ -21,13 +21,17 @@ void main() {
     settings = await SettingsService.getInstance();
   });
 
-  Future<(FakeTuningPlayer, PictureTuningController)> open(WidgetTester tester, {VoidCallback? onCalibrate}) async {
+  Future<(FakeTuningPlayer, PictureTuningController)> open(
+    WidgetTester tester, {
+    VoidCallback? onCalibrate,
+    String? Function()? itemKey,
+  }) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     final player = FakeTuningPlayer();
-    final controller = PictureTuningController(player: player, settings: settings)..attach();
+    final controller = PictureTuningController(player: player, settings: settings, itemKey: itemKey)..attach();
     addTearDown(controller.dispose);
     await tester.runAsync(() async {
       await player.loadFile();
@@ -144,23 +148,22 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Back with unsaved edits asks first; Discard puts the saved look back', (tester) async {
+  // Plan 93 Amendment 3 (Adrian, 2026-12-22): closing never asks; the edits
+  // stay for this playback only.
+  testWidgets('Back with edits just closes and keeps them for this playback', (tester) async {
     final (player, controller) = await open(tester);
     await press(tester, LogicalKeyboardKey.arrowDown);
     await press(tester, LogicalKeyboardKey.arrowRight);
 
     await press(tester, LogicalKeyboardKey.escape);
-    await tester.pump();
-    expect(find.text(t.pictureTuning.unsavedTitle), findsOneWidget);
-    expect(find.byType(PictureTuningPanel), findsOneWidget);
-
-    await tester.tap(find.text(t.pictureTuning.discard));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await tester.pumpAndSettle();
 
-    expect(player.writes.last, ('target-peak', 'auto'));
-    expect(controller.liveValues, isEmpty);
     expect(find.byType(PictureTuningPanel), findsNothing);
+    expect(controller.liveValues, {'target-peak': '50'});
+    expect(player.writes.last, ('target-peak', '50'));
+    // Nothing was saved anywhere.
+    expect(settings.read(SettingsService.pictureTuningPresets).presets, isEmpty);
+    expect(settings.read(SettingsService.pictureTuningFilmSettings).films, isEmpty);
   });
 
   // Plan 93 Amendment 2 (Adrian on the theater PC, 2026-12-22): only Save
@@ -172,17 +175,64 @@ void main() {
     expect(find.byType(PictureTuningPanel), findsNothing);
   });
 
-  testWidgets('the Close button asks first when there are unsaved edits', (tester) async {
-    await open(tester);
+  testWidgets('the Close button closes without asking and keeps the edits', (tester) async {
+    final (_, controller) = await open(tester);
     await press(tester, LogicalKeyboardKey.arrowDown);
     await press(tester, LogicalKeyboardKey.arrowRight);
 
     await tester.tap(find.byKey(const ValueKey('picture-tuning-close')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PictureTuningPanel), findsNothing);
+    expect(controller.liveValues, {'target-peak': '50'});
+  });
+
+  testWidgets('Save for this film stores the values for this film only, outside the preset list', (tester) async {
+    await open(tester, itemKey: () => 'server-1:film-a');
+    final state = tester.state<PictureTuningPanelState>(find.byType(PictureTuningPanel));
+    expect(find.byKey(const ValueKey('picture-tuning-forget-film')), findsNothing);
+    final presetsBefore = settings.read(SettingsService.pictureTuningPresets);
+
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    await tester.runAsync(state.saveForFilm);
     await tester.pump();
 
-    expect(find.text(t.pictureTuning.unsavedTitle), findsOneWidget);
-    expect(find.text(t.pictureTuning.keepForFilm), findsOneWidget);
-    expect(find.byType(PictureTuningPanel), findsOneWidget);
+    final films = settings.read(SettingsService.pictureTuningFilmSettings);
+    expect(films.valuesFor('server-1:film-a'), {'target-peak': '50'});
+    // Never a named preset (Adrian: the list would grow without end).
+    final presetsAfter = settings.read(SettingsService.pictureTuningPresets);
+    expect(presetsAfter.names, presetsBefore.names);
+    expect(presetsAfter.presets, isEmpty);
+    expect(find.byKey(const ValueKey('picture-tuning-film-own')), findsOneWidget);
+    expect(find.byKey(const ValueKey('picture-tuning-forget-film')), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Forget this film puts the preset look back and drops the film', (tester) async {
+    await tester.runAsync(
+      () => settings.write(
+        SettingsService.pictureTuningFilmSettings,
+        const PictureTuningFilmSettings().withFilm('server-1:film-a', {'target-peak': '80'}),
+      ),
+    );
+    final (player, controller) = await open(tester, itemKey: () => 'server-1:film-a');
+    expect(controller.liveValues, {'target-peak': '80'});
+    expect(find.byKey(const ValueKey('picture-tuning-film-own')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('picture-tuning-forget-film')));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pumpAndSettle();
+
+    expect(settings.read(SettingsService.pictureTuningFilmSettings).films, isEmpty);
+    expect(controller.liveValues, isEmpty);
+    expect(player.writes.last, ('target-peak', 'auto'));
+    expect(find.byKey(const ValueKey('picture-tuning-film-own')), findsNothing);
+  });
+
+  testWidgets('without an item there is no Save for this film', (tester) async {
+    await open(tester);
+    expect(find.byKey(const ValueKey('picture-tuning-save-film')), findsNothing);
   });
 
   testWidgets("the theater remote's Back (browser back on Windows) closes it", (tester) async {

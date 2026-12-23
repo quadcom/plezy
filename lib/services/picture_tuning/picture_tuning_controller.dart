@@ -16,10 +16,14 @@ import 'picture_tuning_presets.dart';
 /// ever writes properties a preset (or the panel) sets: with no preset, mpv
 /// keeps exactly the values Plezy and the custom config gave it.
 class PictureTuningController {
-  PictureTuningController({required this.player, required this.settings});
+  PictureTuningController({required this.player, required this.settings, this.itemKey});
 
   final Player player;
   final SettingsService settings;
+
+  /// The global key of the item playing now, for "Save for this film" (plan 93
+  /// Amendment 3); null turns per-film settings off.
+  final String? Function()? itemKey;
 
   static final Expando<PictureTuningController> _byPlayer = Expando('PictureTuningController');
 
@@ -54,8 +58,34 @@ class PictureTuningController {
 
   Future<void> savePresets(PictureTuningPresets value) => settings.write(SettingsService.pictureTuningPresets, value);
 
-  /// The saved values of the active preset for the content playing now.
+  PictureTuningFilmSettings get filmSettings => settings.read(SettingsService.pictureTuningFilmSettings);
+
+  Future<void> saveFilmSettings(PictureTuningFilmSettings value) =>
+      settings.write(SettingsService.pictureTuningFilmSettings, value);
+
+  /// The item playing now, or null when per-film settings can't apply.
+  String? get currentItemKey => itemKey?.call();
+
+  /// Whether the film playing now has its own saved values.
+  bool get currentFilmHasOwnSettings => filmSettings.has(currentItemKey);
+
+  /// The active preset's values for this content type, with this film's own
+  /// values on top: what the tuner applies when the film starts.
+  Map<String, String> _savedFor(PictureContentType type) => {
+    ...presets.activePreset.valuesFor(type),
+    ...filmSettings.valuesFor(currentItemKey),
+  };
+
+  /// The saved look for what is playing now (type preset + this film's own).
   Map<String, String> savedValuesForCurrent() {
+    final type = contentType.value;
+    if (type == null) return const {};
+    return _savedFor(type);
+  }
+
+  /// The active preset's values for the content playing now, without this
+  /// film's own values ("Forget this film's settings" goes back to these).
+  Map<String, String> presetValuesForCurrent() {
     final type = contentType.value;
     if (type == null) return const {};
     return presets.activePreset.valuesFor(type);
@@ -93,10 +123,13 @@ class PictureTuningController {
       final type = await _detectContentType();
       if (_disposed || generation != _fileGeneration) return;
       contentType.value = type;
-      final values = presets.activePreset.valuesFor(type);
+      // Each new file starts from what is saved: edits made during the last
+      // one were for that playback only (Amendment 3).
+      final values = _savedFor(type);
       if (values.isEmpty && _live.isEmpty) return;
       await _applyInternal(values);
-      appLogger.d('Picture tuner: applied "${presets.active}" for ${type.name} (${values.length} values)');
+      final own = currentFilmHasOwnSettings ? ' + this film\'s own' : '';
+      appLogger.d('Picture tuner: applied "${presets.active}"$own for ${type.name} (${values.length} values)');
     });
   }
 

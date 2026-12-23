@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -65,7 +64,6 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   Map<String, String> _edits = const {};
   bool _comparingSaved = false;
   bool _showCurve = false;
-  bool _confirmingExit = false;
 
   double? _gpuMs;
   double? _budgetMs;
@@ -85,7 +83,6 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   String get helpProperty => _helpProperty;
 
   final FocusNode _firstRowFocus = FocusNode(debugLabel: 'PictureTuningFirstRow');
-  final FocusNode _firstConfirmFocus = FocusNode(debugLabel: 'PictureTuningConfirm');
 
   @visibleForTesting
   Map<String, String> get edits => _edits;
@@ -93,8 +90,6 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   PictureContentType? get _type => _controller.contentType.value;
 
   Map<String, String> get _saved => _controller.savedValuesForCurrent();
-
-  bool get _dirty => !mapEquals(_edits, _saved);
 
   @override
   void initState() {
@@ -129,7 +124,6 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     // what the panel last showed as "A".
     if (_comparingSaved) unawaited(_controller.applyLive(_edits));
     _firstRowFocus.dispose();
-    _firstConfirmFocus.dispose();
     super.dispose();
   }
 
@@ -291,6 +285,33 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     OverlaySheetController.maybeOf(context)?.refocus();
   }
 
+  /// Stores what is on screen now for this film only; it comes back every time
+  /// this film plays, over its content-type preset (plan 93 Amendment 3).
+  /// Never added to the preset list.
+  @visibleForTesting
+  Future<void> saveForFilm() async {
+    final key = _controller.currentItemKey;
+    if (_type == null || key == null) return;
+    await _controller.saveFilmSettings(_controller.filmSettings.withFilm(key, _edits));
+    if (!mounted) return;
+    setState(() {});
+    showSuccessSnackBar(context, t.pictureTuning.savedForFilm);
+  }
+
+  /// Drops this film's own values and shows its content-type preset again.
+  @visibleForTesting
+  Future<void> forgetFilm() async {
+    final key = _controller.currentItemKey;
+    if (key == null) return;
+    await _controller.saveFilmSettings(_controller.filmSettings.without(key));
+    await _replaceEdits(_controller.presetValuesForCurrent());
+    if (!mounted) return;
+    showSuccessSnackBar(context, t.pictureTuning.forgotFilm);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_hasFocusInside) _firstRowFocus.requestFocus();
+    });
+  }
+
   // ---- Leaving -------------------------------------------------------------
 
   void _close() => OverlaySheetController.maybeOf(context)?.close();
@@ -300,36 +321,13 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     return focused != null && focused.findAncestorStateOfType<PictureTuningPanelState>() == this;
   }
 
+  /// Close and Back just close: whatever is on screen stays for the rest of
+  /// this playback and is gone when it stops (Adrian, 2026-12-22, Amendment 3).
+  /// Saving is only ever the Save buttons.
   void _onBack() {
-    if (_confirmingExit) {
-      setState(() => _confirmingExit = false);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _firstRowFocus.requestFocus();
-      });
-      return;
-    }
-    if (_dirty || _comparingSaved) {
-      setState(() => _confirmingExit = true);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _firstConfirmFocus.requestFocus();
-      });
-      return;
-    }
-    _close();
-  }
-
-  Future<void> _saveAndClose() async {
-    await save();
-    _close();
-  }
-
-  Future<void> _discardAndClose() async {
-    await _replaceEdits(_saved);
-    _close();
-  }
-
-  Future<void> _keepAndClose() async {
-    if (_comparingSaved) await _replaceEdits(_edits);
+    // A comparison showing the saved look goes back to the edits first, so the
+    // picture that stays is the one the user tuned (dispose does the write).
+    if (_comparingSaved) setState(() => _comparingSaved = false);
     _close();
   }
 
@@ -437,6 +435,8 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     final presets = _controller.presets;
     final saved = _saved;
     final type = _type;
+    final itemKey = _controller.currentItemKey;
+    final filmHasOwn = _controller.currentFilmHasOwnSettings;
 
     final rows = <Widget>[];
     rows.add(_GroupHeader(label: t.pictureTuning.preset));
@@ -509,8 +509,8 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
                         style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600),
                       ),
                     ),
-                    // A way out besides Save (Adrian, 2026-12-22; plan 93 Amendment 2).
-                    // Unsaved edits ask first, as Back does.
+                    // A way out besides Save (plan 93 Amendment 2); it keeps the
+                    // edits for this playback only (Amendment 3).
                     _PanelButton(
                       key: const ValueKey('picture-tuning-close'),
                       label: t.common.close,
@@ -565,30 +565,53 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
                   border: Border(top: BorderSide(color: _line)),
                 ),
                 child: FocusTraversalGroup(
-                  child: _confirmingExit
-                      ? _buildConfirm()
-                      : Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            _PanelButton(
-                              label: t.pictureTuning.compare,
-                              onPressed: _toggleCompare,
-                              active: _comparingSaved,
-                            ),
-                            _PanelButton(label: t.pictureTuning.showCurve, onPressed: _toggleCurve, active: _showCurve),
-                            _PanelButton(
-                              label: t.pictureTuning.save,
-                              primary: true,
-                              onPressed: type == null ? null : save,
-                            ),
-                            _PanelButton(label: t.pictureTuning.saveAs, onPressed: type == null ? null : _saveAs),
-                            _PanelButton(label: t.pictureTuning.reset, onPressed: _resetAll),
-                            if (widget.onCalibrate case final onCalibrate?)
-                              if (widget.calibrateLabel case final label?)
-                                _PanelButton(label: label, onPressed: () async => onCalibrate()),
-                          ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (filmHasOwn) ...[
+                        Text(
+                          t.pictureTuning.filmHasOwn,
+                          key: const ValueKey('picture-tuning-film-own'),
+                          style: const TextStyle(color: _amber, fontSize: 14),
                         ),
+                        const SizedBox(height: 8),
+                      ],
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          _PanelButton(
+                            label: t.pictureTuning.compare,
+                            onPressed: _toggleCompare,
+                            active: _comparingSaved,
+                          ),
+                          _PanelButton(label: t.pictureTuning.showCurve, onPressed: _toggleCurve, active: _showCurve),
+                          _PanelButton(
+                            label: t.pictureTuning.save,
+                            primary: true,
+                            onPressed: type == null ? null : save,
+                          ),
+                          _PanelButton(label: t.pictureTuning.saveAs, onPressed: type == null ? null : _saveAs),
+                          if (itemKey != null)
+                            _PanelButton(
+                              key: const ValueKey('picture-tuning-save-film'),
+                              label: t.pictureTuning.saveForFilm,
+                              onPressed: type == null ? null : saveForFilm,
+                            ),
+                          if (filmHasOwn)
+                            _PanelButton(
+                              key: const ValueKey('picture-tuning-forget-film'),
+                              label: t.pictureTuning.forgetFilm,
+                              onPressed: forgetFilm,
+                            ),
+                          _PanelButton(label: t.pictureTuning.reset, onPressed: _resetAll),
+                          if (widget.onCalibrate case final onCalibrate?)
+                            if (widget.calibrateLabel case final label?)
+                              _PanelButton(label: label, onPressed: () async => onCalibrate()),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Padding(
@@ -599,30 +622,6 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildConfirm() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(t.pictureTuning.unsavedTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            _PanelButton(
-              focusNode: _firstConfirmFocus,
-              label: t.pictureTuning.save,
-              primary: true,
-              onPressed: _type == null ? null : _saveAndClose,
-            ),
-            _PanelButton(label: t.pictureTuning.keepForFilm, onPressed: _keepAndClose),
-            _PanelButton(label: t.pictureTuning.discard, onPressed: _discardAndClose),
-          ],
-        ),
-      ],
     );
   }
 }
@@ -820,7 +819,6 @@ class _PanelButton extends StatefulWidget {
     required this.onPressed,
     this.primary = false,
     this.active = false,
-    this.focusNode,
     this.icon,
   });
 
@@ -831,7 +829,6 @@ class _PanelButton extends StatefulWidget {
   final Future<void> Function()? onPressed;
   final bool primary;
   final bool active;
-  final FocusNode? focusNode;
 
   @override
   State<_PanelButton> createState() => _PanelButtonState();
@@ -861,7 +858,6 @@ class _PanelButtonState extends State<_PanelButton> {
       foreground = widget.active ? _amber : _text;
     }
     return Focus(
-      focusNode: widget.focusNode,
       canRequestFocus: enabled,
       onKeyEvent: (_, event) => handleOneShotSelect(event, _press),
       onFocusChange: (focused) => setState(() => _focused = focused),

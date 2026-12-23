@@ -2132,13 +2132,15 @@ class _Translations$pictureTuning$ja extends Translations$pictureTuning$en {
 	@override String get showCurve => 'カーブを表示';
 	@override String get save => '保存';
 	@override String get saveAs => '名前を付けて保存…';
+	@override String get saveForFilm => 'この作品用に保存';
+	@override String get forgetFilm => 'この作品の設定を削除';
+	@override String get filmHasOwn => 'この作品には専用の設定があります';
+	@override String get savedForFilm => 'この作品用に保存しました';
+	@override String get forgotFilm => 'この作品の設定を削除しました';
 	@override String get saveAsTitle => '新しいプリセットとして保存';
 	@override String get presetName => 'プリセット名';
 	@override String get reset => 'リセット';
 	@override String saved({required Object name}) => '${name} に保存しました';
-	@override String get unsavedTitle => 'この変更を残しますか?';
-	@override String get keepForFilm => 'この作品だけ残す';
-	@override String get discard => '破棄';
 	@override String get okResetsHint => '数値で OK を押すと既定に戻ります';
 	@override String get mostUseful => 'よく使う設定';
 	@override String get advanced => '詳細設定';
@@ -4956,13 +4958,15 @@ extension on TranslationsJa {
 			'pictureTuning.showCurve' => 'カーブを表示',
 			'pictureTuning.save' => '保存',
 			'pictureTuning.saveAs' => '名前を付けて保存…',
+			'pictureTuning.saveForFilm' => 'この作品用に保存',
+			'pictureTuning.forgetFilm' => 'この作品の設定を削除',
+			'pictureTuning.filmHasOwn' => 'この作品には専用の設定があります',
+			'pictureTuning.savedForFilm' => 'この作品用に保存しました',
+			'pictureTuning.forgotFilm' => 'この作品の設定を削除しました',
 			'pictureTuning.saveAsTitle' => '新しいプリセットとして保存',
 			'pictureTuning.presetName' => 'プリセット名',
 			'pictureTuning.reset' => 'リセット',
 			'pictureTuning.saved' => ({required Object name}) => '${name} に保存しました',
-			'pictureTuning.unsavedTitle' => 'この変更を残しますか?',
-			'pictureTuning.keepForFilm' => 'この作品だけ残す',
-			'pictureTuning.discard' => '破棄',
 			'pictureTuning.okResetsHint' => '数値で OK を押すと既定に戻ります',
 			'pictureTuning.mostUseful' => 'よく使う設定',
 			'pictureTuning.advanced' => '詳細設定',
@@ -5076,10 +5080,10 @@ extension on TranslationsJa {
 			'calibration.checklist.enhancersTitle' => '画質補正をオフ',
 			'calibration.checklist.enhancersWhy' => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。',
 			'calibration.checklist.colourTempTitle' => '色温度 D65',
-			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',
 			'calibration.checklist.spaceWhy' => '次に選ぶターゲットと一致させる必要があります。別のターゲットを選ぶ場合は変更してください。',
 			'calibration.checklist.darkWhy' => 'スクリーンに光が当たると、黒が明るすぎて測定されます。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy の HDR 出力：${state}',

@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$hu extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Görbe mutatása';
 	@override String get save => 'Mentés';
 	@override String get saveAs => 'Mentés másként…';
+	@override String get saveForFilm => 'Mentés ehhez a filmhez';
+	@override String get forgetFilm => 'A film beállításainak elfelejtése';
+	@override String get filmHasOwn => 'Ennek a filmnek saját beállításai vannak';
+	@override String get savedForFilm => 'Elmentve ehhez a filmhez';
+	@override String get forgotFilm => 'A film beállításai törölve';
 	@override String get saveAsTitle => 'Mentés új előbeállításként';
 	@override String get presetName => 'Előbeállítás neve';
 	@override String get reset => 'Visszaállítás';
 	@override String saved({required Object name}) => 'Mentve ide: ${name}';
-	@override String get unsavedTitle => 'Megtartod a módosításokat?';
-	@override String get keepForFilm => 'Megtartás ehhez a filmhez';
-	@override String get discard => 'Elvetés';
 	@override String get okResetsHint => 'Az OK egy számon visszaállítja az alapértékre';
 	@override String get mostUseful => 'Leghasznosabb';
 	@override String get advanced => 'Haladó';
@@ -4966,13 +4968,15 @@ extension on TranslationsHu {
 			'pictureTuning.showCurve' => 'Görbe mutatása',
 			'pictureTuning.save' => 'Mentés',
 			'pictureTuning.saveAs' => 'Mentés másként…',
+			'pictureTuning.saveForFilm' => 'Mentés ehhez a filmhez',
+			'pictureTuning.forgetFilm' => 'A film beállításainak elfelejtése',
+			'pictureTuning.filmHasOwn' => 'Ennek a filmnek saját beállításai vannak',
+			'pictureTuning.savedForFilm' => 'Elmentve ehhez a filmhez',
+			'pictureTuning.forgotFilm' => 'A film beállításai törölve',
 			'pictureTuning.saveAsTitle' => 'Mentés új előbeállításként',
 			'pictureTuning.presetName' => 'Előbeállítás neve',
 			'pictureTuning.reset' => 'Visszaállítás',
 			'pictureTuning.saved' => ({required Object name}) => 'Mentve ide: ${name}',
-			'pictureTuning.unsavedTitle' => 'Megtartod a módosításokat?',
-			'pictureTuning.keepForFilm' => 'Megtartás ehhez a filmhez',
-			'pictureTuning.discard' => 'Elvetés',
 			'pictureTuning.okResetsHint' => 'Az OK egy számon visszaállítja az alapértékre',
 			'pictureTuning.mostUseful' => 'Leghasznosabb',
 			'pictureTuning.advanced' => 'Haladó',
@@ -5086,10 +5090,10 @@ extension on TranslationsHu {
 			'calibration.checklist.enhancersTitle' => 'Képjavítók ki',
 			'calibration.checklist.enhancersWhy' => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.',
 			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
-			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Egyezniük kell a következőnek választott céllal. Változtasd meg őket, ha más célt választasz.',
 			'calibration.checklist.darkWhy' => 'A vászonra eső fény miatt a fekete túl világosnak mérődik.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'A Plezy HDR kimenete: ${state}',

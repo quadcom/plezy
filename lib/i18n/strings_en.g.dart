@@ -6075,6 +6075,21 @@ class Translations$pictureTuning$en {
 	/// en: 'Save as…'
 	String get saveAs => 'Save as…';
 
+	/// en: 'Save for this film'
+	String get saveForFilm => 'Save for this film';
+
+	/// en: 'Forget this film's settings'
+	String get forgetFilm => 'Forget this film\'s settings';
+
+	/// en: 'This film has its own settings'
+	String get filmHasOwn => 'This film has its own settings';
+
+	/// en: 'Saved for this film'
+	String get savedForFilm => 'Saved for this film';
+
+	/// en: 'This film's settings are forgotten'
+	String get forgotFilm => 'This film\'s settings are forgotten';
+
 	/// en: 'Save as a new preset'
 	String get saveAsTitle => 'Save as a new preset';
 
@@ -6086,15 +6101,6 @@ class Translations$pictureTuning$en {
 
 	/// en: 'Saved to ${name}'
 	String saved({required Object name}) => 'Saved to ${name}';
-
-	/// en: 'Keep these changes?'
-	String get unsavedTitle => 'Keep these changes?';
-
-	/// en: 'Keep for this film'
-	String get keepForFilm => 'Keep for this film';
-
-	/// en: 'Discard'
-	String get discard => 'Discard';
 
 	/// en: 'OK on a number puts it back to the default'
 	String get okResetsHint => 'OK on a number puts it back to the default';
@@ -10594,13 +10600,15 @@ extension on Translations {
 			'pictureTuning.showCurve' => 'Show curve',
 			'pictureTuning.save' => 'Save',
 			'pictureTuning.saveAs' => 'Save as…',
+			'pictureTuning.saveForFilm' => 'Save for this film',
+			'pictureTuning.forgetFilm' => 'Forget this film\'s settings',
+			'pictureTuning.filmHasOwn' => 'This film has its own settings',
+			'pictureTuning.savedForFilm' => 'Saved for this film',
+			'pictureTuning.forgotFilm' => 'This film\'s settings are forgotten',
 			'pictureTuning.saveAsTitle' => 'Save as a new preset',
 			'pictureTuning.presetName' => 'Preset name',
 			'pictureTuning.reset' => 'Reset',
 			'pictureTuning.saved' => ({required Object name}) => 'Saved to ${name}',
-			'pictureTuning.unsavedTitle' => 'Keep these changes?',
-			'pictureTuning.keepForFilm' => 'Keep for this film',
-			'pictureTuning.discard' => 'Discard',
 			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default',
 			'pictureTuning.mostUseful' => 'Most useful',
 			'pictureTuning.advanced' => 'Advanced',

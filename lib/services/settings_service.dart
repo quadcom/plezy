@@ -926,6 +926,16 @@ class SettingsService extends BaseSharedPreferencesService {
     decode: PictureTuningPresets.fromJson,
   );
 
+  /// Picture tuner values saved for single films ("Save for this film", plan 93
+  /// Amendment 3), kept apart from the presets so they never crowd the preset
+  /// list. Device-local, never exported.
+  static final pictureTuningFilmSettings = JsonPref<PictureTuningFilmSettings>(
+    'picture_tuning_film_settings',
+    defaultValue: PictureTuningFilmSettings.empty,
+    encode: (v) => json.encode(v.toJson()),
+    decode: PictureTuningFilmSettings.fromJson,
+  );
+
   /// The last projector calibration (PLAN_SHA_95), for the set-up screen's
   /// "Last calibration" line. Device-local, like the presets it wrote into.
   static final lastCalibration = JsonPref<CalibrationSummary?>(
@@ -1534,6 +1544,7 @@ class SettingsService extends BaseSharedPreferencesService {
     receiverMaxVolume,
     advancedPicture,
     pictureTuningPresets,
+    pictureTuningFilmSettings,
     lastCalibration,
     calibrationChecklistDone,
   ];

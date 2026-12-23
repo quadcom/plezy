@@ -2132,13 +2132,15 @@ class Translations$pictureTuning$zh extends Translations$pictureTuning$en {
 	@override String get showCurve => '显示曲线';
 	@override String get save => '保存';
 	@override String get saveAs => '另存为…';
+	@override String get saveForFilm => '为这部影片保存';
+	@override String get forgetFilm => '忘记这部影片的设置';
+	@override String get filmHasOwn => '这部影片有自己的设置';
+	@override String get savedForFilm => '已为这部影片保存';
+	@override String get forgotFilm => '已忘记这部影片的设置';
 	@override String get saveAsTitle => '另存为新预设';
 	@override String get presetName => '预设名称';
 	@override String get reset => '重置';
 	@override String saved({required Object name}) => '已保存到 ${name}';
-	@override String get unsavedTitle => '保留这些修改吗?';
-	@override String get keepForFilm => '仅本片保留';
-	@override String get discard => '放弃';
 	@override String get okResetsHint => '在数值上按 OK 可恢复默认';
 	@override String get mostUseful => '最常用';
 	@override String get advanced => '高级';
@@ -4956,13 +4958,15 @@ extension on TranslationsZh {
 			'pictureTuning.showCurve' => '显示曲线',
 			'pictureTuning.save' => '保存',
 			'pictureTuning.saveAs' => '另存为…',
+			'pictureTuning.saveForFilm' => '为这部影片保存',
+			'pictureTuning.forgetFilm' => '忘记这部影片的设置',
+			'pictureTuning.filmHasOwn' => '这部影片有自己的设置',
+			'pictureTuning.savedForFilm' => '已为这部影片保存',
+			'pictureTuning.forgotFilm' => '已忘记这部影片的设置',
 			'pictureTuning.saveAsTitle' => '另存为新预设',
 			'pictureTuning.presetName' => '预设名称',
 			'pictureTuning.reset' => '重置',
 			'pictureTuning.saved' => ({required Object name}) => '已保存到 ${name}',
-			'pictureTuning.unsavedTitle' => '保留这些修改吗?',
-			'pictureTuning.keepForFilm' => '仅本片保留',
-			'pictureTuning.discard' => '放弃',
 			'pictureTuning.okResetsHint' => '在数值上按 OK 可恢复默认',
 			'pictureTuning.mostUseful' => '最常用',
 			'pictureTuning.advanced' => '高级',
@@ -5076,10 +5080,10 @@ extension on TranslationsZh {
 			'calibration.checklist.enhancersTitle' => '关闭画面增强',
 			'calibration.checklist.enhancersWhy' => '它们会改变测试色块，Plezy 会校正错的东西。',
 			'calibration.checklist.colourTempTitle' => '色温 D65',
-			'calibration.checklist.colourTempWhy' => 'D65 是电影制作所用的白色。',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空间 ${space}，伽马 ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 是电影制作所用的白色。',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空间 ${space}，伽马 ${gamma}',
 			'calibration.checklist.spaceWhy' => '必须与你接下来选择的目标一致。如果选择其他目标，请更改。',
 			'calibration.checklist.darkWhy' => '照在屏幕上的光会让黑色测得过亮。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 输出：${state}',

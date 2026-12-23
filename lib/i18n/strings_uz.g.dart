@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$uz extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Egri chiziqni ko\'rsatish';
 	@override String get save => 'Saqlash';
 	@override String get saveAs => 'Boshqacha saqlash…';
+	@override String get saveForFilm => 'Shu film uchun saqlash';
+	@override String get forgetFilm => 'Shu film sozlamalarini unutish';
+	@override String get filmHasOwn => 'Bu filmning o‘z sozlamalari bor';
+	@override String get savedForFilm => 'Shu film uchun saqlandi';
+	@override String get forgotFilm => 'Shu film sozlamalari unutildi';
 	@override String get saveAsTitle => 'Yangi andoza sifatida saqlash';
 	@override String get presetName => 'Andoza nomi';
 	@override String get reset => 'Tiklash';
 	@override String saved({required Object name}) => '${name} ga saqlandi';
-	@override String get unsavedTitle => 'Bu o\'zgarishlar qolsinmi?';
-	@override String get keepForFilm => 'Bu film uchun qoldirish';
-	@override String get discard => 'Bekor qilish';
 	@override String get okResetsHint => 'Raqamda OK uni standartga qaytaradi';
 	@override String get mostUseful => 'Eng foydali';
 	@override String get advanced => 'Kengaytirilgan';
@@ -4966,13 +4968,15 @@ extension on TranslationsUz {
 			'pictureTuning.showCurve' => 'Egri chiziqni ko\'rsatish',
 			'pictureTuning.save' => 'Saqlash',
 			'pictureTuning.saveAs' => 'Boshqacha saqlash…',
+			'pictureTuning.saveForFilm' => 'Shu film uchun saqlash',
+			'pictureTuning.forgetFilm' => 'Shu film sozlamalarini unutish',
+			'pictureTuning.filmHasOwn' => 'Bu filmning o‘z sozlamalari bor',
+			'pictureTuning.savedForFilm' => 'Shu film uchun saqlandi',
+			'pictureTuning.forgotFilm' => 'Shu film sozlamalari unutildi',
 			'pictureTuning.saveAsTitle' => 'Yangi andoza sifatida saqlash',
 			'pictureTuning.presetName' => 'Andoza nomi',
 			'pictureTuning.reset' => 'Tiklash',
 			'pictureTuning.saved' => ({required Object name}) => '${name} ga saqlandi',
-			'pictureTuning.unsavedTitle' => 'Bu o\'zgarishlar qolsinmi?',
-			'pictureTuning.keepForFilm' => 'Bu film uchun qoldirish',
-			'pictureTuning.discard' => 'Bekor qilish',
 			'pictureTuning.okResetsHint' => 'Raqamda OK uni standartga qaytaradi',
 			'pictureTuning.mostUseful' => 'Eng foydali',
 			'pictureTuning.advanced' => 'Kengaytirilgan',
@@ -5086,10 +5090,10 @@ extension on TranslationsUz {
 			'calibration.checklist.enhancersTitle' => 'Tasvir yaxshilagichlari o\'chiq',
 			'calibration.checklist.enhancersWhy' => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.',
 			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
-			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Keyin tanlaydigan maqsadga mos bo\'lishi kerak. Boshqa maqsad tanlasangiz, o\'zgartiring.',
 			'calibration.checklist.darkWhy' => 'Ekranga tushgan yorug\'lik qorani juda och o\'lchatadi.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR chiqishi: ${state}',

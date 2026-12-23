@@ -2156,13 +2156,15 @@ class _Translations$pictureTuning$pl extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Pokaż krzywą';
 	@override String get save => 'Zapisz';
 	@override String get saveAs => 'Zapisz jako…';
+	@override String get saveForFilm => 'Zapisz dla tego filmu';
+	@override String get forgetFilm => 'Zapomnij ustawienia tego filmu';
+	@override String get filmHasOwn => 'Ten film ma własne ustawienia';
+	@override String get savedForFilm => 'Zapisano dla tego filmu';
+	@override String get forgotFilm => 'Ustawienia tego filmu zostały zapomniane';
 	@override String get saveAsTitle => 'Zapisz jako nowe ustawienie';
 	@override String get presetName => 'Nazwa ustawienia';
 	@override String get reset => 'Resetuj';
 	@override String saved({required Object name}) => 'Zapisano w ${name}';
-	@override String get unsavedTitle => 'Zachować te zmiany?';
-	@override String get keepForFilm => 'Zachowaj dla tego filmu';
-	@override String get discard => 'Odrzuć';
 	@override String get okResetsHint => 'OK na liczbie przywraca wartość domyślną';
 	@override String get mostUseful => 'Najbardziej przydatne';
 	@override String get advanced => 'Zaawansowane';
@@ -4986,13 +4988,15 @@ extension on TranslationsPl {
 			'pictureTuning.showCurve' => 'Pokaż krzywą',
 			'pictureTuning.save' => 'Zapisz',
 			'pictureTuning.saveAs' => 'Zapisz jako…',
+			'pictureTuning.saveForFilm' => 'Zapisz dla tego filmu',
+			'pictureTuning.forgetFilm' => 'Zapomnij ustawienia tego filmu',
+			'pictureTuning.filmHasOwn' => 'Ten film ma własne ustawienia',
+			'pictureTuning.savedForFilm' => 'Zapisano dla tego filmu',
+			'pictureTuning.forgotFilm' => 'Ustawienia tego filmu zostały zapomniane',
 			'pictureTuning.saveAsTitle' => 'Zapisz jako nowe ustawienie',
 			'pictureTuning.presetName' => 'Nazwa ustawienia',
 			'pictureTuning.reset' => 'Resetuj',
 			'pictureTuning.saved' => ({required Object name}) => 'Zapisano w ${name}',
-			'pictureTuning.unsavedTitle' => 'Zachować te zmiany?',
-			'pictureTuning.keepForFilm' => 'Zachowaj dla tego filmu',
-			'pictureTuning.discard' => 'Odrzuć',
 			'pictureTuning.okResetsHint' => 'OK na liczbie przywraca wartość domyślną',
 			'pictureTuning.mostUseful' => 'Najbardziej przydatne',
 			'pictureTuning.advanced' => 'Zaawansowane',
@@ -5106,10 +5110,10 @@ extension on TranslationsPl {
 			'calibration.checklist.enhancersTitle' => 'Ulepszacze obrazu wyłączone',
 			'calibration.checklist.enhancersWhy' => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.',
 			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',
-			'calibration.checklist.colourTempWhy' => 'D65 to biel, dla której robi się filmy.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 to biel, dla której robi się filmy.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Muszą pasować do celu, który wybierzesz dalej. Zmień je, jeśli wybierzesz inny cel.',
 			'calibration.checklist.darkWhy' => 'Światło padające na ekran sprawia, że czerń mierzy się za jasno.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Wyjście HDR w Plezy: ${state}',

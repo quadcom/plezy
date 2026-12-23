@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$az extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Əyrini göstər';
 	@override String get save => 'Saxla';
 	@override String get saveAs => 'Fərqli saxla…';
+	@override String get saveForFilm => 'Bu film üçün saxla';
+	@override String get forgetFilm => 'Bu filmin ayarlarını unut';
+	@override String get filmHasOwn => 'Bu filmin öz ayarları var';
+	@override String get savedForFilm => 'Bu film üçün saxlanıldı';
+	@override String get forgotFilm => 'Bu filmin ayarları unudulub';
 	@override String get saveAsTitle => 'Yeni hazır ayar kimi saxla';
 	@override String get presetName => 'Hazır ayarın adı';
 	@override String get reset => 'Sıfırla';
 	@override String saved({required Object name}) => '${name} daxilində saxlandı';
-	@override String get unsavedTitle => 'Bu dəyişikliklər qalsın?';
-	@override String get keepForFilm => 'Bu film üçün saxla';
-	@override String get discard => 'İmtina et';
 	@override String get okResetsHint => 'Rəqəmdə OK onu standarta qaytarır';
 	@override String get mostUseful => 'Ən faydalı';
 	@override String get advanced => 'Ətraflı';
@@ -4966,13 +4968,15 @@ extension on TranslationsAz {
 			'pictureTuning.showCurve' => 'Əyrini göstər',
 			'pictureTuning.save' => 'Saxla',
 			'pictureTuning.saveAs' => 'Fərqli saxla…',
+			'pictureTuning.saveForFilm' => 'Bu film üçün saxla',
+			'pictureTuning.forgetFilm' => 'Bu filmin ayarlarını unut',
+			'pictureTuning.filmHasOwn' => 'Bu filmin öz ayarları var',
+			'pictureTuning.savedForFilm' => 'Bu film üçün saxlanıldı',
+			'pictureTuning.forgotFilm' => 'Bu filmin ayarları unudulub',
 			'pictureTuning.saveAsTitle' => 'Yeni hazır ayar kimi saxla',
 			'pictureTuning.presetName' => 'Hazır ayarın adı',
 			'pictureTuning.reset' => 'Sıfırla',
 			'pictureTuning.saved' => ({required Object name}) => '${name} daxilində saxlandı',
-			'pictureTuning.unsavedTitle' => 'Bu dəyişikliklər qalsın?',
-			'pictureTuning.keepForFilm' => 'Bu film üçün saxla',
-			'pictureTuning.discard' => 'İmtina et',
 			'pictureTuning.okResetsHint' => 'Rəqəmdə OK onu standarta qaytarır',
 			'pictureTuning.mostUseful' => 'Ən faydalı',
 			'pictureTuning.advanced' => 'Ətraflı',
@@ -5086,10 +5090,10 @@ extension on TranslationsAz {
 			'calibration.checklist.enhancersTitle' => 'Şəkil yaxşılaşdırıcıları söndürülüb',
 			'calibration.checklist.enhancersWhy' => 'Onlar test sahələrini dəyişir, Plezy səhv şeyi düzəldərdi.',
 			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',
-			'calibration.checklist.colourTempWhy' => 'D65 filmlərin hazırlandığı ağdır.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rəng fəzası ${space}, qamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 filmlərin hazırlandığı ağdır.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rəng fəzası ${space}, qamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Növbəti seçəcəyin hədəfə uyğun olmalıdır. Başqa hədəf seçsən, bunları dəyiş.',
 			'calibration.checklist.darkWhy' => 'Ekrana düşən işıq qaranın çox açıq ölçülməsinə səbəb olur.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR çıxışı: ${state}',

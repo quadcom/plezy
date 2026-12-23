@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$nb extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Vis kurve';
 	@override String get save => 'Lagre';
 	@override String get saveAs => 'Lagre som…';
+	@override String get saveForFilm => 'Lagre for denne filmen';
+	@override String get forgetFilm => 'Glem innstillingene for denne filmen';
+	@override String get filmHasOwn => 'Denne filmen har egne innstillinger';
+	@override String get savedForFilm => 'Lagret for denne filmen';
+	@override String get forgotFilm => 'Innstillingene for denne filmen er glemt';
 	@override String get saveAsTitle => 'Lagre som ny forhåndsinnstilling';
 	@override String get presetName => 'Navn på forhåndsinnstilling';
 	@override String get reset => 'Tilbakestill';
 	@override String saved({required Object name}) => 'Lagret i ${name}';
-	@override String get unsavedTitle => 'Beholde disse endringene?';
-	@override String get keepForFilm => 'Behold for denne filmen';
-	@override String get discard => 'Forkast';
 	@override String get okResetsHint => 'OK på et tall setter det tilbake til standard';
 	@override String get mostUseful => 'Mest nyttig';
 	@override String get advanced => 'Avansert';
@@ -4966,13 +4968,15 @@ extension on TranslationsNb {
 			'pictureTuning.showCurve' => 'Vis kurve',
 			'pictureTuning.save' => 'Lagre',
 			'pictureTuning.saveAs' => 'Lagre som…',
+			'pictureTuning.saveForFilm' => 'Lagre for denne filmen',
+			'pictureTuning.forgetFilm' => 'Glem innstillingene for denne filmen',
+			'pictureTuning.filmHasOwn' => 'Denne filmen har egne innstillinger',
+			'pictureTuning.savedForFilm' => 'Lagret for denne filmen',
+			'pictureTuning.forgotFilm' => 'Innstillingene for denne filmen er glemt',
 			'pictureTuning.saveAsTitle' => 'Lagre som ny forhåndsinnstilling',
 			'pictureTuning.presetName' => 'Navn på forhåndsinnstilling',
 			'pictureTuning.reset' => 'Tilbakestill',
 			'pictureTuning.saved' => ({required Object name}) => 'Lagret i ${name}',
-			'pictureTuning.unsavedTitle' => 'Beholde disse endringene?',
-			'pictureTuning.keepForFilm' => 'Behold for denne filmen',
-			'pictureTuning.discard' => 'Forkast',
 			'pictureTuning.okResetsHint' => 'OK på et tall setter det tilbake til standard',
 			'pictureTuning.mostUseful' => 'Mest nyttig',
 			'pictureTuning.advanced' => 'Avansert',
@@ -5086,10 +5090,10 @@ extension on TranslationsNb {
 			'calibration.checklist.enhancersTitle' => 'Bildeforbedringer av',
 			'calibration.checklist.enhancersWhy' => 'De endrer testfeltene, så Plezy ville rettet feil ting.',
 			'calibration.checklist.colourTempTitle' => 'Fargetemperatur D65',
-			'calibration.checklist.colourTempWhy' => 'D65 er det hvite filmer lages for.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Fargerom ${space}, gamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 er det hvite filmer lages for.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Fargerom ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'De må passe målet du velger neste. Endre dem om du velger et annet mål.',
 			'calibration.checklist.darkWhy' => 'Lys på skjermen gjør at svart måles for lyst.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-utgang: ${state}',

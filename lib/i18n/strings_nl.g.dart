@@ -2140,13 +2140,15 @@ class _Translations$pictureTuning$nl extends Translations$pictureTuning$en {
 	@override String get showCurve => 'Kromme tonen';
 	@override String get save => 'Opslaan';
 	@override String get saveAs => 'Opslaan als…';
+	@override String get saveForFilm => 'Opslaan voor deze film';
+	@override String get forgetFilm => 'Instellingen van deze film vergeten';
+	@override String get filmHasOwn => 'Deze film heeft eigen instellingen';
+	@override String get savedForFilm => 'Opgeslagen voor deze film';
+	@override String get forgotFilm => 'Instellingen van deze film zijn vergeten';
 	@override String get saveAsTitle => 'Opslaan als nieuwe voorinstelling';
 	@override String get presetName => 'Naam van voorinstelling';
 	@override String get reset => 'Herstellen';
 	@override String saved({required Object name}) => 'Opgeslagen in ${name}';
-	@override String get unsavedTitle => 'Deze wijzigingen houden?';
-	@override String get keepForFilm => 'Houden voor deze film';
-	@override String get discard => 'Verwerpen';
 	@override String get okResetsHint => 'OK op een getal zet het terug naar de standaard';
 	@override String get mostUseful => 'Meest nuttig';
 	@override String get advanced => 'Geavanceerd';
@@ -4966,13 +4968,15 @@ extension on TranslationsNl {
 			'pictureTuning.showCurve' => 'Kromme tonen',
 			'pictureTuning.save' => 'Opslaan',
 			'pictureTuning.saveAs' => 'Opslaan als…',
+			'pictureTuning.saveForFilm' => 'Opslaan voor deze film',
+			'pictureTuning.forgetFilm' => 'Instellingen van deze film vergeten',
+			'pictureTuning.filmHasOwn' => 'Deze film heeft eigen instellingen',
+			'pictureTuning.savedForFilm' => 'Opgeslagen voor deze film',
+			'pictureTuning.forgotFilm' => 'Instellingen van deze film zijn vergeten',
 			'pictureTuning.saveAsTitle' => 'Opslaan als nieuwe voorinstelling',
 			'pictureTuning.presetName' => 'Naam van voorinstelling',
 			'pictureTuning.reset' => 'Herstellen',
 			'pictureTuning.saved' => ({required Object name}) => 'Opgeslagen in ${name}',
-			'pictureTuning.unsavedTitle' => 'Deze wijzigingen houden?',
-			'pictureTuning.keepForFilm' => 'Houden voor deze film',
-			'pictureTuning.discard' => 'Verwerpen',
 			'pictureTuning.okResetsHint' => 'OK op een getal zet het terug naar de standaard',
 			'pictureTuning.mostUseful' => 'Meest nuttig',
 			'pictureTuning.advanced' => 'Geavanceerd',
@@ -5086,10 +5090,10 @@ extension on TranslationsNl {
 			'calibration.checklist.enhancersTitle' => 'Beeldverbeteraars uit',
 			'calibration.checklist.enhancersWhy' => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.',
 			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
-			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
-			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
+			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',
 			'calibration.checklist.spaceWhy' => 'Deze moeten passen bij het doel dat je hierna kiest. Wijzig ze als je een ander doel kiest.',
 			'calibration.checklist.darkWhy' => 'Licht op het scherm laat zwart te licht meten.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-uitvoer van Plezy: ${state}',

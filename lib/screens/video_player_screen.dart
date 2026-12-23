@@ -2151,7 +2151,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // file, so it always lands on top of the custom config above.
       if (Platform.isWindows && settingsService.read(SettingsService.advancedPicture)) {
         _pictureTuning?.dispose();
-        _pictureTuning = PictureTuningController(player: currentPlayer, settings: settingsService)..attach();
+        _pictureTuning = PictureTuningController(
+          player: currentPlayer,
+          settings: settingsService,
+          itemKey: () => _currentMetadata.globalKey,
+        )..attach();
       }
 
       final maxVolume = settingsService.read(SettingsService.maxVolume);

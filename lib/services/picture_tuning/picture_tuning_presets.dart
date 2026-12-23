@@ -82,6 +82,63 @@ class PictureTuningPreset {
   }
 }
 
+/// Values saved for one film with "Save for this film" (plan 93 Amendment 3),
+/// keyed by the item's global key. Kept apart from the named presets on
+/// purpose: they never show in the preset list (Adrian, 2026-12-22: "The list
+/// could grow to ridiculous levels"); the only place they surface is that
+/// film's own panel. The oldest are dropped past [maxFilms].
+class PictureTuningFilmSettings {
+  static const int maxFilms = 500;
+
+  /// Item key -> the tuner values for that film, oldest first.
+  final Map<String, Map<String, String>> films;
+
+  const PictureTuningFilmSettings([this.films = const {}]);
+
+  static const empty = PictureTuningFilmSettings();
+
+  Map<String, String> valuesFor(String? itemKey) => itemKey == null ? const {} : films[itemKey] ?? const {};
+
+  bool has(String? itemKey) => itemKey != null && (films[itemKey]?.isNotEmpty ?? false);
+
+  /// Stores [values] for [itemKey] (newest last); empty values forget the film.
+  PictureTuningFilmSettings withFilm(String itemKey, Map<String, String> values) {
+    final copy = <String, Map<String, String>>{
+      for (final entry in films.entries)
+        if (entry.key != itemKey) entry.key: entry.value,
+    };
+    if (values.isNotEmpty) copy[itemKey] = Map.unmodifiable(values);
+    while (copy.length > maxFilms) {
+      copy.remove(copy.keys.first);
+    }
+    return PictureTuningFilmSettings(Map.unmodifiable(copy));
+  }
+
+  PictureTuningFilmSettings without(String itemKey) => withFilm(itemKey, const {});
+
+  Map<String, Object?> toJson() => {for (final entry in films.entries) entry.key: Map<String, String>.of(entry.value)};
+
+  static PictureTuningFilmSettings fromJson(Object? raw) {
+    if (raw is! Map) return empty;
+    final out = <String, Map<String, String>>{};
+    for (final entry in raw.entries) {
+      final key = entry.key?.toString();
+      final props = entry.value;
+      if (key == null || key.isEmpty || props is! Map) continue;
+      final clean = <String, String>{};
+      for (final prop in props.entries) {
+        final name = prop.key?.toString();
+        final value = prop.value;
+        // Same guard as the presets: only properties the tuner owns.
+        if (name == null || value == null || !pictureTuningProperties.contains(name)) continue;
+        clean[name] = value.toString();
+      }
+      if (clean.isNotEmpty) out[key] = Map.unmodifiable(clean);
+    }
+    return PictureTuningFilmSettings(Map.unmodifiable(out));
+  }
+}
+
 /// The device's presets and which one every film uses. A device setting, not an
 /// account preference: the theater PC's look must never reach a laptop.
 class PictureTuningPresets {
