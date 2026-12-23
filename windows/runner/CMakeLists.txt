@@ -36,7 +36,7 @@ target_compile_options(simdutf PRIVATE /W0)
 target_link_libraries(${BINARY_NAME} PRIVATE flutter flutter_wrapper_app flutter_wrapper_plugin)
 target_link_libraries(${BINARY_NAME} PRIVATE "dwmapi.lib" "comctl32.lib" "dxgi.lib")
 # C++/WinRT for the Google TV remote voice link (voice/atvv_remote.cpp).
-target_link_libraries(${BINARY_NAME} PRIVATE "windowsapp.lib" "hid.lib")
+target_link_libraries(${BINARY_NAME} PRIVATE "windowsapp.lib" "hid.lib" "ole32.lib")
 target_link_libraries(${BINARY_NAME} PRIVATE "${MPV_LIB_DIR}/libmpv.dll.a")
 target_link_libraries(${BINARY_NAME} PRIVATE simdutf)
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")

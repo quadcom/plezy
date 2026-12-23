@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$da extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Receiverlydstyrke';
 	@override String get description => 'Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver';
-	@override String get enable => 'Send fjernbetjeningens lydstyrke til receiveren';
+	@override String get keysTarget => 'Lydstyrketaster styrer';
+	@override String get targetWindows => 'Windows-lydstyrke';
+	@override String get targetWindowsHint => 'Uden Windows-skrivebordet (biografkiosken) ændrer Plezy selv Windows\' lydstyrke';
+	@override String get targetReceiver => 'Onkyo- eller Integra-receiver';
 	@override String get enableHint => 'Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows';
 	@override String get address => 'Receiverens adresse';
 	@override String get addressHint => 'IP-adresse eller navn, f.eks. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$da extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kunne ikke nå receiveren';
 	@override String get muted => 'Lydløs';
 	@override String badgeLabel({required Object volume}) => 'Receiverlydstyrke ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows-lydstyrke ${volume}';
 	@override String get maxVolume => 'Maksimal lydstyrke';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsDa {
 			'remoteVoice.serverInvalid' => 'Indtast en adresse, der starter med http:// eller https://',
 			'receiverVolume.title' => 'Receiverlydstyrke',
 			'receiverVolume.description' => 'Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver',
-			'receiverVolume.enable' => 'Send fjernbetjeningens lydstyrke til receiveren',
+			'receiverVolume.keysTarget' => 'Lydstyrketaster styrer',
+			'receiverVolume.targetWindows' => 'Windows-lydstyrke',
+			'receiverVolume.targetWindowsHint' => 'Uden Windows-skrivebordet (biografkiosken) ændrer Plezy selv Windows\' lydstyrke',
+			'receiverVolume.targetReceiver' => 'Onkyo- eller Integra-receiver',
 			'receiverVolume.enableHint' => 'Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows',
 			'receiverVolume.address' => 'Receiverens adresse',
 			'receiverVolume.addressHint' => 'IP-adresse eller navn, f.eks. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsDa {
 			'receiverVolume.unreachable' => 'Kunne ikke nå receiveren',
 			'receiverVolume.muted' => 'Lydløs',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverlydstyrke ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows-lydstyrke ${volume}',
 			'receiverVolume.maxVolume' => 'Maksimal lydstyrke',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy skruer aldrig receiveren op over ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsDa {
 			'calibration.checklist.colourTempTitle' => 'Farvetemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 er den hvide, film laves til.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Farverum ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'De skal passe til det mål, du vælger bagefter. Ændr dem, hvis du vælger et andet mål.',
 			'calibration.checklist.darkWhy' => 'Lys på skærmen får sort til at måle for lyst.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-output: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mål med den samme indstilling, som film afspilles med. Ændr den under Indstillinger › Videoafspilning.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'til',
 			'calibration.checklist.hdrOff' => 'fra',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} af ${count} klaret',

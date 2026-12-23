@@ -2071,7 +2071,10 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'AVアンプの音量';
 	@override String get description => 'リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る';
-	@override String get enable => 'リモコンの音量を AV アンプに送る';
+	@override String get keysTarget => '音量キーの操作対象';
+	@override String get targetWindows => 'Windows の音量';
+	@override String get targetWindowsHint => 'Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します';
+	@override String get targetReceiver => 'Onkyo または Integra のレシーバー';
 	@override String get enableHint => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します';
 	@override String get address => 'AV アンプのアドレス';
 	@override String get addressHint => 'IP アドレスまたは名前（例: 192.168.1.50）';
@@ -2090,6 +2093,7 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	@override String get unreachable => 'AV アンプに接続できません';
 	@override String get muted => '消音';
 	@override String badgeLabel({required Object volume}) => 'AV アンプの音量 ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows の音量 ${volume}';
 	@override String get maxVolume => '最大音量';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません';
 	@override String atMax({required Object volume}) => '${volume}（最大）';
@@ -4874,7 +4878,10 @@ extension on TranslationsJa {
 			'remoteVoice.serverInvalid' => 'http:// または https:// で始まるアドレスを入力してください',
 			'receiverVolume.title' => 'AVアンプの音量',
 			'receiverVolume.description' => 'リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る',
-			'receiverVolume.enable' => 'リモコンの音量を AV アンプに送る',
+			'receiverVolume.keysTarget' => '音量キーの操作対象',
+			'receiverVolume.targetWindows' => 'Windows の音量',
+			'receiverVolume.targetWindowsHint' => 'Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します',
+			'receiverVolume.targetReceiver' => 'Onkyo または Integra のレシーバー',
 			'receiverVolume.enableHint' => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します',
 			'receiverVolume.address' => 'AV アンプのアドレス',
 			'receiverVolume.addressHint' => 'IP アドレスまたは名前（例: 192.168.1.50）',
@@ -4893,6 +4900,7 @@ extension on TranslationsJa {
 			'receiverVolume.unreachable' => 'AV アンプに接続できません',
 			'receiverVolume.muted' => '消音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'AV アンプの音量 ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows の音量 ${volume}',
 			'receiverVolume.maxVolume' => '最大音量',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy はレシーバーの音量を ${volume} より上げません',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
@@ -5070,12 +5078,12 @@ extension on TranslationsJa {
 			'calibration.checklist.colourTempTitle' => '色温度 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => '次に選ぶターゲットと一致させる必要があります。別のターゲットを選ぶ場合は変更してください。',
 			'calibration.checklist.darkWhy' => 'スクリーンに光が当たると、黒が明るすぎて測定されます。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy の HDR 出力：${state}',
 			'calibration.checklist.hdrWhy' => '映画を再生するときと同じ設定で測定してください。設定 › 動画再生 で変更できます。',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'オン',
 			'calibration.checklist.hdrOff' => 'オフ',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} 項目中 ${done} 完了',

@@ -2095,7 +2095,10 @@ class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Громкость ресивера';
 	@override String get description => 'Отправлять кнопки громкости пульта на ресивер Onkyo или Integra';
-	@override String get enable => 'Отправлять громкость пульта на ресивер';
+	@override String get keysTarget => 'Кнопки громкости управляют';
+	@override String get targetWindows => 'Громкость Windows';
+	@override String get targetWindowsHint => 'Без рабочего стола Windows (киоск домашнего кинотеатра) Plezy сам меняет громкость Windows';
+	@override String get targetReceiver => 'Ресивер Onkyo или Integra';
 	@override String get enableHint => 'Громкость +, Громкость - и Без звука управляют ресивером вместо Windows';
 	@override String get address => 'Адрес ресивера';
 	@override String get addressHint => 'IP-адрес или имя, например 192.168.1.50';
@@ -2114,6 +2117,7 @@ class _Translations$receiverVolume$ru extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Не удалось связаться с ресивером';
 	@override String get muted => 'Без звука';
 	@override String badgeLabel({required Object volume}) => 'Громкость ресивера ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Громкость Windows ${volume}';
 	@override String get maxVolume => 'Максимальная громкость';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (макс.)';
@@ -4904,7 +4908,10 @@ extension on TranslationsRu {
 			'remoteVoice.serverInvalid' => 'Введите адрес, начинающийся с http:// или https://',
 			'receiverVolume.title' => 'Громкость ресивера',
 			'receiverVolume.description' => 'Отправлять кнопки громкости пульта на ресивер Onkyo или Integra',
-			'receiverVolume.enable' => 'Отправлять громкость пульта на ресивер',
+			'receiverVolume.keysTarget' => 'Кнопки громкости управляют',
+			'receiverVolume.targetWindows' => 'Громкость Windows',
+			'receiverVolume.targetWindowsHint' => 'Без рабочего стола Windows (киоск домашнего кинотеатра) Plezy сам меняет громкость Windows',
+			'receiverVolume.targetReceiver' => 'Ресивер Onkyo или Integra',
 			'receiverVolume.enableHint' => 'Громкость +, Громкость - и Без звука управляют ресивером вместо Windows',
 			'receiverVolume.address' => 'Адрес ресивера',
 			'receiverVolume.addressHint' => 'IP-адрес или имя, например 192.168.1.50',
@@ -4923,6 +4930,7 @@ extension on TranslationsRu {
 			'receiverVolume.unreachable' => 'Не удалось связаться с ресивером',
 			'receiverVolume.muted' => 'Без звука',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Громкость ресивера ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Громкость Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Максимальная громкость',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy никогда не поднимет громкость ресивера выше ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
@@ -5100,12 +5108,12 @@ extension on TranslationsRu {
 			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Они должны совпадать с целью, которую вы выберете дальше. Измените их, если выберете другую цель.',
 			'calibration.checklist.darkWhy' => 'Свет на экране делает чёрный при замере слишком светлым.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-вывод Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Измеряйте с той же настройкой, с которой идут фильмы. Меняется в Настройки › Воспроизведение видео.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'вкл.',
 			'calibration.checklist.hdrOff' => 'выкл.',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => 'Готово ${done} из ${count}',

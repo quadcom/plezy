@@ -90,7 +90,8 @@ void main() {
         captures.add(capture);
         return true;
       }
-      ..showFailure = toasts.add;
+      ..showFailure = toasts.add
+      ..shellRunning = (() async => true);
   });
 
   tearDown(() => service.reset());
@@ -386,6 +387,93 @@ void main() {
         async.elapse(const Duration(seconds: 5));
         expect(sent.where((c) => c == Eiscp.volumeUp), hasLength(3));
       });
+    });
+  });
+
+  group('Windows volume when the Windows desktop is not running (kiosk)', () {
+    late List<String> actions;
+    late int level;
+    late bool muted;
+
+    setUp(() {
+      actions = [];
+      level = 40;
+      muted = false;
+      service
+        ..shellRunning = (() async => false)
+        ..systemVolume = (action) async {
+          actions.add(action);
+          if (action == 'up') level += 2;
+          if (action == 'down') level -= 2;
+          if (action == 'mute') muted = !muted;
+          return {'volume': level, 'muted': muted};
+        };
+    });
+
+    test('receiver off + no desktop: Plezy catches the keys and changes Windows volume', () async {
+      await service.applySettings();
+      expect(service.windowsMode, isTrue);
+      expect(service.active, isFalse);
+      expect(captures, [true]);
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.key);
+      service.handleKey(VolumeKey.down, pressed: false, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, ['down']);
+      expect(service.badge.value?.percent, 38);
+      expect(service.badge.value?.volume, isNull);
+      service.handleKey(VolumeKey.mute, pressed: true, source: VolumeKeySource.hid);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, ['down', 'mute']);
+      expect(service.badge.value?.muted, isTrue);
+    });
+
+    test('the same press from the hook and the remote counts once', () async {
+      await service.applySettings();
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.hid);
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
+      service.handleKey(VolumeKey.up, pressed: false, source: VolumeKeySource.hid);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, ['up']);
+    });
+
+    test('with the Windows desktop running the keys stay with Windows', () async {
+      service.shellRunning = () async => true;
+      await service.applySettings();
+      expect(service.windowsMode, isFalse);
+      expect(captures, isEmpty);
+      service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, isEmpty);
+    });
+
+    test('the desktop starting later hands the keys back', () async {
+      var shell = false;
+      service.shellRunning = () async => shell;
+      await service.applySettings();
+      expect(service.windowsMode, isTrue);
+      shell = true;
+      await service.applySettings();
+      expect(service.windowsMode, isFalse);
+      expect(captures, [true, false]);
+    });
+
+    test('receiver chosen: volume goes to the receiver, not Windows', () async {
+      service.connect = (host, port, timeout) => Completer<Socket>().future;
+      await turnOn('192.0.2.40', 60128);
+      expect(service.active, isTrue);
+      expect(service.windowsMode, isFalse);
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, isEmpty);
+    });
+
+    test('no badge while another source has the screen', () async {
+      await service.applySettings();
+      service.away = true;
+      service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.key);
+      await Future<void>.delayed(Duration.zero);
+      expect(actions, ['down']);
+      expect(service.badge.value, isNull);
     });
   });
 }

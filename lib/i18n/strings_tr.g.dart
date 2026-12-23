@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Alıcı ses düzeyi';
 	@override String get description => 'Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder';
-	@override String get enable => 'Kumanda ses düzeyini alıcıya gönder';
+	@override String get keysTarget => 'Ses tuşları şunu kontrol eder';
+	@override String get targetWindows => 'Windows ses düzeyi';
+	@override String get targetWindowsHint => 'Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir';
+	@override String get targetReceiver => 'Onkyo veya Integra alıcı';
 	@override String get enableHint => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder';
 	@override String get address => 'Alıcı adresi';
 	@override String get addressHint => 'IP adresi veya ad, ör. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Alıcıya ulaşılamadı';
 	@override String get muted => 'Sessiz';
 	@override String badgeLabel({required Object volume}) => 'Alıcı ses düzeyi ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows ses düzeyi ${volume}';
 	@override String get maxVolume => 'Maksimum ses';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsTr {
 			'remoteVoice.serverInvalid' => 'http:// veya https:// ile başlayan bir adres girin',
 			'receiverVolume.title' => 'Alıcı ses düzeyi',
 			'receiverVolume.description' => 'Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder',
-			'receiverVolume.enable' => 'Kumanda ses düzeyini alıcıya gönder',
+			'receiverVolume.keysTarget' => 'Ses tuşları şunu kontrol eder',
+			'receiverVolume.targetWindows' => 'Windows ses düzeyi',
+			'receiverVolume.targetWindowsHint' => 'Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir',
+			'receiverVolume.targetReceiver' => 'Onkyo veya Integra alıcı',
 			'receiverVolume.enableHint' => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder',
 			'receiverVolume.address' => 'Alıcı adresi',
 			'receiverVolume.addressHint' => 'IP adresi veya ad, ör. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsTr {
 			'receiverVolume.unreachable' => 'Alıcıya ulaşılamadı',
 			'receiverVolume.muted' => 'Sessiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Alıcı ses düzeyi ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows ses düzeyi ${volume}',
 			'receiverVolume.maxVolume' => 'Maksimum ses',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy alıcının sesini asla ${volume} üzerine çıkarmaz',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsTr {
 			'calibration.checklist.colourTempTitle' => 'Renk sıcaklığı D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlerin yapıldığı beyazdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Renk alanı ${space}, gama ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Sonra seçeceğin hedefle eşleşmeli. Başka hedef seçersen bunları değiştir.',
 			'calibration.checklist.darkWhy' => 'Ekrana düşen ışık siyahın fazla açık ölçülmesine yol açar.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR çıkışı: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlerin oynatıldığı ayarla ölç. Ayarlar › Video oynatma bölümünden değiştir.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'açık',
 			'calibration.checklist.hdrOff' => 'kapalı',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} maddeden ${done} tamam',

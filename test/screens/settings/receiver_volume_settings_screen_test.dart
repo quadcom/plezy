@@ -59,6 +59,17 @@ void main() {
     expect(find.text(t.receiverVolume.maxVolumeHint(volume: '70')), findsOneWidget);
   });
 
+  testWidgets('volume keys go to Windows by default; picking the receiver saves it', (tester) async {
+    await pumpScreen(tester);
+    expect(find.textContaining(t.receiverVolume.targetWindowsHint), findsOneWidget);
+    await tester.tap(find.text(t.receiverVolume.keysTarget));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.receiverVolume.targetReceiver));
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.receiverVolumeEnabled), isTrue);
+    expect(find.textContaining(t.receiverVolume.enableHint), findsOneWidget);
+  });
+
   testWidgets('Find receiver lists what answered; picking one saves its address and port', (tester) async {
     await pumpScreen(
       tester,
@@ -143,6 +154,14 @@ void main() {
       service.badge.value = ReceiverVolumeBadge(volume: 0x51, muted: true);
       await tester.pump();
       expect(find.text(t.receiverVolume.muted), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 2));
+    });
+
+    testWidgets("Windows' own volume shows as a percent", (tester) async {
+      await pumpBadge(tester);
+      service.badge.value = ReceiverVolumeBadge(volume: null, percent: 38, muted: false);
+      await tester.pump();
+      expect(find.text('38%'), findsOneWidget);
       await tester.pumpAndSettle(const Duration(seconds: 2));
     });
 

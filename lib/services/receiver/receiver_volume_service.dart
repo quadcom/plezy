@@ -26,7 +26,11 @@ class ReceiverVolumeBadge {
 
   /// Volume Up was dropped: the receiver is at Plezy's maximum.
   final bool atMax;
-  ReceiverVolumeBadge({required this.volume, required this.muted, this.atMax = false});
+
+  /// Windows' own volume, 0-100, when Plezy changed it itself (the kiosk,
+  /// no Explorer); then [volume] is null.
+  final int? percent;
+  ReceiverVolumeBadge({required this.volume, required this.muted, this.atMax = false, this.percent});
 }
 
 /// The answer to "Test" in settings.
@@ -46,6 +50,12 @@ class ReceiverTestResult {
 /// `com.plezy/receiver_volume`) and hands them here; Plezy sends `MVLUP`,
 /// `MVLDOWN` or `AMTTG` on one connection it keeps open, repeating while a
 /// button is held. When off, the runner leaves the keys to Windows.
+///
+/// With the receiver switch off the keys belong to Windows. On a PC whose
+/// Windows desktop (Explorer) isn't running - the theater kiosk, where Plezy is
+/// the shell - nothing turns them into a volume change, so Plezy catches them
+/// and changes Windows' volume itself (Amendment 1). With Explorer running it
+/// leaves them alone.
 class ReceiverVolumeService {
   ReceiverVolumeService();
 
@@ -80,6 +90,26 @@ class ReceiverVolumeService {
   Future<bool?> Function(bool capture) setNativeCapture = (capture) =>
       _channel.invokeMethod<bool>('setCapture', capture);
 
+  /// Whether Explorer's desktop is running (the runner looks for its taskbar).
+  /// When unsure, assume it is, so the keys stay with Windows.
+  @visibleForTesting
+  Future<bool> Function() shellRunning = () async {
+    try {
+      return await _channel.invokeMethod<bool>('shellRunning') ?? true;
+    } on Object {
+      return true;
+    }
+  };
+
+  /// Changes Windows' volume ("up", "down", "mute") and answers
+  /// {volume: 0-100, muted}; null when Windows has no speakers.
+  @visibleForTesting
+  Future<Map<Object?, Object?>?> Function(String action) systemVolume = (action) =>
+      _channel.invokeMethod<Map<Object?, Object?>>('systemVolume', action);
+
+  /// How often Plezy looks again whether Explorer is running.
+  static const shellCheckEvery = Duration(seconds: 15);
+
   @visibleForTesting
   void Function(String message) showFailure = showGlobalErrorSnackBar;
 
@@ -100,6 +130,9 @@ class ReceiverVolumeService {
 
   bool _started = false;
   bool _active = false;
+  bool _windowsMode = false;
+  bool _captured = false;
+  Timer? _shellTimer;
   String _host = '';
   int _port = Eiscp.defaultPort;
 
@@ -137,6 +170,10 @@ class ReceiverVolumeService {
   /// Whether volume goes to the receiver now (setting on, address set).
   bool get active => _active;
 
+  /// Whether Plezy changes Windows' volume itself now (receiver off, no
+  /// Explorer desktop).
+  bool get windowsMode => _windowsMode;
+
   /// Whether a connection to the receiver is open.
   bool get connected => _socket != null;
 
@@ -164,6 +201,8 @@ class ReceiverVolumeService {
       settings.listenableOf(SettingsService.receiverMaxVolume),
     ]).addListener(() => unawaited(applySettings()));
     await applySettings();
+    // Explorer can come and go (a fix-up desktop in the kiosk).
+    _shellTimer = Timer.periodic(shellCheckEvery, (_) => unawaited(applySettings()));
   }
 
   Future<void> _onNativeCall(MethodCall call) async {
@@ -191,7 +230,9 @@ class ReceiverVolumeService {
     final settings = await SettingsService.getInstance();
     final host = settings.read(SettingsService.receiverAddress).trim();
     final port = settings.read(SettingsService.receiverPort);
-    final active = settings.read(SettingsService.receiverVolumeEnabled) && host.isNotEmpty;
+    final receiverOn = settings.read(SettingsService.receiverVolumeEnabled);
+    final active = receiverOn && host.isNotEmpty;
+    final windowsMode = !receiverOn && !await shellRunning();
     _maxRaw = settings.read(SettingsService.receiverMaxVolume) * 2;
     final moved = host != _host || port != _port;
     _host = host;
@@ -200,9 +241,22 @@ class ReceiverVolumeService {
     if (active != _active) {
       _active = active;
       appLogger.i('Receiver volume: ${active ? 'on ($host:$port)' : 'off'}');
+    }
+    if (windowsMode != _windowsMode) {
+      _windowsMode = windowsMode;
+      if (!windowsMode) _stopAllRepeats();
+      appLogger.i(
+        windowsMode
+            ? 'Volume keys: no Windows desktop running, Plezy changes Windows volume itself'
+            : 'Volume keys: left to Windows',
+      );
+    }
+    final capture = active || windowsMode;
+    if (capture != _captured) {
+      _captured = capture;
       try {
-        final hooked = await setNativeCapture(active);
-        if (active && hooked != true) appLogger.w('Receiver volume: the runner could not catch the volume keys');
+        final hooked = await setNativeCapture(capture);
+        if (capture && hooked != true) appLogger.w('Receiver volume: the runner could not catch the volume keys');
       } on MissingPluginException {
         appLogger.w('Receiver volume: runner has no receiver_volume channel');
       } on PlatformException catch (e) {
@@ -213,7 +267,7 @@ class ReceiverVolumeService {
       _backoff = const Duration(seconds: 1);
       unawaited(_ensureConnected());
     } else {
-      _stopAllRepeats();
+      if (!_windowsMode) _stopAllRepeats();
       _queue.clear();
       _disconnect();
     }
@@ -222,7 +276,7 @@ class ReceiverVolumeService {
   /// One press or release of a volume button. A source that can't report the
   /// release (WM_APPCOMMAND) is a single step per press.
   void handleKey(VolumeKey key, {required bool pressed, required VolumeKeySource source}) {
-    if (!_active) return;
+    if (!_active && !_windowsMode) return;
     if (_seenSources.add(source)) {
       // Stage 0 of the plan: which form the remote's volume arrives in.
       appLogger.i('Receiver volume: first ${key.name} from ${source.name}');
@@ -262,6 +316,10 @@ class ReceiverVolumeService {
   /// the receiver has said where it is (Plezy asks first). Down and Mute
   /// always go. Plezy never sets a level itself.
   void _press(VolumeKey key) {
+    if (_windowsMode && !_active) {
+      unawaited(_pressWindows(key));
+      return;
+    }
     if (key == VolumeKey.up) {
       final volume = _volume;
       if (volume == null) {
@@ -276,6 +334,22 @@ class ReceiverVolumeService {
       _upsInFlight++;
     }
     _send(_commandFor(key));
+  }
+
+  /// One step of Windows' own volume, and the badge with the new level.
+  Future<void> _pressWindows(VolumeKey key) async {
+    try {
+      final result = await systemVolume(key.name);
+      if (result == null || away) return;
+      final volume = result['volume'];
+      badge.value = ReceiverVolumeBadge(
+        volume: null,
+        percent: volume is int ? volume : null,
+        muted: result['muted'] == true,
+      );
+    } on Object catch (e) {
+      appLogger.w('Volume keys: changing Windows volume failed', error: e);
+    }
   }
 
   /// Asks the receiver for its volume (an Up waits for the answer).
@@ -505,6 +579,10 @@ class ReceiverVolumeService {
   @visibleForTesting
   Future<void> reset() async {
     _active = false;
+    _windowsMode = false;
+    _captured = false;
+    _shellTimer?.cancel();
+    _shellTimer = null;
     _stopAllRepeats();
     _queue.clear();
     _sendTimer?.cancel();

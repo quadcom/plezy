@@ -2056,7 +2056,10 @@
   "receiverVolume": {
     "title": "AVアンプの音量",
     "description": "リモコンの音量ボタンを Onkyo / Integra の AV アンプに送る",
-    "enable": "リモコンの音量を AV アンプに送る",
+    "keysTarget": "音量キーの操作対象",
+    "targetWindows": "Windows の音量",
+    "targetWindowsHint": "Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します",
+    "targetReceiver": "Onkyo または Integra のレシーバー",
     "enableHint": "音量 +、音量 -、消音で Windows ではなく AV アンプを操作します",
     "address": "AV アンプのアドレス",
     "addressHint": "IP アドレスまたは名前（例: 192.168.1.50）",
@@ -2075,6 +2078,7 @@
     "unreachable": "AV アンプに接続できません",
     "muted": "消音",
     "badgeLabel": "AV アンプの音量 ${volume}",
+    "windowsBadgeLabel": "Windows の音量 ${volume}",
     "maxVolume": "最大音量",
     "maxVolumeHint": "Plezy はレシーバーの音量を ${volume} より上げません",
     "atMax": "${volume}（最大）"

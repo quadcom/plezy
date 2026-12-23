@@ -2056,7 +2056,10 @@
   "receiverVolume": {
     "title": "擴大機音量",
     "description": "將遙控器的音量鍵傳送到 Onkyo 或 Integra 擴大機",
-    "enable": "將遙控器音量傳送到擴大機",
+    "keysTarget": "音量鍵控制",
+    "targetWindows": "Windows 音量",
+    "targetWindowsHint": "沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量",
+    "targetReceiver": "Onkyo 或 Integra 擴大機",
     "enableHint": "音量 +、音量 - 和靜音會控制擴大機而不是 Windows",
     "address": "擴大機位址",
     "addressHint": "IP 位址或名稱，例如 192.168.1.50",
@@ -2075,6 +2078,7 @@
     "unreachable": "無法連上擴大機",
     "muted": "靜音",
     "badgeLabel": "擴大機音量 ${volume}",
+    "windowsBadgeLabel": "Windows 音量 ${volume}",
     "maxVolume": "最大音量",
     "maxVolumeHint": "Plezy 不會把擴大機音量調到 ${volume} 以上",
     "atMax": "${volume}（最大）"

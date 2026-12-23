@@ -2056,7 +2056,10 @@
   "receiverVolume": {
     "title": "리시버 볼륨",
     "description": "리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다",
-    "enable": "리모컨 볼륨을 리시버로 보내기",
+    "keysTarget": "볼륨 키 제어 대상",
+    "targetWindows": "Windows 볼륨",
+    "targetWindowsHint": "Windows 바탕 화면이 없을 때(홈시어터 키오스크) Plezy가 Windows 볼륨을 직접 바꿉니다",
+    "targetReceiver": "Onkyo 또는 Integra 리시버",
     "enableHint": "볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다",
     "address": "리시버 주소",
     "addressHint": "IP 주소 또는 이름 (예: 192.168.1.50)",
@@ -2075,6 +2078,7 @@
     "unreachable": "리시버에 연결할 수 없습니다",
     "muted": "음소거",
     "badgeLabel": "리시버 볼륨 ${volume}",
+    "windowsBadgeLabel": "Windows 볼륨 ${volume}",
     "maxVolume": "최대 볼륨",
     "maxVolumeHint": "Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다",
     "atMax": "${volume} (최대)"

@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Receiverlydstyrke",
     "description": "Send fjernbetjeningens lydstyrkeknapper til en Onkyo- eller Integra-receiver",
-    "enable": "Send fjernbetjeningens lydstyrke til receiveren",
+    "keysTarget": "Lydstyrketaster styrer",
+    "targetWindows": "Windows-lydstyrke",
+    "targetWindowsHint": "Uden Windows-skrivebordet (biografkiosken) ændrer Plezy selv Windows' lydstyrke",
+    "targetReceiver": "Onkyo- eller Integra-receiver",
     "enableHint": "Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows",
     "address": "Receiverens adresse",
     "addressHint": "IP-adresse eller navn, f.eks. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Kunne ikke nå receiveren",
     "muted": "Lydløs",
     "badgeLabel": "Receiverlydstyrke ${volume}",
+    "windowsBadgeLabel": "Windows-lydstyrke ${volume}",
     "maxVolume": "Maksimal lydstyrke",
     "maxVolumeHint": "Plezy skruer aldrig receiveren op over ${volume}",
     "atMax": "${volume} (maks.)"

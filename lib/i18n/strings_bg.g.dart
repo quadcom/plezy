@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$bg extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Сила на звука на ресийвъра';
 	@override String get description => 'Изпращане на бутоните за звук на дистанционното към ресийвър Onkyo или Integra';
-	@override String get enable => 'Изпращай звука от дистанционното към ресийвъра';
+	@override String get keysTarget => 'Бутоните за сила на звука управляват';
+	@override String get targetWindows => 'Звук на Windows';
+	@override String get targetWindowsHint => 'Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows';
+	@override String get targetReceiver => 'Ресийвър Onkyo или Integra';
 	@override String get enableHint => 'Звук +, Звук - и Без звук управляват ресийвъра вместо Windows';
 	@override String get address => 'Адрес на ресийвъра';
 	@override String get addressHint => 'IP адрес или име, напр. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$bg extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Ресийвърът не е достъпен';
 	@override String get muted => 'Без звук';
 	@override String badgeLabel({required Object volume}) => 'Сила на звука на ресийвъра ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Звук на Windows ${volume}';
 	@override String get maxVolume => 'Максимална сила на звука';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy никога не усилва ресийвъра над ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (макс.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsBg {
 			'remoteVoice.serverInvalid' => 'Въведете адрес, който започва с http:// или https://',
 			'receiverVolume.title' => 'Сила на звука на ресийвъра',
 			'receiverVolume.description' => 'Изпращане на бутоните за звук на дистанционното към ресийвър Onkyo или Integra',
-			'receiverVolume.enable' => 'Изпращай звука от дистанционното към ресийвъра',
+			'receiverVolume.keysTarget' => 'Бутоните за сила на звука управляват',
+			'receiverVolume.targetWindows' => 'Звук на Windows',
+			'receiverVolume.targetWindowsHint' => 'Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows',
+			'receiverVolume.targetReceiver' => 'Ресийвър Onkyo или Integra',
 			'receiverVolume.enableHint' => 'Звук +, Звук - и Без звук управляват ресийвъра вместо Windows',
 			'receiverVolume.address' => 'Адрес на ресийвъра',
 			'receiverVolume.addressHint' => 'IP адрес или име, напр. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsBg {
 			'receiverVolume.unreachable' => 'Ресийвърът не е достъпен',
 			'receiverVolume.muted' => 'Без звук',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Сила на звука на ресийвъра ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Звук на Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Максимална сила на звука',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy никога не усилва ресийвъра над ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsBg {
 			'calibration.checklist.colourTempTitle' => 'Цветна температура D65',
 			'calibration.checklist.colourTempWhy' => 'D65 е бялото, за което се правят филмите.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветово пространство ${space}, гама ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Трябва да съвпадат с целта, която изберете след това. Сменете ги, ако изберете друга цел.',
 			'calibration.checklist.darkWhy' => 'Светлина върху екрана кара черното да се измерва твърде светло.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR изход на Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Измервайте със същата настройка, с която вървят филмите. Сменя се в Настройки › Възпроизвеждане на видео.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'вкл.',
 			'calibration.checklist.hdrOff' => 'изкл.',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} от ${count} готови',

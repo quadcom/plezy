@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Resiverin səsi';
 	@override String get description => 'Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər';
-	@override String get enable => 'Pultun səsini resiverə göndər';
+	@override String get keysTarget => 'Səs düymələri idarə edir';
+	@override String get targetWindows => 'Windows səsi';
+	@override String get targetWindowsHint => 'Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir';
+	@override String get targetReceiver => 'Onkyo və ya Integra resiveri';
 	@override String get enableHint => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir';
 	@override String get address => 'Resiverin ünvanı';
 	@override String get addressHint => 'IP ünvanı və ya ad, məsələn 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Resiverə qoşulmaq mümkün olmadı';
 	@override String get muted => 'Səssiz';
 	@override String badgeLabel({required Object volume}) => 'Resiverin səsi ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows səsi ${volume}';
 	@override String get maxVolume => 'Maksimum səs';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır';
 	@override String atMax({required Object volume}) => '${volume} (maks)';
@@ -4884,7 +4888,10 @@ extension on TranslationsAz {
 			'remoteVoice.serverInvalid' => 'http:// və ya https:// ilə başlayan ünvan daxil edin',
 			'receiverVolume.title' => 'Resiverin səsi',
 			'receiverVolume.description' => 'Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər',
-			'receiverVolume.enable' => 'Pultun səsini resiverə göndər',
+			'receiverVolume.keysTarget' => 'Səs düymələri idarə edir',
+			'receiverVolume.targetWindows' => 'Windows səsi',
+			'receiverVolume.targetWindowsHint' => 'Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir',
+			'receiverVolume.targetReceiver' => 'Onkyo və ya Integra resiveri',
 			'receiverVolume.enableHint' => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir',
 			'receiverVolume.address' => 'Resiverin ünvanı',
 			'receiverVolume.addressHint' => 'IP ünvanı və ya ad, məsələn 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsAz {
 			'receiverVolume.unreachable' => 'Resiverə qoşulmaq mümkün olmadı',
 			'receiverVolume.muted' => 'Səssiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiverin səsi ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows səsi ${volume}',
 			'receiverVolume.maxVolume' => 'Maksimum səs',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks)',
@@ -5080,12 +5088,12 @@ extension on TranslationsAz {
 			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlərin hazırlandığı ağdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rəng fəzası ${space}, qamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Növbəti seçəcəyin hədəfə uyğun olmalıdır. Başqa hədəf seçsən, bunları dəyiş.',
 			'calibration.checklist.darkWhy' => 'Ekrana düşən işıq qaranın çox açıq ölçülməsinə səbəb olur.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR çıxışı: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlərin oynadığı ayarla ölç. Ayarlar › Video oxutma bölməsində dəyiş.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'açıq',
 			'calibration.checklist.hdrOff' => 'bağlı',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} bənddən ${done} hazır',

@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$de extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Receiver-Lautstärke';
 	@override String get description => 'Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden';
-	@override String get enable => 'Fernbedienungslautstärke an den Receiver senden';
+	@override String get keysTarget => 'Lautstärketasten steuern';
+	@override String get targetWindows => 'Windows-Lautstärke';
+	@override String get targetWindowsHint => 'Ohne Windows-Desktop (Heimkino-Kiosk) ändert Plezy die Windows-Lautstärke selbst';
+	@override String get targetReceiver => 'Onkyo- oder Integra-Receiver';
 	@override String get enableHint => 'Lauter, Leiser und Stumm steuern den Receiver statt Windows';
 	@override String get address => 'Receiver-Adresse';
 	@override String get addressHint => 'IP-Adresse oder Name, z. B. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$de extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Receiver nicht erreichbar';
 	@override String get muted => 'Stumm';
 	@override String badgeLabel({required Object volume}) => 'Receiver-Lautstärke ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows-Lautstärke ${volume}';
 	@override String get maxVolume => 'Maximale Lautstärke';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy stellt den Receiver nie lauter als ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsDe {
 			'remoteVoice.serverInvalid' => 'Gib eine Adresse ein, die mit http:// oder https:// beginnt',
 			'receiverVolume.title' => 'Receiver-Lautstärke',
 			'receiverVolume.description' => 'Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden',
-			'receiverVolume.enable' => 'Fernbedienungslautstärke an den Receiver senden',
+			'receiverVolume.keysTarget' => 'Lautstärketasten steuern',
+			'receiverVolume.targetWindows' => 'Windows-Lautstärke',
+			'receiverVolume.targetWindowsHint' => 'Ohne Windows-Desktop (Heimkino-Kiosk) ändert Plezy die Windows-Lautstärke selbst',
+			'receiverVolume.targetReceiver' => 'Onkyo- oder Integra-Receiver',
 			'receiverVolume.enableHint' => 'Lauter, Leiser und Stumm steuern den Receiver statt Windows',
 			'receiverVolume.address' => 'Receiver-Adresse',
 			'receiverVolume.addressHint' => 'IP-Adresse oder Name, z. B. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsDe {
 			'receiverVolume.unreachable' => 'Receiver nicht erreichbar',
 			'receiverVolume.muted' => 'Stumm',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver-Lautstärke ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows-Lautstärke ${volume}',
 			'receiverVolume.maxVolume' => 'Maximale Lautstärke',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy stellt den Receiver nie lauter als ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsDe {
 			'calibration.checklist.colourTempTitle' => 'Farbtemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 ist das Weiß, für das Filme gemacht werden.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Farbraum ${space}, Gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Diese müssen zum Ziel passen, das du als Nächstes wählst. Ändere sie, wenn du ein anderes Ziel wählst.',
 			'calibration.checklist.darkWhy' => 'Licht auf der Leinwand lässt Schwarz zu hell messen.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-Ausgabe von Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Miss mit derselben Einstellung, mit der Filme laufen. Ändern unter Einstellungen › Videowiedergabe.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'an',
 			'calibration.checklist.hdrOff' => 'aus',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} von ${count} erledigt',

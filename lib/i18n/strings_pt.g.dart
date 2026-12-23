@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$pt extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Volume do receiver';
 	@override String get description => 'Enviar os botões de volume do controle para um receiver Onkyo ou Integra';
-	@override String get enable => 'Enviar o volume do controle para o receiver';
+	@override String get keysTarget => 'As teclas de volume controlam';
+	@override String get targetWindows => 'Volume do Windows';
+	@override String get targetWindowsHint => 'Sem o ambiente de trabalho do Windows (o quiosque do cinema), o Plezy muda o volume do Windows sozinho';
+	@override String get targetReceiver => 'Recetor Onkyo ou Integra';
 	@override String get enableHint => 'Volume +, Volume - e Mudo controlam o receiver em vez do Windows';
 	@override String get address => 'Endereço do receiver';
 	@override String get addressHint => 'Endereço IP ou nome, ex.: 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$pt extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Não foi possível alcançar o receiver';
 	@override String get muted => 'Mudo';
 	@override String badgeLabel({required Object volume}) => 'Volume do receiver ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Volume do Windows ${volume}';
 	@override String get maxVolume => 'Volume máximo';
 	@override String maxVolumeHint({required Object volume}) => 'O Plezy nunca aumenta o recetor acima de ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (máx.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsPt {
 			'remoteVoice.serverInvalid' => 'Introduza um endereço que comece por http:// ou https://',
 			'receiverVolume.title' => 'Volume do receiver',
 			'receiverVolume.description' => 'Enviar os botões de volume do controle para um receiver Onkyo ou Integra',
-			'receiverVolume.enable' => 'Enviar o volume do controle para o receiver',
+			'receiverVolume.keysTarget' => 'As teclas de volume controlam',
+			'receiverVolume.targetWindows' => 'Volume do Windows',
+			'receiverVolume.targetWindowsHint' => 'Sem o ambiente de trabalho do Windows (o quiosque do cinema), o Plezy muda o volume do Windows sozinho',
+			'receiverVolume.targetReceiver' => 'Recetor Onkyo ou Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - e Mudo controlam o receiver em vez do Windows',
 			'receiverVolume.address' => 'Endereço do receiver',
 			'receiverVolume.addressHint' => 'Endereço IP ou nome, ex.: 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsPt {
 			'receiverVolume.unreachable' => 'Não foi possível alcançar o receiver',
 			'receiverVolume.muted' => 'Mudo',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume do receiver ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Volume do Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Volume máximo',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'O Plezy nunca aumenta o recetor acima de ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (máx.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsPt {
 			'calibration.checklist.colourTempTitle' => 'Temperatura de cor D65',
 			'calibration.checklist.colourTempWhy' => 'D65 é o branco para o qual os filmes são feitos.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espaço de cor ${space}, gama ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Têm de corresponder ao alvo que escolher a seguir. Mude-os se escolher outro alvo.',
 			'calibration.checklist.darkWhy' => 'Luz sobre o ecrã faz o preto medir claro demais.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Saída HDR do Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Meça com a mesma definição com que os filmes são reproduzidos. Altere em Definições › Reprodução de vídeo.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'ligada',
 			'calibration.checklist.hdrOff' => 'desligada',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} feitos',

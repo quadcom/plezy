@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Receiver-volum",
     "description": "Send fjernkontrollens volumknapper til en Onkyo- eller Integra-receiver",
-    "enable": "Send fjernkontrollens volum til receiveren",
+    "keysTarget": "Volumtastene styrer",
+    "targetWindows": "Windows-volum",
+    "targetWindowsHint": "Uten Windows-skrivebordet (kinokiosken) endrer Plezy Windows-volumet selv",
+    "targetReceiver": "Onkyo- eller Integra-receiver",
     "enableHint": "Volum +, Volum - og Demp styrer receiveren i stedet for Windows",
     "address": "Receiverens adresse",
     "addressHint": "IP-adresse eller navn, f.eks. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Kunne ikke nå receiveren",
     "muted": "Dempet",
     "badgeLabel": "Receiver-volum ${volume}",
+    "windowsBadgeLabel": "Windows-volum ${volume}",
     "maxVolume": "Maksimalt volum",
     "maxVolumeHint": "Plezy skrur aldri receiveren opp over ${volume}",
     "atMax": "${volume} (maks.)"

@@ -2071,7 +2071,10 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => '리시버 볼륨';
 	@override String get description => '리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다';
-	@override String get enable => '리모컨 볼륨을 리시버로 보내기';
+	@override String get keysTarget => '볼륨 키 제어 대상';
+	@override String get targetWindows => 'Windows 볼륨';
+	@override String get targetWindowsHint => 'Windows 바탕 화면이 없을 때(홈시어터 키오스크) Plezy가 Windows 볼륨을 직접 바꿉니다';
+	@override String get targetReceiver => 'Onkyo 또는 Integra 리시버';
 	@override String get enableHint => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다';
 	@override String get address => '리시버 주소';
 	@override String get addressHint => 'IP 주소 또는 이름 (예: 192.168.1.50)';
@@ -2090,6 +2093,7 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	@override String get unreachable => '리시버에 연결할 수 없습니다';
 	@override String get muted => '음소거';
 	@override String badgeLabel({required Object volume}) => '리시버 볼륨 ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows 볼륨 ${volume}';
 	@override String get maxVolume => '최대 볼륨';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다';
 	@override String atMax({required Object volume}) => '${volume} (최대)';
@@ -4874,7 +4878,10 @@ extension on TranslationsKo {
 			'remoteVoice.serverInvalid' => 'http:// 또는 https://로 시작하는 주소를 입력하세요',
 			'receiverVolume.title' => '리시버 볼륨',
 			'receiverVolume.description' => '리모컨 볼륨 버튼을 Onkyo 또는 Integra 리시버로 보냅니다',
-			'receiverVolume.enable' => '리모컨 볼륨을 리시버로 보내기',
+			'receiverVolume.keysTarget' => '볼륨 키 제어 대상',
+			'receiverVolume.targetWindows' => 'Windows 볼륨',
+			'receiverVolume.targetWindowsHint' => 'Windows 바탕 화면이 없을 때(홈시어터 키오스크) Plezy가 Windows 볼륨을 직접 바꿉니다',
+			'receiverVolume.targetReceiver' => 'Onkyo 또는 Integra 리시버',
 			'receiverVolume.enableHint' => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다',
 			'receiverVolume.address' => '리시버 주소',
 			'receiverVolume.addressHint' => 'IP 주소 또는 이름 (예: 192.168.1.50)',
@@ -4893,6 +4900,7 @@ extension on TranslationsKo {
 			'receiverVolume.unreachable' => '리시버에 연결할 수 없습니다',
 			'receiverVolume.muted' => '음소거',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '리시버 볼륨 ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows 볼륨 ${volume}',
 			'receiverVolume.maxVolume' => '최대 볼륨',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy는 리시버 볼륨을 ${volume} 이상으로 올리지 않습니다',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (최대)',
@@ -5070,12 +5078,12 @@ extension on TranslationsKo {
 			'calibration.checklist.colourTempTitle' => '색온도 D65',
 			'calibration.checklist.colourTempWhy' => 'D65는 영화가 기준으로 삼는 흰색입니다.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '색 공간 ${space}, 감마 ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => '다음에 고를 목표와 같아야 합니다. 다른 목표를 고르면 바꾸세요.',
 			'calibration.checklist.darkWhy' => '화면에 빛이 비치면 검정이 너무 밝게 측정됩니다.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR 출력: ${state}',
 			'calibration.checklist.hdrWhy' => '영화를 재생할 때와 같은 설정으로 측정하세요. 설정 › 동영상 재생에서 바꿀 수 있습니다.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => '켜짐',
 			'calibration.checklist.hdrOff' => '꺼짐',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count}개 중 ${done}개 완료',

@@ -2086,7 +2086,10 @@
   "receiverVolume": {
     "title": "Громкость ресивера",
     "description": "Отправлять кнопки громкости пульта на ресивер Onkyo или Integra",
-    "enable": "Отправлять громкость пульта на ресивер",
+    "keysTarget": "Кнопки громкости управляют",
+    "targetWindows": "Громкость Windows",
+    "targetWindowsHint": "Без рабочего стола Windows (киоск домашнего кинотеатра) Plezy сам меняет громкость Windows",
+    "targetReceiver": "Ресивер Onkyo или Integra",
     "enableHint": "Громкость +, Громкость - и Без звука управляют ресивером вместо Windows",
     "address": "Адрес ресивера",
     "addressHint": "IP-адрес или имя, например 192.168.1.50",
@@ -2105,6 +2108,7 @@
     "unreachable": "Не удалось связаться с ресивером",
     "muted": "Без звука",
     "badgeLabel": "Громкость ресивера ${volume}",
+    "windowsBadgeLabel": "Громкость Windows ${volume}",
     "maxVolume": "Максимальная громкость",
     "maxVolumeHint": "Plezy никогда не поднимет громкость ресивера выше ${volume}",
     "atMax": "${volume} (макс.)"

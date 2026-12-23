@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$es extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Volumen del receptor';
 	@override String get description => 'Enviar los botones de volumen del mando a un receptor Onkyo o Integra';
-	@override String get enable => 'Enviar el volumen del mando al receptor';
+	@override String get keysTarget => 'Las teclas de volumen controlan';
+	@override String get targetWindows => 'Volumen de Windows';
+	@override String get targetWindowsHint => 'Sin el escritorio de Windows (el quiosco del cine en casa), Plezy cambia el volumen de Windows por sí mismo';
+	@override String get targetReceiver => 'Receptor Onkyo o Integra';
 	@override String get enableHint => 'Subir, Bajar y Silencio controlan el receptor en lugar de Windows';
 	@override String get address => 'Dirección del receptor';
 	@override String get addressHint => 'Dirección IP o nombre, p. ej. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$es extends Translations$receiverVolume$en {
 	@override String get unreachable => 'No se pudo conectar con el receptor';
 	@override String get muted => 'Silenciado';
 	@override String badgeLabel({required Object volume}) => 'Volumen del receptor ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Volumen de Windows ${volume}';
 	@override String get maxVolume => 'Volumen máximo';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (máx.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsEs {
 			'remoteVoice.serverInvalid' => 'Introduce una dirección que empiece por http:// o https://',
 			'receiverVolume.title' => 'Volumen del receptor',
 			'receiverVolume.description' => 'Enviar los botones de volumen del mando a un receptor Onkyo o Integra',
-			'receiverVolume.enable' => 'Enviar el volumen del mando al receptor',
+			'receiverVolume.keysTarget' => 'Las teclas de volumen controlan',
+			'receiverVolume.targetWindows' => 'Volumen de Windows',
+			'receiverVolume.targetWindowsHint' => 'Sin el escritorio de Windows (el quiosco del cine en casa), Plezy cambia el volumen de Windows por sí mismo',
+			'receiverVolume.targetReceiver' => 'Receptor Onkyo o Integra',
 			'receiverVolume.enableHint' => 'Subir, Bajar y Silencio controlan el receptor en lugar de Windows',
 			'receiverVolume.address' => 'Dirección del receptor',
 			'receiverVolume.addressHint' => 'Dirección IP o nombre, p. ej. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsEs {
 			'receiverVolume.unreachable' => 'No se pudo conectar con el receptor',
 			'receiverVolume.muted' => 'Silenciado',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volumen del receptor ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Volumen de Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Volumen máximo',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nunca sube el receptor por encima de ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (máx.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsEs {
 			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',
 			'calibration.checklist.colourTempWhy' => 'D65 es el blanco para el que se hacen las películas.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espacio de color ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Deben coincidir con el objetivo que elijas a continuación. Cámbialos si eliges otro objetivo.',
 			'calibration.checklist.darkWhy' => 'La luz sobre la pantalla hace que el negro se mida demasiado claro.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Salida HDR de Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mide con el mismo ajuste con el que se reproducen las películas. Cámbialo en Ajustes › Reproducción de vídeo.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'activada',
 			'calibration.checklist.hdrOff' => 'desactivada',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} hechos',

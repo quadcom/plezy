@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Erősítő hangereje",
     "description": "A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre",
-    "enable": "Távirányító hangerejének küldése az erősítőre",
+    "keysTarget": "A hangerőgombok vezérlik",
+    "targetWindows": "Windows hangerő",
+    "targetWindowsHint": "Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét",
+    "targetReceiver": "Onkyo vagy Integra erősítő",
     "enableHint": "A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett",
     "address": "Erősítő címe",
     "addressHint": "IP-cím vagy név, pl. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Az erősítő nem érhető el",
     "muted": "Némítva",
     "badgeLabel": "Erősítő hangereje: ${volume}",
+    "windowsBadgeLabel": "Windows hangerő ${volume}",
     "maxVolume": "Maximális hangerő",
     "maxVolumeHint": "A Plezy sosem hangosítja a receivert ${volume} fölé",
     "atMax": "${volume} (max.)"

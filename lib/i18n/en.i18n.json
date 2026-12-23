@@ -2399,7 +2399,10 @@
   "receiverVolume": {
     "title": "Receiver volume",
     "description": "Send the remote's volume buttons to an Onkyo or Integra receiver",
-    "enable": "Send remote volume to the receiver",
+    "keysTarget": "Volume keys control",
+    "targetWindows": "Windows volume",
+    "targetWindowsHint": "Without the Windows desktop (the theater kiosk), Plezy changes Windows' volume itself",
+    "targetReceiver": "Onkyo or Integra receiver",
     "enableHint": "Volume +, Volume - and Mute change the receiver instead of Windows",
     "address": "Receiver address",
     "addressHint": "IP address or name, e.g. 192.168.1.50",
@@ -2418,6 +2421,7 @@
     "unreachable": "Couldn't reach the receiver",
     "muted": "Muted",
     "badgeLabel": "Receiver volume ${volume}",
+    "windowsBadgeLabel": "Windows volume ${volume}",
     "maxVolume": "Maximum volume",
     "maxVolumeHint": "Plezy never turns the receiver above ${volume}",
     "atMax": "${volume} (max)"

@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$sv extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Receiverns volym';
 	@override String get description => 'Skicka fjärrkontrollens volymknappar till en Onkyo- eller Integra-receiver';
-	@override String get enable => 'Skicka fjärrkontrollens volym till receivern';
+	@override String get keysTarget => 'Volymknapparna styr';
+	@override String get targetWindows => 'Windows-volym';
+	@override String get targetWindowsHint => 'Utan Windows-skrivbordet (biokiosken) ändrar Plezy själv Windows-volymen';
+	@override String get targetReceiver => 'Onkyo- eller Integra-receiver';
 	@override String get enableHint => 'Volym +, Volym - och Ljud av styr receivern i stället för Windows';
 	@override String get address => 'Receiverns adress';
 	@override String get addressHint => 'IP-adress eller namn, t.ex. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$sv extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kunde inte nå receivern';
 	@override String get muted => 'Ljud av';
 	@override String badgeLabel({required Object volume}) => 'Receiverns volym ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows-volym ${volume}';
 	@override String get maxVolume => 'Maximal volym';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy höjer aldrig receivern över ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max)';
@@ -4884,7 +4888,10 @@ extension on TranslationsSv {
 			'remoteVoice.serverInvalid' => 'Ange en adress som börjar med http:// eller https://',
 			'receiverVolume.title' => 'Receiverns volym',
 			'receiverVolume.description' => 'Skicka fjärrkontrollens volymknappar till en Onkyo- eller Integra-receiver',
-			'receiverVolume.enable' => 'Skicka fjärrkontrollens volym till receivern',
+			'receiverVolume.keysTarget' => 'Volymknapparna styr',
+			'receiverVolume.targetWindows' => 'Windows-volym',
+			'receiverVolume.targetWindowsHint' => 'Utan Windows-skrivbordet (biokiosken) ändrar Plezy själv Windows-volymen',
+			'receiverVolume.targetReceiver' => 'Onkyo- eller Integra-receiver',
 			'receiverVolume.enableHint' => 'Volym +, Volym - och Ljud av styr receivern i stället för Windows',
 			'receiverVolume.address' => 'Receiverns adress',
 			'receiverVolume.addressHint' => 'IP-adress eller namn, t.ex. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsSv {
 			'receiverVolume.unreachable' => 'Kunde inte nå receivern',
 			'receiverVolume.muted' => 'Ljud av',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiverns volym ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows-volym ${volume}',
 			'receiverVolume.maxVolume' => 'Maximal volym',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy höjer aldrig receivern över ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
@@ -5080,12 +5088,12 @@ extension on TranslationsSv {
 			'calibration.checklist.colourTempTitle' => 'Färgtemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 är den vita som filmer görs för.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Färgrymd ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'De måste matcha målet du väljer härnäst. Ändra dem om du väljer ett annat mål.',
 			'calibration.checklist.darkWhy' => 'Ljus på duken gör att svart mäts för ljust.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-utgång: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mät med samma inställning som filmer spelas med. Ändra under Inställningar › Videouppspelning.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'på',
 			'calibration.checklist.hdrOff' => 'av',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} av ${count} klara',

@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Resiver ovozi",
     "description": "Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish",
-    "enable": "Pult ovozini resiverga yuborish",
+    "keysTarget": "Ovoz tugmalari boshqaradi",
+    "targetWindows": "Windows ovozi",
+    "targetWindowsHint": "Windows ish stoli bo'lmasa (kinoteatr kioski) Plezy Windows ovozini o'zi o'zgartiradi",
+    "targetReceiver": "Onkyo yoki Integra resiveri",
     "enableHint": "Ovoz +, Ovoz - va Ovozsiz Windows o'rniga resiverni boshqaradi",
     "address": "Resiver manzili",
     "addressHint": "IP manzil yoki nom, masalan 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Resiverga ulanib bo'lmadi",
     "muted": "Ovozsiz",
     "badgeLabel": "Resiver ovozi ${volume}",
+    "windowsBadgeLabel": "Windows ovozi ${volume}",
     "maxVolume": "Maksimal ovoz",
     "maxVolumeHint": "Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi",
     "atMax": "${volume} (maks.)"

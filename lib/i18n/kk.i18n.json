@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Ресивер дыбысы",
     "description": "Пульттің дыбыс түймелерін Onkyo немесе Integra ресиверіне жіберу",
-    "enable": "Пульт дыбысын ресиверге жіберу",
+    "keysTarget": "Дыбыс түймелері басқарады",
+    "targetWindows": "Windows дыбысы",
+    "targetWindowsHint": "Windows жұмыс үстелі болмаса (кинотеатр киоскі), Plezy Windows дыбысын өзі өзгертеді",
+    "targetReceiver": "Onkyo немесе Integra ресивері",
     "enableHint": "Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады",
     "address": "Ресивер мекенжайы",
     "addressHint": "IP мекенжайы немесе атауы, мысалы 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Ресиверге қосылу мүмкін болмады",
     "muted": "Дыбыссыз",
     "badgeLabel": "Ресивер дыбысы ${volume}",
+    "windowsBadgeLabel": "Windows дыбысы ${volume}",
     "maxVolume": "Ең жоғары дыбыс деңгейі",
     "maxVolumeHint": "Plezy ресиверді ${volume} деңгейінен жоғары көтермейді",
     "atMax": "${volume} (макс.)"

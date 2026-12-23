@@ -12,7 +12,8 @@ import '../../utils/snackbar_helper.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_page.dart';
 
-/// Windows: the theater remote's volume buttons -> an Onkyo / Integra
+/// Windows: where the volume keys go - Windows' own volume (Plezy changes it
+/// itself when the Windows desktop isn't running) or an Onkyo / Integra
 /// receiver over the network (PLAN_SHA_100, local/plans/onkyo-volume.md).
 /// A device setting: it stays on this PC.
 class ReceiverVolumeSettingsScreen extends StatefulWidget {
@@ -56,6 +57,24 @@ class _ReceiverVolumeSettingsScreenState extends State<ReceiverVolumeSettingsScr
     );
     if (value == null) return;
     await _settings.write(SettingsService.receiverAddress, value.trim());
+    if (mounted) setState(() {});
+  }
+
+  bool get _toReceiver => _settings.read(SettingsService.receiverVolumeEnabled);
+
+  /// Windows (the default) or the receiver. Stored as the original on/off
+  /// switch, so a PC set up before keeps its choice.
+  Future<void> _pickTarget() async {
+    final picked = await showOptionPickerDialog<bool>(
+      context,
+      title: t.receiverVolume.keysTarget,
+      options: [
+        (icon: Symbols.desktop_windows_rounded, label: t.receiverVolume.targetWindows, value: false),
+        (icon: Symbols.speaker_rounded, label: t.receiverVolume.targetReceiver, value: true),
+      ],
+    );
+    if (picked == null) return;
+    await _settings.write(SettingsService.receiverVolumeEnabled, picked);
     if (mounted) setState(() {});
   }
 
@@ -105,11 +124,13 @@ class _ReceiverVolumeSettingsScreenState extends State<ReceiverVolumeSettingsScr
     return SettingsPage(
       title: Text(t.receiverVolume.title),
       children: [
-        SettingSwitchTile(
-          pref: SettingsService.receiverVolumeEnabled,
+        SettingNavigationTile(
           icon: Symbols.volume_up_rounded,
-          title: t.receiverVolume.enable,
-          subtitle: t.receiverVolume.enableHint,
+          title: t.receiverVolume.keysTarget,
+          subtitle: _toReceiver
+              ? '${t.receiverVolume.targetReceiver} - ${t.receiverVolume.enableHint}'
+              : '${t.receiverVolume.targetWindows} - ${t.receiverVolume.targetWindowsHint}',
+          onTap: _pickTarget,
         ),
         SettingNavigationTile(
           icon: Symbols.lan_rounded,

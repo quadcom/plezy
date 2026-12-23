@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Volume de l'amplificateur",
     "description": "Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra",
-    "enable": "Envoyer le volume de la télécommande à l'amplificateur",
+    "keysTarget": "Les touches de volume contrôlent",
+    "targetWindows": "Volume de Windows",
+    "targetWindowsHint": "Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows",
+    "targetReceiver": "Ampli-tuner Onkyo ou Integra",
     "enableHint": "Volume +, Volume - et Muet règlent l'amplificateur au lieu de Windows",
     "address": "Adresse de l'amplificateur",
     "addressHint": "Adresse IP ou nom, p. ex. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Impossible de joindre l'amplificateur",
     "muted": "Muet",
     "badgeLabel": "Volume de l'amplificateur ${volume}",
+    "windowsBadgeLabel": "Volume de Windows ${volume}",
     "maxVolume": "Volume maximal",
     "maxVolumeHint": "Plezy ne monte jamais le récepteur au-dessus de ${volume}",
     "atMax": "${volume} (max)"

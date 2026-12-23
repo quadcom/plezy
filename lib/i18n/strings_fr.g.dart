@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$fr extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Volume de l\'amplificateur';
 	@override String get description => 'Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra';
-	@override String get enable => 'Envoyer le volume de la télécommande à l\'amplificateur';
+	@override String get keysTarget => 'Les touches de volume contrôlent';
+	@override String get targetWindows => 'Volume de Windows';
+	@override String get targetWindowsHint => 'Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows';
+	@override String get targetReceiver => 'Ampli-tuner Onkyo ou Integra';
 	@override String get enableHint => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows';
 	@override String get address => 'Adresse de l\'amplificateur';
 	@override String get addressHint => 'Adresse IP ou nom, p. ex. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$fr extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Impossible de joindre l\'amplificateur';
 	@override String get muted => 'Muet';
 	@override String badgeLabel({required Object volume}) => 'Volume de l\'amplificateur ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Volume de Windows ${volume}';
 	@override String get maxVolume => 'Volume maximal';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy ne monte jamais le récepteur au-dessus de ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max)';
@@ -4884,7 +4888,10 @@ extension on TranslationsFr {
 			'remoteVoice.serverInvalid' => 'Saisissez une adresse commençant par http:// ou https://',
 			'receiverVolume.title' => 'Volume de l\'amplificateur',
 			'receiverVolume.description' => 'Envoyer les touches de volume de la télécommande à un amplificateur Onkyo ou Integra',
-			'receiverVolume.enable' => 'Envoyer le volume de la télécommande à l\'amplificateur',
+			'receiverVolume.keysTarget' => 'Les touches de volume contrôlent',
+			'receiverVolume.targetWindows' => 'Volume de Windows',
+			'receiverVolume.targetWindowsHint' => 'Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows',
+			'receiverVolume.targetReceiver' => 'Ampli-tuner Onkyo ou Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows',
 			'receiverVolume.address' => 'Adresse de l\'amplificateur',
 			'receiverVolume.addressHint' => 'Adresse IP ou nom, p. ex. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsFr {
 			'receiverVolume.unreachable' => 'Impossible de joindre l\'amplificateur',
 			'receiverVolume.muted' => 'Muet',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume de l\'amplificateur ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Volume de Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Volume maximal',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy ne monte jamais le récepteur au-dessus de ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
@@ -5080,12 +5088,12 @@ extension on TranslationsFr {
 			'calibration.checklist.colourTempTitle' => 'Température de couleur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 est le blanc pour lequel les films sont faits.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espace couleur ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Ils doivent correspondre à la cible choisie ensuite. Changez-les si vous choisissez une autre cible.',
 			'calibration.checklist.darkWhy' => 'La lumière sur l\'écran fait mesurer le noir trop clair.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Sortie HDR de Plezy : ${state}',
 			'calibration.checklist.hdrWhy' => 'Mesurez avec le réglage utilisé pour les films. À changer dans Paramètres › Lecture vidéo.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'activée',
 			'calibration.checklist.hdrOff' => 'désactivée',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} sur ${count} faits',

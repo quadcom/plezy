@@ -2056,7 +2056,10 @@
   "receiverVolume": {
     "title": "功放音量",
     "description": "将遥控器的音量键发送到 Onkyo 或 Integra 功放",
-    "enable": "将遥控器音量发送到功放",
+    "keysTarget": "音量键控制",
+    "targetWindows": "Windows 音量",
+    "targetWindowsHint": "没有 Windows 桌面时（家庭影院自助终端模式），Plezy 会自行调整 Windows 音量",
+    "targetReceiver": "Onkyo 或 Integra 功放",
     "enableHint": "音量 +、音量 - 和静音将控制功放而不是 Windows",
     "address": "功放地址",
     "addressHint": "IP 地址或名称，例如 192.168.1.50",
@@ -2075,6 +2078,7 @@
     "unreachable": "无法连接功放",
     "muted": "静音",
     "badgeLabel": "功放音量 ${volume}",
+    "windowsBadgeLabel": "Windows 音量 ${volume}",
     "maxVolume": "最大音量",
     "maxVolumeHint": "Plezy 不会把功放音量调到 ${volume} 以上",
     "atMax": "${volume}（最大）"

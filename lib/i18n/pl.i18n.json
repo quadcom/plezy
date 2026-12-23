@@ -2086,7 +2086,10 @@
   "receiverVolume": {
     "title": "Głośność amplitunera",
     "description": "Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra",
-    "enable": "Wysyłaj głośność pilota do amplitunera",
+    "keysTarget": "Klawisze głośności sterują",
+    "targetWindows": "Głośność Windows",
+    "targetWindowsHint": "Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows",
+    "targetReceiver": "Amplituner Onkyo lub Integra",
     "enableHint": "Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows",
     "address": "Adres amplitunera",
     "addressHint": "Adres IP lub nazwa, np. 192.168.1.50",
@@ -2105,6 +2108,7 @@
     "unreachable": "Nie można połączyć się z amplitunerem",
     "muted": "Wyciszony",
     "badgeLabel": "Głośność amplitunera ${volume}",
+    "windowsBadgeLabel": "Głośność Windows ${volume}",
     "maxVolume": "Maksymalna głośność",
     "maxVolumeHint": "Plezy nigdy nie podgłośni amplitunera powyżej ${volume}",
     "atMax": "${volume} (maks.)"

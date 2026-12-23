@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$it extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Volume del sintoamplificatore';
 	@override String get description => 'Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra';
-	@override String get enable => 'Invia il volume del telecomando al sintoamplificatore';
+	@override String get keysTarget => 'I tasti del volume controllano';
+	@override String get targetWindows => 'Volume di Windows';
+	@override String get targetWindowsHint => 'Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows';
+	@override String get targetReceiver => 'Sintoamplificatore Onkyo o Integra';
 	@override String get enableHint => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows';
 	@override String get address => 'Indirizzo del sintoamplificatore';
 	@override String get addressHint => 'Indirizzo IP o nome, ad es. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$it extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Impossibile raggiungere il sintoamplificatore';
 	@override String get muted => 'Muto';
 	@override String badgeLabel({required Object volume}) => 'Volume del sintoamplificatore ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Volume di Windows ${volume}';
 	@override String get maxVolume => 'Volume massimo';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy non alza mai il ricevitore oltre ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max)';
@@ -4884,7 +4888,10 @@ extension on TranslationsIt {
 			'remoteVoice.serverInvalid' => 'Inserisci un indirizzo che inizia con http:// o https://',
 			'receiverVolume.title' => 'Volume del sintoamplificatore',
 			'receiverVolume.description' => 'Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra',
-			'receiverVolume.enable' => 'Invia il volume del telecomando al sintoamplificatore',
+			'receiverVolume.keysTarget' => 'I tasti del volume controllano',
+			'receiverVolume.targetWindows' => 'Volume di Windows',
+			'receiverVolume.targetWindowsHint' => 'Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows',
+			'receiverVolume.targetReceiver' => 'Sintoamplificatore Onkyo o Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows',
 			'receiverVolume.address' => 'Indirizzo del sintoamplificatore',
 			'receiverVolume.addressHint' => 'Indirizzo IP o nome, ad es. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsIt {
 			'receiverVolume.unreachable' => 'Impossibile raggiungere il sintoamplificatore',
 			'receiverVolume.muted' => 'Muto',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Volume del sintoamplificatore ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Volume di Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Volume massimo',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy non alza mai il ricevitore oltre ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',
@@ -5080,12 +5088,12 @@ extension on TranslationsIt {
 			'calibration.checklist.colourTempTitle' => 'Temperatura colore D65',
 			'calibration.checklist.colourTempWhy' => 'D65 è il bianco per cui sono fatti i film.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Spazio colore ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Devono corrispondere all\'obiettivo che scegli dopo. Cambiali se scegli un altro obiettivo.',
 			'calibration.checklist.darkWhy' => 'La luce sullo schermo fa misurare il nero troppo chiaro.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Uscita HDR di Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Misura con la stessa impostazione con cui girano i film. Si cambia in Impostazioni › Riproduzione video.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'attiva',
 			'calibration.checklist.hdrOff' => 'disattiva',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} di ${count} fatti',

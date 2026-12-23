@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Volumen del receptor",
     "description": "Enviar los botones de volumen del mando a un receptor Onkyo o Integra",
-    "enable": "Enviar el volumen del mando al receptor",
+    "keysTarget": "Las teclas de volumen controlan",
+    "targetWindows": "Volumen de Windows",
+    "targetWindowsHint": "Sin el escritorio de Windows (el quiosco del cine en casa), Plezy cambia el volumen de Windows por sí mismo",
+    "targetReceiver": "Receptor Onkyo o Integra",
     "enableHint": "Subir, Bajar y Silencio controlan el receptor en lugar de Windows",
     "address": "Dirección del receptor",
     "addressHint": "Dirección IP o nombre, p. ej. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "No se pudo conectar con el receptor",
     "muted": "Silenciado",
     "badgeLabel": "Volumen del receptor ${volume}",
+    "windowsBadgeLabel": "Volumen de Windows ${volume}",
     "maxVolume": "Volumen máximo",
     "maxVolumeHint": "Plezy nunca sube el receptor por encima de ${volume}",
     "atMax": "${volume} (máx.)"

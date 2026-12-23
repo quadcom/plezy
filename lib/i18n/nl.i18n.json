@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Receivervolume",
     "description": "Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver",
-    "enable": "Volume van de afstandsbediening naar de receiver sturen",
+    "keysTarget": "Volumetoetsen bedienen",
+    "targetWindows": "Windows-volume",
+    "targetWindowsHint": "Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan",
+    "targetReceiver": "Onkyo- of Integra-receiver",
     "enableHint": "Volume +, Volume - en Dempen regelen de receiver in plaats van Windows",
     "address": "Adres van de receiver",
     "addressHint": "IP-adres of naam, bijv. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Kan de receiver niet bereiken",
     "muted": "Gedempt",
     "badgeLabel": "Receivervolume ${volume}",
+    "windowsBadgeLabel": "Windows-volume ${volume}",
     "maxVolume": "Maximaal volume",
     "maxVolumeHint": "Plezy zet de receiver nooit harder dan ${volume}",
     "atMax": "${volume} (max.)"

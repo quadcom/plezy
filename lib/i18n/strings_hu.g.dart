@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Erősítő hangereje';
 	@override String get description => 'A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre';
-	@override String get enable => 'Távirányító hangerejének küldése az erősítőre';
+	@override String get keysTarget => 'A hangerőgombok vezérlik';
+	@override String get targetWindows => 'Windows hangerő';
+	@override String get targetWindowsHint => 'Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét';
+	@override String get targetReceiver => 'Onkyo vagy Integra erősítő';
 	@override String get enableHint => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett';
 	@override String get address => 'Erősítő címe';
 	@override String get addressHint => 'IP-cím vagy név, pl. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Az erősítő nem érhető el';
 	@override String get muted => 'Némítva';
 	@override String badgeLabel({required Object volume}) => 'Erősítő hangereje: ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows hangerő ${volume}';
 	@override String get maxVolume => 'Maximális hangerő';
 	@override String maxVolumeHint({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé';
 	@override String atMax({required Object volume}) => '${volume} (max.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsHu {
 			'remoteVoice.serverInvalid' => 'Adj meg egy http:// vagy https:// kezdetű címet',
 			'receiverVolume.title' => 'Erősítő hangereje',
 			'receiverVolume.description' => 'A távirányító hangerőgombjainak küldése Onkyo vagy Integra erősítőre',
-			'receiverVolume.enable' => 'Távirányító hangerejének küldése az erősítőre',
+			'receiverVolume.keysTarget' => 'A hangerőgombok vezérlik',
+			'receiverVolume.targetWindows' => 'Windows hangerő',
+			'receiverVolume.targetWindowsHint' => 'Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét',
+			'receiverVolume.targetReceiver' => 'Onkyo vagy Integra erősítő',
 			'receiverVolume.enableHint' => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett',
 			'receiverVolume.address' => 'Erősítő címe',
 			'receiverVolume.addressHint' => 'IP-cím vagy név, pl. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsHu {
 			'receiverVolume.unreachable' => 'Az erősítő nem érhető el',
 			'receiverVolume.muted' => 'Némítva',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Erősítő hangereje: ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows hangerő ${volume}',
 			'receiverVolume.maxVolume' => 'Maximális hangerő',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'A Plezy sosem hangosítja a receivert ${volume} fölé',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsHu {
 			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
 			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Egyezniük kell a következőnek választott céllal. Változtasd meg őket, ha más célt választasz.',
 			'calibration.checklist.darkWhy' => 'A vászonra eső fény miatt a fekete túl világosnak mérődik.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'A Plezy HDR kimenete: ${state}',
 			'calibration.checklist.hdrWhy' => 'Ugyanazzal a beállítással mérj, amellyel a filmek mennek. Módosítás: Beállítások › Videólejátszás.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'be',
 			'calibration.checklist.hdrOff' => 'ki',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done}/${count} kész',

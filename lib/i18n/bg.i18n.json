@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Сила на звука на ресийвъра",
     "description": "Изпращане на бутоните за звук на дистанционното към ресийвър Onkyo или Integra",
-    "enable": "Изпращай звука от дистанционното към ресийвъра",
+    "keysTarget": "Бутоните за сила на звука управляват",
+    "targetWindows": "Звук на Windows",
+    "targetWindowsHint": "Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows",
+    "targetReceiver": "Ресийвър Onkyo или Integra",
     "enableHint": "Звук +, Звук - и Без звук управляват ресийвъра вместо Windows",
     "address": "Адрес на ресийвъра",
     "addressHint": "IP адрес или име, напр. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Ресийвърът не е достъпен",
     "muted": "Без звук",
     "badgeLabel": "Сила на звука на ресийвъра ${volume}",
+    "windowsBadgeLabel": "Звук на Windows ${volume}",
     "maxVolume": "Максимална сила на звука",
     "maxVolumeHint": "Plezy никога не усилва ресийвъра над ${volume}",
     "atMax": "${volume} (макс.)"

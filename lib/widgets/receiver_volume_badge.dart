@@ -85,14 +85,17 @@ class _ReceiverVolumeBadgeViewState extends State<ReceiverVolumeBadgeView> {
     final badge = _shown;
     if (badge == null) return const SizedBox.shrink();
     final volume = badge.volume;
-    final level = volume == null ? '-' : Eiscp.displayVolume(volume);
+    final percent = badge.percent;
+    final level = percent != null ? '$percent%' : (volume == null ? '-' : Eiscp.displayVolume(volume));
     final label = badge.muted ? t.receiverVolume.muted : (badge.atMax ? t.receiverVolume.atMax(volume: level) : level);
     return AnimatedOpacity(
       opacity: _visible ? 1 : 0,
       duration: const Duration(milliseconds: 200),
       child: Semantics(
         liveRegion: true,
-        label: t.receiverVolume.badgeLabel(volume: label),
+        label: percent != null
+            ? t.receiverVolume.windowsBadgeLabel(volume: label)
+            : t.receiverVolume.badgeLabel(volume: label),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Colors.black.withValues(alpha: 0.78),

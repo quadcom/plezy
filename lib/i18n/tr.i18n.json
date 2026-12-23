@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Alıcı ses düzeyi",
     "description": "Kumandanın ses tuşlarını bir Onkyo veya Integra alıcıya gönder",
-    "enable": "Kumanda ses düzeyini alıcıya gönder",
+    "keysTarget": "Ses tuşları şunu kontrol eder",
+    "targetWindows": "Windows ses düzeyi",
+    "targetWindowsHint": "Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir",
+    "targetReceiver": "Onkyo veya Integra alıcı",
     "enableHint": "Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder",
     "address": "Alıcı adresi",
     "addressHint": "IP adresi veya ad, ör. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Alıcıya ulaşılamadı",
     "muted": "Sessiz",
     "badgeLabel": "Alıcı ses düzeyi ${volume}",
+    "windowsBadgeLabel": "Windows ses düzeyi ${volume}",
     "maxVolume": "Maksimum ses",
     "maxVolumeHint": "Plezy alıcının sesini asla ${volume} üzerine çıkarmaz",
     "atMax": "${volume} (maks.)"

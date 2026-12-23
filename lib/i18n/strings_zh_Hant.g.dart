@@ -2072,7 +2072,10 @@ class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$z
 	// Translations
 	@override String get title => '擴大機音量';
 	@override String get description => '將遙控器的音量鍵傳送到 Onkyo 或 Integra 擴大機';
-	@override String get enable => '將遙控器音量傳送到擴大機';
+	@override String get keysTarget => '音量鍵控制';
+	@override String get targetWindows => 'Windows 音量';
+	@override String get targetWindowsHint => '沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量';
+	@override String get targetReceiver => 'Onkyo 或 Integra 擴大機';
 	@override String get enableHint => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows';
 	@override String get address => '擴大機位址';
 	@override String get addressHint => 'IP 位址或名稱，例如 192.168.1.50';
@@ -2091,6 +2094,7 @@ class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$z
 	@override String get unreachable => '無法連上擴大機';
 	@override String get muted => '靜音';
 	@override String badgeLabel({required Object volume}) => '擴大機音量 ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows 音量 ${volume}';
 	@override String get maxVolume => '最大音量';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy 不會把擴大機音量調到 ${volume} 以上';
 	@override String atMax({required Object volume}) => '${volume}（最大）';
@@ -4875,7 +4879,10 @@ extension on TranslationsZhHant {
 			'remoteVoice.serverInvalid' => '請輸入以 http:// 或 https:// 開頭的位址',
 			'receiverVolume.title' => '擴大機音量',
 			'receiverVolume.description' => '將遙控器的音量鍵傳送到 Onkyo 或 Integra 擴大機',
-			'receiverVolume.enable' => '將遙控器音量傳送到擴大機',
+			'receiverVolume.keysTarget' => '音量鍵控制',
+			'receiverVolume.targetWindows' => 'Windows 音量',
+			'receiverVolume.targetWindowsHint' => '沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量',
+			'receiverVolume.targetReceiver' => 'Onkyo 或 Integra 擴大機',
 			'receiverVolume.enableHint' => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows',
 			'receiverVolume.address' => '擴大機位址',
 			'receiverVolume.addressHint' => 'IP 位址或名稱，例如 192.168.1.50',
@@ -4894,6 +4901,7 @@ extension on TranslationsZhHant {
 			'receiverVolume.unreachable' => '無法連上擴大機',
 			'receiverVolume.muted' => '靜音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '擴大機音量 ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows 音量 ${volume}',
 			'receiverVolume.maxVolume' => '最大音量',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy 不會把擴大機音量調到 ${volume} 以上',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
@@ -5071,12 +5079,12 @@ extension on TranslationsZhHant {
 			'calibration.checklist.colourTempTitle' => '色溫 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 是電影製作所用的白色。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => '必須與你接下來選擇的目標一致。如果選擇其他目標，請更改。',
 			'calibration.checklist.darkWhy' => '照在螢幕上的光會讓黑色測得過亮。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 輸出：${state}',
 			'calibration.checklist.hdrWhy' => '使用與播放電影相同的設定測量。可在 設定 › 影片播放 中更改。',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => '開',
 			'calibration.checklist.hdrOff' => '關',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',

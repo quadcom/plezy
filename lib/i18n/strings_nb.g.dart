@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$nb extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Receiver-volum';
 	@override String get description => 'Send fjernkontrollens volumknapper til en Onkyo- eller Integra-receiver';
-	@override String get enable => 'Send fjernkontrollens volum til receiveren';
+	@override String get keysTarget => 'Volumtastene styrer';
+	@override String get targetWindows => 'Windows-volum';
+	@override String get targetWindowsHint => 'Uten Windows-skrivebordet (kinokiosken) endrer Plezy Windows-volumet selv';
+	@override String get targetReceiver => 'Onkyo- eller Integra-receiver';
 	@override String get enableHint => 'Volum +, Volum - og Demp styrer receiveren i stedet for Windows';
 	@override String get address => 'Receiverens adresse';
 	@override String get addressHint => 'IP-adresse eller navn, f.eks. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$nb extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kunne ikke nå receiveren';
 	@override String get muted => 'Dempet';
 	@override String badgeLabel({required Object volume}) => 'Receiver-volum ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows-volum ${volume}';
 	@override String get maxVolume => 'Maksimalt volum';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy skrur aldri receiveren opp over ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsNb {
 			'remoteVoice.serverInvalid' => 'Skriv inn en adresse som starter med http:// eller https://',
 			'receiverVolume.title' => 'Receiver-volum',
 			'receiverVolume.description' => 'Send fjernkontrollens volumknapper til en Onkyo- eller Integra-receiver',
-			'receiverVolume.enable' => 'Send fjernkontrollens volum til receiveren',
+			'receiverVolume.keysTarget' => 'Volumtastene styrer',
+			'receiverVolume.targetWindows' => 'Windows-volum',
+			'receiverVolume.targetWindowsHint' => 'Uten Windows-skrivebordet (kinokiosken) endrer Plezy Windows-volumet selv',
+			'receiverVolume.targetReceiver' => 'Onkyo- eller Integra-receiver',
 			'receiverVolume.enableHint' => 'Volum +, Volum - og Demp styrer receiveren i stedet for Windows',
 			'receiverVolume.address' => 'Receiverens adresse',
 			'receiverVolume.addressHint' => 'IP-adresse eller navn, f.eks. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsNb {
 			'receiverVolume.unreachable' => 'Kunne ikke nå receiveren',
 			'receiverVolume.muted' => 'Dempet',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver-volum ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows-volum ${volume}',
 			'receiverVolume.maxVolume' => 'Maksimalt volum',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy skrur aldri receiveren opp over ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsNb {
 			'calibration.checklist.colourTempTitle' => 'Fargetemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 er det hvite filmer lages for.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Fargerom ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'De må passe målet du velger neste. Endre dem om du velger et annet mål.',
 			'calibration.checklist.darkWhy' => 'Lys på skjermen gjør at svart måles for lyst.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-utgang: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mål med samme innstilling som filmer spilles med. Endre under Innstillinger › Videoavspilling.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'på',
 			'calibration.checklist.hdrOff' => 'av',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} av ${count} ferdig',

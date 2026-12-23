@@ -5913,8 +5913,17 @@ class Translations$receiverVolume$en {
 	/// en: 'Send the remote's volume buttons to an Onkyo or Integra receiver'
 	String get description => 'Send the remote\'s volume buttons to an Onkyo or Integra receiver';
 
-	/// en: 'Send remote volume to the receiver'
-	String get enable => 'Send remote volume to the receiver';
+	/// en: 'Volume keys control'
+	String get keysTarget => 'Volume keys control';
+
+	/// en: 'Windows volume'
+	String get targetWindows => 'Windows volume';
+
+	/// en: 'Without the Windows desktop (the theater kiosk), Plezy changes Windows' volume itself'
+	String get targetWindowsHint => 'Without the Windows desktop (the theater kiosk), Plezy changes Windows\' volume itself';
+
+	/// en: 'Onkyo or Integra receiver'
+	String get targetReceiver => 'Onkyo or Integra receiver';
 
 	/// en: 'Volume +, Volume - and Mute change the receiver instead of Windows'
 	String get enableHint => 'Volume +, Volume - and Mute change the receiver instead of Windows';
@@ -5969,6 +5978,9 @@ class Translations$receiverVolume$en {
 
 	/// en: 'Receiver volume ${volume}'
 	String badgeLabel({required Object volume}) => 'Receiver volume ${volume}';
+
+	/// en: 'Windows volume ${volume}'
+	String windowsBadgeLabel({required Object volume}) => 'Windows volume ${volume}';
 
 	/// en: 'Maximum volume'
 	String get maxVolume => 'Maximum volume';
@@ -10504,7 +10516,10 @@ extension on Translations {
 			'remoteVoice.serverInvalid' => 'Enter an address starting with http:// or https://',
 			'receiverVolume.title' => 'Receiver volume',
 			'receiverVolume.description' => 'Send the remote\'s volume buttons to an Onkyo or Integra receiver',
-			'receiverVolume.enable' => 'Send remote volume to the receiver',
+			'receiverVolume.keysTarget' => 'Volume keys control',
+			'receiverVolume.targetWindows' => 'Windows volume',
+			'receiverVolume.targetWindowsHint' => 'Without the Windows desktop (the theater kiosk), Plezy changes Windows\' volume itself',
+			'receiverVolume.targetReceiver' => 'Onkyo or Integra receiver',
 			'receiverVolume.enableHint' => 'Volume +, Volume - and Mute change the receiver instead of Windows',
 			'receiverVolume.address' => 'Receiver address',
 			'receiverVolume.addressHint' => 'IP address or name, e.g. 192.168.1.50',
@@ -10523,6 +10538,7 @@ extension on Translations {
 			'receiverVolume.unreachable' => 'Couldn\'t reach the receiver',
 			'receiverVolume.muted' => 'Muted',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receiver volume ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows volume ${volume}',
 			'receiverVolume.maxVolume' => 'Maximum volume',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy never turns the receiver above ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max)',

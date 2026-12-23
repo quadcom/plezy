@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Resiverin səsi",
     "description": "Pultun səs düymələrini Onkyo və ya Integra resiverinə göndər",
-    "enable": "Pultun səsini resiverə göndər",
+    "keysTarget": "Səs düymələri idarə edir",
+    "targetWindows": "Windows səsi",
+    "targetWindowsHint": "Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir",
+    "targetReceiver": "Onkyo və ya Integra resiveri",
     "enableHint": "Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir",
     "address": "Resiverin ünvanı",
     "addressHint": "IP ünvanı və ya ad, məsələn 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Resiverə qoşulmaq mümkün olmadı",
     "muted": "Səssiz",
     "badgeLabel": "Resiverin səsi ${volume}",
+    "windowsBadgeLabel": "Windows səsi ${volume}",
     "maxVolume": "Maksimum səs",
     "maxVolumeHint": "Plezy qəbuledicinin səsini ${volume}-dən yuxarı qaldırmır",
     "atMax": "${volume} (maks)"

@@ -2071,7 +2071,10 @@ class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => '功放音量';
 	@override String get description => '将遥控器的音量键发送到 Onkyo 或 Integra 功放';
-	@override String get enable => '将遥控器音量发送到功放';
+	@override String get keysTarget => '音量键控制';
+	@override String get targetWindows => 'Windows 音量';
+	@override String get targetWindowsHint => '没有 Windows 桌面时（家庭影院自助终端模式），Plezy 会自行调整 Windows 音量';
+	@override String get targetReceiver => 'Onkyo 或 Integra 功放';
 	@override String get enableHint => '音量 +、音量 - 和静音将控制功放而不是 Windows';
 	@override String get address => '功放地址';
 	@override String get addressHint => 'IP 地址或名称，例如 192.168.1.50';
@@ -2090,6 +2093,7 @@ class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
 	@override String get unreachable => '无法连接功放';
 	@override String get muted => '静音';
 	@override String badgeLabel({required Object volume}) => '功放音量 ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows 音量 ${volume}';
 	@override String get maxVolume => '最大音量';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上';
 	@override String atMax({required Object volume}) => '${volume}（最大）';
@@ -4874,7 +4878,10 @@ extension on TranslationsZh {
 			'remoteVoice.serverInvalid' => '请输入以 http:// 或 https:// 开头的地址',
 			'receiverVolume.title' => '功放音量',
 			'receiverVolume.description' => '将遥控器的音量键发送到 Onkyo 或 Integra 功放',
-			'receiverVolume.enable' => '将遥控器音量发送到功放',
+			'receiverVolume.keysTarget' => '音量键控制',
+			'receiverVolume.targetWindows' => 'Windows 音量',
+			'receiverVolume.targetWindowsHint' => '没有 Windows 桌面时（家庭影院自助终端模式），Plezy 会自行调整 Windows 音量',
+			'receiverVolume.targetReceiver' => 'Onkyo 或 Integra 功放',
 			'receiverVolume.enableHint' => '音量 +、音量 - 和静音将控制功放而不是 Windows',
 			'receiverVolume.address' => '功放地址',
 			'receiverVolume.addressHint' => 'IP 地址或名称，例如 192.168.1.50',
@@ -4893,6 +4900,7 @@ extension on TranslationsZh {
 			'receiverVolume.unreachable' => '无法连接功放',
 			'receiverVolume.muted' => '静音',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => '功放音量 ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows 音量 ${volume}',
 			'receiverVolume.maxVolume' => '最大音量',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy 不会把功放音量调到 ${volume} 以上',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume}（最大）',
@@ -5070,12 +5078,12 @@ extension on TranslationsZh {
 			'calibration.checklist.colourTempTitle' => '色温 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 是电影制作所用的白色。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空间 ${space}，伽马 ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => '必须与你接下来选择的目标一致。如果选择其他目标，请更改。',
 			'calibration.checklist.darkWhy' => '照在屏幕上的光会让黑色测得过亮。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 输出：${state}',
 			'calibration.checklist.hdrWhy' => '使用与播放电影相同的设置测量。可在 设置 › 视频播放 中更改。',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => '开',
 			'calibration.checklist.hdrOff' => '关',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',

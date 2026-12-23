@@ -1,5 +1,11 @@
 #include "flutter_window.h"
 
+#include <endpointvolume.h>
+#include <mmdeviceapi.h>
+#include <wrl/client.h>
+
+#include <algorithm>
+#include <cmath>
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -548,6 +554,47 @@ static LRESULT CALLBACK VolumeKeyHookProc(int code, WPARAM wparam, LPARAM lparam
   return ::CallNextHookEx(g_volumeHook, code, wparam, lparam);
 }
 
+// Windows' own volume, for the kiosk (PLAN_SHA_100 Amendment 1): with no
+// Explorer shell nothing turns the volume keys into a volume change, so Plezy
+// does it on the default speakers. Returns {volume: 0-100, muted} or null.
+static flutter::EncodableValue AdjustSystemVolume(const std::string& action) {
+  using Microsoft::WRL::ComPtr;
+  ComPtr<IMMDeviceEnumerator> enumerator;
+  if (FAILED(::CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&enumerator)))) {
+    return flutter::EncodableValue();
+  }
+  ComPtr<IMMDevice> device;
+  if (FAILED(enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &device))) return flutter::EncodableValue();
+  ComPtr<IAudioEndpointVolume> endpoint;
+  if (FAILED(device->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr,
+                              reinterpret_cast<void**>(endpoint.GetAddressOf())))) {
+    return flutter::EncodableValue();
+  }
+  float level = 0;
+  BOOL muted = FALSE;
+  endpoint->GetMasterVolumeLevelScalar(&level);
+  endpoint->GetMute(&muted);
+  constexpr float kStep = 0.02f;
+  if (action == "up" || action == "down") {
+    float next = level + (action == "up" ? kStep : -kStep);
+    next = std::clamp(std::round(next * 50.0f) / 50.0f, 0.0f, 1.0f);
+    endpoint->SetMasterVolumeLevelScalar(next, nullptr);
+    // Turning the volume up unmutes, as Windows' own keys do.
+    if (action == "up" && muted) {
+      endpoint->SetMute(FALSE, nullptr);
+      muted = FALSE;
+    }
+    level = next;
+  } else if (action == "mute") {
+    muted = !muted;
+    endpoint->SetMute(muted, nullptr);
+  }
+  return flutter::EncodableValue(flutter::EncodableMap{
+      {flutter::EncodableValue("volume"), flutter::EncodableValue(static_cast<int64_t>(std::lround(level * 100)))},
+      {flutter::EncodableValue("muted"), flutter::EncodableValue(muted != FALSE)},
+  });
+}
+
 bool FlutterWindow::SetVolumeCapture(bool capture) {
   if (capture && !g_volumeHook) {
     g_volumeHwnd = GetHandle();
@@ -572,6 +619,12 @@ void FlutterWindow::RegisterReceiverChannel() {
         if (call.method_name() == "setCapture") {
           const auto* capture = std::get_if<bool>(call.arguments());
           result->Success(flutter::EncodableValue(SetVolumeCapture(capture && *capture)));
+        } else if (call.method_name() == "shellRunning") {
+          // Explorer's taskbar window: there when the normal desktop runs.
+          result->Success(flutter::EncodableValue(::FindWindowW(L"Shell_TrayWnd", nullptr) != nullptr));
+        } else if (call.method_name() == "systemVolume") {
+          const auto* action = std::get_if<std::string>(call.arguments());
+          result->Success(AdjustSystemVolume(action ? *action : std::string("get")));
         } else {
           result->NotImplemented();
         }

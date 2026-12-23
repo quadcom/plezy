@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Receivervolume';
 	@override String get description => 'Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver';
-	@override String get enable => 'Volume van de afstandsbediening naar de receiver sturen';
+	@override String get keysTarget => 'Volumetoetsen bedienen';
+	@override String get targetWindows => 'Windows-volume';
+	@override String get targetWindowsHint => 'Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan';
+	@override String get targetReceiver => 'Onkyo- of Integra-receiver';
 	@override String get enableHint => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows';
 	@override String get address => 'Adres van de receiver';
 	@override String get addressHint => 'IP-adres of naam, bijv. 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Kan de receiver niet bereiken';
 	@override String get muted => 'Gedempt';
 	@override String badgeLabel({required Object volume}) => 'Receivervolume ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows-volume ${volume}';
 	@override String get maxVolume => 'Maximaal volume';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (max.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsNl {
 			'remoteVoice.serverInvalid' => 'Voer een adres in dat begint met http:// of https://',
 			'receiverVolume.title' => 'Receivervolume',
 			'receiverVolume.description' => 'Stuur de volumeknoppen van de afstandsbediening naar een Onkyo- of Integra-receiver',
-			'receiverVolume.enable' => 'Volume van de afstandsbediening naar de receiver sturen',
+			'receiverVolume.keysTarget' => 'Volumetoetsen bedienen',
+			'receiverVolume.targetWindows' => 'Windows-volume',
+			'receiverVolume.targetWindowsHint' => 'Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan',
+			'receiverVolume.targetReceiver' => 'Onkyo- of Integra-receiver',
 			'receiverVolume.enableHint' => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows',
 			'receiverVolume.address' => 'Adres van de receiver',
 			'receiverVolume.addressHint' => 'IP-adres of naam, bijv. 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsNl {
 			'receiverVolume.unreachable' => 'Kan de receiver niet bereiken',
 			'receiverVolume.muted' => 'Gedempt',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Receivervolume ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows-volume ${volume}',
 			'receiverVolume.maxVolume' => 'Maximaal volume',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy zet de receiver nooit harder dan ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (max.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsNl {
 			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Deze moeten passen bij het doel dat je hierna kiest. Wijzig ze als je een ander doel kiest.',
 			'calibration.checklist.darkWhy' => 'Licht op het scherm laat zwart te licht meten.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-uitvoer van Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Meet met dezelfde instelling waarmee films spelen. Wijzig in Instellingen › Videoweergave.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'aan',
 			'calibration.checklist.hdrOff' => 'uit',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} van ${count} klaar',

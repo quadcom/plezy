@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Volume del sintoamplificatore",
     "description": "Invia i tasti volume del telecomando a un sintoamplificatore Onkyo o Integra",
-    "enable": "Invia il volume del telecomando al sintoamplificatore",
+    "keysTarget": "I tasti del volume controllano",
+    "targetWindows": "Volume di Windows",
+    "targetWindowsHint": "Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows",
+    "targetReceiver": "Sintoamplificatore Onkyo o Integra",
     "enableHint": "Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows",
     "address": "Indirizzo del sintoamplificatore",
     "addressHint": "Indirizzo IP o nome, ad es. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Impossibile raggiungere il sintoamplificatore",
     "muted": "Muto",
     "badgeLabel": "Volume del sintoamplificatore ${volume}",
+    "windowsBadgeLabel": "Volume di Windows ${volume}",
     "maxVolume": "Volume massimo",
     "maxVolumeHint": "Plezy non alza mai il ricevitore oltre ${volume}",
     "atMax": "${volume} (max)"

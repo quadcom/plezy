@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Ресивер дыбысы';
 	@override String get description => 'Пульттің дыбыс түймелерін Onkyo немесе Integra ресиверіне жіберу';
-	@override String get enable => 'Пульт дыбысын ресиверге жіберу';
+	@override String get keysTarget => 'Дыбыс түймелері басқарады';
+	@override String get targetWindows => 'Windows дыбысы';
+	@override String get targetWindowsHint => 'Windows жұмыс үстелі болмаса (кинотеатр киоскі), Plezy Windows дыбысын өзі өзгертеді';
+	@override String get targetReceiver => 'Onkyo немесе Integra ресивері';
 	@override String get enableHint => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады';
 	@override String get address => 'Ресивер мекенжайы';
 	@override String get addressHint => 'IP мекенжайы немесе атауы, мысалы 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Ресиверге қосылу мүмкін болмады';
 	@override String get muted => 'Дыбыссыз';
 	@override String badgeLabel({required Object volume}) => 'Ресивер дыбысы ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows дыбысы ${volume}';
 	@override String get maxVolume => 'Ең жоғары дыбыс деңгейі';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді';
 	@override String atMax({required Object volume}) => '${volume} (макс.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsKk {
 			'remoteVoice.serverInvalid' => 'http:// немесе https:// деп басталатын мекенжай енгізіңіз',
 			'receiverVolume.title' => 'Ресивер дыбысы',
 			'receiverVolume.description' => 'Пульттің дыбыс түймелерін Onkyo немесе Integra ресиверіне жіберу',
-			'receiverVolume.enable' => 'Пульт дыбысын ресиверге жіберу',
+			'receiverVolume.keysTarget' => 'Дыбыс түймелері басқарады',
+			'receiverVolume.targetWindows' => 'Windows дыбысы',
+			'receiverVolume.targetWindowsHint' => 'Windows жұмыс үстелі болмаса (кинотеатр киоскі), Plezy Windows дыбысын өзі өзгертеді',
+			'receiverVolume.targetReceiver' => 'Onkyo немесе Integra ресивері',
 			'receiverVolume.enableHint' => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады',
 			'receiverVolume.address' => 'Ресивер мекенжайы',
 			'receiverVolume.addressHint' => 'IP мекенжайы немесе атауы, мысалы 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsKk {
 			'receiverVolume.unreachable' => 'Ресиверге қосылу мүмкін болмады',
 			'receiverVolume.muted' => 'Дыбыссыз',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Ресивер дыбысы ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows дыбысы ${volume}',
 			'receiverVolume.maxVolume' => 'Ең жоғары дыбыс деңгейі',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy ресиверді ${volume} деңгейінен жоғары көтермейді',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (макс.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsKk {
 			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — фильмдер жасалатын ақ.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Түс кеңістігі ${space}, гамма ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Келесі таңдайтын мақсатқа сай болуы керек. Басқа мақсат таңдасаңыз, өзгертіңіз.',
 			'calibration.checklist.darkWhy' => 'Экранға түскен жарық қараны тым ашық етіп өлшетеді.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR шығысы: ${state}',
 			'calibration.checklist.hdrWhy' => 'Фильмдер ойнайтын баптаумен өлшеңіз. Баптаулар › Бейне ойнату бөлімінде өзгертіледі.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'қосулы',
 			'calibration.checklist.hdrOff' => 'өшірулі',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} ішінен ${done} дайын',

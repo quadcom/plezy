@@ -2066,7 +2066,10 @@
   "receiverVolume": {
     "title": "Receiver-Lautstärke",
     "description": "Lautstärketasten der Fernbedienung an einen Onkyo- oder Integra-Receiver senden",
-    "enable": "Fernbedienungslautstärke an den Receiver senden",
+    "keysTarget": "Lautstärketasten steuern",
+    "targetWindows": "Windows-Lautstärke",
+    "targetWindowsHint": "Ohne Windows-Desktop (Heimkino-Kiosk) ändert Plezy die Windows-Lautstärke selbst",
+    "targetReceiver": "Onkyo- oder Integra-Receiver",
     "enableHint": "Lauter, Leiser und Stumm steuern den Receiver statt Windows",
     "address": "Receiver-Adresse",
     "addressHint": "IP-Adresse oder Name, z. B. 192.168.1.50",
@@ -2085,6 +2088,7 @@
     "unreachable": "Receiver nicht erreichbar",
     "muted": "Stumm",
     "badgeLabel": "Receiver-Lautstärke ${volume}",
+    "windowsBadgeLabel": "Windows-Lautstärke ${volume}",
     "maxVolume": "Maximale Lautstärke",
     "maxVolumeHint": "Plezy stellt den Receiver nie lauter als ${volume}",
     "atMax": "${volume} (max.)"

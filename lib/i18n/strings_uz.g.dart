@@ -2079,7 +2079,10 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Resiver ovozi';
 	@override String get description => 'Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish';
-	@override String get enable => 'Pult ovozini resiverga yuborish';
+	@override String get keysTarget => 'Ovoz tugmalari boshqaradi';
+	@override String get targetWindows => 'Windows ovozi';
+	@override String get targetWindowsHint => 'Windows ish stoli bo\'lmasa (kinoteatr kioski) Plezy Windows ovozini o\'zi o\'zgartiradi';
+	@override String get targetReceiver => 'Onkyo yoki Integra resiveri';
 	@override String get enableHint => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi';
 	@override String get address => 'Resiver manzili';
 	@override String get addressHint => 'IP manzil yoki nom, masalan 192.168.1.50';
@@ -2098,6 +2101,7 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Resiverga ulanib bo\'lmadi';
 	@override String get muted => 'Ovozsiz';
 	@override String badgeLabel({required Object volume}) => 'Resiver ovozi ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Windows ovozi ${volume}';
 	@override String get maxVolume => 'Maksimal ovoz';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
@@ -4884,7 +4888,10 @@ extension on TranslationsUz {
 			'remoteVoice.serverInvalid' => 'http:// yoki https:// bilan boshlanadigan manzil kiriting',
 			'receiverVolume.title' => 'Resiver ovozi',
 			'receiverVolume.description' => 'Pult ovoz tugmalarini Onkyo yoki Integra resiveriga yuborish',
-			'receiverVolume.enable' => 'Pult ovozini resiverga yuborish',
+			'receiverVolume.keysTarget' => 'Ovoz tugmalari boshqaradi',
+			'receiverVolume.targetWindows' => 'Windows ovozi',
+			'receiverVolume.targetWindowsHint' => 'Windows ish stoli bo\'lmasa (kinoteatr kioski) Plezy Windows ovozini o\'zi o\'zgartiradi',
+			'receiverVolume.targetReceiver' => 'Onkyo yoki Integra resiveri',
 			'receiverVolume.enableHint' => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi',
 			'receiverVolume.address' => 'Resiver manzili',
 			'receiverVolume.addressHint' => 'IP manzil yoki nom, masalan 192.168.1.50',
@@ -4903,6 +4910,7 @@ extension on TranslationsUz {
 			'receiverVolume.unreachable' => 'Resiverga ulanib bo\'lmadi',
 			'receiverVolume.muted' => 'Ovozsiz',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Resiver ovozi ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Windows ovozi ${volume}',
 			'receiverVolume.maxVolume' => 'Maksimal ovoz',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy resiver ovozini hech qachon ${volume} dan oshirmaydi',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
@@ -5080,12 +5088,12 @@ extension on TranslationsUz {
 			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Keyin tanlaydigan maqsadga mos bo\'lishi kerak. Boshqa maqsad tanlasangiz, o\'zgartiring.',
 			'calibration.checklist.darkWhy' => 'Ekranga tushgan yorug\'lik qorani juda och o\'lchatadi.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR chiqishi: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlar ijro etiladigan sozlama bilan o\'lchang. Sozlamalar › Video ijro bo\'limida o\'zgartiriladi.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'yoqiq',
 			'calibration.checklist.hdrOff' => 'o\'chiq',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor',

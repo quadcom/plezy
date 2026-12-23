@@ -2095,7 +2095,10 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	// Translations
 	@override String get title => 'Głośność amplitunera';
 	@override String get description => 'Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra';
-	@override String get enable => 'Wysyłaj głośność pilota do amplitunera';
+	@override String get keysTarget => 'Klawisze głośności sterują';
+	@override String get targetWindows => 'Głośność Windows';
+	@override String get targetWindowsHint => 'Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows';
+	@override String get targetReceiver => 'Amplituner Onkyo lub Integra';
 	@override String get enableHint => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows';
 	@override String get address => 'Adres amplitunera';
 	@override String get addressHint => 'Adres IP lub nazwa, np. 192.168.1.50';
@@ -2114,6 +2117,7 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	@override String get unreachable => 'Nie można połączyć się z amplitunerem';
 	@override String get muted => 'Wyciszony';
 	@override String badgeLabel({required Object volume}) => 'Głośność amplitunera ${volume}';
+	@override String windowsBadgeLabel({required Object volume}) => 'Głośność Windows ${volume}';
 	@override String get maxVolume => 'Maksymalna głośność';
 	@override String maxVolumeHint({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}';
 	@override String atMax({required Object volume}) => '${volume} (maks.)';
@@ -4904,7 +4908,10 @@ extension on TranslationsPl {
 			'remoteVoice.serverInvalid' => 'Wpisz adres zaczynający się od http:// lub https://',
 			'receiverVolume.title' => 'Głośność amplitunera',
 			'receiverVolume.description' => 'Wysyłaj przyciski głośności pilota do amplitunera Onkyo lub Integra',
-			'receiverVolume.enable' => 'Wysyłaj głośność pilota do amplitunera',
+			'receiverVolume.keysTarget' => 'Klawisze głośności sterują',
+			'receiverVolume.targetWindows' => 'Głośność Windows',
+			'receiverVolume.targetWindowsHint' => 'Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows',
+			'receiverVolume.targetReceiver' => 'Amplituner Onkyo lub Integra',
 			'receiverVolume.enableHint' => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows',
 			'receiverVolume.address' => 'Adres amplitunera',
 			'receiverVolume.addressHint' => 'Adres IP lub nazwa, np. 192.168.1.50',
@@ -4923,6 +4930,7 @@ extension on TranslationsPl {
 			'receiverVolume.unreachable' => 'Nie można połączyć się z amplitunerem',
 			'receiverVolume.muted' => 'Wyciszony',
 			'receiverVolume.badgeLabel' => ({required Object volume}) => 'Głośność amplitunera ${volume}',
+			'receiverVolume.windowsBadgeLabel' => ({required Object volume}) => 'Głośność Windows ${volume}',
 			'receiverVolume.maxVolume' => 'Maksymalna głośność',
 			'receiverVolume.maxVolumeHint' => ({required Object volume}) => 'Plezy nigdy nie podgłośni amplitunera powyżej ${volume}',
 			'receiverVolume.atMax' => ({required Object volume}) => '${volume} (maks.)',
@@ -5100,12 +5108,12 @@ extension on TranslationsPl {
 			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',
 			'calibration.checklist.colourTempWhy' => 'D65 to biel, dla której robi się filmy.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Przestrzeń barw ${space}, gamma ${gamma}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.spaceWhy' => 'Muszą pasować do celu, który wybierzesz dalej. Zmień je, jeśli wybierzesz inny cel.',
 			'calibration.checklist.darkWhy' => 'Światło padające na ekran sprawia, że czerń mierzy się za jasno.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Wyjście HDR w Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mierz z tym samym ustawieniem, z którym grają filmy. Zmień w Ustawienia › Odtwarzanie wideo.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'włączone',
 			'calibration.checklist.hdrOff' => 'wyłączone',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} z ${count} gotowe',
