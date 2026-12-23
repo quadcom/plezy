@@ -2045,6 +2045,8 @@ class _Translations$remoteVoice$ja extends Translations$remoteVoice$en {
 	@override String get engineStarting => '起動中…';
 	@override String get engineRunning => '実行中';
 	@override String get engineFailed => '動作していません。タップして再試行してください。詳しくはログを確認してください';
+	@override String get engineCertificates => 'ダウンロードできません: Windows の証明書リストが古くなっています。Windows Update を実行してから再試行してください';
+	@override String get engineNeedsRuntime => '起動できません: Microsoft Visual C++ ランタイムが必要です';
 	@override String get engineNotUsed => '未使用：下に音声サーバーのアドレスが設定されています';
 	@override String get downloadFailed => '音声認識のダウンロードに失敗しました';
 	@override String get removeTitle => '音声認識を削除しますか？';
@@ -2173,6 +2175,7 @@ class _Translations$calibration$ja extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS 準備完了';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS を argyllcms.com からダウンロードします（${mb} MB）';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS をダウンロード中… ${percent}%';
+	@override String get certificates => 'ArgyllCMS をダウンロードできません: Windows の証明書リストが古くなっています。Windows Update を実行してから再試行してください';
 	@override String get lastCalibration => '前回の校正';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit';
 	@override String get noneYet => 'まだありません';
@@ -4854,6 +4857,8 @@ extension on TranslationsJa {
 			'remoteVoice.engineStarting' => '起動中…',
 			'remoteVoice.engineRunning' => '実行中',
 			'remoteVoice.engineFailed' => '動作していません。タップして再試行してください。詳しくはログを確認してください',
+			'remoteVoice.engineCertificates' => 'ダウンロードできません: Windows の証明書リストが古くなっています。Windows Update を実行してから再試行してください',
+			'remoteVoice.engineNeedsRuntime' => '起動できません: Microsoft Visual C++ ランタイムが必要です',
 			'remoteVoice.engineNotUsed' => '未使用：下に音声サーバーのアドレスが設定されています',
 			'remoteVoice.downloadFailed' => '音声認識のダウンロードに失敗しました',
 			'remoteVoice.removeTitle' => '音声認識を削除しますか？',
@@ -5002,6 +5007,7 @@ extension on TranslationsJa {
 			'calibration.toolReady' => 'ArgyllCMS 準備完了',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS を argyllcms.com からダウンロードします（${mb} MB）',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS をダウンロード中… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS をダウンロードできません: Windows の証明書リストが古くなっています。Windows Update を実行してから再試行してください',
 			'calibration.lastCalibration' => '前回の校正',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit',
 			'calibration.noneYet' => 'まだありません',
@@ -5068,11 +5074,11 @@ extension on TranslationsJa {
 			'calibration.checklist.darkWhy' => 'スクリーンに光が当たると、黒が明るすぎて測定されます。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy の HDR 出力：${state}',
 			'calibration.checklist.hdrWhy' => '映画を再生するときと同じ設定で測定してください。設定 › 動画再生 で変更できます。',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'オン',
 			'calibration.checklist.hdrOff' => 'オフ',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} 項目中 ${done} 完了',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => '続ける',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony メニュー：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',

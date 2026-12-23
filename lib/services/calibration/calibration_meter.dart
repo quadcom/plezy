@@ -15,7 +15,9 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../i18n/strings.g.dart';
 import '../../utils/app_logger.dart';
+import '../../utils/tls_errors.dart';
 import 'calibration_math.dart';
 
 class MeterException implements Exception {
@@ -112,6 +114,16 @@ class ArgyllTools {
         await File(p.join(dir.path, name)).writeAsBytes(file.content as List<int>, flush: true);
       }
       if (!await isInstalled()) throw const MeterException('spotread.exe was not in the ArgyllCMS download');
+    } on MeterException {
+      rethrow;
+    } on Object catch (e) {
+      // A fresh Windows lacks most root certificates until Windows Update has
+      // run; say so instead of a bare TLS error (theater PC, 2026-12-22).
+      if (isCertificateError(e)) {
+        appLogger.w("Calibration: ArgyllCMS download failed: Windows' root certificate list is out of date", error: e);
+        throw MeterException(t.calibration.certificates);
+      }
+      rethrow;
     } finally {
       client.close();
       if (await zip.exists()) await zip.delete();

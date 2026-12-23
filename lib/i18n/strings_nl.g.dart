@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$nl extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Starten…';
 	@override String get engineRunning => 'Actief';
 	@override String get engineFailed => 'Werkt niet. Tik om het opnieuw te proberen; de logboeken zeggen meer';
+	@override String get engineCertificates => 'Downloaden lukt niet: de certificatenlijst van Windows is verouderd. Voer Windows Update uit en probeer het opnieuw';
+	@override String get engineNeedsRuntime => 'Starten lukt niet: de Microsoft Visual C++-runtime is nodig';
 	@override String get engineNotUsed => 'Niet gebruikt: hieronder is een spraakserveradres ingesteld';
 	@override String get downloadFailed => 'Downloaden van de spraakherkenning mislukt';
 	@override String get removeTitle => 'Spraakherkenning verwijderen?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$nl extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS klaar';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS wordt gedownload van argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS downloaden… ${percent}%';
+	@override String get certificates => 'ArgyllCMS downloaden lukt niet: de certificatenlijst van Windows is verouderd. Voer Windows Update uit en probeer het opnieuw';
 	@override String get lastCalibration => 'Laatste kalibratie';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · gem. ΔE ${deltaE} · wit ${nits} nits';
 	@override String get noneYet => 'Nog geen';
@@ -4864,6 +4867,8 @@ extension on TranslationsNl {
 			'remoteVoice.engineStarting' => 'Starten…',
 			'remoteVoice.engineRunning' => 'Actief',
 			'remoteVoice.engineFailed' => 'Werkt niet. Tik om het opnieuw te proberen; de logboeken zeggen meer',
+			'remoteVoice.engineCertificates' => 'Downloaden lukt niet: de certificatenlijst van Windows is verouderd. Voer Windows Update uit en probeer het opnieuw',
+			'remoteVoice.engineNeedsRuntime' => 'Starten lukt niet: de Microsoft Visual C++-runtime is nodig',
 			'remoteVoice.engineNotUsed' => 'Niet gebruikt: hieronder is een spraakserveradres ingesteld',
 			'remoteVoice.downloadFailed' => 'Downloaden van de spraakherkenning mislukt',
 			'remoteVoice.removeTitle' => 'Spraakherkenning verwijderen?',
@@ -5012,6 +5017,7 @@ extension on TranslationsNl {
 			'calibration.toolReady' => 'ArgyllCMS klaar',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS wordt gedownload van argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS downloaden… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS downloaden lukt niet: de certificatenlijst van Windows is verouderd. Voer Windows Update uit en probeer het opnieuw',
 			'calibration.lastCalibration' => 'Laatste kalibratie',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · gem. ΔE ${deltaE} · wit ${nits} nits',
 			'calibration.noneYet' => 'Nog geen',
@@ -5078,11 +5084,11 @@ extension on TranslationsNl {
 			'calibration.checklist.darkWhy' => 'Licht op het scherm laat zwart te licht meten.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-uitvoer van Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Meet met dezelfde instelling waarmee films spelen. Wijzig in Instellingen › Videoweergave.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'aan',
 			'calibration.checklist.hdrOff' => 'uit',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} van ${count} klaar',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Doorgaan',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen op ${server}',

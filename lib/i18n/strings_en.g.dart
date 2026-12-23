@@ -5853,6 +5853,12 @@ class Translations$remoteVoice$en {
 	/// en: 'Not working. Tap to try again; the logs say more'
 	String get engineFailed => 'Not working. Tap to try again; the logs say more';
 
+	/// en: 'Can't download: Windows' certificate list is out of date. Run Windows Update, then try again'
+	String get engineCertificates => 'Can\'t download: Windows\' certificate list is out of date. Run Windows Update, then try again';
+
+	/// en: 'Can't start: it needs the Microsoft Visual C++ runtime'
+	String get engineNeedsRuntime => 'Can\'t start: it needs the Microsoft Visual C++ runtime';
+
 	/// en: 'Not used: a speech server address is set below'
 	String get engineNotUsed => 'Not used: a speech server address is set below';
 
@@ -6178,6 +6184,9 @@ class Translations$calibration$en {
 
 	/// en: 'Downloading ArgyllCMS… ${percent}%'
 	String toolDownloading({required Object percent}) => 'Downloading ArgyllCMS… ${percent}%';
+
+	/// en: 'Can't download ArgyllCMS: Windows' certificate list is out of date. Run Windows Update, then try again'
+	String get certificates => 'Can\'t download ArgyllCMS: Windows\' certificate list is out of date. Run Windows Update, then try again';
 
 	/// en: 'Last calibration'
 	String get lastCalibration => 'Last calibration';
@@ -10478,6 +10487,8 @@ extension on Translations {
 			'remoteVoice.engineStarting' => 'Starting…',
 			'remoteVoice.engineRunning' => 'Running',
 			'remoteVoice.engineFailed' => 'Not working. Tap to try again; the logs say more',
+			'remoteVoice.engineCertificates' => 'Can\'t download: Windows\' certificate list is out of date. Run Windows Update, then try again',
+			'remoteVoice.engineNeedsRuntime' => 'Can\'t start: it needs the Microsoft Visual C++ runtime',
 			'remoteVoice.engineNotUsed' => 'Not used: a speech server address is set below',
 			'remoteVoice.downloadFailed' => 'The speech engine download failed',
 			'remoteVoice.removeTitle' => 'Delete the speech engine?',
@@ -10626,6 +10637,7 @@ extension on Translations {
 			'calibration.toolReady' => 'ArgyllCMS ready',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS will be downloaded from argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Downloading ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Can\'t download ArgyllCMS: Windows\' certificate list is out of date. Run Windows Update, then try again',
 			'calibration.lastCalibration' => 'Last calibration',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · avg ΔE ${deltaE} · white ${nits} nits',
 			'calibration.noneYet' => 'None yet',

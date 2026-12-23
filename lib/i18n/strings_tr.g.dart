@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$tr extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Başlatılıyor…';
 	@override String get engineRunning => 'Çalışıyor';
 	@override String get engineFailed => 'Çalışmıyor. Yeniden denemek için dokunun; ayrıntılar günlüklerde';
+	@override String get engineCertificates => 'İndirilemiyor: Windows sertifika listesi güncel değil. Windows Update\'i çalıştırıp yeniden deneyin';
+	@override String get engineNeedsRuntime => 'Başlatılamıyor: Microsoft Visual C++ çalışma zamanı gerekli';
 	@override String get engineNotUsed => 'Kullanılmıyor: aşağıda bir konuşma sunucusu adresi ayarlı';
 	@override String get downloadFailed => 'Konuşma tanıma indirilemedi';
 	@override String get removeTitle => 'Konuşma tanıma silinsin mi?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$tr extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS hazır';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com\'dan indirilecek (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS indiriliyor… %${percent}';
+	@override String get certificates => 'ArgyllCMS indirilemiyor: Windows sertifika listesi güncel değil. Windows Update\'i çalıştırıp yeniden deneyin';
 	@override String get lastCalibration => 'Son kalibrasyon';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ort. ΔE ${deltaE} · beyaz ${nits} nit';
 	@override String get noneYet => 'Henüz yok';
@@ -4864,6 +4867,8 @@ extension on TranslationsTr {
 			'remoteVoice.engineStarting' => 'Başlatılıyor…',
 			'remoteVoice.engineRunning' => 'Çalışıyor',
 			'remoteVoice.engineFailed' => 'Çalışmıyor. Yeniden denemek için dokunun; ayrıntılar günlüklerde',
+			'remoteVoice.engineCertificates' => 'İndirilemiyor: Windows sertifika listesi güncel değil. Windows Update\'i çalıştırıp yeniden deneyin',
+			'remoteVoice.engineNeedsRuntime' => 'Başlatılamıyor: Microsoft Visual C++ çalışma zamanı gerekli',
 			'remoteVoice.engineNotUsed' => 'Kullanılmıyor: aşağıda bir konuşma sunucusu adresi ayarlı',
 			'remoteVoice.downloadFailed' => 'Konuşma tanıma indirilemedi',
 			'remoteVoice.removeTitle' => 'Konuşma tanıma silinsin mi?',
@@ -5012,6 +5017,7 @@ extension on TranslationsTr {
 			'calibration.toolReady' => 'ArgyllCMS hazır',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com\'dan indirilecek (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS indiriliyor… %${percent}',
+			'calibration.certificates' => 'ArgyllCMS indirilemiyor: Windows sertifika listesi güncel değil. Windows Update\'i çalıştırıp yeniden deneyin',
 			'calibration.lastCalibration' => 'Son kalibrasyon',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ort. ΔE ${deltaE} · beyaz ${nits} nit',
 			'calibration.noneYet' => 'Henüz yok',
@@ -5078,11 +5084,11 @@ extension on TranslationsTr {
 			'calibration.checklist.darkWhy' => 'Ekrana düşen ışık siyahın fazla açık ölçülmesine yol açar.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR çıkışı: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlerin oynatıldığı ayarla ölç. Ayarlar › Video oynatma bölümünden değiştir.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'açık',
 			'calibration.checklist.hdrOff' => 'kapalı',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} maddeden ${done} tamam',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Devam',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menüsü: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} üzerindeki kişiler',

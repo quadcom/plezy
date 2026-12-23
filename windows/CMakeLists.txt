@@ -201,6 +201,11 @@ install(TARGETS ${BINARY_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}"
 # machine-wide redistributable entirely.
 set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${INSTALL_BUNDLE_LIB_DIR}")
 set(CMAKE_INSTALL_SYSTEM_RUNTIME_COMPONENT "Runtime")
+# The OpenMP runtime (vcomp140.dll) too: the built-in speech engine's
+# whisper.cpp build imports it, and Plezy copies these DLLs next to
+# whisper-server.exe (lib/services/voice/speech_engine.dart), so a fresh
+# Windows without the VC++ redistributable can still run it.
+set(CMAKE_INSTALL_OPENMP_LIBRARIES TRUE)
 include(InstallRequiredSystemLibraries)
 
 install(FILES "${FLUTTER_ICU_DATA_FILE}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"

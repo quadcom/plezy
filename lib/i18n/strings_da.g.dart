@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$da extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Starter…';
 	@override String get engineRunning => 'Kører';
 	@override String get engineFailed => 'Virker ikke. Tryk for at prøve igen; logfilerne siger mere';
+	@override String get engineCertificates => 'Kan ikke hente: Windows\' certifikatliste er forældet. Kør Windows Update, og prøv igen';
+	@override String get engineNeedsRuntime => 'Kan ikke starte: kræver Microsoft Visual C++ runtime';
 	@override String get engineNotUsed => 'Bruges ikke: der er angivet en adresse til en taleserver nedenfor';
 	@override String get downloadFailed => 'Hentningen af talegenkendelsen mislykkedes';
 	@override String get removeTitle => 'Slet talegenkendelsen?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$da extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS klar';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS hentes fra argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'Henter ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Kan ikke hente ArgyllCMS: Windows\' certifikatliste er forældet. Kør Windows Update, og prøv igen';
 	@override String get lastCalibration => 'Seneste kalibrering';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · gns. ΔE ${deltaE} · hvid ${nits} nits';
 	@override String get noneYet => 'Ingen endnu';
@@ -4864,6 +4867,8 @@ extension on TranslationsDa {
 			'remoteVoice.engineStarting' => 'Starter…',
 			'remoteVoice.engineRunning' => 'Kører',
 			'remoteVoice.engineFailed' => 'Virker ikke. Tryk for at prøve igen; logfilerne siger mere',
+			'remoteVoice.engineCertificates' => 'Kan ikke hente: Windows\' certifikatliste er forældet. Kør Windows Update, og prøv igen',
+			'remoteVoice.engineNeedsRuntime' => 'Kan ikke starte: kræver Microsoft Visual C++ runtime',
 			'remoteVoice.engineNotUsed' => 'Bruges ikke: der er angivet en adresse til en taleserver nedenfor',
 			'remoteVoice.downloadFailed' => 'Hentningen af talegenkendelsen mislykkedes',
 			'remoteVoice.removeTitle' => 'Slet talegenkendelsen?',
@@ -5012,6 +5017,7 @@ extension on TranslationsDa {
 			'calibration.toolReady' => 'ArgyllCMS klar',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS hentes fra argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Henter ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Kan ikke hente ArgyllCMS: Windows\' certifikatliste er forældet. Kør Windows Update, og prøv igen',
 			'calibration.lastCalibration' => 'Seneste kalibrering',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · gns. ΔE ${deltaE} · hvid ${nits} nits',
 			'calibration.noneYet' => 'Ingen endnu',
@@ -5078,11 +5084,11 @@ extension on TranslationsDa {
 			'calibration.checklist.darkWhy' => 'Lys på skærmen får sort til at måle for lyst.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-output: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mål med den samme indstilling, som film afspilles med. Ændr den under Indstillinger › Videoafspilning.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'til',
 			'calibration.checklist.hdrOff' => 'fra',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} af ${count} klaret',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Fortsæt',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-menu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',

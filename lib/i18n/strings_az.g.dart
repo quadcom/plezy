@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$az extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'İşə salınır…';
 	@override String get engineRunning => 'İşləyir';
 	@override String get engineFailed => 'İşləmir. Yenidən cəhd etmək üçün toxunun; ətraflı jurnallarda';
+	@override String get engineCertificates => 'Yükləmək mümkün deyil: Windows sertifikat siyahısı köhnədir. Windows Update-i işə salın və yenidən cəhd edin';
+	@override String get engineNeedsRuntime => 'Başlamaq mümkün deyil: Microsoft Visual C++ runtime lazımdır';
 	@override String get engineNotUsed => 'İstifadə olunmur: aşağıda nitq serverinin ünvanı verilib';
 	@override String get downloadFailed => 'Nitq tanımanın yüklənməsi alınmadı';
 	@override String get removeTitle => 'Nitq tanıma silinsin?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$az extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS hazırdır';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com-dan endiriləcək (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS endirilir… ${percent}%';
+	@override String get certificates => 'ArgyllCMS yüklənə bilmir: Windows sertifikat siyahısı köhnədir. Windows Update-i işə salın və yenidən cəhd edin';
 	@override String get lastCalibration => 'Son kalibrləmə';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · orta ΔE ${deltaE} · ağ ${nits} nit';
 	@override String get noneYet => 'Hələ yoxdur';
@@ -4864,6 +4867,8 @@ extension on TranslationsAz {
 			'remoteVoice.engineStarting' => 'İşə salınır…',
 			'remoteVoice.engineRunning' => 'İşləyir',
 			'remoteVoice.engineFailed' => 'İşləmir. Yenidən cəhd etmək üçün toxunun; ətraflı jurnallarda',
+			'remoteVoice.engineCertificates' => 'Yükləmək mümkün deyil: Windows sertifikat siyahısı köhnədir. Windows Update-i işə salın və yenidən cəhd edin',
+			'remoteVoice.engineNeedsRuntime' => 'Başlamaq mümkün deyil: Microsoft Visual C++ runtime lazımdır',
 			'remoteVoice.engineNotUsed' => 'İstifadə olunmur: aşağıda nitq serverinin ünvanı verilib',
 			'remoteVoice.downloadFailed' => 'Nitq tanımanın yüklənməsi alınmadı',
 			'remoteVoice.removeTitle' => 'Nitq tanıma silinsin?',
@@ -5012,6 +5017,7 @@ extension on TranslationsAz {
 			'calibration.toolReady' => 'ArgyllCMS hazırdır',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com-dan endiriləcək (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS endirilir… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS yüklənə bilmir: Windows sertifikat siyahısı köhnədir. Windows Update-i işə salın və yenidən cəhd edin',
 			'calibration.lastCalibration' => 'Son kalibrləmə',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · orta ΔE ${deltaE} · ağ ${nits} nit',
 			'calibration.noneYet' => 'Hələ yoxdur',
@@ -5078,11 +5084,11 @@ extension on TranslationsAz {
 			'calibration.checklist.darkWhy' => 'Ekrana düşən işıq qaranın çox açıq ölçülməsinə səbəb olur.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR çıxışı: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlərin oynadığı ayarla ölç. Ayarlar › Video oxutma bölməsində dəyiş.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'açıq',
 			'calibration.checklist.hdrOff' => 'bağlı',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} bənddən ${done} hazır',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Davam et',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusu: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} serverindəki insanlar',

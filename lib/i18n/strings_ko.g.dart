@@ -2045,6 +2045,8 @@ class _Translations$remoteVoice$ko extends Translations$remoteVoice$en {
 	@override String get engineStarting => '시작 중…';
 	@override String get engineRunning => '실행 중';
 	@override String get engineFailed => '작동하지 않습니다. 다시 시도하려면 탭하세요. 자세한 내용은 로그에 있습니다';
+	@override String get engineCertificates => '다운로드할 수 없음: Windows 인증서 목록이 오래되었습니다. Windows 업데이트를 실행한 후 다시 시도하세요';
+	@override String get engineNeedsRuntime => '시작할 수 없음: Microsoft Visual C++ 런타임이 필요합니다';
 	@override String get engineNotUsed => '사용 안 함: 아래에 음성 서버 주소가 설정되어 있습니다';
 	@override String get downloadFailed => '음성 인식 다운로드에 실패했습니다';
 	@override String get removeTitle => '음성 인식을 삭제할까요?';
@@ -2173,6 +2175,7 @@ class _Translations$calibration$ko extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS 준비됨';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS를 argyllcms.com에서 내려받습니다(${mb}MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS 내려받는 중… ${percent}%';
+	@override String get certificates => 'ArgyllCMS를 다운로드할 수 없음: Windows 인증서 목록이 오래되었습니다. Windows 업데이트를 실행한 후 다시 시도하세요';
 	@override String get lastCalibration => '마지막 보정';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 평균 ΔE ${deltaE} · 흰색 ${nits}니트';
 	@override String get noneYet => '아직 없음';
@@ -4854,6 +4857,8 @@ extension on TranslationsKo {
 			'remoteVoice.engineStarting' => '시작 중…',
 			'remoteVoice.engineRunning' => '실행 중',
 			'remoteVoice.engineFailed' => '작동하지 않습니다. 다시 시도하려면 탭하세요. 자세한 내용은 로그에 있습니다',
+			'remoteVoice.engineCertificates' => '다운로드할 수 없음: Windows 인증서 목록이 오래되었습니다. Windows 업데이트를 실행한 후 다시 시도하세요',
+			'remoteVoice.engineNeedsRuntime' => '시작할 수 없음: Microsoft Visual C++ 런타임이 필요합니다',
 			'remoteVoice.engineNotUsed' => '사용 안 함: 아래에 음성 서버 주소가 설정되어 있습니다',
 			'remoteVoice.downloadFailed' => '음성 인식 다운로드에 실패했습니다',
 			'remoteVoice.removeTitle' => '음성 인식을 삭제할까요?',
@@ -5002,6 +5007,7 @@ extension on TranslationsKo {
 			'calibration.toolReady' => 'ArgyllCMS 준비됨',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS를 argyllcms.com에서 내려받습니다(${mb}MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS 내려받는 중… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS를 다운로드할 수 없음: Windows 인증서 목록이 오래되었습니다. Windows 업데이트를 실행한 후 다시 시도하세요',
 			'calibration.lastCalibration' => '마지막 보정',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 평균 ΔE ${deltaE} · 흰색 ${nits}니트',
 			'calibration.noneYet' => '아직 없음',
@@ -5068,11 +5074,11 @@ extension on TranslationsKo {
 			'calibration.checklist.darkWhy' => '화면에 빛이 비치면 검정이 너무 밝게 측정됩니다.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR 출력: ${state}',
 			'calibration.checklist.hdrWhy' => '영화를 재생할 때와 같은 설정으로 측정하세요. 설정 › 동영상 재생에서 바꿀 수 있습니다.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => '켜짐',
 			'calibration.checklist.hdrOff' => '꺼짐',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count}개 중 ${done}개 완료',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => '계속',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 메뉴: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server}의 사용자',

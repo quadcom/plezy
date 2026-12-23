@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$sv extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Startar…';
 	@override String get engineRunning => 'Igång';
 	@override String get engineFailed => 'Fungerar inte. Tryck för att försöka igen; loggarna säger mer';
+	@override String get engineCertificates => 'Kan inte ladda ned: Windows certifikatlista är inaktuell. Kör Windows Update och försök igen';
+	@override String get engineNeedsRuntime => 'Kan inte starta: kräver Microsoft Visual C++ runtime';
 	@override String get engineNotUsed => 'Används inte: en adress till en taligenkänningsserver anges nedan';
 	@override String get downloadFailed => 'Nedladdningen av taligenkänningen misslyckades';
 	@override String get removeTitle => 'Ta bort taligenkänningen?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$sv extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS klart';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS laddas ner från argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'Laddar ner ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Kan inte ladda ned ArgyllCMS: Windows certifikatlista är inaktuell. Kör Windows Update och försök igen';
 	@override String get lastCalibration => 'Senaste kalibrering';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · snitt ΔE ${deltaE} · vitt ${nits} nits';
 	@override String get noneYet => 'Ingen än';
@@ -4864,6 +4867,8 @@ extension on TranslationsSv {
 			'remoteVoice.engineStarting' => 'Startar…',
 			'remoteVoice.engineRunning' => 'Igång',
 			'remoteVoice.engineFailed' => 'Fungerar inte. Tryck för att försöka igen; loggarna säger mer',
+			'remoteVoice.engineCertificates' => 'Kan inte ladda ned: Windows certifikatlista är inaktuell. Kör Windows Update och försök igen',
+			'remoteVoice.engineNeedsRuntime' => 'Kan inte starta: kräver Microsoft Visual C++ runtime',
 			'remoteVoice.engineNotUsed' => 'Används inte: en adress till en taligenkänningsserver anges nedan',
 			'remoteVoice.downloadFailed' => 'Nedladdningen av taligenkänningen misslyckades',
 			'remoteVoice.removeTitle' => 'Ta bort taligenkänningen?',
@@ -5012,6 +5017,7 @@ extension on TranslationsSv {
 			'calibration.toolReady' => 'ArgyllCMS klart',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS laddas ner från argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Laddar ner ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Kan inte ladda ned ArgyllCMS: Windows certifikatlista är inaktuell. Kör Windows Update och försök igen',
 			'calibration.lastCalibration' => 'Senaste kalibrering',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · snitt ΔE ${deltaE} · vitt ${nits} nits',
 			'calibration.noneYet' => 'Ingen än',
@@ -5078,11 +5084,11 @@ extension on TranslationsSv {
 			'calibration.checklist.darkWhy' => 'Ljus på duken gör att svart mäts för ljust.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezys HDR-utgång: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mät med samma inställning som filmer spelas med. Ändra under Inställningar › Videouppspelning.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'på',
 			'calibration.checklist.hdrOff' => 'av',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} av ${count} klara',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Fortsätt',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-meny: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',

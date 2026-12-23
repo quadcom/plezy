@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$de extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Wird gestartet…';
 	@override String get engineRunning => 'Läuft';
 	@override String get engineFailed => 'Funktioniert nicht. Tippen, um es erneut zu versuchen; Details in den Protokollen';
+	@override String get engineCertificates => 'Download nicht möglich: Die Zertifikatsliste von Windows ist veraltet. Windows Update ausführen und erneut versuchen';
+	@override String get engineNeedsRuntime => 'Start nicht möglich: Die Microsoft Visual C++ Runtime fehlt';
 	@override String get engineNotUsed => 'Nicht verwendet: unten ist eine Spracherkennungs-Serveradresse eingetragen';
 	@override String get downloadFailed => 'Download der Spracherkennung fehlgeschlagen';
 	@override String get removeTitle => 'Spracherkennung löschen?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$de extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS bereit';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS wird von argyllcms.com geladen (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS wird geladen… ${percent}%';
+	@override String get certificates => 'ArgyllCMS kann nicht heruntergeladen werden: Die Zertifikatsliste von Windows ist veraltet. Windows Update ausführen und erneut versuchen';
 	@override String get lastCalibration => 'Letzte Kalibrierung';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · Ø ΔE ${deltaE} · Weiß ${nits} Nits';
 	@override String get noneYet => 'Noch keine';
@@ -4864,6 +4867,8 @@ extension on TranslationsDe {
 			'remoteVoice.engineStarting' => 'Wird gestartet…',
 			'remoteVoice.engineRunning' => 'Läuft',
 			'remoteVoice.engineFailed' => 'Funktioniert nicht. Tippen, um es erneut zu versuchen; Details in den Protokollen',
+			'remoteVoice.engineCertificates' => 'Download nicht möglich: Die Zertifikatsliste von Windows ist veraltet. Windows Update ausführen und erneut versuchen',
+			'remoteVoice.engineNeedsRuntime' => 'Start nicht möglich: Die Microsoft Visual C++ Runtime fehlt',
 			'remoteVoice.engineNotUsed' => 'Nicht verwendet: unten ist eine Spracherkennungs-Serveradresse eingetragen',
 			'remoteVoice.downloadFailed' => 'Download der Spracherkennung fehlgeschlagen',
 			'remoteVoice.removeTitle' => 'Spracherkennung löschen?',
@@ -5012,6 +5017,7 @@ extension on TranslationsDe {
 			'calibration.toolReady' => 'ArgyllCMS bereit',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS wird von argyllcms.com geladen (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS wird geladen… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS kann nicht heruntergeladen werden: Die Zertifikatsliste von Windows ist veraltet. Windows Update ausführen und erneut versuchen',
 			'calibration.lastCalibration' => 'Letzte Kalibrierung',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · Ø ΔE ${deltaE} · Weiß ${nits} Nits',
 			'calibration.noneYet' => 'Noch keine',
@@ -5078,11 +5084,11 @@ extension on TranslationsDe {
 			'calibration.checklist.darkWhy' => 'Licht auf der Leinwand lässt Schwarz zu hell messen.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-Ausgabe von Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Miss mit derselben Einstellung, mit der Filme laufen. Ändern unter Einstellungen › Videowiedergabe.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'an',
 			'calibration.checklist.hdrOff' => 'aus',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} von ${count} erledigt',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Weiter',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-Menü: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personen auf ${server}',

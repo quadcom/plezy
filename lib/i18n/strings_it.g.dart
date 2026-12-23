@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$it extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Avvio…';
 	@override String get engineRunning => 'In esecuzione';
 	@override String get engineFailed => 'Non funziona. Tocca per riprovare; i log dicono di più';
+	@override String get engineCertificates => 'Impossibile scaricare: l\'elenco dei certificati di Windows non è aggiornato. Esegui Windows Update e riprova';
+	@override String get engineNeedsRuntime => 'Impossibile avviare: serve il runtime Microsoft Visual C++';
 	@override String get engineNotUsed => 'Non usato: sotto è impostato un indirizzo del server vocale';
 	@override String get downloadFailed => 'Download del motore vocale non riuscito';
 	@override String get removeTitle => 'Eliminare il motore vocale?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$it extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS pronto';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS verrà scaricato da argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'Download di ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Impossibile scaricare ArgyllCMS: l\'elenco dei certificati di Windows non è aggiornato. Esegui Windows Update e riprova';
 	@override String get lastCalibration => 'Ultima calibrazione';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · bianco ${nits} nit';
 	@override String get noneYet => 'Nessuna';
@@ -4864,6 +4867,8 @@ extension on TranslationsIt {
 			'remoteVoice.engineStarting' => 'Avvio…',
 			'remoteVoice.engineRunning' => 'In esecuzione',
 			'remoteVoice.engineFailed' => 'Non funziona. Tocca per riprovare; i log dicono di più',
+			'remoteVoice.engineCertificates' => 'Impossibile scaricare: l\'elenco dei certificati di Windows non è aggiornato. Esegui Windows Update e riprova',
+			'remoteVoice.engineNeedsRuntime' => 'Impossibile avviare: serve il runtime Microsoft Visual C++',
 			'remoteVoice.engineNotUsed' => 'Non usato: sotto è impostato un indirizzo del server vocale',
 			'remoteVoice.downloadFailed' => 'Download del motore vocale non riuscito',
 			'remoteVoice.removeTitle' => 'Eliminare il motore vocale?',
@@ -5012,6 +5017,7 @@ extension on TranslationsIt {
 			'calibration.toolReady' => 'ArgyllCMS pronto',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS verrà scaricato da argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Download di ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Impossibile scaricare ArgyllCMS: l\'elenco dei certificati di Windows non è aggiornato. Esegui Windows Update e riprova',
 			'calibration.lastCalibration' => 'Ultima calibrazione',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · bianco ${nits} nit',
 			'calibration.noneYet' => 'Nessuna',
@@ -5078,11 +5084,11 @@ extension on TranslationsIt {
 			'calibration.checklist.darkWhy' => 'La luce sullo schermo fa misurare il nero troppo chiaro.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Uscita HDR di Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Misura con la stessa impostazione con cui girano i film. Si cambia in Impostazioni › Riproduzione video.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'attiva',
 			'calibration.checklist.hdrOff' => 'disattiva',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} di ${count} fatti',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Continua',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Persone su ${server}',

@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$fr extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Démarrage…';
 	@override String get engineRunning => 'En marche';
 	@override String get engineFailed => 'Ne fonctionne pas. Touchez pour réessayer ; les journaux en disent plus';
+	@override String get engineCertificates => 'Téléchargement impossible : la liste de certificats de Windows est obsolète. Lancez Windows Update, puis réessayez';
+	@override String get engineNeedsRuntime => 'Démarrage impossible : le runtime Microsoft Visual C++ est requis';
 	@override String get engineNotUsed => 'Non utilisé : une adresse de serveur vocal est définie ci-dessous';
 	@override String get downloadFailed => 'Le téléchargement du moteur vocal a échoué';
 	@override String get removeTitle => 'Supprimer le moteur vocal ?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$fr extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS prêt';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS sera téléchargé depuis argyllcms.com (${mb} Mo)';
 	@override String toolDownloading({required Object percent}) => 'Téléchargement d\'ArgyllCMS… ${percent} %';
+	@override String get certificates => 'Impossible de télécharger ArgyllCMS : la liste de certificats de Windows est obsolète. Lancez Windows Update, puis réessayez';
 	@override String get lastCalibration => 'Dernière calibration';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE moy. ${deltaE} · blanc ${nits} nits';
 	@override String get noneYet => 'Aucune';
@@ -4864,6 +4867,8 @@ extension on TranslationsFr {
 			'remoteVoice.engineStarting' => 'Démarrage…',
 			'remoteVoice.engineRunning' => 'En marche',
 			'remoteVoice.engineFailed' => 'Ne fonctionne pas. Touchez pour réessayer ; les journaux en disent plus',
+			'remoteVoice.engineCertificates' => 'Téléchargement impossible : la liste de certificats de Windows est obsolète. Lancez Windows Update, puis réessayez',
+			'remoteVoice.engineNeedsRuntime' => 'Démarrage impossible : le runtime Microsoft Visual C++ est requis',
 			'remoteVoice.engineNotUsed' => 'Non utilisé : une adresse de serveur vocal est définie ci-dessous',
 			'remoteVoice.downloadFailed' => 'Le téléchargement du moteur vocal a échoué',
 			'remoteVoice.removeTitle' => 'Supprimer le moteur vocal ?',
@@ -5012,6 +5017,7 @@ extension on TranslationsFr {
 			'calibration.toolReady' => 'ArgyllCMS prêt',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS sera téléchargé depuis argyllcms.com (${mb} Mo)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Téléchargement d\'ArgyllCMS… ${percent} %',
+			'calibration.certificates' => 'Impossible de télécharger ArgyllCMS : la liste de certificats de Windows est obsolète. Lancez Windows Update, puis réessayez',
 			'calibration.lastCalibration' => 'Dernière calibration',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE moy. ${deltaE} · blanc ${nits} nits',
 			'calibration.noneYet' => 'Aucune',
@@ -5078,11 +5084,11 @@ extension on TranslationsFr {
 			'calibration.checklist.darkWhy' => 'La lumière sur l\'écran fait mesurer le noir trop clair.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Sortie HDR de Plezy : ${state}',
 			'calibration.checklist.hdrWhy' => 'Mesurez avec le réglage utilisé pour les films. À changer dans Paramètres › Lecture vidéo.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'activée',
 			'calibration.checklist.hdrOff' => 'désactivée',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} sur ${count} faits',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Continuer',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony : ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personnes sur ${server}',

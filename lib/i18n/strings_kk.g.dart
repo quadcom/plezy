@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$kk extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Іске қосылуда…';
 	@override String get engineRunning => 'Жұмыс істеп тұр';
 	@override String get engineFailed => 'Жұмыс істемейді. Қайталау үшін түртіңіз; толығырақ журналдарда';
+	@override String get engineCertificates => 'Жүктеу мүмкін емес: Windows сертификаттар тізімі ескірген. Windows Update іске қосып, қайталап көріңіз';
+	@override String get engineNeedsRuntime => 'Іске қосу мүмкін емес: Microsoft Visual C++ runtime қажет';
 	@override String get engineNotUsed => 'Қолданылмайды: төменде сөйлеу серверінің мекенжайы берілген';
 	@override String get downloadFailed => 'Сөйлеуді тану жүктелмеді';
 	@override String get removeTitle => 'Сөйлеуді тануды жою керек пе?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$kk extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS дайын';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com сайтынан жүктеледі (${mb} МБ)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS жүктелуде… ${percent}%';
+	@override String get certificates => 'ArgyllCMS жүктелмейді: Windows сертификаттар тізімі ескірген. Windows Update іске қосып, қайталап көріңіз';
 	@override String get lastCalibration => 'Соңғы калибрлеу';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · орт. ΔE ${deltaE} · ақ ${nits} нит';
 	@override String get noneYet => 'Әлі жоқ';
@@ -4864,6 +4867,8 @@ extension on TranslationsKk {
 			'remoteVoice.engineStarting' => 'Іске қосылуда…',
 			'remoteVoice.engineRunning' => 'Жұмыс істеп тұр',
 			'remoteVoice.engineFailed' => 'Жұмыс істемейді. Қайталау үшін түртіңіз; толығырақ журналдарда',
+			'remoteVoice.engineCertificates' => 'Жүктеу мүмкін емес: Windows сертификаттар тізімі ескірген. Windows Update іске қосып, қайталап көріңіз',
+			'remoteVoice.engineNeedsRuntime' => 'Іске қосу мүмкін емес: Microsoft Visual C++ runtime қажет',
 			'remoteVoice.engineNotUsed' => 'Қолданылмайды: төменде сөйлеу серверінің мекенжайы берілген',
 			'remoteVoice.downloadFailed' => 'Сөйлеуді тану жүктелмеді',
 			'remoteVoice.removeTitle' => 'Сөйлеуді тануды жою керек пе?',
@@ -5012,6 +5017,7 @@ extension on TranslationsKk {
 			'calibration.toolReady' => 'ArgyllCMS дайын',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com сайтынан жүктеледі (${mb} МБ)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS жүктелуде… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS жүктелмейді: Windows сертификаттар тізімі ескірген. Windows Update іске қосып, қайталап көріңіз',
 			'calibration.lastCalibration' => 'Соңғы калибрлеу',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · орт. ΔE ${deltaE} · ақ ${nits} нит',
 			'calibration.noneYet' => 'Әлі жоқ',
@@ -5078,11 +5084,11 @@ extension on TranslationsKk {
 			'calibration.checklist.darkWhy' => 'Экранға түскен жарық қараны тым ашық етіп өлшетеді.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR шығысы: ${state}',
 			'calibration.checklist.hdrWhy' => 'Фильмдер ойнайтын баптаумен өлшеңіз. Баптаулар › Бейне ойнату бөлімінде өзгертіледі.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'қосулы',
 			'calibration.checklist.hdrOff' => 'өшірулі',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} ішінен ${done} дайын',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Жалғастыру',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony мәзірі: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} серверіндегі адамдар',

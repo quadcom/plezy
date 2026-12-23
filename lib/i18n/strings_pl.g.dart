@@ -2069,6 +2069,8 @@ class _Translations$remoteVoice$pl extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Uruchamianie…';
 	@override String get engineRunning => 'Działa';
 	@override String get engineFailed => 'Nie działa. Dotknij, aby spróbować ponownie; więcej w logach';
+	@override String get engineCertificates => 'Nie można pobrać: lista certyfikatów Windows jest nieaktualna. Uruchom Windows Update i spróbuj ponownie';
+	@override String get engineNeedsRuntime => 'Nie można uruchomić: wymagane jest środowisko Microsoft Visual C++';
 	@override String get engineNotUsed => 'Nieużywane: poniżej ustawiono adres serwera mowy';
 	@override String get downloadFailed => 'Pobieranie rozpoznawania mowy nie powiodło się';
 	@override String get removeTitle => 'Usunąć rozpoznawanie mowy?';
@@ -2197,6 +2199,7 @@ class _Translations$calibration$pl extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS gotowy';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS zostanie pobrany z argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'Pobieranie ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Nie można pobrać ArgyllCMS: lista certyfikatów Windows jest nieaktualna. Uruchom Windows Update i spróbuj ponownie';
 	@override String get lastCalibration => 'Ostatnia kalibracja';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · śr. ΔE ${deltaE} · biel ${nits} nitów';
 	@override String get noneYet => 'Jeszcze brak';
@@ -4884,6 +4887,8 @@ extension on TranslationsPl {
 			'remoteVoice.engineStarting' => 'Uruchamianie…',
 			'remoteVoice.engineRunning' => 'Działa',
 			'remoteVoice.engineFailed' => 'Nie działa. Dotknij, aby spróbować ponownie; więcej w logach',
+			'remoteVoice.engineCertificates' => 'Nie można pobrać: lista certyfikatów Windows jest nieaktualna. Uruchom Windows Update i spróbuj ponownie',
+			'remoteVoice.engineNeedsRuntime' => 'Nie można uruchomić: wymagane jest środowisko Microsoft Visual C++',
 			'remoteVoice.engineNotUsed' => 'Nieużywane: poniżej ustawiono adres serwera mowy',
 			'remoteVoice.downloadFailed' => 'Pobieranie rozpoznawania mowy nie powiodło się',
 			'remoteVoice.removeTitle' => 'Usunąć rozpoznawanie mowy?',
@@ -5032,6 +5037,7 @@ extension on TranslationsPl {
 			'calibration.toolReady' => 'ArgyllCMS gotowy',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS zostanie pobrany z argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Pobieranie ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Nie można pobrać ArgyllCMS: lista certyfikatów Windows jest nieaktualna. Uruchom Windows Update i spróbuj ponownie',
 			'calibration.lastCalibration' => 'Ostatnia kalibracja',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · śr. ΔE ${deltaE} · biel ${nits} nitów',
 			'calibration.noneYet' => 'Jeszcze brak',
@@ -5098,11 +5104,11 @@ extension on TranslationsPl {
 			'calibration.checklist.darkWhy' => 'Światło padające na ekran sprawia, że czerń mierzy się za jasno.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Wyjście HDR w Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mierz z tym samym ustawieniem, z którym grają filmy. Zmień w Ustawienia › Odtwarzanie wideo.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'włączone',
 			'calibration.checklist.hdrOff' => 'wyłączone',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} z ${count} gotowe',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Dalej',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Osoby na ${server}',

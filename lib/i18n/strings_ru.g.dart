@@ -2069,6 +2069,8 @@ class _Translations$remoteVoice$ru extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Запуск…';
 	@override String get engineRunning => 'Работает';
 	@override String get engineFailed => 'Не работает. Нажмите, чтобы повторить; подробности в журналах';
+	@override String get engineCertificates => 'Не удаётся загрузить: список сертификатов Windows устарел. Запустите Центр обновления Windows и повторите попытку';
+	@override String get engineNeedsRuntime => 'Не удаётся запустить: нужна среда Microsoft Visual C++';
 	@override String get engineNotUsed => 'Не используется: ниже указан адрес сервера распознавания';
 	@override String get downloadFailed => 'Не удалось загрузить распознавание речи';
 	@override String get removeTitle => 'Удалить распознавание речи?';
@@ -2197,6 +2199,7 @@ class _Translations$calibration$ru extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS готов';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS будет загружен с argyllcms.com (${mb} МБ)';
 	@override String toolDownloading({required Object percent}) => 'Загрузка ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Не удаётся загрузить ArgyllCMS: список сертификатов Windows устарел. Запустите Центр обновления Windows и повторите попытку';
 	@override String get lastCalibration => 'Последняя калибровка';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · белый ${nits} нит';
 	@override String get noneYet => 'Пока нет';
@@ -4884,6 +4887,8 @@ extension on TranslationsRu {
 			'remoteVoice.engineStarting' => 'Запуск…',
 			'remoteVoice.engineRunning' => 'Работает',
 			'remoteVoice.engineFailed' => 'Не работает. Нажмите, чтобы повторить; подробности в журналах',
+			'remoteVoice.engineCertificates' => 'Не удаётся загрузить: список сертификатов Windows устарел. Запустите Центр обновления Windows и повторите попытку',
+			'remoteVoice.engineNeedsRuntime' => 'Не удаётся запустить: нужна среда Microsoft Visual C++',
 			'remoteVoice.engineNotUsed' => 'Не используется: ниже указан адрес сервера распознавания',
 			'remoteVoice.downloadFailed' => 'Не удалось загрузить распознавание речи',
 			'remoteVoice.removeTitle' => 'Удалить распознавание речи?',
@@ -5032,6 +5037,7 @@ extension on TranslationsRu {
 			'calibration.toolReady' => 'ArgyllCMS готов',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS будет загружен с argyllcms.com (${mb} МБ)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Загрузка ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Не удаётся загрузить ArgyllCMS: список сертификатов Windows устарел. Запустите Центр обновления Windows и повторите попытку',
 			'calibration.lastCalibration' => 'Последняя калибровка',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ср. ΔE ${deltaE} · белый ${nits} нит',
 			'calibration.noneYet' => 'Пока нет',
@@ -5098,11 +5104,11 @@ extension on TranslationsRu {
 			'calibration.checklist.darkWhy' => 'Свет на экране делает чёрный при замере слишком светлым.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'HDR-вывод Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Измеряйте с той же настройкой, с которой идут фильмы. Меняется в Настройки › Воспроизведение видео.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'вкл.',
 			'calibration.checklist.hdrOff' => 'выкл.',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => 'Готово ${done} из ${count}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Продолжить',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Меню Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Люди на ${server}',

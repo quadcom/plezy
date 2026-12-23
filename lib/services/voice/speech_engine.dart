@@ -13,6 +13,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../utils/app_logger.dart';
+import '../../utils/tls_errors.dart';
 import 'speech_download.dart';
 
 /// The built-in speech engine could not be downloaded or started.
@@ -26,6 +27,18 @@ class SpeechEngineException implements Exception {
 
 enum SpeechEngineState { notInstalled, downloading, installed, starting, running, failed }
 
+/// Why the engine failed, when Plezy can tell (theater PC, 2026-12-22: both
+/// stopped voice search on a fresh Windows 10).
+enum SpeechEngineProblem {
+  /// The download's TLS check failed: Windows' root certificate list is out
+  /// of date (see [isCertificateError]).
+  certificates,
+
+  /// whisper-server.exe couldn't load a DLL (exit 0xC0000135), normally the
+  /// Microsoft Visual C++ runtime.
+  vcRuntime,
+}
+
 @immutable
 class SpeechEngineStatus {
   final SpeechEngineState state;
@@ -33,14 +46,31 @@ class SpeechEngineStatus {
   /// 0..1 while downloading.
   final double progress;
 
-  const SpeechEngineStatus(this.state, {this.progress = 0});
+  /// Set with [SpeechEngineState.failed] when the cause is known.
+  final SpeechEngineProblem? problem;
+
+  const SpeechEngineStatus(this.state, {this.progress = 0, this.problem});
 
   @override
-  bool operator ==(Object other) => other is SpeechEngineStatus && other.state == state && other.progress == progress;
+  bool operator ==(Object other) =>
+      other is SpeechEngineStatus && other.state == state && other.progress == progress && other.problem == problem;
 
   @override
-  int get hashCode => Object.hash(state, progress);
+  int get hashCode => Object.hash(state, progress, problem);
 }
+
+/// Windows' exit status for "a DLL the program needs was not found"
+/// (STATUS_DLL_NOT_FOUND, 0xC0000135), as Dart reports it (signed or not).
+bool isDllNotFoundExit(int code) => code == -1073741515 || code == 0xC0000135;
+
+/// The Microsoft Visual C++ runtime DLLs whisper.cpp's Windows build imports
+/// (dumpbin /dependents on release b5907: msvcp140, vcruntime140,
+/// vcruntime140_1 and the OpenMP runtime vcomp140; the api-ms-win-crt-* ones
+/// are part of Windows 10). Plezy ships all four next to plezy.exe
+/// (windows/CMakeLists.txt, InstallRequiredSystemLibraries with OpenMP), and
+/// a copy goes next to whisper-server.exe, so no machine-wide redistributable
+/// is needed.
+const speechEngineRuntimeDlls = ['msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll', 'vcomp140.dll'];
 
 /// Starts a program; the real one is [Process.start], which on Windows starts a
 /// console program without a window (CREATE_NO_WINDOW).
@@ -71,7 +101,9 @@ class ManagedSpeechEngine {
     this.restartDelay = const Duration(seconds: 2),
     this.maxRestarts = 3,
     this.restartWindow = const Duration(minutes: 10),
-  }) : _clientFactory = clientFactory ?? http.Client.new,
+    Future<Directory?> Function()? runtimeSource,
+  }) : _runtimeSource = runtimeSource ?? _plezyFolder,
+       _clientFactory = clientFactory ?? http.Client.new,
        _startProcess = startProcess ?? _defaultStart,
        _adoptProcess = adoptProcess ?? _adoptViaRunner,
        _freePort = freePort ?? _defaultFreePort,
@@ -87,6 +119,9 @@ class ManagedSpeechEngine {
   final Future<bool> Function(int pid) _adoptProcess;
   final Future<int> Function() _freePort;
   final Future<bool> Function(int port) _portAnswers;
+
+  /// Where the Visual C++ runtime DLLs are copied from: Plezy's own folder.
+  final Future<Directory?> Function() _runtimeSource;
 
   /// whisper.cpp's Windows build.
   final SpeechDownload binary;
@@ -116,6 +151,8 @@ class ManagedSpeechEngine {
   int? _port;
   final _restarts = <DateTime>[];
   final _lastLines = ListQueue<String>();
+  bool _runtimeCopyLogged = false;
+  bool _dllMissingLogged = false;
 
   /// The address clips go to, while the server runs [model] (any model when
   /// null).
@@ -189,6 +226,7 @@ class ManagedSpeechEngine {
         await _download(binary, zip, report);
         await _unpack(zip, await _engineDir());
         await zip.delete();
+        await _copyRuntime(await _engineDir());
       }
       if (needModel) {
         await _download(modelDownload, await _modelFile(model), report);
@@ -196,8 +234,17 @@ class ManagedSpeechEngine {
       appLogger.i('Speech engine: downloaded and checked');
       status.value = SpeechEngineStatus(_process == null ? SpeechEngineState.installed : SpeechEngineState.running);
     } on Object catch (e) {
-      appLogger.w('Speech engine: download failed', error: e);
-      status.value = const SpeechEngineStatus(SpeechEngineState.failed);
+      final certificates = isCertificateError(e);
+      appLogger.w(
+        certificates
+            ? "Speech engine: download failed: Windows' root certificate list is out of date (run Windows Update)"
+            : 'Speech engine: download failed',
+        error: e,
+      );
+      status.value = SpeechEngineStatus(
+        SpeechEngineState.failed,
+        problem: certificates ? SpeechEngineProblem.certificates : null,
+      );
       if (e is SpeechEngineException) rethrow;
       throw SpeechEngineException('download failed: $e');
     }
@@ -270,6 +317,37 @@ class ManagedSpeechEngine {
     await temp.rename(dir.path);
   }
 
+  /// Copies the Visual C++ runtime DLLs Plezy ships next to the server, when
+  /// one is missing or differs (a Plezy update can bring newer ones). Never
+  /// fatal: a machine with the redistributable installed needs none of them.
+  Future<void> _copyRuntime(Directory engineDir) async {
+    try {
+      final source = await _runtimeSource();
+      if (source == null || !await engineDir.exists()) return;
+      for (final name in speechEngineRuntimeDlls) {
+        final from = File(p.join(source.path, name));
+        if (!await from.exists()) continue;
+        final to = File(p.join(engineDir.path, name));
+        if (await to.exists() && await to.length() == await from.length()) continue;
+        await from.copy(to.path);
+      }
+    } on Object catch (e) {
+      if (!_runtimeCopyLogged) {
+        _runtimeCopyLogged = true;
+        appLogger.w('Speech engine: could not copy the Visual C++ runtime next to the server', error: e);
+      }
+    }
+  }
+
+  void _logDllMissing() {
+    if (_dllMissingLogged) return;
+    _dllMissingLogged = true;
+    appLogger.w(
+      'Speech engine: whisper-server could not load a DLL (0xC0000135) - '
+      'the Microsoft Visual C++ runtime is missing',
+    );
+  }
+
   /// Starts the server with [model] (stopping one that runs another model) and
   /// waits until it answers. Throws [SpeechEngineException] when the engine
   /// isn't installed or the server won't come up.
@@ -284,6 +362,7 @@ class ManagedSpeechEngine {
     await stop();
     status.value = const SpeechEngineStatus(SpeechEngineState.starting);
     final engineDir = await _engineDir();
+    await _copyRuntime(engineDir);
     final port = await _freePort();
     final threads = min(max(Platform.numberOfProcessors ~/ 2, 2), 8);
     final arguments = [
@@ -312,9 +391,11 @@ class ManagedSpeechEngine {
     _drain(process.stdout);
     _drain(process.stderr);
     var exited = false;
+    int? serverExit;
     unawaited(
       process.exitCode.then((code) {
         exited = true;
+        serverExit = code;
         _onExit(process, code);
       }),
     );
@@ -336,7 +417,12 @@ class ManagedSpeechEngine {
       }
       await Future<void>.delayed(readyPoll);
     }
-    final reason = exited ? 'the server stopped while starting' : 'the server did not answer in time';
+    final dllMissing = serverExit != null && isDllNotFoundExit(serverExit!);
+    final reason = dllMissing
+        ? 'the server could not load the Microsoft Visual C++ runtime'
+        : exited
+        ? 'the server stopped while starting'
+        : 'the server did not answer in time';
     if (identical(_process, process)) {
       _process = null;
       _runningModel = null;
@@ -344,7 +430,11 @@ class ManagedSpeechEngine {
       process.kill();
     }
     _logLastLines();
-    status.value = const SpeechEngineStatus(SpeechEngineState.failed);
+    if (dllMissing) _logDllMissing();
+    status.value = SpeechEngineStatus(
+      SpeechEngineState.failed,
+      problem: dllMissing ? SpeechEngineProblem.vcRuntime : null,
+    );
     throw SpeechEngineException(reason);
   }
 
@@ -378,6 +468,12 @@ class ManagedSpeechEngine {
     _port = null;
     appLogger.w('Speech engine: server exited with code $code');
     _logLastLines();
+    if (isDllNotFoundExit(code)) {
+      // Starting it again can't help: the DLL is still missing.
+      _logDllMissing();
+      status.value = const SpeechEngineStatus(SpeechEngineState.failed, problem: SpeechEngineProblem.vcRuntime);
+      return;
+    }
     final now = DateTime.now();
     _restarts.removeWhere((at) => now.difference(at) > restartWindow);
     if (model == null || _restarts.length >= maxRestarts) {
@@ -424,6 +520,11 @@ class ManagedSpeechEngine {
 
   @visibleForTesting
   int? get runningPid => _process?.pid;
+
+  /// Plezy's own install folder (where plezy.exe and its runtime DLLs are),
+  /// on Windows only.
+  static Future<Directory?> _plezyFolder() async =>
+      Platform.isWindows ? File(Platform.resolvedExecutable).parent : null;
 
   static Future<Process> _defaultStart(String executable, List<String> arguments, {String? workingDirectory}) =>
       Process.start(executable, arguments, workingDirectory: workingDirectory);

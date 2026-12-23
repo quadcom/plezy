@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$pt extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'A iniciar…';
 	@override String get engineRunning => 'Em execução';
 	@override String get engineFailed => 'Não está a funcionar. Toque para tentar de novo; os registos dizem mais';
+	@override String get engineCertificates => 'Não foi possível transferir: a lista de certificados do Windows está desatualizada. Execute o Windows Update e tente novamente';
+	@override String get engineNeedsRuntime => 'Não foi possível iniciar: requer o Microsoft Visual C++ Runtime';
 	@override String get engineNotUsed => 'Não usado: está definido abaixo um endereço de servidor de voz';
 	@override String get downloadFailed => 'A transferência do motor de voz falhou';
 	@override String get removeTitle => 'Eliminar o motor de voz?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$pt extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS pronto';
 	@override String toolMissing({required Object mb}) => 'O ArgyllCMS será transferido de argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'A transferir o ArgyllCMS… ${percent}%';
+	@override String get certificates => 'Não foi possível transferir o ArgyllCMS: a lista de certificados do Windows está desatualizada. Execute o Windows Update e tente novamente';
 	@override String get lastCalibration => 'Última calibração';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE médio ${deltaE} · branco ${nits} nits';
 	@override String get noneYet => 'Nenhuma';
@@ -4864,6 +4867,8 @@ extension on TranslationsPt {
 			'remoteVoice.engineStarting' => 'A iniciar…',
 			'remoteVoice.engineRunning' => 'Em execução',
 			'remoteVoice.engineFailed' => 'Não está a funcionar. Toque para tentar de novo; os registos dizem mais',
+			'remoteVoice.engineCertificates' => 'Não foi possível transferir: a lista de certificados do Windows está desatualizada. Execute o Windows Update e tente novamente',
+			'remoteVoice.engineNeedsRuntime' => 'Não foi possível iniciar: requer o Microsoft Visual C++ Runtime',
 			'remoteVoice.engineNotUsed' => 'Não usado: está definido abaixo um endereço de servidor de voz',
 			'remoteVoice.downloadFailed' => 'A transferência do motor de voz falhou',
 			'remoteVoice.removeTitle' => 'Eliminar o motor de voz?',
@@ -5012,6 +5017,7 @@ extension on TranslationsPt {
 			'calibration.toolReady' => 'ArgyllCMS pronto',
 			'calibration.toolMissing' => ({required Object mb}) => 'O ArgyllCMS será transferido de argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'A transferir o ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'Não foi possível transferir o ArgyllCMS: a lista de certificados do Windows está desatualizada. Execute o Windows Update e tente novamente',
 			'calibration.lastCalibration' => 'Última calibração',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE médio ${deltaE} · branco ${nits} nits',
 			'calibration.noneYet' => 'Nenhuma',
@@ -5078,11 +5084,11 @@ extension on TranslationsPt {
 			'calibration.checklist.darkWhy' => 'Luz sobre o ecrã faz o preto medir claro demais.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Saída HDR do Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Meça com a mesma definição com que os filmes são reproduzidos. Altere em Definições › Reprodução de vídeo.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'ligada',
 			'calibration.checklist.hdrOff' => 'desligada',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} feitos',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Continuar',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Pessoas em ${server}',

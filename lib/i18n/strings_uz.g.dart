@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$uz extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Ishga tushmoqda…';
 	@override String get engineRunning => 'Ishlamoqda';
 	@override String get engineFailed => 'Ishlamayapti. Qayta urinish uchun bosing; batafsil jurnallarda';
+	@override String get engineCertificates => 'Yuklab bo\'lmadi: Windows sertifikatlar ro\'yxati eskirgan. Windows Update\'ni ishga tushirib, qayta urinib ko\'ring';
+	@override String get engineNeedsRuntime => 'Ishga tushmadi: Microsoft Visual C++ runtime kerak';
 	@override String get engineNotUsed => 'Ishlatilmaydi: quyida nutq serveri manzili kiritilgan';
 	@override String get downloadFailed => 'Nutqni aniqlashni yuklab olib bo\'lmadi';
 	@override String get removeTitle => 'Nutqni aniqlash o\'chirilsinmi?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$uz extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS tayyor';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS argyllcms.com dan yuklanadi (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS yuklanmoqda… ${percent}%';
+	@override String get certificates => 'ArgyllCMS yuklab bo\'lmadi: Windows sertifikatlar ro\'yxati eskirgan. Windows Update\'ni ishga tushirib, qayta urinib ko\'ring';
 	@override String get lastCalibration => 'Oxirgi kalibrlash';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit';
 	@override String get noneYet => 'Hali yo‘q';
@@ -4864,6 +4867,8 @@ extension on TranslationsUz {
 			'remoteVoice.engineStarting' => 'Ishga tushmoqda…',
 			'remoteVoice.engineRunning' => 'Ishlamoqda',
 			'remoteVoice.engineFailed' => 'Ishlamayapti. Qayta urinish uchun bosing; batafsil jurnallarda',
+			'remoteVoice.engineCertificates' => 'Yuklab bo\'lmadi: Windows sertifikatlar ro\'yxati eskirgan. Windows Update\'ni ishga tushirib, qayta urinib ko\'ring',
+			'remoteVoice.engineNeedsRuntime' => 'Ishga tushmadi: Microsoft Visual C++ runtime kerak',
 			'remoteVoice.engineNotUsed' => 'Ishlatilmaydi: quyida nutq serveri manzili kiritilgan',
 			'remoteVoice.downloadFailed' => 'Nutqni aniqlashni yuklab olib bo\'lmadi',
 			'remoteVoice.removeTitle' => 'Nutqni aniqlash o\'chirilsinmi?',
@@ -5012,6 +5017,7 @@ extension on TranslationsUz {
 			'calibration.toolReady' => 'ArgyllCMS tayyor',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS argyllcms.com dan yuklanadi (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS yuklanmoqda… ${percent}%',
+			'calibration.certificates' => 'ArgyllCMS yuklab bo\'lmadi: Windows sertifikatlar ro\'yxati eskirgan. Windows Update\'ni ishga tushirib, qayta urinib ko\'ring',
 			'calibration.lastCalibration' => 'Oxirgi kalibrlash',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit',
 			'calibration.noneYet' => 'Hali yo‘q',
@@ -5078,11 +5084,11 @@ extension on TranslationsUz {
 			'calibration.checklist.darkWhy' => 'Ekranga tushgan yorug\'lik qorani juda och o\'lchatadi.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy HDR chiqishi: ${state}',
 			'calibration.checklist.hdrWhy' => 'Filmlar ijro etiladigan sozlama bilan o\'lchang. Sozlamalar › Video ijro bo\'limida o\'zgartiriladi.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'yoqiq',
 			'calibration.checklist.hdrOff' => 'o\'chiq',
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Davom etish',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusi: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} dagi odamlar',

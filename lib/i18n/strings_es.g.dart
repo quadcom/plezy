@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$es extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Iniciando…';
 	@override String get engineRunning => 'En funcionamiento';
 	@override String get engineFailed => 'No funciona. Toca para reintentar; los registros dan más detalles';
+	@override String get engineCertificates => 'No se puede descargar: la lista de certificados de Windows está desactualizada. Ejecuta Windows Update y vuelve a intentarlo';
+	@override String get engineNeedsRuntime => 'No se puede iniciar: necesita Microsoft Visual C++ Runtime';
 	@override String get engineNotUsed => 'No se usa: abajo hay una dirección de servidor de voz';
 	@override String get downloadFailed => 'La descarga del motor de voz falló';
 	@override String get removeTitle => '¿Eliminar el motor de voz?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$es extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS listo';
 	@override String toolMissing({required Object mb}) => 'ArgyllCMS se descargará de argyllcms.com (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'Descargando ArgyllCMS… ${percent}%';
+	@override String get certificates => 'No se puede descargar ArgyllCMS: la lista de certificados de Windows está desactualizada. Ejecuta Windows Update y vuelve a intentarlo';
 	@override String get lastCalibration => 'Última calibración';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · blanco ${nits} nits';
 	@override String get noneYet => 'Ninguna aún';
@@ -4864,6 +4867,8 @@ extension on TranslationsEs {
 			'remoteVoice.engineStarting' => 'Iniciando…',
 			'remoteVoice.engineRunning' => 'En funcionamiento',
 			'remoteVoice.engineFailed' => 'No funciona. Toca para reintentar; los registros dan más detalles',
+			'remoteVoice.engineCertificates' => 'No se puede descargar: la lista de certificados de Windows está desactualizada. Ejecuta Windows Update y vuelve a intentarlo',
+			'remoteVoice.engineNeedsRuntime' => 'No se puede iniciar: necesita Microsoft Visual C++ Runtime',
 			'remoteVoice.engineNotUsed' => 'No se usa: abajo hay una dirección de servidor de voz',
 			'remoteVoice.downloadFailed' => 'La descarga del motor de voz falló',
 			'remoteVoice.removeTitle' => '¿Eliminar el motor de voz?',
@@ -5012,6 +5017,7 @@ extension on TranslationsEs {
 			'calibration.toolReady' => 'ArgyllCMS listo',
 			'calibration.toolMissing' => ({required Object mb}) => 'ArgyllCMS se descargará de argyllcms.com (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'Descargando ArgyllCMS… ${percent}%',
+			'calibration.certificates' => 'No se puede descargar ArgyllCMS: la lista de certificados de Windows está desactualizada. Ejecuta Windows Update y vuelve a intentarlo',
 			'calibration.lastCalibration' => 'Última calibración',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · ΔE medio ${deltaE} · blanco ${nits} nits',
 			'calibration.noneYet' => 'Ninguna aún',
@@ -5078,11 +5084,11 @@ extension on TranslationsEs {
 			'calibration.checklist.darkWhy' => 'La luz sobre la pantalla hace que el negro se mida demasiado claro.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Salida HDR de Plezy: ${state}',
 			'calibration.checklist.hdrWhy' => 'Mide con el mismo ajuste con el que se reproducen las películas. Cámbialo en Ajustes › Reproducción de vídeo.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'activada',
 			'calibration.checklist.hdrOff' => 'desactivada',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} hechos',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Continuar',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menú Sony: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personas en ${server}',

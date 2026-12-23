@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
 import 'package:plezy/services/calibration/calibration_meter.dart';
 import 'package:plezy/services/calibration/calibration_patches.dart';
@@ -118,6 +119,20 @@ void main() {
       expect(await tools.isInstalled(), isFalse);
       final left = root.listSync(recursive: true).whereType<File>().toList();
       expect(left, isEmpty);
+    });
+
+    test('a download refused by the certificate check says Windows needs updating', () async {
+      final root = await Directory.systemTemp.createTemp('argyll-test-');
+      addTearDown(() => root.delete(recursive: true));
+      final tools = ArgyllTools(
+        rootDirectory: () async => root,
+        clientFactory: () => MockClient((_) async => throw const HandshakeException('CERTIFICATE_VERIFY_FAILED')),
+      );
+      await expectLater(
+        tools.install(),
+        throwsA(isA<MeterException>().having((e) => e.message, 'message', t.calibration.certificates)),
+      );
+      expect(await tools.isInstalled(), isFalse);
     });
   });
 

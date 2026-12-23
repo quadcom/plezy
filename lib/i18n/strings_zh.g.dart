@@ -2045,6 +2045,8 @@ class Translations$remoteVoice$zh extends Translations$remoteVoice$en {
 	@override String get engineStarting => '正在启动…';
 	@override String get engineRunning => '运行中';
 	@override String get engineFailed => '无法工作。点按以重试；详情请查看日志';
+	@override String get engineCertificates => '无法下载：Windows 证书列表已过期。请运行 Windows 更新后重试';
+	@override String get engineNeedsRuntime => '无法启动：需要 Microsoft Visual C++ 运行库';
 	@override String get engineNotUsed => '未使用：下方已设置语音服务器地址';
 	@override String get downloadFailed => '语音识别下载失败';
 	@override String get removeTitle => '删除语音识别？';
@@ -2173,6 +2175,7 @@ class Translations$calibration$zh extends Translations$calibration$en {
 	@override String get toolReady => 'ArgyllCMS 已就绪';
 	@override String toolMissing({required Object mb}) => '将从 argyllcms.com 下载 ArgyllCMS（${mb} MB）';
 	@override String toolDownloading({required Object percent}) => '正在下载 ArgyllCMS… ${percent}%';
+	@override String get certificates => '无法下载 ArgyllCMS：Windows 证书列表已过期。请运行 Windows 更新后重试';
 	@override String get lastCalibration => '上次校准';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白色 ${nits} 尼特';
 	@override String get noneYet => '暂无';
@@ -4854,6 +4857,8 @@ extension on TranslationsZh {
 			'remoteVoice.engineStarting' => '正在启动…',
 			'remoteVoice.engineRunning' => '运行中',
 			'remoteVoice.engineFailed' => '无法工作。点按以重试；详情请查看日志',
+			'remoteVoice.engineCertificates' => '无法下载：Windows 证书列表已过期。请运行 Windows 更新后重试',
+			'remoteVoice.engineNeedsRuntime' => '无法启动：需要 Microsoft Visual C++ 运行库',
 			'remoteVoice.engineNotUsed' => '未使用：下方已设置语音服务器地址',
 			'remoteVoice.downloadFailed' => '语音识别下载失败',
 			'remoteVoice.removeTitle' => '删除语音识别？',
@@ -5002,6 +5007,7 @@ extension on TranslationsZh {
 			'calibration.toolReady' => 'ArgyllCMS 已就绪',
 			'calibration.toolMissing' => ({required Object mb}) => '将从 argyllcms.com 下载 ArgyllCMS（${mb} MB）',
 			'calibration.toolDownloading' => ({required Object percent}) => '正在下载 ArgyllCMS… ${percent}%',
+			'calibration.certificates' => '无法下载 ArgyllCMS：Windows 证书列表已过期。请运行 Windows 更新后重试',
 			'calibration.lastCalibration' => '上次校准',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · 平均 ΔE ${deltaE} · 白色 ${nits} 尼特',
 			'calibration.noneYet' => '暂无',
@@ -5068,11 +5074,11 @@ extension on TranslationsZh {
 			'calibration.checklist.darkWhy' => '照在屏幕上的光会让黑色测得过亮。',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'Plezy 的 HDR 输出：${state}',
 			'calibration.checklist.hdrWhy' => '使用与播放电影相同的设置测量。可在 设置 › 视频播放 中更改。',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => '开',
 			'calibration.checklist.hdrOff' => '关',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => '继续',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 菜单：${path}',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的用户',

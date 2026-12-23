@@ -54,7 +54,11 @@ class _RemoteVoiceSettingsScreenState extends State<RemoteVoiceSettingsScreen> {
       SpeechEngineState.installed => t.remoteVoice.engineReady,
       SpeechEngineState.starting => t.remoteVoice.engineStarting,
       SpeechEngineState.running => t.remoteVoice.engineRunning,
-      SpeechEngineState.failed => t.remoteVoice.engineFailed,
+      SpeechEngineState.failed => switch (status.problem) {
+        SpeechEngineProblem.certificates => t.remoteVoice.engineCertificates,
+        SpeechEngineProblem.vcRuntime => t.remoteVoice.engineNeedsRuntime,
+        null => t.remoteVoice.engineFailed,
+      },
     };
   }
 
@@ -67,7 +71,10 @@ class _RemoteVoiceSettingsScreenState extends State<RemoteVoiceSettingsScreen> {
         try {
           await _engine.install(model);
         } on SpeechEngineException {
-          if (mounted) showErrorSnackBar(context, t.remoteVoice.downloadFailed);
+          if (mounted) {
+            final certificates = _engine.status.value.problem == SpeechEngineProblem.certificates;
+            showErrorSnackBar(context, certificates ? t.remoteVoice.engineCertificates : t.remoteVoice.downloadFailed);
+          }
         }
         await _refresh();
       case SpeechEngineState.installed || SpeechEngineState.running:

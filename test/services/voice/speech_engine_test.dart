@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plezy/services/voice/speech_download.dart';
 import 'package:plezy/services/voice/speech_engine.dart';
+import 'package:plezy/utils/tls_errors.dart';
 
 /// A whisper-server stand-in: [kill] or [exit] ends it.
 class FakeProcess implements Process {
@@ -78,18 +79,27 @@ void main() {
   late Set<int> answering;
   late int nextPort;
 
-  ManagedSpeechEngine engine({SpeechDownload? binary, SpeechDownload? model, int maxRestarts = 2}) {
+  ManagedSpeechEngine engine({
+    SpeechDownload? binary,
+    SpeechDownload? model,
+    int maxRestarts = 2,
+    Directory? runtime,
+    http.Client Function()? client,
+  }) {
     return ManagedSpeechEngine(
       rootDirectory: () async => root,
-      clientFactory: () => MockClient.streaming((request, _) async {
-        final name = request.url.pathSegments.last;
-        requested.add(name);
-        final bytes = served[name];
-        if (bytes == null) return http.StreamedResponse(const Stream.empty(), 404);
-        // Two chunks, so progress moves.
-        final half = bytes.length ~/ 2;
-        return http.StreamedResponse(Stream.fromIterable([bytes.sublist(0, half), bytes.sublist(half)]), 200);
-      }),
+      runtimeSource: () async => runtime,
+      clientFactory:
+          client ??
+          () => MockClient.streaming((request, _) async {
+            final name = request.url.pathSegments.last;
+            requested.add(name);
+            final bytes = served[name];
+            if (bytes == null) return http.StreamedResponse(const Stream.empty(), 404);
+            // Two chunks, so progress moves.
+            final half = bytes.length ~/ 2;
+            return http.StreamedResponse(Stream.fromIterable([bytes.sublist(0, half), bytes.sublist(half)]), 200);
+          }),
       startProcess: (exe, args, {workingDirectory}) async {
         final process = FakeProcess(1000 + started.length);
         started.add(process);
@@ -298,6 +308,97 @@ void main() {
     expect(started.single.killed, isTrue);
     expect(Directory(speech('')).existsSync(), isFalse);
     expect(e.status.value.state, SpeechEngineState.notInstalled);
+  });
+
+  group('fresh Windows (theater PC, 2026-12-22)', () {
+    test('the Visual C++ runtime DLLs Plezy ships are copied next to the server', () async {
+      final runtime = await Directory.systemTemp.createTemp('plezy_runtime');
+      addTearDown(() => runtime.delete(recursive: true));
+      // Plezy's folder has three of the four; the missing one is skipped.
+      File('${runtime.path}/msvcp140.dll').writeAsBytesSync([1, 1]);
+      File('${runtime.path}/vcruntime140.dll').writeAsBytesSync([2]);
+      File('${runtime.path}/vcomp140.dll').writeAsBytesSync([3, 3, 3]);
+      final e = engine(runtime: runtime);
+
+      await e.install(SpeechModel.standard);
+
+      String engineFile(String name) => speech('$speechEngineRelease${Platform.pathSeparator}$name');
+      expect(File(engineFile('msvcp140.dll')).readAsBytesSync(), [1, 1]);
+      expect(File(engineFile('vcruntime140.dll')).readAsBytesSync(), [2]);
+      expect(File(engineFile('vcomp140.dll')).readAsBytesSync(), [3, 3, 3]);
+      expect(File(engineFile('vcruntime140_1.dll')).existsSync(), isFalse);
+
+      // A Plezy update brings a different copy: the next start replaces it;
+      // one that was deleted comes back.
+      File('${runtime.path}/msvcp140.dll').writeAsBytesSync([9, 9, 9, 9]);
+      File(engineFile('vcomp140.dll')).deleteSync();
+      answering.add(40100);
+      await e.start(SpeechModel.standard);
+      expect(File(engineFile('msvcp140.dll')).readAsBytesSync(), [9, 9, 9, 9]);
+      expect(File(engineFile('vcomp140.dll')).readAsBytesSync(), [3, 3, 3]);
+    });
+
+    test('the copied set is the one whisper.cpp imports', () {
+      expect(speechEngineRuntimeDlls, ['msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll', 'vcomp140.dll']);
+    });
+
+    test('a server that cannot load a DLL says the runtime is missing and is not restarted', () async {
+      final e = engine(maxRestarts: 3);
+      await e.install(SpeechModel.standard);
+      final starting = e.start(SpeechModel.standard);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      started.single.exit(-1073741515);
+      await expectLater(starting, throwsA(isA<SpeechEngineException>()));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(started, hasLength(1));
+      expect(
+        e.status.value,
+        const SpeechEngineStatus(SpeechEngineState.failed, problem: SpeechEngineProblem.vcRuntime),
+      );
+    });
+
+    test('a running server that dies for a missing DLL is not restarted either', () async {
+      final e = engine(maxRestarts: 3);
+      await e.install(SpeechModel.standard);
+      answering.addAll([40100, 40101]);
+      await e.start(SpeechModel.standard);
+      started.single.exit(0xC0000135);
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(started, hasLength(1));
+      expect(e.status.value.problem, SpeechEngineProblem.vcRuntime);
+    });
+
+    test('isDllNotFoundExit knows both forms of 0xC0000135 and nothing else', () {
+      expect(isDllNotFoundExit(-1073741515), isTrue);
+      expect(isDllNotFoundExit(3221225781), isTrue);
+      expect(isDllNotFoundExit(1), isFalse);
+      expect(isDllNotFoundExit(-1), isFalse);
+    });
+
+    test('a download refused by the certificate check says the certificate list is out of date', () async {
+      final e = engine(
+        client: () => MockClient((_) async => throw const HandshakeException('CERTIFICATE_VERIFY_FAILED')),
+      );
+      await expectLater(e.install(SpeechModel.standard), throwsA(isA<SpeechEngineException>()));
+      expect(
+        e.status.value,
+        const SpeechEngineStatus(SpeechEngineState.failed, problem: SpeechEngineProblem.certificates),
+      );
+    });
+
+    test('other download failures name no cause', () async {
+      served.remove('ggml-base.en.bin');
+      final e = engine();
+      await expectLater(e.install(SpeechModel.standard), throwsA(isA<SpeechEngineException>()));
+      expect(e.status.value.problem, isNull);
+    });
+
+    test('isCertificateError spots TLS certificate failures only', () {
+      expect(isCertificateError(const HandshakeException('x')), isTrue);
+      expect(isCertificateError(http.ClientException('CERTIFICATE_VERIFY_FAILED: unable to get local issuer')), isTrue);
+      expect(isCertificateError(const SocketException('Connection refused')), isFalse);
+      expect(isCertificateError(const SpeechEngineException('checksum does not match')), isFalse);
+    });
   });
 
   test('the pinned downloads are whisper.cpp\'s own', () {

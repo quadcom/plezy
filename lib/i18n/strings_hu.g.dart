@@ -2053,6 +2053,8 @@ class _Translations$remoteVoice$hu extends Translations$remoteVoice$en {
 	@override String get engineStarting => 'Indítás…';
 	@override String get engineRunning => 'Fut';
 	@override String get engineFailed => 'Nem működik. Koppints az újrapróbáláshoz; a naplók többet mondanak';
+	@override String get engineCertificates => 'Nem tölthető le: a Windows tanúsítványlistája elavult. Futtassa a Windows Update-et, majd próbálja újra';
+	@override String get engineNeedsRuntime => 'Nem indítható: a Microsoft Visual C++ runtime szükséges';
 	@override String get engineNotUsed => 'Nincs használatban: lent beszédszerver-cím van megadva';
 	@override String get downloadFailed => 'A beszédfelismerő letöltése nem sikerült';
 	@override String get removeTitle => 'Törlöd a beszédfelismerőt?';
@@ -2181,6 +2183,7 @@ class _Translations$calibration$hu extends Translations$calibration$en {
 	@override String get toolReady => 'Az ArgyllCMS kész';
 	@override String toolMissing({required Object mb}) => 'Az ArgyllCMS letöltődik az argyllcms.com-ról (${mb} MB)';
 	@override String toolDownloading({required Object percent}) => 'ArgyllCMS letöltése… ${percent}%';
+	@override String get certificates => 'Az ArgyllCMS nem tölthető le: a Windows tanúsítványlistája elavult. Futtassa a Windows Update-et, majd próbálja újra';
 	@override String get lastCalibration => 'Utolsó kalibrálás';
 	@override String lastSummary({required Object date, required Object deltaE, required Object nits}) => '${date} · átl. ΔE ${deltaE} · fehér ${nits} nit';
 	@override String get noneYet => 'Még nincs';
@@ -4864,6 +4867,8 @@ extension on TranslationsHu {
 			'remoteVoice.engineStarting' => 'Indítás…',
 			'remoteVoice.engineRunning' => 'Fut',
 			'remoteVoice.engineFailed' => 'Nem működik. Koppints az újrapróbáláshoz; a naplók többet mondanak',
+			'remoteVoice.engineCertificates' => 'Nem tölthető le: a Windows tanúsítványlistája elavult. Futtassa a Windows Update-et, majd próbálja újra',
+			'remoteVoice.engineNeedsRuntime' => 'Nem indítható: a Microsoft Visual C++ runtime szükséges',
 			'remoteVoice.engineNotUsed' => 'Nincs használatban: lent beszédszerver-cím van megadva',
 			'remoteVoice.downloadFailed' => 'A beszédfelismerő letöltése nem sikerült',
 			'remoteVoice.removeTitle' => 'Törlöd a beszédfelismerőt?',
@@ -5012,6 +5017,7 @@ extension on TranslationsHu {
 			'calibration.toolReady' => 'Az ArgyllCMS kész',
 			'calibration.toolMissing' => ({required Object mb}) => 'Az ArgyllCMS letöltődik az argyllcms.com-ról (${mb} MB)',
 			'calibration.toolDownloading' => ({required Object percent}) => 'ArgyllCMS letöltése… ${percent}%',
+			'calibration.certificates' => 'Az ArgyllCMS nem tölthető le: a Windows tanúsítványlistája elavult. Futtassa a Windows Update-et, majd próbálja újra',
 			'calibration.lastCalibration' => 'Utolsó kalibrálás',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · átl. ΔE ${deltaE} · fehér ${nits} nit',
 			'calibration.noneYet' => 'Még nincs',
@@ -5078,11 +5084,11 @@ extension on TranslationsHu {
 			'calibration.checklist.darkWhy' => 'A vászonra eső fény miatt a fekete túl világosnak mérődik.',
 			'calibration.checklist.hdrTitle' => ({required Object state}) => 'A Plezy HDR kimenete: ${state}',
 			'calibration.checklist.hdrWhy' => 'Ugyanazzal a beállítással mérj, amellyel a filmek mennek. Módosítás: Beállítások › Videólejátszás.',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.hdrOn' => 'be',
 			'calibration.checklist.hdrOff' => 'ki',
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done}/${count} kész',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.continueAction' => 'Tovább',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menü: ${path}',
 			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
