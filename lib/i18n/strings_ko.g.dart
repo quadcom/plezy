@@ -3053,6 +3053,10 @@ class _Translations$calibration$checklist$ko extends Translations$calibration$ch
 	@override String get presetWhy => '캘리브레이션은 측정한 모드에만 맞습니다. Reference가 좋은 시작입니다.';
 	@override String get dynamicTitle => '레이저 디밍 끄기';
 	@override String get dynamicWhy => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.';
+	@override String get dynamicHaWaiting => 'Home Assistant에 끄기를 요청하는 중…';
+	@override String get dynamicHaOff => '꺼짐 - Home Assistant가 설정함';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant에 따르면 ${value}입니다: 프로젝터 메뉴에서 Off로 설정하세요';
+	@override String get dynamicHaNoAnswer => 'Home Assistant 응답 없음: 프로젝터 메뉴에서 설정하세요';
 	@override String get enhancersTitle => '화질 개선 기능 끄기';
 	@override String get enhancersWhy => '테스트 패치를 바꾸므로 Plezy가 엉뚱한 것을 보정하게 됩니다.';
 	@override String get colourTempTitle => '색온도 D65';
@@ -5198,6 +5202,10 @@ extension on TranslationsKo {
 			'calibration.checklist.presetWhy' => '캘리브레이션은 측정한 모드에만 맞습니다. Reference가 좋은 시작입니다.',
 			'calibration.checklist.dynamicTitle' => '레이저 디밍 끄기',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant에 끄기를 요청하는 중…',
+			'calibration.checklist.dynamicHaOff' => '꺼짐 - Home Assistant가 설정함',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant에 따르면 ${value}입니다: 프로젝터 메뉴에서 Off로 설정하세요',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant 응답 없음: 프로젝터 메뉴에서 설정하세요',
 			'calibration.checklist.enhancersTitle' => '화질 개선 기능 끄기',
 			'calibration.checklist.enhancersWhy' => '테스트 패치를 바꾸므로 Plezy가 엉뚱한 것을 보정하게 됩니다.',
 			'calibration.checklist.colourTempTitle' => '색온도 D65',

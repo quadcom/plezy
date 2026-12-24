@@ -3083,6 +3083,10 @@ class _Translations$calibration$checklist$pl extends Translations$calibration$ch
 	@override String get presetWhy => 'Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry start.';
 	@override String get dynamicTitle => 'Przyciemnianie lasera wyłączone';
 	@override String get dynamicWhy => 'Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.';
+	@override String get dynamicHaWaiting => 'Proszę Home Assistant o wyłączenie…';
+	@override String get dynamicHaOff => 'Wyłączone - przez Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant podaje ${value}: ustaw Off w menu projektora';
+	@override String get dynamicHaNoAnswer => 'Brak odpowiedzi od Home Assistant: ustaw w menu projektora';
 	@override String get enhancersTitle => 'Ulepszacze obrazu wyłączone';
 	@override String get enhancersWhy => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.';
 	@override String get colourTempTitle => 'Temperatura barwowa D65';
@@ -5228,6 +5232,10 @@ extension on TranslationsPl {
 			'calibration.checklist.presetWhy' => 'Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry start.',
 			'calibration.checklist.dynamicTitle' => 'Przyciemnianie lasera wyłączone',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.',
+			'calibration.checklist.dynamicHaWaiting' => 'Proszę Home Assistant o wyłączenie…',
+			'calibration.checklist.dynamicHaOff' => 'Wyłączone - przez Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant podaje ${value}: ustaw Off w menu projektora',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Brak odpowiedzi od Home Assistant: ustaw w menu projektora',
 			'calibration.checklist.enhancersTitle' => 'Ulepszacze obrazu wyłączone',
 			'calibration.checklist.enhancersWhy' => 'Zmieniają pola testowe, więc Plezy poprawiłby nie to, co trzeba.',
 			'calibration.checklist.colourTempTitle' => 'Temperatura barwowa D65',

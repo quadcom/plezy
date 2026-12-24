@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$kk extends Translations$calibration$ch
 	@override String get presetWhy => 'Калибрлеу тек өлшенген режимге сай келеді. Reference жақсы бастама.';
 	@override String get dynamicTitle => 'Лазер күңгірттеуі өшірулі';
 	@override String get dynamicWhy => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.';
+	@override String get dynamicHaWaiting => 'Home Assistant-тан өшіруді сұрау…';
+	@override String get dynamicHaOff => 'Өшірулі - Home Assistant орнатты';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant ${value} дейді: проектор мәзірінде Off қойыңыз';
+	@override String get dynamicHaNoAnswer => 'Home Assistant жауап бермеді: проектор мәзірінде орнатыңыз';
 	@override String get enhancersTitle => 'Сурет жақсартқыштары өшірулі';
 	@override String get enhancersWhy => 'Олар сынақ өрістерін өзгертеді, Plezy қате нәрсені түзетер еді.';
 	@override String get colourTempTitle => 'Түс температурасы D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsKk {
 			'calibration.checklist.presetWhy' => 'Калибрлеу тек өлшенген режимге сай келеді. Reference жақсы бастама.',
 			'calibration.checklist.dynamicTitle' => 'Лазер күңгірттеуі өшірулі',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant-тан өшіруді сұрау…',
+			'calibration.checklist.dynamicHaOff' => 'Өшірулі - Home Assistant орнатты',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant ${value} дейді: проектор мәзірінде Off қойыңыз',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant жауап бермеді: проектор мәзірінде орнатыңыз',
 			'calibration.checklist.enhancersTitle' => 'Сурет жақсартқыштары өшірулі',
 			'calibration.checklist.enhancersWhy' => 'Олар сынақ өрістерін өзгертеді, Plezy қате нәрсені түзетер еді.',
 			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',

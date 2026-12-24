@@ -43,6 +43,7 @@ import '../connection/connection.dart';
 import '../connection/connection_registry.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../services/connectivity_probe.dart';
+import '../services/calibration/calibration_remote.dart';
 import '../services/picture_tuning/picture_tuning_remote.dart';
 import '../services/server_retry.dart';
 import '../widgets/offline_server_card.dart';
@@ -1068,6 +1069,7 @@ class _MainScreenState extends State<MainScreen>
   bool _remoteVoiceCardOpen = false;
   ValueListenable<PendingRemotePairing?>? _pairingListenable;
   void Function(Map<String, dynamic> state)? _pictureTuningSend;
+  void Function(Map<String, dynamic> state)? _calibrationSend;
 
   /// A remote (Home Assistant) asked to pair: show its code, over the player
   /// if one is open.
@@ -1180,6 +1182,14 @@ class _MainScreenState extends State<MainScreen>
       if (companionRemote.isConnected) companionRemote.sendCommand(RemoteCommandType.pictureTuningState, data: state);
     };
     PictureTuningRemote.instance.send = pictureTuningSend;
+    // Calibration talk with Home Assistant (auto-calibration.md Amendment 9).
+    final calibrationSend = _calibrationSend = (Map<String, dynamic> state) =>
+        companionRemote.sendCommand(RemoteCommandType.calibrationState, data: state);
+    CalibrationRemote.instance.attach(
+      send: calibrationSend,
+      connected: () => companionRemote.isConnected,
+      changes: companionRemote,
+    );
   }
 
   void _goHome() {
@@ -1362,6 +1372,7 @@ class _MainScreenState extends State<MainScreen>
         receiver.navigationOwner = null;
         final pictureTuning = PictureTuningRemote.instance;
         if (identical(pictureTuning.send, _pictureTuningSend)) pictureTuning.send = null;
+        CalibrationRemote.instance.detach(_calibrationSend);
       }
     }
     final shelfCallback = _systemShelfTapCallback;

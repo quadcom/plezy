@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$fr extends Translations$calibration$ch
 	@override String get presetWhy => 'Un étalonnage ne vaut que pour le mode mesuré. Reference est un bon départ.';
 	@override String get dynamicTitle => 'Variation du laser désactivée';
 	@override String get dynamicWhy => 'Dynamic Control change la luminosité tout seul, les mesures seraient donc fausses.';
+	@override String get dynamicHaWaiting => 'Demande à Home Assistant de le désactiver…';
+	@override String get dynamicHaOff => 'Désactivé - par Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant indique ${value} : réglez-le sur Off dans le menu du projecteur';
+	@override String get dynamicHaNoAnswer => 'Pas de réponse de Home Assistant : réglez-le dans le menu du projecteur';
 	@override String get enhancersTitle => 'Améliorations d\'image désactivées';
 	@override String get enhancersWhy => 'Elles modifient les mires, Plezy corrigerait donc la mauvaise chose.';
 	@override String get colourTempTitle => 'Température de couleur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsFr {
 			'calibration.checklist.presetWhy' => 'Un étalonnage ne vaut que pour le mode mesuré. Reference est un bon départ.',
 			'calibration.checklist.dynamicTitle' => 'Variation du laser désactivée',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control change la luminosité tout seul, les mesures seraient donc fausses.',
+			'calibration.checklist.dynamicHaWaiting' => 'Demande à Home Assistant de le désactiver…',
+			'calibration.checklist.dynamicHaOff' => 'Désactivé - par Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant indique ${value} : réglez-le sur Off dans le menu du projecteur',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Pas de réponse de Home Assistant : réglez-le dans le menu du projecteur',
 			'calibration.checklist.enhancersTitle' => 'Améliorations d\'image désactivées',
 			'calibration.checklist.enhancersWhy' => 'Elles modifient les mires, Plezy corrigerait donc la mauvaise chose.',
 			'calibration.checklist.colourTempTitle' => 'Température de couleur D65',

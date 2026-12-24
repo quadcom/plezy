@@ -26,7 +26,11 @@ void main() {
       // reads 43.
       expect(RemoteCommandType.pictureTuning.index, 42);
       expect(RemoteCommandType.pictureTuningState.index, 43);
-      expect(RemoteCommandType.pictureTuningState.index, RemoteCommandType.values.length - 1);
+      // Calibration talk with Home Assistant (auto-calibration.md Amendment 9):
+      // Plezy pushes 44, ha-plezy answers with 45.
+      expect(RemoteCommandType.calibrationState.index, 44);
+      expect(RemoteCommandType.calibrationProjector.index, 45);
+      expect(RemoteCommandType.calibrationProjector.index, RemoteCommandType.values.length - 1);
     });
 
     test('round-trips through JSON with its payload', () {

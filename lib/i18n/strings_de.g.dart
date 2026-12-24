@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$de extends Translations$calibration$ch
 	@override String get presetWhy => 'Eine Kalibrierung passt nur zu dem Modus, in dem gemessen wurde. Reference ist ein guter Start.';
 	@override String get dynamicTitle => 'Laser-Dimmung aus';
 	@override String get dynamicWhy => 'Dynamic Control ändert die Helligkeit selbst, dann wären die Messwerte falsch.';
+	@override String get dynamicHaWaiting => 'Home Assistant wird gebeten, es auszuschalten…';
+	@override String get dynamicHaOff => 'Aus - von Home Assistant gesetzt';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant meldet ${value}: im Projektormenü auf Off stellen';
+	@override String get dynamicHaNoAnswer => 'Keine Antwort von Home Assistant: im Projektormenü einstellen';
 	@override String get enhancersTitle => 'Bildverbesserer aus';
 	@override String get enhancersWhy => 'Sie verändern die Testfelder, dann würde Plezy das Falsche korrigieren.';
 	@override String get colourTempTitle => 'Farbtemperatur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsDe {
 			'calibration.checklist.presetWhy' => 'Eine Kalibrierung passt nur zu dem Modus, in dem gemessen wurde. Reference ist ein guter Start.',
 			'calibration.checklist.dynamicTitle' => 'Laser-Dimmung aus',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control ändert die Helligkeit selbst, dann wären die Messwerte falsch.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant wird gebeten, es auszuschalten…',
+			'calibration.checklist.dynamicHaOff' => 'Aus - von Home Assistant gesetzt',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant meldet ${value}: im Projektormenü auf Off stellen',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Keine Antwort von Home Assistant: im Projektormenü einstellen',
 			'calibration.checklist.enhancersTitle' => 'Bildverbesserer aus',
 			'calibration.checklist.enhancersWhy' => 'Sie verändern die Testfelder, dann würde Plezy das Falsche korrigieren.',
 			'calibration.checklist.colourTempTitle' => 'Farbtemperatur D65',

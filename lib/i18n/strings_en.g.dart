@@ -8394,6 +8394,18 @@ class Translations$calibration$checklist$en {
 	/// en: 'Dynamic Control changes the brightness by itself, so the readings would be wrong.'
 	String get dynamicWhy => 'Dynamic Control changes the brightness by itself, so the readings would be wrong.';
 
+	/// en: 'Asking Home Assistant to turn it off…'
+	String get dynamicHaWaiting => 'Asking Home Assistant to turn it off…';
+
+	/// en: 'Off - set by Home Assistant'
+	String get dynamicHaOff => 'Off - set by Home Assistant';
+
+	/// en: 'Home Assistant says it is ${value}: set it to Off in the projector menu'
+	String dynamicHaNotOff({required Object value}) => 'Home Assistant says it is ${value}: set it to Off in the projector menu';
+
+	/// en: 'No answer from Home Assistant: set it in the projector menu'
+	String get dynamicHaNoAnswer => 'No answer from Home Assistant: set it in the projector menu';
+
 	/// en: 'Picture enhancers off'
 	String get enhancersTitle => 'Picture enhancers off';
 
@@ -10941,6 +10953,10 @@ extension on Translations {
 			'calibration.checklist.presetWhy' => 'A calibration only fits the mode it was measured in. Reference is a good start.',
 			'calibration.checklist.dynamicTitle' => 'Laser dimming off',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control changes the brightness by itself, so the readings would be wrong.',
+			'calibration.checklist.dynamicHaWaiting' => 'Asking Home Assistant to turn it off…',
+			'calibration.checklist.dynamicHaOff' => 'Off - set by Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant says it is ${value}: set it to Off in the projector menu',
+			'calibration.checklist.dynamicHaNoAnswer' => 'No answer from Home Assistant: set it in the projector menu',
 			'calibration.checklist.enhancersTitle' => 'Picture enhancers off',
 			'calibration.checklist.enhancersWhy' => 'They change the test patches, so Plezy would correct the wrong thing.',
 			'calibration.checklist.colourTempTitle' => 'Colour temperature D65',

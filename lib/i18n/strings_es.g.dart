@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$es extends Translations$calibration$ch
 	@override String get presetWhy => 'Una calibración solo vale para el modo en que se midió. Reference es un buen comienzo.';
 	@override String get dynamicTitle => 'Atenuación del láser apagada';
 	@override String get dynamicWhy => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.';
+	@override String get dynamicHaWaiting => 'Pidiendo a Home Assistant que lo desactive…';
+	@override String get dynamicHaOff => 'Desactivado - por Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant indica ${value}: ponlo en Off en el menú del proyector';
+	@override String get dynamicHaNoAnswer => 'Sin respuesta de Home Assistant: ajústalo en el menú del proyector';
 	@override String get enhancersTitle => 'Mejoras de imagen apagadas';
 	@override String get enhancersWhy => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.';
 	@override String get colourTempTitle => 'Temperatura de color D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsEs {
 			'calibration.checklist.presetWhy' => 'Una calibración solo vale para el modo en que se midió. Reference es un buen comienzo.',
 			'calibration.checklist.dynamicTitle' => 'Atenuación del láser apagada',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.',
+			'calibration.checklist.dynamicHaWaiting' => 'Pidiendo a Home Assistant que lo desactive…',
+			'calibration.checklist.dynamicHaOff' => 'Desactivado - por Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant indica ${value}: ponlo en Off en el menú del proyector',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Sin respuesta de Home Assistant: ajústalo en el menú del proyector',
 			'calibration.checklist.enhancersTitle' => 'Mejoras de imagen apagadas',
 			'calibration.checklist.enhancersWhy' => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.',
 			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',

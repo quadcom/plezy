@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$az extends Translations$calibration$ch
 	@override String get presetWhy => 'Kalibrləmə yalnız ölçüldüyü rejimə uyğundur. Reference yaxşı başlanğıcdır.';
 	@override String get dynamicTitle => 'Lazer qaraltma söndürülüb';
 	@override String get dynamicWhy => 'Dynamic Control parlaqlığı özü dəyişir, ölçmələr səhv olardı.';
+	@override String get dynamicHaWaiting => 'Home Assistant-dən onu söndürməsi istənilir…';
+	@override String get dynamicHaOff => 'Söndürülüb - Home Assistant tərəfindən';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant deyir ki, ${value}: proyektor menyusunda Off seçin';
+	@override String get dynamicHaNoAnswer => 'Home Assistant cavab vermədi: proyektor menyusunda təyin edin';
 	@override String get enhancersTitle => 'Şəkil yaxşılaşdırıcıları söndürülüb';
 	@override String get enhancersWhy => 'Onlar test sahələrini dəyişir, Plezy səhv şeyi düzəldərdi.';
 	@override String get colourTempTitle => 'Rəng temperaturu D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsAz {
 			'calibration.checklist.presetWhy' => 'Kalibrləmə yalnız ölçüldüyü rejimə uyğundur. Reference yaxşı başlanğıcdır.',
 			'calibration.checklist.dynamicTitle' => 'Lazer qaraltma söndürülüb',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaqlığı özü dəyişir, ölçmələr səhv olardı.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant-dən onu söndürməsi istənilir…',
+			'calibration.checklist.dynamicHaOff' => 'Söndürülüb - Home Assistant tərəfindən',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant deyir ki, ${value}: proyektor menyusunda Off seçin',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant cavab vermədi: proyektor menyusunda təyin edin',
 			'calibration.checklist.enhancersTitle' => 'Şəkil yaxşılaşdırıcıları söndürülüb',
 			'calibration.checklist.enhancersWhy' => 'Onlar test sahələrini dəyişir, Plezy səhv şeyi düzəldərdi.',
 			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',

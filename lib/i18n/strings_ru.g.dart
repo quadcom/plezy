@@ -3083,6 +3083,10 @@ class _Translations$calibration$checklist$ru extends Translations$calibration$ch
 	@override String get presetWhy => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.';
 	@override String get dynamicTitle => 'Затемнение лазера выключено';
 	@override String get dynamicWhy => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.';
+	@override String get dynamicHaWaiting => 'Просим Home Assistant выключить…';
+	@override String get dynamicHaOff => 'Выключено - через Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant сообщает ${value}: выберите Off в меню проектора';
+	@override String get dynamicHaNoAnswer => 'Нет ответа от Home Assistant: настройте в меню проектора';
 	@override String get enhancersTitle => 'Улучшения изображения выключены';
 	@override String get enhancersWhy => 'Они меняют тестовые поля, и Plezy исправил бы не то.';
 	@override String get colourTempTitle => 'Цветовая температура D65';
@@ -5228,6 +5232,10 @@ extension on TranslationsRu {
 			'calibration.checklist.presetWhy' => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.',
 			'calibration.checklist.dynamicTitle' => 'Затемнение лазера выключено',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.',
+			'calibration.checklist.dynamicHaWaiting' => 'Просим Home Assistant выключить…',
+			'calibration.checklist.dynamicHaOff' => 'Выключено - через Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant сообщает ${value}: выберите Off в меню проектора',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Нет ответа от Home Assistant: настройте в меню проектора',
 			'calibration.checklist.enhancersTitle' => 'Улучшения изображения выключены',
 			'calibration.checklist.enhancersWhy' => 'Они меняют тестовые поля, и Plezy исправил бы не то.',
 			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',

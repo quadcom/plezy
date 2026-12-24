@@ -7,6 +7,7 @@ import 'package:plezy/screens/calibration/calibration_environment.dart';
 import 'package:plezy/screens/calibration/calibration_screen.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
 import 'package:plezy/services/calibration/calibration_meter.dart';
+import 'package:plezy/services/calibration/calibration_remote.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
 import 'package:plezy/services/settings_service.dart';
 
@@ -64,7 +65,12 @@ void main() {
     settings = await SettingsService.getInstance();
   });
 
-  Future<void> open(WidgetTester tester, _FakeEnvironment env, {bool pastChecklist = true}) async {
+  Future<void> open(
+    WidgetTester tester,
+    _FakeEnvironment env, {
+    bool pastChecklist = true,
+    CalibrationRemote? remote,
+  }) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -73,9 +79,11 @@ void main() {
         theme: ThemeData(extensions: const [testMonoTokens]),
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => CalibrationScreen(environment: env, allowSimulated: true))),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CalibrationScreen(environment: env, allowSimulated: true, remote: remote),
+              ),
+            ),
             child: const Text('open'),
           ),
         ),
@@ -157,6 +165,69 @@ void main() {
     await pumpUntilFound(tester, find.text(t.calibration.title));
     expect(env.saved, isEmpty);
     expect(settings.read(SettingsService.lastCalibration), isNull);
+  });
+
+  group('Home Assistant and laser dimming (Amendment 9)', () {
+    late List<Map<String, dynamic>> sent;
+    late CalibrationRemote remote;
+    late void Function(Map<String, dynamic>) send;
+
+    setUp(() {
+      sent = [];
+      send = (m) => sent.add(m);
+      remote = CalibrationRemote(settle: Duration.zero, readOpenRun: () => null, writeOpenRun: (_) async {})
+        ..attach(send: send, connected: () => true);
+    });
+
+    testWidgets('the checklist ticks "Laser dimming off" when Home Assistant says off, and idle goes out on close', (
+      tester,
+    ) async {
+      await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
+      final c = t.calibration.checklist;
+      expect(sent.single['state'], 'preparing');
+      expect(find.text(c.dynamicHaWaiting), findsOneWidget);
+      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isFalse);
+
+      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'off'});
+      await tester.pump();
+      expect(find.text(c.dynamicHaOff), findsOneWidget);
+      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isTrue);
+
+      await tester.tap(find.text(t.calibration.cancel));
+      await tester.pumpAndSettle();
+      expect(sent.last['state'], 'idle');
+      expect(sent.last['runId'], sent.first['runId']);
+    });
+
+    testWidgets('a "still on" answer unticks the item and says so', (tester) async {
+      await settings.write(SettingsService.calibrationChecklistDone, true);
+      await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
+      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isTrue);
+      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'limited'});
+      await tester.pump();
+      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isFalse);
+      expect(find.text(t.calibration.checklist.dynamicHaNotOff(value: 'limited')), findsOneWidget);
+      remote.end();
+    });
+
+    testWidgets('no answer in 10 s leaves the tick to OK', (tester) async {
+      await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
+      await tester.pump(const Duration(seconds: 11));
+      expect(find.text(t.calibration.checklist.dynamicHaNoAnswer), findsOneWidget);
+      remote.end();
+    });
+
+    testWidgets('a run tells Home Assistant measuring and verifying', (tester) async {
+      await open(tester, _FakeEnvironment(), remote: remote);
+      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'off'});
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump();
+      await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
+      expect([for (final m in sent) m['state']], containsAllInOrder(['preparing', 'measuring', 'verifying']));
+      remote.end();
+    });
   });
 
   group('Before you start checklist', () {

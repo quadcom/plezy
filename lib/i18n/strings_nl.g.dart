@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$nl extends Translations$calibration$ch
 	@override String get presetWhy => 'Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin.';
 	@override String get dynamicTitle => 'Laserdimming uit';
 	@override String get dynamicWhy => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.';
+	@override String get dynamicHaWaiting => 'Home Assistant vragen om het uit te zetten…';
+	@override String get dynamicHaOff => 'Uit - ingesteld door Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant meldt ${value}: zet het op Off in het projectormenu';
+	@override String get dynamicHaNoAnswer => 'Geen antwoord van Home Assistant: stel het in via het projectormenu';
 	@override String get enhancersTitle => 'Beeldverbeteraars uit';
 	@override String get enhancersWhy => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.';
 	@override String get colourTempTitle => 'Kleurtemperatuur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsNl {
 			'calibration.checklist.presetWhy' => 'Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin.',
 			'calibration.checklist.dynamicTitle' => 'Laserdimming uit',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant vragen om het uit te zetten…',
+			'calibration.checklist.dynamicHaOff' => 'Uit - ingesteld door Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant meldt ${value}: zet het op Off in het projectormenu',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Geen antwoord van Home Assistant: stel het in via het projectormenu',
 			'calibration.checklist.enhancersTitle' => 'Beeldverbeteraars uit',
 			'calibration.checklist.enhancersWhy' => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.',
 			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',

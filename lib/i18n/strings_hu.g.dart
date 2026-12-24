@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$hu extends Translations$calibration$ch
 	@override String get presetWhy => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.';
 	@override String get dynamicTitle => 'Lézertompítás ki';
 	@override String get dynamicWhy => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.';
+	@override String get dynamicHaWaiting => 'Home Assistant kikapcsolást kér…';
+	@override String get dynamicHaOff => 'Ki - a Home Assistant állította be';
+	@override String dynamicHaNotOff({required Object value}) => 'A Home Assistant szerint ${value}: állítsa Off-ra a projektor menüjében';
+	@override String get dynamicHaNoAnswer => 'Nincs válasz a Home Assistanttól: állítsa be a projektor menüjében';
 	@override String get enhancersTitle => 'Képjavítók ki';
 	@override String get enhancersWhy => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.';
 	@override String get colourTempTitle => 'Színhőmérséklet D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsHu {
 			'calibration.checklist.presetWhy' => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.',
 			'calibration.checklist.dynamicTitle' => 'Lézertompítás ki',
 			'calibration.checklist.dynamicWhy' => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant kikapcsolást kér…',
+			'calibration.checklist.dynamicHaOff' => 'Ki - a Home Assistant állította be',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'A Home Assistant szerint ${value}: állítsa Off-ra a projektor menüjében',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Nincs válasz a Home Assistanttól: állítsa be a projektor menüjében',
 			'calibration.checklist.enhancersTitle' => 'Képjavítók ki',
 			'calibration.checklist.enhancersWhy' => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.',
 			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',

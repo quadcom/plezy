@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$sv extends Translations$calibration$ch
 	@override String get presetWhy => 'En kalibrering passar bara läget den mättes i. Reference är en bra start.';
 	@override String get dynamicTitle => 'Laserdimning av';
 	@override String get dynamicWhy => 'Dynamic Control ändrar ljusstyrkan själv, så mätningarna skulle bli fel.';
+	@override String get dynamicHaWaiting => 'Ber Home Assistant att stänga av den…';
+	@override String get dynamicHaOff => 'Av - satt av Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant säger att den är ${value}: ställ in Off i projektorns meny';
+	@override String get dynamicHaNoAnswer => 'Inget svar från Home Assistant: ställ in den i projektorns meny';
 	@override String get enhancersTitle => 'Bildförbättringar av';
 	@override String get enhancersWhy => 'De ändrar testfälten, så Plezy skulle rätta fel sak.';
 	@override String get colourTempTitle => 'Färgtemperatur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsSv {
 			'calibration.checklist.presetWhy' => 'En kalibrering passar bara läget den mättes i. Reference är en bra start.',
 			'calibration.checklist.dynamicTitle' => 'Laserdimning av',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control ändrar ljusstyrkan själv, så mätningarna skulle bli fel.',
+			'calibration.checklist.dynamicHaWaiting' => 'Ber Home Assistant att stänga av den…',
+			'calibration.checklist.dynamicHaOff' => 'Av - satt av Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant säger att den är ${value}: ställ in Off i projektorns meny',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Inget svar från Home Assistant: ställ in den i projektorns meny',
 			'calibration.checklist.enhancersTitle' => 'Bildförbättringar av',
 			'calibration.checklist.enhancersWhy' => 'De ändrar testfälten, så Plezy skulle rätta fel sak.',
 			'calibration.checklist.colourTempTitle' => 'Färgtemperatur D65',

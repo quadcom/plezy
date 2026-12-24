@@ -3054,6 +3054,10 @@ class _Translations$calibration$checklist$zh_Hant extends Translations$calibrati
 	@override String get presetWhy => '校正只適用於測量時的模式。Reference 是不錯的起點。';
 	@override String get dynamicTitle => '關閉雷射調光';
 	@override String get dynamicWhy => 'Dynamic Control 會自行改變亮度，測量結果會出錯。';
+	@override String get dynamicHaWaiting => '正在請 Home Assistant 關閉…';
+	@override String get dynamicHaOff => '已關閉 - 由 Home Assistant 設定';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant 回報為 ${value}：請在投影機選單中設為 Off';
+	@override String get dynamicHaNoAnswer => 'Home Assistant 沒有回應：請在投影機選單中設定';
 	@override String get enhancersTitle => '關閉畫面增強';
 	@override String get enhancersWhy => '它們會改變測試色塊，Plezy 會校正錯的東西。';
 	@override String get colourTempTitle => '色溫 D65';
@@ -5199,6 +5203,10 @@ extension on TranslationsZhHant {
 			'calibration.checklist.presetWhy' => '校正只適用於測量時的模式。Reference 是不錯的起點。',
 			'calibration.checklist.dynamicTitle' => '關閉雷射調光',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control 會自行改變亮度，測量結果會出錯。',
+			'calibration.checklist.dynamicHaWaiting' => '正在請 Home Assistant 關閉…',
+			'calibration.checklist.dynamicHaOff' => '已關閉 - 由 Home Assistant 設定',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant 回報為 ${value}：請在投影機選單中設為 Off',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant 沒有回應：請在投影機選單中設定',
 			'calibration.checklist.enhancersTitle' => '關閉畫面增強',
 			'calibration.checklist.enhancersWhy' => '它們會改變測試色塊，Plezy 會校正錯的東西。',
 			'calibration.checklist.colourTempTitle' => '色溫 D65',

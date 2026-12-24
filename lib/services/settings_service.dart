@@ -998,6 +998,12 @@ class SettingsService extends BaseSharedPreferencesService {
   /// background when the server can't be reached (PLAN_SHA_101). Device-local.
   static const offlineBackdropUrl = NullableStringPref('offline_backdrop_url');
 
+  /// The calibration run told to a paired remote that hasn't been closed yet
+  /// (auto-calibration.md Amendment 9): set when the wizard opens, cleared on
+  /// idle, so a run cut short by a crash is closed on the next start.
+  /// Device-local, never exported.
+  static const calibrationOpenRun = NullableStringPref('calibration_open_run');
+
   /// How long a pause lasts before the paused screensaver shows (PLAN_SHA_102).
   /// Device-local.
   static const pausedScreensaverDelay = EnumPref<ScreensaverDelay>(

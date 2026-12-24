@@ -68,6 +68,16 @@ enum RemoteCommandType {
   /// The host's picture tuner state: the answer to every [pictureTuning]
   /// request, and pushed on its own whenever the tuner changes.
   pictureTuningState,
+
+  /// The host's calibration, pushed on its own (auto-calibration.md
+  /// Amendment 9): `{runId, state}`, state = preparing | measuring | verifying
+  /// | idle. Home Assistant turns the projector's Dynamic Control off on
+  /// preparing and puts it back on idle.
+  calibrationState,
+
+  /// A remote's answer about the projector: `{runId?, dynamicControl,
+  /// restored?, reason?}`.
+  calibrationProjector,
 }
 
 class _RemoteCommandTypeConverter extends IndexedEnumConverter<RemoteCommandType> {

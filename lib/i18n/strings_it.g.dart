@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$it extends Translations$calibration$ch
 	@override String get presetWhy => 'Una calibrazione vale solo per la modalità in cui è stata misurata. Reference è un buon inizio.';
 	@override String get dynamicTitle => 'Regolazione del laser spenta';
 	@override String get dynamicWhy => 'Dynamic Control cambia la luminosità da solo, quindi le misure sarebbero sbagliate.';
+	@override String get dynamicHaWaiting => 'Chiedo a Home Assistant di disattivarlo…';
+	@override String get dynamicHaOff => 'Disattivato - da Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant indica ${value}: impostalo su Off nel menu del proiettore';
+	@override String get dynamicHaNoAnswer => 'Nessuna risposta da Home Assistant: impostalo nel menu del proiettore';
 	@override String get enhancersTitle => 'Miglioramenti immagine spenti';
 	@override String get enhancersWhy => 'Modificano i campioni di prova, quindi Plezy correggerebbe la cosa sbagliata.';
 	@override String get colourTempTitle => 'Temperatura colore D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsIt {
 			'calibration.checklist.presetWhy' => 'Una calibrazione vale solo per la modalità in cui è stata misurata. Reference è un buon inizio.',
 			'calibration.checklist.dynamicTitle' => 'Regolazione del laser spenta',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia la luminosità da solo, quindi le misure sarebbero sbagliate.',
+			'calibration.checklist.dynamicHaWaiting' => 'Chiedo a Home Assistant di disattivarlo…',
+			'calibration.checklist.dynamicHaOff' => 'Disattivato - da Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant indica ${value}: impostalo su Off nel menu del proiettore',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Nessuna risposta da Home Assistant: impostalo nel menu del proiettore',
 			'calibration.checklist.enhancersTitle' => 'Miglioramenti immagine spenti',
 			'calibration.checklist.enhancersWhy' => 'Modificano i campioni di prova, quindi Plezy correggerebbe la cosa sbagliata.',
 			'calibration.checklist.colourTempTitle' => 'Temperatura colore D65',

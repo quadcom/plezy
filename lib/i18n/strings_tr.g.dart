@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$tr extends Translations$calibration$ch
 	@override String get presetWhy => 'Kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıç.';
 	@override String get dynamicTitle => 'Lazer karartma kapalı';
 	@override String get dynamicWhy => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.';
+	@override String get dynamicHaWaiting => 'Home Assistant\'tan kapatması isteniyor…';
+	@override String get dynamicHaOff => 'Kapalı - Home Assistant ayarladı';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant ${value} diyor: projektör menüsünde Off yapın';
+	@override String get dynamicHaNoAnswer => 'Home Assistant yanıt vermedi: projektör menüsünden ayarlayın';
 	@override String get enhancersTitle => 'Görüntü iyileştiriciler kapalı';
 	@override String get enhancersWhy => 'Test alanlarını değiştirirler, Plezy yanlış şeyi düzeltir.';
 	@override String get colourTempTitle => 'Renk sıcaklığı D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsTr {
 			'calibration.checklist.presetWhy' => 'Kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıç.',
 			'calibration.checklist.dynamicTitle' => 'Lazer karartma kapalı',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant\'tan kapatması isteniyor…',
+			'calibration.checklist.dynamicHaOff' => 'Kapalı - Home Assistant ayarladı',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant ${value} diyor: projektör menüsünde Off yapın',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant yanıt vermedi: projektör menüsünden ayarlayın',
 			'calibration.checklist.enhancersTitle' => 'Görüntü iyileştiriciler kapalı',
 			'calibration.checklist.enhancersWhy' => 'Test alanlarını değiştirirler, Plezy yanlış şeyi düzeltir.',
 			'calibration.checklist.colourTempTitle' => 'Renk sıcaklığı D65',

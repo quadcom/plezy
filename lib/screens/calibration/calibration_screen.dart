@@ -9,6 +9,7 @@ import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_math.dart';
 import '../../services/calibration/calibration_meter.dart';
 import '../../services/calibration/calibration_patches.dart';
+import '../../services/calibration/calibration_remote.dart';
 import '../../services/calibration/calibration_report.dart';
 import '../../services/calibration/calibration_run.dart';
 import '../../services/calibration/calibration_store.dart';
@@ -30,9 +31,12 @@ enum _Phase { install, aim, measure, verify }
 ///
 /// Nothing is written to a preset until "Use this calibration" is pressed.
 class CalibrationScreen extends StatefulWidget {
-  const CalibrationScreen({super.key, this.environment, this.allowSimulated});
+  const CalibrationScreen({super.key, this.environment, this.allowSimulated, this.remote});
 
   final CalibrationEnvironment? environment;
+
+  /// The calibration's talk with Home Assistant (Amendment 9); tests inject one.
+  final CalibrationRemote? remote;
 
   /// Offer the simulated meter; null = only when "Save log to file" (the
   /// developer switch) is on.
@@ -46,6 +50,7 @@ class CalibrationScreen extends StatefulWidget {
 
 class _CalibrationScreenState extends State<CalibrationScreen> {
   late final CalibrationEnvironment _env = widget.environment ?? AppCalibrationEnvironment();
+  late final CalibrationRemote _remote = widget.remote ?? CalibrationRemote.instance;
 
   _Stage _stage = _Stage.checklist;
   bool _checkingMeter = false;
@@ -103,11 +108,15 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _primaries = CalibrationPrimaries.tryParse(parts.first) ?? _primaries;
       if (parts.length > 1) _gamma = CalibrationGamma.tryParse(parts[1]) ?? _gamma;
     }
+    // Home Assistant turns the projector's laser dimming off for the run and
+    // puts it back when this screen closes (Amendment 9).
+    _remote.begin();
     unawaited(_refreshTool());
   }
 
   @override
   void dispose() {
+    _remote.end();
     _runningFocus.dispose();
     _runner?.cancel();
     final stage = _patchStage;
@@ -229,6 +238,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _target = CalibrationTarget(primaries: _primaries, gamma: _gamma);
       _started = DateTime.now();
 
+      // Wait for Home Assistant's answer about laser dimming (at most 10 s)
+      // and let the laser settle before the first reading (Amendment 9).
+      _remote.update(CalibrationRemoteState.measuring);
+      await _remote.readyToMeasure();
+      if (!mounted) return;
+
       final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target);
       if (!mounted) {
         await stage.close();
@@ -304,6 +319,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (model == null || lut == null) return;
     final port = _meterPort;
     final simulated = port == null;
+    _remote.update(CalibrationRemoteState.verifying);
     setState(() {
       _stage = _Stage.running;
       _phase = _Phase.verify;
@@ -547,6 +563,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
               doneBefore: SettingsService.instance.read(SettingsService.calibrationChecklistDone),
               onContinue: () => unawaited(_finishChecklist()),
               onCancel: () => Navigator.of(context).pop(),
+              projectorStatus: _remote.status,
             ),
             _Stage.setup => _buildSetup(context),
             _Stage.running => _buildRunning(context),

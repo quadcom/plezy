@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$bg extends Translations$calibration$ch
 	@override String get presetWhy => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало.';
 	@override String get dynamicTitle => 'Затъмняването на лазера изключено';
 	@override String get dynamicWhy => 'Dynamic Control сам променя яркостта, така че измерванията биха били грешни.';
+	@override String get dynamicHaWaiting => 'Home Assistant е помолен да го изключи…';
+	@override String get dynamicHaOff => 'Изключено - от Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant казва, че е ${value}: изберете Off в менюто на проектора';
+	@override String get dynamicHaNoAnswer => 'Няма отговор от Home Assistant: задайте го в менюто на проектора';
 	@override String get enhancersTitle => 'Подобрителите на картината изключени';
 	@override String get enhancersWhy => 'Те променят тестовите полета, така че Plezy би коригирал грешното.';
 	@override String get colourTempTitle => 'Цветна температура D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsBg {
 			'calibration.checklist.presetWhy' => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало.',
 			'calibration.checklist.dynamicTitle' => 'Затъмняването на лазера изключено',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам променя яркостта, така че измерванията биха били грешни.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant е помолен да го изключи…',
+			'calibration.checklist.dynamicHaOff' => 'Изключено - от Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant казва, че е ${value}: изберете Off в менюто на проектора',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Няма отговор от Home Assistant: задайте го в менюто на проектора',
 			'calibration.checklist.enhancersTitle' => 'Подобрителите на картината изключени',
 			'calibration.checklist.enhancersWhy' => 'Те променят тестовите полета, така че Plezy би коригирал грешното.',
 			'calibration.checklist.colourTempTitle' => 'Цветна температура D65',

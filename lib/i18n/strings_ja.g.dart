@@ -3053,6 +3053,10 @@ class _Translations$calibration$checklist$ja extends Translations$calibration$ch
 	@override String get presetWhy => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。';
 	@override String get dynamicTitle => 'レーザー調光をオフ';
 	@override String get dynamicWhy => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。';
+	@override String get dynamicHaWaiting => 'Home Assistant にオフを依頼しています…';
+	@override String get dynamicHaOff => 'オフ - Home Assistant が設定';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant によると ${value} です: プロジェクターのメニューで Off にしてください';
+	@override String get dynamicHaNoAnswer => 'Home Assistant から応答がありません: プロジェクターのメニューで設定してください';
 	@override String get enhancersTitle => '画質補正をオフ';
 	@override String get enhancersWhy => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。';
 	@override String get colourTempTitle => '色温度 D65';
@@ -5198,6 +5202,10 @@ extension on TranslationsJa {
 			'calibration.checklist.presetWhy' => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。',
 			'calibration.checklist.dynamicTitle' => 'レーザー調光をオフ',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant にオフを依頼しています…',
+			'calibration.checklist.dynamicHaOff' => 'オフ - Home Assistant が設定',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant によると ${value} です: プロジェクターのメニューで Off にしてください',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant から応答がありません: プロジェクターのメニューで設定してください',
 			'calibration.checklist.enhancersTitle' => '画質補正をオフ',
 			'calibration.checklist.enhancersWhy' => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。',
 			'calibration.checklist.colourTempTitle' => '色温度 D65',

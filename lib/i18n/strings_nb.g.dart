@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$nb extends Translations$calibration$ch
 	@override String get presetWhy => 'En kalibrering passer bare modusen den ble målt i. Reference er en god start.';
 	@override String get dynamicTitle => 'Laserdemping av';
 	@override String get dynamicWhy => 'Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.';
+	@override String get dynamicHaWaiting => 'Ber Home Assistant om å slå den av…';
+	@override String get dynamicHaOff => 'Av - satt av Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant sier den er ${value}: sett den til Off i projektorens meny';
+	@override String get dynamicHaNoAnswer => 'Ingen svar fra Home Assistant: still den inn i projektorens meny';
 	@override String get enhancersTitle => 'Bildeforbedringer av';
 	@override String get enhancersWhy => 'De endrer testfeltene, så Plezy ville rettet feil ting.';
 	@override String get colourTempTitle => 'Fargetemperatur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsNb {
 			'calibration.checklist.presetWhy' => 'En kalibrering passer bare modusen den ble målt i. Reference er en god start.',
 			'calibration.checklist.dynamicTitle' => 'Laserdemping av',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.',
+			'calibration.checklist.dynamicHaWaiting' => 'Ber Home Assistant om å slå den av…',
+			'calibration.checklist.dynamicHaOff' => 'Av - satt av Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant sier den er ${value}: sett den til Off i projektorens meny',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Ingen svar fra Home Assistant: still den inn i projektorens meny',
 			'calibration.checklist.enhancersTitle' => 'Bildeforbedringer av',
 			'calibration.checklist.enhancersWhy' => 'De endrer testfeltene, så Plezy ville rettet feil ting.',
 			'calibration.checklist.colourTempTitle' => 'Fargetemperatur D65',

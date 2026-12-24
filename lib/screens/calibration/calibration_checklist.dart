@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../focus/dpad_navigator.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_math.dart';
+import '../../services/calibration/calibration_remote.dart';
 import 'calibration_widgets.dart';
 
 /// The Sony VPL-XW5000ES menu paths the checklist names, from Sony's own Help
@@ -51,7 +53,12 @@ class CalibrationChecklist extends StatefulWidget {
     required this.doneBefore,
     required this.onContinue,
     required this.onCancel,
+    this.projectorStatus,
   });
+
+  /// What Home Assistant says about laser dimming (Amendment 9); defaults to
+  /// [CalibrationRemote.instance]'s.
+  final ValueListenable<CalibrationProjectorStatus>? projectorStatus;
 
   /// One line about the meter: found (its name), not found, or what Check
   /// again will do first.
@@ -91,9 +98,63 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
   @visibleForTesting
   Set<CalibrationChecklistItem> get ticked => _ticked;
 
+  late ValueListenable<CalibrationProjectorStatus> _projector =
+      widget.projectorStatus ?? CalibrationRemote.instance.status;
+
+  @override
+  void initState() {
+    super.initState();
+    _projector.addListener(_onProjector);
+    _applyProjector(_projector.value);
+  }
+
+  @override
+  void dispose() {
+    _projector.removeListener(_onProjector);
+    super.dispose();
+  }
+
+  void _onProjector() {
+    if (mounted) setState(() => _applyProjector(_projector.value));
+  }
+
+  /// Home Assistant's answer ticks "Laser dimming off" by itself, and unticks
+  /// it when it says dimming is still on. No answer leaves the tick to OK.
+  void _applyProjector(CalibrationProjectorStatus status) {
+    switch (status.kind) {
+      case CalibrationProjectorKind.off:
+        _ticked.add(CalibrationChecklistItem.dynamicControl);
+      case CalibrationProjectorKind.notOff:
+        _ticked.remove(CalibrationChecklistItem.dynamicControl);
+      case CalibrationProjectorKind.notConnected:
+      case CalibrationProjectorKind.waiting:
+      case CalibrationProjectorKind.noAnswer:
+        break;
+    }
+  }
+
+  /// The status line under "Laser dimming off", or null when no remote is
+  /// connected (the item is a manual tick, as before).
+  (String, bool)? _projectorLine(CalibrationProjectorStatus status) {
+    final c = t.calibration.checklist;
+    return switch (status.kind) {
+      CalibrationProjectorKind.notConnected => null,
+      CalibrationProjectorKind.waiting => (c.dynamicHaWaiting, false),
+      CalibrationProjectorKind.off => (c.dynamicHaOff, false),
+      CalibrationProjectorKind.notOff => (c.dynamicHaNotOff(value: status.dynamicControl ?? '?'), true),
+      CalibrationProjectorKind.noAnswer => (c.dynamicHaNoAnswer, true),
+    };
+  }
+
   @override
   void didUpdateWidget(CalibrationChecklist oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final projector = widget.projectorStatus ?? CalibrationRemote.instance.status;
+    if (!identical(projector, _projector)) {
+      _projector.removeListener(_onProjector);
+      _projector = projector..addListener(_onProjector);
+      _applyProjector(projector.value);
+    }
     // A meter that turns up after Check again ticks its own item.
     if (widget.meterFound && !oldWidget.meterFound) {
       setState(() => _ticked.add(CalibrationChecklistItem.meter));
@@ -109,6 +170,7 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
   @override
   Widget build(BuildContext context) {
     final c = t.calibration.checklist;
+    final projectorLine = _projectorLine(_projector.value);
     String sony(String path) => c.sonyMenu(path: path);
     Widget item(
       CalibrationChecklistItem key,
@@ -178,6 +240,8 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                     c.dynamicTitle,
                     c.dynamicWhy,
                     path: sony(SonyMenuPaths.dynamicControl),
+                    status: projectorLine?.$1,
+                    statusWarn: projectorLine?.$2 ?? false,
                   ),
                   item(
                     CalibrationChecklistItem.enhancers,

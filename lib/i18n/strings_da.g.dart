@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$da extends Translations$calibration$ch
 	@override String get presetWhy => 'En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start.';
 	@override String get dynamicTitle => 'Laserdæmpning fra';
 	@override String get dynamicWhy => 'Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.';
+	@override String get dynamicHaWaiting => 'Beder Home Assistant om at slå den fra…';
+	@override String get dynamicHaOff => 'Fra - sat af Home Assistant';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant siger, den er ${value}: sæt den til Off i projektorens menu';
+	@override String get dynamicHaNoAnswer => 'Intet svar fra Home Assistant: indstil den i projektorens menu';
 	@override String get enhancersTitle => 'Billedforbedringer fra';
 	@override String get enhancersWhy => 'De ændrer testfelterne, så Plezy ville rette det forkerte.';
 	@override String get colourTempTitle => 'Farvetemperatur D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsDa {
 			'calibration.checklist.presetWhy' => 'En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start.',
 			'calibration.checklist.dynamicTitle' => 'Laserdæmpning fra',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.',
+			'calibration.checklist.dynamicHaWaiting' => 'Beder Home Assistant om at slå den fra…',
+			'calibration.checklist.dynamicHaOff' => 'Fra - sat af Home Assistant',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant siger, den er ${value}: sæt den til Off i projektorens menu',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Intet svar fra Home Assistant: indstil den i projektorens menu',
 			'calibration.checklist.enhancersTitle' => 'Billedforbedringer fra',
 			'calibration.checklist.enhancersWhy' => 'De ændrer testfelterne, så Plezy ville rette det forkerte.',
 			'calibration.checklist.colourTempTitle' => 'Farvetemperatur D65',

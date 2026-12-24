@@ -3063,6 +3063,10 @@ class _Translations$calibration$checklist$uz extends Translations$calibration$ch
 	@override String get presetWhy => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.';
 	@override String get dynamicTitle => 'Lazer xiralashtirish o\'chiq';
 	@override String get dynamicWhy => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.';
+	@override String get dynamicHaWaiting => 'Home Assistant\'dan o\'chirish so\'ralmoqda…';
+	@override String get dynamicHaOff => 'O\'chiq - Home Assistant o\'rnatdi';
+	@override String dynamicHaNotOff({required Object value}) => 'Home Assistant ${value} deydi: proyektor menyusida Off qiling';
+	@override String get dynamicHaNoAnswer => 'Home Assistant javob bermadi: proyektor menyusida sozlang';
 	@override String get enhancersTitle => 'Tasvir yaxshilagichlari o\'chiq';
 	@override String get enhancersWhy => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.';
 	@override String get colourTempTitle => 'Rang harorati D65';
@@ -5208,6 +5212,10 @@ extension on TranslationsUz {
 			'calibration.checklist.presetWhy' => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.',
 			'calibration.checklist.dynamicTitle' => 'Lazer xiralashtirish o\'chiq',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.',
+			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant\'dan o\'chirish so\'ralmoqda…',
+			'calibration.checklist.dynamicHaOff' => 'O\'chiq - Home Assistant o\'rnatdi',
+			'calibration.checklist.dynamicHaNotOff' => ({required Object value}) => 'Home Assistant ${value} deydi: proyektor menyusida Off qiling',
+			'calibration.checklist.dynamicHaNoAnswer' => 'Home Assistant javob bermadi: proyektor menyusida sozlang',
 			'calibration.checklist.enhancersTitle' => 'Tasvir yaxshilagichlari o\'chiq',
 			'calibration.checklist.enhancersWhy' => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.',
 			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
