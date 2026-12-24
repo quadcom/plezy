@@ -14,6 +14,17 @@
     "reasonSignIn": "服务器拒绝登录，请在设置中检查你的账户。",
     "tryNow": "立即重试"
   },
+  "screensaver": {
+    "paused": "已暂停",
+    "played": "已播放",
+    "left": "剩余",
+    "endsAt": "结束于",
+    "delayDefault": "默认（${value}）",
+    "delayOff": "关闭",
+    "delayMinutes": "${minutes} 分钟",
+    "settingTitle": "暂停屏幕保护",
+    "settingDescription": "视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间"
+  },
   "auth": {
     "connectToMediaBrowser": "连接到 ${product}",
     "quickConnect": "Quick Connect",

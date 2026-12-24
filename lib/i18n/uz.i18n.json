@@ -14,6 +14,17 @@
     "reasonSignIn": "Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.",
     "tryNow": "Hozir urinish"
   },
+  "screensaver": {
+    "paused": "Pauzada",
+    "played": "Koʻrildi",
+    "left": "Qoldi",
+    "endsAt": "Tugaydi",
+    "delayDefault": "Standart (${value})",
+    "delayOff": "Oʻchiq",
+    "delayMinutes": "${minutes} daq",
+    "settingTitle": "Pauza ekran saqlovchisi",
+    "settingDescription": "Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}ga ulanish",
     "quickConnect": "Tezkor ulanish",

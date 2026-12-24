@@ -14,6 +14,17 @@
     "reasonSignIn": "El servidor rechazó el inicio de sesión. Revisa tu cuenta en Ajustes.",
     "tryNow": "Intentar ahora"
   },
+  "screensaver": {
+    "paused": "En pausa",
+    "played": "Visto",
+    "left": "Queda",
+    "endsAt": "Termina a las",
+    "delayDefault": "Predeterminado (${value})",
+    "delayOff": "Desactivado",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Salvapantallas en pausa",
+    "settingDescription": "Cuando el vídeo lleva un rato en pausa, muestra el título, el póster y los tiempos sobre una presentación de lo que has visto"
+  },
   "auth": {
     "connectToMediaBrowser": "Conectar a ${product}",
     "quickConnect": "Quick Connect",

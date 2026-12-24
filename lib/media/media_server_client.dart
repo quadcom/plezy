@@ -633,8 +633,14 @@ abstract class MediaServerClient {
   /// assembles a sprite-sheet reader from the trickplay manifest. Returns
   /// `null` when scrub previews aren't available for this item — either
   /// because the server doesn't advertise the capability, or the item has no
-  /// `trickplayByWidth` entries.
-  Future<ScrubPreviewSource?> createScrubPreviewSource({required MediaItem item, required MediaSourceInfo mediaSource});
+  /// `trickplayByWidth` entries. [targetWidth] picks the smallest stored
+  /// frame width at least that wide (else the largest): the seek bar's small
+  /// tooltip by default, bigger for a screensaver.
+  Future<ScrubPreviewSource?> createScrubPreviewSource({
+    required MediaItem item,
+    required MediaSourceInfo mediaSource,
+    int targetWidth = 160,
+  });
 
   /// Watched threshold (0.0–1.0). An item is considered "watched" when
   /// `position / duration` crosses this value. Jellyfin doesn't expose one

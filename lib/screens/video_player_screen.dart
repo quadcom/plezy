@@ -18,6 +18,11 @@ import '../mpv/player/platform/player_android.dart';
 import '../mpv/player/player_native.dart';
 
 import '../services/scrub_preview_source.dart';
+import '../services/device_performance.dart';
+import '../media/media_kind.dart';
+import '../widgets/screensaver/screensaver_frames.dart';
+import 'video_player/paused_screensaver_controller.dart';
+import 'video_player/widgets/paused_screensaver.dart';
 import '../media/format_badges.dart';
 import '../media/media_display_criteria.dart';
 import '../media/media_server_user_profile.dart';
@@ -178,6 +183,7 @@ part 'video_player/parts/playback_start.dart';
 part 'video_player/parts/seeking.dart';
 part 'video_player/parts/build.dart';
 part 'video_player/parts/watch_together.dart';
+part 'video_player/parts/paused_screensaver.dart';
 
 final WakelockController _wakelockController = WakelockController();
 
@@ -877,6 +883,18 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool get _isReplacingWithVideo => _videoPlayerRoute?.isReplacingWithVideo ?? false;
   ScrubPreviewSource? _scrubPreviewSource;
 
+  /// Larger trick-play frames for the paused screensaver (PLAN_SHA_102).
+  ScrubPreviewSource? _screensaverFrames;
+
+  /// When the paused screensaver shows (PLAN_SHA_102).
+  late final PausedScreensaverController _pausedScreensaver = PausedScreensaverController(
+    delay: _pausedScreensaverDelay,
+    blocked: _pausedScreensaverBlocked,
+  );
+
+  /// Held so the same tear-off is removed in dispose.
+  late final bool Function(KeyEvent) _pausedScreensaverKeyHandler = _pausedScreensaverKeyActivity;
+
   /// Live TV session state (tune identity, heartbeats, capture buffer,
   /// retry ladder) — inert for VOD screens. See [LiveTvSessionState].
   late final LiveTvSessionState _live = LiveTvSessionState(widget.live);
@@ -1471,6 +1489,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     // Focus back once a reminder notice lets go (local/plans/tv-focus-traps.md 3b).
     OldSchoolReminderHost.holdsFocus.addListener(_onScreenFocusChanged);
     HardwareKeyboard.instance.addHandler(_primeInitializationNavigationFocus);
+    HardwareKeyboard.instance.addHandler(_pausedScreensaverKeyHandler);
+    _pausedScreensaver.addListener(_onPausedScreensaverChanged);
 
     appLogger.d('VideoPlayerScreen initialized for: ${_currentMetadata.title}');
     if (_preferredAudioTrack != null) {
@@ -2543,6 +2563,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _videoFilterManager = null;
 
     _scrubPreviewSource?.dispose();
+    _screensaverFrames?.dispose();
+    _screensaverFrames = null;
+    _pausedScreensaver.dispose();
 
     SleepTimerService().unbindPlayback(this);
 
@@ -2582,6 +2605,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _screenFocusNode.removeListener(_onScreenFocusChanged);
     OldSchoolReminderHost.holdsFocus.removeListener(_onScreenFocusChanged);
     HardwareKeyboard.instance.removeHandler(_primeInitializationNavigationFocus);
+    HardwareKeyboard.instance.removeHandler(_pausedScreensaverKeyHandler);
     _screenFocusNode.dispose();
 
     _mediaControlsManager?.clear();

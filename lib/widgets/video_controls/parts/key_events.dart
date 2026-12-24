@@ -167,6 +167,11 @@ extension _PlayerVideoControlsKeyEventMethods on _PlayerVideoControlsState {
     // performs its normal action. Single cancel point for keys.
     if (event.isActionable) _cancelAutoSkipFromUserInteraction();
 
+    // The paused screensaver owns the keyboard while it shows (PLAN_SHA_102):
+    // only Play/Pause still acts here; every other key goes to the
+    // screensaver, which just closes.
+    if (ScreensaverGate.isShowing && _playPauseActivation(event) == null) return false;
+
     // When an overlay sheet is open (e.g. subtitle search with text fields),
     // don't consume key events — let text input work normally.
     if (OverlaySheetController.maybeOf(context)?.isOpen ?? false) {

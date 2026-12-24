@@ -14,6 +14,17 @@
     "reasonSignIn": "Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.",
     "tryNow": "İndi yoxla"
   },
+  "screensaver": {
+    "paused": "Fasilə",
+    "played": "Baxılıb",
+    "left": "Qalıb",
+    "endsAt": "Bitir",
+    "delayDefault": "Standart (${value})",
+    "delayOff": "Söndürülüb",
+    "delayMinutes": "${minutes} dəq",
+    "settingTitle": "Fasilə ekran qoruyucusu",
+    "settingDescription": "Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}-a qoşul",
     "quickConnect": "Sürətli Qoşulma",

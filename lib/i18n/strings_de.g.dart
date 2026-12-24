@@ -41,6 +41,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$de app = _Translations$app$de._(_root);
 	@override late final _Translations$serverRetry$de serverRetry = _Translations$serverRetry$de._(_root);
+	@override late final _Translations$screensaver$de screensaver = _Translations$screensaver$de._(_root);
 	@override late final _Translations$auth$de auth = _Translations$auth$de._(_root);
 	@override late final _Translations$common$de common = _Translations$common$de._(_root);
 	@override late final _Translations$screens$de screens = _Translations$screens$de._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$de extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Der Server antwortet nicht. Er startet vielleicht neu oder ist aus.';
 	@override String get reasonSignIn => 'Der Server hat die Anmeldung abgelehnt. Prüfe dein Konto in den Einstellungen.';
 	@override String get tryNow => 'Jetzt versuchen';
+}
+
+// Path: screensaver
+class _Translations$screensaver$de extends Translations$screensaver$en {
+	_Translations$screensaver$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Pausiert';
+	@override String get played => 'Gesehen';
+	@override String get left => 'Übrig';
+	@override String get endsAt => 'Endet um';
+	@override String delayDefault({required Object value}) => 'Standard (${value})';
+	@override String get delayOff => 'Aus';
+	@override String delayMinutes({required Object minutes}) => '${minutes} Min.';
+	@override String get settingTitle => 'Pausen-Bildschirmschoner';
+	@override String get settingDescription => 'Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsDe {
 			'serverRetry.reasonNoServer' => 'Der Server antwortet nicht. Er startet vielleicht neu oder ist aus.',
 			'serverRetry.reasonSignIn' => 'Der Server hat die Anmeldung abgelehnt. Prüfe dein Konto in den Einstellungen.',
 			'serverRetry.tryNow' => 'Jetzt versuchen',
+			'screensaver.paused' => 'Pausiert',
+			'screensaver.played' => 'Gesehen',
+			'screensaver.left' => 'Übrig',
+			'screensaver.endsAt' => 'Endet um',
+			'screensaver.delayDefault' => ({required Object value}) => 'Standard (${value})',
+			'screensaver.delayOff' => 'Aus',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} Min.',
+			'screensaver.settingTitle' => 'Pausen-Bildschirmschoner',
+			'screensaver.settingDescription' => 'Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Mit ${product} verbinden',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect verwenden',
@@ -3603,6 +3631,8 @@ extension on TranslationsDe {
 			'fileInfo.overallBitrate' => 'Gesamtbitrate',
 			'fileInfo.path' => 'Pfad',
 			'fileInfo.fileName' => 'Dateiname',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Größe',
 			'fileInfo.totalSize' => 'Gesamtgröße',
 			'fileInfo.container' => 'Container',
@@ -3612,8 +3642,6 @@ extension on TranslationsDe {
 			'fileInfo.packetLength' => 'Paketlänge',
 			'fileInfo.filePresent' => 'Datei vorhanden',
 			'fileInfo.fileReadable' => 'Vom Server lesbar',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Stream-Pfad',
 			'fileInfo.optimizedForStreaming' => 'Für Streaming optimiert',
 			'fileInfo.has64bitOffsets' => '64-Bit-Offsets',
@@ -4117,6 +4145,8 @@ extension on TranslationsDe {
 			'libraries.filterCategories.favorites' => 'Favoriten',
 			'libraries.sortLabels.title' => 'Titel',
 			'libraries.sortLabels.dateAdded' => 'Hinzugefügt am',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Erscheinungsdatum',
 			'libraries.sortLabels.rating' => 'Bewertung',
 			'libraries.sortLabels.communityRating' => 'Communitybewertung',
@@ -4126,8 +4156,6 @@ extension on TranslationsDe {
 			'libraries.sortLabels.productionYear' => 'Produktionsjahr',
 			'libraries.sortLabels.runtime' => 'Laufzeit',
 			'libraries.sortLabels.officialRating' => 'Offizielle Bewertung',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Veröffentlichungsdatum',
 			'libraries.sortLabels.startDate' => 'Startdatum',
 			'libraries.sortLabels.airTime' => 'Sendezeit',
@@ -4631,6 +4659,8 @@ extension on TranslationsDe {
 			'downloads.errorDownloadFailed' => 'Download fehlgeschlagen',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Nachbearbeitung fehlgeschlagen: ${error}',
 			'downloads.notificationDownloading' => 'Wird heruntergeladen …',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Download abgeschlossen',
 			'downloads.notificationPaused' => 'Download pausiert',
 			'shaders.title' => 'Shader',
@@ -4640,8 +4670,6 @@ extension on TranslationsDe {
 			'shaders.artcnnVariantDenoise' => 'Rauschreduzierung',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Rauschreduzierung + Schärfen',
 			'shaders.qualityFast' => 'Schnell',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Hohe Qualität',
 			'shaders.mode' => 'Modus',
 			'shaders.importShader' => 'Shader importieren',
@@ -5145,6 +5173,8 @@ extension on TranslationsDe {
 			'calibration.use' => 'Diese Kalibrierung verwenden',
 			'calibration.verify' => 'Prüfen',
 			'calibration.discard' => 'Verwerfen',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrierung in „${name}“ gespeichert',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrierung gestoppt: ${error}',
 			'calibration.noModel' => 'Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut.',
@@ -5154,8 +5184,6 @@ extension on TranslationsDe {
 			'calibration.checklist.meterTitle' => 'Messgerät anschließen und alle X-Rite- oder Calibrite-Apps schließen',
 			'calibration.checklist.meterWhy' => 'Nur ein Programm kann das Messgerät gleichzeitig nutzen.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Gefunden: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Erneut prüfen lädt zuerst ArgyllCMS (${mb} MB) herunter',
 			'calibration.checklist.checkAgain' => 'Erneut prüfen',
 			'calibration.checklist.tripodWhy' => 'Das Messgerät soll die Leinwand so sehen wie du. Halte es aus dem Lichtstrahl, damit es keinen Schatten wirft.',

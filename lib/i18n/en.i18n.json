@@ -14,6 +14,17 @@
     "reasonSignIn": "The server turned down the sign-in. Check your account in Settings.",
     "tryNow": "Try now"
   },
+  "screensaver": {
+    "paused": "Paused",
+    "played": "Played",
+    "left": "Left",
+    "endsAt": "Ends at",
+    "delayDefault": "Default (${value})",
+    "delayOff": "Off",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Paused screensaver",
+    "settingDescription": "After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched"
+  },
   "auth": {
     "connectToMediaBrowser": "Connect to ${product}",
     "quickConnect": "Quick Connect",

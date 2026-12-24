@@ -14,6 +14,17 @@
     "reasonSignIn": "Сервер отклонил вход. Проверьте учётную запись в настройках.",
     "tryNow": "Повторить"
   },
+  "screensaver": {
+    "paused": "На паузе",
+    "played": "Просмотрено",
+    "left": "Осталось",
+    "endsAt": "Закончится в",
+    "delayDefault": "По умолчанию (${value})",
+    "delayOff": "Выкл.",
+    "delayMinutes": "${minutes} мин",
+    "settingTitle": "Заставка на паузе",
+    "settingDescription": "Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного"
+  },
   "auth": {
     "connectToMediaBrowser": "Подключиться к ${product}",
     "quickConnect": "Quick Connect",

@@ -41,6 +41,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$pl app = _Translations$app$pl._(_root);
 	@override late final _Translations$serverRetry$pl serverRetry = _Translations$serverRetry$pl._(_root);
+	@override late final _Translations$screensaver$pl screensaver = _Translations$screensaver$pl._(_root);
 	@override late final _Translations$auth$pl auth = _Translations$auth$pl._(_root);
 	@override late final _Translations$common$pl common = _Translations$common$pl._(_root);
 	@override late final _Translations$screens$pl screens = _Translations$screens$pl._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$pl extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Serwer nie odpowiada. Może się restartować lub jest wyłączony.';
 	@override String get reasonSignIn => 'Serwer odrzucił logowanie. Sprawdź konto w Ustawieniach.';
 	@override String get tryNow => 'Spróbuj teraz';
+}
+
+// Path: screensaver
+class _Translations$screensaver$pl extends Translations$screensaver$en {
+	_Translations$screensaver$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Wstrzymano';
+	@override String get played => 'Obejrzano';
+	@override String get left => 'Zostało';
+	@override String get endsAt => 'Koniec o';
+	@override String delayDefault({required Object value}) => 'Domyślnie (${value})';
+	@override String get delayOff => 'Wył.';
+	@override String delayMinutes({required Object minutes}) => '${minutes} min';
+	@override String get settingTitle => 'Wygaszacz podczas pauzy';
+	@override String get settingDescription => 'Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części';
 }
 
 // Path: auth
@@ -3131,6 +3150,15 @@ extension on TranslationsPl {
 			'serverRetry.reasonNoServer' => 'Serwer nie odpowiada. Może się restartować lub jest wyłączony.',
 			'serverRetry.reasonSignIn' => 'Serwer odrzucił logowanie. Sprawdź konto w Ustawieniach.',
 			'serverRetry.tryNow' => 'Spróbuj teraz',
+			'screensaver.paused' => 'Wstrzymano',
+			'screensaver.played' => 'Obejrzano',
+			'screensaver.left' => 'Zostało',
+			'screensaver.endsAt' => 'Koniec o',
+			'screensaver.delayDefault' => ({required Object value}) => 'Domyślnie (${value})',
+			'screensaver.delayOff' => 'Wył.',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
+			'screensaver.settingTitle' => 'Wygaszacz podczas pauzy',
+			'screensaver.settingDescription' => 'Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Połącz z ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Użyj Quick Connect',
@@ -3623,6 +3651,8 @@ extension on TranslationsPl {
 			'fileInfo.overallBitrate' => 'Całkowita przepływność',
 			'fileInfo.path' => 'Ścieżka',
 			'fileInfo.fileName' => 'Nazwa pliku',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Rozmiar',
 			'fileInfo.totalSize' => 'Całkowity rozmiar',
 			'fileInfo.container' => 'Kontener',
@@ -3632,8 +3662,6 @@ extension on TranslationsPl {
 			'fileInfo.packetLength' => 'Długość pakietu',
 			'fileInfo.filePresent' => 'Plik obecny',
 			'fileInfo.fileReadable' => 'Czytelny dla serwera',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Ścieżka strumienia',
 			'fileInfo.optimizedForStreaming' => 'Zoptymalizowane do strumieniowania',
 			'fileInfo.has64bitOffsets' => 'Przesunięcia 64-bitowe',
@@ -4137,6 +4165,8 @@ extension on TranslationsPl {
 			'libraries.filterCategories.favorites' => 'Ulubione',
 			'libraries.sortLabels.title' => 'Tytuł',
 			'libraries.sortLabels.dateAdded' => 'Data dodania',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Data premiery',
 			'libraries.sortLabels.rating' => 'Ocena',
 			'libraries.sortLabels.communityRating' => 'Ocena społeczności',
@@ -4146,8 +4176,6 @@ extension on TranslationsPl {
 			'libraries.sortLabels.productionYear' => 'Rok produkcji',
 			'libraries.sortLabels.runtime' => 'Czas trwania',
 			'libraries.sortLabels.officialRating' => 'Oficjalna klasyfikacja',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Data premiery',
 			'libraries.sortLabels.startDate' => 'Data rozpoczęcia',
 			'libraries.sortLabels.airTime' => 'Godzina emisji',
@@ -4651,6 +4679,8 @@ extension on TranslationsPl {
 			'downloads.errorDownloadFailed' => 'Pobieranie nie powiodło się',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Przetwarzanie końcowe nie powiodło się: ${error}',
 			'downloads.notificationDownloading' => 'Pobieranie...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Pobieranie zakończone',
 			'downloads.notificationPaused' => 'Pobieranie wstrzymane',
 			'shaders.title' => 'Shadery',
@@ -4660,8 +4690,6 @@ extension on TranslationsPl {
 			'shaders.artcnnVariantDenoise' => 'Odszumianie',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Odszumianie + wyostrzanie',
 			'shaders.qualityFast' => 'Szybki',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Wysoka jakość',
 			'shaders.mode' => 'Tryb',
 			'shaders.importShader' => 'Importuj shader',
@@ -5165,6 +5193,8 @@ extension on TranslationsPl {
 			'calibration.use' => 'Użyj tej kalibracji',
 			'calibration.verify' => 'Sprawdź',
 			'calibration.discard' => 'Odrzuć',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrację zapisano w „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibracja przerwana: ${error}',
 			'calibration.noModel' => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.',
@@ -5174,8 +5204,6 @@ extension on TranslationsPl {
 			'calibration.checklist.meterTitle' => 'Podłącz miernik i zamknij wszystkie aplikacje X-Rite lub Calibrite',
 			'calibration.checklist.meterWhy' => 'Tylko jeden program naraz może używać miernika.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Znaleziono: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Sprawdź ponownie najpierw pobierze ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Sprawdź ponownie',
 			'calibration.checklist.tripodWhy' => 'Miernik powinien widzieć ekran tak jak ty. Trzymaj go poza wiązką światła, by nie rzucał cienia.',

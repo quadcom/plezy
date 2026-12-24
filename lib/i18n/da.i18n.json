@@ -14,6 +14,17 @@
     "reasonSignIn": "Serveren afviste login. Tjek din konto i Indstillinger.",
     "tryNow": "Prøv nu"
   },
+  "screensaver": {
+    "paused": "Sat på pause",
+    "played": "Set",
+    "left": "Tilbage",
+    "endsAt": "Slutter kl.",
+    "delayDefault": "Standard (${value})",
+    "delayOff": "Fra",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Pauseskærmskåner",
+    "settingDescription": "Når videoen har været sat på pause et stykke tid, vises titel, plakat og tider over et diasshow af det, du har set"
+  },
   "auth": {
     "connectToMediaBrowser": "Opret forbindelse til ${product}",
     "quickConnect": "Quick Connect",

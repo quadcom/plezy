@@ -218,6 +218,17 @@ class PlaybackSettingsScreen extends StatelessWidget {
     options: PlayerSettingScope.values.map((s) => DialogOption(value: s, title: _playerScopeLabel(s))).toList(),
   );
 
+  /// "Default (2 min)" / "Off" / "5 min" for the paused screensaver's wait.
+  String _screensaverDelayLabel(ScreensaverDelay delay) {
+    String minutes(Duration? d) =>
+        d == null ? t.screensaver.delayOff : t.screensaver.delayMinutes(minutes: '${d.inMinutes}');
+    final bigScreen = PlatformDetector.isTV() || PlatformDetector.isDesktopOS();
+    return switch (delay) {
+      ScreensaverDelay.deviceDefault => t.screensaver.delayDefault(value: minutes(delay.resolve(bigScreen: bigScreen))),
+      _ => minutes(delay.resolve(bigScreen: bigScreen)),
+    };
+  }
+
   String _playerScopeLabel(PlayerSettingScope scope) => switch (scope) {
     PlayerSettingScope.off => t.settings.playerScopeOff,
     PlayerSettingScope.global => t.settings.playerScopeGlobal,
@@ -228,6 +239,13 @@ class PlaybackSettingsScreen extends StatelessWidget {
   Widget _behaviorGroup(BuildContext context, bool isMobile) => SettingsGroup(
     title: t.settings.behavior,
     children: [
+      SettingSelectionTile<ScreensaverDelay>(
+        pref: SettingsService.pausedScreensaverDelay,
+        icon: Symbols.slideshow_rounded,
+        title: t.screensaver.settingTitle,
+        subtitleBuilder: (delay) => '${_screensaverDelayLabel(delay)} · ${t.screensaver.settingDescription}',
+        options: ScreensaverDelay.values.map((d) => DialogOption(value: d, title: _screensaverDelayLabel(d))).toList(),
+      ),
       SettingSwitchTile(
         pref: SettingsService.rememberTrackSelections,
         icon: Symbols.bookmark_rounded,

@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$app$en app = Translations$app$en.internal(_root);
 	late final Translations$serverRetry$en serverRetry = Translations$serverRetry$en.internal(_root);
+	late final Translations$screensaver$en screensaver = Translations$screensaver$en.internal(_root);
 	late final Translations$auth$en auth = Translations$auth$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$screens$en screens = Translations$screens$en.internal(_root);
@@ -149,6 +150,42 @@ class Translations$serverRetry$en {
 
 	/// en: 'Try now'
 	String get tryNow => 'Try now';
+}
+
+// Path: screensaver
+class Translations$screensaver$en {
+	Translations$screensaver$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
+
+	/// en: 'Played'
+	String get played => 'Played';
+
+	/// en: 'Left'
+	String get left => 'Left';
+
+	/// en: 'Ends at'
+	String get endsAt => 'Ends at';
+
+	/// en: 'Default (${value})'
+	String delayDefault({required Object value}) => 'Default (${value})';
+
+	/// en: 'Off'
+	String get delayOff => 'Off';
+
+	/// en: '${minutes} min'
+	String delayMinutes({required Object minutes}) => '${minutes} min';
+
+	/// en: 'Paused screensaver'
+	String get settingTitle => 'Paused screensaver';
+
+	/// en: 'After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched'
+	String get settingDescription => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched';
 }
 
 // Path: auth
@@ -8479,6 +8516,15 @@ extension on Translations {
 			'serverRetry.reasonNoServer' => 'The server isn\'t answering. It may be restarting or turned off.',
 			'serverRetry.reasonSignIn' => 'The server turned down the sign-in. Check your account in Settings.',
 			'serverRetry.tryNow' => 'Try now',
+			'screensaver.paused' => 'Paused',
+			'screensaver.played' => 'Played',
+			'screensaver.left' => 'Left',
+			'screensaver.endsAt' => 'Ends at',
+			'screensaver.delayDefault' => ({required Object value}) => 'Default (${value})',
+			'screensaver.delayOff' => 'Off',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
+			'screensaver.settingTitle' => 'Paused screensaver',
+			'screensaver.settingDescription' => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Connect to ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Use Quick Connect',
@@ -8971,6 +9017,8 @@ extension on Translations {
 			'search.rows.people' => 'People',
 			'search.rows.crew' => 'Directors & writers',
 			'search.rows.keywords' => 'Keywords',
+			_ => null,
+		} ?? switch (path) {
 			'search.rows.genres' => 'Genres',
 			'search.rows.studios' => 'Studios',
 			'search.rows.year' => 'Year',
@@ -8980,8 +9028,6 @@ extension on Translations {
 			'search.rows.noMatchPeople' => 'people',
 			'search.rows.noMatchCrew' => 'directors or writers',
 			'search.rows.noMatchKeywords' => 'keywords',
-			_ => null,
-		} ?? switch (path) {
 			'search.rows.noMatchGenres' => 'genres',
 			'search.rows.noMatchStudios' => 'studios',
 			'search.rows.noMatchYear' => 'year',
@@ -9485,6 +9531,8 @@ extension on Translations {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Edit ${product} connection',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Add or remove URLs for ${serverName}. Plezy will use the reachable URL with the lowest latency.',
 			'accountPreferences.sectionTitle' => 'Account preferences',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.hubSubtitleSingle' => ({required Object account}) => 'Audio, subtitle and library options saved on ${account}',
 			'accountPreferences.hubSubtitleMultiple' => ({required Object count}) => 'Audio, subtitle and library options saved on ${count} accounts',
 			'accountPreferences.pickAccount' => 'Every account stores its own preferences. Pick the one to edit.',
@@ -9494,8 +9542,6 @@ extension on Translations {
 			'accountPreferences.unavailable' => 'Can\'t reach this account',
 			'accountPreferences.loadFailed' => 'Couldn\'t load these preferences',
 			'accountPreferences.noPreference' => 'No preference',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.notSet' => 'Not set',
 			'accountPreferences.groups.audioAndSubtitles' => 'Audio & subtitles',
 			'accountPreferences.groups.libraryDisplay' => 'Library',
@@ -9999,6 +10045,8 @@ extension on Translations {
 			'playlists.delete' => 'Delete Playlist',
 			'playlists.removeItem' => 'Remove from Playlist',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'This playlist is empty',
 			'playlists.deleteConfirm' => 'Delete Playlist?',
@@ -10008,8 +10056,6 @@ extension on Translations {
 			'playlists.errorDeleting' => 'Failed to delete playlist',
 			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.title' => 'Watch Together',
 			'watchTogether.description' => 'Watch content in sync with friends and family',
 			'watchTogether.createSession' => 'Create Session',
@@ -10513,6 +10559,8 @@ extension on Translations {
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'This URL does not match the ${product} server',
 			'addServer.redirectUnsupported' => 'The server redirected to an unsupported URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'The server redirected to a different host. Enter the final ${product} URL directly.',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.redirectInsecure' => 'The server redirected from HTTPS to an insecure URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'The server redirected to an unsupported URL. Enter the final ${product} URL directly.',
 			'course.lessons' => 'Lessons',
@@ -10522,8 +10570,6 @@ extension on Translations {
 			'course.resumeLesson' => ({required Object number, required Object title}) => 'Resume: Lesson ${number} – ${title}',
 			'course.startOver' => 'Start over',
 			'course.watchTrailer' => 'Watch trailer',
-			_ => null,
-		} ?? switch (path) {
 			'course.lessonHeading' => ({required Object number, required Object title}) => 'Lesson ${number}: ${title}',
 			'course.loadFailed' => 'Could not load this course.',
 			'seasonPage.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 

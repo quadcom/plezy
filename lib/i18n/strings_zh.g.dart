@@ -41,6 +41,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
 	@override late final Translations$serverRetry$zh serverRetry = Translations$serverRetry$zh.internal(_root);
+	@override late final Translations$screensaver$zh screensaver = Translations$screensaver$zh.internal(_root);
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
 	@override late final Translations$common$zh common = Translations$common$zh.internal(_root);
 	@override late final Translations$screens$zh screens = Translations$screens$zh.internal(_root);
@@ -120,6 +121,24 @@ class Translations$serverRetry$zh extends Translations$serverRetry$en {
 	@override String get reasonNoServer => '服务器没有响应，可能正在重启或已关闭。';
 	@override String get reasonSignIn => '服务器拒绝登录，请在设置中检查你的账户。';
 	@override String get tryNow => '立即重试';
+}
+
+// Path: screensaver
+class Translations$screensaver$zh extends Translations$screensaver$en {
+	Translations$screensaver$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => '已暂停';
+	@override String get played => '已播放';
+	@override String get left => '剩余';
+	@override String get endsAt => '结束于';
+	@override String delayDefault({required Object value}) => '默认（${value}）';
+	@override String get delayOff => '关闭';
+	@override String delayMinutes({required Object minutes}) => '${minutes} 分钟';
+	@override String get settingTitle => '暂停屏幕保护';
+	@override String get settingDescription => '视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间';
 }
 
 // Path: auth
@@ -3101,6 +3120,15 @@ extension on TranslationsZh {
 			'serverRetry.reasonNoServer' => '服务器没有响应，可能正在重启或已关闭。',
 			'serverRetry.reasonSignIn' => '服务器拒绝登录，请在设置中检查你的账户。',
 			'serverRetry.tryNow' => '立即重试',
+			'screensaver.paused' => '已暂停',
+			'screensaver.played' => '已播放',
+			'screensaver.left' => '剩余',
+			'screensaver.endsAt' => '结束于',
+			'screensaver.delayDefault' => ({required Object value}) => '默认（${value}）',
+			'screensaver.delayOff' => '关闭',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} 分钟',
+			'screensaver.settingTitle' => '暂停屏幕保护',
+			'screensaver.settingDescription' => '视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '连接到 ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => '使用 Quick Connect',
@@ -3593,6 +3621,8 @@ extension on TranslationsZh {
 			'fileInfo.overallBitrate' => '总比特率',
 			'fileInfo.path' => '路径',
 			'fileInfo.fileName' => '文件名',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => '大小',
 			'fileInfo.totalSize' => '总大小',
 			'fileInfo.container' => '容器',
@@ -3602,8 +3632,6 @@ extension on TranslationsZh {
 			'fileInfo.packetLength' => '数据包长度',
 			'fileInfo.filePresent' => '文件存在',
 			'fileInfo.fileReadable' => '服务器可读',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => '流路径',
 			'fileInfo.optimizedForStreaming' => '已针对流式传输优化',
 			'fileInfo.has64bitOffsets' => '64 位偏移量',
@@ -4107,6 +4135,8 @@ extension on TranslationsZh {
 			'libraries.filterCategories.favorites' => '收藏夹',
 			'libraries.sortLabels.title' => '标题',
 			'libraries.sortLabels.dateAdded' => '添加日期',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '发行日期',
 			'libraries.sortLabels.rating' => '评分',
 			'libraries.sortLabels.communityRating' => '社区评分',
@@ -4116,8 +4146,6 @@ extension on TranslationsZh {
 			'libraries.sortLabels.productionYear' => '制作年份',
 			'libraries.sortLabels.runtime' => '时长',
 			'libraries.sortLabels.officialRating' => '官方分级',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '开始日期',
 			'libraries.sortLabels.airTime' => '播出时间',
@@ -4621,6 +4649,8 @@ extension on TranslationsZh {
 			'downloads.errorDownloadFailed' => '下载失败',
 			'downloads.errorPostProcessing' => ({required Object error}) => '后处理失败：${error}',
 			'downloads.notificationDownloading' => '正在下载…',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => '下载完成',
 			'downloads.notificationPaused' => '下载已暂停',
 			'shaders.title' => '着色器',
@@ -4630,8 +4660,6 @@ extension on TranslationsZh {
 			'shaders.artcnnVariantDenoise' => '降噪',
 			'shaders.artcnnVariantDenoiseSharpen' => '降噪 + 锐化',
 			'shaders.qualityFast' => '快速',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => '高质量',
 			'shaders.mode' => '模式',
 			'shaders.importShader' => '导入着色器',
@@ -5135,6 +5163,8 @@ extension on TranslationsZh {
 			'calibration.use' => '使用此校准',
 			'calibration.verify' => '验证',
 			'calibration.discard' => '放弃',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校准已保存到“${name}”',
 			'calibration.stopped' => ({required Object error}) => '校准已停止：${error}',
 			'calibration.noModel' => '读数无法描述屏幕。请检查校色仪的朝向后重试。',
@@ -5144,8 +5174,6 @@ extension on TranslationsZh {
 			'calibration.checklist.meterTitle' => '接上校色仪并关闭所有 X-Rite 或 Calibrite 应用',
 			'calibration.checklist.meterWhy' => '同一时间只有一个程序能使用校色仪。',
 			'calibration.checklist.meterFound' => ({required Object name}) => '已找到：${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '“重新检查”会先下载 ArgyllCMS（${mb} MB）',
 			'calibration.checklist.checkAgain' => '重新检查',
 			'calibration.checklist.tripodWhy' => '校色仪应以你的视角看屏幕。让它避开光路，以免投下阴影。',

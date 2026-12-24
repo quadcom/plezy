@@ -41,6 +41,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$ru app = _Translations$app$ru._(_root);
 	@override late final _Translations$serverRetry$ru serverRetry = _Translations$serverRetry$ru._(_root);
+	@override late final _Translations$screensaver$ru screensaver = _Translations$screensaver$ru._(_root);
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 	@override late final _Translations$common$ru common = _Translations$common$ru._(_root);
 	@override late final _Translations$screens$ru screens = _Translations$screens$ru._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$ru extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Сервер не отвечает. Возможно, он перезапускается или выключен.';
 	@override String get reasonSignIn => 'Сервер отклонил вход. Проверьте учётную запись в настройках.';
 	@override String get tryNow => 'Повторить';
+}
+
+// Path: screensaver
+class _Translations$screensaver$ru extends Translations$screensaver$en {
+	_Translations$screensaver$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'На паузе';
+	@override String get played => 'Просмотрено';
+	@override String get left => 'Осталось';
+	@override String get endsAt => 'Закончится в';
+	@override String delayDefault({required Object value}) => 'По умолчанию (${value})';
+	@override String get delayOff => 'Выкл.';
+	@override String delayMinutes({required Object minutes}) => '${minutes} мин';
+	@override String get settingTitle => 'Заставка на паузе';
+	@override String get settingDescription => 'Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного';
 }
 
 // Path: auth
@@ -3131,6 +3150,15 @@ extension on TranslationsRu {
 			'serverRetry.reasonNoServer' => 'Сервер не отвечает. Возможно, он перезапускается или выключен.',
 			'serverRetry.reasonSignIn' => 'Сервер отклонил вход. Проверьте учётную запись в настройках.',
 			'serverRetry.tryNow' => 'Повторить',
+			'screensaver.paused' => 'На паузе',
+			'screensaver.played' => 'Просмотрено',
+			'screensaver.left' => 'Осталось',
+			'screensaver.endsAt' => 'Закончится в',
+			'screensaver.delayDefault' => ({required Object value}) => 'По умолчанию (${value})',
+			'screensaver.delayOff' => 'Выкл.',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} мин',
+			'screensaver.settingTitle' => 'Заставка на паузе',
+			'screensaver.settingDescription' => 'Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Подключиться к ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Использовать Quick Connect',
@@ -3623,6 +3651,8 @@ extension on TranslationsRu {
 			'fileInfo.overallBitrate' => 'Общий битрейт',
 			'fileInfo.path' => 'Путь',
 			'fileInfo.fileName' => 'Имя файла',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Размер',
 			'fileInfo.totalSize' => 'Общий размер',
 			'fileInfo.container' => 'Контейнер',
@@ -3632,8 +3662,6 @@ extension on TranslationsRu {
 			'fileInfo.packetLength' => 'Длина пакета',
 			'fileInfo.filePresent' => 'Файл присутствует',
 			'fileInfo.fileReadable' => 'Доступен для чтения сервером',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Путь потока',
 			'fileInfo.optimizedForStreaming' => 'Оптимизировано для потоковой передачи',
 			'fileInfo.has64bitOffsets' => '64-битные смещения',
@@ -4137,6 +4165,8 @@ extension on TranslationsRu {
 			'libraries.filterCategories.favorites' => 'Избранное',
 			'libraries.sortLabels.title' => 'Название',
 			'libraries.sortLabels.dateAdded' => 'Дата добавления',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Дата выхода',
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Оценка сообщества',
@@ -4146,8 +4176,6 @@ extension on TranslationsRu {
 			'libraries.sortLabels.productionYear' => 'Год производства',
 			'libraries.sortLabels.runtime' => 'Длительность',
 			'libraries.sortLabels.officialRating' => 'Официальный рейтинг',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Дата премьеры',
 			'libraries.sortLabels.startDate' => 'Дата начала',
 			'libraries.sortLabels.airTime' => 'Время эфира',
@@ -4651,6 +4679,8 @@ extension on TranslationsRu {
 			'downloads.errorDownloadFailed' => 'Не удалось выполнить загрузку',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Не удалось выполнить постобработку: ${error}',
 			'downloads.notificationDownloading' => 'Загрузка...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Загрузка завершена',
 			'downloads.notificationPaused' => 'Загрузка приостановлена',
 			'shaders.title' => 'Шейдеры',
@@ -4660,8 +4690,6 @@ extension on TranslationsRu {
 			'shaders.artcnnVariantDenoise' => 'Шумоподавление',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Шумоподавление + резкость',
 			'shaders.qualityFast' => 'Быстрый',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Высокое качество',
 			'shaders.mode' => 'Режим',
 			'shaders.importShader' => 'Импортировать шейдер',
@@ -5165,6 +5193,8 @@ extension on TranslationsRu {
 			'calibration.use' => 'Использовать эту калибровку',
 			'calibration.verify' => 'Проверить',
 			'calibration.discard' => 'Отбросить',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Калибровка сохранена в «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Калибровка остановлена: ${error}',
 			'calibration.noModel' => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.',
@@ -5174,8 +5204,6 @@ extension on TranslationsRu {
 			'calibration.checklist.meterTitle' => 'Подключите измеритель и закройте приложения X-Rite или Calibrite',
 			'calibration.checklist.meterWhy' => 'Измеритель может использовать только одна программа одновременно.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Найдено: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '«Проверить снова» сначала скачает ArgyllCMS (${mb} МБ)',
 			'calibration.checklist.checkAgain' => 'Проверить снова',
 			'calibration.checklist.tripodWhy' => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.',

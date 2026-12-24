@@ -14,6 +14,17 @@
     "reasonSignIn": "De server weigerde het inloggen. Controleer je account in Instellingen.",
     "tryNow": "Nu proberen"
   },
+  "screensaver": {
+    "paused": "Gepauzeerd",
+    "played": "Bekeken",
+    "left": "Resterend",
+    "endsAt": "Eindigt om",
+    "delayDefault": "Standaard (${value})",
+    "delayOff": "Uit",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Pauzescreensaver",
+    "settingDescription": "Als de video een tijdje gepauzeerd is, titel, poster en tijden tonen boven een diavoorstelling van wat je hebt gezien"
+  },
   "auth": {
     "connectToMediaBrowser": "Verbinding maken met ${product}",
     "quickConnect": "Quick Connect",

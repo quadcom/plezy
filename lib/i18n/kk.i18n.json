@@ -14,6 +14,17 @@
     "reasonSignIn": "Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.",
     "tryNow": "Қазір көру"
   },
+  "screensaver": {
+    "paused": "Кідірісте",
+    "played": "Көрілді",
+    "left": "Қалды",
+    "endsAt": "Аяқталады",
+    "delayDefault": "Әдепкі (${value})",
+    "delayOff": "Өшірулі",
+    "delayMinutes": "${minutes} мин",
+    "settingTitle": "Кідіріс экран сақтағышы",
+    "settingDescription": "Бейне біраз уақыт кідірісте тұрса, көрілген бөліктің слайд-шоуы үстінде атауын, постерін және уақыттарын көрсету"
+  },
   "auth": {
     "connectToMediaBrowser": "${product} қосылу",
     "quickConnect": "Жылдам қосылу",

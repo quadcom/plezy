@@ -14,6 +14,17 @@
     "reasonSignIn": "Le serveur a refusé la connexion. Vérifiez votre compte dans Paramètres.",
     "tryNow": "Réessayer"
   },
+  "screensaver": {
+    "paused": "En pause",
+    "played": "Vu",
+    "left": "Reste",
+    "endsAt": "Se termine à",
+    "delayDefault": "Par défaut (${value})",
+    "delayOff": "Désactivé",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Économiseur d'écran en pause",
+    "settingDescription": "Quand la vidéo est en pause depuis un moment, afficher le titre, l'affiche et les durées sur un diaporama de ce que vous avez vu"
+  },
   "auth": {
     "connectToMediaBrowser": "Se connecter à ${product}",
     "quickConnect": "Quick Connect",

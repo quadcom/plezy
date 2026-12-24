@@ -41,6 +41,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$tr app = _Translations$app$tr._(_root);
 	@override late final _Translations$serverRetry$tr serverRetry = _Translations$serverRetry$tr._(_root);
+	@override late final _Translations$screensaver$tr screensaver = _Translations$screensaver$tr._(_root);
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
 	@override late final _Translations$common$tr common = _Translations$common$tr._(_root);
 	@override late final _Translations$screens$tr screens = _Translations$screens$tr._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$tr extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Sunucu yanıt vermiyor. Yeniden başlıyor ya da kapalı olabilir.';
 	@override String get reasonSignIn => 'Sunucu oturum açmayı reddetti. Ayarlar\'dan hesabınızı kontrol edin.';
 	@override String get tryNow => 'Şimdi dene';
+}
+
+// Path: screensaver
+class _Translations$screensaver$tr extends Translations$screensaver$en {
+	_Translations$screensaver$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Duraklatıldı';
+	@override String get played => 'İzlendi';
+	@override String get left => 'Kalan';
+	@override String get endsAt => 'Bitiş';
+	@override String delayDefault({required Object value}) => 'Varsayılan (${value})';
+	@override String get delayOff => 'Kapalı';
+	@override String delayMinutes({required Object minutes}) => '${minutes} dk';
+	@override String get settingTitle => 'Duraklatma ekran koruyucusu';
+	@override String get settingDescription => 'Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsTr {
 			'serverRetry.reasonNoServer' => 'Sunucu yanıt vermiyor. Yeniden başlıyor ya da kapalı olabilir.',
 			'serverRetry.reasonSignIn' => 'Sunucu oturum açmayı reddetti. Ayarlar\'dan hesabınızı kontrol edin.',
 			'serverRetry.tryNow' => 'Şimdi dene',
+			'screensaver.paused' => 'Duraklatıldı',
+			'screensaver.played' => 'İzlendi',
+			'screensaver.left' => 'Kalan',
+			'screensaver.endsAt' => 'Bitiş',
+			'screensaver.delayDefault' => ({required Object value}) => 'Varsayılan (${value})',
+			'screensaver.delayOff' => 'Kapalı',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} dk',
+			'screensaver.settingTitle' => 'Duraklatma ekran koruyucusu',
+			'screensaver.settingDescription' => 'Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} ile Bağlan',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Hızlı Bağlantıyı Kullan',
@@ -3603,6 +3631,8 @@ extension on TranslationsTr {
 			'fileInfo.overallBitrate' => 'Genel Bit Hızı',
 			'fileInfo.path' => 'Yol',
 			'fileInfo.fileName' => 'Dosya Adı',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Boyut',
 			'fileInfo.totalSize' => 'Toplam Boyut',
 			'fileInfo.container' => 'Kapsayıcı',
@@ -3612,8 +3642,6 @@ extension on TranslationsTr {
 			'fileInfo.packetLength' => 'Paket Uzunluğu',
 			'fileInfo.filePresent' => 'Dosya Mevcut',
 			'fileInfo.fileReadable' => 'Sunucu Tarafından Okunabilir',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Akış Yolu',
 			'fileInfo.optimizedForStreaming' => 'Akış İçin Optimize Edilmiş',
 			'fileInfo.has64bitOffsets' => '64-bit Ofsetler',
@@ -4117,6 +4145,8 @@ extension on TranslationsTr {
 			'libraries.filterCategories.favorites' => 'Favoriler',
 			'libraries.sortLabels.title' => 'Başlık',
 			'libraries.sortLabels.dateAdded' => 'Ekleme Tarihi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Yayınlanma Tarihi',
 			'libraries.sortLabels.rating' => 'Puan',
 			'libraries.sortLabels.communityRating' => 'Topluluk Puanı',
@@ -4126,8 +4156,6 @@ extension on TranslationsTr {
 			'libraries.sortLabels.productionYear' => 'Yapım Yılı',
 			'libraries.sortLabels.runtime' => 'Çalışma Süresi',
 			'libraries.sortLabels.officialRating' => 'Resmi Puan',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Prömiyer Tarihi',
 			'libraries.sortLabels.startDate' => 'Başlangıç Tarihi',
 			'libraries.sortLabels.airTime' => 'Yayın Zamanı',
@@ -4631,6 +4659,8 @@ extension on TranslationsTr {
 			'downloads.errorDownloadFailed' => 'İndirme başarısız oldu',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Son işleme başarısız oldu: ${error}',
 			'downloads.notificationDownloading' => 'İndiriliyor...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'İndirme tamamlandı',
 			'downloads.notificationPaused' => 'İndirme duraklatıldı',
 			'shaders.title' => 'Gölgelendiriciler',
@@ -4640,8 +4670,6 @@ extension on TranslationsTr {
 			'shaders.artcnnVariantDenoise' => 'Parazit Giderme',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Parazit Giderme + Keskinleştirme',
 			'shaders.qualityFast' => 'Hızlı',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yüksek Kalite',
 			'shaders.mode' => 'Mod',
 			'shaders.importShader' => 'Gölgelendirici İçe Aktar',
@@ -5145,6 +5173,8 @@ extension on TranslationsTr {
 			'calibration.use' => 'Bu kalibrasyonu kullan',
 			'calibration.verify' => 'Doğrula',
 			'calibration.discard' => 'Vazgeç',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrasyon “${name}” içine kaydedildi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrasyon durdu: ${error}',
 			'calibration.noModel' => 'Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.',
@@ -5154,8 +5184,6 @@ extension on TranslationsTr {
 			'calibration.checklist.meterTitle' => 'Ölçeri tak ve X-Rite veya Calibrite uygulamalarını kapat',
 			'calibration.checklist.meterWhy' => 'Ölçeri aynı anda yalnızca bir program kullanabilir.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Bulundu: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Yeniden denetle önce ArgyllCMS\'i (${mb} MB) indirir',
 			'calibration.checklist.checkAgain' => 'Yeniden denetle',
 			'calibration.checklist.tripodWhy' => 'Ölçer ekranı senin gördüğün gibi görmeli. Gölge düşürmemesi için ışık hüzmesinin dışında tut.',

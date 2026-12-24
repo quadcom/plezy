@@ -14,6 +14,17 @@
     "reasonSignIn": "Il server ha rifiutato l'accesso. Controlla il tuo account in Impostazioni.",
     "tryNow": "Riprova ora"
   },
+  "screensaver": {
+    "paused": "In pausa",
+    "played": "Visto",
+    "left": "Rimanente",
+    "endsAt": "Finisce alle",
+    "delayDefault": "Predefinito (${value})",
+    "delayOff": "Disattivato",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Salvaschermo in pausa",
+    "settingDescription": "Quando il video è in pausa da un po', mostra titolo, locandina e tempi sopra una presentazione di ciò che hai visto"
+  },
   "auth": {
     "connectToMediaBrowser": "Connettiti a ${product}",
     "quickConnect": "Quick Connect",

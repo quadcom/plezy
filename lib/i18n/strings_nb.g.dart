@@ -41,6 +41,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$nb app = _Translations$app$nb._(_root);
 	@override late final _Translations$serverRetry$nb serverRetry = _Translations$serverRetry$nb._(_root);
+	@override late final _Translations$screensaver$nb screensaver = _Translations$screensaver$nb._(_root);
 	@override late final _Translations$auth$nb auth = _Translations$auth$nb._(_root);
 	@override late final _Translations$common$nb common = _Translations$common$nb._(_root);
 	@override late final _Translations$screens$nb screens = _Translations$screens$nb._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$nb extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Serveren svarer ikke. Den starter kanskje på nytt eller er slått av.';
 	@override String get reasonSignIn => 'Serveren avviste påloggingen. Sjekk kontoen din i Innstillinger.';
 	@override String get tryNow => 'Prøv nå';
+}
+
+// Path: screensaver
+class _Translations$screensaver$nb extends Translations$screensaver$en {
+	_Translations$screensaver$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Satt på pause';
+	@override String get played => 'Sett';
+	@override String get left => 'Igjen';
+	@override String get endsAt => 'Slutter kl.';
+	@override String delayDefault({required Object value}) => 'Standard (${value})';
+	@override String get delayOff => 'Av';
+	@override String delayMinutes({required Object minutes}) => '${minutes} min';
+	@override String get settingTitle => 'Pauseskjermsparer';
+	@override String get settingDescription => 'Når videoen har stått på pause en stund, vises tittel, plakat og tider over en lysbildefremvisning av det du har sett';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsNb {
 			'serverRetry.reasonNoServer' => 'Serveren svarer ikke. Den starter kanskje på nytt eller er slått av.',
 			'serverRetry.reasonSignIn' => 'Serveren avviste påloggingen. Sjekk kontoen din i Innstillinger.',
 			'serverRetry.tryNow' => 'Prøv nå',
+			'screensaver.paused' => 'Satt på pause',
+			'screensaver.played' => 'Sett',
+			'screensaver.left' => 'Igjen',
+			'screensaver.endsAt' => 'Slutter kl.',
+			'screensaver.delayDefault' => ({required Object value}) => 'Standard (${value})',
+			'screensaver.delayOff' => 'Av',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
+			'screensaver.settingTitle' => 'Pauseskjermsparer',
+			'screensaver.settingDescription' => 'Når videoen har stått på pause en stund, vises tittel, plakat og tider over en lysbildefremvisning av det du har sett',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Koble til ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Bruk Quick Connect',
@@ -3603,6 +3631,8 @@ extension on TranslationsNb {
 			'fileInfo.overallBitrate' => 'Total bitrate',
 			'fileInfo.path' => 'Sti',
 			'fileInfo.fileName' => 'Filnavn',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Størrelse',
 			'fileInfo.totalSize' => 'Total størrelse',
 			'fileInfo.container' => 'Format',
@@ -3612,8 +3642,6 @@ extension on TranslationsNb {
 			'fileInfo.packetLength' => 'Pakkelengde',
 			'fileInfo.filePresent' => 'Fil til stede',
 			'fileInfo.fileReadable' => 'Lesbar for serveren',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Strømbane',
 			'fileInfo.optimizedForStreaming' => 'Optimalisert for strømming',
 			'fileInfo.has64bitOffsets' => '64-biters forskyvninger',
@@ -4117,6 +4145,8 @@ extension on TranslationsNb {
 			'libraries.filterCategories.favorites' => 'Favoritter',
 			'libraries.sortLabels.title' => 'Tittel',
 			'libraries.sortLabels.dateAdded' => 'Dato lagt til',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Utgivelsesdato',
 			'libraries.sortLabels.rating' => 'Vurdering',
 			'libraries.sortLabels.communityRating' => 'Fellesskapsvurdering',
@@ -4126,8 +4156,6 @@ extension on TranslationsNb {
 			'libraries.sortLabels.productionYear' => 'Produksjonsår',
 			'libraries.sortLabels.runtime' => 'Varighet',
 			'libraries.sortLabels.officialRating' => 'Offisiell vurdering',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premieredato',
 			'libraries.sortLabels.startDate' => 'Startdato',
 			'libraries.sortLabels.airTime' => 'Sendetid',
@@ -4631,6 +4659,8 @@ extension on TranslationsNb {
 			'downloads.errorDownloadFailed' => 'Nedlastingen mislyktes',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Etterbehandlingen mislyktes: ${error}',
 			'downloads.notificationDownloading' => 'Laster ned...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Nedlastingen er fullført',
 			'downloads.notificationPaused' => 'Nedlastingen er satt på pause',
 			'shaders.title' => 'Shadere',
@@ -4640,8 +4670,6 @@ extension on TranslationsNb {
 			'shaders.artcnnVariantDenoise' => 'Støyreduksjon',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Støyreduksjon + skarphet',
 			'shaders.qualityFast' => 'Rask',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Høy kvalitet',
 			'shaders.mode' => 'Modus',
 			'shaders.importShader' => 'Importer shader',
@@ -5145,6 +5173,8 @@ extension on TranslationsNb {
 			'calibration.use' => 'Bruk denne kalibreringen',
 			'calibration.verify' => 'Kontroller',
 			'calibration.discard' => 'Forkast',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrering lagret i «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
 			'calibration.noModel' => 'Målingene beskriver ikke skjermen. Sjekk hvor måleren peker, og prøv igjen.',
@@ -5154,8 +5184,6 @@ extension on TranslationsNb {
 			'calibration.checklist.meterTitle' => 'Koble til måleren og lukk alle X-Rite- eller Calibrite-apper',
 			'calibration.checklist.meterWhy' => 'Bare ett program om gangen kan bruke måleren.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Funnet: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Sjekk igjen laster først ned ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Sjekk igjen',
 			'calibration.checklist.tripodWhy' => 'Måleren skal se skjermen slik du gjør. Hold den utenfor lysstrålen så den ikke kaster skygge.',

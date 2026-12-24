@@ -96,6 +96,7 @@ import '../../services/shader_service.dart';
 import '../../watch_together/providers/watch_together_provider.dart';
 import '../../utils/error_message_utils.dart';
 import 'old_school_controls.dart';
+import '../screensaver/screensaver_gate.dart';
 
 part 'parts/key_events.dart';
 part 'parts/markers.dart';

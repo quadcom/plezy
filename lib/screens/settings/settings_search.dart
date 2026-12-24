@@ -149,6 +149,7 @@ List<SettingsSearchEntry> settingsSearchEntries() {
       s.followServerTrackSelections,
       s.showChapterMarkersOnTimeline,
       s.specialsOrdering,
+      t.screensaver.settingTitle,
       s.clickVideoTogglesPlayback,
       s.exitFullscreenOnPlayerClose,
       s.autoPlayNextEpisode,

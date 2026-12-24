@@ -14,6 +14,17 @@
     "reasonSignIn": "Der Server hat die Anmeldung abgelehnt. Prüfe dein Konto in den Einstellungen.",
     "tryNow": "Jetzt versuchen"
   },
+  "screensaver": {
+    "paused": "Pausiert",
+    "played": "Gesehen",
+    "left": "Übrig",
+    "endsAt": "Endet um",
+    "delayDefault": "Standard (${value})",
+    "delayOff": "Aus",
+    "delayMinutes": "${minutes} Min.",
+    "settingTitle": "Pausen-Bildschirmschoner",
+    "settingDescription": "Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen"
+  },
   "auth": {
     "connectToMediaBrowser": "Mit ${product} verbinden",
     "quickConnect": "Quick Connect",

@@ -41,6 +41,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$ko app = _Translations$app$ko._(_root);
 	@override late final _Translations$serverRetry$ko serverRetry = _Translations$serverRetry$ko._(_root);
+	@override late final _Translations$screensaver$ko screensaver = _Translations$screensaver$ko._(_root);
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
 	@override late final _Translations$common$ko common = _Translations$common$ko._(_root);
 	@override late final _Translations$screens$ko screens = _Translations$screens$ko._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$ko extends Translations$serverRetry$en {
 	@override String get reasonNoServer => '서버가 응답하지 않습니다. 재시작 중이거나 꺼져 있을 수 있습니다.';
 	@override String get reasonSignIn => '서버가 로그인을 거부했습니다. 설정에서 계정을 확인하세요.';
 	@override String get tryNow => '지금 시도';
+}
+
+// Path: screensaver
+class _Translations$screensaver$ko extends Translations$screensaver$en {
+	_Translations$screensaver$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => '일시정지됨';
+	@override String get played => '재생함';
+	@override String get left => '남음';
+	@override String get endsAt => '종료 예정';
+	@override String delayDefault({required Object value}) => '기본값(${value})';
+	@override String get delayOff => '끄기';
+	@override String delayMinutes({required Object minutes}) => '${minutes}분';
+	@override String get settingTitle => '일시정지 화면보호기';
+	@override String get settingDescription => '동영상을 한동안 일시정지하면 시청한 부분의 슬라이드쇼 위에 제목, 포스터, 시간을 표시합니다';
 }
 
 // Path: auth
@@ -3101,6 +3120,15 @@ extension on TranslationsKo {
 			'serverRetry.reasonNoServer' => '서버가 응답하지 않습니다. 재시작 중이거나 꺼져 있을 수 있습니다.',
 			'serverRetry.reasonSignIn' => '서버가 로그인을 거부했습니다. 설정에서 계정을 확인하세요.',
 			'serverRetry.tryNow' => '지금 시도',
+			'screensaver.paused' => '일시정지됨',
+			'screensaver.played' => '재생함',
+			'screensaver.left' => '남음',
+			'screensaver.endsAt' => '종료 예정',
+			'screensaver.delayDefault' => ({required Object value}) => '기본값(${value})',
+			'screensaver.delayOff' => '끄기',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes}분',
+			'screensaver.settingTitle' => '일시정지 화면보호기',
+			'screensaver.settingDescription' => '동영상을 한동안 일시정지하면 시청한 부분의 슬라이드쇼 위에 제목, 포스터, 시간을 표시합니다',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}에 연결',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect 사용',
@@ -3593,6 +3621,8 @@ extension on TranslationsKo {
 			'fileInfo.overallBitrate' => '전체 비트레이트',
 			'fileInfo.path' => '경로',
 			'fileInfo.fileName' => '파일 이름',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => '크기',
 			'fileInfo.totalSize' => '총 크기',
 			'fileInfo.container' => '컨테이너',
@@ -3602,8 +3632,6 @@ extension on TranslationsKo {
 			'fileInfo.packetLength' => '패킷 길이',
 			'fileInfo.filePresent' => '파일 있음',
 			'fileInfo.fileReadable' => '서버에서 읽기 가능',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => '스트림 경로',
 			'fileInfo.optimizedForStreaming' => '스트리밍 최적화',
 			'fileInfo.has64bitOffsets' => '64비트 오프셋',
@@ -4107,6 +4135,8 @@ extension on TranslationsKo {
 			'libraries.filterCategories.favorites' => '즐겨찾기',
 			'libraries.sortLabels.title' => '제목',
 			'libraries.sortLabels.dateAdded' => '추가된 날짜',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '출시일',
 			'libraries.sortLabels.rating' => '평점',
 			'libraries.sortLabels.communityRating' => '커뮤니티 평점',
@@ -4116,8 +4146,6 @@ extension on TranslationsKo {
 			'libraries.sortLabels.productionYear' => '제작 연도',
 			'libraries.sortLabels.runtime' => '재생 시간',
 			'libraries.sortLabels.officialRating' => '공식 등급',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '최초 공개일',
 			'libraries.sortLabels.startDate' => '시작일',
 			'libraries.sortLabels.airTime' => '방영 시간',
@@ -4621,6 +4649,8 @@ extension on TranslationsKo {
 			'downloads.errorDownloadFailed' => '다운로드 실패',
 			'downloads.errorPostProcessing' => ({required Object error}) => '후처리 실패: ${error}',
 			'downloads.notificationDownloading' => '다운로드 중...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => '다운로드 완료',
 			'downloads.notificationPaused' => '다운로드 일시 중지',
 			'shaders.title' => '셰이더',
@@ -4630,8 +4660,6 @@ extension on TranslationsKo {
 			'shaders.artcnnVariantDenoise' => '노이즈 제거',
 			'shaders.artcnnVariantDenoiseSharpen' => '노이즈 제거 + 선명화',
 			'shaders.qualityFast' => '빠름',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => '고품질',
 			'shaders.mode' => '모드',
 			'shaders.importShader' => '셰이더 가져오기',
@@ -5135,6 +5163,8 @@ extension on TranslationsKo {
 			'calibration.use' => '이 보정 사용',
 			'calibration.verify' => '확인',
 			'calibration.discard' => '버리기',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '보정을 “${name}”에 저장했습니다',
 			'calibration.stopped' => ({required Object error}) => '보정이 중단됨: ${error}',
 			'calibration.noModel' => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.',
@@ -5144,8 +5174,6 @@ extension on TranslationsKo {
 			'calibration.checklist.meterTitle' => '측정기를 연결하고 X-Rite나 Calibrite 앱을 닫으세요',
 			'calibration.checklist.meterWhy' => '측정기는 한 번에 한 프로그램만 쓸 수 있습니다.',
 			'calibration.checklist.meterFound' => ({required Object name}) => '찾음: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '다시 확인을 누르면 먼저 ArgyllCMS(${mb} MB)를 내려받습니다',
 			'calibration.checklist.checkAgain' => '다시 확인',
 			'calibration.checklist.tripodWhy' => '측정기는 사용자와 같은 시점으로 화면을 봐야 합니다. 그림자가 생기지 않게 빛줄기 밖에 두세요.',

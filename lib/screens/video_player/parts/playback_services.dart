@@ -10,6 +10,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
 
     final mediaInfoAtStart = mediaInfo;
     final metadataAtStart = metadata;
+    _queueScreensaverFramesLoad(metadata: metadataAtStart, mediaInfo: mediaInfoAtStart, mediaClient: mediaClient);
     unawaited(
       mediaClient
           .createScrubPreviewSource(item: metadataAtStart, mediaSource: mediaInfoAtStart)
@@ -348,6 +349,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     final scrubPreviewSource = _scrubPreviewSource;
     _scrubPreviewSource = null;
     scrubPreviewSource?.dispose();
+    _dropScreensaverFrames();
 
     if (identical(_lastVideoLayoutPlayer, attemptPlayer)) {
       _lastVideoLayoutPlayer = null;
@@ -700,6 +702,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
   }
 
   void _onPlayingStateChanged(bool isPlaying) {
+    _pausedScreensaver.onPlayingChanged(isPlaying);
     if (!isPlaying) {
       _lastPlaybackPauseAt = DateTime.now();
     }

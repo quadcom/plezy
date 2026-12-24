@@ -14,6 +14,17 @@
     "reasonSignIn": "Serwer odrzucił logowanie. Sprawdź konto w Ustawieniach.",
     "tryNow": "Spróbuj teraz"
   },
+  "screensaver": {
+    "paused": "Wstrzymano",
+    "played": "Obejrzano",
+    "left": "Zostało",
+    "endsAt": "Koniec o",
+    "delayDefault": "Domyślnie (${value})",
+    "delayOff": "Wył.",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Wygaszacz podczas pauzy",
+    "settingDescription": "Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części"
+  },
   "auth": {
     "connectToMediaBrowser": "Połącz z ${product}",
     "quickConnect": "Quick Connect",

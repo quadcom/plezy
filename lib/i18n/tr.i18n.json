@@ -14,6 +14,17 @@
     "reasonSignIn": "Sunucu oturum açmayı reddetti. Ayarlar'dan hesabınızı kontrol edin.",
     "tryNow": "Şimdi dene"
   },
+  "screensaver": {
+    "paused": "Duraklatıldı",
+    "played": "İzlendi",
+    "left": "Kalan",
+    "endsAt": "Bitiş",
+    "delayDefault": "Varsayılan (${value})",
+    "delayOff": "Kapalı",
+    "delayMinutes": "${minutes} dk",
+    "settingTitle": "Duraklatma ekran koruyucusu",
+    "settingDescription": "Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir"
+  },
   "auth": {
     "connectToMediaBrowser": "${product} ile Bağlan",
     "quickConnect": "Quick Connect",

@@ -14,6 +14,17 @@
     "reasonSignIn": "伺服器拒絕登入，請在設定中檢查你的帳戶。",
     "tryNow": "立即重試"
   },
+  "screensaver": {
+    "paused": "已暫停",
+    "played": "已播放",
+    "left": "剩餘",
+    "endsAt": "結束於",
+    "delayDefault": "預設（${value}）",
+    "delayOff": "關閉",
+    "delayMinutes": "${minutes} 分鐘",
+    "settingTitle": "暫停螢幕保護",
+    "settingDescription": "影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間"
+  },
   "auth": {
     "connectToMediaBrowser": "連線至 ${product}",
     "quickConnect": "快速連線（Quick Connect）",

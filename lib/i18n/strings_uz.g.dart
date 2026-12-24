@@ -41,6 +41,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$uz app = _Translations$app$uz._(_root);
 	@override late final _Translations$serverRetry$uz serverRetry = _Translations$serverRetry$uz._(_root);
+	@override late final _Translations$screensaver$uz screensaver = _Translations$screensaver$uz._(_root);
 	@override late final _Translations$auth$uz auth = _Translations$auth$uz._(_root);
 	@override late final _Translations$common$uz common = _Translations$common$uz._(_root);
 	@override late final _Translations$screens$uz screens = _Translations$screens$uz._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$uz extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Server javob bermayapti. U qayta ishga tushayotgan yoki o‘chirilgan bo‘lishi mumkin.';
 	@override String get reasonSignIn => 'Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.';
 	@override String get tryNow => 'Hozir urinish';
+}
+
+// Path: screensaver
+class _Translations$screensaver$uz extends Translations$screensaver$en {
+	_Translations$screensaver$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Pauzada';
+	@override String get played => 'Koʻrildi';
+	@override String get left => 'Qoldi';
+	@override String get endsAt => 'Tugaydi';
+	@override String delayDefault({required Object value}) => 'Standart (${value})';
+	@override String get delayOff => 'Oʻchiq';
+	@override String delayMinutes({required Object minutes}) => '${minutes} daq';
+	@override String get settingTitle => 'Pauza ekran saqlovchisi';
+	@override String get settingDescription => 'Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsUz {
 			'serverRetry.reasonNoServer' => 'Server javob bermayapti. U qayta ishga tushayotgan yoki o‘chirilgan bo‘lishi mumkin.',
 			'serverRetry.reasonSignIn' => 'Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.',
 			'serverRetry.tryNow' => 'Hozir urinish',
+			'screensaver.paused' => 'Pauzada',
+			'screensaver.played' => 'Koʻrildi',
+			'screensaver.left' => 'Qoldi',
+			'screensaver.endsAt' => 'Tugaydi',
+			'screensaver.delayDefault' => ({required Object value}) => 'Standart (${value})',
+			'screensaver.delayOff' => 'Oʻchiq',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} daq',
+			'screensaver.settingTitle' => 'Pauza ekran saqlovchisi',
+			'screensaver.settingDescription' => 'Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}ga ulanish',
 			'auth.quickConnect' => 'Tezkor ulanish',
 			'auth.useQuickConnect' => 'Tezkor ulanishdan foydalanish',
@@ -3603,6 +3631,8 @@ extension on TranslationsUz {
 			'fileInfo.overallBitrate' => 'Umumiy bitreyt',
 			'fileInfo.path' => 'Yoʻl',
 			'fileInfo.fileName' => 'Fayl nomi',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Hajmi',
 			'fileInfo.totalSize' => 'Umumiy hajm',
 			'fileInfo.container' => 'Konteyner',
@@ -3612,8 +3642,6 @@ extension on TranslationsUz {
 			'fileInfo.packetLength' => 'Paket uzunligi',
 			'fileInfo.filePresent' => 'Fayl mavjud',
 			'fileInfo.fileReadable' => 'Server tomonidan oʻqiladigan',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Oqim yoʻli',
 			'fileInfo.optimizedForStreaming' => 'Oqimli uzatish uchun optimallashtirilgan',
 			'fileInfo.has64bitOffsets' => '64-bitli siljishlar',
@@ -4117,6 +4145,8 @@ extension on TranslationsUz {
 			'libraries.filterCategories.favorites' => 'Tanlanganlar',
 			'libraries.sortLabels.title' => 'Nomi',
 			'libraries.sortLabels.dateAdded' => 'Qoʻshilgan sanasi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Chıqqan sanasi',
 			'libraries.sortLabels.rating' => 'Reyting',
 			'libraries.sortLabels.communityRating' => 'Hamjamiyat reytingi',
@@ -4126,8 +4156,6 @@ extension on TranslationsUz {
 			'libraries.sortLabels.productionYear' => 'Ishlab chiqarilgan yili',
 			'libraries.sortLabels.runtime' => 'Davomiyligi',
 			'libraries.sortLabels.officialRating' => 'Rasmiy reyting',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premyera sanasi',
 			'libraries.sortLabels.startDate' => 'Boshlangan sanasi',
 			'libraries.sortLabels.airTime' => 'Efir vaqti',
@@ -4631,6 +4659,8 @@ extension on TranslationsUz {
 			'downloads.errorDownloadFailed' => 'Yuklab boʻlmadi',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Keyingi ishlov berishda xatolik: ${error}',
 			'downloads.notificationDownloading' => 'Yuklanmoqda...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Yuklash tugallandi',
 			'downloads.notificationPaused' => 'Yuklash toʻxtatib turildi',
 			'shaders.title' => 'Sheyderlar',
@@ -4640,8 +4670,6 @@ extension on TranslationsUz {
 			'shaders.artcnnVariantDenoise' => 'Shovqinni kamaytirish',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Shovqinni kamaytirish + Aniqlik',
 			'shaders.qualityFast' => 'Tezkor',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yuqori sifat',
 			'shaders.mode' => 'Rejim',
 			'shaders.importShader' => 'Sheyderni import qilish',
@@ -5145,6 +5173,8 @@ extension on TranslationsUz {
 			'calibration.use' => 'Ushbu kalibrlashdan foydalanish',
 			'calibration.verify' => 'Tekshirish',
 			'calibration.discard' => 'Rad etish',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrlash “${name}” ga saqlandi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrlash to‘xtadi: ${error}',
 			'calibration.noModel' => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.',
@@ -5154,8 +5184,6 @@ extension on TranslationsUz {
 			'calibration.checklist.meterTitle' => 'O\'lchagichni ulang va X-Rite yoki Calibrite ilovalarini yoping',
 			'calibration.checklist.meterWhy' => 'O\'lchagichdan bir vaqtda faqat bitta dastur foydalana oladi.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Topildi: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Qayta tekshirish avval ArgyllCMS (${mb} MB) ni yuklab oladi',
 			'calibration.checklist.checkAgain' => 'Qayta tekshirish',
 			'calibration.checklist.tripodWhy' => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.',

@@ -14,6 +14,17 @@
     "reasonSignIn": "A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.",
     "tryNow": "Próbáld most"
   },
+  "screensaver": {
+    "paused": "Szüneteltetve",
+    "played": "Megnézve",
+    "left": "Hátravan",
+    "endsAt": "Vége",
+    "delayDefault": "Alapértelmezett (${value})",
+    "delayOff": "Ki",
+    "delayMinutes": "${minutes} perc",
+    "settingTitle": "Szüneteltetési képernyővédő",
+    "settingDescription": "Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött"
+  },
   "auth": {
     "connectToMediaBrowser": "Csatlakozás a(z) ${product} szolgáltatáshoz",
     "quickConnect": "Quick Connect",

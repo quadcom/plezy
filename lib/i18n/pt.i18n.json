@@ -14,6 +14,17 @@
     "reasonSignIn": "O servidor recusou o início de sessão. Verifique a sua conta nas Definições.",
     "tryNow": "Tentar agora"
   },
+  "screensaver": {
+    "paused": "Em pausa",
+    "played": "Visto",
+    "left": "Falta",
+    "endsAt": "Termina às",
+    "delayDefault": "Predefinição (${value})",
+    "delayOff": "Desligado",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Proteção de ecrã em pausa",
+    "settingDescription": "Quando o vídeo fica em pausa algum tempo, mostra o título, o poster e os tempos sobre uma apresentação do que já viu"
+  },
   "auth": {
     "connectToMediaBrowser": "Conectar ao ${product}",
     "quickConnect": "Quick Connect",

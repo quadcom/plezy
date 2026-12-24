@@ -42,6 +42,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	// Translations
 	@override late final _Translations$app$zh_Hant app = _Translations$app$zh_Hant._(_root);
 	@override late final _Translations$serverRetry$zh_Hant serverRetry = _Translations$serverRetry$zh_Hant._(_root);
+	@override late final _Translations$screensaver$zh_Hant screensaver = _Translations$screensaver$zh_Hant._(_root);
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
 	@override late final _Translations$common$zh_Hant common = _Translations$common$zh_Hant._(_root);
 	@override late final _Translations$screens$zh_Hant screens = _Translations$screens$zh_Hant._(_root);
@@ -121,6 +122,24 @@ class _Translations$serverRetry$zh_Hant extends Translations$serverRetry$zh {
 	@override String get reasonNoServer => '伺服器沒有回應，可能正在重新啟動或已關閉。';
 	@override String get reasonSignIn => '伺服器拒絕登入，請在設定中檢查你的帳戶。';
 	@override String get tryNow => '立即重試';
+}
+
+// Path: screensaver
+class _Translations$screensaver$zh_Hant extends Translations$screensaver$zh {
+	_Translations$screensaver$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => '已暫停';
+	@override String get played => '已播放';
+	@override String get left => '剩餘';
+	@override String get endsAt => '結束於';
+	@override String delayDefault({required Object value}) => '預設（${value}）';
+	@override String get delayOff => '關閉';
+	@override String delayMinutes({required Object minutes}) => '${minutes} 分鐘';
+	@override String get settingTitle => '暫停螢幕保護';
+	@override String get settingDescription => '影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間';
 }
 
 // Path: auth
@@ -3102,6 +3121,15 @@ extension on TranslationsZhHant {
 			'serverRetry.reasonNoServer' => '伺服器沒有回應，可能正在重新啟動或已關閉。',
 			'serverRetry.reasonSignIn' => '伺服器拒絕登入，請在設定中檢查你的帳戶。',
 			'serverRetry.tryNow' => '立即重試',
+			'screensaver.paused' => '已暫停',
+			'screensaver.played' => '已播放',
+			'screensaver.left' => '剩餘',
+			'screensaver.endsAt' => '結束於',
+			'screensaver.delayDefault' => ({required Object value}) => '預設（${value}）',
+			'screensaver.delayOff' => '關閉',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} 分鐘',
+			'screensaver.settingTitle' => '暫停螢幕保護',
+			'screensaver.settingDescription' => '影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '連線至 ${product}',
 			'auth.quickConnect' => '快速連線（Quick Connect）',
 			'auth.useQuickConnect' => '使用快速連線（Quick Connect）',
@@ -3594,6 +3622,8 @@ extension on TranslationsZhHant {
 			'fileInfo.overallBitrate' => '總位元率',
 			'fileInfo.path' => '路徑',
 			'fileInfo.fileName' => '檔案名稱',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => '大小',
 			'fileInfo.totalSize' => '總大小',
 			'fileInfo.container' => '封裝格式',
@@ -3603,8 +3633,6 @@ extension on TranslationsZhHant {
 			'fileInfo.packetLength' => '封包長度',
 			'fileInfo.filePresent' => '檔案存在',
 			'fileInfo.fileReadable' => '伺服器可讀取',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => '串流路徑',
 			'fileInfo.optimizedForStreaming' => '已最佳化串流播放',
 			'fileInfo.has64bitOffsets' => '具 64 位元偏移量',
@@ -4108,6 +4136,8 @@ extension on TranslationsZhHant {
 			'libraries.filterCategories.favorites' => '我的最愛',
 			'libraries.sortLabels.title' => '標題',
 			'libraries.sortLabels.dateAdded' => '新增日期',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '發行日期',
 			'libraries.sortLabels.rating' => '評分',
 			'libraries.sortLabels.communityRating' => '社群評分',
@@ -4117,8 +4147,6 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.productionYear' => '製作年份',
 			'libraries.sortLabels.runtime' => '片長',
 			'libraries.sortLabels.officialRating' => '官方分級',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '開始日期',
 			'libraries.sortLabels.airTime' => '播出時間',
@@ -4622,6 +4650,8 @@ extension on TranslationsZhHant {
 			'downloads.errorDownloadFailed' => '下載失敗',
 			'downloads.errorPostProcessing' => ({required Object error}) => '後續處理失敗：${error}',
 			'downloads.notificationDownloading' => '正在下載…',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => '下載完成',
 			'downloads.notificationPaused' => '下載已暫停',
 			'shaders.title' => '著色器',
@@ -4631,8 +4661,6 @@ extension on TranslationsZhHant {
 			'shaders.artcnnVariantDenoise' => '降噪',
 			'shaders.artcnnVariantDenoiseSharpen' => '降噪 + 銳化',
 			'shaders.qualityFast' => '快速',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => '高品質',
 			'shaders.mode' => '模式',
 			'shaders.importShader' => '匯入著色器',
@@ -5136,6 +5164,8 @@ extension on TranslationsZhHant {
 			'calibration.use' => '使用此校正',
 			'calibration.verify' => '驗證',
 			'calibration.discard' => '放棄',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校正已儲存到「${name}」',
 			'calibration.stopped' => ({required Object error}) => '校正已停止：${error}',
 			'calibration.noModel' => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。',
@@ -5145,8 +5175,6 @@ extension on TranslationsZhHant {
 			'calibration.checklist.meterTitle' => '接上校色器並關閉所有 X-Rite 或 Calibrite 應用程式',
 			'calibration.checklist.meterWhy' => '同一時間只有一個程式能使用校色器。',
 			'calibration.checklist.meterFound' => ({required Object name}) => '已找到：${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「重新檢查」會先下載 ArgyllCMS（${mb} MB）',
 			'calibration.checklist.checkAgain' => '重新檢查',
 			'calibration.checklist.tripodWhy' => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。',

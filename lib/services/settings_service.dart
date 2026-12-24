@@ -162,6 +162,23 @@ extension DvConversionModePreferenceNativeValue on DvConversionModePreference {
   };
 }
 
+/// How long a pause lasts before the paused screensaver shows (PLAN_SHA_102).
+/// [deviceDefault] is 2 minutes on a TV or desktop and off on phones and
+/// tablets; [ScreensaverDelayResolve.resolve] turns it into a time.
+enum ScreensaverDelay { deviceDefault, off, oneMinute, twoMinutes, fiveMinutes, tenMinutes }
+
+extension ScreensaverDelayResolve on ScreensaverDelay {
+  /// The wait before showing, or null for off. [bigScreen]: a TV or desktop.
+  Duration? resolve({required bool bigScreen}) => switch (this) {
+    ScreensaverDelay.deviceDefault => bigScreen ? const Duration(minutes: 2) : null,
+    ScreensaverDelay.off => null,
+    ScreensaverDelay.oneMinute => const Duration(minutes: 1),
+    ScreensaverDelay.twoMinutes => const Duration(minutes: 2),
+    ScreensaverDelay.fiveMinutes => const Duration(minutes: 5),
+    ScreensaverDelay.tenMinutes => const Duration(minutes: 10),
+  };
+}
+
 enum PlaybackBufferTier { auto, large, extraLarge }
 
 extension PlaybackBufferTierNativeValue on PlaybackBufferTier {
@@ -948,6 +965,14 @@ class SettingsService extends BaseSharedPreferencesService {
   /// One piece of Discover banner art, remembered for the offline card's
   /// background when the server can't be reached (PLAN_SHA_101). Device-local.
   static const offlineBackdropUrl = NullableStringPref('offline_backdrop_url');
+
+  /// How long a pause lasts before the paused screensaver shows (PLAN_SHA_102).
+  /// Device-local.
+  static const pausedScreensaverDelay = EnumPref<ScreensaverDelay>(
+    'paused_screensaver_delay',
+    values: ScreensaverDelay.values,
+    defaultValue: ScreensaverDelay.deviceDefault,
+  );
 
   /// The calibration's "Before you start" checklist was finished once
   /// (auto-calibration.md Amendment 1): later runs open with every item ticked

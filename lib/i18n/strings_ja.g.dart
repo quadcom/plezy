@@ -41,6 +41,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$ja app = _Translations$app$ja._(_root);
 	@override late final _Translations$serverRetry$ja serverRetry = _Translations$serverRetry$ja._(_root);
+	@override late final _Translations$screensaver$ja screensaver = _Translations$screensaver$ja._(_root);
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
 	@override late final _Translations$common$ja common = _Translations$common$ja._(_root);
 	@override late final _Translations$screens$ja screens = _Translations$screens$ja._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$ja extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'サーバーが応答しません。再起動中か電源が切れている可能性があります。';
 	@override String get reasonSignIn => 'サーバーがサインインを拒否しました。設定でアカウントを確認してください。';
 	@override String get tryNow => '今すぐ試す';
+}
+
+// Path: screensaver
+class _Translations$screensaver$ja extends Translations$screensaver$en {
+	_Translations$screensaver$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => '一時停止中';
+	@override String get played => '再生済み';
+	@override String get left => '残り';
+	@override String get endsAt => '終了予定';
+	@override String delayDefault({required Object value}) => 'デフォルト（${value}）';
+	@override String get delayOff => 'オフ';
+	@override String delayMinutes({required Object minutes}) => '${minutes}分';
+	@override String get settingTitle => '一時停止スクリーンセーバー';
+	@override String get settingDescription => 'しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します';
 }
 
 // Path: auth
@@ -3101,6 +3120,15 @@ extension on TranslationsJa {
 			'serverRetry.reasonNoServer' => 'サーバーが応答しません。再起動中か電源が切れている可能性があります。',
 			'serverRetry.reasonSignIn' => 'サーバーがサインインを拒否しました。設定でアカウントを確認してください。',
 			'serverRetry.tryNow' => '今すぐ試す',
+			'screensaver.paused' => '一時停止中',
+			'screensaver.played' => '再生済み',
+			'screensaver.left' => '残り',
+			'screensaver.endsAt' => '終了予定',
+			'screensaver.delayDefault' => ({required Object value}) => 'デフォルト（${value}）',
+			'screensaver.delayOff' => 'オフ',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes}分',
+			'screensaver.settingTitle' => '一時停止スクリーンセーバー',
+			'screensaver.settingDescription' => 'しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}に接続',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect を使う',
@@ -3593,6 +3621,8 @@ extension on TranslationsJa {
 			'fileInfo.overallBitrate' => '全体ビットレート',
 			'fileInfo.path' => 'パス',
 			'fileInfo.fileName' => 'ファイル名',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'サイズ',
 			'fileInfo.totalSize' => '合計サイズ',
 			'fileInfo.container' => 'コンテナ',
@@ -3602,8 +3632,6 @@ extension on TranslationsJa {
 			'fileInfo.packetLength' => 'パケット長',
 			'fileInfo.filePresent' => 'ファイルあり',
 			'fileInfo.fileReadable' => 'サーバーから読み取り可能',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'ストリームパス',
 			'fileInfo.optimizedForStreaming' => 'ストリーミング最適化',
 			'fileInfo.has64bitOffsets' => '64ビットオフセット',
@@ -4107,6 +4135,8 @@ extension on TranslationsJa {
 			'libraries.filterCategories.favorites' => 'お気に入り',
 			'libraries.sortLabels.title' => 'タイトル',
 			'libraries.sortLabels.dateAdded' => '追加日',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'リリース日',
 			'libraries.sortLabels.rating' => '評価',
 			'libraries.sortLabels.communityRating' => 'コミュニティ評価',
@@ -4116,8 +4146,6 @@ extension on TranslationsJa {
 			'libraries.sortLabels.productionYear' => '製作年',
 			'libraries.sortLabels.runtime' => '再生時間',
 			'libraries.sortLabels.officialRating' => '公式レーティング',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '初公開日',
 			'libraries.sortLabels.startDate' => '開始日',
 			'libraries.sortLabels.airTime' => '放送時刻',
@@ -4621,6 +4649,8 @@ extension on TranslationsJa {
 			'downloads.errorDownloadFailed' => 'ダウンロードに失敗しました',
 			'downloads.errorPostProcessing' => ({required Object error}) => '後処理に失敗しました: ${error}',
 			'downloads.notificationDownloading' => 'ダウンロード中…',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'ダウンロードが完了しました',
 			'downloads.notificationPaused' => 'ダウンロードを一時停止しました',
 			'shaders.title' => 'シェーダー',
@@ -4630,8 +4660,6 @@ extension on TranslationsJa {
 			'shaders.artcnnVariantDenoise' => 'ノイズ除去',
 			'shaders.artcnnVariantDenoiseSharpen' => 'ノイズ除去 + シャープ',
 			'shaders.qualityFast' => '高速',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => '高品質',
 			'shaders.mode' => 'モード',
 			'shaders.importShader' => 'シェーダーをインポート',
@@ -5135,6 +5163,8 @@ extension on TranslationsJa {
 			'calibration.use' => 'この校正を使う',
 			'calibration.verify' => '検証',
 			'calibration.discard' => '破棄',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
 			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
 			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',
@@ -5144,8 +5174,6 @@ extension on TranslationsJa {
 			'calibration.checklist.meterTitle' => 'メーターを接続し、X-Rite や Calibrite のアプリを閉じる',
 			'calibration.checklist.meterWhy' => 'メーターを同時に使えるのは 1 つのプログラムだけです。',
 			'calibration.checklist.meterFound' => ({required Object name}) => '見つかりました：${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「再確認」でまず ArgyllCMS（${mb} MB）をダウンロードします',
 			'calibration.checklist.checkAgain' => '再確認',
 			'calibration.checklist.tripodWhy' => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。',

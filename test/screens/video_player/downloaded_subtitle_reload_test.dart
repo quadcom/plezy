@@ -325,6 +325,7 @@ class _SubClient with PlaybackReportRecorder implements MediaServerClient {
   Future<ScrubPreviewSource?> createScrubPreviewSource({
     required MediaItem item,
     required MediaSourceInfo mediaSource,
+    int targetWidth = 160,
   }) async => null;
 
   @override

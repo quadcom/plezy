@@ -41,6 +41,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$az app = _Translations$app$az._(_root);
 	@override late final _Translations$serverRetry$az serverRetry = _Translations$serverRetry$az._(_root);
+	@override late final _Translations$screensaver$az screensaver = _Translations$screensaver$az._(_root);
 	@override late final _Translations$auth$az auth = _Translations$auth$az._(_root);
 	@override late final _Translations$common$az common = _Translations$common$az._(_root);
 	@override late final _Translations$screens$az screens = _Translations$screens$az._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$az extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Server cavab vermir. Yenidən başladılır və ya söndürülüb ola bilər.';
 	@override String get reasonSignIn => 'Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.';
 	@override String get tryNow => 'İndi yoxla';
+}
+
+// Path: screensaver
+class _Translations$screensaver$az extends Translations$screensaver$en {
+	_Translations$screensaver$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Fasilə';
+	@override String get played => 'Baxılıb';
+	@override String get left => 'Qalıb';
+	@override String get endsAt => 'Bitir';
+	@override String delayDefault({required Object value}) => 'Standart (${value})';
+	@override String get delayOff => 'Söndürülüb';
+	@override String delayMinutes({required Object minutes}) => '${minutes} dəq';
+	@override String get settingTitle => 'Fasilə ekran qoruyucusu';
+	@override String get settingDescription => 'Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsAz {
 			'serverRetry.reasonNoServer' => 'Server cavab vermir. Yenidən başladılır və ya söndürülüb ola bilər.',
 			'serverRetry.reasonSignIn' => 'Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.',
 			'serverRetry.tryNow' => 'İndi yoxla',
+			'screensaver.paused' => 'Fasilə',
+			'screensaver.played' => 'Baxılıb',
+			'screensaver.left' => 'Qalıb',
+			'screensaver.endsAt' => 'Bitir',
+			'screensaver.delayDefault' => ({required Object value}) => 'Standart (${value})',
+			'screensaver.delayOff' => 'Söndürülüb',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} dəq',
+			'screensaver.settingTitle' => 'Fasilə ekran qoruyucusu',
+			'screensaver.settingDescription' => 'Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}-a qoşul',
 			'auth.quickConnect' => 'Sürətli Qoşulma',
 			'auth.useQuickConnect' => 'Sürətli Qoşulmanı istifadə et',
@@ -3603,6 +3631,8 @@ extension on TranslationsAz {
 			'fileInfo.overallBitrate' => 'Ümumi bit sürəti',
 			'fileInfo.path' => 'Yol',
 			'fileInfo.fileName' => 'Fayl adı',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Həcm',
 			'fileInfo.totalSize' => 'Ümumi ölçü',
 			'fileInfo.container' => 'Konteyner',
@@ -3612,8 +3642,6 @@ extension on TranslationsAz {
 			'fileInfo.packetLength' => 'Paket uzunluğu',
 			'fileInfo.filePresent' => 'Fayl mövcuddur',
 			'fileInfo.fileReadable' => 'Server tərəfindən oxuna bilir',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Axın yolu',
 			'fileInfo.optimizedForStreaming' => 'Yayım üçün optimallaşdırılıb',
 			'fileInfo.has64bitOffsets' => '64-bit ofsetlər',
@@ -4117,6 +4145,8 @@ extension on TranslationsAz {
 			'libraries.filterCategories.favorites' => 'Sevimlilər',
 			'libraries.sortLabels.title' => 'Ad',
 			'libraries.sortLabels.dateAdded' => 'Əlavə olunma tarixi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Buraxılış tarixi',
 			'libraries.sortLabels.rating' => 'Reytinq',
 			'libraries.sortLabels.communityRating' => 'İcma reytinqi',
@@ -4126,8 +4156,6 @@ extension on TranslationsAz {
 			'libraries.sortLabels.productionYear' => 'İstehsal ili',
 			'libraries.sortLabels.runtime' => 'Müddət',
 			'libraries.sortLabels.officialRating' => 'Rəsmi reytinq',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premyera tarixi',
 			'libraries.sortLabels.startDate' => 'Başlanğıc tarixi',
 			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
@@ -4631,6 +4659,8 @@ extension on TranslationsAz {
 			'downloads.errorDownloadFailed' => 'Yükləmə uğursuz oldu',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Sonrakı emal uğursuz oldu: ${error}',
 			'downloads.notificationDownloading' => 'Yüklənir...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Yükləmə tamamlandı',
 			'downloads.notificationPaused' => 'Yükləmə dayandırıldı',
 			'shaders.title' => 'Şeyderlər',
@@ -4640,8 +4670,6 @@ extension on TranslationsAz {
 			'shaders.artcnnVariantDenoise' => 'Küyün aradan qaldırılması',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Küyün aradan qaldırılması + Kəskinləşdirmə',
 			'shaders.qualityFast' => 'Sürətli',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yüksək keyfiyyət',
 			'shaders.mode' => 'Rejim',
 			'shaders.importShader' => 'Şeyder idxal et',
@@ -5145,6 +5173,8 @@ extension on TranslationsAz {
 			'calibration.use' => 'Bu kalibrləmədən istifadə et',
 			'calibration.verify' => 'Yoxla',
 			'calibration.discard' => 'İmtina',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrləmə dayandı: ${error}',
 			'calibration.noModel' => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.',
@@ -5154,8 +5184,6 @@ extension on TranslationsAz {
 			'calibration.checklist.meterTitle' => 'Ölçəni qoş və X-Rite və ya Calibrite tətbiqlərini bağla',
 			'calibration.checklist.meterWhy' => 'Ölçəni eyni vaxtda yalnız bir proqram işlədə bilər.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Tapıldı: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Yenidən yoxla əvvəlcə ArgyllCMS (${mb} MB) yükləyir',
 			'calibration.checklist.checkAgain' => 'Yenidən yoxla',
 			'calibration.checklist.tripodWhy' => 'Ölçən ekranı sənin gördüyün kimi görməlidir. Kölgə salmasın deyə işıq şüasından kənarda saxla.',

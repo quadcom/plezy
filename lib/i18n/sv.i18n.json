@@ -14,6 +14,17 @@
     "reasonSignIn": "Servern nekade inloggningen. Kontrollera ditt konto i Inställningar.",
     "tryNow": "Försök nu"
   },
+  "screensaver": {
+    "paused": "Pausad",
+    "played": "Sett",
+    "left": "Kvar",
+    "endsAt": "Slutar",
+    "delayDefault": "Standard (${value})",
+    "delayOff": "Av",
+    "delayMinutes": "${minutes} min",
+    "settingTitle": "Skärmsläckare vid paus",
+    "settingDescription": "När videon har varit pausad en stund visas titel, affisch och tider över ett bildspel av det du har sett"
+  },
   "auth": {
     "connectToMediaBrowser": "Anslut till ${product}",
     "quickConnect": "Quick Connect",

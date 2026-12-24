@@ -41,6 +41,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$kk app = _Translations$app$kk._(_root);
 	@override late final _Translations$serverRetry$kk serverRetry = _Translations$serverRetry$kk._(_root);
+	@override late final _Translations$screensaver$kk screensaver = _Translations$screensaver$kk._(_root);
 	@override late final _Translations$auth$kk auth = _Translations$auth$kk._(_root);
 	@override late final _Translations$common$kk common = _Translations$common$kk._(_root);
 	@override late final _Translations$screens$kk screens = _Translations$screens$kk._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$kk extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'Сервер жауап бермейді. Ол қайта іске қосылып жатқан немесе өшірулі болуы мүмкін.';
 	@override String get reasonSignIn => 'Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.';
 	@override String get tryNow => 'Қазір көру';
+}
+
+// Path: screensaver
+class _Translations$screensaver$kk extends Translations$screensaver$en {
+	_Translations$screensaver$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Кідірісте';
+	@override String get played => 'Көрілді';
+	@override String get left => 'Қалды';
+	@override String get endsAt => 'Аяқталады';
+	@override String delayDefault({required Object value}) => 'Әдепкі (${value})';
+	@override String get delayOff => 'Өшірулі';
+	@override String delayMinutes({required Object minutes}) => '${minutes} мин';
+	@override String get settingTitle => 'Кідіріс экран сақтағышы';
+	@override String get settingDescription => 'Бейне біраз уақыт кідірісте тұрса, көрілген бөліктің слайд-шоуы үстінде атауын, постерін және уақыттарын көрсету';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsKk {
 			'serverRetry.reasonNoServer' => 'Сервер жауап бермейді. Ол қайта іске қосылып жатқан немесе өшірулі болуы мүмкін.',
 			'serverRetry.reasonSignIn' => 'Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.',
 			'serverRetry.tryNow' => 'Қазір көру',
+			'screensaver.paused' => 'Кідірісте',
+			'screensaver.played' => 'Көрілді',
+			'screensaver.left' => 'Қалды',
+			'screensaver.endsAt' => 'Аяқталады',
+			'screensaver.delayDefault' => ({required Object value}) => 'Әдепкі (${value})',
+			'screensaver.delayOff' => 'Өшірулі',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} мин',
+			'screensaver.settingTitle' => 'Кідіріс экран сақтағышы',
+			'screensaver.settingDescription' => 'Бейне біраз уақыт кідірісте тұрса, көрілген бөліктің слайд-шоуы үстінде атауын, постерін және уақыттарын көрсету',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} қосылу',
 			'auth.quickConnect' => 'Жылдам қосылу',
 			'auth.useQuickConnect' => 'Жылдам қосылуды пайдалану',
@@ -3603,6 +3631,8 @@ extension on TranslationsKk {
 			'fileInfo.overallBitrate' => 'Жалпы биттік жылдамдық',
 			'fileInfo.path' => 'Жол',
 			'fileInfo.fileName' => 'Файл атауы',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Көлемі',
 			'fileInfo.totalSize' => 'Жалпы өлшемі',
 			'fileInfo.container' => 'Контейнер',
@@ -3612,8 +3642,6 @@ extension on TranslationsKk {
 			'fileInfo.packetLength' => 'Пакет ұзындығы',
 			'fileInfo.filePresent' => 'Файл бар',
 			'fileInfo.fileReadable' => 'Сервер оқи алады',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Ағын жолы',
 			'fileInfo.optimizedForStreaming' => 'Ағынды беру үшін оңтайландырылған',
 			'fileInfo.has64bitOffsets' => '64-биттік ығысулар',
@@ -4117,6 +4145,8 @@ extension on TranslationsKk {
 			'libraries.filterCategories.favorites' => 'Таңдаулылар',
 			'libraries.sortLabels.title' => 'Атауы',
 			'libraries.sortLabels.dateAdded' => 'Қосылған күні',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Шыққан күні',
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Қауымдастық рейтингі',
@@ -4126,8 +4156,6 @@ extension on TranslationsKk {
 			'libraries.sortLabels.productionYear' => 'Шығарылған жылы',
 			'libraries.sortLabels.runtime' => 'Ұзақтығы',
 			'libraries.sortLabels.officialRating' => 'Ресми рейтинг',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Премьера күні',
 			'libraries.sortLabels.startDate' => 'Басталған күні',
 			'libraries.sortLabels.airTime' => 'Эфир уақыты',
@@ -4631,6 +4659,8 @@ extension on TranslationsKk {
 			'downloads.errorDownloadFailed' => 'Жүктеу сәтсіз аяқталды',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Кейінгі өңдеу сәтсіз аяқталды: ${error}',
 			'downloads.notificationDownloading' => 'Жүктелуде...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Жүктеу аяқталды',
 			'downloads.notificationPaused' => 'Жүктеу кідіртілді',
 			'shaders.title' => 'Шейдерлер',
@@ -4640,8 +4670,6 @@ extension on TranslationsKk {
 			'shaders.artcnnVariantDenoise' => 'Шуды азайту',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Шуды азайту + Анықтық',
 			'shaders.qualityFast' => 'Жылдам',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Жоғары сапа',
 			'shaders.mode' => 'Режим',
 			'shaders.importShader' => 'Шейдерді импорттау',
@@ -5145,6 +5173,8 @@ extension on TranslationsKk {
 			'calibration.use' => 'Осы калибрлеуді қолдану',
 			'calibration.verify' => 'Тексеру',
 			'calibration.discard' => 'Тастау',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды',
 			'calibration.stopped' => ({required Object error}) => 'Калибрлеу тоқтады: ${error}',
 			'calibration.noModel' => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.',
@@ -5154,8 +5184,6 @@ extension on TranslationsKk {
 			'calibration.checklist.meterTitle' => 'Өлшегішті қосып, X-Rite не Calibrite қолданбаларын жабыңыз',
 			'calibration.checklist.meterWhy' => 'Өлшегішті бір уақытта тек бір бағдарлама пайдалана алады.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Табылды: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '«Қайта тексеру» алдымен ArgyllCMS (${mb} МБ) жүктейді',
 			'calibration.checklist.checkAgain' => 'Қайта тексеру',
 			'calibration.checklist.tripodWhy' => 'Өлшегіш экранды сіз сияқты көруі керек. Көлеңке түсірмеуі үшін жарық сәулесінен тыс ұстаңыз.',

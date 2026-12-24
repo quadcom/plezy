@@ -130,6 +130,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   Future<ScrubPreviewSource?> createScrubPreviewSource({
     required MediaItem item,
     required MediaSourceInfo mediaSource,
+    int targetWidth = 160,
   }) async {
     if (!capabilities.scrubThumbnails) return null;
 
@@ -140,6 +141,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
       itemId: item.id,
       mediaSourceId: mediaSource.mediaSourceId,
       manifest: manifest,
+      targetTooltipWidth: targetWidth,
     );
   }
 

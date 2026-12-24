@@ -715,6 +715,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     required MediaServerClient? mediaClient,
   }) {
     _scrubPreviewSource?.dispose();
+    _dropScreensaverFrames();
     _setPlayerState(() => _scrubPreviewSource = null);
     _queueScrubPreviewLoad(metadata: metadata, mediaInfo: mediaInfo, mediaClient: mediaClient);
   }

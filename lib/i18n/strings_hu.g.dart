@@ -41,6 +41,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$app$hu app = _Translations$app$hu._(_root);
 	@override late final _Translations$serverRetry$hu serverRetry = _Translations$serverRetry$hu._(_root);
+	@override late final _Translations$screensaver$hu screensaver = _Translations$screensaver$hu._(_root);
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
 	@override late final _Translations$common$hu common = _Translations$common$hu._(_root);
 	@override late final _Translations$screens$hu screens = _Translations$screens$hu._(_root);
@@ -120,6 +121,24 @@ class _Translations$serverRetry$hu extends Translations$serverRetry$en {
 	@override String get reasonNoServer => 'A szerver nem válaszol. Lehet, hogy újraindul vagy ki van kapcsolva.';
 	@override String get reasonSignIn => 'A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.';
 	@override String get tryNow => 'Próbáld most';
+}
+
+// Path: screensaver
+class _Translations$screensaver$hu extends Translations$screensaver$en {
+	_Translations$screensaver$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get paused => 'Szüneteltetve';
+	@override String get played => 'Megnézve';
+	@override String get left => 'Hátravan';
+	@override String get endsAt => 'Vége';
+	@override String delayDefault({required Object value}) => 'Alapértelmezett (${value})';
+	@override String get delayOff => 'Ki';
+	@override String delayMinutes({required Object minutes}) => '${minutes} perc';
+	@override String get settingTitle => 'Szüneteltetési képernyővédő';
+	@override String get settingDescription => 'Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött';
 }
 
 // Path: auth
@@ -3111,6 +3130,15 @@ extension on TranslationsHu {
 			'serverRetry.reasonNoServer' => 'A szerver nem válaszol. Lehet, hogy újraindul vagy ki van kapcsolva.',
 			'serverRetry.reasonSignIn' => 'A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.',
 			'serverRetry.tryNow' => 'Próbáld most',
+			'screensaver.paused' => 'Szüneteltetve',
+			'screensaver.played' => 'Megnézve',
+			'screensaver.left' => 'Hátravan',
+			'screensaver.endsAt' => 'Vége',
+			'screensaver.delayDefault' => ({required Object value}) => 'Alapértelmezett (${value})',
+			'screensaver.delayOff' => 'Ki',
+			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} perc',
+			'screensaver.settingTitle' => 'Szüneteltetési képernyővédő',
+			'screensaver.settingDescription' => 'Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Csatlakozás a(z) ${product} szolgáltatáshoz',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect használata',
@@ -3603,6 +3631,8 @@ extension on TranslationsHu {
 			'fileInfo.overallBitrate' => 'Összesített bitráta',
 			'fileInfo.path' => 'Elérési út',
 			'fileInfo.fileName' => 'Fájlnév',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.size' => 'Méret',
 			'fileInfo.totalSize' => 'Teljes méret',
 			'fileInfo.container' => 'Konténer',
@@ -3612,8 +3642,6 @@ extension on TranslationsHu {
 			'fileInfo.packetLength' => 'Csomaghossz',
 			'fileInfo.filePresent' => 'Fájl jelen van',
 			'fileInfo.fileReadable' => 'A szerver számára olvasható',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Adatfolyam útvonala',
 			'fileInfo.optimizedForStreaming' => 'Adatfolyam-továbbításra optimalizálva',
 			'fileInfo.has64bitOffsets' => '64 bites eltolások',
@@ -4117,6 +4145,8 @@ extension on TranslationsHu {
 			'libraries.filterCategories.favorites' => 'Kedvencek',
 			'libraries.sortLabels.title' => 'Cím',
 			'libraries.sortLabels.dateAdded' => 'Hozzáadás dátuma',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Bemutató dátuma',
 			'libraries.sortLabels.rating' => 'Értékelés',
 			'libraries.sortLabels.communityRating' => 'Közösségi értékelés',
@@ -4126,8 +4156,6 @@ extension on TranslationsHu {
 			'libraries.sortLabels.productionYear' => 'Gyártási év',
 			'libraries.sortLabels.runtime' => 'Játékidő',
 			'libraries.sortLabels.officialRating' => 'Hivatalos besorolás',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premier dátuma',
 			'libraries.sortLabels.startDate' => 'Kezdés dátuma',
 			'libraries.sortLabels.airTime' => 'Adásidő',
@@ -4631,6 +4659,8 @@ extension on TranslationsHu {
 			'downloads.errorDownloadFailed' => 'A letöltés nem sikerült',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Az utófeldolgozás nem sikerült: ${error}',
 			'downloads.notificationDownloading' => 'Letöltés...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Letöltés kész',
 			'downloads.notificationPaused' => 'Letöltés szüneteltetve',
 			'shaders.title' => 'Shaderek',
@@ -4640,8 +4670,6 @@ extension on TranslationsHu {
 			'shaders.artcnnVariantDenoise' => 'Zajcsökkentés',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Zajcsökkentés + Élesítés',
 			'shaders.qualityFast' => 'Gyors',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Kiváló minőség',
 			'shaders.mode' => 'Mód',
 			'shaders.importShader' => 'Shader importálása',
@@ -5145,6 +5173,8 @@ extension on TranslationsHu {
 			'calibration.use' => 'Ennek a kalibrálásnak a használata',
 			'calibration.verify' => 'Ellenőrzés',
 			'calibration.discard' => 'Elvetés',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
 			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',
@@ -5154,8 +5184,6 @@ extension on TranslationsHu {
 			'calibration.checklist.meterTitle' => 'Csatlakoztasd a mérőt, és zárd be az X-Rite vagy Calibrite appokat',
 			'calibration.checklist.meterWhy' => 'Egyszerre csak egy program használhatja a mérőt.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Megtalálva: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Az Újraellenőrzés előbb letölti az ArgyllCMS-t (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Újraellenőrzés',
 			'calibration.checklist.tripodWhy' => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.',

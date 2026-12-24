@@ -14,6 +14,17 @@
     "reasonSignIn": "サーバーがサインインを拒否しました。設定でアカウントを確認してください。",
     "tryNow": "今すぐ試す"
   },
+  "screensaver": {
+    "paused": "一時停止中",
+    "played": "再生済み",
+    "left": "残り",
+    "endsAt": "終了予定",
+    "delayDefault": "デフォルト（${value}）",
+    "delayOff": "オフ",
+    "delayMinutes": "${minutes}分",
+    "settingTitle": "一時停止スクリーンセーバー",
+    "settingDescription": "しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}に接続",
     "quickConnect": "Quick Connect",

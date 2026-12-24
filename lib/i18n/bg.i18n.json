@@ -14,6 +14,17 @@
     "reasonSignIn": "Сървърът отказа влизането. Проверете профила си в Настройки.",
     "tryNow": "Опитай сега"
   },
+  "screensaver": {
+    "paused": "На пауза",
+    "played": "Изгледано",
+    "left": "Остава",
+    "endsAt": "Свършва в",
+    "delayDefault": "По подразбиране (${value})",
+    "delayOff": "Изкл.",
+    "delayMinutes": "${minutes} мин",
+    "settingTitle": "Скрийнсейвър при пауза",
+    "settingDescription": "Когато видеото е на пауза известно време, показва заглавието, плаката и времената върху слайдшоу от изгледаното"
+  },
   "auth": {
     "connectToMediaBrowser": "Свържи се с ${product}",
     "quickConnect": "Quick Connect",
