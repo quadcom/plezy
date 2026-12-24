@@ -184,8 +184,8 @@ class Translations$screensaver$en {
 	/// en: 'Paused screensaver'
 	String get settingTitle => 'Paused screensaver';
 
-	/// en: 'After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched'
-	String get settingDescription => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched';
+	/// en: 'After the video is paused for a while, show its title and times over a slideshow of what you've watched'
+	String get settingDescription => 'After the video is paused for a while, show its title and times over a slideshow of what you\'ve watched';
 
 	/// en: '${minutes} min left'
 	String minutesLeft({required Object minutes}) => '${minutes} min left';
@@ -8691,7 +8691,7 @@ extension on Translations {
 			'screensaver.delayOff' => 'Off',
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Paused screensaver',
-			'screensaver.settingDescription' => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched',
+			'screensaver.settingDescription' => 'After the video is paused for a while, show its title and times over a slideshow of what you\'ve watched',
 			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} min left',
 			'screensaver.openHint' => 'OK: open this film',
 			'screensaver.idleSettingTitle' => 'Screensaver',

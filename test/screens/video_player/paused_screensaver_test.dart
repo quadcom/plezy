@@ -79,10 +79,17 @@ void main() {
       await _pump(tester, _film());
       expect(find.text('The Electric State'), findsOneWidget);
       expect(find.textContaining('2025'), findsOneWidget);
-      expect(find.text('PLAYED'), findsOneWidget);
-      expect(find.text('LEFT'), findsOneWidget);
-      expect(find.text('ENDS AT'), findsOneWidget);
+      expect(find.text('Played '), findsOneWidget);
+      expect(find.text('Left '), findsOneWidget);
+      expect(find.text('Ends at '), findsOneWidget);
       expect(find.text('PAUSED'), findsOneWidget);
+      // Layout A (PLAN_SHA_106): no OK hint while paused; details bottom-right.
+      expect(find.text('OK: open this film'), findsNothing);
+      final screen = tester.getSize(find.byType(PausedScreensaver));
+      final details = tester.getRect(find.byKey(const ValueKey('screensaver_details')));
+      expect(details.right, greaterThan(screen.width * 0.85));
+      expect(details.bottom, greaterThan(screen.height * 0.8));
+      expect(find.byKey(const ValueKey('screensaver_corner_fade')), findsOneWidget);
       final values = _rolling(tester).toList();
       expect(values, containsAll(<String>['1:12:30', '45:10', '9:47 PM', '9:02 PM']));
       await _unmount(tester);

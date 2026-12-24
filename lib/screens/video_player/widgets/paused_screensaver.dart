@@ -6,23 +6,21 @@ import '../../../focus/dpad_navigator.dart';
 import '../../../focus/key_event_utils.dart';
 import '../../../focus/transport_keys.dart';
 import '../../../i18n/strings.g.dart';
-import '../../../media/ids.dart';
 import '../../../media/media_item.dart';
 import '../../../services/scrub_preview_source.dart';
-import '../../../services/settings_service.dart' show EpisodePosterMode;
-import '../../../utils/media_image_helper.dart';
 import '../../../utils/platform_detector.dart';
-import '../../../utils/provider_extensions.dart';
-import '../../../widgets/optimized_media_image.dart';
 import '../../../widgets/screensaver/screensaver_burn_in_guard.dart';
 import '../../../widgets/screensaver/screensaver_frames.dart';
 import '../../../widgets/screensaver/screensaver_info_card.dart';
+import '../../../widgets/screensaver/screensaver_pictures.dart';
 import '../../../widgets/screensaver/screensaver_slideshow.dart';
 
-/// The paused screensaver (PLAN_SHA_102): after a long pause, a slideshow of
-/// the film's own frames from the part already watched (no spoilers; the
-/// paused moment first), else its backdrops, else its poster; the info card
-/// with Played, Left and Ends at; "Paused" and the clock in the corner.
+/// The paused screensaver (PLAN_SHA_102, layout A from PLAN_SHA_106): after a
+/// long pause, a full-screen slideshow of the film's own frames from the part
+/// already watched (no spoilers; the paused moment first), else its backdrops,
+/// else its poster; the title, details and Played / Left / Ends at in the
+/// bottom-right corner over a soft fade; "Paused" top-left, the clock
+/// top-right.
 ///
 /// It takes focus while it shows. The first key, click or touch only closes
 /// it ([onDismiss]); Play or Play/Pause on a remote closes it and resumes
@@ -54,16 +52,22 @@ class PausedScreensaver extends StatefulWidget {
 class _PausedScreensaverState extends State<PausedScreensaver> {
   final FocusNode _focusNode = FocusNode(debugLabel: 'paused_screensaver');
   FocusNode? _previousFocus;
-  late final List<Duration> _frameTimes;
+  late final ScreensaverPictures _pictures;
   bool _closed = false;
 
   @override
   void initState() {
     super.initState();
     final frames = widget.frames;
-    _frameTimes = frames != null && frames.isAvailable
-        ? screensaverFrameTimes(from: Duration.zero, to: widget.progress.played, first: widget.progress.played)
-        : const [];
+    // PLAN_SHA_106: PlezyFin's stills will come first here (not built yet).
+    _pictures = firstScreensaverPictures([
+      if (frames != null && frames.isAvailable)
+        TrickplayScreensaverPictures(
+          frames,
+          screensaverFrameTimes(from: Duration.zero, to: widget.progress.played, first: widget.progress.played),
+        ),
+      artScreensaverPictures(widget.item),
+    ]);
     _previousFocus = FocusManager.instance.primaryFocus;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focusNode.requestFocus();
@@ -109,28 +113,9 @@ class _PausedScreensaverState extends State<PausedScreensaver> {
     return KeyEventResult.handled;
   }
 
-  Widget _slide(BuildContext context, int index) {
-    final frames = widget.frames;
-    if (frames != null && _frameTimes.isNotEmpty) {
-      final frame = frames.getFrame(_frameTimes[index]);
-      return frame == null ? const SizedBox.expand() : trickplaySlide(frame);
-    }
-    final paths = _artPaths;
-    return _ArtSlide(item: widget.item, path: paths[index % paths.length]);
-  }
-
-  /// Backdrops when there are no frames, else the poster.
-  List<String> get _artPaths {
-    final backdrops = widget.item.heroBackdropPaths;
-    if (backdrops.isNotEmpty) return backdrops;
-    final poster = widget.item.posterThumb(mode: EpisodePosterMode.seasonPoster);
-    return poster == null ? const [] : [poster];
-  }
-
   @override
   Widget build(BuildContext context) {
     final s = (MediaQuery.sizeOf(context).width / 960).clamp(0.5, 3.0);
-    final slideCount = _frameTimes.isNotEmpty ? _frameTimes.length : _artPaths.length;
     return Positioned.fill(
       child: Listener(
         behavior: HitTestBehavior.opaque,
@@ -154,26 +139,25 @@ class _PausedScreensaverState extends State<PausedScreensaver> {
               fit: StackFit.expand,
               children: [
                 ScreensaverSlideshow(
-                  slideCount: slideCount,
-                  slideBuilder: _slide,
-                  blur: _frameTimes.isNotEmpty ? 2.5 : 6,
+                  slideCount: _pictures.count,
+                  slideBuilder: _pictures.build,
+                  blur: _pictures.blur,
+                  dim: 0,
                 ),
+                const ScreensaverCornerFade(),
                 ScreensaverBurnInGuard(
                   child: Stack(
                     children: [
                       Positioned(
-                        left: 48 * s,
-                        bottom: 44 * s,
-                        right: 48 * s,
-                        child: Align(
-                          alignment: Alignment.bottomLeft,
-                          child: ScreensaverInfoCard(item: widget.item, progress: widget.progress, clock: widget.clock),
-                        ),
+                        right: 36 * s,
+                        bottom: 32 * s,
+                        child: ScreensaverInfoCard(item: widget.item, progress: widget.progress, clock: widget.clock),
                       ),
+                      Positioned(top: 25 * s, left: 32 * s, child: ScreensaverCornerLabel(t.screensaver.paused)),
                       Positioned(
-                        top: 32 * s,
-                        right: 44 * s,
-                        child: ScreensaverCornerClock(label: t.screensaver.paused, clock: widget.clock),
+                        top: 20 * s,
+                        right: 32 * s,
+                        child: ScreensaverCornerClock(clock: widget.clock),
                       ),
                     ],
                   ),
@@ -183,28 +167,6 @@ class _PausedScreensaverState extends State<PausedScreensaver> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ArtSlide extends StatelessWidget {
-  const _ArtSlide({required this.item, required this.path});
-
-  final MediaItem item;
-  final String path;
-
-  @override
-  Widget build(BuildContext context) {
-    final client = context.tryGetMediaClientForServer(serverIdOrNull(item.serverId));
-    return OptimizedMediaImage(
-      client: client,
-      imagePath: path,
-      width: double.infinity,
-      height: double.infinity,
-      fit: BoxFit.cover,
-      imageType: ImageType.art,
-      placeholder: (_, _) => const SizedBox.expand(),
-      errorWidget: (_, _, _) => const SizedBox.expand(),
     );
   }
 }

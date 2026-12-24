@@ -60,13 +60,22 @@ void main() {
   setUpAll(() => initializeDateFormatting('en'));
 
   group('Idle screensaver (PLAN_SHA_103)', () {
-    testWidgets('shows the title, details, genres, plot and the open hint', (tester) async {
+    testWidgets('layout A: just the basics and the open hint, bottom-right, no times', (tester) async {
       await _pump(tester, _film());
       expect(find.text('The Electric State'), findsOneWidget);
-      expect(find.textContaining('2025'), findsOneWidget);
-      expect(find.text('Science Fiction · Adventure'), findsOneWidget);
-      expect(find.textContaining('retro-futuristic'), findsOneWidget);
+      expect(find.text('2025 · 2 h 8 min · PG-13'), findsOneWidget);
       expect(find.text('OK: open this film'), findsOneWidget);
+      // Basics only (PLAN_SHA_106): no genres, no plot, no paused times.
+      expect(find.text('Science Fiction · Adventure'), findsNothing);
+      expect(find.textContaining('retro-futuristic'), findsNothing);
+      expect(find.text('Played '), findsNothing);
+      // Right-aligned in the bottom-right corner, over the corner fade.
+      final screen = tester.getSize(find.byType(IdleScreensaver));
+      final details = tester.getRect(find.byKey(const ValueKey('screensaver_details')));
+      expect(details.right, greaterThan(screen.width * 0.85));
+      expect(details.bottom, greaterThan(screen.height * 0.8));
+      expect(details.left, greaterThan(screen.width * 0.4));
+      expect(find.byKey(const ValueKey('screensaver_corner_fade')), findsOneWidget);
       await _unmount(tester);
     });
 

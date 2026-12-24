@@ -5,18 +5,14 @@ import 'package:flutter/services.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
-import '../../media/ids.dart';
 import '../../media/media_item.dart';
 import '../../services/idle_screensaver_pool.dart';
 import '../../services/scrub_preview_source.dart';
-import '../../services/settings_service.dart' show EpisodePosterMode;
-import '../../utils/media_image_helper.dart';
 import '../../utils/platform_detector.dart';
-import '../../utils/provider_extensions.dart';
-import '../optimized_media_image.dart';
 import 'screensaver_burn_in_guard.dart';
 import 'screensaver_frames.dart';
 import 'screensaver_info_card.dart';
+import 'screensaver_pictures.dart';
 import 'screensaver_slideshow.dart';
 
 /// One film on the idle screensaver (PLAN_SHA_103): what to show and the
@@ -30,10 +26,12 @@ class IdleScreensaverFilm {
   final ScrubPreviewSource? frames;
 }
 
-/// The idle screensaver (PLAN_SHA_103): films cycling, each with a slideshow
-/// of its own frames from the first quarter (no spoilers; else its backdrops)
-/// and the info card with poster, details, genres and plot. A clock in the
-/// corner; [black] fades everything to black after a long run.
+/// The idle screensaver (PLAN_SHA_103, layout A from PLAN_SHA_106): films
+/// cycling, each with a full-screen slideshow of its own frames from the first
+/// quarter (no spoilers; else its backdrops) and just the basics in the
+/// bottom-right corner over a soft fade: title, year · run length · rating,
+/// "45 min left" for a started film and the OK hint. The clock top-right;
+/// [black] fades everything to black after a long run.
 ///
 /// It takes focus while it shows. OK / Enter / Select opens the film on screen
 /// ([onOpen]); any other key, click or touch only closes it ([onDismiss]).
@@ -166,8 +164,8 @@ class _IdleScreensaverState extends State<IdleScreensaver> {
                               : _FilmView(key: ValueKey('idle_film_${film.item.globalKey}'), film: film, scale: s),
                         ),
                         Positioned(
-                          top: 32 * s,
-                          right: 44 * s,
+                          top: 20 * s,
+                          right: 32 * s,
                           child: ScreensaverCornerClock(clock: widget.clock),
                         ),
                         // The long-run fade to black covers everything, clock too.
@@ -200,45 +198,33 @@ class _FilmView extends StatefulWidget {
 }
 
 class _FilmViewState extends State<_FilmView> {
-  late final List<Duration> _frameTimes;
+  late final ScreensaverPictures _pictures;
 
   @override
   void initState() {
     super.initState();
-    final frames = widget.film.frames;
-    final duration = Duration(milliseconds: widget.film.item.durationMs ?? 0);
-    if (frames != null && frames.isAvailable && duration > Duration.zero) {
-      final window = idleScreensaverFrameWindow(duration: duration, firstSheetSpan: frames.firstSheetSpan);
-      _frameTimes = screensaverFrameTimes(from: Duration.zero, to: window, count: 6);
-    } else {
-      _frameTimes = const [];
-    }
-  }
-
-  List<String> get _artPaths {
     final item = widget.film.item;
-    final backdrops = item.heroBackdropPaths;
-    if (backdrops.isNotEmpty) return backdrops;
-    final poster = item.posterThumb(mode: EpisodePosterMode.seasonPoster);
-    return poster == null ? const [] : [poster];
-  }
-
-  Widget _slide(BuildContext context, int index) {
     final frames = widget.film.frames;
-    if (frames != null && _frameTimes.isNotEmpty) {
-      final frame = frames.getFrame(_frameTimes[index]);
-      return frame == null ? const SizedBox.expand() : trickplaySlide(frame);
-    }
-    final paths = _artPaths;
-    if (paths.isEmpty) return const SizedBox.expand();
-    return _ArtSlide(item: widget.film.item, path: paths[index % paths.length]);
+    final duration = Duration(milliseconds: item.durationMs ?? 0);
+    // PLAN_SHA_106: PlezyFin's stills will come first here (not built yet).
+    _pictures = firstScreensaverPictures([
+      if (frames != null && frames.isAvailable && duration > Duration.zero)
+        TrickplayScreensaverPictures(
+          frames,
+          screensaverFrameTimes(
+            from: Duration.zero,
+            to: idleScreensaverFrameWindow(duration: duration, firstSheetSpan: frames.firstSheetSpan),
+            count: 6,
+          ),
+        ),
+      artScreensaverPictures(item),
+    ]);
   }
 
   @override
   Widget build(BuildContext context) {
     final s = widget.scale;
     final item = widget.film.item;
-    final slideCount = _frameTimes.isNotEmpty ? _frameTimes.length : _artPaths.length;
     final offset = item.viewOffsetMs ?? 0;
     final duration = item.durationMs ?? 0;
     String? note;
@@ -249,51 +235,20 @@ class _FilmViewState extends State<_FilmView> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        ScreensaverSlideshow(slideCount: slideCount, slideBuilder: _slide, blur: _frameTimes.isNotEmpty ? 2.5 : 6),
+        ScreensaverSlideshow(slideCount: _pictures.count, slideBuilder: _pictures.build, blur: _pictures.blur, dim: 0),
+        const ScreensaverCornerFade(),
         ScreensaverBurnInGuard(
           child: Stack(
             children: [
               Positioned(
-                left: 48 * s,
-                bottom: 44 * s,
-                right: 48 * s,
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: ScreensaverInfoCard(
-                    item: item,
-                    showGenres: true,
-                    showPlot: true,
-                    note: note,
-                    hint: t.screensaver.openHint,
-                  ),
-                ),
+                right: 36 * s,
+                bottom: 32 * s,
+                child: ScreensaverInfoCard(item: item, note: note, hint: t.screensaver.openHint),
               ),
             ],
           ),
         ),
       ],
-    );
-  }
-}
-
-class _ArtSlide extends StatelessWidget {
-  const _ArtSlide({required this.item, required this.path});
-
-  final MediaItem item;
-  final String path;
-
-  @override
-  Widget build(BuildContext context) {
-    final client = context.tryGetMediaClientForServer(serverIdOrNull(item.serverId));
-    return OptimizedMediaImage(
-      client: client,
-      imagePath: path,
-      width: double.infinity,
-      height: double.infinity,
-      fit: BoxFit.cover,
-      imageType: ImageType.art,
-      placeholder: (_, _) => const SizedBox.expand(),
-      errorWidget: (_, _, _) => const SizedBox.expand(),
     );
   }
 }
