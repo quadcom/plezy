@@ -570,6 +570,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         });
         if (_projector.pictureMode != mode) {
           setState(() => _batchStep = t.calibration.modes.switching(mode: mode));
+          // Counted before the request: HA's "accepted" push can land before
+          // setPictureMode returns, and the read-back is the one that counts.
+          final pushesBefore = _projector.pushCount;
           final ok = await _projector.setPictureMode(mode);
           if (!mounted || _batchCancelled) break;
           if (!ok) {
@@ -582,8 +585,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
             continue;
           }
           // Home Assistant's other values are stale until its next refresh:
-          // wait for a push with fresh ones before going on (HAOS, 2026-12-23).
-          final fresh = await _projector.waitForFreshState(after: _projector.pushCount, timeout: widget.freshStateWait);
+          // wait for its read-back push (the second after the request) before
+          // going on (HAOS, 2026-12-23/24).
+          final fresh = await _projector.waitForFreshState(after: pushesBefore, timeout: widget.freshStateWait);
           if (!fresh) appLogger.i('Calibration: no fresh projector state after switching to $mode; going on');
           if (!mounted || _batchCancelled) break;
           switched = true;

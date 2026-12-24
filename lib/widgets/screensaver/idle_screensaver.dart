@@ -63,13 +63,29 @@ class _IdleScreensaverState extends State<IdleScreensaver> {
   FocusNode? _previousFocus;
   bool _closed = false;
 
+  /// The fade to black has finished: everything under it is dropped, so nothing
+  /// animates or draws behind a black screen (slideshow, card, clock, drift).
+  bool _fullyBlack = false;
+
   @override
   void initState() {
     super.initState();
     _previousFocus = FocusManager.instance.primaryFocus;
+    // Shown already black (no fade to wait for).
+    _fullyBlack = widget.black;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focusNode.requestFocus();
     });
+  }
+
+  @override
+  void didUpdateWidget(IdleScreensaver oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.black) _fullyBlack = false;
+  }
+
+  void _onBlackFadeEnd() {
+    if (mounted && widget.black && !_fullyBlack) setState(() => _fullyBlack = true);
   }
 
   @override
@@ -129,39 +145,44 @@ class _IdleScreensaverState extends State<IdleScreensaver> {
         child: Focus(
           focusNode: _focusNode,
           onKeyEvent: _onKey,
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: 1),
-            duration: const Duration(seconds: 1),
-            curve: Curves.easeOut,
-            builder: (context, opacity, child) => Opacity(opacity: opacity, child: child),
-            child: ColoredBox(
-              color: Colors.black,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 1600),
-                    child: film == null
-                        ? const SizedBox.expand(key: ValueKey('idle_screensaver_empty'))
-                        : _FilmView(key: ValueKey('idle_film_${film.item.globalKey}'), film: film, scale: s),
-                  ),
-                  Positioned(
-                    top: 32 * s,
-                    right: 44 * s,
-                    child: ScreensaverCornerClock(clock: widget.clock),
-                  ),
-                  // The long-run fade to black covers everything, clock too.
-                  IgnorePointer(
-                    child: AnimatedOpacity(
-                      opacity: widget.black ? 1 : 0,
-                      duration: const Duration(seconds: 8),
-                      child: const ColoredBox(color: Colors.black),
+          // Once fully black only a plain black box is left (same Focus, so the
+          // keys still close it).
+          child: _fullyBlack
+              ? const ColoredBox(key: ValueKey('idle_screensaver_black'), color: Colors.black, child: SizedBox.expand())
+              : TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(seconds: 1),
+                  curve: Curves.easeOut,
+                  builder: (context, opacity, child) => Opacity(opacity: opacity, child: child),
+                  child: ColoredBox(
+                    color: Colors.black,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 1600),
+                          child: film == null
+                              ? const SizedBox.expand(key: ValueKey('idle_screensaver_empty'))
+                              : _FilmView(key: ValueKey('idle_film_${film.item.globalKey}'), film: film, scale: s),
+                        ),
+                        Positioned(
+                          top: 32 * s,
+                          right: 44 * s,
+                          child: ScreensaverCornerClock(clock: widget.clock),
+                        ),
+                        // The long-run fade to black covers everything, clock too.
+                        IgnorePointer(
+                          child: AnimatedOpacity(
+                            opacity: widget.black ? 1 : 0,
+                            duration: const Duration(seconds: 8),
+                            onEnd: _onBlackFadeEnd,
+                            child: const ColoredBox(color: Colors.black),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
+                ),
         ),
       ),
     );

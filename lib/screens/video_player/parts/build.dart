@@ -297,183 +297,199 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
             onPointerHover: (_) => _pausedScreensaver.noteActivity(),
             child: Stack(
               children: [
-                // macOS PiP placeholder — video is in PiP window, show background with icon
-                // Placed before Video so controls render on top
-                if (Platform.isMacOS) const VideoPlayerMacPipPlaceholder(),
-                _wrapOldSchool(
-                  context,
-                  Center(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final newSize = Size(constraints.maxWidth, constraints.maxHeight);
-                        _scheduleVideoLayoutUpdate(newSize);
+                // Everything under the paused screensaver stops animating while
+                // it shows (PLAN_SHA_103 fix); the paused video is still anyway. A plain
+                // (not positioned) child, so the layers size exactly as before.
+                ScreensaverCover(
+                  covering: _pausedScreensaver,
+                  offstage: false,
+                  child: Stack(
+                    children: [
+                      // macOS PiP placeholder — video is in PiP window, show background with icon
+                      // Placed before Video so controls render on top
+                      if (Platform.isMacOS) const VideoPlayerMacPipPlaceholder(),
+                      _wrapOldSchool(
+                        context,
+                        Center(
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final newSize = Size(constraints.maxWidth, constraints.maxHeight);
+                              _scheduleVideoLayoutUpdate(newSize);
 
-                        var authority = (canControlPlayback: true, canNavigateMediaItems: true);
-                        try {
-                          authority = context
-                              .select<WatchTogetherProvider, ({bool canControlPlayback, bool canNavigateMediaItems})>(
-                                (wt) => (
-                                  canControlPlayback: !wt.isInSession || wt.canControl(),
-                                  canNavigateMediaItems: !wt.isInSession || wt.isHost,
-                                ),
+                              var authority = (canControlPlayback: true, canNavigateMediaItems: true);
+                              try {
+                                authority = context
+                                    .select<
+                                      WatchTogetherProvider,
+                                      ({bool canControlPlayback, bool canNavigateMediaItems})
+                                    >(
+                                      (wt) => (
+                                        canControlPlayback: !wt.isInSession || wt.canControl(),
+                                        canNavigateMediaItems: !wt.isInSession || wt.isHost,
+                                      ),
+                                    );
+                              } catch (_) {
+                                // Watch Together is optional outside the main app shell.
+                              }
+                              if (_lastMediaControlAuthority != authority) {
+                                _lastMediaControlAuthority = authority;
+                                WidgetsBinding.instance.addPostFrameCallback((_) {
+                                  if (mounted) unawaited(_mediaControls.syncAvailability());
+                                });
+                              }
+
+                              // The screen answers next/previous once for every entry
+                              // point; the buttons add only the in-flight and room
+                              // authority gates so a control cannot look live while it
+                              // does nothing. Live TV is never room-bound, and its zap
+                              // debounces itself through the transition gate.
+                              // Old School never skips to another item (PLAN_SHA_21).
+                              final canNavigateItems =
+                                  !widget.isOldSchool && (widget.isLive || authority.canNavigateMediaItems);
+                              final onNext = _hasNextItem && !_episode.isLoadingNext && canNavigateItems
+                                  ? _navigateToNextItem
+                                  : null;
+                              final onPrevious = _hasPreviousItem && canNavigateItems ? _navigateToPreviousItem : null;
+                              // IPTV draws its own banner over the picture.
+                              final showControls = !widget.isIptv && (!widget.isOldSchool || _os.fullScreen);
+
+                              final sourceAudioTracks = _currentMediaInfo?.audioTracks ?? const <MediaAudioTrack>[];
+                              final sourceSubtitleSidecars = _sourceSubtitleSidecarsForControls();
+                              final sourceSubtitleTracks = _sourceSubtitleTracksForControls();
+
+                              return Video(
+                                player: player!,
+                                hasFirstFrame: _firstFrame.uiReady,
+                                controls: !showControls
+                                    ? null
+                                    : (context) => PlayerVideoControls(
+                                        player: player!,
+                                        volumeController: _volumeController!,
+                                        metadata: _currentMetadata,
+                                        onNext: onNext,
+                                        onPrevious: onPrevious,
+                                        availableVersions: _availableVersions,
+                                        selectedMediaIndex: _effectiveSelectedMediaIndex,
+                                        selectedQualityPreset: _selectedQualityPreset,
+                                        serverSupportsTranscoding: _serverSupportsTranscoding,
+                                        isTranscoding: _isTranscoding,
+                                        serverConversion: _playbackSession?.context.result.serverConversion,
+                                        isOfflinePlayback: _isOfflinePlayback,
+                                        sourceAudioTracks: sourceAudioTracks,
+                                        selectedAudioStreamId: _selectedAudioStreamId,
+                                        sourceSubtitleTracks: sourceSubtitleTracks,
+                                        selectedSubtitleChoice: _selectedSourceSubtitleChoiceForControls(
+                                          sourceSubtitleTracks,
+                                        ),
+                                        selectedSecondarySubtitleStreamId:
+                                            _playbackSession?.subtitleSelection.secondarySourceStreamId,
+                                        sourceSubtitleSidecars: sourceSubtitleSidecars,
+                                        sourcePartId: _currentMediaInfo?.partId,
+                                        onPlaybackSourceChanged: _switchPlaybackSource,
+                                        onTogglePIPMode: _togglePIPMode,
+                                        boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
+                                        videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
+                                        onCycleBoxFitMode: _visualEffects.cycleBoxFitMode,
+                                        onVideoZoomChanged: _visualEffects.setZoom,
+                                        onZoomIn: _visualEffects.zoomIn,
+                                        onZoomOut: _visualEffects.zoomOut,
+                                        onResetVideoZoom: _visualEffects.resetZoom,
+                                        onCycleAudioTrack: _cycleAudioTrack,
+                                        onCycleSubtitleTrack: _cycleSubtitleTrack,
+                                        onAudioTrackChanged: _onAudioTrackChanged,
+                                        onSubtitleTrackChanged: _onSubtitleTrackChanged,
+                                        onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
+                                        onSeekRequested: _seekPlayback,
+                                        onRateRequested: _setPlaybackRate,
+                                        onPlayPauseRequested: _handleControlsTransport,
+                                        onBack: widget.isOldSchool ? _oldSchoolHeaderBack : _handleBackButton,
+                                        onCreditsStartChanged: (start) => _creditsStart = start,
+                                        onReachedEnd: ({skipAutoPlayCountdown = false}) =>
+                                            _onVideoCompleted(true, skipAutoPlayCountdown: skipAutoPlayCountdown),
+                                        canControl: authority.canControlPlayback,
+                                        canNavigateMediaItems: authority.canNavigateMediaItems && !widget.isOldSchool,
+                                        hasFirstFrame: _firstFrame.uiReady,
+                                        playNextFocusNode: _episode.showPlayNextDialog
+                                            ? _playNextConfirmFocusNode
+                                            : null,
+                                        playbackPromptOpen: _showStillWatchingPrompt,
+                                        chromeController: _chromeController,
+                                        shaderService: _shaderService,
+                                        // ignore: no-empty-block - state update triggers rebuild to reflect shader change
+                                        onShaderChanged: () => _setPlayerState(() {}),
+                                        thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true
+                                            ? _getThumbnailData
+                                            : null,
+                                        isLive: widget.isLive,
+                                        liveChannelName: _live.channelName,
+                                        captureBuffer: _live.captureBuffer,
+                                        isAtLiveEdge: _live.atLiveEdge,
+                                        liveEpochForPosition: widget.isLive ? _liveEpochForPosition : null,
+                                        onLiveSeek: _live.captureBuffer != null ? _seekLiveToEpoch : null,
+                                        onLiveSeekBy: _live.captureBuffer != null ? _liveSeek.seekBy : null,
+                                        onJumpToLive: _live.captureBuffer != null && !_live.atLiveEdge
+                                            ? _jumpToLiveEdge
+                                            : null,
+                                        isAmbientLightingEnabled: _ambientLightingService?.isEnabled ?? false,
+                                        onToggleAmbientLighting: _ambientLightingService?.isSupported == true
+                                            ? _visualEffects.toggleAmbientLighting
+                                            : null,
+                                        toastController: _toastController,
+                                        oldSchool: widget.isOldSchool ? _oldSchoolControls : null,
+                                        posterCorner: posterCorner,
+                                      ),
                               );
-                        } catch (_) {
-                          // Watch Together is optional outside the main app shell.
-                        }
-                        if (_lastMediaControlAuthority != authority) {
-                          _lastMediaControlAuthority = authority;
-                          WidgetsBinding.instance.addPostFrameCallback((_) {
-                            if (mounted) unawaited(_mediaControls.syncAvailability());
-                          });
-                        }
-
-                        // The screen answers next/previous once for every entry
-                        // point; the buttons add only the in-flight and room
-                        // authority gates so a control cannot look live while it
-                        // does nothing. Live TV is never room-bound, and its zap
-                        // debounces itself through the transition gate.
-                        // Old School never skips to another item (PLAN_SHA_21).
-                        final canNavigateItems =
-                            !widget.isOldSchool && (widget.isLive || authority.canNavigateMediaItems);
-                        final onNext = _hasNextItem && !_episode.isLoadingNext && canNavigateItems
-                            ? _navigateToNextItem
-                            : null;
-                        final onPrevious = _hasPreviousItem && canNavigateItems ? _navigateToPreviousItem : null;
-                        // IPTV draws its own banner over the picture.
-                        final showControls = !widget.isIptv && (!widget.isOldSchool || _os.fullScreen);
-
-                        final sourceAudioTracks = _currentMediaInfo?.audioTracks ?? const <MediaAudioTrack>[];
-                        final sourceSubtitleSidecars = _sourceSubtitleSidecarsForControls();
-                        final sourceSubtitleTracks = _sourceSubtitleTracksForControls();
-
-                        return Video(
-                          player: player!,
+                            },
+                          ),
+                        ),
+                      ),
+                      // The poster corner over a film or episode; Old School puts its
+                      // own in the page.
+                      if (posterCorner && !widget.isOldSchool) _posterCorner(),
+                      // Netflix-style auto-play overlay (hidden in PiP mode)
+                      VideoPlayerPlayNextOverlay(
+                        visible: _episode.showPlayNextDialog,
+                        nextEpisode: _episode.next,
+                        autoPlayCountdown: _episode.autoPlayCountdown,
+                        cancelFocusNode: _playNextCancelFocusNode,
+                        confirmFocusNode: _playNextConfirmFocusNode,
+                        chromeController: _chromeController,
+                        onCancel: _cancelAutoPlay,
+                        onPlayNext: _playNext,
+                      ),
+                      // "Still watching?" overlay (hidden in PiP mode)
+                      VideoPlayerStillWatchingOverlay(
+                        visible: _showStillWatchingPrompt,
+                        countdown: _stillWatchingCountdown,
+                        pauseFocusNode: _stillWatchingPauseFocusNode,
+                        continueFocusNode: _stillWatchingContinueFocusNode,
+                        chromeController: _chromeController,
+                        onPause: _onStillWatchingPause,
+                        onContinue: _onStillWatchingContinue,
+                      ),
+                      // Fork: "Upgrade Ready" with Switch now (local/plans/new-copy-toast.md).
+                      VideoPlayerUpgradeReadyOverlay(
+                        message: _upgradeNotice,
+                        notNowFocusNode: _upgradeNotNowFocusNode,
+                        switchFocusNode: _upgradeSwitchFocusNode,
+                        chromeController: _chromeController,
+                        onNotNow: _hideUpgradeNotice,
+                        onSwitch: () => unawaited(_switchToUpgradedCopy()),
+                      ),
+                      // Buffering indicator (also shows during initial load, but not when exiting)
+                      // Hidden in PiP mode
+                      // IPTV in the corner shows its own, inside the window.
+                      if (!widget.isIptv || _iptv.fullScreen)
+                        VideoPlayerBufferingOverlay(
+                          isBuffering: _isBuffering,
                           hasFirstFrame: _firstFrame.uiReady,
-                          controls: !showControls
-                              ? null
-                              : (context) => PlayerVideoControls(
-                                  player: player!,
-                                  volumeController: _volumeController!,
-                                  metadata: _currentMetadata,
-                                  onNext: onNext,
-                                  onPrevious: onPrevious,
-                                  availableVersions: _availableVersions,
-                                  selectedMediaIndex: _effectiveSelectedMediaIndex,
-                                  selectedQualityPreset: _selectedQualityPreset,
-                                  serverSupportsTranscoding: _serverSupportsTranscoding,
-                                  isTranscoding: _isTranscoding,
-                                  serverConversion: _playbackSession?.context.result.serverConversion,
-                                  isOfflinePlayback: _isOfflinePlayback,
-                                  sourceAudioTracks: sourceAudioTracks,
-                                  selectedAudioStreamId: _selectedAudioStreamId,
-                                  sourceSubtitleTracks: sourceSubtitleTracks,
-                                  selectedSubtitleChoice: _selectedSourceSubtitleChoiceForControls(
-                                    sourceSubtitleTracks,
-                                  ),
-                                  selectedSecondarySubtitleStreamId:
-                                      _playbackSession?.subtitleSelection.secondarySourceStreamId,
-                                  sourceSubtitleSidecars: sourceSubtitleSidecars,
-                                  sourcePartId: _currentMediaInfo?.partId,
-                                  onPlaybackSourceChanged: _switchPlaybackSource,
-                                  onTogglePIPMode: _togglePIPMode,
-                                  boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
-                                  videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
-                                  onCycleBoxFitMode: _visualEffects.cycleBoxFitMode,
-                                  onVideoZoomChanged: _visualEffects.setZoom,
-                                  onZoomIn: _visualEffects.zoomIn,
-                                  onZoomOut: _visualEffects.zoomOut,
-                                  onResetVideoZoom: _visualEffects.resetZoom,
-                                  onCycleAudioTrack: _cycleAudioTrack,
-                                  onCycleSubtitleTrack: _cycleSubtitleTrack,
-                                  onAudioTrackChanged: _onAudioTrackChanged,
-                                  onSubtitleTrackChanged: _onSubtitleTrackChanged,
-                                  onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
-                                  onSeekRequested: _seekPlayback,
-                                  onRateRequested: _setPlaybackRate,
-                                  onPlayPauseRequested: _handleControlsTransport,
-                                  onBack: widget.isOldSchool ? _oldSchoolHeaderBack : _handleBackButton,
-                                  onCreditsStartChanged: (start) => _creditsStart = start,
-                                  onReachedEnd: ({skipAutoPlayCountdown = false}) =>
-                                      _onVideoCompleted(true, skipAutoPlayCountdown: skipAutoPlayCountdown),
-                                  canControl: authority.canControlPlayback,
-                                  canNavigateMediaItems: authority.canNavigateMediaItems && !widget.isOldSchool,
-                                  hasFirstFrame: _firstFrame.uiReady,
-                                  playNextFocusNode: _episode.showPlayNextDialog ? _playNextConfirmFocusNode : null,
-                                  playbackPromptOpen: _showStillWatchingPrompt,
-                                  chromeController: _chromeController,
-                                  shaderService: _shaderService,
-                                  // ignore: no-empty-block - state update triggers rebuild to reflect shader change
-                                  onShaderChanged: () => _setPlayerState(() {}),
-                                  thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true
-                                      ? _getThumbnailData
-                                      : null,
-                                  isLive: widget.isLive,
-                                  liveChannelName: _live.channelName,
-                                  captureBuffer: _live.captureBuffer,
-                                  isAtLiveEdge: _live.atLiveEdge,
-                                  liveEpochForPosition: widget.isLive ? _liveEpochForPosition : null,
-                                  onLiveSeek: _live.captureBuffer != null ? _seekLiveToEpoch : null,
-                                  onLiveSeekBy: _live.captureBuffer != null ? _liveSeek.seekBy : null,
-                                  onJumpToLive: _live.captureBuffer != null && !_live.atLiveEdge
-                                      ? _jumpToLiveEdge
-                                      : null,
-                                  isAmbientLightingEnabled: _ambientLightingService?.isEnabled ?? false,
-                                  onToggleAmbientLighting: _ambientLightingService?.isSupported == true
-                                      ? _visualEffects.toggleAmbientLighting
-                                      : null,
-                                  toastController: _toastController,
-                                  oldSchool: widget.isOldSchool ? _oldSchoolControls : null,
-                                  posterCorner: posterCorner,
-                                ),
-                        );
-                      },
-                    ),
+                          isExiting: _isExiting,
+                        ),
+                      // Watch Together overlays (isolated from video surface repaints)
+                      const VideoPlayerWatchTogetherOverlays(),
+                    ],
                   ),
                 ),
-                // The poster corner over a film or episode; Old School puts its
-                // own in the page.
-                if (posterCorner && !widget.isOldSchool) _posterCorner(),
-                // Netflix-style auto-play overlay (hidden in PiP mode)
-                VideoPlayerPlayNextOverlay(
-                  visible: _episode.showPlayNextDialog,
-                  nextEpisode: _episode.next,
-                  autoPlayCountdown: _episode.autoPlayCountdown,
-                  cancelFocusNode: _playNextCancelFocusNode,
-                  confirmFocusNode: _playNextConfirmFocusNode,
-                  chromeController: _chromeController,
-                  onCancel: _cancelAutoPlay,
-                  onPlayNext: _playNext,
-                ),
-                // "Still watching?" overlay (hidden in PiP mode)
-                VideoPlayerStillWatchingOverlay(
-                  visible: _showStillWatchingPrompt,
-                  countdown: _stillWatchingCountdown,
-                  pauseFocusNode: _stillWatchingPauseFocusNode,
-                  continueFocusNode: _stillWatchingContinueFocusNode,
-                  chromeController: _chromeController,
-                  onPause: _onStillWatchingPause,
-                  onContinue: _onStillWatchingContinue,
-                ),
-                // Fork: "Upgrade Ready" with Switch now (local/plans/new-copy-toast.md).
-                VideoPlayerUpgradeReadyOverlay(
-                  message: _upgradeNotice,
-                  notNowFocusNode: _upgradeNotNowFocusNode,
-                  switchFocusNode: _upgradeSwitchFocusNode,
-                  chromeController: _chromeController,
-                  onNotNow: _hideUpgradeNotice,
-                  onSwitch: () => unawaited(_switchToUpgradedCopy()),
-                ),
-                // Buffering indicator (also shows during initial load, but not when exiting)
-                // Hidden in PiP mode
-                // IPTV in the corner shows its own, inside the window.
-                if (!widget.isIptv || _iptv.fullScreen)
-                  VideoPlayerBufferingOverlay(
-                    isBuffering: _isBuffering,
-                    hasFirstFrame: _firstFrame.uiReady,
-                    isExiting: _isExiting,
-                  ),
-                // Watch Together overlays (isolated from video surface repaints)
-                const VideoPlayerWatchTogetherOverlays(),
                 // After a long pause: title, poster, times over a slideshow of
                 // what was watched (PLAN_SHA_102).
                 if (_pausedScreensaver.value && player != null) _buildPausedScreensaver(),

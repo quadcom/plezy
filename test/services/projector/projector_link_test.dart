@@ -91,13 +91,39 @@ void main() {
     expect(link.pictureModes, ['Reference', 'TV']);
   });
 
-  test('fresh values mean a later push that carries Dynamic Control', () async {
+  test('fresh values mean the read-back: the second push after the request', () async {
     link.handle({'pictureMode': 'TV', 'dynamicControl': 'limited'});
-    final after = link.pushCount;
-    final wait = link.waitForFreshState(after: after, timeout: const Duration(seconds: 1));
-    link.handle({'pictureMode': 'TV'});
-    link.handle({'pictureMode': 'TV', 'dynamicControl': 'full'});
+    final before = link.pushCount;
+    final wait = link.waitForFreshState(after: before, timeout: const Duration(seconds: 1));
+    // "Accepted": the asked mode at once, Dynamic Control still the old one.
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'limited'});
+    // Read back after HA refreshed the projector.
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'full'});
     expect(await wait, isTrue);
     expect(await link.waitForFreshState(after: link.pushCount, timeout: const Duration(milliseconds: 20)), isFalse);
+  });
+
+  test('only the "accepted" push is not fresh yet: times out', () async {
+    link.handle({'pictureMode': 'TV', 'dynamicControl': 'limited'});
+    final before = link.pushCount;
+    final wait = link.waitForFreshState(after: before, timeout: const Duration(milliseconds: 50));
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'limited'});
+    expect(await wait, isFalse);
+  });
+
+  test('a read-back with the same fields as the accepted push still counts', () async {
+    link.handle({'pictureMode': 'TV', 'dynamicControl': 'limited'});
+    final before = link.pushCount;
+    final wait = link.waitForFreshState(after: before, timeout: const Duration(seconds: 1));
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'limited'});
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'limited'});
+    expect(await wait, isTrue);
+  });
+
+  test('both pushes already in before waiting starts: true at once', () async {
+    final before = link.pushCount;
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'limited'});
+    link.handle({'pictureMode': 'Reference', 'dynamicControl': 'off'});
+    expect(await link.waitForFreshState(after: before, timeout: const Duration(milliseconds: 20)), isTrue);
   });
 }

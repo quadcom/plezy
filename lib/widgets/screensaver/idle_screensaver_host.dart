@@ -63,6 +63,13 @@ class IdleScreensaverHost extends StatefulWidget {
   final GlobalKey<NavigatorState> navigatorKey;
   final IdleScreensaverRouteTracker routes;
 
+  /// True once the screensaver has faded in and covers the screen; the page
+  /// under it sleeps meanwhile (ScreensaverCover in the profile navigator).
+  static final ValueNotifier<bool> covering = ValueNotifier<bool>(false);
+
+  /// How long the screensaver's fade-in takes before it fully covers the page.
+  static const Duration coverAfter = Duration(milliseconds: 1200);
+
   @override
   State<IdleScreensaverHost> createState() => _IdleScreensaverHostState();
 }
@@ -81,6 +88,7 @@ class _IdleScreensaverHostState extends State<IdleScreensaverHost> with WidgetsB
   final Map<String, IdleScreensaverFilm> _loaded = {};
   IdleScreensaverFilm? _film;
   Timer? _filmTimer;
+  Timer? _coverTimer;
   int _session = 0;
 
   @override
@@ -102,6 +110,8 @@ class _IdleScreensaverHostState extends State<IdleScreensaverHost> with WidgetsB
     IdleScreensaverInhibitor.holders.removeListener(_onInhibitorsChanged);
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
     HardwareKeyboard.instance.removeHandler(_onKey);
+    _coverTimer?.cancel();
+    IdleScreensaverHost.covering.value = false;
     _endSession();
     _controller.removeListener(_onShowingChanged);
     _controller.dispose();
@@ -167,9 +177,14 @@ class _IdleScreensaverHostState extends State<IdleScreensaverHost> with WidgetsB
   // --- what ---
 
   void _onShowingChanged() {
+    _coverTimer?.cancel();
     if (_controller.value) {
+      _coverTimer = Timer(IdleScreensaverHost.coverAfter, () {
+        if (mounted && _controller.value) IdleScreensaverHost.covering.value = true;
+      });
       unawaited(_beginSession());
     } else {
+      IdleScreensaverHost.covering.value = false;
       _endSession();
     }
     if (mounted) setState(() {});

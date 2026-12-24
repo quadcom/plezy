@@ -21,6 +21,7 @@ import '../services/scrub_preview_source.dart';
 import '../services/device_performance.dart';
 import '../media/media_kind.dart';
 import '../widgets/screensaver/idle_screensaver_inhibit.dart';
+import '../widgets/screensaver/screensaver_cover.dart';
 import '../widgets/screensaver/screensaver_frames.dart';
 import 'video_player/paused_screensaver_controller.dart';
 import 'video_player/widgets/paused_screensaver.dart';

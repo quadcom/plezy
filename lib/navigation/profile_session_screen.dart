@@ -31,6 +31,7 @@ import '../watch_together/providers/watch_together_provider.dart';
 import '../screens/video_player/video_mini_player.dart';
 import '../widgets/agent_control_scope.dart';
 import '../widgets/screensaver/idle_screensaver_host.dart';
+import '../widgets/screensaver/screensaver_cover.dart';
 import 'profile_navigation_scope.dart';
 import 'settings_shortcut.dart';
 
@@ -320,15 +321,20 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
             settingsRoutes: _settingsRouteTracker,
             child: Stack(
               children: [
-                Navigator(
-                  key: _navigatorKey,
-                  observers: [
-                    _routeObserver,
-                    _settingsRouteTracker,
-                    _idleScreensaverRoutes,
-                    BackKeySuppressorObserver(),
-                  ],
-                  onGenerateRoute: _onGenerateRoute,
+                // Asleep (no animations, not painted) while the idle
+                // screensaver covers it.
+                ScreensaverCover(
+                  covering: IdleScreensaverHost.covering,
+                  child: Navigator(
+                    key: _navigatorKey,
+                    observers: [
+                      _routeObserver,
+                      _settingsRouteTracker,
+                      _idleScreensaverRoutes,
+                      BackKeySuppressorObserver(),
+                    ],
+                    onGenerateRoute: _onGenerateRoute,
+                  ),
                 ),
                 // A video kept playing after Back (PC and tablets).
                 const Positioned.fill(child: VideoMiniPlayerLayer()),

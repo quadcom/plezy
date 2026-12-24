@@ -177,12 +177,16 @@ class ProjectorLink {
   final ValueNotifier<int> _pushes = ValueNotifier(0);
 
   /// After a picture-mode change Home Assistant's other values (Dynamic
-  /// Control) are stale until its next refresh: waits (at most [timeout]) for
-  /// a push after [after] (a [pushCount]) that carries a Dynamic Control
-  /// value. True when one came; the simulated projector is always fresh.
+  /// Control) are stale until its next refresh. HA answers a projectorSet with
+  /// two pushes (HAOS, 2026-12-24): the first says "accepted" (the asked mode
+  /// at once, Dynamic Control still the old mode's), the second is the read-back
+  /// after it refreshed the projector, sent even when nothing changed. So this
+  /// waits (at most [timeout]) for the SECOND push after [after] - a
+  /// [pushCount] taken before the request was sent - carrying a Dynamic Control
+  /// value. True when it came; the simulated projector is always fresh.
   Future<bool> waitForFreshState({required int after, Duration timeout = const Duration(seconds: 35)}) async {
     if (simulated) return true;
-    bool fresh() => _pushCount > after && state.value?.dynamicControl != null;
+    bool fresh() => _pushCount >= after + 2 && state.value?.dynamicControl != null;
     if (fresh()) return true;
     final completer = Completer<bool>();
     void listener() {

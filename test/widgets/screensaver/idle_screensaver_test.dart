@@ -5,6 +5,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/widgets/screensaver/idle_screensaver.dart';
+import 'package:plezy/widgets/screensaver/screensaver_info_card.dart';
+import 'package:plezy/widgets/screensaver/screensaver_slideshow.dart';
 
 MediaItem _film({int? viewOffsetMs}) => MediaItem.jellyfin(
   id: 'm1',
@@ -96,6 +98,51 @@ void main() {
     testWidgets('a click closes it', (tester) async {
       final h = await _pump(tester, _film());
       await tester.tapAt(const Offset(200, 200));
+      expect(h.dismissed, 1);
+      await _unmount(tester);
+    });
+
+    testWidgets('after the fade to black nothing is left animating or drawing under it', (tester) async {
+      final h = _Harness();
+      Widget app(bool black) => MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              IdleScreensaver(
+                film: IdleScreensaverFilm(item: _film()),
+                black: black,
+                clock: () => DateTime(2026, 12, 23, 22, 15),
+                onDismiss: () => h.dismissed++,
+                onOpen: h.opened.add,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpWidget(app(false));
+      await tester.pump(const Duration(milliseconds: 1800));
+      expect(find.text('The Electric State'), findsOneWidget);
+
+      await tester.pumpWidget(app(true));
+      // Mid-fade the card is still there under the black.
+      await tester.pump(const Duration(seconds: 4));
+      expect(find.text('The Electric State'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('idle_screensaver_black')), findsOneWidget);
+      expect(find.text('The Electric State'), findsNothing);
+      expect(find.byType(ScreensaverSlideshow), findsNothing);
+      expect(find.byType(ScreensaverCornerClock), findsNothing);
+      // No ticker left: the tree settles (the slideshow's endless pan would not).
+      await tester.pumpAndSettle(
+        const Duration(milliseconds: 100),
+        EnginePhase.sendSemanticsUpdate,
+        const Duration(seconds: 5),
+      );
+      expect(tester.binding.hasScheduledFrame, isFalse);
+
+      // Keys still reach it and close it.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       expect(h.dismissed, 1);
       await _unmount(tester);
     });
