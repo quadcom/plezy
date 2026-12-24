@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Изчакване на ${name}…",
+    "cantReach": "Няма връзка с ${name}",
+    "yourServer": "вашия сървър",
+    "tryingAgainIn": "Нов опит след",
+    "secondsUnit": "с",
+    "tryingNow": "Опит сега…",
+    "reasonNoNetwork": "Устройството няма мрежова връзка.",
+    "reasonNoServer": "Сървърът не отговаря. Може да се рестартира или да е изключен.",
+    "reasonSignIn": "Сървърът отказа влизането. Проверете профила си в Настройки.",
+    "tryNow": "Опитай сега"
+  },
   "auth": {
     "connectToMediaBrowser": "Свържи се с ${product}",
     "quickConnect": "Quick Connect",

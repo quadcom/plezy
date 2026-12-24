@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Väntar på ${name}…",
+    "cantReach": "Kan inte nå ${name}",
+    "yourServer": "din server",
+    "tryingAgainIn": "Försöker igen om",
+    "secondsUnit": "s",
+    "tryingNow": "Försöker nu…",
+    "reasonNoNetwork": "Enheten har ingen nätverksanslutning.",
+    "reasonNoServer": "Servern svarar inte. Den kanske startar om eller är avstängd.",
+    "reasonSignIn": "Servern nekade inloggningen. Kontrollera ditt konto i Inställningar.",
+    "tryNow": "Försök nu"
+  },
   "auth": {
     "connectToMediaBrowser": "Anslut till ${product}",
     "quickConnect": "Quick Connect",

@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Waiting for ${name}…",
+    "cantReach": "Can't reach ${name}",
+    "yourServer": "your server",
+    "tryingAgainIn": "Trying again in",
+    "secondsUnit": "s",
+    "tryingNow": "Trying now…",
+    "reasonNoNetwork": "This device has no network connection.",
+    "reasonNoServer": "The server isn't answering. It may be restarting or turned off.",
+    "reasonSignIn": "The server turned down the sign-in. Check your account in Settings.",
+    "tryNow": "Try now"
+  },
   "auth": {
     "connectToMediaBrowser": "Connect to ${product}",
     "quickConnect": "Quick Connect",

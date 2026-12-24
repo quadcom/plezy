@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} kutilmoqda…",
+    "cantReach": "${name} bilan aloqa yo‘q",
+    "yourServer": "serveringiz",
+    "tryingAgainIn": "Qayta urinish:",
+    "secondsUnit": "s",
+    "tryingNow": "Hozir urinilmoqda…",
+    "reasonNoNetwork": "Bu qurilmada tarmoq aloqasi yo‘q.",
+    "reasonNoServer": "Server javob bermayapti. U qayta ishga tushayotgan yoki o‘chirilgan bo‘lishi mumkin.",
+    "reasonSignIn": "Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.",
+    "tryNow": "Hozir urinish"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}ga ulanish",
     "quickConnect": "Tezkor ulanish",

@@ -40,6 +40,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ru app = _Translations$app$ru._(_root);
+	@override late final _Translations$serverRetry$ru serverRetry = _Translations$serverRetry$ru._(_root);
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 	@override late final _Translations$common$ru common = _Translations$common$ru._(_root);
 	@override late final _Translations$screens$ru screens = _Translations$screens$ru._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$ru extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$ru extends Translations$serverRetry$en {
+	_Translations$serverRetry$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Ожидание ${name}…';
+	@override String cantReach({required Object name}) => 'Нет связи с ${name}';
+	@override String get yourServer => 'ваш сервер';
+	@override String get tryingAgainIn => 'Повтор через';
+	@override String get secondsUnit => 'с';
+	@override String get tryingNow => 'Подключение…';
+	@override String get reasonNoNetwork => 'У устройства нет подключения к сети.';
+	@override String get reasonNoServer => 'Сервер не отвечает. Возможно, он перезапускается или выключен.';
+	@override String get reasonSignIn => 'Сервер отклонил вход. Проверьте учётную запись в настройках.';
+	@override String get tryNow => 'Повторить';
 }
 
 // Path: auth
@@ -3101,6 +3121,16 @@ extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Ожидание ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Нет связи с ${name}',
+			'serverRetry.yourServer' => 'ваш сервер',
+			'serverRetry.tryingAgainIn' => 'Повтор через',
+			'serverRetry.secondsUnit' => 'с',
+			'serverRetry.tryingNow' => 'Подключение…',
+			'serverRetry.reasonNoNetwork' => 'У устройства нет подключения к сети.',
+			'serverRetry.reasonNoServer' => 'Сервер не отвечает. Возможно, он перезапускается или выключен.',
+			'serverRetry.reasonSignIn' => 'Сервер отклонил вход. Проверьте учётную запись в настройках.',
+			'serverRetry.tryNow' => 'Повторить',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Подключиться к ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Использовать Quick Connect',
@@ -3602,6 +3632,8 @@ extension on TranslationsRu {
 			'fileInfo.packetLength' => 'Длина пакета',
 			'fileInfo.filePresent' => 'Файл присутствует',
 			'fileInfo.fileReadable' => 'Доступен для чтения сервером',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Путь потока',
 			'fileInfo.optimizedForStreaming' => 'Оптимизировано для потоковой передачи',
 			'fileInfo.has64bitOffsets' => '64-битные смещения',
@@ -3612,8 +3644,6 @@ extension on TranslationsRu {
 			'fileInfo.optimizationTarget' => 'Цель оптимизации',
 			'fileInfo.deletedAt' => 'Удалено',
 			'fileInfo.remoteSource' => 'Удалённый источник',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Бесконечный поток',
 			'fileInfo.directPlay' => 'Прямое воспроизведение',
 			'fileInfo.directStream' => 'Прямой поток',
@@ -4116,6 +4146,8 @@ extension on TranslationsRu {
 			'libraries.sortLabels.productionYear' => 'Год производства',
 			'libraries.sortLabels.runtime' => 'Длительность',
 			'libraries.sortLabels.officialRating' => 'Официальный рейтинг',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Дата премьеры',
 			'libraries.sortLabels.startDate' => 'Дата начала',
 			'libraries.sortLabels.airTime' => 'Время эфира',
@@ -4126,8 +4158,6 @@ extension on TranslationsRu {
 			'libraries.sortLabels.size' => 'Размер',
 			'libraries.sortLabels.library' => 'Библиотека',
 			'about.title' => 'О приложении',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Лицензии открытого ПО',
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красивый клиент PlezyFin на Flutter',
@@ -4630,6 +4660,8 @@ extension on TranslationsRu {
 			'shaders.artcnnVariantDenoise' => 'Шумоподавление',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Шумоподавление + резкость',
 			'shaders.qualityFast' => 'Быстрый',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Высокое качество',
 			'shaders.mode' => 'Режим',
 			'shaders.importShader' => 'Импортировать шейдер',
@@ -4640,8 +4672,6 @@ extension on TranslationsRu {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Удалить "${name}"?',
 			'companionRemote.title' => 'Пульт управления',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Подключено к ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Неизвестное устройство',
 			'companionRemote.session.startingServer' => 'Запуск удалённого сервера...',
 			'companionRemote.session.hostAddress' => 'Адрес хоста',
@@ -5144,6 +5174,8 @@ extension on TranslationsRu {
 			'calibration.checklist.meterTitle' => 'Подключите измеритель и закройте приложения X-Rite или Calibrite',
 			'calibration.checklist.meterWhy' => 'Измеритель может использовать только одна программа одновременно.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Найдено: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '«Проверить снова» сначала скачает ArgyllCMS (${mb} МБ)',
 			'calibration.checklist.checkAgain' => 'Проверить снова',
 			'calibration.checklist.tripodWhy' => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.',
@@ -5154,8 +5186,6 @@ extension on TranslationsRu {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.',
 			'calibration.checklist.enhancersTitle' => 'Улучшения изображения выключены',
 			'calibration.checklist.enhancersWhy' => 'Они меняют тестовые поля, и Plezy исправил бы не то.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Цветовая температура D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — это белый, под который делают фильмы.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветовое пространство ${space}, гамма ${gamma}',

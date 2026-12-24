@@ -41,6 +41,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 
 	// Translations
 	@override late final _Translations$app$zh_Hant app = _Translations$app$zh_Hant._(_root);
+	@override late final _Translations$serverRetry$zh_Hant serverRetry = _Translations$serverRetry$zh_Hant._(_root);
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
 	@override late final _Translations$common$zh_Hant common = _Translations$common$zh_Hant._(_root);
 	@override late final _Translations$screens$zh_Hant screens = _Translations$screens$zh_Hant._(_root);
@@ -101,6 +102,25 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$zh_Hant extends Translations$serverRetry$zh {
+	_Translations$serverRetry$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '正在等待 ${name}…';
+	@override String cantReach({required Object name}) => '無法連線到 ${name}';
+	@override String get yourServer => '你的伺服器';
+	@override String get tryingAgainIn => '重試倒數';
+	@override String get secondsUnit => '秒';
+	@override String get tryingNow => '正在嘗試…';
+	@override String get reasonNoNetwork => '此裝置沒有網路連線。';
+	@override String get reasonNoServer => '伺服器沒有回應，可能正在重新啟動或已關閉。';
+	@override String get reasonSignIn => '伺服器拒絕登入，請在設定中檢查你的帳戶。';
+	@override String get tryNow => '立即重試';
 }
 
 // Path: auth
@@ -3072,6 +3092,16 @@ extension on TranslationsZhHant {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '正在等待 ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => '無法連線到 ${name}',
+			'serverRetry.yourServer' => '你的伺服器',
+			'serverRetry.tryingAgainIn' => '重試倒數',
+			'serverRetry.secondsUnit' => '秒',
+			'serverRetry.tryingNow' => '正在嘗試…',
+			'serverRetry.reasonNoNetwork' => '此裝置沒有網路連線。',
+			'serverRetry.reasonNoServer' => '伺服器沒有回應，可能正在重新啟動或已關閉。',
+			'serverRetry.reasonSignIn' => '伺服器拒絕登入，請在設定中檢查你的帳戶。',
+			'serverRetry.tryNow' => '立即重試',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '連線至 ${product}',
 			'auth.quickConnect' => '快速連線（Quick Connect）',
 			'auth.useQuickConnect' => '使用快速連線（Quick Connect）',
@@ -3573,6 +3603,8 @@ extension on TranslationsZhHant {
 			'fileInfo.packetLength' => '封包長度',
 			'fileInfo.filePresent' => '檔案存在',
 			'fileInfo.fileReadable' => '伺服器可讀取',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => '串流路徑',
 			'fileInfo.optimizedForStreaming' => '已最佳化串流播放',
 			'fileInfo.has64bitOffsets' => '具 64 位元偏移量',
@@ -3583,8 +3615,6 @@ extension on TranslationsZhHant {
 			'fileInfo.optimizationTarget' => '最佳化目標',
 			'fileInfo.deletedAt' => '已刪除',
 			'fileInfo.remoteSource' => '遠端來源',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '無限串流',
 			'fileInfo.directPlay' => '直接播放',
 			'fileInfo.directStream' => '直接串流',
@@ -4087,6 +4117,8 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.productionYear' => '製作年份',
 			'libraries.sortLabels.runtime' => '片長',
 			'libraries.sortLabels.officialRating' => '官方分級',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '首映日期',
 			'libraries.sortLabels.startDate' => '開始日期',
 			'libraries.sortLabels.airTime' => '播出時間',
@@ -4097,8 +4129,6 @@ extension on TranslationsZhHant {
 			'libraries.sortLabels.size' => '大小',
 			'libraries.sortLabels.library' => '媒體庫',
 			'about.title' => '關於',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => '開源授權條款',
 			'about.versionLabel' => ({required Object version}) => '版本 ${version}',
 			'about.appDescription' => '一款精美的 PlezyFin Flutter 用戶端',
@@ -4601,6 +4631,8 @@ extension on TranslationsZhHant {
 			'shaders.artcnnVariantDenoise' => '降噪',
 			'shaders.artcnnVariantDenoiseSharpen' => '降噪 + 銳化',
 			'shaders.qualityFast' => '快速',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => '高品質',
 			'shaders.mode' => '模式',
 			'shaders.importShader' => '匯入著色器',
@@ -4611,8 +4643,6 @@ extension on TranslationsZhHant {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '刪除「${name}」？',
 			'companionRemote.title' => '隨身遙控器',
 			'companionRemote.connectedTo' => ({required Object name}) => '已連線至 ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '未知裝置',
 			'companionRemote.session.startingServer' => '正在啟動遠端伺服器…',
 			'companionRemote.session.hostAddress' => '主機位址',
@@ -5115,6 +5145,8 @@ extension on TranslationsZhHant {
 			'calibration.checklist.meterTitle' => '接上校色器並關閉所有 X-Rite 或 Calibrite 應用程式',
 			'calibration.checklist.meterWhy' => '同一時間只有一個程式能使用校色器。',
 			'calibration.checklist.meterFound' => ({required Object name}) => '已找到：${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「重新檢查」會先下載 ArgyllCMS（${mb} MB）',
 			'calibration.checklist.checkAgain' => '重新檢查',
 			'calibration.checklist.tripodWhy' => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。',
@@ -5125,8 +5157,6 @@ extension on TranslationsZhHant {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control 會自行改變亮度，測量結果會出錯。',
 			'calibration.checklist.enhancersTitle' => '關閉畫面增強',
 			'calibration.checklist.enhancersWhy' => '它們會改變測試色塊，Plezy 會校正錯的東西。',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => '色溫 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 是電影製作所用的白色。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色彩空間 ${space}，伽瑪 ${gamma}',

@@ -40,6 +40,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$kk app = _Translations$app$kk._(_root);
+	@override late final _Translations$serverRetry$kk serverRetry = _Translations$serverRetry$kk._(_root);
 	@override late final _Translations$auth$kk auth = _Translations$auth$kk._(_root);
 	@override late final _Translations$common$kk common = _Translations$common$kk._(_root);
 	@override late final _Translations$screens$kk screens = _Translations$screens$kk._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$kk extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$kk extends Translations$serverRetry$en {
+	_Translations$serverRetry$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} күтілуде…';
+	@override String cantReach({required Object name}) => '${name} қолжетімсіз';
+	@override String get yourServer => 'серверіңіз';
+	@override String get tryingAgainIn => 'Қайта әрекет:';
+	@override String get secondsUnit => 'с';
+	@override String get tryingNow => 'Қазір тексерілуде…';
+	@override String get reasonNoNetwork => 'Бұл құрылғыда желі байланысы жоқ.';
+	@override String get reasonNoServer => 'Сервер жауап бермейді. Ол қайта іске қосылып жатқан немесе өшірулі болуы мүмкін.';
+	@override String get reasonSignIn => 'Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.';
+	@override String get tryNow => 'Қазір көру';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsKk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} күтілуде…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} қолжетімсіз',
+			'serverRetry.yourServer' => 'серверіңіз',
+			'serverRetry.tryingAgainIn' => 'Қайта әрекет:',
+			'serverRetry.secondsUnit' => 'с',
+			'serverRetry.tryingNow' => 'Қазір тексерілуде…',
+			'serverRetry.reasonNoNetwork' => 'Бұл құрылғыда желі байланысы жоқ.',
+			'serverRetry.reasonNoServer' => 'Сервер жауап бермейді. Ол қайта іске қосылып жатқан немесе өшірулі болуы мүмкін.',
+			'serverRetry.reasonSignIn' => 'Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.',
+			'serverRetry.tryNow' => 'Қазір көру',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} қосылу',
 			'auth.quickConnect' => 'Жылдам қосылу',
 			'auth.useQuickConnect' => 'Жылдам қосылуды пайдалану',
@@ -3582,6 +3612,8 @@ extension on TranslationsKk {
 			'fileInfo.packetLength' => 'Пакет ұзындығы',
 			'fileInfo.filePresent' => 'Файл бар',
 			'fileInfo.fileReadable' => 'Сервер оқи алады',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Ағын жолы',
 			'fileInfo.optimizedForStreaming' => 'Ағынды беру үшін оңтайландырылған',
 			'fileInfo.has64bitOffsets' => '64-биттік ығысулар',
@@ -3592,8 +3624,6 @@ extension on TranslationsKk {
 			'fileInfo.optimizationTarget' => 'Оңтайландыру мақсаты',
 			'fileInfo.deletedAt' => 'Өшірілген',
 			'fileInfo.remoteSource' => 'Қашықтағы дереккөз',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Шексіз ағын',
 			'fileInfo.directPlay' => 'Тікелей ойнату',
 			'fileInfo.directStream' => 'Тікелей ағын',
@@ -4096,6 +4126,8 @@ extension on TranslationsKk {
 			'libraries.sortLabels.productionYear' => 'Шығарылған жылы',
 			'libraries.sortLabels.runtime' => 'Ұзақтығы',
 			'libraries.sortLabels.officialRating' => 'Ресми рейтинг',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Премьера күні',
 			'libraries.sortLabels.startDate' => 'Басталған күні',
 			'libraries.sortLabels.airTime' => 'Эфир уақыты',
@@ -4106,8 +4138,6 @@ extension on TranslationsKk {
 			'libraries.sortLabels.size' => 'Көлемі',
 			'libraries.sortLabels.library' => 'Кітапхана',
 			'about.title' => 'Қолданба туралы',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Ашық бастапқы код лицензиялары',
 			'about.versionLabel' => ({required Object version}) => 'Нұсқа ${version}',
 			'about.appDescription' => 'Flutter негізіндегі ыңғайлы PlezyFin клиенті',
@@ -4610,6 +4640,8 @@ extension on TranslationsKk {
 			'shaders.artcnnVariantDenoise' => 'Шуды азайту',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Шуды азайту + Анықтық',
 			'shaders.qualityFast' => 'Жылдам',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Жоғары сапа',
 			'shaders.mode' => 'Режим',
 			'shaders.importShader' => 'Шейдерді импорттау',
@@ -4620,8 +4652,6 @@ extension on TranslationsKk {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" өшірілсін бе?',
 			'companionRemote.title' => 'Көмекші пульт',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} құрылғысына қосылды',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Белгісіз құрылғы',
 			'companionRemote.session.startingServer' => 'Пульт сервері іске қосылуда...',
 			'companionRemote.session.hostAddress' => 'Хост мекенжайы',
@@ -5124,6 +5154,8 @@ extension on TranslationsKk {
 			'calibration.checklist.meterTitle' => 'Өлшегішті қосып, X-Rite не Calibrite қолданбаларын жабыңыз',
 			'calibration.checklist.meterWhy' => 'Өлшегішті бір уақытта тек бір бағдарлама пайдалана алады.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Табылды: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '«Қайта тексеру» алдымен ArgyllCMS (${mb} МБ) жүктейді',
 			'calibration.checklist.checkAgain' => 'Қайта тексеру',
 			'calibration.checklist.tripodWhy' => 'Өлшегіш экранды сіз сияқты көруі керек. Көлеңке түсірмеуі үшін жарық сәулесінен тыс ұстаңыз.',
@@ -5134,8 +5166,6 @@ extension on TranslationsKk {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.',
 			'calibration.checklist.enhancersTitle' => 'Сурет жақсартқыштары өшірулі',
 			'calibration.checklist.enhancersWhy' => 'Олар сынақ өрістерін өзгертеді, Plezy қате нәрсені түзетер еді.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Түс температурасы D65',
 			'calibration.checklist.colourTempWhy' => 'D65 — фильмдер жасалатын ақ.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Түс кеңістігі ${space}, гамма ${gamma}',

@@ -40,6 +40,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$nl app = _Translations$app$nl._(_root);
+	@override late final _Translations$serverRetry$nl serverRetry = _Translations$serverRetry$nl._(_root);
 	@override late final _Translations$auth$nl auth = _Translations$auth$nl._(_root);
 	@override late final _Translations$common$nl common = _Translations$common$nl._(_root);
 	@override late final _Translations$screens$nl screens = _Translations$screens$nl._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$nl extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$nl extends Translations$serverRetry$en {
+	_Translations$serverRetry$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Wachten op ${name}…';
+	@override String cantReach({required Object name}) => 'Kan ${name} niet bereiken';
+	@override String get yourServer => 'je server';
+	@override String get tryingAgainIn => 'Nieuwe poging over';
+	@override String get secondsUnit => 's';
+	@override String get tryingNow => 'Bezig met proberen…';
+	@override String get reasonNoNetwork => 'Dit apparaat heeft geen netwerkverbinding.';
+	@override String get reasonNoServer => 'De server reageert niet. Misschien start hij opnieuw op of staat hij uit.';
+	@override String get reasonSignIn => 'De server weigerde het inloggen. Controleer je account in Instellingen.';
+	@override String get tryNow => 'Nu proberen';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsNl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Wachten op ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Kan ${name} niet bereiken',
+			'serverRetry.yourServer' => 'je server',
+			'serverRetry.tryingAgainIn' => 'Nieuwe poging over',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Bezig met proberen…',
+			'serverRetry.reasonNoNetwork' => 'Dit apparaat heeft geen netwerkverbinding.',
+			'serverRetry.reasonNoServer' => 'De server reageert niet. Misschien start hij opnieuw op of staat hij uit.',
+			'serverRetry.reasonSignIn' => 'De server weigerde het inloggen. Controleer je account in Instellingen.',
+			'serverRetry.tryNow' => 'Nu proberen',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Verbinding maken met ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect gebruiken',
@@ -3582,6 +3612,8 @@ extension on TranslationsNl {
 			'fileInfo.packetLength' => 'Pakketlengte',
 			'fileInfo.filePresent' => 'Bestand aanwezig',
 			'fileInfo.fileReadable' => 'Leesbaar door server',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Streampad',
 			'fileInfo.optimizedForStreaming' => 'Geoptimaliseerd voor streaming',
 			'fileInfo.has64bitOffsets' => '64-bits offsets',
@@ -3592,8 +3624,6 @@ extension on TranslationsNl {
 			'fileInfo.optimizationTarget' => 'Optimalisatiedoel',
 			'fileInfo.deletedAt' => 'Verwijderd',
 			'fileInfo.remoteSource' => 'Externe bron',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Oneindige stream',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4096,6 +4126,8 @@ extension on TranslationsNl {
 			'libraries.sortLabels.productionYear' => 'Productiejaar',
 			'libraries.sortLabels.runtime' => 'Speelduur',
 			'libraries.sortLabels.officialRating' => 'Officiële beoordeling',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premièredatum',
 			'libraries.sortLabels.startDate' => 'Begindatum',
 			'libraries.sortLabels.airTime' => 'Uitzendtijd',
@@ -4106,8 +4138,6 @@ extension on TranslationsNl {
 			'libraries.sortLabels.size' => 'Grootte',
 			'libraries.sortLabels.library' => 'Bibliotheek',
 			'about.title' => 'Over',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Opensourcelicenties',
 			'about.versionLabel' => ({required Object version}) => 'Versie ${version}',
 			'about.appDescription' => 'Een mooie PlezyFin-client voor Flutter',
@@ -4610,6 +4640,8 @@ extension on TranslationsNl {
 			'shaders.artcnnVariantDenoise' => 'Ruisonderdrukking',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Ruisonderdrukking + verscherpen',
 			'shaders.qualityFast' => 'Snel',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Hoge kwaliteit',
 			'shaders.mode' => 'Modus',
 			'shaders.importShader' => 'Shader importeren',
@@ -4620,8 +4652,6 @@ extension on TranslationsNl {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" verwijderen?',
 			'companionRemote.title' => 'Afstandsbediening',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Verbonden met ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Onbekend apparaat',
 			'companionRemote.session.startingServer' => 'Externe server starten...',
 			'companionRemote.session.hostAddress' => 'Hostadres',
@@ -5124,6 +5154,8 @@ extension on TranslationsNl {
 			'calibration.checklist.meterTitle' => 'Sluit de meter aan en sluit alle X-Rite- of Calibrite-apps',
 			'calibration.checklist.meterWhy' => 'Maar één programma tegelijk kan de meter gebruiken.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Gevonden: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Opnieuw controleren downloadt eerst ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Opnieuw controleren',
 			'calibration.checklist.tripodWhy' => 'De meter moet het scherm zien zoals jij. Houd hem uit de lichtbundel zodat hij geen schaduw werpt.',
@@ -5134,8 +5166,6 @@ extension on TranslationsNl {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.',
 			'calibration.checklist.enhancersTitle' => 'Beeldverbeteraars uit',
 			'calibration.checklist.enhancersWhy' => 'Ze veranderen de testvlakken, dus Plezy zou het verkeerde corrigeren.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Kleurtemperatuur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 is het wit waarvoor films gemaakt worden.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Kleurruimte ${space}, gamma ${gamma}',

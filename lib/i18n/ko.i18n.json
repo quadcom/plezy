@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} 기다리는 중…",
+    "cantReach": "${name}에 연결할 수 없음",
+    "yourServer": "서버",
+    "tryingAgainIn": "다시 시도까지",
+    "secondsUnit": "초",
+    "tryingNow": "지금 연결하는 중…",
+    "reasonNoNetwork": "이 기기는 네트워크에 연결되어 있지 않습니다.",
+    "reasonNoServer": "서버가 응답하지 않습니다. 재시작 중이거나 꺼져 있을 수 있습니다.",
+    "reasonSignIn": "서버가 로그인을 거부했습니다. 설정에서 계정을 확인하세요.",
+    "tryNow": "지금 시도"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}에 연결",
     "quickConnect": "Quick Connect",

@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} күтілуде…",
+    "cantReach": "${name} қолжетімсіз",
+    "yourServer": "серверіңіз",
+    "tryingAgainIn": "Қайта әрекет:",
+    "secondsUnit": "с",
+    "tryingNow": "Қазір тексерілуде…",
+    "reasonNoNetwork": "Бұл құрылғыда желі байланысы жоқ.",
+    "reasonNoServer": "Сервер жауап бермейді. Ол қайта іске қосылып жатқан немесе өшірулі болуы мүмкін.",
+    "reasonSignIn": "Сервер кіруді қабылдамады. Баптаулардан тіркелгіңізді тексеріңіз.",
+    "tryNow": "Қазір көру"
+  },
   "auth": {
     "connectToMediaBrowser": "${product} қосылу",
     "quickConnect": "Жылдам қосылу",

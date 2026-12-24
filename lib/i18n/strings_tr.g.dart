@@ -40,6 +40,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$tr app = _Translations$app$tr._(_root);
+	@override late final _Translations$serverRetry$tr serverRetry = _Translations$serverRetry$tr._(_root);
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
 	@override late final _Translations$common$tr common = _Translations$common$tr._(_root);
 	@override late final _Translations$screens$tr screens = _Translations$screens$tr._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$tr extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$tr extends Translations$serverRetry$en {
+	_Translations$serverRetry$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} bekleniyor…';
+	@override String cantReach({required Object name}) => '${name} sunucusuna ulaşılamıyor';
+	@override String get yourServer => 'sunucunuz';
+	@override String get tryingAgainIn => 'Yeniden deneme:';
+	@override String get secondsUnit => 'sn';
+	@override String get tryingNow => 'Şimdi deneniyor…';
+	@override String get reasonNoNetwork => 'Bu cihazın ağ bağlantısı yok.';
+	@override String get reasonNoServer => 'Sunucu yanıt vermiyor. Yeniden başlıyor ya da kapalı olabilir.';
+	@override String get reasonSignIn => 'Sunucu oturum açmayı reddetti. Ayarlar\'dan hesabınızı kontrol edin.';
+	@override String get tryNow => 'Şimdi dene';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} bekleniyor…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} sunucusuna ulaşılamıyor',
+			'serverRetry.yourServer' => 'sunucunuz',
+			'serverRetry.tryingAgainIn' => 'Yeniden deneme:',
+			'serverRetry.secondsUnit' => 'sn',
+			'serverRetry.tryingNow' => 'Şimdi deneniyor…',
+			'serverRetry.reasonNoNetwork' => 'Bu cihazın ağ bağlantısı yok.',
+			'serverRetry.reasonNoServer' => 'Sunucu yanıt vermiyor. Yeniden başlıyor ya da kapalı olabilir.',
+			'serverRetry.reasonSignIn' => 'Sunucu oturum açmayı reddetti. Ayarlar\'dan hesabınızı kontrol edin.',
+			'serverRetry.tryNow' => 'Şimdi dene',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} ile Bağlan',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Hızlı Bağlantıyı Kullan',
@@ -3582,6 +3612,8 @@ extension on TranslationsTr {
 			'fileInfo.packetLength' => 'Paket Uzunluğu',
 			'fileInfo.filePresent' => 'Dosya Mevcut',
 			'fileInfo.fileReadable' => 'Sunucu Tarafından Okunabilir',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Akış Yolu',
 			'fileInfo.optimizedForStreaming' => 'Akış İçin Optimize Edilmiş',
 			'fileInfo.has64bitOffsets' => '64-bit Ofsetler',
@@ -3592,8 +3624,6 @@ extension on TranslationsTr {
 			'fileInfo.optimizationTarget' => 'Optimizasyon Hedefi',
 			'fileInfo.deletedAt' => 'Silindi',
 			'fileInfo.remoteSource' => 'Uzak Kaynak',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Sonsuz Akış',
 			'fileInfo.directPlay' => 'Doğrudan Oynatma',
 			'fileInfo.directStream' => 'Doğrudan Akış',
@@ -4096,6 +4126,8 @@ extension on TranslationsTr {
 			'libraries.sortLabels.productionYear' => 'Yapım Yılı',
 			'libraries.sortLabels.runtime' => 'Çalışma Süresi',
 			'libraries.sortLabels.officialRating' => 'Resmi Puan',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Prömiyer Tarihi',
 			'libraries.sortLabels.startDate' => 'Başlangıç Tarihi',
 			'libraries.sortLabels.airTime' => 'Yayın Zamanı',
@@ -4106,8 +4138,6 @@ extension on TranslationsTr {
 			'libraries.sortLabels.size' => 'Boyut',
 			'libraries.sortLabels.library' => 'Kitaplık',
 			'about.title' => 'Hakkında',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Açık Kaynak Lisansları',
 			'about.versionLabel' => ({required Object version}) => 'Sürüm ${version}',
 			'about.appDescription' => 'Flutter için şık bir PlezyFin istemcisi',
@@ -4610,6 +4640,8 @@ extension on TranslationsTr {
 			'shaders.artcnnVariantDenoise' => 'Parazit Giderme',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Parazit Giderme + Keskinleştirme',
 			'shaders.qualityFast' => 'Hızlı',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yüksek Kalite',
 			'shaders.mode' => 'Mod',
 			'shaders.importShader' => 'Gölgelendirici İçe Aktar',
@@ -4620,8 +4652,6 @@ extension on TranslationsTr {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" silinsin mi?',
 			'companionRemote.title' => 'Yardımcı Kumanda',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} cihazına bağlandı',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Bilinmeyen Cihaz',
 			'companionRemote.session.startingServer' => 'Uzaktan kumanda sunucusu başlatılıyor...',
 			'companionRemote.session.hostAddress' => 'Ana Bilgisayar Adresi',
@@ -5124,6 +5154,8 @@ extension on TranslationsTr {
 			'calibration.checklist.meterTitle' => 'Ölçeri tak ve X-Rite veya Calibrite uygulamalarını kapat',
 			'calibration.checklist.meterWhy' => 'Ölçeri aynı anda yalnızca bir program kullanabilir.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Bulundu: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Yeniden denetle önce ArgyllCMS\'i (${mb} MB) indirir',
 			'calibration.checklist.checkAgain' => 'Yeniden denetle',
 			'calibration.checklist.tripodWhy' => 'Ölçer ekranı senin gördüğün gibi görmeli. Gölge düşürmemesi için ışık hüzmesinin dışında tut.',
@@ -5134,8 +5166,6 @@ extension on TranslationsTr {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.',
 			'calibration.checklist.enhancersTitle' => 'Görüntü iyileştiriciler kapalı',
 			'calibration.checklist.enhancersWhy' => 'Test alanlarını değiştirirler, Plezy yanlış şeyi düzeltir.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Renk sıcaklığı D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlerin yapıldığı beyazdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Renk alanı ${space}, gama ${gamma}',

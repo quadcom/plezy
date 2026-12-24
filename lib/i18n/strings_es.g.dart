@@ -40,6 +40,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$es app = _Translations$app$es._(_root);
+	@override late final _Translations$serverRetry$es serverRetry = _Translations$serverRetry$es._(_root);
 	@override late final _Translations$auth$es auth = _Translations$auth$es._(_root);
 	@override late final _Translations$common$es common = _Translations$common$es._(_root);
 	@override late final _Translations$screens$es screens = _Translations$screens$es._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$es extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$es extends Translations$serverRetry$en {
+	_Translations$serverRetry$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Esperando a ${name}…';
+	@override String cantReach({required Object name}) => 'No se puede conectar con ${name}';
+	@override String get yourServer => 'tu servidor';
+	@override String get tryingAgainIn => 'Nuevo intento en';
+	@override String get secondsUnit => 's';
+	@override String get tryingNow => 'Intentando ahora…';
+	@override String get reasonNoNetwork => 'Este dispositivo no tiene conexión de red.';
+	@override String get reasonNoServer => 'El servidor no responde. Puede que se esté reiniciando o esté apagado.';
+	@override String get reasonSignIn => 'El servidor rechazó el inicio de sesión. Revisa tu cuenta en Ajustes.';
+	@override String get tryNow => 'Intentar ahora';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsEs {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Esperando a ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'No se puede conectar con ${name}',
+			'serverRetry.yourServer' => 'tu servidor',
+			'serverRetry.tryingAgainIn' => 'Nuevo intento en',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Intentando ahora…',
+			'serverRetry.reasonNoNetwork' => 'Este dispositivo no tiene conexión de red.',
+			'serverRetry.reasonNoServer' => 'El servidor no responde. Puede que se esté reiniciando o esté apagado.',
+			'serverRetry.reasonSignIn' => 'El servidor rechazó el inicio de sesión. Revisa tu cuenta en Ajustes.',
+			'serverRetry.tryNow' => 'Intentar ahora',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Conectar a ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Usar Quick Connect',
@@ -3582,6 +3612,8 @@ extension on TranslationsEs {
 			'fileInfo.packetLength' => 'Longitud del paquete',
 			'fileInfo.filePresent' => 'Archivo presente',
 			'fileInfo.fileReadable' => 'Legible por el servidor',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Ruta del flujo',
 			'fileInfo.optimizedForStreaming' => 'Optimizado para transmisión',
 			'fileInfo.has64bitOffsets' => 'Desplazamientos de 64 bits',
@@ -3592,8 +3624,6 @@ extension on TranslationsEs {
 			'fileInfo.optimizationTarget' => 'Destino de optimización',
 			'fileInfo.deletedAt' => 'Eliminado',
 			'fileInfo.remoteSource' => 'Origen remoto',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Flujo infinito',
 			'fileInfo.directPlay' => 'Reproducción directa',
 			'fileInfo.directStream' => 'Flujo directo',
@@ -4096,6 +4126,8 @@ extension on TranslationsEs {
 			'libraries.sortLabels.productionYear' => 'Año de producción',
 			'libraries.sortLabels.runtime' => 'Duración',
 			'libraries.sortLabels.officialRating' => 'Clasificación oficial',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Fecha de estreno',
 			'libraries.sortLabels.startDate' => 'Fecha de inicio',
 			'libraries.sortLabels.airTime' => 'Hora de emisión',
@@ -4106,8 +4138,6 @@ extension on TranslationsEs {
 			'libraries.sortLabels.size' => 'Tamaño',
 			'libraries.sortLabels.library' => 'Biblioteca',
 			'about.title' => 'Acerca de',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Licencias de código abierto',
 			'about.versionLabel' => ({required Object version}) => 'Versión ${version}',
 			'about.appDescription' => 'Un cliente de PlezyFin para Flutter',
@@ -4610,6 +4640,8 @@ extension on TranslationsEs {
 			'shaders.artcnnVariantDenoise' => 'Reducción de ruido',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Reducción de ruido + enfoque',
 			'shaders.qualityFast' => 'Rápido',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Alta calidad',
 			'shaders.mode' => 'Modo',
 			'shaders.importShader' => 'Importar shader',
@@ -4620,8 +4652,6 @@ extension on TranslationsEs {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '¿Eliminar "${name}"?',
 			'companionRemote.title' => 'Control remoto',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Conectado a ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Dispositivo desconocido',
 			'companionRemote.session.startingServer' => 'Iniciando servidor remoto...',
 			'companionRemote.session.hostAddress' => 'Dirección del host',
@@ -5124,6 +5154,8 @@ extension on TranslationsEs {
 			'calibration.checklist.meterTitle' => 'Conecta el medidor y cierra cualquier app de X-Rite o Calibrite',
 			'calibration.checklist.meterWhy' => 'Solo un programa puede usar el medidor a la vez.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Encontrado: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Comprobar de nuevo descarga primero ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Comprobar de nuevo',
 			'calibration.checklist.tripodWhy' => 'El medidor debe ver la pantalla como tú. Mantenlo fuera del haz para que no haga sombra.',
@@ -5134,8 +5166,6 @@ extension on TranslationsEs {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.',
 			'calibration.checklist.enhancersTitle' => 'Mejoras de imagen apagadas',
 			'calibration.checklist.enhancersWhy' => 'Cambian los parches de prueba, así que Plezy corregiría lo que no es.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Temperatura de color D65',
 			'calibration.checklist.colourTempWhy' => 'D65 es el blanco para el que se hacen las películas.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Espacio de color ${space}, gamma ${gamma}',

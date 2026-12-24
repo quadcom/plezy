@@ -41,6 +41,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$app$en app = Translations$app$en.internal(_root);
+	late final Translations$serverRetry$en serverRetry = Translations$serverRetry$en.internal(_root);
 	late final Translations$auth$en auth = Translations$auth$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$screens$en screens = Translations$screens$en.internal(_root);
@@ -109,6 +110,45 @@ class Translations$app$en {
 
 	/// en: 'Plezy'
 	String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class Translations$serverRetry$en {
+	Translations$serverRetry$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Waiting for ${name}…'
+	String waitingFor({required Object name}) => 'Waiting for ${name}…';
+
+	/// en: 'Can't reach ${name}'
+	String cantReach({required Object name}) => 'Can\'t reach ${name}';
+
+	/// en: 'your server'
+	String get yourServer => 'your server';
+
+	/// en: 'Trying again in'
+	String get tryingAgainIn => 'Trying again in';
+
+	/// en: 's'
+	String get secondsUnit => 's';
+
+	/// en: 'Trying now…'
+	String get tryingNow => 'Trying now…';
+
+	/// en: 'This device has no network connection.'
+	String get reasonNoNetwork => 'This device has no network connection.';
+
+	/// en: 'The server isn't answering. It may be restarting or turned off.'
+	String get reasonNoServer => 'The server isn\'t answering. It may be restarting or turned off.';
+
+	/// en: 'The server turned down the sign-in. Check your account in Settings.'
+	String get reasonSignIn => 'The server turned down the sign-in. Check your account in Settings.';
+
+	/// en: 'Try now'
+	String get tryNow => 'Try now';
 }
 
 // Path: auth
@@ -8429,6 +8469,16 @@ extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Waiting for ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Can\'t reach ${name}',
+			'serverRetry.yourServer' => 'your server',
+			'serverRetry.tryingAgainIn' => 'Trying again in',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Trying now…',
+			'serverRetry.reasonNoNetwork' => 'This device has no network connection.',
+			'serverRetry.reasonNoServer' => 'The server isn\'t answering. It may be restarting or turned off.',
+			'serverRetry.reasonSignIn' => 'The server turned down the sign-in. Check your account in Settings.',
+			'serverRetry.tryNow' => 'Try now',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Connect to ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Use Quick Connect',
@@ -8930,6 +8980,8 @@ extension on Translations {
 			'search.rows.noMatchPeople' => 'people',
 			'search.rows.noMatchCrew' => 'directors or writers',
 			'search.rows.noMatchKeywords' => 'keywords',
+			_ => null,
+		} ?? switch (path) {
 			'search.rows.noMatchGenres' => 'genres',
 			'search.rows.noMatchStudios' => 'studios',
 			'search.rows.noMatchYear' => 'year',
@@ -8940,8 +8992,6 @@ extension on Translations {
 			'hotkeys.pressToRecord' => 'Select to record a shortcut',
 			'hotkeys.recordingShortcut' => 'Press the shortcut now',
 			'hotkeys.actions.playPause' => 'Play/Pause',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
@@ -9444,6 +9494,8 @@ extension on Translations {
 			'accountPreferences.unavailable' => 'Can\'t reach this account',
 			'accountPreferences.loadFailed' => 'Couldn\'t load these preferences',
 			'accountPreferences.noPreference' => 'No preference',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.notSet' => 'Not set',
 			'accountPreferences.groups.audioAndSubtitles' => 'Audio & subtitles',
 			'accountPreferences.groups.libraryDisplay' => 'Library',
@@ -9454,8 +9506,6 @@ extension on Translations {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
@@ -9958,6 +10008,8 @@ extension on Translations {
 			'playlists.errorDeleting' => 'Failed to delete playlist',
 			'playlists.errorReordering' => 'Failed to reorder playlist item',
 			'playlists.errorRemoving' => 'Failed to remove from playlist',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.title' => 'Watch Together',
 			'watchTogether.description' => 'Watch content in sync with friends and family',
 			'watchTogether.createSession' => 'Create Session',
@@ -9968,8 +10020,6 @@ extension on Translations {
 			'watchTogether.controlModeQuestion' => 'Who can control playback?',
 			'watchTogether.hostOnly' => 'Host Only',
 			'watchTogether.anyone' => 'Anyone',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.hostingSession' => 'Hosting Session',
 			'watchTogether.inSession' => 'In Session',
 			'watchTogether.sessionCode' => 'Session Code',
@@ -10472,6 +10522,8 @@ extension on Translations {
 			'course.resumeLesson' => ({required Object number, required Object title}) => 'Resume: Lesson ${number} – ${title}',
 			'course.startOver' => 'Start over',
 			'course.watchTrailer' => 'Watch trailer',
+			_ => null,
+		} ?? switch (path) {
 			'course.lessonHeading' => ({required Object number, required Object title}) => 'Lesson ${number}: ${title}',
 			'course.loadFailed' => 'Could not load this course.',
 			'seasonPage.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
@@ -10482,8 +10534,6 @@ extension on Translations {
 			'seasonPage.seasonTrailers' => 'Season trailers',
 			'seasonPage.showTrailer' => 'Show trailer',
 			'seasonPage.goToShow' => 'Go to show',
-			_ => null,
-		} ?? switch (path) {
 			'seasonPage.episodeHeading' => ({required Object number, required Object title}) => 'Episode ${number}: ${title}',
 			'seasonPage.spoilerHidden' => 'The description shows once you\'ve watched it.',
 			'seasonPage.loadFailed' => 'Could not load this season.',

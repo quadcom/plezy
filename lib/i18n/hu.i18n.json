@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Várakozás erre: ${name}…",
+    "cantReach": "${name} nem érhető el",
+    "yourServer": "a szervered",
+    "tryingAgainIn": "Újrapróbálás:",
+    "secondsUnit": "mp",
+    "tryingNow": "Próbálkozás most…",
+    "reasonNoNetwork": "Az eszköznek nincs hálózati kapcsolata.",
+    "reasonNoServer": "A szerver nem válaszol. Lehet, hogy újraindul vagy ki van kapcsolva.",
+    "reasonSignIn": "A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.",
+    "tryNow": "Próbáld most"
+  },
   "auth": {
     "connectToMediaBrowser": "Csatlakozás a(z) ${product} szolgáltatáshoz",
     "quickConnect": "Quick Connect",

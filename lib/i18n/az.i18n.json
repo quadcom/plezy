@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} gözlənilir…",
+    "cantReach": "${name} ilə əlaqə yoxdur",
+    "yourServer": "serveriniz",
+    "tryingAgainIn": "Yenidən cəhd:",
+    "secondsUnit": "san",
+    "tryingNow": "İndi yoxlanılır…",
+    "reasonNoNetwork": "Bu cihazın şəbəkə bağlantısı yoxdur.",
+    "reasonNoServer": "Server cavab vermir. Yenidən başladılır və ya söndürülüb ola bilər.",
+    "reasonSignIn": "Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.",
+    "tryNow": "İndi yoxla"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}-a qoşul",
     "quickConnect": "Sürətli Qoşulma",

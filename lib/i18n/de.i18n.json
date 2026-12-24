@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Warte auf ${name}…",
+    "cantReach": "${name} nicht erreichbar",
+    "yourServer": "deinen Server",
+    "tryingAgainIn": "Neuer Versuch in",
+    "secondsUnit": "s",
+    "tryingNow": "Versuche es jetzt…",
+    "reasonNoNetwork": "Dieses Gerät hat keine Netzwerkverbindung.",
+    "reasonNoServer": "Der Server antwortet nicht. Er startet vielleicht neu oder ist aus.",
+    "reasonSignIn": "Der Server hat die Anmeldung abgelehnt. Prüfe dein Konto in den Einstellungen.",
+    "tryNow": "Jetzt versuchen"
+  },
   "auth": {
     "connectToMediaBrowser": "Mit ${product} verbinden",
     "quickConnect": "Quick Connect",

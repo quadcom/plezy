@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} を待っています…",
+    "cantReach": "${name} に接続できません",
+    "yourServer": "サーバー",
+    "tryingAgainIn": "再試行まで",
+    "secondsUnit": "秒",
+    "tryingNow": "接続しています…",
+    "reasonNoNetwork": "このデバイスはネットワークに接続されていません。",
+    "reasonNoServer": "サーバーが応答しません。再起動中か電源が切れている可能性があります。",
+    "reasonSignIn": "サーバーがサインインを拒否しました。設定でアカウントを確認してください。",
+    "tryNow": "今すぐ試す"
+  },
   "auth": {
     "connectToMediaBrowser": "${product}に接続",
     "quickConnect": "Quick Connect",

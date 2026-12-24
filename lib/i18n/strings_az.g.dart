@@ -40,6 +40,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$az app = _Translations$app$az._(_root);
+	@override late final _Translations$serverRetry$az serverRetry = _Translations$serverRetry$az._(_root);
 	@override late final _Translations$auth$az auth = _Translations$auth$az._(_root);
 	@override late final _Translations$common$az common = _Translations$common$az._(_root);
 	@override late final _Translations$screens$az screens = _Translations$screens$az._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$az extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$az extends Translations$serverRetry$en {
+	_Translations$serverRetry$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} gözlənilir…';
+	@override String cantReach({required Object name}) => '${name} ilə əlaqə yoxdur';
+	@override String get yourServer => 'serveriniz';
+	@override String get tryingAgainIn => 'Yenidən cəhd:';
+	@override String get secondsUnit => 'san';
+	@override String get tryingNow => 'İndi yoxlanılır…';
+	@override String get reasonNoNetwork => 'Bu cihazın şəbəkə bağlantısı yoxdur.';
+	@override String get reasonNoServer => 'Server cavab vermir. Yenidən başladılır və ya söndürülüb ola bilər.';
+	@override String get reasonSignIn => 'Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.';
+	@override String get tryNow => 'İndi yoxla';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsAz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} gözlənilir…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} ilə əlaqə yoxdur',
+			'serverRetry.yourServer' => 'serveriniz',
+			'serverRetry.tryingAgainIn' => 'Yenidən cəhd:',
+			'serverRetry.secondsUnit' => 'san',
+			'serverRetry.tryingNow' => 'İndi yoxlanılır…',
+			'serverRetry.reasonNoNetwork' => 'Bu cihazın şəbəkə bağlantısı yoxdur.',
+			'serverRetry.reasonNoServer' => 'Server cavab vermir. Yenidən başladılır və ya söndürülüb ola bilər.',
+			'serverRetry.reasonSignIn' => 'Server girişi rədd etdi. Ayarlarda hesabınızı yoxlayın.',
+			'serverRetry.tryNow' => 'İndi yoxla',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}-a qoşul',
 			'auth.quickConnect' => 'Sürətli Qoşulma',
 			'auth.useQuickConnect' => 'Sürətli Qoşulmanı istifadə et',
@@ -3582,6 +3612,8 @@ extension on TranslationsAz {
 			'fileInfo.packetLength' => 'Paket uzunluğu',
 			'fileInfo.filePresent' => 'Fayl mövcuddur',
 			'fileInfo.fileReadable' => 'Server tərəfindən oxuna bilir',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Axın yolu',
 			'fileInfo.optimizedForStreaming' => 'Yayım üçün optimallaşdırılıb',
 			'fileInfo.has64bitOffsets' => '64-bit ofsetlər',
@@ -3592,8 +3624,6 @@ extension on TranslationsAz {
 			'fileInfo.optimizationTarget' => 'Optimallaşdırma hədəfi',
 			'fileInfo.deletedAt' => 'Silinib',
 			'fileInfo.remoteSource' => 'Uzaq mənbə',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Sonsuz axın',
 			'fileInfo.directPlay' => 'Birbaşa oynatma',
 			'fileInfo.directStream' => 'Birbaşa axın',
@@ -4096,6 +4126,8 @@ extension on TranslationsAz {
 			'libraries.sortLabels.productionYear' => 'İstehsal ili',
 			'libraries.sortLabels.runtime' => 'Müddət',
 			'libraries.sortLabels.officialRating' => 'Rəsmi reytinq',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premyera tarixi',
 			'libraries.sortLabels.startDate' => 'Başlanğıc tarixi',
 			'libraries.sortLabels.airTime' => 'Yayımlanma vaxtı',
@@ -4106,8 +4138,6 @@ extension on TranslationsAz {
 			'libraries.sortLabels.size' => 'Həcm',
 			'libraries.sortLabels.library' => 'Kitabxana',
 			'about.title' => 'Haqqında',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Açıq mənbə lisenziyaları',
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter üçün gözəl bir PlezyFin klienti',
@@ -4610,6 +4640,8 @@ extension on TranslationsAz {
 			'shaders.artcnnVariantDenoise' => 'Küyün aradan qaldırılması',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Küyün aradan qaldırılması + Kəskinləşdirmə',
 			'shaders.qualityFast' => 'Sürətli',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yüksək keyfiyyət',
 			'shaders.mode' => 'Rejim',
 			'shaders.importShader' => 'Şeyder idxal et',
@@ -4620,8 +4652,6 @@ extension on TranslationsAz {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" silinsin?',
 			'companionRemote.title' => 'Köməkçi pult',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} cihazına qoşuldu',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Bilinməyən cihaz',
 			'companionRemote.session.startingServer' => 'Pult serveri başladılır...',
 			'companionRemote.session.hostAddress' => 'Əsas cihaz ünvanı',
@@ -5124,6 +5154,8 @@ extension on TranslationsAz {
 			'calibration.checklist.meterTitle' => 'Ölçəni qoş və X-Rite və ya Calibrite tətbiqlərini bağla',
 			'calibration.checklist.meterWhy' => 'Ölçəni eyni vaxtda yalnız bir proqram işlədə bilər.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Tapıldı: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Yenidən yoxla əvvəlcə ArgyllCMS (${mb} MB) yükləyir',
 			'calibration.checklist.checkAgain' => 'Yenidən yoxla',
 			'calibration.checklist.tripodWhy' => 'Ölçən ekranı sənin gördüyün kimi görməlidir. Kölgə salmasın deyə işıq şüasından kənarda saxla.',
@@ -5134,8 +5166,6 @@ extension on TranslationsAz {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaqlığı özü dəyişir, ölçmələr səhv olardı.',
 			'calibration.checklist.enhancersTitle' => 'Şəkil yaxşılaşdırıcıları söndürülüb',
 			'calibration.checklist.enhancersWhy' => 'Onlar test sahələrini dəyişir, Plezy səhv şeyi düzəldərdi.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Rəng temperaturu D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlərin hazırlandığı ağdır.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rəng fəzası ${space}, qamma ${gamma}',

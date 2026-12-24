@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Esperando a ${name}…",
+    "cantReach": "No se puede conectar con ${name}",
+    "yourServer": "tu servidor",
+    "tryingAgainIn": "Nuevo intento en",
+    "secondsUnit": "s",
+    "tryingNow": "Intentando ahora…",
+    "reasonNoNetwork": "Este dispositivo no tiene conexión de red.",
+    "reasonNoServer": "El servidor no responde. Puede que se esté reiniciando o esté apagado.",
+    "reasonSignIn": "El servidor rechazó el inicio de sesión. Revisa tu cuenta en Ajustes.",
+    "tryNow": "Intentar ahora"
+  },
   "auth": {
     "connectToMediaBrowser": "Conectar a ${product}",
     "quickConnect": "Quick Connect",

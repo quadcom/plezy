@@ -39,7 +39,12 @@ import '../navigation/navigation_tabs.dart';
 import '../navigation/profile_navigation_scope.dart';
 import '../navigation/settings_shortcut.dart';
 import '../profiles/active_profile_binder.dart';
+import '../connection/connection.dart';
 import '../connection/connection_registry.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
+import '../services/connectivity_probe.dart';
+import '../services/server_retry.dart';
+import '../widgets/offline_server_card.dart';
 import '../profiles/active_profile_provider.dart';
 import '../profiles/profile_selection_policy.dart';
 import '../providers/catalog_sources_provider.dart';
@@ -403,6 +408,19 @@ class _MainScreenState extends State<MainScreen>
   /// Whether a reconnection attempt is in progress
   bool _isReconnecting = false;
 
+  /// Background reconnects while offline (PLAN_SHA_101): a timer with
+  /// back-off plus network change, window focus and app resume.
+  late final ServerRetryController _serverRetry = ServerRetryController(attempt: _reconnectAttempt);
+  StreamSubscription<List<ConnectivityResult>>? _retryConnectivitySub;
+
+  /// Offline with Downloads hidden shows the "Can't reach" card; this is set
+  /// once the user asks for Settings instead.
+  bool _offlineSettingsChosen = false;
+
+  /// The active profile's server name, for "Can't reach the name".
+  String? _offlineServerName;
+  final FocusNode _offlineTryNowFocus = FocusNode(debugLabel: 'offline_try_now');
+
   /// Startup routed here explicitly offline. Keep the offline shell until a
   /// visible server actually connects; provider warmup can be optimistic when
   /// failed servers have no live client yet.
@@ -536,7 +554,10 @@ class _MainScreenState extends State<MainScreen>
     _enableDownloadsListenable?.addListener(_handleDownloadsSettingChanged);
     _currentTab = _defaultTabForMode(_isOffline);
     _lastOnlineTabId = _isOffline ? null : NavigationTabId.discover;
-    _autoSwitchedToDownloads = _isOffline && _currentTab == NavigationTabId.downloads;
+    // The offline default (Downloads, or Settings when Downloads is hidden)
+    // was picked for the user: coming back online lands on the home tab.
+    _autoSwitchedToDownloads =
+        _isOffline && (_currentTab == NavigationTabId.downloads || _currentTab == NavigationTabId.settings);
     // If the preferred startup section isn't visible yet (e.g. Live TV before
     // servers finish binding), remember it and switch once it becomes available.
     final preferredStartup = SettingsService.instanceOrNull?.read(SettingsService.startupSection);
@@ -545,6 +566,18 @@ class _MainScreenState extends State<MainScreen>
         : null;
     _mountedTabs.add(_currentTab);
     _screens = _buildScreens(_isOffline);
+
+    // Retry the server on its own while offline (PLAN_SHA_101).
+    _retryConnectivitySub = ConnectivityProbe.changes.listen((results) {
+      if (_isOffline && !results.contains(ConnectivityResult.none)) {
+        unawaited(_serverRetry.tryNow(why: 'network change'));
+      }
+    });
+    if (_isOffline) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncServerRetry();
+      });
+    }
 
     // Warm the TV keyboard's text-layout caches off the first real open
     // (measured ~315ms first-open frame on low-end boxes, mostly cold font
@@ -558,11 +591,7 @@ class _MainScreenState extends State<MainScreen>
     }
 
     // Set up Watch Together callbacks immediately (must be synchronous to catch early messages)
-    if (!_isOffline) {
-      _setupWatchTogetherCallback();
-      _setupSystemShelfDeepLink();
-      _setupDesktopDeepLinks();
-    }
+    if (!_isOffline) _setupOnlineHandlers();
 
     // Wire profile binder + tracker bootstrap (skip in offline mode)
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -841,6 +870,19 @@ class _MainScreenState extends State<MainScreen>
   );
 
   /// Set up the Watch Together navigation callback for guests
+  /// Watch Together, launcher shelf and `plezy://` handlers. Run once: at
+  /// start when online, or when a start-up offline shell first connects
+  /// (PLAN_SHA_101).
+  bool _onlineHandlersSetUp = false;
+
+  void _setupOnlineHandlers() {
+    if (_onlineHandlersSetUp) return;
+    _onlineHandlersSetUp = true;
+    _setupWatchTogetherCallback();
+    _setupSystemShelfDeepLink();
+    _setupDesktopDeepLinks();
+  }
+
   void _setupWatchTogetherCallback() {
     try {
       final watchTogether = context.read<WatchTogetherProvider>();
@@ -1265,6 +1307,9 @@ class _MainScreenState extends State<MainScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _serverRetry.dispose();
+    unawaited(_retryConnectivitySub?.cancel());
+    _offlineTryNowFocus.dispose();
     unawaited(_remoteVoiceSub?.cancel());
     unawaited(_deepLinkSub?.cancel());
     _profileRouteObserver?.unsubscribe(this);
@@ -1318,6 +1363,11 @@ class _MainScreenState extends State<MainScreen>
   }
 
   @override
+  void onWindowFocus() {
+    if (_isOffline) unawaited(_serverRetry.tryNow(why: 'window focus'));
+  }
+
+  @override
   void onWindowClose() {
     unawaited(
       _windowCloseFuture ??= _exitOnWindowClose().whenComplete(() {
@@ -1368,6 +1418,9 @@ class _MainScreenState extends State<MainScreen>
       _showProfileSelectionOnResume();
     }
     if (refreshStaleContent) _refreshContentAfterStaleResume();
+    if (state == AppLifecycleState.resumed && _isOffline) {
+      unawaited(_serverRetry.tryNow(why: 'resume'));
+    }
   }
 
   /// Refetch the content tabs after the app resumes from a long backgrounding.
@@ -1403,9 +1456,20 @@ class _MainScreenState extends State<MainScreen>
 
   /// IndexedStack that disables tickers for offscreen children to prevent
   /// animation controllers on non-visible tabs from scheduling frames.
-  Widget _buildTickerAwareStack() {
+  Widget _buildTickerAwareStack({bool showOfflineBar = true}) {
+    if (_showOfflineCard) return _buildOfflineCard();
     return Column(
       children: [
+        if (_isOffline && showOfflineBar)
+          ListenableBuilder(
+            listenable: _serverRetry,
+            builder: (context, _) => OfflineServerBar(
+              serverName: _offlineServerName,
+              secondsLeft: _serverRetry.secondsLeft,
+              isRetrying: _serverRetry.isRetrying || _isReconnecting,
+              onTryNow: _triggerReconnect,
+            ),
+          ),
         const AuthErrorBanner(),
         Expanded(
           child: IndexedStack(
@@ -1458,39 +1522,106 @@ class _MainScreenState extends State<MainScreen>
     preferredStartup: SettingsService.instanceOrNull?.read(SettingsService.startupSection),
   );
 
+  /// The Reconnect / Try now buttons: one reconnect pass now.
   void _triggerReconnect() {
     if (_isReconnecting) return;
+    unawaited(_serverRetry.tryNow(why: 'button'));
+  }
+
+  /// One reconnect pass (PLAN_SHA_101: run by [_serverRetry] on its timer,
+  /// on network change, focus/resume and the buttons). True when a visible
+  /// server is connected afterwards.
+  Future<bool> _reconnectAttempt() async {
+    if (!mounted) return false;
     setState(() => _isReconnecting = true);
 
     final multiServerProvider = context.read<MultiServerProvider>();
     final serverManager = multiServerProvider.serverManager;
     final activeProfile = context.read<ActiveProfileProvider>();
     final binder = context.read<ActiveProfileBinder>();
-    unawaited(() async {
-      try {
-        binder.start();
-        // Health check first so stale "online" servers get marked offline before
-        // we snapshot the offline list for reconnection.
-        await serverManager.checkServerHealth();
-        await serverManager.reconnectOfflineServers(forceRediscovery: true);
-        if (!mounted) return;
-        if (shouldRetryActiveProfileBindAfterReconnect(
-          hasActiveProfile: activeProfile.active != null,
-          hasVisibleConnectedServers: multiServerProvider.hasConnectedServers,
-          hasManagerOnlineServers: serverManager.onlineServerIds.isNotEmpty,
-          hasKnownOfflineServers: serverManager.offlineServerIds.isNotEmpty,
-        )) {
-          await binder.rebindActive();
-        }
-        if (!mounted) return;
-        if (multiServerProvider.hasConnectedServers) {
-          _offlineUntilConnected = false;
-          _handleOfflineStatusChanged();
-        }
-      } finally {
-        setStateIfMounted(() => _isReconnecting = false);
+    try {
+      binder.start();
+      // Health check first so stale "online" servers get marked offline before
+      // we snapshot the offline list for reconnection.
+      await serverManager.checkServerHealth();
+      await serverManager.reconnectOfflineServers(forceRediscovery: true);
+      if (!mounted) return false;
+      if (shouldRetryActiveProfileBindAfterReconnect(
+        hasActiveProfile: activeProfile.active != null,
+        hasVisibleConnectedServers: multiServerProvider.hasConnectedServers,
+        hasManagerOnlineServers: serverManager.onlineServerIds.isNotEmpty,
+        hasKnownOfflineServers: serverManager.offlineServerIds.isNotEmpty,
+      )) {
+        await binder.rebindActive();
       }
-    }());
+      if (!mounted) return false;
+      if (multiServerProvider.hasConnectedServers) {
+        _offlineUntilConnected = false;
+        _handleOfflineStatusChanged();
+      }
+      // Done only once the shell is really back online; otherwise keep trying.
+      return multiServerProvider.hasConnectedServers && !_isOffline;
+    } finally {
+      setStateIfMounted(() => _isReconnecting = false);
+    }
+  }
+
+  /// Starts background retries when offline and stops them once online.
+  void _syncServerRetry() {
+    if (_isOffline) {
+      if (!_serverRetry.isRunning) {
+        _serverRetry.start();
+        unawaited(_loadOfflineServerName());
+        if (_showOfflineCard && !_isSidebarFocused) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _showOfflineCard && !_isSidebarFocused) _offlineTryNowFocus.requestFocus();
+          });
+        }
+      }
+    } else if (_serverRetry.isRunning) {
+      _serverRetry.stop();
+    }
+  }
+
+  Future<void> _loadOfflineServerName() async {
+    final expected = context.read<MultiServerProvider>().expectedServerIds.toSet();
+    final List<Connection> connections;
+    try {
+      connections = await context.read<ConnectionRegistry>().list();
+    } catch (_) {
+      return;
+    }
+    final servers = connections.whereType<JellyfinConnection>();
+    final match = servers.where((c) => expected.contains(c.serverMachineId)).firstOrNull ?? servers.firstOrNull;
+    setStateIfMounted(() => _offlineServerName = match?.serverName);
+  }
+
+  /// Offline with nothing else to show (Downloads hidden): the full-screen
+  /// "Can't reach the server" card instead of the Settings page.
+  bool get _showOfflineCard => _isOffline && !_lastHasDownloads && !_offlineSettingsChosen;
+
+  void _openSettingsFromOfflineCard() {
+    setState(() => _offlineSettingsChosen = true);
+    _selectTab(NavigationTabId.settings);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _contentFocusScope.requestFocus();
+    });
+  }
+
+  Widget _buildOfflineCard() {
+    return ListenableBuilder(
+      listenable: _serverRetry,
+      builder: (context, _) => OfflineServerCard(
+        serverName: _offlineServerName,
+        reason: _offlineModeProvider?.offlineReason,
+        secondsLeft: _serverRetry.secondsLeft,
+        isRetrying: _serverRetry.isRetrying || _isReconnecting,
+        onTryNow: _triggerReconnect,
+        onOpenSettings: _openSettingsFromOfflineCard,
+        backdropUrl: OfflineBackdropStore.read(),
+        tryNowFocusNode: _offlineTryNowFocus,
+      ),
+    );
   }
 
   /// Rebuilds navigation after a tab's availability flipped: _currentTab may
@@ -1576,22 +1707,28 @@ class _MainScreenState extends State<MainScreen>
         final normalizedTab = _normalizeTabForMode(_currentTab, _isOffline);
         _currentTab = normalizedTab;
 
-        // Track if we auto-switched to Downloads because the previous tab was unavailable.
+        // Track if we auto-switched to Downloads (or Settings, when Downloads
+        // is hidden) because the previous tab was unavailable.
         _autoSwitchedToDownloads =
-            previousTab != NavigationTabId.downloads && normalizedTab == NavigationTabId.downloads;
+            previousTab != normalizedTab &&
+            (normalizedTab == NavigationTabId.downloads || normalizedTab == NavigationTabId.settings);
+        // Someone already in Settings keeps it; otherwise the card shows.
+        _offlineSettingsChosen = previousTab == NavigationTabId.settings;
       } else {
         // Coming back online: restore the last online tab if we forced a switch to Downloads.
         if (_autoSwitchedToDownloads) {
-          final restoredTab = _lastOnlineTabId ?? NavigationTabId.discover;
+          final restoredTab = _lastOnlineTabId ?? _defaultTabForMode(false);
           _currentTab = _normalizeTabForMode(restoredTab, _isOffline);
         } else {
           _currentTab = _normalizeTabForMode(_currentTab, _isOffline);
         }
         _autoSwitchedToDownloads = false;
+        _offlineSettingsChosen = false;
       }
       _mountedTabs.add(_currentTab);
       _screens = _buildScreens(_isOffline);
     });
+    _syncServerRetry();
     final currentTab = _currentTab;
     if (previousTab != currentTab && restoreContentFocus) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1607,6 +1744,8 @@ class _MainScreenState extends State<MainScreen>
 
     // Ensure profile settings are warmed when coming back online
     if (!_isOffline) {
+      final firstOnline = !_onlineHandlersSetUp;
+      _setupOnlineHandlers();
       unawaited(() async {
         final mp = context.read<MultiServerProvider>();
         final binder = context.read<ActiveProfileBinder>();
@@ -1617,6 +1756,7 @@ class _MainScreenState extends State<MainScreen>
         }
         await context.read<AccountPreferencesController>().ensureActiveLoaded();
         if (!mounted) return;
+        if (firstOnline && _companionRemoteSetup) unawaited(_autoStartCompanionRemoteServer());
         await _primeOnlineServices(mp.serverManager);
       }());
     }
@@ -1920,6 +2060,7 @@ class _MainScreenState extends State<MainScreen>
       }
       // An explicit selection cancels any deferred startup-section switch.
       _pendingStartupTab = null;
+      if (_isOffline && tab == NavigationTabId.settings) _offlineSettingsChosen = true;
       if (!_isOffline) {
         _lastOnlineTabId = tab;
       } else if (previousTab != tab) {
@@ -2385,7 +2526,7 @@ class _MainScreenState extends State<MainScreen>
 
   Widget _buildPortraitShell(BuildContext context) {
     return Scaffold(
-      body: _buildTickerAwareStack(),
+      body: _buildTickerAwareStack(showOfflineBar: false),
       bottomNavigationBar: Column(
         mainAxisSize: .min,
         children: [

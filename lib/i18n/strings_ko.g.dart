@@ -40,6 +40,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ko app = _Translations$app$ko._(_root);
+	@override late final _Translations$serverRetry$ko serverRetry = _Translations$serverRetry$ko._(_root);
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
 	@override late final _Translations$common$ko common = _Translations$common$ko._(_root);
 	@override late final _Translations$screens$ko screens = _Translations$screens$ko._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$ko extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$ko extends Translations$serverRetry$en {
+	_Translations$serverRetry$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} 기다리는 중…';
+	@override String cantReach({required Object name}) => '${name}에 연결할 수 없음';
+	@override String get yourServer => '서버';
+	@override String get tryingAgainIn => '다시 시도까지';
+	@override String get secondsUnit => '초';
+	@override String get tryingNow => '지금 연결하는 중…';
+	@override String get reasonNoNetwork => '이 기기는 네트워크에 연결되어 있지 않습니다.';
+	@override String get reasonNoServer => '서버가 응답하지 않습니다. 재시작 중이거나 꺼져 있을 수 있습니다.';
+	@override String get reasonSignIn => '서버가 로그인을 거부했습니다. 설정에서 계정을 확인하세요.';
+	@override String get tryNow => '지금 시도';
 }
 
 // Path: auth
@@ -3071,6 +3091,16 @@ extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} 기다리는 중…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name}에 연결할 수 없음',
+			'serverRetry.yourServer' => '서버',
+			'serverRetry.tryingAgainIn' => '다시 시도까지',
+			'serverRetry.secondsUnit' => '초',
+			'serverRetry.tryingNow' => '지금 연결하는 중…',
+			'serverRetry.reasonNoNetwork' => '이 기기는 네트워크에 연결되어 있지 않습니다.',
+			'serverRetry.reasonNoServer' => '서버가 응답하지 않습니다. 재시작 중이거나 꺼져 있을 수 있습니다.',
+			'serverRetry.reasonSignIn' => '서버가 로그인을 거부했습니다. 설정에서 계정을 확인하세요.',
+			'serverRetry.tryNow' => '지금 시도',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}에 연결',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect 사용',
@@ -3572,6 +3602,8 @@ extension on TranslationsKo {
 			'fileInfo.packetLength' => '패킷 길이',
 			'fileInfo.filePresent' => '파일 있음',
 			'fileInfo.fileReadable' => '서버에서 읽기 가능',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => '스트림 경로',
 			'fileInfo.optimizedForStreaming' => '스트리밍 최적화',
 			'fileInfo.has64bitOffsets' => '64비트 오프셋',
@@ -3582,8 +3614,6 @@ extension on TranslationsKo {
 			'fileInfo.optimizationTarget' => '최적화 대상',
 			'fileInfo.deletedAt' => '삭제됨',
 			'fileInfo.remoteSource' => '원격 소스',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '무한 스트림',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4086,6 +4116,8 @@ extension on TranslationsKo {
 			'libraries.sortLabels.productionYear' => '제작 연도',
 			'libraries.sortLabels.runtime' => '재생 시간',
 			'libraries.sortLabels.officialRating' => '공식 등급',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '최초 공개일',
 			'libraries.sortLabels.startDate' => '시작일',
 			'libraries.sortLabels.airTime' => '방영 시간',
@@ -4096,8 +4128,6 @@ extension on TranslationsKo {
 			'libraries.sortLabels.size' => '크기',
 			'libraries.sortLabels.library' => '라이브러리',
 			'about.title' => '소개',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => '오픈소스 라이선스',
 			'about.versionLabel' => ({required Object version}) => '버전 ${version}',
 			'about.appDescription' => 'Flutter로 만든 아름다운 PlezyFin 클라이언트',
@@ -4600,6 +4630,8 @@ extension on TranslationsKo {
 			'shaders.artcnnVariantDenoise' => '노이즈 제거',
 			'shaders.artcnnVariantDenoiseSharpen' => '노이즈 제거 + 선명화',
 			'shaders.qualityFast' => '빠름',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => '고품질',
 			'shaders.mode' => '모드',
 			'shaders.importShader' => '셰이더 가져오기',
@@ -4610,8 +4642,6 @@ extension on TranslationsKo {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}"을(를) 삭제하시겠습니까?',
 			'companionRemote.title' => '컴패니언 리모컨',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name}에 연결됨',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '알 수 없는 기기',
 			'companionRemote.session.startingServer' => '원격 서버 시작 중...',
 			'companionRemote.session.hostAddress' => '호스트 주소',
@@ -5114,6 +5144,8 @@ extension on TranslationsKo {
 			'calibration.checklist.meterTitle' => '측정기를 연결하고 X-Rite나 Calibrite 앱을 닫으세요',
 			'calibration.checklist.meterWhy' => '측정기는 한 번에 한 프로그램만 쓸 수 있습니다.',
 			'calibration.checklist.meterFound' => ({required Object name}) => '찾음: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '다시 확인을 누르면 먼저 ArgyllCMS(${mb} MB)를 내려받습니다',
 			'calibration.checklist.checkAgain' => '다시 확인',
 			'calibration.checklist.tripodWhy' => '측정기는 사용자와 같은 시점으로 화면을 봐야 합니다. 그림자가 생기지 않게 빛줄기 밖에 두세요.',
@@ -5124,8 +5156,6 @@ extension on TranslationsKo {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.',
 			'calibration.checklist.enhancersTitle' => '화질 개선 기능 끄기',
 			'calibration.checklist.enhancersWhy' => '테스트 패치를 바꾸므로 Plezy가 엉뚱한 것을 보정하게 됩니다.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => '색온도 D65',
 			'calibration.checklist.colourTempWhy' => 'D65는 영화가 기준으로 삼는 흰색입니다.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '색 공간 ${space}, 감마 ${gamma}',

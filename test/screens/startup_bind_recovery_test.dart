@@ -13,6 +13,22 @@ void main() {
       expect(shouldEnterOfflineModeAfterStartupBind(bindingSucceeded: false, hasOnlineServers: true), isFalse);
     });
 
+    test('splash waits for the server only on a connectivity-only failure (PLAN_SHA_101)', () {
+      bool wait({bool ok = false, bool online = false, bool connectivityOnly = true, bool profile = true}) =>
+          shouldWaitForServersAtStartup(
+            bindingSucceeded: ok,
+            hasOnlineServers: online,
+            failureConnectivityOnly: connectivityOnly,
+            hasActiveProfile: profile,
+          );
+      expect(wait(), isTrue);
+      expect(wait(ok: true), isFalse);
+      expect(wait(online: true), isFalse);
+      // Sign-in refused: no point waiting.
+      expect(wait(connectivityOnly: false), isFalse);
+      expect(wait(profile: false), isFalse);
+    });
+
     test('retries active profile bind when reconnect has no visible servers', () {
       expect(
         shouldRetryActiveProfileBindAfterReconnect(

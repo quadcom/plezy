@@ -40,6 +40,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$bg app = _Translations$app$bg._(_root);
+	@override late final _Translations$serverRetry$bg serverRetry = _Translations$serverRetry$bg._(_root);
 	@override late final _Translations$auth$bg auth = _Translations$auth$bg._(_root);
 	@override late final _Translations$common$bg common = _Translations$common$bg._(_root);
 	@override late final _Translations$screens$bg screens = _Translations$screens$bg._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$bg extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$bg extends Translations$serverRetry$en {
+	_Translations$serverRetry$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Изчакване на ${name}…';
+	@override String cantReach({required Object name}) => 'Няма връзка с ${name}';
+	@override String get yourServer => 'вашия сървър';
+	@override String get tryingAgainIn => 'Нов опит след';
+	@override String get secondsUnit => 'с';
+	@override String get tryingNow => 'Опит сега…';
+	@override String get reasonNoNetwork => 'Устройството няма мрежова връзка.';
+	@override String get reasonNoServer => 'Сървърът не отговаря. Може да се рестартира или да е изключен.';
+	@override String get reasonSignIn => 'Сървърът отказа влизането. Проверете профила си в Настройки.';
+	@override String get tryNow => 'Опитай сега';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsBg {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Изчакване на ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Няма връзка с ${name}',
+			'serverRetry.yourServer' => 'вашия сървър',
+			'serverRetry.tryingAgainIn' => 'Нов опит след',
+			'serverRetry.secondsUnit' => 'с',
+			'serverRetry.tryingNow' => 'Опит сега…',
+			'serverRetry.reasonNoNetwork' => 'Устройството няма мрежова връзка.',
+			'serverRetry.reasonNoServer' => 'Сървърът не отговаря. Може да се рестартира или да е изключен.',
+			'serverRetry.reasonSignIn' => 'Сървърът отказа влизането. Проверете профила си в Настройки.',
+			'serverRetry.tryNow' => 'Опитай сега',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Свържи се с ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Използвай Quick Connect',
@@ -3582,6 +3612,8 @@ extension on TranslationsBg {
 			'fileInfo.packetLength' => 'Дължина на пакета',
 			'fileInfo.filePresent' => 'Файлът е наличен',
 			'fileInfo.fileReadable' => 'Четим от сървъра',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Път на потока',
 			'fileInfo.optimizedForStreaming' => 'Оптимизирано за стрийминг',
 			'fileInfo.has64bitOffsets' => '64-битови отмествания',
@@ -3592,8 +3624,6 @@ extension on TranslationsBg {
 			'fileInfo.optimizationTarget' => 'Цел на оптимизацията',
 			'fileInfo.deletedAt' => 'Изтрит',
 			'fileInfo.remoteSource' => 'Отдалечен източник',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Безкраен поток',
 			'fileInfo.directPlay' => 'Директно възпроизвеждане',
 			'fileInfo.directStream' => 'Директен поток',
@@ -4096,6 +4126,8 @@ extension on TranslationsBg {
 			'libraries.sortLabels.productionYear' => 'Година на производство',
 			'libraries.sortLabels.runtime' => 'Продължителност',
 			'libraries.sortLabels.officialRating' => 'Официален рейтинг',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Дата на премиера',
 			'libraries.sortLabels.startDate' => 'Начална дата',
 			'libraries.sortLabels.airTime' => 'Час на излъчване',
@@ -4106,8 +4138,6 @@ extension on TranslationsBg {
 			'libraries.sortLabels.size' => 'Размер',
 			'libraries.sortLabels.library' => 'Библиотека',
 			'about.title' => 'Относно',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Лицензи с отворен код',
 			'about.versionLabel' => ({required Object version}) => 'Версия ${version}',
 			'about.appDescription' => 'Красив клиент за PlezyFin, създаден с Flutter',
@@ -4610,6 +4640,8 @@ extension on TranslationsBg {
 			'shaders.artcnnVariantDenoise' => 'Премахване на шум',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Премахване на шум + изостряне',
 			'shaders.qualityFast' => 'Бързо',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Високо качество',
 			'shaders.mode' => 'Режим',
 			'shaders.importShader' => 'Импортирай шейдър',
@@ -4620,8 +4652,6 @@ extension on TranslationsBg {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Да се изтрие ли "${name}"?',
 			'companionRemote.title' => 'Дистанционно управление',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Връзка с ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Непознато устройство',
 			'companionRemote.session.startingServer' => 'Стартиране на сървър за дистанционно управление...',
 			'companionRemote.session.hostAddress' => 'Адрес на хоста',
@@ -5124,6 +5154,8 @@ extension on TranslationsBg {
 			'calibration.checklist.meterTitle' => 'Включете измервателя и затворете приложенията на X-Rite или Calibrite',
 			'calibration.checklist.meterWhy' => 'Само една програма наведнъж може да ползва измервателя.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Намерен: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '„Провери отново“ първо изтегля ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Провери отново',
 			'calibration.checklist.tripodWhy' => 'Измервателят трябва да вижда екрана като вас. Дръжте го извън лъча, за да не хвърля сянка.',
@@ -5134,8 +5166,6 @@ extension on TranslationsBg {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам променя яркостта, така че измерванията биха били грешни.',
 			'calibration.checklist.enhancersTitle' => 'Подобрителите на картината изключени',
 			'calibration.checklist.enhancersWhy' => 'Те променят тестовите полета, така че Plezy би коригирал грешното.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Цветна температура D65',
 			'calibration.checklist.colourTempWhy' => 'D65 е бялото, за което се правят филмите.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Цветово пространство ${space}, гама ${gamma}',

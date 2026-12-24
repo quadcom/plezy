@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "A aguardar ${name}…",
+    "cantReach": "Não é possível ligar a ${name}",
+    "yourServer": "o seu servidor",
+    "tryingAgainIn": "Nova tentativa em",
+    "secondsUnit": "s",
+    "tryingNow": "A tentar agora…",
+    "reasonNoNetwork": "Este dispositivo não tem ligação de rede.",
+    "reasonNoServer": "O servidor não responde. Pode estar a reiniciar ou desligado.",
+    "reasonSignIn": "O servidor recusou o início de sessão. Verifique a sua conta nas Definições.",
+    "tryNow": "Tentar agora"
+  },
   "auth": {
     "connectToMediaBrowser": "Conectar ao ${product}",
     "quickConnect": "Quick Connect",

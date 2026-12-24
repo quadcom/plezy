@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Czekam na ${name}…",
+    "cantReach": "Brak połączenia z ${name}",
+    "yourServer": "twój serwer",
+    "tryingAgainIn": "Ponowna próba za",
+    "secondsUnit": "s",
+    "tryingNow": "Próbuję teraz…",
+    "reasonNoNetwork": "To urządzenie nie ma połączenia z siecią.",
+    "reasonNoServer": "Serwer nie odpowiada. Może się restartować lub jest wyłączony.",
+    "reasonSignIn": "Serwer odrzucił logowanie. Sprawdź konto w Ustawieniach.",
+    "tryNow": "Spróbuj teraz"
+  },
   "auth": {
     "connectToMediaBrowser": "Połącz z ${product}",
     "quickConnect": "Quick Connect",

@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "正在等待 ${name}…",
+    "cantReach": "無法連線到 ${name}",
+    "yourServer": "你的伺服器",
+    "tryingAgainIn": "重試倒數",
+    "secondsUnit": "秒",
+    "tryingNow": "正在嘗試…",
+    "reasonNoNetwork": "此裝置沒有網路連線。",
+    "reasonNoServer": "伺服器沒有回應，可能正在重新啟動或已關閉。",
+    "reasonSignIn": "伺服器拒絕登入，請在設定中檢查你的帳戶。",
+    "tryNow": "立即重試"
+  },
   "auth": {
     "connectToMediaBrowser": "連線至 ${product}",
     "quickConnect": "快速連線（Quick Connect）",

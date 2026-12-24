@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Ожидание ${name}…",
+    "cantReach": "Нет связи с ${name}",
+    "yourServer": "ваш сервер",
+    "tryingAgainIn": "Повтор через",
+    "secondsUnit": "с",
+    "tryingNow": "Подключение…",
+    "reasonNoNetwork": "У устройства нет подключения к сети.",
+    "reasonNoServer": "Сервер не отвечает. Возможно, он перезапускается или выключен.",
+    "reasonSignIn": "Сервер отклонил вход. Проверьте учётную запись в настройках.",
+    "tryNow": "Повторить"
+  },
   "auth": {
     "connectToMediaBrowser": "Подключиться к ${product}",
     "quickConnect": "Quick Connect",

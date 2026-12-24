@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Venter på ${name}…",
+    "cantReach": "Kan ikke nå ${name}",
+    "yourServer": "din server",
+    "tryingAgainIn": "Prøver igen om",
+    "secondsUnit": "s",
+    "tryingNow": "Prøver nu…",
+    "reasonNoNetwork": "Enheden har ingen netværksforbindelse.",
+    "reasonNoServer": "Serveren svarer ikke. Den genstarter måske eller er slukket.",
+    "reasonSignIn": "Serveren afviste login. Tjek din konto i Indstillinger.",
+    "tryNow": "Prøv nu"
+  },
   "auth": {
     "connectToMediaBrowser": "Opret forbindelse til ${product}",
     "quickConnect": "Quick Connect",

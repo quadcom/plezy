@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "${name} bekleniyor…",
+    "cantReach": "${name} sunucusuna ulaşılamıyor",
+    "yourServer": "sunucunuz",
+    "tryingAgainIn": "Yeniden deneme:",
+    "secondsUnit": "sn",
+    "tryingNow": "Şimdi deneniyor…",
+    "reasonNoNetwork": "Bu cihazın ağ bağlantısı yok.",
+    "reasonNoServer": "Sunucu yanıt vermiyor. Yeniden başlıyor ya da kapalı olabilir.",
+    "reasonSignIn": "Sunucu oturum açmayı reddetti. Ayarlar'dan hesabınızı kontrol edin.",
+    "tryNow": "Şimdi dene"
+  },
   "auth": {
     "connectToMediaBrowser": "${product} ile Bağlan",
     "quickConnect": "Quick Connect",

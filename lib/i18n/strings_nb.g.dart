@@ -40,6 +40,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$nb app = _Translations$app$nb._(_root);
+	@override late final _Translations$serverRetry$nb serverRetry = _Translations$serverRetry$nb._(_root);
 	@override late final _Translations$auth$nb auth = _Translations$auth$nb._(_root);
 	@override late final _Translations$common$nb common = _Translations$common$nb._(_root);
 	@override late final _Translations$screens$nb screens = _Translations$screens$nb._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$nb extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$nb extends Translations$serverRetry$en {
+	_Translations$serverRetry$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Venter på ${name}…';
+	@override String cantReach({required Object name}) => 'Får ikke kontakt med ${name}';
+	@override String get yourServer => 'serveren din';
+	@override String get tryingAgainIn => 'Prøver igjen om';
+	@override String get secondsUnit => 's';
+	@override String get tryingNow => 'Prøver nå…';
+	@override String get reasonNoNetwork => 'Enheten har ingen nettverkstilkobling.';
+	@override String get reasonNoServer => 'Serveren svarer ikke. Den starter kanskje på nytt eller er slått av.';
+	@override String get reasonSignIn => 'Serveren avviste påloggingen. Sjekk kontoen din i Innstillinger.';
+	@override String get tryNow => 'Prøv nå';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsNb {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Venter på ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Får ikke kontakt med ${name}',
+			'serverRetry.yourServer' => 'serveren din',
+			'serverRetry.tryingAgainIn' => 'Prøver igjen om',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Prøver nå…',
+			'serverRetry.reasonNoNetwork' => 'Enheten har ingen nettverkstilkobling.',
+			'serverRetry.reasonNoServer' => 'Serveren svarer ikke. Den starter kanskje på nytt eller er slått av.',
+			'serverRetry.reasonSignIn' => 'Serveren avviste påloggingen. Sjekk kontoen din i Innstillinger.',
+			'serverRetry.tryNow' => 'Prøv nå',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Koble til ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Bruk Quick Connect',
@@ -3582,6 +3612,8 @@ extension on TranslationsNb {
 			'fileInfo.packetLength' => 'Pakkelengde',
 			'fileInfo.filePresent' => 'Fil til stede',
 			'fileInfo.fileReadable' => 'Lesbar for serveren',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Strømbane',
 			'fileInfo.optimizedForStreaming' => 'Optimalisert for strømming',
 			'fileInfo.has64bitOffsets' => '64-biters forskyvninger',
@@ -3592,8 +3624,6 @@ extension on TranslationsNb {
 			'fileInfo.optimizationTarget' => 'Optimaliseringsmål',
 			'fileInfo.deletedAt' => 'Slettet',
 			'fileInfo.remoteSource' => 'Ekstern kilde',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Uendelig strøm',
 			'fileInfo.directPlay' => 'Direct Play',
 			'fileInfo.directStream' => 'Direct Stream',
@@ -4096,6 +4126,8 @@ extension on TranslationsNb {
 			'libraries.sortLabels.productionYear' => 'Produksjonsår',
 			'libraries.sortLabels.runtime' => 'Varighet',
 			'libraries.sortLabels.officialRating' => 'Offisiell vurdering',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premieredato',
 			'libraries.sortLabels.startDate' => 'Startdato',
 			'libraries.sortLabels.airTime' => 'Sendetid',
@@ -4106,8 +4138,6 @@ extension on TranslationsNb {
 			'libraries.sortLabels.size' => 'Størrelse',
 			'libraries.sortLabels.library' => 'Bibliotek',
 			'about.title' => 'Om',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Lisenser for åpen kildekode',
 			'about.versionLabel' => ({required Object version}) => 'Versjon ${version}',
 			'about.appDescription' => 'En vakker PlezyFin-klient for Flutter',
@@ -4610,6 +4640,8 @@ extension on TranslationsNb {
 			'shaders.artcnnVariantDenoise' => 'Støyreduksjon',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Støyreduksjon + skarphet',
 			'shaders.qualityFast' => 'Rask',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Høy kvalitet',
 			'shaders.mode' => 'Modus',
 			'shaders.importShader' => 'Importer shader',
@@ -4620,8 +4652,6 @@ extension on TranslationsNb {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Slette "${name}"?',
 			'companionRemote.title' => 'Fjernkontroll',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Tilkoblet ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Ukjent enhet',
 			'companionRemote.session.startingServer' => 'Starter fjernserver...',
 			'companionRemote.session.hostAddress' => 'Vertsadresse',
@@ -5124,6 +5154,8 @@ extension on TranslationsNb {
 			'calibration.checklist.meterTitle' => 'Koble til måleren og lukk alle X-Rite- eller Calibrite-apper',
 			'calibration.checklist.meterWhy' => 'Bare ett program om gangen kan bruke måleren.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Funnet: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Sjekk igjen laster først ned ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Sjekk igjen',
 			'calibration.checklist.tripodWhy' => 'Måleren skal se skjermen slik du gjør. Hold den utenfor lysstrålen så den ikke kaster skygge.',
@@ -5134,8 +5166,6 @@ extension on TranslationsNb {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.',
 			'calibration.checklist.enhancersTitle' => 'Bildeforbedringer av',
 			'calibration.checklist.enhancersWhy' => 'De endrer testfeltene, så Plezy ville rettet feil ting.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Fargetemperatur D65',
 			'calibration.checklist.colourTempWhy' => 'D65 er det hvite filmer lages for.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Fargerom ${space}, gamma ${gamma}',

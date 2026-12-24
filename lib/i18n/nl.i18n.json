@@ -2,6 +2,18 @@
   "app": {
     "title": "Plezy"
   },
+  "serverRetry": {
+    "waitingFor": "Wachten op ${name}…",
+    "cantReach": "Kan ${name} niet bereiken",
+    "yourServer": "je server",
+    "tryingAgainIn": "Nieuwe poging over",
+    "secondsUnit": "s",
+    "tryingNow": "Bezig met proberen…",
+    "reasonNoNetwork": "Dit apparaat heeft geen netwerkverbinding.",
+    "reasonNoServer": "De server reageert niet. Misschien start hij opnieuw op of staat hij uit.",
+    "reasonSignIn": "De server weigerde het inloggen. Controleer je account in Instellingen.",
+    "tryNow": "Nu proberen"
+  },
   "auth": {
     "connectToMediaBrowser": "Verbinding maken met ${product}",
     "quickConnect": "Quick Connect",

@@ -68,6 +68,7 @@ import 'services/download_manager_service.dart';
 import 'services/pip_service.dart';
 import 'services/download_storage_service.dart';
 import 'services/connectivity_probe.dart';
+import 'services/server_retry.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'services/jellyfin_api_cache.dart';
 import 'database/app_database.dart';
@@ -1222,6 +1223,19 @@ bool shouldEnterOfflineModeAfterStartupBind({required bool bindingSucceeded, req
   return !bindingSucceeded && !hasOnlineServers;
 }
 
+/// Whether the splash should keep retrying the server before offline mode
+/// (PLAN_SHA_101): the bind failed for connectivity alone (no sign-in
+/// refusal) and nothing is online yet.
+@visibleForTesting
+bool shouldWaitForServersAtStartup({
+  required bool bindingSucceeded,
+  required bool hasOnlineServers,
+  required bool failureConnectivityOnly,
+  required bool hasActiveProfile,
+}) {
+  return !bindingSucceeded && !hasOnlineServers && failureConnectivityOnly && hasActiveProfile;
+}
+
 class MainApp extends StatefulWidget {
   final SettingsService settings;
   final StorageService storage;
@@ -2023,10 +2037,16 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
 
     if (!mounted) return;
 
-    // No network — skip connection attempts and go straight to offline mode
+    // No network — skip connection attempts and go straight to offline mode.
+    // On a desktop the app can start a few seconds before the network does
+    // (Windows kiosk at boot, PLAN_SHA_101): wait briefly for it first.
     if (!hasNetwork) {
-      await _enterOfflineMode();
-      return;
+      final networkCameUp = PlatformDetector.isDesktopOS() && await _waitForNetwork();
+      if (!mounted) return;
+      if (!networkCameUp) {
+        await _enterOfflineMode();
+        return;
+      }
     }
 
     if (mounted) {
@@ -2109,6 +2129,19 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     }
     AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.bindingSettled);
 
+    // The server didn't answer, and not because of the sign-in: it may still
+    // be starting, or the network only just came up. Keep the splash and
+    // retry for about 30 s before falling back to offline mode (PLAN_SHA_101).
+    if (shouldWaitForServersAtStartup(
+      bindingSucceeded: bindingSucceeded,
+      hasOnlineServers: _serverManagerFromContext().onlineServerIds.isNotEmpty,
+      failureConnectivityOnly: binder.lastBindFailureConnectivityOnly,
+      hasActiveProfile: activeProfile.active != null,
+    )) {
+      bindingSucceeded = await _waitForServers(binder, activeProfile);
+      if (!mounted) return;
+    }
+
     if (shouldEnterOfflineModeAfterStartupBind(
       bindingSucceeded: bindingSucceeded,
       hasOnlineServers: _serverManagerFromContext().onlineServerIds.isNotEmpty,
@@ -2127,6 +2160,45 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
 
     AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.mainScreen);
     unawaited(Navigator.pushReplacement(context, fadeRoute(ProfileSessionScreen(initialPromptHandled: shouldPrompt))));
+  }
+
+  /// Waits up to [timeout] for the network to come up. True when it did.
+  Future<bool> _waitForNetwork({Duration timeout = const Duration(seconds: 15)}) async {
+    appLogger.i('Setup: no network yet; waiting up to ${timeout.inSeconds}s');
+    final cameUp = await waitOrWake(
+      timeout,
+      ConnectivityProbe.changes.where((results) => !results.contains(ConnectivityResult.none)),
+    );
+    if (cameUp) return true;
+    // The plugin may not report the change: ask once more.
+    return !(await ConnectivityProbe.check()).contains(ConnectivityResult.none);
+  }
+
+  /// Retries the active profile's bind at [startupServerRetryDelays] (sooner
+  /// when the network changes), showing "Waiting for the server…". True once a
+  /// server answers; false when the tries run out or the sign-in is refused.
+  Future<bool> _waitForServers(ActiveProfileBinder binder, ActiveProfileProvider activeProfile) async {
+    final names = {for (final entry in _serverStatus.values) entry.$1};
+    final name = names.isEmpty ? t.serverRetry.yourServer : names.join(', ');
+    final networkBack = ConnectivityProbe.changes.where((results) => !results.contains(ConnectivityResult.none));
+    for (final delay in startupServerRetryDelays) {
+      _setStatus(t.serverRetry.waitingFor(name: name));
+      await waitOrWake(delay, networkBack);
+      if (!mounted) return false;
+      setState(() {
+        for (final key in _serverStatus.keys.toList()) {
+          _serverStatus[key] = (_serverStatus[key]!.$1, null);
+        }
+      });
+      _setStatus(t.common.connectingToServers);
+      await binder.rebindActive();
+      if (!mounted) return false;
+      final connected = activeProfile.lastBindingSucceeded || _serverManagerFromContext().onlineServerIds.isNotEmpty;
+      appLogger.i('Setup: server retry after ${delay.inSeconds}s: ${connected ? 'connected' : 'still offline'}');
+      if (connected) return true;
+      if (!binder.lastBindFailureConnectivityOnly) return false;
+    }
+    return false;
   }
 
   /// Wire per-server status updates from [MultiServerManager] into the

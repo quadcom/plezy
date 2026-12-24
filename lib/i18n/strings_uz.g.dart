@@ -40,6 +40,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$uz app = _Translations$app$uz._(_root);
+	@override late final _Translations$serverRetry$uz serverRetry = _Translations$serverRetry$uz._(_root);
 	@override late final _Translations$auth$uz auth = _Translations$auth$uz._(_root);
 	@override late final _Translations$common$uz common = _Translations$common$uz._(_root);
 	@override late final _Translations$screens$uz screens = _Translations$screens$uz._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$uz extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$uz extends Translations$serverRetry$en {
+	_Translations$serverRetry$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} kutilmoqda…';
+	@override String cantReach({required Object name}) => '${name} bilan aloqa yo‘q';
+	@override String get yourServer => 'serveringiz';
+	@override String get tryingAgainIn => 'Qayta urinish:';
+	@override String get secondsUnit => 's';
+	@override String get tryingNow => 'Hozir urinilmoqda…';
+	@override String get reasonNoNetwork => 'Bu qurilmada tarmoq aloqasi yo‘q.';
+	@override String get reasonNoServer => 'Server javob bermayapti. U qayta ishga tushayotgan yoki o‘chirilgan bo‘lishi mumkin.';
+	@override String get reasonSignIn => 'Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.';
+	@override String get tryNow => 'Hozir urinish';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsUz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} kutilmoqda…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} bilan aloqa yo‘q',
+			'serverRetry.yourServer' => 'serveringiz',
+			'serverRetry.tryingAgainIn' => 'Qayta urinish:',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Hozir urinilmoqda…',
+			'serverRetry.reasonNoNetwork' => 'Bu qurilmada tarmoq aloqasi yo‘q.',
+			'serverRetry.reasonNoServer' => 'Server javob bermayapti. U qayta ishga tushayotgan yoki o‘chirilgan bo‘lishi mumkin.',
+			'serverRetry.reasonSignIn' => 'Server kirishni rad etdi. Sozlamalarda hisobingizni tekshiring.',
+			'serverRetry.tryNow' => 'Hozir urinish',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}ga ulanish',
 			'auth.quickConnect' => 'Tezkor ulanish',
 			'auth.useQuickConnect' => 'Tezkor ulanishdan foydalanish',
@@ -3582,6 +3612,8 @@ extension on TranslationsUz {
 			'fileInfo.packetLength' => 'Paket uzunligi',
 			'fileInfo.filePresent' => 'Fayl mavjud',
 			'fileInfo.fileReadable' => 'Server tomonidan oʻqiladigan',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Oqim yoʻli',
 			'fileInfo.optimizedForStreaming' => 'Oqimli uzatish uchun optimallashtirilgan',
 			'fileInfo.has64bitOffsets' => '64-bitli siljishlar',
@@ -3592,8 +3624,6 @@ extension on TranslationsUz {
 			'fileInfo.optimizationTarget' => 'Optimallashtirish maqsadi',
 			'fileInfo.deletedAt' => 'Oʻchirilgan',
 			'fileInfo.remoteSource' => 'Masofaviy manba',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Cheksiz oqim',
 			'fileInfo.directPlay' => 'Toʻgʻridan-toʻgʻri ijro',
 			'fileInfo.directStream' => 'Toʻgʻridan-toʻgʻri oqim',
@@ -4096,6 +4126,8 @@ extension on TranslationsUz {
 			'libraries.sortLabels.productionYear' => 'Ishlab chiqarilgan yili',
 			'libraries.sortLabels.runtime' => 'Davomiyligi',
 			'libraries.sortLabels.officialRating' => 'Rasmiy reyting',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premyera sanasi',
 			'libraries.sortLabels.startDate' => 'Boshlangan sanasi',
 			'libraries.sortLabels.airTime' => 'Efir vaqti',
@@ -4106,8 +4138,6 @@ extension on TranslationsUz {
 			'libraries.sortLabels.size' => 'Hajmi',
 			'libraries.sortLabels.library' => 'Kutubxona',
 			'about.title' => 'Dastur haqida',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Ochiq kodli litsenziyalar',
 			'about.versionLabel' => ({required Object version}) => 'Versiya ${version}',
 			'about.appDescription' => 'Flutter asosidagi qulay PlezyFin mijozi',
@@ -4610,6 +4640,8 @@ extension on TranslationsUz {
 			'shaders.artcnnVariantDenoise' => 'Shovqinni kamaytirish',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Shovqinni kamaytirish + Aniqlik',
 			'shaders.qualityFast' => 'Tezkor',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Yuqori sifat',
 			'shaders.mode' => 'Rejim',
 			'shaders.importShader' => 'Sheyderni import qilish',
@@ -4620,8 +4652,6 @@ extension on TranslationsUz {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '"${name}" oʻchirilsinmi?',
 			'companionRemote.title' => 'Yordamchi pult',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name} qurilmasiga ulandi',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Nomaʼlum qurilma',
 			'companionRemote.session.startingServer' => 'Pult serveri ishga tushmoqda...',
 			'companionRemote.session.hostAddress' => 'Xost manzili',
@@ -5124,6 +5154,8 @@ extension on TranslationsUz {
 			'calibration.checklist.meterTitle' => 'O\'lchagichni ulang va X-Rite yoki Calibrite ilovalarini yoping',
 			'calibration.checklist.meterWhy' => 'O\'lchagichdan bir vaqtda faqat bitta dastur foydalana oladi.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Topildi: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Qayta tekshirish avval ArgyllCMS (${mb} MB) ni yuklab oladi',
 			'calibration.checklist.checkAgain' => 'Qayta tekshirish',
 			'calibration.checklist.tripodWhy' => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.',
@@ -5134,8 +5166,6 @@ extension on TranslationsUz {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.',
 			'calibration.checklist.enhancersTitle' => 'Tasvir yaxshilagichlari o\'chiq',
 			'calibration.checklist.enhancersWhy' => 'Ular sinov maydonlarini o\'zgartiradi, Plezy noto\'g\'ri narsani tuzatadi.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Rang harorati D65',
 			'calibration.checklist.colourTempWhy' => 'D65 filmlar uchun mo\'ljallangan oq rang.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Rang maydoni ${space}, gamma ${gamma}',

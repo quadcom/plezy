@@ -72,6 +72,7 @@ import '../watch_together/watch_together.dart';
 import '../providers/companion_remote_provider.dart';
 import '../widgets/companion_remote/remote_session_dialog.dart';
 import 'companion_remote/mobile_remote_screen.dart';
+import '../widgets/offline_server_card.dart' show OfflineBackdropStore;
 
 /// Room between the side menu and the home page rows, on top of the row's own
 /// inset: 16 px on PC, tablet and phone; TVs keep their own wider inset
@@ -1666,11 +1667,30 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
   /// The art of [_buildHeroItem]: fan art that zooms in as it fades up, with
   /// parallax, and a gradient into the page below.
+  /// Remember this banner art for the offline card's background
+  /// (PLAN_SHA_101): first slide of each run, after the frame.
+  void _rememberOfflineBackdrop(MediaServerClient? client, List<String> artPaths) {
+    if (artPaths.isEmpty || client == null || OfflineBackdropStore.rememberedThisRun) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final url = MediaImageHelper.getOptimizedImageUrl(
+        client: client,
+        thumbPath: artPaths.first,
+        maxWidth: 640,
+        maxHeight: 360,
+        pixelRatio: 1,
+        imageType: ImageType.art,
+      );
+      OfflineBackdropStore.remember(context, url);
+    });
+  }
+
   Widget _buildHeroBackdrop(MediaItem heroItem, double heroHeight) {
     final heroClient = _getMediaClientForItem(heroItem);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final heroAspectRatio = screenWidth / heroHeight;
     final heroArtPaths = heroItem.heroArtCandidates(containerAspectRatio: heroAspectRatio);
+    _rememberOfflineBackdrop(heroClient, heroArtPaths);
     final isTv = PlatformDetector.isTV();
     final colorScheme = Theme.of(context).colorScheme;
     return Stack(
@@ -1765,6 +1785,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final artWidth = split ? screenWidth * discoverBannerArtShare : screenWidth;
     final heroAspectRatio = artWidth / heroHeight;
     final artPaths = item.heroArtCandidates(containerAspectRatio: heroAspectRatio);
+    _rememberOfflineBackdrop(client, artPaths);
     Widget art = ClipRect(
       child: AnimatedBuilder(
         animation: _scrollController,

@@ -945,6 +945,10 @@ class SettingsService extends BaseSharedPreferencesService {
     decode: CalibrationSummary.fromJson,
   );
 
+  /// One piece of Discover banner art, remembered for the offline card's
+  /// background when the server can't be reached (PLAN_SHA_101). Device-local.
+  static const offlineBackdropUrl = NullableStringPref('offline_backdrop_url');
+
   /// The calibration's "Before you start" checklist was finished once
   /// (auto-calibration.md Amendment 1): later runs open with every item ticked
   /// and Continue focused, so one press carries on. Device-local.

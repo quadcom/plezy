@@ -40,6 +40,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ja app = _Translations$app$ja._(_root);
+	@override late final _Translations$serverRetry$ja serverRetry = _Translations$serverRetry$ja._(_root);
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
 	@override late final _Translations$common$ja common = _Translations$common$ja._(_root);
 	@override late final _Translations$screens$ja screens = _Translations$screens$ja._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$ja extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$ja extends Translations$serverRetry$en {
+	_Translations$serverRetry$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => '${name} を待っています…';
+	@override String cantReach({required Object name}) => '${name} に接続できません';
+	@override String get yourServer => 'サーバー';
+	@override String get tryingAgainIn => '再試行まで';
+	@override String get secondsUnit => '秒';
+	@override String get tryingNow => '接続しています…';
+	@override String get reasonNoNetwork => 'このデバイスはネットワークに接続されていません。';
+	@override String get reasonNoServer => 'サーバーが応答しません。再起動中か電源が切れている可能性があります。';
+	@override String get reasonSignIn => 'サーバーがサインインを拒否しました。設定でアカウントを確認してください。';
+	@override String get tryNow => '今すぐ試す';
 }
 
 // Path: auth
@@ -3071,6 +3091,16 @@ extension on TranslationsJa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => '${name} を待っています…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} に接続できません',
+			'serverRetry.yourServer' => 'サーバー',
+			'serverRetry.tryingAgainIn' => '再試行まで',
+			'serverRetry.secondsUnit' => '秒',
+			'serverRetry.tryingNow' => '接続しています…',
+			'serverRetry.reasonNoNetwork' => 'このデバイスはネットワークに接続されていません。',
+			'serverRetry.reasonNoServer' => 'サーバーが応答しません。再起動中か電源が切れている可能性があります。',
+			'serverRetry.reasonSignIn' => 'サーバーがサインインを拒否しました。設定でアカウントを確認してください。',
+			'serverRetry.tryNow' => '今すぐ試す',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}に接続',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect を使う',
@@ -3572,6 +3602,8 @@ extension on TranslationsJa {
 			'fileInfo.packetLength' => 'パケット長',
 			'fileInfo.filePresent' => 'ファイルあり',
 			'fileInfo.fileReadable' => 'サーバーから読み取り可能',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'ストリームパス',
 			'fileInfo.optimizedForStreaming' => 'ストリーミング最適化',
 			'fileInfo.has64bitOffsets' => '64ビットオフセット',
@@ -3582,8 +3614,6 @@ extension on TranslationsJa {
 			'fileInfo.optimizationTarget' => '最適化ターゲット',
 			'fileInfo.deletedAt' => '削除済み',
 			'fileInfo.remoteSource' => 'リモートソース',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => '無限ストリーム',
 			'fileInfo.directPlay' => 'ダイレクト再生',
 			'fileInfo.directStream' => 'ダイレクトストリーム',
@@ -4086,6 +4116,8 @@ extension on TranslationsJa {
 			'libraries.sortLabels.productionYear' => '製作年',
 			'libraries.sortLabels.runtime' => '再生時間',
 			'libraries.sortLabels.officialRating' => '公式レーティング',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => '初公開日',
 			'libraries.sortLabels.startDate' => '開始日',
 			'libraries.sortLabels.airTime' => '放送時刻',
@@ -4096,8 +4128,6 @@ extension on TranslationsJa {
 			'libraries.sortLabels.size' => 'サイズ',
 			'libraries.sortLabels.library' => 'ライブラリ',
 			'about.title' => 'アプリについて',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'オープンソースライセンス',
 			'about.versionLabel' => ({required Object version}) => 'バージョン ${version}',
 			'about.appDescription' => 'Flutter製の美しいPlezyFinクライアント',
@@ -4600,6 +4630,8 @@ extension on TranslationsJa {
 			'shaders.artcnnVariantDenoise' => 'ノイズ除去',
 			'shaders.artcnnVariantDenoiseSharpen' => 'ノイズ除去 + シャープ',
 			'shaders.qualityFast' => '高速',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => '高品質',
 			'shaders.mode' => 'モード',
 			'shaders.importShader' => 'シェーダーをインポート',
@@ -4610,8 +4642,6 @@ extension on TranslationsJa {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => '「${name}」を削除しますか？',
 			'companionRemote.title' => 'コンパニオンリモート',
 			'companionRemote.connectedTo' => ({required Object name}) => '${name}に接続中',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => '不明なデバイス',
 			'companionRemote.session.startingServer' => 'リモートサーバーを起動中…',
 			'companionRemote.session.hostAddress' => 'ホストアドレス',
@@ -5114,6 +5144,8 @@ extension on TranslationsJa {
 			'calibration.checklist.meterTitle' => 'メーターを接続し、X-Rite や Calibrite のアプリを閉じる',
 			'calibration.checklist.meterWhy' => 'メーターを同時に使えるのは 1 つのプログラムだけです。',
 			'calibration.checklist.meterFound' => ({required Object name}) => '見つかりました：${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => '「再確認」でまず ArgyllCMS（${mb} MB）をダウンロードします',
 			'calibration.checklist.checkAgain' => '再確認',
 			'calibration.checklist.tripodWhy' => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。',
@@ -5124,8 +5156,6 @@ extension on TranslationsJa {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。',
 			'calibration.checklist.enhancersTitle' => '画質補正をオフ',
 			'calibration.checklist.enhancersWhy' => 'テストパッチを変えてしまうため、Plezy が間違ったものを補正します。',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => '色温度 D65',
 			'calibration.checklist.colourTempWhy' => 'D65 は映画が作られる基準の白です。',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => '色空間 ${space}、ガンマ ${gamma}',

@@ -40,6 +40,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$hu app = _Translations$app$hu._(_root);
+	@override late final _Translations$serverRetry$hu serverRetry = _Translations$serverRetry$hu._(_root);
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
 	@override late final _Translations$common$hu common = _Translations$common$hu._(_root);
 	@override late final _Translations$screens$hu screens = _Translations$screens$hu._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$hu extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$hu extends Translations$serverRetry$en {
+	_Translations$serverRetry$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'Várakozás erre: ${name}…';
+	@override String cantReach({required Object name}) => '${name} nem érhető el';
+	@override String get yourServer => 'a szervered';
+	@override String get tryingAgainIn => 'Újrapróbálás:';
+	@override String get secondsUnit => 'mp';
+	@override String get tryingNow => 'Próbálkozás most…';
+	@override String get reasonNoNetwork => 'Az eszköznek nincs hálózati kapcsolata.';
+	@override String get reasonNoServer => 'A szerver nem válaszol. Lehet, hogy újraindul vagy ki van kapcsolva.';
+	@override String get reasonSignIn => 'A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.';
+	@override String get tryNow => 'Próbáld most';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsHu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'Várakozás erre: ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => '${name} nem érhető el',
+			'serverRetry.yourServer' => 'a szervered',
+			'serverRetry.tryingAgainIn' => 'Újrapróbálás:',
+			'serverRetry.secondsUnit' => 'mp',
+			'serverRetry.tryingNow' => 'Próbálkozás most…',
+			'serverRetry.reasonNoNetwork' => 'Az eszköznek nincs hálózati kapcsolata.',
+			'serverRetry.reasonNoServer' => 'A szerver nem válaszol. Lehet, hogy újraindul vagy ki van kapcsolva.',
+			'serverRetry.reasonSignIn' => 'A szerver elutasította a bejelentkezést. Ellenőrizd a fiókodat a Beállításokban.',
+			'serverRetry.tryNow' => 'Próbáld most',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Csatlakozás a(z) ${product} szolgáltatáshoz',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect használata',
@@ -3582,6 +3612,8 @@ extension on TranslationsHu {
 			'fileInfo.packetLength' => 'Csomaghossz',
 			'fileInfo.filePresent' => 'Fájl jelen van',
 			'fileInfo.fileReadable' => 'A szerver számára olvasható',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Adatfolyam útvonala',
 			'fileInfo.optimizedForStreaming' => 'Adatfolyam-továbbításra optimalizálva',
 			'fileInfo.has64bitOffsets' => '64 bites eltolások',
@@ -3592,8 +3624,6 @@ extension on TranslationsHu {
 			'fileInfo.optimizationTarget' => 'Optimalizálási cél',
 			'fileInfo.deletedAt' => 'Törölve',
 			'fileInfo.remoteSource' => 'Távoli forrás',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Végtelen adatfolyam',
 			'fileInfo.directPlay' => 'Közvetlen lejátszás',
 			'fileInfo.directStream' => 'Közvetlen adatfolyam',
@@ -4096,6 +4126,8 @@ extension on TranslationsHu {
 			'libraries.sortLabels.productionYear' => 'Gyártási év',
 			'libraries.sortLabels.runtime' => 'Játékidő',
 			'libraries.sortLabels.officialRating' => 'Hivatalos besorolás',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Premier dátuma',
 			'libraries.sortLabels.startDate' => 'Kezdés dátuma',
 			'libraries.sortLabels.airTime' => 'Adásidő',
@@ -4106,8 +4138,6 @@ extension on TranslationsHu {
 			'libraries.sortLabels.size' => 'Méret',
 			'libraries.sortLabels.library' => 'Könyvtár',
 			'about.title' => 'Névjegy',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Nyílt forráskódú licencek',
 			'about.versionLabel' => ({required Object version}) => 'Verzió: ${version}',
 			'about.appDescription' => 'Gyönyörű Flutter-kliens a PlezyFinhez',
@@ -4610,6 +4640,8 @@ extension on TranslationsHu {
 			'shaders.artcnnVariantDenoise' => 'Zajcsökkentés',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Zajcsökkentés + Élesítés',
 			'shaders.qualityFast' => 'Gyors',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Kiváló minőség',
 			'shaders.mode' => 'Mód',
 			'shaders.importShader' => 'Shader importálása',
@@ -4620,8 +4652,6 @@ extension on TranslationsHu {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Törlöd a következőt: "${name}"?',
 			'companionRemote.title' => 'Kísérőtávirányító',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Csatlakoztatva a következőhöz: ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Ismeretlen eszköz',
 			'companionRemote.session.startingServer' => 'Távirányító-szerver indítása...',
 			'companionRemote.session.hostAddress' => 'Gazdagép címe',
@@ -5124,6 +5154,8 @@ extension on TranslationsHu {
 			'calibration.checklist.meterTitle' => 'Csatlakoztasd a mérőt, és zárd be az X-Rite vagy Calibrite appokat',
 			'calibration.checklist.meterWhy' => 'Egyszerre csak egy program használhatja a mérőt.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Megtalálva: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Az Újraellenőrzés előbb letölti az ArgyllCMS-t (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Újraellenőrzés',
 			'calibration.checklist.tripodWhy' => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.',
@@ -5134,8 +5166,6 @@ extension on TranslationsHu {
 			'calibration.checklist.dynamicWhy' => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.',
 			'calibration.checklist.enhancersTitle' => 'Képjavítók ki',
 			'calibration.checklist.enhancersWhy' => 'Megváltoztatják a tesztmezőket, így a Plezy rossz dolgot javítana.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Színhőmérséklet D65',
 			'calibration.checklist.colourTempWhy' => 'A D65 az a fehér, amelyre a filmek készülnek.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Színtér ${space}, gamma ${gamma}',

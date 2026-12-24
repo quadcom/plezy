@@ -40,6 +40,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$it app = _Translations$app$it._(_root);
+	@override late final _Translations$serverRetry$it serverRetry = _Translations$serverRetry$it._(_root);
 	@override late final _Translations$auth$it auth = _Translations$auth$it._(_root);
 	@override late final _Translations$common$it common = _Translations$common$it._(_root);
 	@override late final _Translations$screens$it screens = _Translations$screens$it._(_root);
@@ -100,6 +101,25 @@ class _Translations$app$it extends Translations$app$en {
 
 	// Translations
 	@override String get title => 'Plezy';
+}
+
+// Path: serverRetry
+class _Translations$serverRetry$it extends Translations$serverRetry$en {
+	_Translations$serverRetry$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String waitingFor({required Object name}) => 'In attesa di ${name}…';
+	@override String cantReach({required Object name}) => 'Impossibile raggiungere ${name}';
+	@override String get yourServer => 'il tuo server';
+	@override String get tryingAgainIn => 'Nuovo tentativo tra';
+	@override String get secondsUnit => 's';
+	@override String get tryingNow => 'Tentativo in corso…';
+	@override String get reasonNoNetwork => 'Questo dispositivo non ha una connessione di rete.';
+	@override String get reasonNoServer => 'Il server non risponde. Potrebbe essere in riavvio o spento.';
+	@override String get reasonSignIn => 'Il server ha rifiutato l\'accesso. Controlla il tuo account in Impostazioni.';
+	@override String get tryNow => 'Riprova ora';
 }
 
 // Path: auth
@@ -3081,6 +3101,16 @@ extension on TranslationsIt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'app.title' => 'Plezy',
+			'serverRetry.waitingFor' => ({required Object name}) => 'In attesa di ${name}…',
+			'serverRetry.cantReach' => ({required Object name}) => 'Impossibile raggiungere ${name}',
+			'serverRetry.yourServer' => 'il tuo server',
+			'serverRetry.tryingAgainIn' => 'Nuovo tentativo tra',
+			'serverRetry.secondsUnit' => 's',
+			'serverRetry.tryingNow' => 'Tentativo in corso…',
+			'serverRetry.reasonNoNetwork' => 'Questo dispositivo non ha una connessione di rete.',
+			'serverRetry.reasonNoServer' => 'Il server non risponde. Potrebbe essere in riavvio o spento.',
+			'serverRetry.reasonSignIn' => 'Il server ha rifiutato l\'accesso. Controlla il tuo account in Impostazioni.',
+			'serverRetry.tryNow' => 'Riprova ora',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Connettiti a ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Usa Quick Connect',
@@ -3582,6 +3612,8 @@ extension on TranslationsIt {
 			'fileInfo.packetLength' => 'Lunghezza pacchetto',
 			'fileInfo.filePresent' => 'File presente',
 			'fileInfo.fileReadable' => 'Leggibile dal server',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamPath' => 'Percorso flusso',
 			'fileInfo.optimizedForStreaming' => 'Ottimizzato per lo streaming',
 			'fileInfo.has64bitOffsets' => 'Offset a 64 bit',
@@ -3592,8 +3624,6 @@ extension on TranslationsIt {
 			'fileInfo.optimizationTarget' => 'Obiettivo ottimizzazione',
 			'fileInfo.deletedAt' => 'Eliminato',
 			'fileInfo.remoteSource' => 'Origine remota',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.infiniteStream' => 'Flusso infinito',
 			'fileInfo.directPlay' => 'Riproduzione diretta',
 			'fileInfo.directStream' => 'Streaming diretto',
@@ -4096,6 +4126,8 @@ extension on TranslationsIt {
 			'libraries.sortLabels.productionYear' => 'Anno di produzione',
 			'libraries.sortLabels.runtime' => 'Durata',
 			'libraries.sortLabels.officialRating' => 'Classificazione ufficiale',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.sortLabels.premiereDate' => 'Data di première',
 			'libraries.sortLabels.startDate' => 'Data di inizio',
 			'libraries.sortLabels.airTime' => 'Orario di messa in onda',
@@ -4106,8 +4138,6 @@ extension on TranslationsIt {
 			'libraries.sortLabels.size' => 'Dimensione',
 			'libraries.sortLabels.library' => 'Libreria',
 			'about.title' => 'Informazioni',
-			_ => null,
-		} ?? switch (path) {
 			'about.openSourceLicenses' => 'Licenze open source',
 			'about.versionLabel' => ({required Object version}) => 'Versione ${version}',
 			'about.appDescription' => 'Un elegante client PlezyFin per Flutter',
@@ -4610,6 +4640,8 @@ extension on TranslationsIt {
 			'shaders.artcnnVariantDenoise' => 'Riduzione rumore',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Riduzione rumore + nitidezza',
 			'shaders.qualityFast' => 'Veloce',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.qualityHQ' => 'Alta qualità',
 			'shaders.mode' => 'Modalità',
 			'shaders.importShader' => 'Importa shader',
@@ -4620,8 +4652,6 @@ extension on TranslationsIt {
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Eliminare "${name}"?',
 			'companionRemote.title' => 'Telecomando',
 			'companionRemote.connectedTo' => ({required Object name}) => 'Connesso a ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.unknownDevice' => 'Dispositivo sconosciuto',
 			'companionRemote.session.startingServer' => 'Avvio del server remoto...',
 			'companionRemote.session.hostAddress' => 'Indirizzo host',
@@ -5124,6 +5154,8 @@ extension on TranslationsIt {
 			'calibration.checklist.meterTitle' => 'Collega il sensore e chiudi ogni app X-Rite o Calibrite',
 			'calibration.checklist.meterWhy' => 'Un solo programma alla volta può usare il sensore.',
 			'calibration.checklist.meterFound' => ({required Object name}) => 'Trovato: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.checklist.meterToolFirst' => ({required Object mb}) => 'Controlla di nuovo scarica prima ArgyllCMS (${mb} MB)',
 			'calibration.checklist.checkAgain' => 'Controlla di nuovo',
 			'calibration.checklist.tripodWhy' => 'Il sensore deve vedere lo schermo come lo vedi tu. Tienilo fuori dal fascio di luce perché non faccia ombra.',
@@ -5134,8 +5166,6 @@ extension on TranslationsIt {
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control cambia la luminosità da solo, quindi le misure sarebbero sbagliate.',
 			'calibration.checklist.enhancersTitle' => 'Miglioramenti immagine spenti',
 			'calibration.checklist.enhancersWhy' => 'Modificano i campioni di prova, quindi Plezy correggerebbe la cosa sbagliata.',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.checklist.colourTempTitle' => 'Temperatura colore D65',
 			'calibration.checklist.colourTempWhy' => 'D65 è il bianco per cui sono fatti i film.',
 			'calibration.checklist.spaceTitle' => ({required Object space, required Object gamma}) => 'Spazio colore ${space}, gamma ${gamma}',
