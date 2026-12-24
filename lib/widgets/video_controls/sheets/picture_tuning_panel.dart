@@ -98,6 +98,7 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     _edits = Map.of(_controller.liveValues);
     _controller.contentType.addListener(_onContentTypeChanged);
     _controller.externalEdits.addListener(_onExternalEdits);
+    _controller.projector.state.addListener(_onProjectorChanged);
     // The remote's Back only reaches the panel when focus is inside it; the
     // first row's autofocus can lose to the player underneath (plan 93
     // Amendment 2), so claim it once the panel is up.
@@ -122,12 +123,42 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     _statsTimer?.cancel();
     _controller.contentType.removeListener(_onContentTypeChanged);
     _controller.externalEdits.removeListener(_onExternalEdits);
+    _controller.projector.state.removeListener(_onProjectorChanged);
     if (_showCurve) unawaited(_controller.setShowCurve(false));
     // Leaving a comparison shows the edits again, so what stays on screen is
     // what the panel last showed as "A".
     if (_comparingSaved) unawaited(_controller.applyLive(_edits));
     _firstRowFocus.dispose();
     super.dispose();
+  }
+
+  /// The projector's picture mode changed (PLAN_SHA_105): the calibration
+  /// follows in the controller; the panel shows the values now in force.
+  void _onProjectorChanged() {
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // The controller swaps the calibration on its own queue; read after it.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      if (mounted) setState(() => _edits = Map.of(_controller.liveValues));
+    });
+  }
+
+  /// A projector picture mode picked in the panel this playback (PLAN_SHA_105
+  /// Stage 4); "Save for this film" stores it.
+  String? _projectorModeEdit;
+
+  /// Steps the projector's picture mode: the projector switches now and the
+  /// mode's calibration follows.
+  @visibleForTesting
+  Future<void> stepProjectorMode(int delta) async {
+    final modes = _controller.projector.pictureModes;
+    if (modes.isEmpty) return;
+    final current = _projectorModeEdit ?? _controller.projector.pictureMode;
+    final index = current == null ? -1 : modes.indexOf(current);
+    final next = modes[((index < 0 ? 0 : index + delta) % modes.length + modes.length) % modes.length];
+    setState(() => _projectorModeEdit = next);
+    await _controller.switchProjectorMode(next);
+    if (mounted) setState(() {});
   }
 
   /// A remote changed the picture while the panel is open (PLAN_SHA_104):
@@ -309,6 +340,9 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     await _controller.saveFilmSettings(
       keep.isEmpty ? _controller.filmSettings.without(key) : _controller.filmSettings.withFilm(key, keep),
     );
+    // A picture mode picked this playback goes with the film (PLAN_SHA_105).
+    final mode = _projectorModeEdit;
+    if (mode != null) await _controller.saveFilmProjectorMode(mode);
     if (!mounted) return;
     setState(() {});
     showSuccessSnackBar(context, t.pictureTuning.savedForFilm);
@@ -320,6 +354,8 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     final key = _controller.currentItemKey;
     if (key == null) return;
     await _controller.saveFilmSettings(_controller.filmSettings.without(key));
+    await _controller.saveFilmProjectorMode(null);
+    _projectorModeEdit = null;
     await _replaceEdits(_controller.presetValuesForCurrent());
     if (!mounted) return;
     showSuccessSnackBar(context, t.pictureTuning.forgotFilm);
@@ -367,6 +403,7 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     final help = t.pictureTuning.help;
     return switch (property) {
       'preset' => help.preset,
+      'projector-mode' => t.pictureTuning.projector.help,
       'target-peak' => help.targetPeak,
       'target-contrast' => help.targetContrast,
       'target-prim' => help.targetPrim,
@@ -430,6 +467,27 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
         onHighlight: () => _showHelp('preset'),
       ),
     );
+    // The projector's picture mode, when Home Assistant reports one
+    // (PLAN_SHA_105 Stage 4): switching it brings that mode's calibration.
+    final projectorModes = _controller.projector.pictureModes;
+    if (projectorModes.isNotEmpty) {
+      final current = _controller.projector.pictureMode;
+      final filmMode = _controller.currentFilmProjectorMode;
+      final calibrated = _controller.currentCalibration != null;
+      rows.add(
+        _TunerRow(
+          key: const ValueKey('picture-tuning-projector-mode'),
+          label: t.pictureTuning.projector.rowLabel,
+          // The mode's name; dimmed when that mode has no calibration.
+          value: current ?? '-',
+          dimValue: !calibrated,
+          changed: _projectorModeEdit != null && _projectorModeEdit != filmMode,
+          onStep: (delta) => unawaited(stepProjectorMode(delta)),
+          onActivate: () => unawaited(stepProjectorMode(1)),
+          onHighlight: () => _showHelp('projector-mode'),
+        ),
+      );
+    }
     rows.add(_GroupHeader(label: t.pictureTuning.mostUseful));
     var advancedStarted = false;
     PictureTuningGroup? group;

@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$nb extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Mest nyttig';
 	@override String get advanced => 'Avansert';
 	@override late final _Translations$pictureTuning$help$nb help = _Translations$pictureTuning$help$nb._(_root);
+	@override late final _Translations$pictureTuning$projector$nb projector = _Translations$pictureTuning$projector$nb._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$nb extends Translations$calibration$en {
 	@override String get use => 'Bruk denne kalibreringen';
 	@override String get verify => 'Kontroller';
 	@override String get discard => 'Forkast';
-	@override String saved({required Object name}) => 'Kalibrering lagret i «${name}»';
 	@override String stopped({required Object error}) => 'Kalibrering stoppet: ${error}';
 	@override String get noModel => 'Målingene beskriver ikke skjermen. Sjekk hvor måleren peker, og prøv igjen.';
 	@override late final _Translations$calibration$checklist$nb checklist = _Translations$calibration$checklist$nb._(_root);
 	@override String get useAnyway => 'Bruk likevel';
 	@override late final _Translations$calibration$checks$nb checks = _Translations$calibration$checks$nb._(_root);
 	@override late final _Translations$calibration$report$nb report = _Translations$calibration$report$nb._(_root);
+	@override late final _Translations$calibration$modes$nb modes = _Translations$calibration$modes$nb._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$nb extends Translations$pictureTuning$hel
 	@override String get gamma => 'Gjør mellomtoner lysere eller mørkere uten å flytte svart eller hvitt. 0 er nøytralt.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$nb extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Bildemodus';
+	@override String get filmPictureMode => 'Bildemodus for denne filmen';
+	@override String get calibrationApplied => 'Kalibrering brukt';
+	@override String get notCalibrated => 'Ikke kalibrert – ingen korrigering';
+	@override String get needsHomeAssistant => 'Trenger Home Assistant – bildemodus ikke endret';
+	@override String get rowLabel => 'Projektorens bildemodus';
+	@override String get help => 'Bytter projektorens bildemodus via Home Assistant; kalibreringen for den modusen følger med. «Lagre for denne filmen» beholder modusen for filmen og bytter tilbake når den stopper.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$nb extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$nb extends Translations$calibration$ch
 	@override String get tripodWhy => 'Måleren skal se skjermen slik du gjør. Hold den utenfor lysstrålen så den ikke kaster skygge.';
 	@override String get warmWhy => 'Lysstyrke og farge driver mens laseren blir varm.';
 	@override String get presetTitle => 'Velg bildemodusen du ser film i';
-	@override String get presetWhy => 'En kalibrering passer bare modusen den ble målt i. Reference er en god start.';
+	@override String get presetWhy => 'En kalibrering passer bare til modusen den ble målt i. Reference er en god start. Ikke endre den før målingen er ferdig.';
 	@override String get dynamicTitle => 'Laserdemping av';
 	@override String get dynamicWhy => 'Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.';
 	@override String get dynamicHaWaiting => 'Ber Home Assistant om å slå den av…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$nb extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} av ${count} ferdig';
 	@override String get continueAction => 'Fortsett';
 	@override String sonyMenu({required Object path}) => 'Sony-meny: ${path}';
+	@override String get dynamicHaOnContinue => 'Home Assistant slår dette av når du trykker Fortsett';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$nb extends Translations$calibration$repor
 	@override String get save => 'Lagre rapport';
 	@override String saved({required Object path}) => 'Rapport lagret: ${path}';
 	@override String get readings => 'Alle målinger';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$nb extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Bildemoduser';
+	@override String thisMode({required Object mode}) => 'Denne modusen (${mode})';
+	@override String get thisModeUnknown => 'Denne modusen';
+	@override String all({required Object count}) => 'Alle moduser (${count})';
+	@override String picked({required Object count}) => 'Valgte moduser (${count})';
+	@override String get pick => 'Velg moduser';
+	@override String get pickTitle => 'Moduser som skal kalibreres';
+	@override String get done => 'Ferdig';
+	@override String get dimming => 'Laserdemping';
+	@override String projectorSays({required Object mode}) => 'Projektoren sier: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Modus ${index} av ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'Bytter projektoren til ${mode}…';
+	@override String get settling => 'Venter på at bildet stabiliserer seg…';
+	@override String backTo({required Object mode}) => 'Setter projektoren tilbake til ${mode}…';
+	@override String changedByHand({required Object mode}) => 'Bildemodusen ble endret under målingen, så ingenting ble lagret for ${mode}.';
+	@override String switchFailed({required Object mode}) => 'Projektoren byttet ikke til ${mode}, så den ble hoppet over.';
+	@override String get summaryTitle => 'Kalibreringsresultater';
+	@override String summarySub({required Object count}) => '${count} bildemoduser målt. En rapport ble lagret for hver.';
+	@override String get useAllGood => 'Bruk alle som besto';
+	@override String get used => 'I bruk';
+	@override String get usedAll => 'Kalibreringer lagret for bildemodusene sine';
+	@override String greys({required Object before, required Object after}) => 'Gråtoner ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Farger ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · snitt ΔE ${deltaE} · hvit ${nits} nits';
+	@override String get unnamed => 'Uten Home Assistant';
+	@override String savedFor({required Object mode}) => 'Kalibrering lagret for ${mode}';
+	@override String settled({required Object seconds}) => 'Stabilt ${seconds} s etter byttet';
+	@override String notSettled({required Object seconds}) => 'Endrer seg fortsatt etter ${seconds} s; målt likevel';
+	@override String settleFixed({required Object seconds}) => 'Måleren kunne ikke se det, så det ble ventet ${seconds} s';
+	@override String get projectorOff => 'Projektoren er av: Home Assistant når den ikke';
 }
 
 /// The flat map containing all translations for locale <nb>.
@@ -5125,6 +5182,13 @@ extension on TranslationsNb {
 			'pictureTuning.help.contrast' => 'Øker eller minsker avstanden mellom mørkt og lyst. Bare små endringer; 0 er nøytralt.',
 			'pictureTuning.help.saturation' => 'Hvor sterke fargene ser ut. 0 er nøytralt; endre i små steg.',
 			'pictureTuning.help.gamma' => 'Gjør mellomtoner lysere eller mørkere uten å flytte svart eller hvitt. 0 er nøytralt.',
+			'pictureTuning.projector.pictureMode' => 'Bildemodus',
+			'pictureTuning.projector.filmPictureMode' => 'Bildemodus for denne filmen',
+			'pictureTuning.projector.calibrationApplied' => 'Kalibrering brukt',
+			'pictureTuning.projector.notCalibrated' => 'Ikke kalibrert – ingen korrigering',
+			'pictureTuning.projector.needsHomeAssistant' => 'Trenger Home Assistant – bildemodus ikke endret',
+			'pictureTuning.projector.rowLabel' => 'Projektorens bildemodus',
+			'pictureTuning.projector.help' => 'Bytter projektorens bildemodus via Home Assistant; kalibreringen for den modusen følger med. «Lagre for denne filmen» beholder modusen for filmen og bytter tilbake når den stopper.',
 			'calibration.settingTitle' => 'Kalibrer projektor',
 			'calibration.settingDescription' => 'Mål skjermen med en USB-måler og rett bildet',
 			'calibration.calibrate' => 'Kalibrer',
@@ -5178,6 +5242,8 @@ extension on TranslationsNb {
 			'calibration.greyError' => 'Gråtonefeil (ΔE)',
 			'calibration.gammaChart' => 'Gamma',
 			'calibration.measured' => 'Målt',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'før',
 			'calibration.after' => 'etter',
 			'calibration.afterPending' => 'etter: trykk Kontroller',
@@ -5185,8 +5251,6 @@ extension on TranslationsNb {
 			'calibration.black' => 'Svart',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Snitt ΔE grå',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Snitt ΔE farger',
 			'calibration.maxError' => 'Maks ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Lagres i forhåndsvalget «${name}»',
@@ -5195,7 +5259,6 @@ extension on TranslationsNb {
 			'calibration.use' => 'Bruk denne kalibreringen',
 			'calibration.verify' => 'Kontroller',
 			'calibration.discard' => 'Forkast',
-			'calibration.saved' => ({required Object name}) => 'Kalibrering lagret i «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
 			'calibration.noModel' => 'Målingene beskriver ikke skjermen. Sjekk hvor måleren peker, og prøv igjen.',
 			'calibration.checklist.subtitle' => 'Trykk OK for å hake av hvert punkt. Plezy husker det, så neste gang holder ett trykk.',
@@ -5209,7 +5272,7 @@ extension on TranslationsNb {
 			'calibration.checklist.tripodWhy' => 'Måleren skal se skjermen slik du gjør. Hold den utenfor lysstrålen så den ikke kaster skygge.',
 			'calibration.checklist.warmWhy' => 'Lysstyrke og farge driver mens laseren blir varm.',
 			'calibration.checklist.presetTitle' => 'Velg bildemodusen du ser film i',
-			'calibration.checklist.presetWhy' => 'En kalibrering passer bare modusen den ble målt i. Reference er en god start.',
+			'calibration.checklist.presetWhy' => 'En kalibrering passer bare til modusen den ble målt i. Reference er en god start. Ikke endre den før målingen er ferdig.',
 			'calibration.checklist.dynamicTitle' => 'Laserdemping av',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.',
 			'calibration.checklist.dynamicHaWaiting' => 'Ber Home Assistant om å slå den av…',
@@ -5230,6 +5293,7 @@ extension on TranslationsNb {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} av ${count} ferdig',
 			'calibration.checklist.continueAction' => 'Fortsett',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony-meny: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Home Assistant slår dette av når du trykker Fortsett',
 			'calibration.useAnyway' => 'Bruk likevel',
 			'calibration.checks.title' => 'Kontroller',
 			'calibration.checks.ok' => 'Ingen problemer funnet. Korreksjonen kan brukes.',
@@ -5253,6 +5317,36 @@ extension on TranslationsNb {
 			'calibration.report.save' => 'Lagre rapport',
 			'calibration.report.saved' => ({required Object path}) => 'Rapport lagret: ${path}',
 			'calibration.report.readings' => 'Alle målinger',
+			'calibration.modes.label' => 'Bildemoduser',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Denne modusen (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Denne modusen',
+			'calibration.modes.all' => ({required Object count}) => 'Alle moduser (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Valgte moduser (${count})',
+			'calibration.modes.pick' => 'Velg moduser',
+			'calibration.modes.pickTitle' => 'Moduser som skal kalibreres',
+			'calibration.modes.done' => 'Ferdig',
+			'calibration.modes.dimming' => 'Laserdemping',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Projektoren sier: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Modus ${index} av ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Bytter projektoren til ${mode}…',
+			'calibration.modes.settling' => 'Venter på at bildet stabiliserer seg…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Setter projektoren tilbake til ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'Bildemodusen ble endret under målingen, så ingenting ble lagret for ${mode}.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Projektoren byttet ikke til ${mode}, så den ble hoppet over.',
+			'calibration.modes.summaryTitle' => 'Kalibreringsresultater',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} bildemoduser målt. En rapport ble lagret for hver.',
+			'calibration.modes.useAllGood' => 'Bruk alle som besto',
+			'calibration.modes.used' => 'I bruk',
+			'calibration.modes.usedAll' => 'Kalibreringer lagret for bildemodusene sine',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Gråtoner ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Farger ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · snitt ΔE ${deltaE} · hvit ${nits} nits',
+			'calibration.modes.unnamed' => 'Uten Home Assistant',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Kalibrering lagret for ${mode}',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Stabilt ${seconds} s etter byttet',
+			'calibration.modes.notSettled' => ({required Object seconds}) => 'Endrer seg fortsatt etter ${seconds} s; målt likevel',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'Måleren kunne ikke se det, så det ble ventet ${seconds} s',
+			'calibration.modes.projectorOff' => 'Projektoren er av: Home Assistant når den ikke',
 			'plezyfinPeople.title' => ({required Object server}) => 'Personer på ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Låst til ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Låst for nå. Prøv igjen senere.',

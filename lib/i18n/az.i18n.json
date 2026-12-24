@@ -2217,6 +2217,15 @@
       "contrast": "Qaranlıq ilə işıqlı arasındakı fərqi artırır və ya azaldır. Yalnız kiçik dəyişikliklər; 0 neytraldır.",
       "saturation": "Rənglərin nə qədər güclü göründüyü. 0 neytraldır; kiçik addımlarla dəyiş.",
       "gamma": "Qaranı və ağı tərpətmədən orta tonları açır və ya tündləşdirir. 0 neytraldır."
+    },
+    "projector": {
+      "pictureMode": "Təsvir rejimi",
+      "filmPictureMode": "Bu film üçün təsvir rejimi",
+      "calibrationApplied": "Kalibrləmə tətbiq olundu",
+      "notCalibrated": "Kalibrlənməyib – düzəliş yoxdur",
+      "needsHomeAssistant": "Home Assistant lazımdır – təsvir rejimi dəyişmədi",
+      "rowLabel": "Proyektorun təsvir rejimi",
+      "help": "Proyektorun təsvir rejimini Home Assistant ilə dəyişir; həmin rejimin kalibrləməsi də gəlir. \"Bu film üçün saxla\" rejimi film üçün saxlayır və sonda geri qaytarır."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Bu kalibrləmədən istifadə et",
     "verify": "Yoxla",
     "discard": "İmtina",
-    "saved": "Kalibrləmə “${name}” daxilində saxlanıldı",
     "stopped": "Kalibrləmə dayandı: ${error}",
     "noModel": "Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Ölçən ekranı sənin gördüyün kimi görməlidir. Kölgə salmasın deyə işıq şüasından kənarda saxla.",
       "warmWhy": "Lazer qızınarkən parlaqlıq və rəng dəyişir.",
       "presetTitle": "Film baxdığın şəkil rejimini seç",
-      "presetWhy": "Kalibrləmə yalnız ölçüldüyü rejimə uyğundur. Reference yaxşı başlanğıcdır.",
+      "presetWhy": "Kalibrləmə yalnız ölçüldüyü rejimə uyğundur. Reference yaxşı başlanğıcdır. Ölçmə bitənə qədər dəyişməyin.",
       "dynamicTitle": "Lazer qaraltma söndürülüb",
       "dynamicWhy": "Dynamic Control parlaqlığı özü dəyişir, ölçmələr səhv olardı.",
       "dynamicHaWaiting": "Home Assistant-dən onu söndürməsi istənilir…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "bağlı",
       "ticked": "${count} bənddən ${done} hazır",
       "continueAction": "Davam et",
-      "sonyMenu": "Sony menyusu: ${path}"
+      "sonyMenu": "Sony menyusu: ${path}",
+      "dynamicHaOnContinue": "Davam et düyməsini basanda Home Assistant bunu söndürür"
     },
     "useAnyway": "Yenə də istifadə et",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Hesabatı saxla",
       "saved": "Hesabat saxlandı: ${path}",
       "readings": "Bütün ölçmələr"
+    },
+    "modes": {
+      "label": "Təsvir rejimləri",
+      "thisMode": "Bu rejim (${mode})",
+      "thisModeUnknown": "Bu rejim",
+      "all": "Bütün rejimlər (${count})",
+      "picked": "Seçilmiş rejimlər (${count})",
+      "pick": "Rejimləri seç",
+      "pickTitle": "Kalibrlənəcək rejimlər",
+      "done": "Hazır",
+      "dimming": "Lazer qaraltması",
+      "projectorSays": "Proyektor deyir: ${mode}",
+      "runOf": "Rejim ${index} / ${total}: ${mode}",
+      "switching": "Proyektor ${mode} rejiminə keçir…",
+      "settling": "Təsvirin sabitləşməsi gözlənilir…",
+      "backTo": "Proyektor ${mode} rejiminə qaytarılır…",
+      "changedByHand": "Ölçmə zamanı təsvir rejimi dəyişdi, ona görə ${mode} üçün heç nə saxlanmadı.",
+      "switchFailed": "Proyektor ${mode} rejiminə keçmədi, ona görə buraxıldı.",
+      "summaryTitle": "Kalibrləmə nəticələri",
+      "summarySub": "${count} təsvir rejimi ölçüldü. Hər biri üçün hesabat saxlanıldı.",
+      "useAllGood": "Keçənlərin hamısını istifadə et",
+      "used": "İstifadədə",
+      "usedAll": "Kalibrləmələr öz təsvir rejimləri üçün saxlanıldı",
+      "greys": "Boz tonlar ${before} → ${after}",
+      "colours": "Rənglər ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · orta ΔE ${deltaE} · ağ ${nits} nit",
+      "unnamed": "Home Assistant olmadan",
+      "savedFor": "Kalibrləmə ${mode} üçün saxlanıldı",
+      "settled": "Keçiddən ${seconds} s sonra sabitləşdi",
+      "notSettled": "${seconds} s sonra hələ dəyişir; yenə də ölçüldü",
+      "settleFixed": "Ölçən bunu təyin edə bilmədi, ona görə ${seconds} s gözlədi",
+      "projectorOff": "Proyektor sönülüdür: Home Assistant ona çata bilmir"
     }
   },
   "plezyfinPeople": {

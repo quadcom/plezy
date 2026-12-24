@@ -1,0 +1,305 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../utils/app_logger.dart';
+import '../settings_service.dart';
+
+/// What Home Assistant says about the projector (PLAN_SHA_105): its picture
+/// mode (the Sony's Calib. Preset), the modes it offers, Dynamic Control, and
+/// whether the projector answers at all.
+@immutable
+class ProjectorState {
+  const ProjectorState({this.pictureMode, this.pictureModes = const [], this.dynamicControl, this.connected = true});
+
+  /// The picture mode in use, or null when the projector doesn't say (off).
+  final String? pictureMode;
+
+  /// Every picture mode the projector offers, in its own order.
+  final List<String> pictureModes;
+
+  /// The projector's Dynamic Control (laser dimming): off / limited / full.
+  final String? dynamicControl;
+
+  /// False when Home Assistant can't reach the projector (it is off).
+  final bool connected;
+
+  /// `{pictureMode, pictureModes, dynamicControl, connected}`; unknown keys are
+  /// ignored, so Home Assistant can send more later.
+  static ProjectorState? fromJson(Map<String, dynamic>? data) {
+    if (data == null) return null;
+    String? text(Object? v) {
+      final s = v?.toString().trim();
+      return s == null || s.isEmpty || s == 'unavailable' || s == 'unknown' ? null : s;
+    }
+
+    final modes = data['pictureModes'];
+    return ProjectorState(
+      pictureMode: text(data['pictureMode']),
+      pictureModes: modes is List ? [for (final m in modes) ?text(m)] : const [],
+      dynamicControl: text(data['dynamicControl']),
+      connected: data['connected'] != false,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'pictureMode': pictureMode,
+    'pictureModes': pictureModes,
+    'dynamicControl': dynamicControl,
+    'connected': connected,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectorState &&
+      other.pictureMode == pictureMode &&
+      listEquals(other.pictureModes, pictureModes) &&
+      other.dynamicControl == dynamicControl &&
+      other.connected == connected;
+
+  @override
+  int get hashCode => Object.hash(pictureMode, Object.hashAll(pictureModes), dynamicControl, connected);
+
+  @override
+  String toString() => 'ProjectorState($pictureMode of $pictureModes, dc=$dynamicControl, connected=$connected)';
+}
+
+/// The projector as Plezy knows it, over the companion remote (PLAN_SHA_105).
+///
+/// Home Assistant pushes a `projectorState` on connect and on every change;
+/// Plezy asks for a change with a `projectorSet` (`{pictureMode}` or
+/// `{dynamicControl}`), which Home Assistant answers with a fresh state.
+///
+/// [pictureMode] is what the calibration store and the picture tuner key on:
+/// the last mode Home Assistant reported (remembered across starts, since the
+/// projector keeps its mode while Plezy restarts), or null when no remote has
+/// ever said, in which case only an "unnamed" calibration applies.
+///
+/// In developer mode a simulated projector ([simulate]) stands in, so a
+/// several-mode calibration can be tried without Home Assistant.
+class ProjectorLink {
+  ProjectorLink({String? Function()? readLastMode, Future<void> Function(String? mode)? writeLastMode})
+    : _readLastMode = readLastMode ?? _defaultReadLastMode,
+      _writeLastMode = writeLastMode ?? _defaultWriteLastMode;
+
+  static final ProjectorLink instance = ProjectorLink();
+
+  static String? _defaultReadLastMode() => SettingsService.instanceOrNull?.read(SettingsService.projectorLastMode);
+
+  static Future<void> _defaultWriteLastMode(String? mode) async {
+    final settings = SettingsService.instanceOrNull;
+    if (settings != null) await settings.write(SettingsService.projectorLastMode, mode);
+  }
+
+  final String? Function() _readLastMode;
+  final Future<void> Function(String? mode) _writeLastMode;
+
+  /// The latest state from Home Assistant (or the simulated projector); null
+  /// until one arrives.
+  final ValueNotifier<ProjectorState?> state = ValueNotifier(null);
+
+  void Function(Map<String, dynamic> request)? _send;
+  bool Function() _connected = _never;
+  static bool _never() => false;
+  Listenable? _changes;
+
+  List<String>? _simulatedModes;
+
+  /// True while the simulated projector stands in for Home Assistant.
+  bool get simulated => _simulatedModes != null;
+
+  /// The picture mode the calibration applies to: the reported one, else the
+  /// last one reported before (projector off, or Plezy just started).
+  String? get pictureMode => state.value?.pictureMode ?? _readLastMode();
+
+  /// The modes to offer: from the projector, else none.
+  List<String> get pictureModes => state.value?.pictureModes ?? const [];
+
+  /// Whether Plezy can ask for a mode change now.
+  bool get canSet => simulated || (_send != null && _connected());
+
+  /// Whether Home Assistant (or the simulation) is there to tell Plezy the mode.
+  bool get known => simulated || (_send != null && _connected() && state.value != null);
+
+  /// Wires the connected remote, like the calibration's.
+  void attach({
+    required void Function(Map<String, dynamic> request) send,
+    required bool Function() connected,
+    Listenable? changes,
+  }) {
+    _changes?.removeListener(_onConnectionChanged);
+    _send = send;
+    _connected = connected;
+    _changes = changes?..addListener(_onConnectionChanged);
+  }
+
+  void detach(void Function(Map<String, dynamic> request)? send) {
+    if (!identical(_send, send)) return;
+    _changes?.removeListener(_onConnectionChanged);
+    _changes = null;
+    _send = null;
+    _connected = _never;
+  }
+
+  void _onConnectionChanged() {
+    // A remote that drops leaves the last state in place: the projector keeps
+    // its mode while Home Assistant is away.
+  }
+
+  /// Grows with every `projectorState` received, changed or not, so a wait can
+  /// tell a push that came after a given moment.
+  int get pushCount => _pushCount;
+  int _pushCount = 0;
+
+  /// True when Home Assistant says it can't reach the projector (it is off).
+  bool get projectorOff => state.value?.connected == false;
+
+  /// A `projectorState` from Home Assistant. The mode list only exists while
+  /// the projector is on, so an empty list keeps the last one seen.
+  void handle(Map<String, dynamic>? data) {
+    if (simulated) return;
+    var next = ProjectorState.fromJson(data);
+    if (next == null) return;
+    final previous = state.value;
+    if (next.pictureModes.isEmpty && previous != null && previous.pictureModes.isNotEmpty) {
+      next = ProjectorState(
+        pictureMode: next.pictureMode,
+        pictureModes: previous.pictureModes,
+        dynamicControl: next.dynamicControl,
+        connected: next.connected,
+      );
+    }
+    _pushCount++;
+    _apply(next);
+    _pushes.value = _pushCount;
+  }
+
+  final ValueNotifier<int> _pushes = ValueNotifier(0);
+
+  /// After a picture-mode change Home Assistant's other values (Dynamic
+  /// Control) are stale until its next refresh: waits (at most [timeout]) for
+  /// a push after [after] (a [pushCount]) that carries a Dynamic Control
+  /// value. True when one came; the simulated projector is always fresh.
+  Future<bool> waitForFreshState({required int after, Duration timeout = const Duration(seconds: 35)}) async {
+    if (simulated) return true;
+    bool fresh() => _pushCount > after && state.value?.dynamicControl != null;
+    if (fresh()) return true;
+    final completer = Completer<bool>();
+    void listener() {
+      if (fresh() && !completer.isCompleted) completer.complete(true);
+    }
+
+    _pushes.addListener(listener);
+    final timer = Timer(timeout, () {
+      if (!completer.isCompleted) completer.complete(false);
+    });
+    try {
+      return await completer.future;
+    } finally {
+      timer.cancel();
+      _pushes.removeListener(listener);
+    }
+  }
+
+  void _apply(ProjectorState next) {
+    final previous = state.value;
+    if (previous == next) return;
+    state.value = next;
+    final mode = next.pictureMode;
+    if (mode != null && mode != previous?.pictureMode && !simulated) {
+      appLogger.i('Projector: picture mode $mode');
+      unawaited(_writeLastMode(mode));
+    }
+  }
+
+  /// Asks for [mode] and waits (at most [timeout]) until the projector reports
+  /// it. True when it did.
+  Future<bool> setPictureMode(String mode, {Duration timeout = const Duration(seconds: 20)}) async {
+    if (pictureMode == mode && state.value?.pictureMode == mode) return true;
+    final modes = _simulatedModes;
+    if (modes != null) {
+      _apply(
+        ProjectorState(
+          pictureMode: mode,
+          pictureModes: modes,
+          dynamicControl: state.value?.dynamicControl ?? 'limited',
+        ),
+      );
+      return true;
+    }
+    if (!_sendRequest({'pictureMode': mode})) return false;
+    return _waitFor((s) => s.pictureMode == mode, timeout);
+  }
+
+  /// Asks for a Dynamic Control value (off / limited / full).
+  Future<bool> setDynamicControl(String value, {Duration timeout = const Duration(seconds: 10)}) async {
+    final modes = _simulatedModes;
+    if (modes != null) {
+      _apply(ProjectorState(pictureMode: state.value?.pictureMode, pictureModes: modes, dynamicControl: value));
+      return true;
+    }
+    if (!_sendRequest({'dynamicControl': value})) return false;
+    return _waitFor((s) => s.dynamicControl?.toLowerCase() == value.toLowerCase(), timeout);
+  }
+
+  bool _sendRequest(Map<String, dynamic> request) {
+    final send = _send;
+    if (send == null || !_connected()) return false;
+    try {
+      send(request);
+      appLogger.i('Projector: asked for $request');
+      return true;
+    } catch (e) {
+      appLogger.w('Projector: request failed', error: e);
+      return false;
+    }
+  }
+
+  Future<bool> _waitFor(bool Function(ProjectorState s) done, Duration timeout) async {
+    final now = state.value;
+    if (now != null && done(now)) return true;
+    final completer = Completer<bool>();
+    void listener() {
+      final s = state.value;
+      if (s != null && done(s) && !completer.isCompleted) completer.complete(true);
+    }
+
+    state.addListener(listener);
+    final timer = Timer(timeout, () {
+      if (!completer.isCompleted) completer.complete(false);
+    });
+    try {
+      return await completer.future;
+    } finally {
+      timer.cancel();
+      state.removeListener(listener);
+    }
+  }
+
+  /// Developer mode: a pretend projector with [modes], starting in [current].
+  void simulate(List<String> modes, {String? current}) {
+    _simulatedModes = List.unmodifiable(modes);
+    state.value = ProjectorState(
+      pictureMode: current ?? (modes.isEmpty ? null : modes.first),
+      pictureModes: _simulatedModes!,
+      dynamicControl: 'limited',
+    );
+  }
+
+  /// Ends the simulation; the next real state takes over.
+  void stopSimulating() {
+    if (_simulatedModes == null) return;
+    _simulatedModes = null;
+    state.value = null;
+  }
+
+  @visibleForTesting
+  void resetForTest() {
+    _changes?.removeListener(_onConnectionChanged);
+    _changes = null;
+    _send = null;
+    _connected = _never;
+    _simulatedModes = null;
+    state.value = null;
+  }
+}

@@ -293,6 +293,10 @@ class CalibrationReportData {
   final List<String> warnings;
   final Map<String, String> labels;
 
+  /// Plain lines under the date (PLAN_SHA_105: the picture mode, and how long
+  /// the projector took to settle after switching to it).
+  final List<String> notes;
+
   /// Every kept reading of the run, and of the verify pass (plan 95 Amendment 8).
   final Map<String, Xyz> readings;
   final Map<String, Xyz> afterReadings;
@@ -309,6 +313,7 @@ class CalibrationReportData {
     required this.labels,
     this.readings = const {},
     this.afterReadings = const {},
+    this.notes = const [],
   });
 
   String label(String key) => labels[key] ?? key;
@@ -372,6 +377,9 @@ String buildCalibrationReportHtml(CalibrationReportData data) {
     ..writeln(
       '<p>${_esc(data.date.toLocal().toString().substring(0, 16))} · ${_esc(data.meter)} · ${_esc(data.target)}</p>',
     );
+  for (final note in data.notes) {
+    html.writeln('<p>${_esc(note)}</p>');
+  }
   if (data.warnings.isNotEmpty) {
     html.writeln('<ul class="warn">${data.warnings.map((w) => '<li>${_esc(w)}</li>').join()}</ul>');
   }

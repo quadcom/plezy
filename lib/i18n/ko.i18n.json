@@ -2207,6 +2207,15 @@
       "contrast": "어두운 곳과 밝은 곳의 차이를 넓히거나 좁힙니다. 작은 변경만 하세요. 0이 기준입니다.",
       "saturation": "색이 얼마나 진하게 보이는지입니다. 0이 기준이며 조금씩 바꾸세요.",
       "gamma": "검정과 흰색은 그대로 두고 중간 톤을 밝게 하거나 어둡게 합니다. 0이 기준입니다."
+    },
+    "projector": {
+      "pictureMode": "화질 모드",
+      "filmPictureMode": "이 영화의 화질 모드",
+      "calibrationApplied": "캘리브레이션 적용됨",
+      "notCalibrated": "캘리브레이션 안 됨 – 보정 없음",
+      "needsHomeAssistant": "Home Assistant 필요 – 화질 모드가 바뀌지 않음",
+      "rowLabel": "프로젝터 화질 모드",
+      "help": "Home Assistant로 프로젝터의 화질 모드를 바꾸며, 그 모드의 캘리브레이션도 함께 적용됩니다. \"이 영화에 저장\"은 이 영화의 모드를 기억하고 끝나면 원래대로 돌립니다."
     }
   },
   "calibration": {
@@ -2278,7 +2287,6 @@
     "use": "이 보정 사용",
     "verify": "확인",
     "discard": "버리기",
-    "saved": "보정을 “${name}”에 저장했습니다",
     "stopped": "보정이 중단됨: ${error}",
     "noModel": "측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.",
     "checklist": {
@@ -2293,7 +2301,7 @@
       "tripodWhy": "측정기는 사용자와 같은 시점으로 화면을 봐야 합니다. 그림자가 생기지 않게 빛줄기 밖에 두세요.",
       "warmWhy": "레이저가 데워지는 동안 밝기와 색이 변합니다.",
       "presetTitle": "영화를 볼 때 쓰는 화질 모드를 고르세요",
-      "presetWhy": "캘리브레이션은 측정한 모드에만 맞습니다. Reference가 좋은 시작입니다.",
+      "presetWhy": "캘리브레이션은 측정한 모드에만 맞습니다. Reference로 시작하는 것이 좋습니다. 측정이 끝날 때까지 바꾸지 마세요.",
       "dynamicTitle": "레이저 디밍 끄기",
       "dynamicWhy": "Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.",
       "dynamicHaWaiting": "Home Assistant에 끄기를 요청하는 중…",
@@ -2313,7 +2321,8 @@
       "hdrOff": "꺼짐",
       "ticked": "${count}개 중 ${done}개 완료",
       "continueAction": "계속",
-      "sonyMenu": "Sony 메뉴: ${path}"
+      "sonyMenu": "Sony 메뉴: ${path}",
+      "dynamicHaOnContinue": "계속을 누르면 Home Assistant가 끕니다"
     },
     "useAnyway": "그래도 사용",
     "checks": {
@@ -2341,6 +2350,38 @@
       "save": "보고서 저장",
       "saved": "보고서 저장됨: ${path}",
       "readings": "모든 측정값"
+    },
+    "modes": {
+      "label": "화질 모드",
+      "thisMode": "이 모드 (${mode})",
+      "thisModeUnknown": "이 모드",
+      "all": "모든 모드 (${count})",
+      "picked": "선택한 모드 (${count})",
+      "pick": "모드 선택",
+      "pickTitle": "캘리브레이션할 모드",
+      "done": "완료",
+      "dimming": "레이저 디밍",
+      "projectorSays": "프로젝터 상태: ${mode}",
+      "runOf": "모드 ${index}/${total}: ${mode}",
+      "switching": "프로젝터를 ${mode}(으)로 전환 중…",
+      "settling": "화면이 안정되기를 기다리는 중…",
+      "backTo": "프로젝터를 ${mode}(으)로 되돌리는 중…",
+      "changedByHand": "측정 중에 화질 모드가 바뀌어 ${mode}에는 아무것도 저장하지 않았습니다.",
+      "switchFailed": "프로젝터가 ${mode}(으)로 전환되지 않아 건너뛰었습니다.",
+      "summaryTitle": "캘리브레이션 결과",
+      "summarySub": "화질 모드 ${count}개를 측정했습니다. 각각의 보고서를 저장했습니다.",
+      "useAllGood": "통과한 것 모두 사용",
+      "used": "사용 중",
+      "usedAll": "각 화질 모드에 캘리브레이션을 저장했습니다",
+      "greys": "회색 ${before} → ${after}",
+      "colours": "색상 ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · 평균 ΔE ${deltaE} · 흰색 ${nits} nit",
+      "unnamed": "Home Assistant 없이",
+      "savedFor": "${mode}에 캘리브레이션을 저장했습니다",
+      "settled": "전환 후 ${seconds}초 만에 안정됨",
+      "notSettled": "${seconds}초 후에도 변하는 중이지만 측정했습니다",
+      "settleFixed": "측정기가 판단하지 못해 ${seconds}초 기다렸습니다",
+      "projectorOff": "프로젝터가 꺼져 있습니다: Home Assistant가 연결할 수 없습니다"
     }
   },
   "plezyfinPeople": {

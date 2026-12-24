@@ -2550,6 +2550,15 @@
       "contrast": "Widens or narrows the gap between dark and bright. Keep changes small; 0 is neutral.",
       "saturation": "How strong colours look. 0 is neutral; change it in small steps.",
       "gamma": "Makes mid-tones lighter or darker without moving black or white. 0 is neutral."
+    },
+    "projector": {
+      "pictureMode": "Picture mode",
+      "filmPictureMode": "Picture mode for this film",
+      "calibrationApplied": "Calibration applied",
+      "notCalibrated": "Not calibrated - no correction",
+      "needsHomeAssistant": "Needs Home Assistant - picture mode not changed",
+      "rowLabel": "Projector picture mode",
+      "help": "Switches the projector's picture mode through Home Assistant; that mode's calibration follows (a dimmed name has no calibration). \"Save for this film\" keeps the mode for this film and switches back when it stops."
     }
   },
   "calibration": {
@@ -2621,7 +2630,6 @@
     "use": "Use this calibration",
     "verify": "Verify",
     "discard": "Discard",
-    "saved": "Calibration saved to “${name}”",
     "stopped": "Calibration stopped: ${error}",
     "noModel": "The readings can't describe the screen. Check where the meter points and try again.",
     "checklist": {
@@ -2636,7 +2644,7 @@
       "tripodWhy": "The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.",
       "warmWhy": "Brightness and colour drift while the laser warms up.",
       "presetTitle": "Pick the picture mode you watch films in",
-      "presetWhy": "A calibration only fits the mode it was measured in. Reference is a good start.",
+      "presetWhy": "A calibration only fits the mode it was measured in. Reference is a good start. Don't change it until the run ends.",
       "dynamicTitle": "Laser dimming off",
       "dynamicWhy": "Dynamic Control changes the brightness by itself, so the readings would be wrong.",
       "dynamicHaWaiting": "Asking Home Assistant to turn it off…",
@@ -2656,7 +2664,8 @@
       "hdrOff": "off",
       "ticked": "${done} of ${count} done",
       "continueAction": "Continue",
-      "sonyMenu": "Sony menu: ${path}"
+      "sonyMenu": "Sony menu: ${path}",
+      "dynamicHaOnContinue": "Home Assistant turns this off when you press Continue"
     },
     "useAnyway": "Use anyway",
     "checks": {
@@ -2684,6 +2693,38 @@
       "save": "Save report",
       "saved": "Report saved: ${path}",
       "readings": "Every reading"
+    },
+    "modes": {
+      "label": "Picture modes",
+      "thisMode": "This mode (${mode})",
+      "thisModeUnknown": "This mode",
+      "all": "All modes (${count})",
+      "picked": "Picked modes (${count})",
+      "pick": "Pick modes",
+      "pickTitle": "Modes to calibrate",
+      "done": "Done",
+      "dimming": "Laser dimming",
+      "projectorSays": "The projector says: ${mode}",
+      "runOf": "Mode ${index} of ${total}: ${mode}",
+      "switching": "Switching the projector to ${mode}…",
+      "settling": "Waiting for the picture to settle…",
+      "backTo": "Putting the projector back to ${mode}…",
+      "changedByHand": "The picture mode changed during the run, so nothing was saved for ${mode}.",
+      "switchFailed": "The projector didn't switch to ${mode}, so it was skipped.",
+      "summaryTitle": "Calibration results",
+      "summarySub": "${count} picture modes measured. A report for each one was saved.",
+      "useAllGood": "Use all that passed",
+      "used": "In use",
+      "usedAll": "Calibrations saved for their picture modes",
+      "greys": "Greys ${before} → ${after}",
+      "colours": "Colours ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · avg ΔE ${deltaE} · white ${nits} nits",
+      "unnamed": "Without Home Assistant",
+      "savedFor": "Calibration saved for ${mode}",
+      "settled": "Settled ${seconds} s after the switch",
+      "notSettled": "Still changing after ${seconds} s; measured anyway",
+      "settleFixed": "The meter couldn't tell when it settled, so it waited ${seconds} s",
+      "projectorOff": "The projector is off: Home Assistant can't reach it"
     }
   },
   "plezyfinPeople": {

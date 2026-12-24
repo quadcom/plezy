@@ -198,3 +198,40 @@ class PictureTuningPresets {
     return PictureTuningPresets(active: activeName, presets: Map.unmodifiable(presets));
   }
 }
+
+/// Projector picture modes saved for single films (PLAN_SHA_105 Stage 4):
+/// item key -> the mode's name, oldest first, capped like the film values.
+class FilmProjectorModes {
+  const FilmProjectorModes([this.films = const {}]);
+
+  static const empty = FilmProjectorModes();
+
+  final Map<String, String> films;
+
+  String? modeFor(String? itemKey) => itemKey == null ? null : films[itemKey];
+
+  /// Stores [mode] for [itemKey] (newest last); null forgets it.
+  FilmProjectorModes withFilm(String itemKey, String? mode) {
+    final copy = <String, String>{
+      for (final e in films.entries)
+        if (e.key != itemKey) e.key: e.value,
+    };
+    if (mode != null && mode.isNotEmpty) copy[itemKey] = mode;
+    while (copy.length > PictureTuningFilmSettings.maxFilms) {
+      copy.remove(copy.keys.first);
+    }
+    return FilmProjectorModes(Map.unmodifiable(copy));
+  }
+
+  Map<String, Object?> toJson() => Map<String, String>.of(films);
+
+  static FilmProjectorModes fromJson(Object? raw) {
+    if (raw is! Map) return empty;
+    return FilmProjectorModes(
+      Map.unmodifiable({
+        for (final e in raw.entries)
+          if (e.key != null && e.value != null && e.value.toString().isNotEmpty) e.key.toString(): e.value.toString(),
+      }),
+    );
+  }
+}

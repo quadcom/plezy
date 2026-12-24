@@ -54,7 +54,21 @@ class CalibrationChecklist extends StatefulWidget {
     required this.onContinue,
     required this.onCancel,
     this.projectorStatus,
+    this.homeAssistantConnected = false,
+    this.projectorMode,
+    this.projectorOff = false,
   });
+
+  /// Home Assistant says the projector is off (PLAN_SHA_105).
+  final bool projectorOff;
+
+  /// A paired remote is connected: Home Assistant will turn laser dimming off
+  /// when Continue is pressed (Amendment 9a, in PLAN_SHA_105).
+  final bool homeAssistantConnected;
+
+  /// The picture mode Home Assistant reports, shown under "Pick the picture
+  /// mode" (PLAN_SHA_105); null when unknown.
+  final String? projectorMode;
 
   /// What Home Assistant says about laser dimming (Amendment 9); defaults to
   /// [CalibrationRemote.instance]'s.
@@ -138,7 +152,8 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
   (String, bool)? _projectorLine(CalibrationProjectorStatus status) {
     final c = t.calibration.checklist;
     return switch (status.kind) {
-      CalibrationProjectorKind.notConnected => null,
+      // Before Continue nothing has been asked yet (Amendment 9a).
+      CalibrationProjectorKind.notConnected => widget.homeAssistantConnected ? (c.dynamicHaOnContinue, false) : null,
       CalibrationProjectorKind.waiting => (c.dynamicHaWaiting, false),
       CalibrationProjectorKind.off => (c.dynamicHaOff, false),
       CalibrationProjectorKind.notOff => (c.dynamicHaNotOff(value: status.dynamicControl ?? '?'), true),
@@ -234,6 +249,13 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                     c.presetTitle,
                     c.presetWhy,
                     path: sony(SonyMenuPaths.calibPreset),
+                    status: widget.projectorOff
+                        ? t.calibration.modes.projectorOff
+                        : switch (widget.projectorMode) {
+                            final mode? => t.calibration.modes.projectorSays(mode: mode),
+                            null => null,
+                          },
+                    statusWarn: widget.projectorOff,
                   ),
                   item(
                     CalibrationChecklistItem.dynamicControl,

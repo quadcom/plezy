@@ -2207,6 +2207,15 @@
       "contrast": "暗い部分と明るい部分の差を広げたり狭めたりします。小さな変更だけに。0 が基準です。",
       "saturation": "色の濃さです。0 が基準。少しずつ変えてください。",
       "gamma": "黒と白を動かさずに中間調を明るく・暗くします。0 が基準です。"
+    },
+    "projector": {
+      "pictureMode": "画質モード",
+      "filmPictureMode": "この映画の画質モード",
+      "calibrationApplied": "キャリブレーション適用中",
+      "notCalibrated": "未キャリブレーション – 補正なし",
+      "needsHomeAssistant": "Home Assistant が必要です – 画質モードは変更されません",
+      "rowLabel": "プロジェクターの画質モード",
+      "help": "Home Assistant 経由でプロジェクターの画質モードを切り替え、そのモードのキャリブレーションも適用します。「この映画用に保存」でモードをこの映画に記録し、終了時に元に戻します。"
     }
   },
   "calibration": {
@@ -2278,7 +2287,6 @@
     "use": "この校正を使う",
     "verify": "検証",
     "discard": "破棄",
-    "saved": "校正を「${name}」に保存しました",
     "stopped": "校正を中止しました：${error}",
     "noModel": "測定値から画面を特定できません。測色器の向きを確認してやり直してください。",
     "checklist": {
@@ -2293,7 +2301,7 @@
       "tripodWhy": "メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。",
       "warmWhy": "レーザーが温まる間は明るさと色がずれます。",
       "presetTitle": "映画を観る画質モードを選ぶ",
-      "presetWhy": "キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。",
+      "presetWhy": "キャリブレーションは測定したモードにしか合いません。Reference から始めるのがおすすめです。測定が終わるまで変更しないでください。",
       "dynamicTitle": "レーザー調光をオフ",
       "dynamicWhy": "Dynamic Control は自動で明るさを変えるため、測定値が狂います。",
       "dynamicHaWaiting": "Home Assistant にオフを依頼しています…",
@@ -2313,7 +2321,8 @@
       "hdrOff": "オフ",
       "ticked": "${count} 項目中 ${done} 完了",
       "continueAction": "続ける",
-      "sonyMenu": "Sony メニュー：${path}"
+      "sonyMenu": "Sony メニュー：${path}",
+      "dynamicHaOnContinue": "「続ける」を押すと Home Assistant がオフにします"
     },
     "useAnyway": "それでも使用",
     "checks": {
@@ -2341,6 +2350,38 @@
       "save": "レポートを保存",
       "saved": "レポートを保存しました：${path}",
       "readings": "すべての測定値"
+    },
+    "modes": {
+      "label": "画質モード",
+      "thisMode": "このモード (${mode})",
+      "thisModeUnknown": "このモード",
+      "all": "すべてのモード (${count})",
+      "picked": "選択したモード (${count})",
+      "pick": "モードを選択",
+      "pickTitle": "キャリブレーションするモード",
+      "done": "完了",
+      "dimming": "レーザー調光",
+      "projectorSays": "プロジェクターの表示: ${mode}",
+      "runOf": "モード ${index}/${total}: ${mode}",
+      "switching": "プロジェクターを ${mode} に切り替え中…",
+      "settling": "画面が安定するのを待っています…",
+      "backTo": "プロジェクターを ${mode} に戻しています…",
+      "changedByHand": "測定中に画質モードが変わったため、${mode} には何も保存されませんでした。",
+      "switchFailed": "プロジェクターが ${mode} に切り替わらなかったため、スキップしました。",
+      "summaryTitle": "キャリブレーション結果",
+      "summarySub": "${count} 個の画質モードを測定しました。それぞれのレポートを保存しました。",
+      "useAllGood": "合格したものをすべて使う",
+      "used": "使用中",
+      "usedAll": "各画質モードのキャリブレーションを保存しました",
+      "greys": "グレー ${before} → ${after}",
+      "colours": "色 ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit",
+      "unnamed": "Home Assistant なし",
+      "savedFor": "${mode} のキャリブレーションを保存しました",
+      "settled": "切り替えから ${seconds} 秒で安定しました",
+      "notSettled": "${seconds} 秒経っても変化中のため、そのまま測定しました",
+      "settleFixed": "メーターで判断できなかったため、${seconds} 秒待ちました",
+      "projectorOff": "プロジェクターの電源が切れています: Home Assistant から接続できません"
     }
   },
   "plezyfinPeople": {

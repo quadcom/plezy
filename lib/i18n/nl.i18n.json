@@ -2217,6 +2217,15 @@
       "contrast": "Vergroot of verkleint het verschil tussen donker en licht. Alleen kleine stappen; 0 is neutraal.",
       "saturation": "Hoe sterk kleuren ogen. 0 is neutraal; wijzig in kleine stappen.",
       "gamma": "Maakt middentonen lichter of donkerder zonder zwart of wit te verschuiven. 0 is neutraal."
+    },
+    "projector": {
+      "pictureMode": "Beeldmodus",
+      "filmPictureMode": "Beeldmodus voor deze film",
+      "calibrationApplied": "Kalibratie toegepast",
+      "notCalibrated": "Niet gekalibreerd – geen correctie",
+      "needsHomeAssistant": "Home Assistant nodig – beeldmodus niet gewijzigd",
+      "rowLabel": "Beeldmodus van de projector",
+      "help": "Wisselt de beeldmodus van de projector via Home Assistant; de kalibratie van die modus volgt. ‘Opslaan voor deze film’ houdt de modus voor deze film en schakelt aan het eind terug."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Deze kalibratie gebruiken",
     "verify": "Controleren",
     "discard": "Weggooien",
-    "saved": "Kalibratie opgeslagen in ‘${name}’",
     "stopped": "Kalibratie gestopt: ${error}",
     "noModel": "De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "De meter moet het scherm zien zoals jij. Houd hem uit de lichtbundel zodat hij geen schaduw werpt.",
       "warmWhy": "Helderheid en kleur verlopen terwijl de laser opwarmt.",
       "presetTitle": "Kies de beeldmodus waarin je films kijkt",
-      "presetWhy": "Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin.",
+      "presetWhy": "Een kalibratie past alleen bij de modus waarin gemeten is. Reference is een goed begin. Niet wijzigen tot de meting klaar is.",
       "dynamicTitle": "Laserdimming uit",
       "dynamicWhy": "Dynamic Control verandert de helderheid zelf, dus de metingen zouden fout zijn.",
       "dynamicHaWaiting": "Home Assistant vragen om het uit te zetten…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "uit",
       "ticked": "${done} van ${count} klaar",
       "continueAction": "Doorgaan",
-      "sonyMenu": "Sony-menu: ${path}"
+      "sonyMenu": "Sony-menu: ${path}",
+      "dynamicHaOnContinue": "Home Assistant zet dit uit als je op Doorgaan drukt"
     },
     "useAnyway": "Toch gebruiken",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Rapport opslaan",
       "saved": "Rapport opgeslagen: ${path}",
       "readings": "Alle metingen"
+    },
+    "modes": {
+      "label": "Beeldmodi",
+      "thisMode": "Deze modus (${mode})",
+      "thisModeUnknown": "Deze modus",
+      "all": "Alle modi (${count})",
+      "picked": "Gekozen modi (${count})",
+      "pick": "Modi kiezen",
+      "pickTitle": "Te kalibreren modi",
+      "done": "Klaar",
+      "dimming": "Laserdimming",
+      "projectorSays": "De projector meldt: ${mode}",
+      "runOf": "Modus ${index} van ${total}: ${mode}",
+      "switching": "Projector wordt omgezet naar ${mode}…",
+      "settling": "Wachten tot het beeld stabiel is…",
+      "backTo": "Projector terugzetten naar ${mode}…",
+      "changedByHand": "De beeldmodus veranderde tijdens de meting, dus er is niets opgeslagen voor ${mode}.",
+      "switchFailed": "De projector schakelde niet naar ${mode}, dus overgeslagen.",
+      "summaryTitle": "Kalibratieresultaten",
+      "summarySub": "${count} beeldmodi gemeten. Voor elk is een rapport opgeslagen.",
+      "useAllGood": "Alle geslaagde gebruiken",
+      "used": "In gebruik",
+      "usedAll": "Kalibraties opgeslagen voor hun beeldmodi",
+      "greys": "Grijs ${before} → ${after}",
+      "colours": "Kleuren ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · gem. ΔE ${deltaE} · wit ${nits} nits",
+      "unnamed": "Zonder Home Assistant",
+      "savedFor": "Kalibratie opgeslagen voor ${mode}",
+      "settled": "Stabiel ${seconds} s na het wisselen",
+      "notSettled": "Na ${seconds} s nog niet stabiel; toch gemeten",
+      "settleFixed": "De meter kon het niet zien, dus ${seconds} s gewacht",
+      "projectorOff": "De projector staat uit: Home Assistant bereikt hem niet"
     }
   },
   "plezyfinPeople": {

@@ -2207,6 +2207,15 @@
       "contrast": "拉大或缩小暗部与亮部的差距。只做小幅调整；0 为中性。",
       "saturation": "颜色的浓淡。0 为中性；小步调整。",
       "gamma": "在不改变黑和白的情况下提亮或压暗中间调。0 为中性。"
+    },
+    "projector": {
+      "pictureMode": "画面模式",
+      "filmPictureMode": "此影片的画面模式",
+      "calibrationApplied": "已应用校准",
+      "notCalibrated": "未校准 – 无校正",
+      "needsHomeAssistant": "需要 Home Assistant – 画面模式未更改",
+      "rowLabel": "投影机画面模式",
+      "help": "通过 Home Assistant 切换投影机的画面模式，并随之应用该模式的校准。“为此影片保存”会为此影片记住该模式，并在结束时切换回来。"
     }
   },
   "calibration": {
@@ -2278,7 +2287,6 @@
     "use": "使用此校准",
     "verify": "验证",
     "discard": "放弃",
-    "saved": "校准已保存到“${name}”",
     "stopped": "校准已停止：${error}",
     "noModel": "读数无法描述屏幕。请检查校色仪的朝向后重试。",
     "checklist": {
@@ -2293,7 +2301,7 @@
       "tripodWhy": "校色仪应以你的视角看屏幕。让它避开光路，以免投下阴影。",
       "warmWhy": "激光预热期间亮度和颜色会漂移。",
       "presetTitle": "选择你看电影用的画面模式",
-      "presetWhy": "校准只适用于测量时的模式。Reference 是不错的起点。",
+      "presetWhy": "校准只适用于测量时的模式。建议从 Reference 开始。测量结束前请勿更改。",
       "dynamicTitle": "关闭激光调光",
       "dynamicWhy": "Dynamic Control 会自行改变亮度，测量结果会出错。",
       "dynamicHaWaiting": "正在请 Home Assistant 关闭…",
@@ -2313,7 +2321,8 @@
       "hdrOff": "关",
       "ticked": "已完成 ${done}/${count}",
       "continueAction": "继续",
-      "sonyMenu": "Sony 菜单：${path}"
+      "sonyMenu": "Sony 菜单：${path}",
+      "dynamicHaOnContinue": "按“继续”后 Home Assistant 会将其关闭"
     },
     "useAnyway": "仍然使用",
     "checks": {
@@ -2341,6 +2350,38 @@
       "save": "保存报告",
       "saved": "报告已保存：${path}",
       "readings": "全部读数"
+    },
+    "modes": {
+      "label": "画面模式",
+      "thisMode": "此模式（${mode}）",
+      "thisModeUnknown": "此模式",
+      "all": "所有模式（${count}）",
+      "picked": "已选模式（${count}）",
+      "pick": "选择模式",
+      "pickTitle": "要校准的模式",
+      "done": "完成",
+      "dimming": "激光调光",
+      "projectorSays": "投影机显示：${mode}",
+      "runOf": "模式 ${index}/${total}：${mode}",
+      "switching": "正在将投影机切换到 ${mode}…",
+      "settling": "正在等待画面稳定…",
+      "backTo": "正在将投影机切回 ${mode}…",
+      "changedByHand": "测量过程中画面模式发生了变化，因此没有为 ${mode} 保存任何内容。",
+      "switchFailed": "投影机未切换到 ${mode}，已跳过。",
+      "summaryTitle": "校准结果",
+      "summarySub": "已测量 ${count} 个画面模式。每个模式都保存了报告。",
+      "useAllGood": "使用所有通过的",
+      "used": "使用中",
+      "usedAll": "已为各画面模式保存校准",
+      "greys": "灰阶 ${before} → ${after}",
+      "colours": "色彩 ${before} → ${after}",
+      "lastFor": "${mode}：${date} · 平均 ΔE ${deltaE} · 白 ${nits} 尼特",
+      "unnamed": "不使用 Home Assistant",
+      "savedFor": "已为 ${mode} 保存校准",
+      "settled": "切换后 ${seconds} 秒稳定",
+      "notSettled": "${seconds} 秒后仍在变化，仍进行了测量",
+      "settleFixed": "测量仪无法判断，因此等待了 ${seconds} 秒",
+      "projectorOff": "投影机已关闭：Home Assistant 无法连接"
     }
   },
   "plezyfinPeople": {

@@ -2217,6 +2217,15 @@
       "contrast": "Vergrößert oder verkleinert den Abstand zwischen Dunkel und Hell. Nur kleine Änderungen; 0 ist neutral.",
       "saturation": "Wie kräftig Farben wirken. 0 ist neutral; in kleinen Schritten ändern.",
       "gamma": "Macht Mitteltöne heller oder dunkler, ohne Schwarz oder Weiß zu verschieben. 0 ist neutral."
+    },
+    "projector": {
+      "pictureMode": "Bildmodus",
+      "filmPictureMode": "Bildmodus für diesen Film",
+      "calibrationApplied": "Kalibrierung aktiv",
+      "notCalibrated": "Nicht kalibriert – keine Korrektur",
+      "needsHomeAssistant": "Braucht Home Assistant – Bildmodus nicht geändert",
+      "rowLabel": "Bildmodus des Projektors",
+      "help": "Wechselt den Bildmodus des Projektors über Home Assistant; die Kalibrierung dieses Modus folgt. „Für diesen Film speichern“ behält den Modus für diesen Film und schaltet am Ende zurück."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Diese Kalibrierung verwenden",
     "verify": "Prüfen",
     "discard": "Verwerfen",
-    "saved": "Kalibrierung in „${name}“ gespeichert",
     "stopped": "Kalibrierung gestoppt: ${error}",
     "noModel": "Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Das Messgerät soll die Leinwand so sehen wie du. Halte es aus dem Lichtstrahl, damit es keinen Schatten wirft.",
       "warmWhy": "Helligkeit und Farbe verschieben sich, während der Laser warm wird.",
       "presetTitle": "Wähle den Bildmodus, in dem du Filme schaust",
-      "presetWhy": "Eine Kalibrierung passt nur zu dem Modus, in dem gemessen wurde. Reference ist ein guter Start.",
+      "presetWhy": "Eine Kalibrierung passt nur zu dem Modus, in dem gemessen wurde. Reference ist ein guter Start. Bis zum Ende der Messung nicht ändern.",
       "dynamicTitle": "Laser-Dimmung aus",
       "dynamicWhy": "Dynamic Control ändert die Helligkeit selbst, dann wären die Messwerte falsch.",
       "dynamicHaWaiting": "Home Assistant wird gebeten, es auszuschalten…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "aus",
       "ticked": "${done} von ${count} erledigt",
       "continueAction": "Weiter",
-      "sonyMenu": "Sony-Menü: ${path}"
+      "sonyMenu": "Sony-Menü: ${path}",
+      "dynamicHaOnContinue": "Home Assistant schaltet das aus, wenn du auf Weiter drückst"
     },
     "useAnyway": "Trotzdem verwenden",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Bericht speichern",
       "saved": "Bericht gespeichert: ${path}",
       "readings": "Alle Messwerte"
+    },
+    "modes": {
+      "label": "Bildmodi",
+      "thisMode": "Dieser Modus (${mode})",
+      "thisModeUnknown": "Dieser Modus",
+      "all": "Alle Modi (${count})",
+      "picked": "Ausgewählte Modi (${count})",
+      "pick": "Modi wählen",
+      "pickTitle": "Zu kalibrierende Modi",
+      "done": "Fertig",
+      "dimming": "Laser-Dimmung",
+      "projectorSays": "Der Projektor meldet: ${mode}",
+      "runOf": "Modus ${index} von ${total}: ${mode}",
+      "switching": "Projektor wechselt zu ${mode}…",
+      "settling": "Warten, bis das Bild stabil ist…",
+      "backTo": "Projektor wird auf ${mode} zurückgestellt…",
+      "changedByHand": "Der Bildmodus wurde während der Messung geändert, daher wurde für ${mode} nichts gespeichert.",
+      "switchFailed": "Der Projektor hat nicht zu ${mode} gewechselt, daher übersprungen.",
+      "summaryTitle": "Kalibrierungsergebnisse",
+      "summarySub": "${count} Bildmodi gemessen. Für jeden wurde ein Bericht gespeichert.",
+      "useAllGood": "Alle bestandenen verwenden",
+      "used": "In Verwendung",
+      "usedAll": "Kalibrierungen für ihre Bildmodi gespeichert",
+      "greys": "Grautöne ${before} → ${after}",
+      "colours": "Farben ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · Ø ΔE ${deltaE} · Weiß ${nits} Nits",
+      "unnamed": "Ohne Home Assistant",
+      "savedFor": "Kalibrierung für ${mode} gespeichert",
+      "settled": "${seconds} s nach dem Wechsel stabil",
+      "notSettled": "Nach ${seconds} s noch nicht stabil; trotzdem gemessen",
+      "settleFixed": "Das Messgerät konnte es nicht erkennen, daher ${seconds} s gewartet",
+      "projectorOff": "Der Projektor ist aus: Home Assistant erreicht ihn nicht"
     }
   },
   "plezyfinPeople": {

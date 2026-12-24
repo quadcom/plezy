@@ -2217,6 +2217,15 @@
       "contrast": "Növeli vagy csökkenti a sötét és világos közti különbséget. Csak kis változtatások; 0 semleges.",
       "saturation": "Milyen erősek a színek. 0 semleges; kis lépésekben változtasd.",
       "gamma": "A középtónusokat világosítja vagy sötétíti a fekete és a fehér mozgatása nélkül. 0 semleges."
+    },
+    "projector": {
+      "pictureMode": "Képmód",
+      "filmPictureMode": "Képmód ehhez a filmhez",
+      "calibrationApplied": "Kalibráció alkalmazva",
+      "notCalibrated": "Nincs kalibrálva – nincs korrekció",
+      "needsHomeAssistant": "Home Assistant kell – a képmód nem változott",
+      "rowLabel": "A projektor képmódja",
+      "help": "A projektor képmódját a Home Assistanttal váltja; az adott mód kalibrációja követi. A „Mentés ehhez a filmhez” megtartja a módot a filmhez, és a végén visszavált."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Ennek a kalibrálásnak a használata",
     "verify": "Ellenőrzés",
     "discard": "Elvetés",
-    "saved": "Kalibrálás mentve ide: „${name}”",
     "stopped": "Kalibrálás leállt: ${error}",
     "noModel": "A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.",
       "warmWhy": "A fényerő és a szín elmászik, amíg a lézer bemelegszik.",
       "presetTitle": "Válaszd azt a képmódot, amelyben filmet nézel",
-      "presetWhy": "A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.",
+      "presetWhy": "Egy kalibráció csak arra a módra érvényes, amelyben mérték. A Reference jó kezdés. A mérés végéig ne változtasd.",
       "dynamicTitle": "Lézertompítás ki",
       "dynamicWhy": "A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.",
       "dynamicHaWaiting": "Home Assistant kikapcsolást kér…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "ki",
       "ticked": "${done}/${count} kész",
       "continueAction": "Tovább",
-      "sonyMenu": "Sony menü: ${path}"
+      "sonyMenu": "Sony menü: ${path}",
+      "dynamicHaOnContinue": "A Home Assistant kikapcsolja, amikor a Tovább gombot megnyomod"
     },
     "useAnyway": "Használat mégis",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Jelentés mentése",
       "saved": "Jelentés mentve: ${path}",
       "readings": "Minden mérés"
+    },
+    "modes": {
+      "label": "Képmódok",
+      "thisMode": "Ez a mód (${mode})",
+      "thisModeUnknown": "Ez a mód",
+      "all": "Minden mód (${count})",
+      "picked": "Kiválasztott módok (${count})",
+      "pick": "Módok kiválasztása",
+      "pickTitle": "Kalibrálandó módok",
+      "done": "Kész",
+      "dimming": "Lézertompítás",
+      "projectorSays": "A projektor szerint: ${mode}",
+      "runOf": "${index}. mód / ${total}: ${mode}",
+      "switching": "A projektor átváltása erre: ${mode}…",
+      "settling": "Várakozás, amíg a kép stabilizálódik…",
+      "backTo": "A projektor visszaállítása erre: ${mode}…",
+      "changedByHand": "A képmód mérés közben megváltozott, ezért ${mode} módhoz semmi sem lett mentve.",
+      "switchFailed": "A projektor nem váltott erre: ${mode}, ezért kimaradt.",
+      "summaryTitle": "Kalibrációs eredmények",
+      "summarySub": "${count} képmód lemérve. Mindegyikről jelentés készült.",
+      "useAllGood": "Az összes sikeres használata",
+      "used": "Használatban",
+      "usedAll": "A kalibrációk elmentve a képmódjaikhoz",
+      "greys": "Szürkék ${before} → ${after}",
+      "colours": "Színek ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · átl. ΔE ${deltaE} · fehér ${nits} nit",
+      "unnamed": "Home Assistant nélkül",
+      "savedFor": "Kalibráció mentve: ${mode}",
+      "settled": "${seconds} mp-cel a váltás után stabil",
+      "notSettled": "${seconds} mp után még változik; így is mérve",
+      "settleFixed": "A mérő nem tudta érzékelni, ezért ${seconds} mp-et várt",
+      "projectorOff": "A projektor ki van kapcsolva: a Home Assistant nem éri el"
     }
   },
   "plezyfinPeople": {

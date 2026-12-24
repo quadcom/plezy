@@ -2217,6 +2217,15 @@
       "contrast": "Allarga o restringe la distanza tra scuro e chiaro. Solo piccoli cambi; 0 è neutro.",
       "saturation": "Quanto appaiono intensi i colori. 0 è neutro; cambia a piccoli passi.",
       "gamma": "Schiarisce o scurisce i mezzitoni senza spostare nero o bianco. 0 è neutro."
+    },
+    "projector": {
+      "pictureMode": "Modalità immagine",
+      "filmPictureMode": "Modalità immagine per questo film",
+      "calibrationApplied": "Calibrazione applicata",
+      "notCalibrated": "Non calibrata – nessuna correzione",
+      "needsHomeAssistant": "Serve Home Assistant – modalità immagine non cambiata",
+      "rowLabel": "Modalità immagine del proiettore",
+      "help": "Cambia la modalità immagine del proiettore tramite Home Assistant; la calibrazione di quella modalità la segue. «Salva per questo film» mantiene la modalità per questo film e torna indietro alla fine."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Usa questa calibrazione",
     "verify": "Verifica",
     "discard": "Scarta",
-    "saved": "Calibrazione salvata in «${name}»",
     "stopped": "Calibrazione interrotta: ${error}",
     "noModel": "Le letture non descrivono lo schermo. Controlla dove punta la sonda e riprova.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Il sensore deve vedere lo schermo come lo vedi tu. Tienilo fuori dal fascio di luce perché non faccia ombra.",
       "warmWhy": "Luminosità e colore cambiano mentre il laser si scalda.",
       "presetTitle": "Scegli la modalità immagine in cui guardi i film",
-      "presetWhy": "Una calibrazione vale solo per la modalità in cui è stata misurata. Reference è un buon inizio.",
+      "presetWhy": "Una calibrazione vale solo per la modalità in cui è stata misurata. Reference è un buon inizio. Non cambiarla fino alla fine della misura.",
       "dynamicTitle": "Regolazione del laser spenta",
       "dynamicWhy": "Dynamic Control cambia la luminosità da solo, quindi le misure sarebbero sbagliate.",
       "dynamicHaWaiting": "Chiedo a Home Assistant di disattivarlo…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "disattiva",
       "ticked": "${done} di ${count} fatti",
       "continueAction": "Continua",
-      "sonyMenu": "Menu Sony: ${path}"
+      "sonyMenu": "Menu Sony: ${path}",
+      "dynamicHaOnContinue": "Home Assistant lo disattiva quando premi Continua"
     },
     "useAnyway": "Usa comunque",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Salva rapporto",
       "saved": "Rapporto salvato: ${path}",
       "readings": "Tutte le letture"
+    },
+    "modes": {
+      "label": "Modalità immagine",
+      "thisMode": "Questa modalità (${mode})",
+      "thisModeUnknown": "Questa modalità",
+      "all": "Tutte le modalità (${count})",
+      "picked": "Modalità scelte (${count})",
+      "pick": "Scegli modalità",
+      "pickTitle": "Modalità da calibrare",
+      "done": "Fatto",
+      "dimming": "Attenuazione laser",
+      "projectorSays": "Il proiettore indica: ${mode}",
+      "runOf": "Modalità ${index} di ${total}: ${mode}",
+      "switching": "Passaggio del proiettore a ${mode}…",
+      "settling": "In attesa che l'immagine si stabilizzi…",
+      "backTo": "Ritorno del proiettore a ${mode}…",
+      "changedByHand": "La modalità immagine è cambiata durante la misura, quindi non è stato salvato nulla per ${mode}.",
+      "switchFailed": "Il proiettore non è passato a ${mode}, quindi è stata saltata.",
+      "summaryTitle": "Risultati della calibrazione",
+      "summarySub": "${count} modalità immagine misurate. È stato salvato un rapporto per ciascuna.",
+      "useAllGood": "Usa tutte quelle superate",
+      "used": "In uso",
+      "usedAll": "Calibrazioni salvate per le loro modalità immagine",
+      "greys": "Grigi ${before} → ${after}",
+      "colours": "Colori ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · ΔE medio ${deltaE} · bianco ${nits} nit",
+      "unnamed": "Senza Home Assistant",
+      "savedFor": "Calibrazione salvata per ${mode}",
+      "settled": "Stabile ${seconds} s dopo il cambio",
+      "notSettled": "Ancora instabile dopo ${seconds} s; misurato comunque",
+      "settleFixed": "Il misuratore non ha potuto rilevarlo, quindi ha atteso ${seconds} s",
+      "projectorOff": "Il proiettore è spento: Home Assistant non lo raggiunge"
     }
   },
   "plezyfinPeople": {

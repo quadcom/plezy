@@ -300,6 +300,37 @@ void main() {
       expect(out.values.single.y, closeTo(100.25, 1e-9));
     });
 
+    test('after a mode change the white patch is read until three readings agree within 1% (PLAN_SHA_105)', () async {
+      final meter = _SequenceMeter([
+        for (final y in [60.0, 80.0, 95.0, 100.0, 100.4, 99.8]) Xyz.fromxyY(d65x, d65y, y),
+      ]);
+      var now = DateTime.utc(2026, 12, 23);
+      final runner = CalibrationRunner(meter: meter, display: _RecordingDisplay(), settle: Duration.zero);
+      final settle = await runner.waitUntilSteady(
+        25,
+        interval: Duration.zero,
+        clock: () => now = now.add(const Duration(seconds: 3)),
+      );
+      expect(settle.settled, isTrue);
+      expect(meter.count, 6);
+      expect(settle.luminance, closeTo(100.07, 0.01));
+    });
+
+    test('a picture that never settles stops at the time limit, measured anyway', () async {
+      var y = 10.0;
+      final meter = _SequenceMeter([for (var i = 0; i < 100; i++) Xyz.fromxyY(d65x, d65y, y += 5)]);
+      var now = DateTime.utc(2026, 12, 23);
+      final runner = CalibrationRunner(meter: meter, display: _RecordingDisplay(), settle: Duration.zero);
+      final settle = await runner.waitUntilSteady(
+        25,
+        interval: Duration.zero,
+        maxWait: const Duration(seconds: 30),
+        clock: () => now = now.add(const Duration(seconds: 3)),
+      );
+      expect(settle.settled, isFalse);
+      expect(settle.elapsed, greaterThanOrEqualTo(const Duration(seconds: 30)));
+    });
+
     test('readings that never agree keep the median, logged', () async {
       final meter = _SequenceMeter([
         Xyz.fromxyY(d65x, d65y, 20),
@@ -321,30 +352,18 @@ void main() {
   });
 
   group('store', () {
-    test('applying a calibration writes the same values for every content type', () {
-      final presets = const PictureTuningPresets().withPreset(
-        'Theater',
-        const PictureTuningPreset().withValues(PictureContentType.hdr, const {'tone-mapping': 'spline'}),
-      );
-      final next = applyCalibration(
-        presets,
+    test('a calibration gives peak, contrast, colours, gamma and the LUT', () {
+      final values = calibrationValues(
         target: const CalibrationTarget(primaries: CalibrationPrimaries.bt2020),
         white: 108.4,
         black: 0.026,
         lutPath: r'C:\lut.cube',
       );
-      for (final type in PictureContentType.values) {
-        final values = next.activePreset.valuesFor(type);
-        expect(values['target-peak'], '108');
-        expect(values['target-contrast'], '4169');
-        expect(values['target-prim'], 'bt.2020');
-        expect(values['target-trc'], 'gamma2.4');
-        expect(values['target-lut'], r'C:\lut.cube');
-      }
-      expect(next.activePreset.valuesFor(PictureContentType.hdr)['tone-mapping'], 'spline');
-      // The LUT survives a save and load of the presets.
-      final reloaded = PictureTuningPresets.fromJson(jsonDecode(jsonEncode(next.toJson())));
-      expect(reloaded.activePreset.valuesFor(PictureContentType.sdr)['target-lut'], r'C:\lut.cube');
+      expect(values['target-peak'], '108');
+      expect(values['target-contrast'], '4169');
+      expect(values['target-prim'], 'bt.2020');
+      expect(values['target-trc'], 'gamma2.4');
+      expect(values['target-lut'], r'C:\lut.cube');
     });
 
     test('contrast is inf when black reads as nothing', () {

@@ -8,7 +8,7 @@ import 'package:plezy/screens/calibration/calibration_screen.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
 import 'package:plezy/services/calibration/calibration_meter.dart';
 import 'package:plezy/services/calibration/calibration_remote.dart';
-import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
+import 'package:plezy/services/projector/projector_link.dart';
 import 'package:plezy/services/settings_service.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -70,6 +70,7 @@ void main() {
     _FakeEnvironment env, {
     bool pastChecklist = true,
     CalibrationRemote? remote,
+    ProjectorLink? projector,
   }) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
@@ -81,7 +82,14 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => CalibrationScreen(environment: env, allowSimulated: true, remote: remote),
+                builder: (_) => CalibrationScreen(
+                  environment: env,
+                  allowSimulated: true,
+                  remote: remote,
+                  projector: projector,
+                  modeSettle: Duration.zero,
+                  freshStateWait: Duration.zero,
+                ),
               ),
             ),
             child: const Text('open'),
@@ -97,8 +105,8 @@ void main() {
     }
   }
 
-  Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
-    for (var i = 0; i < 200 && finder.evaluate().isEmpty; i++) {
+  Future<void> pumpUntilFound(WidgetTester tester, Finder finder, {int maxPumps = 200}) async {
+    for (var i = 0; i < maxPumps && finder.evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 500));
     }
     expect(finder, findsOneWidget);
@@ -111,7 +119,7 @@ void main() {
     expect(find.text(t.calibration.noneYet), findsOneWidget);
   });
 
-  testWidgets('a simulated run ends on the result and "Use" writes the preset', (tester) async {
+  testWidgets('a simulated run ends on the result and "Use" saves it for the picture mode', (tester) async {
     final env = _FakeEnvironment();
     await open(tester, env);
     expect(find.textContaining(t.calibration.meterSimulated), findsOneWidget);
@@ -131,14 +139,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
 
-    final presets = settings.read(SettingsService.pictureTuningPresets);
-    final values = presets.activePreset.valuesFor(PictureContentType.sdr);
-    expect(values['target-lut'], 'C:/luts/${env.saved.keys.single}');
-    expect(values['target-prim'], 'bt.709');
-    expect(values['target-trc'], 'gamma2.4');
+    // Developer mode without Home Assistant: the pretend projector is in
+    // "Bright Cinema" (PLAN_SHA_105); the presets are left alone.
+    final saved = settings.read(SettingsService.calibrationsByMode).forMode('Bright Cinema')!;
+    expect(saved.values['target-lut'], 'C:/luts/${env.saved.keys.single}');
+    expect(saved.values['target-prim'], 'bt.709');
+    expect(saved.values['target-trc'], 'gamma2.4');
+    expect(settings.read(SettingsService.pictureTuningPresets).presets, isEmpty);
     final last = settings.read(SettingsService.lastCalibration);
     expect(last, isNotNull);
-    expect(last!.preset, presets.active);
+    expect(last!.preset, 'Bright Cinema');
   });
 
   testWidgets('while measuring the screen is see-through, so the native patch video shows', (tester) async {
@@ -179,20 +189,23 @@ void main() {
         ..attach(send: send, connected: () => true);
     });
 
-    testWidgets('the checklist ticks "Laser dimming off" when Home Assistant says off, and idle goes out on close', (
+    testWidgets('nothing is asked until Continue; then dimming status shows on set-up and idle goes out on close', (
       tester,
     ) async {
+      // Amendment 9a (in PLAN_SHA_105): the picture mode is chosen first.
       await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
       final c = t.calibration.checklist;
+      expect(sent, isEmpty);
+      expect(find.text(c.dynamicHaOnContinue), findsOneWidget);
+
+      await tester.tap(find.text(c.continueAction));
+      await tester.pumpAndSettle();
       expect(sent.single['state'], 'preparing');
-      expect(find.text(c.dynamicHaWaiting), findsOneWidget);
-      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
-      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isFalse);
+      expect(find.text('${t.calibration.modes.dimming}: ${c.dynamicHaWaiting}'), findsOneWidget);
 
       remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'off'});
       await tester.pump();
-      expect(find.text(c.dynamicHaOff), findsOneWidget);
-      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isTrue);
+      expect(find.text('${t.calibration.modes.dimming}: ${c.dynamicHaOff}'), findsOneWidget);
 
       await tester.tap(find.text(t.calibration.cancel));
       await tester.pumpAndSettle();
@@ -200,22 +213,35 @@ void main() {
       expect(sent.last['runId'], sent.first['runId']);
     });
 
-    testWidgets('a "still on" answer unticks the item and says so', (tester) async {
-      await settings.write(SettingsService.calibrationChecklistDone, true);
-      await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
-      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
-      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isTrue);
-      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'limited'});
-      await tester.pump();
-      expect(state.ticked.contains(CalibrationChecklistItem.dynamicControl), isFalse);
-      expect(find.text(t.calibration.checklist.dynamicHaNotOff(value: 'limited')), findsOneWidget);
+    testWidgets('Back to the checklist puts dimming back; Continue again opens a new run', (tester) async {
+      await open(tester, _FakeEnvironment(), remote: remote);
+      final first = sent.single['runId'];
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.beforeYouStart), findsOneWidget);
+      expect(sent.last, {'runId': first, 'state': 'idle'});
+      await tester.tap(find.text(t.calibration.checklist.continueAction));
+      await tester.pumpAndSettle();
+      expect(sent.last['state'], 'preparing');
+      expect(sent.last['runId'], isNot(first));
       remote.end();
     });
 
-    testWidgets('no answer in 10 s leaves the tick to OK', (tester) async {
-      await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
+    testWidgets('a "still on" answer says so on set-up', (tester) async {
+      await open(tester, _FakeEnvironment(), remote: remote);
+      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'limited'});
+      await tester.pump();
+      expect(
+        find.text('${t.calibration.modes.dimming}: ${t.calibration.checklist.dynamicHaNotOff(value: 'limited')}'),
+        findsOneWidget,
+      );
+      remote.end();
+    });
+
+    testWidgets('no answer in 10 s says so', (tester) async {
+      await open(tester, _FakeEnvironment(), remote: remote);
       await tester.pump(const Duration(seconds: 11));
-      expect(find.text(t.calibration.checklist.dynamicHaNoAnswer), findsOneWidget);
+      expect(find.text('${t.calibration.modes.dimming}: ${t.calibration.checklist.dynamicHaNoAnswer}'), findsOneWidget);
       remote.end();
     });
 
@@ -227,6 +253,151 @@ void main() {
       await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
       expect([for (final m in sent) m['state']], containsAllInOrder(['preparing', 'measuring', 'verifying']));
       remote.end();
+    });
+  });
+
+  group('picture modes (PLAN_SHA_105)', () {
+    const modes = ['Reference', 'Cinema Film 2', 'Bright Cinema'];
+    late List<Map<String, dynamic>> asked;
+    late ProjectorLink link;
+    late bool autoAnswer;
+
+    setUp(() {
+      asked = [];
+      autoAnswer = true;
+      link = ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {});
+      link
+        ..attach(
+          send: (request) {
+            asked.add(request);
+            final mode = request['pictureMode'];
+            if (autoAnswer && mode != null) {
+              Future<void>.microtask(() => link.handle({'pictureMode': mode, 'pictureModes': modes}));
+            }
+          },
+          connected: () => true,
+        )
+        ..handle({'pictureMode': 'Bright Cinema', 'pictureModes': modes});
+    });
+
+    testWidgets('the checklist shows the mode the projector reports', (tester) async {
+      await open(tester, _FakeEnvironment(), pastChecklist: false, projector: link);
+      expect(find.text(t.calibration.modes.projectorSays(mode: 'Bright Cinema')), findsOneWidget);
+    });
+
+    testWidgets('a projector that is off says so, and keeps the last mode list', (tester) async {
+      link.handle({'pictureMode': 'unavailable', 'pictureModes': <String>[], 'connected': false});
+      expect(link.pictureModes, modes);
+      await open(tester, _FakeEnvironment(), pastChecklist: false, projector: link);
+      expect(find.text(t.calibration.modes.projectorOff), findsOneWidget);
+    });
+
+    testWidgets('a one-mode run is saved for the mode the projector is in', (tester) async {
+      final env = _FakeEnvironment();
+      await open(tester, env, projector: link);
+      expect(find.textContaining(t.calibration.modes.thisMode(mode: 'Bright Cinema')), findsOneWidget);
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump();
+      await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
+      final use = find.text(t.calibration.use).evaluate().isNotEmpty
+          ? find.text(t.calibration.use)
+          : find.text(t.calibration.useAnyway);
+      await tester.tap(use);
+      await tester.pumpAndSettle();
+      final store = settings.read(SettingsService.calibrationsByMode);
+      expect(store.forMode('Bright Cinema'), isNotNull);
+      expect(store.forMode('Reference'), isNull);
+      expect(asked, isEmpty);
+    });
+
+    testWidgets('all modes run back to back, each with its own report, then the projector goes back', (tester) async {
+      final env = _FakeEnvironment();
+      await open(tester, env, projector: link);
+      await tester.tap(find.byKey(const ValueKey('calibration-modes')));
+      await tester.pump();
+      expect(find.textContaining(t.calibration.modes.all(count: 3)), findsOneWidget);
+
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump();
+      await pumpUntilFound(tester, find.text(t.calibration.modes.summaryTitle), maxPumps: 2000);
+      for (final mode in modes) {
+        expect(find.byKey(ValueKey('calibration-summary-$mode')), findsOneWidget);
+      }
+      expect(env.saved, hasLength(3));
+      expect(env.reports.keys.where((k) => k.endsWith('.html')), hasLength(3));
+      expect([for (final r in asked) r['pictureMode']], ['Reference', 'Cinema Film 2', 'Bright Cinema']);
+      // Every mode was switched to (the starting one last, from Cinema Film 2),
+      // and each waited for the meter to see a steady picture.
+      expect(find.textContaining(RegExp(r'^Settled \d+ s after the switch$')), findsNWidgets(3));
+      expect(env.reports.values.where((html) => html.contains('Settled ')), hasLength(3));
+      expect(link.pictureMode, 'Bright Cinema');
+      // Nothing is used until asked.
+      expect(settings.read(SettingsService.calibrationsByMode).isEmpty, isTrue);
+
+      final useAll = find.byKey(const ValueKey('calibration-use-all'));
+      if (useAll.evaluate().isNotEmpty) {
+        await tester.tap(useAll);
+        await tester.pumpAndSettle();
+      }
+      // Use each one still offered (any with a serious warning says "Use anyway").
+      for (final mode in modes) {
+        final card = find.byKey(ValueKey('calibration-summary-$mode'));
+        final button = find.descendant(
+          of: card,
+          matching: find.byWidgetPredicate(
+            (w) => w is Text && (w.data == t.calibration.use || w.data == t.calibration.useAnyway),
+          ),
+        );
+        if (button.evaluate().isNotEmpty) {
+          await tester.tap(button);
+          await tester.pumpAndSettle();
+        }
+      }
+      final store = settings.read(SettingsService.calibrationsByMode);
+      for (final mode in modes) {
+        expect(store.forMode(mode), isNotNull, reason: mode);
+      }
+      await tester.tap(find.byKey(const ValueKey('calibration-summary-done')));
+      await tester.pumpAndSettle();
+      expect(find.text('open'), findsOneWidget);
+    });
+
+    testWidgets('a mode the projector won\'t switch to is skipped and said so', (tester) async {
+      autoAnswer = false;
+      final env = _FakeEnvironment();
+      await open(tester, env, projector: link);
+      await tester.tap(find.byKey(const ValueKey('calibration-modes')));
+      await tester.pump();
+      // Only "Bright Cinema" (on now) can run; the others time out.
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump();
+      await pumpUntilFound(tester, find.text(t.calibration.modes.summaryTitle), maxPumps: 2000);
+      expect(find.text(t.calibration.modes.switchFailed(mode: 'Reference')), findsOneWidget);
+      expect(find.text(t.calibration.modes.switchFailed(mode: 'Cinema Film 2')), findsOneWidget);
+      expect(env.saved, hasLength(1));
+    });
+
+    testWidgets('a mode changed by hand mid-run stops it and saves nothing', (tester) async {
+      final env = _FakeEnvironment();
+      await open(tester, env, projector: link);
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump(const Duration(seconds: 2));
+      link.handle({'pictureMode': 'Reference', 'pictureModes': modes});
+      await pumpUntilFound(tester, find.text(t.calibration.title));
+      expect(find.text(t.calibration.modes.changedByHand(mode: 'Bright Cinema')), findsOneWidget);
+      expect(settings.read(SettingsService.calibrationsByMode).isEmpty, isTrue);
+    });
+
+    testWidgets('Pick modes lets you tick some', (tester) async {
+      await open(tester, _FakeEnvironment(), projector: link);
+      await tester.tap(find.text(t.calibration.modes.pick));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('calibration-pick-Reference')));
+      await tester.tap(find.byKey(const ValueKey('calibration-pick-Cinema Film 2')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('calibration-pick-done')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(t.calibration.modes.picked(count: 2)), findsOneWidget);
     });
   });
 

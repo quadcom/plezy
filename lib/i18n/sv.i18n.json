@@ -2217,6 +2217,15 @@
       "contrast": "Ökar eller minskar skillnaden mellan mörkt och ljust. Bara små ändringar; 0 är neutralt.",
       "saturation": "Hur starka färgerna ser ut. 0 är neutralt; ändra i små steg.",
       "gamma": "Gör mellantoner ljusare eller mörkare utan att flytta svart eller vitt. 0 är neutralt."
+    },
+    "projector": {
+      "pictureMode": "Bildläge",
+      "filmPictureMode": "Bildläge för den här filmen",
+      "calibrationApplied": "Kalibrering tillämpad",
+      "notCalibrated": "Inte kalibrerad – ingen korrigering",
+      "needsHomeAssistant": "Kräver Home Assistant – bildläget ändrades inte",
+      "rowLabel": "Projektorns bildläge",
+      "help": "Byter projektorns bildläge via Home Assistant; lägets kalibrering följer med. ”Spara för den här filmen” behåller läget för filmen och byter tillbaka när den slutar."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Använd den här kalibreringen",
     "verify": "Kontrollera",
     "discard": "Kasta",
-    "saved": "Kalibreringen sparades i ”${name}”",
     "stopped": "Kalibreringen stoppades: ${error}",
     "noModel": "Värdena beskriver inte skärmen. Kontrollera vart mätaren pekar och försök igen.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Mätaren ska se duken som du gör. Håll den utanför ljusstrålen så den inte kastar skugga.",
       "warmWhy": "Ljusstyrka och färg driver medan lasern blir varm.",
       "presetTitle": "Välj bildläget du ser film i",
-      "presetWhy": "En kalibrering passar bara läget den mättes i. Reference är en bra start.",
+      "presetWhy": "En kalibrering passar bara läget den mättes i. Reference är en bra start. Ändra det inte förrän mätningen är klar.",
       "dynamicTitle": "Laserdimning av",
       "dynamicWhy": "Dynamic Control ändrar ljusstyrkan själv, så mätningarna skulle bli fel.",
       "dynamicHaWaiting": "Ber Home Assistant att stänga av den…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "av",
       "ticked": "${done} av ${count} klara",
       "continueAction": "Fortsätt",
-      "sonyMenu": "Sony-meny: ${path}"
+      "sonyMenu": "Sony-meny: ${path}",
+      "dynamicHaOnContinue": "Home Assistant stänger av det här när du trycker på Fortsätt"
     },
     "useAnyway": "Använd ändå",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Spara rapport",
       "saved": "Rapport sparad: ${path}",
       "readings": "Alla mätvärden"
+    },
+    "modes": {
+      "label": "Bildlägen",
+      "thisMode": "Det här läget (${mode})",
+      "thisModeUnknown": "Det här läget",
+      "all": "Alla lägen (${count})",
+      "picked": "Valda lägen (${count})",
+      "pick": "Välj lägen",
+      "pickTitle": "Lägen att kalibrera",
+      "done": "Klar",
+      "dimming": "Laserdimning",
+      "projectorSays": "Projektorn säger: ${mode}",
+      "runOf": "Läge ${index} av ${total}: ${mode}",
+      "switching": "Byter projektorn till ${mode}…",
+      "settling": "Väntar på att bilden ska stabilisera sig…",
+      "backTo": "Återställer projektorn till ${mode}…",
+      "changedByHand": "Bildläget ändrades under mätningen, så inget sparades för ${mode}.",
+      "switchFailed": "Projektorn bytte inte till ${mode}, så det hoppades över.",
+      "summaryTitle": "Kalibreringsresultat",
+      "summarySub": "${count} bildlägen uppmätta. En rapport sparades för varje.",
+      "useAllGood": "Använd alla som klarade sig",
+      "used": "Används",
+      "usedAll": "Kalibreringar sparade för sina bildlägen",
+      "greys": "Gråskala ${before} → ${after}",
+      "colours": "Färger ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · snitt ΔE ${deltaE} · vit ${nits} nits",
+      "unnamed": "Utan Home Assistant",
+      "savedFor": "Kalibrering sparad för ${mode}",
+      "settled": "Stabil ${seconds} s efter bytet",
+      "notSettled": "Ändras fortfarande efter ${seconds} s; mätt ändå",
+      "settleFixed": "Mätaren kunde inte avgöra det, så den väntade ${seconds} s",
+      "projectorOff": "Projektorn är avstängd: Home Assistant når den inte"
     }
   },
   "plezyfinPeople": {

@@ -2217,6 +2217,7 @@ class _Translations$pictureTuning$ru extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Самое полезное';
 	@override String get advanced => 'Дополнительно';
 	@override late final _Translations$pictureTuning$help$ru help = _Translations$pictureTuning$help$ru._(_root);
+	@override late final _Translations$pictureTuning$projector$ru projector = _Translations$pictureTuning$projector$ru._(_root);
 }
 
 // Path: calibration
@@ -2294,13 +2295,13 @@ class _Translations$calibration$ru extends Translations$calibration$en {
 	@override String get use => 'Использовать эту калибровку';
 	@override String get verify => 'Проверить';
 	@override String get discard => 'Отбросить';
-	@override String saved({required Object name}) => 'Калибровка сохранена в «${name}»';
 	@override String stopped({required Object error}) => 'Калибровка остановлена: ${error}';
 	@override String get noModel => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.';
 	@override late final _Translations$calibration$checklist$ru checklist = _Translations$calibration$checklist$ru._(_root);
 	@override String get useAnyway => 'Всё равно использовать';
 	@override late final _Translations$calibration$checks$ru checks = _Translations$calibration$checks$ru._(_root);
 	@override late final _Translations$calibration$report$ru report = _Translations$calibration$report$ru._(_root);
+	@override late final _Translations$calibration$modes$ru modes = _Translations$calibration$modes$ru._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3062,6 +3063,22 @@ class _Translations$pictureTuning$help$ru extends Translations$pictureTuning$hel
 	@override String get gamma => 'Делает средние тона светлее или темнее, не сдвигая чёрный и белый. 0 — нейтрально.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$ru extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Режим изображения';
+	@override String get filmPictureMode => 'Режим изображения для этого фильма';
+	@override String get calibrationApplied => 'Калибровка применена';
+	@override String get notCalibrated => 'Не откалиброван — без коррекции';
+	@override String get needsHomeAssistant => 'Нужен Home Assistant — режим изображения не изменён';
+	@override String get rowLabel => 'Режим изображения проектора';
+	@override String get help => 'Переключает режим изображения проектора через Home Assistant; калибровка этого режима применяется следом. «Сохранить для этого фильма» запоминает режим для фильма и возвращает прежний в конце.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$ru extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3080,7 +3097,7 @@ class _Translations$calibration$checklist$ru extends Translations$calibration$ch
 	@override String get tripodWhy => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.';
 	@override String get warmWhy => 'Яркость и цвет меняются, пока лазер прогревается.';
 	@override String get presetTitle => 'Выберите режим изображения, в котором смотрите фильмы';
-	@override String get presetWhy => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.';
+	@override String get presetWhy => 'Калибровка подходит только к режиму, в котором её измерили. Reference — хороший выбор для начала. Не меняйте его до конца замера.';
 	@override String get dynamicTitle => 'Затемнение лазера выключено';
 	@override String get dynamicWhy => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.';
 	@override String get dynamicHaWaiting => 'Просим Home Assistant выключить…';
@@ -3101,6 +3118,7 @@ class _Translations$calibration$checklist$ru extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => 'Готово ${done} из ${count}';
 	@override String get continueAction => 'Продолжить';
 	@override String sonyMenu({required Object path}) => 'Меню Sony: ${path}';
+	@override String get dynamicHaOnContinue => 'Home Assistant выключит это, когда вы нажмёте «Продолжить»';
 }
 
 // Path: calibration.checks
@@ -3141,6 +3159,45 @@ class _Translations$calibration$report$ru extends Translations$calibration$repor
 	@override String get save => 'Сохранить отчёт';
 	@override String saved({required Object path}) => 'Отчёт сохранён: ${path}';
 	@override String get readings => 'Все измерения';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$ru extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Режимы изображения';
+	@override String thisMode({required Object mode}) => 'Этот режим (${mode})';
+	@override String get thisModeUnknown => 'Этот режим';
+	@override String all({required Object count}) => 'Все режимы (${count})';
+	@override String picked({required Object count}) => 'Выбранные режимы (${count})';
+	@override String get pick => 'Выбрать режимы';
+	@override String get pickTitle => 'Режимы для калибровки';
+	@override String get done => 'Готово';
+	@override String get dimming => 'Затемнение лазера';
+	@override String projectorSays({required Object mode}) => 'Проектор сообщает: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Режим ${index} из ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'Проектор переключается на ${mode}…';
+	@override String get settling => 'Ждём, пока изображение стабилизируется…';
+	@override String backTo({required Object mode}) => 'Возврат проектора в ${mode}…';
+	@override String changedByHand({required Object mode}) => 'Режим изображения изменился во время замера, поэтому для ${mode} ничего не сохранено.';
+	@override String switchFailed({required Object mode}) => 'Проектор не переключился на ${mode}, режим пропущен.';
+	@override String get summaryTitle => 'Результаты калибровки';
+	@override String summarySub({required Object count}) => 'Измерено режимов: ${count}. Для каждого сохранён отчёт.';
+	@override String get useAllGood => 'Применить все успешные';
+	@override String get used => 'Используется';
+	@override String get usedAll => 'Калибровки сохранены для своих режимов';
+	@override String greys({required Object before, required Object after}) => 'Серые ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Цвета ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ср. ΔE ${deltaE} · белый ${nits} нит';
+	@override String get unnamed => 'Без Home Assistant';
+	@override String savedFor({required Object mode}) => 'Калибровка сохранена для ${mode}';
+	@override String settled({required Object seconds}) => 'Стабильно через ${seconds} с после переключения';
+	@override String notSettled({required Object seconds}) => 'Всё ещё меняется через ${seconds} с; измерено всё равно';
+	@override String settleFixed({required Object seconds}) => 'Измеритель не смог это определить, поэтому ждали ${seconds} с';
+	@override String get projectorOff => 'Проектор выключен: Home Assistant не может до него достучаться';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5145,6 +5202,13 @@ extension on TranslationsRu {
 			'pictureTuning.help.contrast' => 'Увеличивает или уменьшает разницу между тёмным и светлым. Только небольшие изменения; 0 — нейтрально.',
 			'pictureTuning.help.saturation' => 'Насколько насыщенны цвета. 0 — нейтрально; меняйте мелкими шагами.',
 			'pictureTuning.help.gamma' => 'Делает средние тона светлее или темнее, не сдвигая чёрный и белый. 0 — нейтрально.',
+			'pictureTuning.projector.pictureMode' => 'Режим изображения',
+			'pictureTuning.projector.filmPictureMode' => 'Режим изображения для этого фильма',
+			'pictureTuning.projector.calibrationApplied' => 'Калибровка применена',
+			'pictureTuning.projector.notCalibrated' => 'Не откалиброван — без коррекции',
+			'pictureTuning.projector.needsHomeAssistant' => 'Нужен Home Assistant — режим изображения не изменён',
+			'pictureTuning.projector.rowLabel' => 'Режим изображения проектора',
+			'pictureTuning.projector.help' => 'Переключает режим изображения проектора через Home Assistant; калибровка этого режима применяется следом. «Сохранить для этого фильма» запоминает режим для фильма и возвращает прежний в конце.',
 			'calibration.settingTitle' => 'Калибровка проектора',
 			'calibration.settingDescription' => 'Измерить экран USB-колориметром и исправить изображение',
 			'calibration.calibrate' => 'Калибровка',
@@ -5198,6 +5262,8 @@ extension on TranslationsRu {
 			'calibration.greyError' => 'Ошибка серой шкалы (ΔE)',
 			'calibration.gammaChart' => 'Гамма',
 			'calibration.measured' => 'Измерено',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'до',
 			'calibration.after' => 'после',
 			'calibration.afterPending' => 'после: нажмите «Проверить»',
@@ -5205,8 +5271,6 @@ extension on TranslationsRu {
 			'calibration.black' => 'Черный',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Ср. ΔE серых',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Ср. ΔE цветов',
 			'calibration.maxError' => 'Макс. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Попадет в пресет «${name}»',
@@ -5215,7 +5279,6 @@ extension on TranslationsRu {
 			'calibration.use' => 'Использовать эту калибровку',
 			'calibration.verify' => 'Проверить',
 			'calibration.discard' => 'Отбросить',
-			'calibration.saved' => ({required Object name}) => 'Калибровка сохранена в «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Калибровка остановлена: ${error}',
 			'calibration.noModel' => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.',
 			'calibration.checklist.subtitle' => 'Нажимайте OK, чтобы отметить каждый пункт. Plezy запомнит, и в следующий раз хватит одного нажатия.',
@@ -5229,7 +5292,7 @@ extension on TranslationsRu {
 			'calibration.checklist.tripodWhy' => 'Измеритель должен видеть экран так же, как вы. Держите его вне луча, чтобы он не отбрасывал тень.',
 			'calibration.checklist.warmWhy' => 'Яркость и цвет меняются, пока лазер прогревается.',
 			'calibration.checklist.presetTitle' => 'Выберите режим изображения, в котором смотрите фильмы',
-			'calibration.checklist.presetWhy' => 'Калибровка подходит только к режиму, в котором проводились замеры. Reference — хорошее начало.',
+			'calibration.checklist.presetWhy' => 'Калибровка подходит только к режиму, в котором её измерили. Reference — хороший выбор для начала. Не меняйте его до конца замера.',
 			'calibration.checklist.dynamicTitle' => 'Затемнение лазера выключено',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам меняет яркость, поэтому замеры были бы неверными.',
 			'calibration.checklist.dynamicHaWaiting' => 'Просим Home Assistant выключить…',
@@ -5250,6 +5313,7 @@ extension on TranslationsRu {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => 'Готово ${done} из ${count}',
 			'calibration.checklist.continueAction' => 'Продолжить',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Меню Sony: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Home Assistant выключит это, когда вы нажмёте «Продолжить»',
 			'calibration.useAnyway' => 'Всё равно использовать',
 			'calibration.checks.title' => 'Проверки',
 			'calibration.checks.ok' => 'Проблем не найдено. Коррекцию можно использовать.',
@@ -5273,6 +5337,36 @@ extension on TranslationsRu {
 			'calibration.report.save' => 'Сохранить отчёт',
 			'calibration.report.saved' => ({required Object path}) => 'Отчёт сохранён: ${path}',
 			'calibration.report.readings' => 'Все измерения',
+			'calibration.modes.label' => 'Режимы изображения',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Этот режим (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Этот режим',
+			'calibration.modes.all' => ({required Object count}) => 'Все режимы (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Выбранные режимы (${count})',
+			'calibration.modes.pick' => 'Выбрать режимы',
+			'calibration.modes.pickTitle' => 'Режимы для калибровки',
+			'calibration.modes.done' => 'Готово',
+			'calibration.modes.dimming' => 'Затемнение лазера',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Проектор сообщает: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Режим ${index} из ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Проектор переключается на ${mode}…',
+			'calibration.modes.settling' => 'Ждём, пока изображение стабилизируется…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Возврат проектора в ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'Режим изображения изменился во время замера, поэтому для ${mode} ничего не сохранено.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Проектор не переключился на ${mode}, режим пропущен.',
+			'calibration.modes.summaryTitle' => 'Результаты калибровки',
+			'calibration.modes.summarySub' => ({required Object count}) => 'Измерено режимов: ${count}. Для каждого сохранён отчёт.',
+			'calibration.modes.useAllGood' => 'Применить все успешные',
+			'calibration.modes.used' => 'Используется',
+			'calibration.modes.usedAll' => 'Калибровки сохранены для своих режимов',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Серые ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Цвета ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ср. ΔE ${deltaE} · белый ${nits} нит',
+			'calibration.modes.unnamed' => 'Без Home Assistant',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Калибровка сохранена для ${mode}',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Стабильно через ${seconds} с после переключения',
+			'calibration.modes.notSettled' => ({required Object seconds}) => 'Всё ещё меняется через ${seconds} с; измерено всё равно',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'Измеритель не смог это определить, поэтому ждали ${seconds} с',
+			'calibration.modes.projectorOff' => 'Проектор выключен: Home Assistant не может до него достучаться',
 			'plezyfinPeople.title' => ({required Object server}) => 'Люди на ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заблокировано до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Пока заблокировано. Попробуйте позже.',

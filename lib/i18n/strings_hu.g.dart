@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$hu extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Leghasznosabb';
 	@override String get advanced => 'Haladó';
 	@override late final _Translations$pictureTuning$help$hu help = _Translations$pictureTuning$help$hu._(_root);
+	@override late final _Translations$pictureTuning$projector$hu projector = _Translations$pictureTuning$projector$hu._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$hu extends Translations$calibration$en {
 	@override String get use => 'Ennek a kalibrálásnak a használata';
 	@override String get verify => 'Ellenőrzés';
 	@override String get discard => 'Elvetés';
-	@override String saved({required Object name}) => 'Kalibrálás mentve ide: „${name}”';
 	@override String stopped({required Object error}) => 'Kalibrálás leállt: ${error}';
 	@override String get noModel => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.';
 	@override late final _Translations$calibration$checklist$hu checklist = _Translations$calibration$checklist$hu._(_root);
 	@override String get useAnyway => 'Használat mégis';
 	@override late final _Translations$calibration$checks$hu checks = _Translations$calibration$checks$hu._(_root);
 	@override late final _Translations$calibration$report$hu report = _Translations$calibration$report$hu._(_root);
+	@override late final _Translations$calibration$modes$hu modes = _Translations$calibration$modes$hu._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$hu extends Translations$pictureTuning$hel
 	@override String get gamma => 'A középtónusokat világosítja vagy sötétíti a fekete és a fehér mozgatása nélkül. 0 semleges.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$hu extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Képmód';
+	@override String get filmPictureMode => 'Képmód ehhez a filmhez';
+	@override String get calibrationApplied => 'Kalibráció alkalmazva';
+	@override String get notCalibrated => 'Nincs kalibrálva – nincs korrekció';
+	@override String get needsHomeAssistant => 'Home Assistant kell – a képmód nem változott';
+	@override String get rowLabel => 'A projektor képmódja';
+	@override String get help => 'A projektor képmódját a Home Assistanttal váltja; az adott mód kalibrációja követi. A „Mentés ehhez a filmhez” megtartja a módot a filmhez, és a végén visszavált.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$hu extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$hu extends Translations$calibration$ch
 	@override String get tripodWhy => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.';
 	@override String get warmWhy => 'A fényerő és a szín elmászik, amíg a lézer bemelegszik.';
 	@override String get presetTitle => 'Válaszd azt a képmódot, amelyben filmet nézel';
-	@override String get presetWhy => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.';
+	@override String get presetWhy => 'Egy kalibráció csak arra a módra érvényes, amelyben mérték. A Reference jó kezdés. A mérés végéig ne változtasd.';
 	@override String get dynamicTitle => 'Lézertompítás ki';
 	@override String get dynamicWhy => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.';
 	@override String get dynamicHaWaiting => 'Home Assistant kikapcsolást kér…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$hu extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done}/${count} kész';
 	@override String get continueAction => 'Tovább';
 	@override String sonyMenu({required Object path}) => 'Sony menü: ${path}';
+	@override String get dynamicHaOnContinue => 'A Home Assistant kikapcsolja, amikor a Tovább gombot megnyomod';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$hu extends Translations$calibration$repor
 	@override String get save => 'Jelentés mentése';
 	@override String saved({required Object path}) => 'Jelentés mentve: ${path}';
 	@override String get readings => 'Minden mérés';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$hu extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Képmódok';
+	@override String thisMode({required Object mode}) => 'Ez a mód (${mode})';
+	@override String get thisModeUnknown => 'Ez a mód';
+	@override String all({required Object count}) => 'Minden mód (${count})';
+	@override String picked({required Object count}) => 'Kiválasztott módok (${count})';
+	@override String get pick => 'Módok kiválasztása';
+	@override String get pickTitle => 'Kalibrálandó módok';
+	@override String get done => 'Kész';
+	@override String get dimming => 'Lézertompítás';
+	@override String projectorSays({required Object mode}) => 'A projektor szerint: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => '${index}. mód / ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'A projektor átváltása erre: ${mode}…';
+	@override String get settling => 'Várakozás, amíg a kép stabilizálódik…';
+	@override String backTo({required Object mode}) => 'A projektor visszaállítása erre: ${mode}…';
+	@override String changedByHand({required Object mode}) => 'A képmód mérés közben megváltozott, ezért ${mode} módhoz semmi sem lett mentve.';
+	@override String switchFailed({required Object mode}) => 'A projektor nem váltott erre: ${mode}, ezért kimaradt.';
+	@override String get summaryTitle => 'Kalibrációs eredmények';
+	@override String summarySub({required Object count}) => '${count} képmód lemérve. Mindegyikről jelentés készült.';
+	@override String get useAllGood => 'Az összes sikeres használata';
+	@override String get used => 'Használatban';
+	@override String get usedAll => 'A kalibrációk elmentve a képmódjaikhoz';
+	@override String greys({required Object before, required Object after}) => 'Szürkék ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Színek ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · átl. ΔE ${deltaE} · fehér ${nits} nit';
+	@override String get unnamed => 'Home Assistant nélkül';
+	@override String savedFor({required Object mode}) => 'Kalibráció mentve: ${mode}';
+	@override String settled({required Object seconds}) => '${seconds} mp-cel a váltás után stabil';
+	@override String notSettled({required Object seconds}) => '${seconds} mp után még változik; így is mérve';
+	@override String settleFixed({required Object seconds}) => 'A mérő nem tudta érzékelni, ezért ${seconds} mp-et várt';
+	@override String get projectorOff => 'A projektor ki van kapcsolva: a Home Assistant nem éri el';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -5125,6 +5182,13 @@ extension on TranslationsHu {
 			'pictureTuning.help.contrast' => 'Növeli vagy csökkenti a sötét és világos közti különbséget. Csak kis változtatások; 0 semleges.',
 			'pictureTuning.help.saturation' => 'Milyen erősek a színek. 0 semleges; kis lépésekben változtasd.',
 			'pictureTuning.help.gamma' => 'A középtónusokat világosítja vagy sötétíti a fekete és a fehér mozgatása nélkül. 0 semleges.',
+			'pictureTuning.projector.pictureMode' => 'Képmód',
+			'pictureTuning.projector.filmPictureMode' => 'Képmód ehhez a filmhez',
+			'pictureTuning.projector.calibrationApplied' => 'Kalibráció alkalmazva',
+			'pictureTuning.projector.notCalibrated' => 'Nincs kalibrálva – nincs korrekció',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant kell – a képmód nem változott',
+			'pictureTuning.projector.rowLabel' => 'A projektor képmódja',
+			'pictureTuning.projector.help' => 'A projektor képmódját a Home Assistanttal váltja; az adott mód kalibrációja követi. A „Mentés ehhez a filmhez” megtartja a módot a filmhez, és a végén visszavált.',
 			'calibration.settingTitle' => 'Projektor kalibrálása',
 			'calibration.settingDescription' => 'A vászon mérése USB-mérővel és a kép javítása',
 			'calibration.calibrate' => 'Kalibrálás',
@@ -5178,6 +5242,8 @@ extension on TranslationsHu {
 			'calibration.greyError' => 'Szürkeskála-hiba (ΔE)',
 			'calibration.gammaChart' => 'Gamma',
 			'calibration.measured' => 'Mért',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'előtte',
 			'calibration.after' => 'utána',
 			'calibration.afterPending' => 'utána: nyomd meg az Ellenőrzést',
@@ -5185,8 +5251,6 @@ extension on TranslationsHu {
 			'calibration.black' => 'Fekete',
 			'calibration.contrast' => 'Kontraszt',
 			'calibration.avgGreys' => 'Átl. ΔE szürke',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Átl. ΔE színek',
 			'calibration.maxError' => 'Max. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Ide kerül: „${name}” beállítás',
@@ -5195,7 +5259,6 @@ extension on TranslationsHu {
 			'calibration.use' => 'Ennek a kalibrálásnak a használata',
 			'calibration.verify' => 'Ellenőrzés',
 			'calibration.discard' => 'Elvetés',
-			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
 			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',
 			'calibration.checklist.subtitle' => 'Nyomj OK-t minden pont kipipálásához. A Plezy megjegyzi, így legközelebb egy gombnyomás elég.',
@@ -5209,7 +5272,7 @@ extension on TranslationsHu {
 			'calibration.checklist.tripodWhy' => 'A mérő úgy lássa a vásznat, ahogy te. Tartsd a fénynyalábon kívül, hogy ne vessen árnyékot.',
 			'calibration.checklist.warmWhy' => 'A fényerő és a szín elmászik, amíg a lézer bemelegszik.',
 			'calibration.checklist.presetTitle' => 'Válaszd azt a képmódot, amelyben filmet nézel',
-			'calibration.checklist.presetWhy' => 'A kalibrálás csak arra a módra érvényes, amelyben mérted. A Reference jó kezdés.',
+			'calibration.checklist.presetWhy' => 'Egy kalibráció csak arra a módra érvényes, amelyben mérték. A Reference jó kezdés. A mérés végéig ne változtasd.',
 			'calibration.checklist.dynamicTitle' => 'Lézertompítás ki',
 			'calibration.checklist.dynamicWhy' => 'A Dynamic Control magától változtatja a fényerőt, így a mérések hibásak lennének.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant kikapcsolást kér…',
@@ -5230,6 +5293,7 @@ extension on TranslationsHu {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done}/${count} kész',
 			'calibration.checklist.continueAction' => 'Tovább',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menü: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'A Home Assistant kikapcsolja, amikor a Tovább gombot megnyomod',
 			'calibration.useAnyway' => 'Használat mégis',
 			'calibration.checks.title' => 'Ellenőrzések',
 			'calibration.checks.ok' => 'Nem található probléma. A korrekció használható.',
@@ -5253,6 +5317,36 @@ extension on TranslationsHu {
 			'calibration.report.save' => 'Jelentés mentése',
 			'calibration.report.saved' => ({required Object path}) => 'Jelentés mentve: ${path}',
 			'calibration.report.readings' => 'Minden mérés',
+			'calibration.modes.label' => 'Képmódok',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Ez a mód (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Ez a mód',
+			'calibration.modes.all' => ({required Object count}) => 'Minden mód (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Kiválasztott módok (${count})',
+			'calibration.modes.pick' => 'Módok kiválasztása',
+			'calibration.modes.pickTitle' => 'Kalibrálandó módok',
+			'calibration.modes.done' => 'Kész',
+			'calibration.modes.dimming' => 'Lézertompítás',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'A projektor szerint: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => '${index}. mód / ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'A projektor átváltása erre: ${mode}…',
+			'calibration.modes.settling' => 'Várakozás, amíg a kép stabilizálódik…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'A projektor visszaállítása erre: ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'A képmód mérés közben megváltozott, ezért ${mode} módhoz semmi sem lett mentve.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'A projektor nem váltott erre: ${mode}, ezért kimaradt.',
+			'calibration.modes.summaryTitle' => 'Kalibrációs eredmények',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} képmód lemérve. Mindegyikről jelentés készült.',
+			'calibration.modes.useAllGood' => 'Az összes sikeres használata',
+			'calibration.modes.used' => 'Használatban',
+			'calibration.modes.usedAll' => 'A kalibrációk elmentve a képmódjaikhoz',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Szürkék ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Színek ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · átl. ΔE ${deltaE} · fehér ${nits} nit',
+			'calibration.modes.unnamed' => 'Home Assistant nélkül',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Kalibráció mentve: ${mode}',
+			'calibration.modes.settled' => ({required Object seconds}) => '${seconds} mp-cel a váltás után stabil',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} mp után még változik; így is mérve',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'A mérő nem tudta érzékelni, ezért ${seconds} mp-et várt',
+			'calibration.modes.projectorOff' => 'A projektor ki van kapcsolva: a Home Assistant nem éri el',
 			'plezyfinPeople.title' => ({required Object server}) => 'Személyek itt: ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Zárolva eddig: ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Egyelőre zárolva. Próbáld újra később.',

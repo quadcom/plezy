@@ -44,6 +44,7 @@ import '../connection/connection_registry.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../services/connectivity_probe.dart';
 import '../services/calibration/calibration_remote.dart';
+import '../services/projector/projector_link.dart';
 import '../services/picture_tuning/picture_tuning_remote.dart';
 import '../services/server_retry.dart';
 import '../widgets/offline_server_card.dart';
@@ -1070,6 +1071,7 @@ class _MainScreenState extends State<MainScreen>
   ValueListenable<PendingRemotePairing?>? _pairingListenable;
   void Function(Map<String, dynamic> state)? _pictureTuningSend;
   void Function(Map<String, dynamic> state)? _calibrationSend;
+  void Function(Map<String, dynamic> request)? _projectorSend;
 
   /// A remote (Home Assistant) asked to pair: show its code, over the player
   /// if one is open.
@@ -1187,6 +1189,14 @@ class _MainScreenState extends State<MainScreen>
         companionRemote.sendCommand(RemoteCommandType.calibrationState, data: state);
     CalibrationRemote.instance.attach(
       send: calibrationSend,
+      connected: () => companionRemote.isConnected,
+      changes: companionRemote,
+    );
+    // The projector's picture mode from Home Assistant (PLAN_SHA_105).
+    final projectorSend = _projectorSend = (Map<String, dynamic> request) =>
+        companionRemote.sendCommand(RemoteCommandType.projectorSet, data: request);
+    ProjectorLink.instance.attach(
+      send: projectorSend,
       connected: () => companionRemote.isConnected,
       changes: companionRemote,
     );
@@ -1373,6 +1383,7 @@ class _MainScreenState extends State<MainScreen>
         final pictureTuning = PictureTuningRemote.instance;
         if (identical(pictureTuning.send, _pictureTuningSend)) pictureTuning.send = null;
         CalibrationRemote.instance.detach(_calibrationSend);
+        ProjectorLink.instance.detach(_projectorSend);
       }
     }
     final shelfCallback = _systemShelfTapCallback;

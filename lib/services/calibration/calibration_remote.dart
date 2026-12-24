@@ -186,6 +186,9 @@ class CalibrationRemote {
 
   bool get _remoteReady => _send != null && _connected();
 
+  /// Whether a paired remote (Home Assistant) is connected now.
+  bool get connected => _remoteReady;
+
   /// The wizard opened: a new run starts and the remote is asked to get the
   /// projector ready.
   String begin() {

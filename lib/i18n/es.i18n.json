@@ -2217,6 +2217,15 @@
       "contrast": "Amplía o reduce la distancia entre oscuro y claro. Solo cambios pequeños; 0 es neutro.",
       "saturation": "Lo intensos que se ven los colores. 0 es neutro; cambia en pasos pequeños.",
       "gamma": "Aclara u oscurece los tonos medios sin mover el negro ni el blanco. 0 es neutro."
+    },
+    "projector": {
+      "pictureMode": "Modo de imagen",
+      "filmPictureMode": "Modo de imagen para esta película",
+      "calibrationApplied": "Calibración aplicada",
+      "notCalibrated": "Sin calibrar: sin corrección",
+      "needsHomeAssistant": "Requiere Home Assistant: modo de imagen sin cambiar",
+      "rowLabel": "Modo de imagen del proyector",
+      "help": "Cambia el modo de imagen del proyector mediante Home Assistant; la calibración de ese modo lo acompaña. «Guardar para esta película» mantiene el modo para esta película y vuelve al terminar."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Usar esta calibración",
     "verify": "Verificar",
     "discard": "Descartar",
-    "saved": "Calibración guardada en «${name}»",
     "stopped": "Calibración detenida: ${error}",
     "noModel": "Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "El medidor debe ver la pantalla como tú. Mantenlo fuera del haz para que no haga sombra.",
       "warmWhy": "El brillo y el color varían mientras el láser se calienta.",
       "presetTitle": "Elige el modo de imagen en el que ves películas",
-      "presetWhy": "Una calibración solo vale para el modo en que se midió. Reference es un buen comienzo.",
+      "presetWhy": "Una calibración solo sirve para el modo en que se midió. Reference es un buen comienzo. No lo cambies hasta que termine la medición.",
       "dynamicTitle": "Atenuación del láser apagada",
       "dynamicWhy": "Dynamic Control cambia el brillo por sí solo, así que las lecturas saldrían mal.",
       "dynamicHaWaiting": "Pidiendo a Home Assistant que lo desactive…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "desactivada",
       "ticked": "${done} de ${count} hechos",
       "continueAction": "Continuar",
-      "sonyMenu": "Menú Sony: ${path}"
+      "sonyMenu": "Menú Sony: ${path}",
+      "dynamicHaOnContinue": "Home Assistant lo desactiva cuando pulsas Continuar"
     },
     "useAnyway": "Usar de todos modos",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Guardar informe",
       "saved": "Informe guardado: ${path}",
       "readings": "Todas las lecturas"
+    },
+    "modes": {
+      "label": "Modos de imagen",
+      "thisMode": "Este modo (${mode})",
+      "thisModeUnknown": "Este modo",
+      "all": "Todos los modos (${count})",
+      "picked": "Modos elegidos (${count})",
+      "pick": "Elegir modos",
+      "pickTitle": "Modos a calibrar",
+      "done": "Listo",
+      "dimming": "Atenuación del láser",
+      "projectorSays": "El proyector indica: ${mode}",
+      "runOf": "Modo ${index} de ${total}: ${mode}",
+      "switching": "Cambiando el proyector a ${mode}…",
+      "settling": "Esperando a que la imagen se estabilice…",
+      "backTo": "Devolviendo el proyector a ${mode}…",
+      "changedByHand": "El modo de imagen cambió durante la medición, así que no se guardó nada para ${mode}.",
+      "switchFailed": "El proyector no cambió a ${mode}, así que se omitió.",
+      "summaryTitle": "Resultados de la calibración",
+      "summarySub": "${count} modos de imagen medidos. Se guardó un informe de cada uno.",
+      "useAllGood": "Usar todos los aprobados",
+      "used": "En uso",
+      "usedAll": "Calibraciones guardadas para sus modos de imagen",
+      "greys": "Grises ${before} → ${after}",
+      "colours": "Colores ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · ΔE medio ${deltaE} · blanco ${nits} nits",
+      "unnamed": "Sin Home Assistant",
+      "savedFor": "Calibración guardada para ${mode}",
+      "settled": "Estable ${seconds} s después del cambio",
+      "notSettled": "Aún cambiando tras ${seconds} s; medido de todos modos",
+      "settleFixed": "El medidor no pudo detectarlo, así que esperó ${seconds} s",
+      "projectorOff": "El proyector está apagado: Home Assistant no lo alcanza"
     }
   },
   "plezyfinPeople": {

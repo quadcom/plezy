@@ -2217,6 +2217,15 @@
       "contrast": "Øger eller mindsker afstanden mellem mørkt og lyst. Kun små ændringer; 0 er neutral.",
       "saturation": "Hvor stærke farverne ser ud. 0 er neutral; ændr i små trin.",
       "gamma": "Gør mellemtoner lysere eller mørkere uden at flytte sort eller hvid. 0 er neutral."
+    },
+    "projector": {
+      "pictureMode": "Billedtilstand",
+      "filmPictureMode": "Billedtilstand til denne film",
+      "calibrationApplied": "Kalibrering anvendt",
+      "notCalibrated": "Ikke kalibreret – ingen korrektion",
+      "needsHomeAssistant": "Kræver Home Assistant – billedtilstand ikke ændret",
+      "rowLabel": "Projektorens billedtilstand",
+      "help": "Skifter projektorens billedtilstand via Home Assistant; tilstandens kalibrering følger med. \"Gem til denne film\" beholder tilstanden for filmen og skifter tilbage, når den stopper."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Brug denne kalibrering",
     "verify": "Kontrollér",
     "discard": "Kassér",
-    "saved": "Kalibrering gemt i “${name}”",
     "stopped": "Kalibrering stoppet: ${error}",
     "noModel": "Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Måleren skal se skærmen, som du gør. Hold den uden for lysstrålen, så den ikke kaster skygge.",
       "warmWhy": "Lysstyrke og farve driver, mens laseren bliver varm.",
       "presetTitle": "Vælg den billedtilstand, du ser film i",
-      "presetWhy": "En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start.",
+      "presetWhy": "En kalibrering passer kun til den tilstand, den blev målt i. Reference er en god start. Skift den ikke, før målingen er færdig.",
       "dynamicTitle": "Laserdæmpning fra",
       "dynamicWhy": "Dynamic Control ændrer selv lysstyrken, så målingerne ville blive forkerte.",
       "dynamicHaWaiting": "Beder Home Assistant om at slå den fra…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "fra",
       "ticked": "${done} af ${count} klaret",
       "continueAction": "Fortsæt",
-      "sonyMenu": "Sony-menu: ${path}"
+      "sonyMenu": "Sony-menu: ${path}",
+      "dynamicHaOnContinue": "Home Assistant slår dette fra, når du trykker på Fortsæt"
     },
     "useAnyway": "Brug alligevel",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Gem rapport",
       "saved": "Rapport gemt: ${path}",
       "readings": "Alle målinger"
+    },
+    "modes": {
+      "label": "Billedtilstande",
+      "thisMode": "Denne tilstand (${mode})",
+      "thisModeUnknown": "Denne tilstand",
+      "all": "Alle tilstande (${count})",
+      "picked": "Valgte tilstande (${count})",
+      "pick": "Vælg tilstande",
+      "pickTitle": "Tilstande der skal kalibreres",
+      "done": "Færdig",
+      "dimming": "Laserdæmpning",
+      "projectorSays": "Projektoren siger: ${mode}",
+      "runOf": "Tilstand ${index} af ${total}: ${mode}",
+      "switching": "Skifter projektoren til ${mode}…",
+      "settling": "Venter på, at billedet falder til ro…",
+      "backTo": "Sætter projektoren tilbage til ${mode}…",
+      "changedByHand": "Billedtilstanden blev ændret under målingen, så intet blev gemt for ${mode}.",
+      "switchFailed": "Projektoren skiftede ikke til ${mode}, så den blev sprunget over.",
+      "summaryTitle": "Kalibreringsresultater",
+      "summarySub": "${count} billedtilstande målt. Der blev gemt en rapport for hver.",
+      "useAllGood": "Brug alle der bestod",
+      "used": "I brug",
+      "usedAll": "Kalibreringer gemt for deres billedtilstande",
+      "greys": "Gråtoner ${before} → ${after}",
+      "colours": "Farver ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · gns. ΔE ${deltaE} · hvid ${nits} nits",
+      "unnamed": "Uden Home Assistant",
+      "savedFor": "Kalibrering gemt for ${mode}",
+      "settled": "Stabilt ${seconds} s efter skiftet",
+      "notSettled": "Ændrer sig stadig efter ${seconds} s; målt alligevel",
+      "settleFixed": "Måleren kunne ikke se det, så der blev ventet ${seconds} s",
+      "projectorOff": "Projektoren er slukket: Home Assistant kan ikke nå den"
     }
   },
   "plezyfinPeople": {

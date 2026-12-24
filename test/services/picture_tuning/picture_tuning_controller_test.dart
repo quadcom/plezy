@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/services/calibration/calibration_math.dart';
+import 'package:plezy/services/calibration/calibration_store.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_controller.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
+import 'package:plezy/services/projector/projector_link.dart';
 import 'package:plezy/services/settings_service.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -200,5 +204,158 @@ void main() {
     expect(films.has('f0'), isFalse);
     expect(films.has('f${PictureTuningFilmSettings.maxFilms}'), isTrue);
     expect(PictureTuningFilmSettings.fromJson(films.toJson()).films.length, PictureTuningFilmSettings.maxFilms);
+  });
+
+  group('picture modes (PLAN_SHA_105)', () {
+    late ProjectorLink link;
+    late List<Map<String, dynamic>> asked;
+    late List<String> notices;
+    String? remembered;
+
+    setUp(() {
+      asked = [];
+      notices = [];
+      remembered = null;
+      link = ProjectorLink(readLastMode: () => remembered, writeLastMode: (m) async => remembered = m)
+        ..attach(send: asked.add, connected: () => true);
+    });
+
+    ModeCalibration cal(String mode, String lut, double white) => ModeCalibration(
+      mode: mode,
+      summary: CalibrationSummary(
+        date: DateTime.utc(2026, 12, 23),
+        meter: 'i1',
+        target: 'bt709|gamma24',
+        white: white,
+        black: 0.05,
+        averageError: 0.8,
+        lutPath: lut,
+        preset: mode,
+      ),
+      values: calibrationValues(target: const CalibrationTarget(), white: white, black: 0.05, lutPath: lut),
+    );
+
+    Future<PictureTuningController> attachWithLink(FakeTuningPlayer player, {String? Function()? itemKey}) async {
+      final controller = PictureTuningController(
+        player: player,
+        settings: settings,
+        itemKey: itemKey,
+        projector: link,
+        onNotice: ({required label, required value, note}) => notices.add('$label|$value|${note ?? ''}'),
+      )..attach();
+      addTearDown(controller.dispose);
+      await Future<void>.delayed(Duration.zero);
+      return controller;
+    }
+
+    Future<void> settle() async {
+      for (var i = 0; i < 5; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
+    test("the projector's mode picks its own calibration, and a mode change swaps it live", () async {
+      await settings.write(
+        SettingsService.calibrationsByMode,
+        ModeCalibrations.empty
+            .withMode(cal('Reference', 'ref.cube', 100))
+            .withMode(cal('Bright Cinema', 'bright.cube', 180)),
+      );
+      link.handle({
+        'pictureMode': 'Reference',
+        'pictureModes': ['Reference', 'Bright Cinema', 'TV'],
+      });
+      final player = FakeTuningPlayer();
+      final controller = await attachWithLink(player);
+      await player.loadFile();
+      await player.restart();
+      await settle();
+      expect(controller.liveValues['target-lut'], 'ref.cube');
+      expect(controller.liveValues['target-peak'], '100');
+
+      // A playback edit survives the swap; the LUT and peak follow the mode.
+      await controller.applyLive({...controller.liveValues, 'brightness': '2'});
+      link.handle({
+        'pictureMode': 'Bright Cinema',
+        'pictureModes': ['Reference', 'Bright Cinema', 'TV'],
+      });
+      await settle();
+      expect(controller.liveValues['target-lut'], 'bright.cube');
+      expect(controller.liveValues['target-peak'], '180');
+      expect(controller.liveValues['brightness'], '2');
+      expect(notices.last, contains('Bright Cinema'));
+
+      // A mode never calibrated gets no correction at all, and says so.
+      link.handle({
+        'pictureMode': 'TV',
+        'pictureModes': ['Reference', 'Bright Cinema', 'TV'],
+      });
+      await settle();
+      expect(controller.liveValues.containsKey('target-lut'), isFalse);
+      expect(player.writes.last, ('target-lut', ''));
+      expect(notices.last, contains(t.pictureTuning.projector.notCalibrated));
+    });
+
+    test('without Home Assistant only the unnamed calibration applies', () async {
+      await settings.write(
+        SettingsService.calibrationsByMode,
+        ModeCalibrations.empty
+            .withMode(cal(unnamedPictureMode, 'unnamed.cube', 120))
+            .withMode(cal('Reference', 'ref.cube', 100)),
+      );
+      final player = FakeTuningPlayer();
+      final controller = await attachWithLink(player);
+      await player.loadFile();
+      await player.restart();
+      await settle();
+      expect(controller.liveValues['target-lut'], 'unnamed.cube');
+    });
+
+    test("a film's own picture mode is asked for on play and put back when it stops", () async {
+      link.handle({
+        'pictureMode': 'Bright Cinema',
+        'pictureModes': ['Reference', 'Cinema Film 2', 'Bright Cinema'],
+      });
+      await settings.write(
+        SettingsService.filmProjectorModes,
+        FilmProjectorModes.empty.withFilm('s:close-encounters', 'Cinema Film 2'),
+      );
+      final player = FakeTuningPlayer();
+      final controller = await attachWithLink(player, itemKey: () => 's:close-encounters');
+      await player.loadFile();
+      await player.restart();
+      await settle();
+      expect(asked.single, {'pictureMode': 'Cinema Film 2'});
+      expect(notices.last, contains('Cinema Film 2'));
+      link.handle({
+        'pictureMode': 'Cinema Film 2',
+        'pictureModes': ['Reference', 'Cinema Film 2', 'Bright Cinema'],
+      });
+      await settle();
+
+      controller.dispose();
+      expect(asked.last, {'pictureMode': 'Bright Cinema'});
+    });
+
+    test("without Home Assistant a film's picture mode is ignored with a notice", () async {
+      final unpaired = ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {});
+      await settings.write(
+        SettingsService.filmProjectorModes,
+        FilmProjectorModes.empty.withFilm('s:film', 'Reference'),
+      );
+      final player = FakeTuningPlayer();
+      final controller = PictureTuningController(
+        player: player,
+        settings: settings,
+        itemKey: () => 's:film',
+        projector: unpaired,
+        onNotice: ({required label, required value, note}) => notices.add('$label|$value|${note ?? ''}'),
+      )..attach();
+      addTearDown(controller.dispose);
+      await player.loadFile();
+      await player.restart();
+      await settle();
+      expect(notices.single, contains(t.pictureTuning.projector.needsHomeAssistant));
+    });
   });
 }

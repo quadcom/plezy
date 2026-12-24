@@ -12,7 +12,9 @@ import '../../services/calibration/calibration_patches.dart';
 import '../../services/calibration/calibration_remote.dart';
 import '../../services/calibration/calibration_report.dart';
 import '../../services/calibration/calibration_run.dart';
+import '../../services/calibration/calibration_migration.dart';
 import '../../services/calibration/calibration_store.dart';
+import '../../services/projector/projector_link.dart';
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/snackbar_helper.dart';
@@ -21,7 +23,47 @@ import 'calibration_environment.dart';
 import 'calibration_widgets.dart';
 import '../../widgets/screensaver/idle_screensaver_inhibit.dart';
 
-enum _Stage { checklist, setup, running, result }
+enum _Stage { checklist, setup, running, result, summary }
+
+/// Which picture modes a run covers (PLAN_SHA_105).
+enum _ModeChoice { thisMode, all, picked }
+
+/// One picture mode's outcome in a several-mode run (PLAN_SHA_105 Stage 3).
+class _ModeResult {
+  _ModeResult({
+    required this.mode,
+    this.error,
+    this.model,
+    this.lutPath,
+    this.target = const CalibrationTarget(),
+    this.before,
+    this.after,
+    this.readings = const {},
+    this.warnings = const [],
+    this.reportPath,
+    this.meterName = '',
+    this.settleNote,
+  });
+
+  final String mode;
+  final String? error;
+  final DisplayModel? model;
+  final String? lutPath;
+  final CalibrationTarget target;
+  final CalibrationReport? before;
+  final CalibrationReport? after;
+  final Map<String, Xyz> readings;
+  final List<CalibrationWarning> warnings;
+  final String? reportPath;
+  final String meterName;
+
+  /// How long the projector took to settle after switching to this mode.
+  final String? settleNote;
+  bool used = false;
+
+  bool get measured => error == null && model != null && lutPath != null && before != null;
+  bool get passed => measured && after != null && !warnings.any((w) => w.severe);
+}
 
 enum _Phase { install, aim, measure, verify }
 
@@ -31,9 +73,29 @@ enum _Phase { install, aim, measure, verify }
 ///
 /// Nothing is written to a preset until "Use this calibration" is pressed.
 class CalibrationScreen extends StatefulWidget {
-  const CalibrationScreen({super.key, this.environment, this.allowSimulated, this.remote});
+  const CalibrationScreen({
+    super.key,
+    this.environment,
+    this.allowSimulated,
+    this.remote,
+    this.projector,
+    this.modeSettle = const Duration(seconds: 60),
+    this.freshStateWait = const Duration(seconds: 35),
+  });
 
   final CalibrationEnvironment? environment;
+
+  /// The projector's picture modes from Home Assistant (PLAN_SHA_105); tests
+  /// inject one.
+  final ProjectorLink? projector;
+
+  /// The fallback wait after a picture-mode change, used only when the meter
+  /// can't tell when the picture has settled (HAOS: the projector can't say).
+  final Duration modeSettle;
+
+  /// How long to wait after a mode change for Home Assistant's next push with
+  /// fresh values (it refreshes the rest only on its next poll).
+  final Duration freshStateWait;
 
   /// The calibration's talk with Home Assistant (Amendment 9); tests inject one.
   final CalibrationRemote? remote;
@@ -51,6 +113,38 @@ class CalibrationScreen extends StatefulWidget {
 class _CalibrationScreenState extends State<CalibrationScreen> {
   late final CalibrationEnvironment _env = widget.environment ?? AppCalibrationEnvironment();
   late final CalibrationRemote _remote = widget.remote ?? CalibrationRemote.instance;
+  late final ProjectorLink _realProjector = widget.projector ?? ProjectorLink.instance;
+
+  /// Developer mode without Home Assistant: a pretend projector, used only
+  /// with the simulated meter, so a several-mode run can be tried. It never
+  /// touches the app's own projector state.
+  ProjectorLink? _simProjector;
+
+  ProjectorLink get _projector {
+    final sim = _simProjector;
+    return sim != null && _simulatedChosen ? sim : _realProjector;
+  }
+
+  // Picture modes (PLAN_SHA_105).
+  _ModeChoice _modeChoice = _ModeChoice.thisMode;
+  Set<String> _pickedModes = const {};
+
+  /// The mode a run is measuring; a different one reported mid-run stops it.
+  String? _expectedMode;
+  bool _modeChangedByHand = false;
+  bool _batchCancelled = false;
+  String? _batchLabel;
+  String? _batchStep;
+  List<_ModeResult> _batchResults = const [];
+
+  /// The picture mode a single run measured, kept so Use can check it is still
+  /// the mode on (a change with the Sony remote reaches Home Assistant up to
+  /// 30 s late).
+  String? _runMode;
+
+  /// The report line about settling after a mode change, for this mode's run.
+  String? _settleNote;
+  bool _settling = false;
 
   _Stage _stage = _Stage.checklist;
   bool _checkingMeter = false;
@@ -108,14 +202,36 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _primaries = CalibrationPrimaries.tryParse(parts.first) ?? _primaries;
       if (parts.length > 1) _gamma = CalibrationGamma.tryParse(parts[1]) ?? _gamma;
     }
-    // Home Assistant turns the projector's laser dimming off for the run and
-    // puts it back when this screen closes (Amendment 9).
-    _remote.begin();
+    // Home Assistant turns the projector's laser dimming off once Continue is
+    // pressed (the picture mode is chosen by then: Amendment 9a, folded into
+    // PLAN_SHA_105) and puts it back when this screen closes.
+    unawaited(ensureCalibrationMigrated(SettingsService.instance));
+    if (_simulatedAllowed && !_realProjector.known) {
+      _simProjector = ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {})
+        ..simulate(const ['Reference', 'Cinema Film 1', 'Bright Cinema'], current: 'Bright Cinema');
+      _simProjector!.state.addListener(_onProjectorChanged);
+    }
+    _realProjector.state.addListener(_onProjectorChanged);
     unawaited(_refreshTool());
+  }
+
+  /// A picture mode other than the one being measured stops the run: its
+  /// readings would belong to neither mode (HAOS caution, 2026-12-23).
+  void _onProjectorChanged() {
+    final expected = _expectedMode;
+    final now = _projector.state.value?.pictureMode;
+    if (expected != null && now != null && now != expected && !_modeChangedByHand) {
+      appLogger.w('Calibration: picture mode changed to $now while measuring $expected; stopping');
+      _modeChangedByHand = true;
+      _runner?.cancel();
+    }
+    if (mounted && (_stage == _Stage.setup || _stage == _Stage.checklist)) setState(() {});
   }
 
   @override
   void dispose() {
+    _realProjector.state.removeListener(_onProjectorChanged);
+    _simProjector?.state.removeListener(_onProjectorChanged);
     _remote.end();
     _runningFocus.dispose();
     _runner?.cancel();
@@ -197,109 +313,78 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
 
   Future<void> _finishChecklist() async {
     await SettingsService.instance.write(SettingsService.calibrationChecklistDone, true);
-    if (mounted) setState(() => _stage = _Stage.setup);
+    if (!mounted) return;
+    // Amendment 9a: only now, with the picture mode chosen, ask Home Assistant
+    // to turn laser dimming off.
+    if (_remote.runId == null) _remote.begin();
+    setState(() => _stage = _Stage.setup);
   }
+
+  /// Back from set-up: the picture mode may change now, so Home Assistant puts
+  /// dimming back until Continue is pressed again.
+  void _backToChecklist() {
+    _remote.end();
+    setState(() => _stage = _Stage.checklist);
+  }
+
+  /// The mode to save a single run under: the projector's when Home Assistant
+  /// reports it, else unnamed (applies only while no mode is known).
+  String get _currentModeKey => _projector.known ? (_projector.pictureMode ?? unnamedPictureMode) : unnamedPictureMode;
+
+  /// The modes this run covers, in the projector's order.
+  List<String> get _modesToRun {
+    final modes = _projector.pictureModes;
+    final current = _projector.pictureMode;
+    if (modes.isEmpty || !_projector.known) return const [];
+    return switch (_modeChoice) {
+      _ModeChoice.thisMode => [?current],
+      _ModeChoice.all => modes,
+      _ModeChoice.picked => [
+        for (final m in modes)
+          if (_pickedModes.contains(m)) m,
+      ],
+    };
+  }
+
+  /// True when the run must switch modes (several modes, or one other than now).
+  bool get _isBatch {
+    final modes = _modesToRun;
+    return modes.length > 1 || (modes.length == 1 && modes.single != _projector.pictureMode);
+  }
+
+  Duration get _modeSettle => _simulatedChosen ? Duration.zero : widget.modeSettle;
 
   // ---- running ----
 
   Future<void> _start() async {
+    if (_isBatch) return _runBatch(_modesToRun);
     final choices = _meterChoices;
     if (choices.isEmpty && _toolReady == true) {
       setState(() => _error = t.calibration.meterNone);
       return;
     }
-    setState(() {
-      _error = null;
-      _stage = _Stage.running;
-      _progress = null;
-      _aim = null;
-      _before = null;
-      _after = null;
-      _afterReadings = const {};
-    });
-    final simulated = _simulatedChosen;
+    _resetRun();
     try {
-      if (!simulated && _toolReady != true) {
-        setState(() => _phase = _Phase.install);
-        await _env.installTool((progress) {
-          if (mounted) setState(() => _installProgress = progress);
-        });
-        if (!mounted) return;
-        _toolReady = true;
-        _installProgress = null;
-        await _findMeters();
-        if (!mounted) return;
-        if (_meters.isEmpty) throw MeterException(t.calibration.meterNone);
-      }
-      final port = _simulatedChosen ? null : _meters[_meterIndex];
-      final meter = port == null ? SimulatedMeter() : _env.meter(port);
-      _meterPort = port;
-      _meterName = port?.name ?? t.calibration.meterSimulated;
-      _target = CalibrationTarget(primaries: _primaries, gamma: _gamma);
-      _started = DateTime.now();
-
-      // Wait for Home Assistant's answer about laser dimming (at most 10 s)
-      // and let the laser settle before the first reading (Amendment 9).
-      _remote.update(CalibrationRemoteState.measuring);
-      await _remote.readyToMeasure();
+      await _prepareMeter();
       if (!mounted) return;
-
-      final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target);
-      if (!mounted) {
-        await stage.close();
-        return;
-      }
-      final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d);
-      setState(() {
-        _patchStage = stage;
-        _runner = runner;
-        _phase = _Phase.aim;
-      });
-
-      final aim = await runner.aimCheck();
+      _expectedMode = _projector.known ? _projector.pictureMode : null;
+      _runMode = _currentModeKey;
+      _settleNote = null;
+      _modeChangedByHand = false;
+      await _measureOnce();
       if (!mounted) return;
-      setState(() {
-        _aim = aim;
-        _phase = _Phase.measure;
-      });
-
-      final patches = _set.patches;
-      final readings = await runner.measure(
-        patches,
-        aim.windowPercent.toDouble(),
-        onProgress: (progress) {
-          if (mounted) setState(() => _progress = progress);
-        },
-      );
-      await _closeStage();
-      if (!mounted) return;
-
-      final model = fitDisplay(patches, readings);
-      final before = CalibrationReport.evaluate(patches, readings, _target);
-      if (model == null || before == null) throw MeterException(t.calibration.noModel);
-      final stamp = DateTime.now().toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
-      final lutPath = await _env.saveLut(
-        'calibration-${_target.primaries.name}-${_target.gamma.name}-$stamp.cube',
-        buildCubeLut(model, _target, title: 'Plezy calibration $stamp'),
-      );
-      if (!mounted) return;
-      setState(() {
-        _model = model;
-        _lutPath = lutPath;
-        _before = before;
-        _readings = readings;
-        _reportPath = null;
-        _patchCount = patches.length + aimWindowSizes.length + 3;
-        _runTime = DateTime.now().difference(_started!);
-        _stage = _Stage.result;
-        _runner = null;
-      });
+      setState(() => _stage = _Stage.result);
       // Verify runs by default (Amendment 4): the result then shows what the
       // correction really does before "Use" is offered.
       await _verify();
     } on CalibrationCancelled {
       await _closeStage();
-      if (mounted) setState(() => _stage = _Stage.setup);
+      if (mounted) {
+        setState(() {
+          _stage = _Stage.setup;
+          if (_modeChangedByHand) _error = t.calibration.modes.changedByHand(mode: _expectedMode ?? '');
+        });
+      }
     } catch (e) {
       appLogger.w('Calibration stopped', error: e);
       await _closeStage();
@@ -310,10 +395,390 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
           _error = t.calibration.stopped(error: e.toString());
         });
       }
+    } finally {
+      _expectedMode = null;
     }
   }
 
+  void _resetRun() {
+    setState(() {
+      _error = null;
+      _stage = _Stage.running;
+      _progress = null;
+      _aim = null;
+      _before = null;
+      _after = null;
+      _afterReadings = const {};
+      _batchLabel = null;
+      _batchStep = null;
+    });
+  }
+
+  /// Downloads ArgyllCMS when needed and picks the meter and target.
+  Future<void> _prepareMeter() async {
+    final simulated = _simulatedChosen;
+    if (!simulated && _toolReady != true) {
+      setState(() => _phase = _Phase.install);
+      await _env.installTool((progress) {
+        if (mounted) setState(() => _installProgress = progress);
+      });
+      if (!mounted) return;
+      _toolReady = true;
+      _installProgress = null;
+      await _findMeters();
+      if (!mounted) return;
+      if (_meters.isEmpty) throw MeterException(t.calibration.meterNone);
+    }
+    final port = _simulatedChosen ? null : _meters[_meterIndex];
+    _meterPort = port;
+    _meterName = port?.name ?? t.calibration.meterSimulated;
+    _target = CalibrationTarget(primaries: _primaries, gamma: _gamma);
+  }
+
+  /// Measures the patches, fits the display and writes the LUT (fields set,
+  /// stage left to the caller). Throws on cancel or failure.
+  Future<void> _measureOnce({bool settleFirst = false}) async {
+    final port = _meterPort;
+    final meter = port == null ? SimulatedMeter() : _env.meter(port);
+    _started = DateTime.now();
+    setState(() {
+      _stage = _Stage.running;
+      _phase = _Phase.aim;
+      _progress = null;
+      _aim = null;
+      _after = null;
+      _afterReadings = const {};
+    });
+    // Wait for Home Assistant's answer about laser dimming (at most 10 s)
+    // and let the laser settle before the first reading (Amendment 9).
+    _remote.update(CalibrationRemoteState.measuring);
+    await _remote.readyToMeasure();
+    if (!mounted) return;
+    if (_modeChangedByHand || _batchCancelled && _batchLabel != null) throw const CalibrationCancelled();
+
+    final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target);
+    if (!mounted) {
+      await stage.close();
+      return;
+    }
+    final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d);
+    setState(() {
+      _patchStage = stage;
+      _runner = runner;
+      _phase = _Phase.aim;
+    });
+
+    // After a picture-mode change the meter watches a white patch until the
+    // picture stops moving (PLAN_SHA_105; the projector can't report it). A
+    // fixed wait is only the fallback when the meter can't read.
+    if (settleFirst) {
+      final m = t.calibration.modes;
+      // Said in the corner, never over the middle the meter reads.
+      setState(() => _settling = true);
+      try {
+        final settle = await runner.waitUntilSteady(25);
+        final seconds = settle.elapsed.inSeconds;
+        _settleNote = settle.settled ? m.settled(seconds: seconds) : m.notSettled(seconds: seconds);
+      } on CalibrationCancelled {
+        rethrow;
+      } catch (e) {
+        appLogger.w('Calibration: settle check failed; waiting a fixed time', error: e);
+        final wait = _modeSettle;
+        await Future<void>.delayed(wait);
+        _settleNote = m.settleFixed(seconds: wait.inSeconds);
+      }
+      if (!mounted) return;
+      appLogger.i('Calibration: ${_expectedMode ?? ''} ${_settleNote ?? ''}');
+      setState(() => _settling = false);
+    }
+
+    final aim = await runner.aimCheck();
+    if (!mounted) return;
+    setState(() {
+      _aim = aim;
+      _phase = _Phase.measure;
+    });
+
+    final patches = _set.patches;
+    final readings = await runner.measure(
+      patches,
+      aim.windowPercent.toDouble(),
+      onProgress: (progress) {
+        if (mounted) setState(() => _progress = progress);
+      },
+    );
+    await _closeStage();
+    if (!mounted) return;
+
+    final model = fitDisplay(patches, readings);
+    final before = CalibrationReport.evaluate(patches, readings, _target);
+    if (model == null || before == null) throw MeterException(t.calibration.noModel);
+    final stamp = DateTime.now().toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
+    // The picture mode goes in the name, so several modes measured in one
+    // minute never share a file (PLAN_SHA_105).
+    final modeTag = switch (_expectedMode) {
+      final mode? => '-${mode.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-').toLowerCase()}',
+      null => '',
+    };
+    final lutPath = await _env.saveLut(
+      'calibration-${_target.primaries.name}-${_target.gamma.name}-$stamp$modeTag.cube',
+      buildCubeLut(model, _target, title: 'Plezy calibration $stamp'),
+    );
+    if (!mounted) return;
+    setState(() {
+      _model = model;
+      _lutPath = lutPath;
+      _before = before;
+      _readings = readings;
+      _reportPath = null;
+      _patchCount = patches.length + aimWindowSizes.length + 3;
+      _runTime = DateTime.now().difference(_started!);
+      _runner = null;
+    });
+  }
+
+  // ---- several picture modes (PLAN_SHA_105 Stage 3) ----
+
+  /// Measures each of [modes] in turn without anyone at the screen: Home
+  /// Assistant switches the mode, Plezy waits for the projector to settle,
+  /// Home Assistant turns dimming off (a calibration run per mode, so it puts
+  /// that mode's dimming back), Plezy measures and verifies and saves a report.
+  /// Then the projector goes back to the mode it was in. Nothing is used until
+  /// the summary's Use.
+  Future<void> _runBatch(List<String> modes) async {
+    final choices = _meterChoices;
+    if (choices.isEmpty && _toolReady == true) {
+      setState(() => _error = t.calibration.meterNone);
+      return;
+    }
+    _resetRun();
+    _batchCancelled = false;
+    final original = _projector.pictureMode;
+    final results = <_ModeResult>[];
+    // The checklist's run covered the mode on screen; each mode opens its own.
+    _remote.end();
+    try {
+      await _prepareMeter();
+      for (var i = 0; i < modes.length && !_batchCancelled && mounted; i++) {
+        final mode = modes[i];
+        var switched = false;
+        setState(() {
+          _batchLabel = t.calibration.modes.runOf(index: i + 1, total: modes.length, mode: mode);
+          _phase = _Phase.aim;
+          _progress = null;
+          _aim = null;
+        });
+        if (_projector.pictureMode != mode) {
+          setState(() => _batchStep = t.calibration.modes.switching(mode: mode));
+          final ok = await _projector.setPictureMode(mode);
+          if (!mounted || _batchCancelled) break;
+          if (!ok) {
+            results.add(
+              _ModeResult(
+                mode: mode,
+                error: t.calibration.modes.switchFailed(mode: mode),
+              ),
+            );
+            continue;
+          }
+          // Home Assistant's other values are stale until its next refresh:
+          // wait for a push with fresh ones before going on (HAOS, 2026-12-23).
+          final fresh = await _projector.waitForFreshState(after: _projector.pushCount, timeout: widget.freshStateWait);
+          if (!fresh) appLogger.i('Calibration: no fresh projector state after switching to $mode; going on');
+          if (!mounted || _batchCancelled) break;
+          switched = true;
+        }
+        setState(() => _batchStep = null);
+        _expectedMode = mode;
+        _settleNote = null;
+        _modeChangedByHand = false;
+        _remote.begin();
+        try {
+          await _measureOnce(settleFirst: switched);
+          if (!mounted) break;
+          await _verifyCore();
+          // A change made with the Sony remote reaches Home Assistant up to
+          // 30 s late: check the mode once more before keeping the result.
+          if (_projector.known && _projector.pictureMode != mode) {
+            _modeChangedByHand = true;
+            throw const CalibrationCancelled();
+          }
+        } on CalibrationCancelled {
+          await _closeStage();
+          final lut = _lutPath;
+          if (lut != null && _model != null) await _env.deleteLut(lut);
+          _lutPath = null;
+          if (_modeChangedByHand) {
+            results.add(
+              _ModeResult(
+                mode: mode,
+                error: t.calibration.modes.changedByHand(mode: mode),
+              ),
+            );
+          } else {
+            _batchCancelled = true;
+          }
+          break;
+        } finally {
+          _remote.end();
+          _expectedMode = null;
+        }
+        if (!mounted) break;
+        final reportPath = await _saveReportQuietly(mode);
+        results.add(
+          _ModeResult(
+            mode: mode,
+            model: _model,
+            lutPath: _lutPath,
+            target: _target,
+            before: _before,
+            after: _after,
+            readings: _readings,
+            warnings: _warnings,
+            reportPath: reportPath,
+            meterName: _meterName,
+            settleNote: _settleNote,
+          ),
+        );
+        _lutPath = null;
+      }
+    } catch (e) {
+      appLogger.w('Calibration (several modes) stopped', error: e);
+      await _closeStage();
+      if (mounted) setState(() => _error = t.calibration.stopped(error: e.toString()));
+    } finally {
+      if (original != null && _projector.canSet && _projector.pictureMode != original) {
+        if (mounted) setState(() => _batchStep = t.calibration.modes.backTo(mode: original));
+        await _projector.setPictureMode(original);
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _batchLabel = null;
+      _batchStep = null;
+      if (results.isEmpty) {
+        _stage = _Stage.setup;
+      } else {
+        _batchResults = results;
+        _stage = _Stage.summary;
+      }
+    });
+  }
+
+  /// Saves the report of the mode just measured; null when it couldn't.
+  Future<String?> _saveReportQuietly(String mode) async {
+    if (_before == null) return null;
+    final stamp = (_started ?? DateTime.now()).toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
+    final safe = mode.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-').toLowerCase();
+    try {
+      final data = _reportData();
+      final path = await _env.saveReport('calibration-report-$stamp-$safe.html', buildCalibrationReportHtml(data));
+      await _env.saveReport('calibration-readings-$stamp-$safe.csv', buildCalibrationReadingsCsv(data));
+      return path;
+    } catch (e) {
+      appLogger.w('Calibration: report for $mode not saved', error: e);
+      return null;
+    }
+  }
+
+  /// Uses [result]'s calibration for its picture mode.
+  Future<void> _useResult(_ModeResult result) async {
+    final model = result.model;
+    final lut = result.lutPath;
+    final before = result.before;
+    if (model == null || lut == null || before == null || result.used) return;
+    await _storeForMode(
+      mode: result.mode,
+      model: model,
+      lut: lut,
+      target: result.target,
+      averageError: (result.after ?? before).averageGreyError,
+      meter: result.meterName,
+      reportPath: result.reportPath,
+    );
+    if (mounted) setState(() => result.used = true);
+  }
+
+  Future<void> _useAllThatPassed() async {
+    for (final result in _batchResults) {
+      if (result.passed) await _useResult(result);
+    }
+    if (mounted) showSuccessSnackBar(context, t.calibration.modes.usedAll);
+  }
+
+  /// Leaves the summary: LUTs of modes not used are deleted.
+  Future<void> _finishSummary() async {
+    for (final result in _batchResults) {
+      final lut = result.lutPath;
+      if (!result.used && lut != null) await _env.deleteLut(lut);
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  /// Writes a calibration for [mode] (and the "Last calibration" line).
+  Future<void> _storeForMode({
+    required String mode,
+    required DisplayModel model,
+    required String lut,
+    required CalibrationTarget target,
+    required double averageError,
+    required String meter,
+    String? reportPath,
+  }) async {
+    final settings = SettingsService.instance;
+    final white = model.maxD65White;
+    final summary = CalibrationSummary(
+      date: DateTime.now(),
+      meter: meter,
+      target: '${target.primaries.name}|${target.gamma.name}',
+      white: white,
+      black: model.black.y,
+      averageError: averageError,
+      lutPath: lut,
+      preset: mode,
+    );
+    await settings.write(
+      SettingsService.calibrationsByMode,
+      settings
+          .read(SettingsService.calibrationsByMode)
+          .withMode(
+            ModeCalibration(
+              mode: mode,
+              summary: summary,
+              values: calibrationValues(target: target, white: white, black: model.black.y, lutPath: lut),
+              reportPath: reportPath,
+            ),
+          ),
+    );
+    await settings.write(SettingsService.lastCalibration, summary);
+  }
+
   Future<void> _verify() async {
+    final expected = _projector.known ? _projector.pictureMode : null;
+    _expectedMode = expected;
+    _modeChangedByHand = false;
+    try {
+      await _verifyCore();
+    } on CalibrationCancelled {
+      await _closeStage();
+      if (mounted) {
+        setState(() => _stage = _Stage.result);
+        if (_modeChangedByHand) showErrorSnackBar(context, t.calibration.modes.changedByHand(mode: expected ?? ''));
+      }
+    } catch (e) {
+      appLogger.w('Calibration verify stopped', error: e);
+      await _closeStage();
+      if (mounted) {
+        setState(() => _stage = _Stage.result);
+        showErrorSnackBar(context, t.calibration.stopped(error: e.toString()));
+      }
+    } finally {
+      _expectedMode = null;
+    }
+  }
+
+  /// Measures the verify patches through the correction; throws on cancel.
+  Future<void> _verifyCore() async {
     final model = _model;
     final lut = _lutPath;
     if (model == null || lut == null) return;
@@ -326,48 +791,37 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _progress = null;
       _error = null;
     });
-    try {
-      final meter = port == null ? SimulatedMeter() : _env.meter(port);
-      final stage = simulated ? FlutterPatchStage() : await _env.openStage(_target, lutPath: lut);
-      if (!mounted) {
-        await stage.close();
-        return;
-      }
-      final white = model.maxD65White;
-      final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d)
-        ..appliedCorrection = simulated ? (rgb) => correctSignal(model, _target, rgb, white: white) : null;
-      setState(() {
-        _patchStage = stage;
-        _runner = runner;
-      });
-      final patches = PatchSet.verify.patches;
-      final readings = await runner.measure(
-        patches,
-        (_aim?.windowPercent ?? 25).toDouble(),
-        onProgress: (progress) {
-          if (mounted) setState(() => _progress = progress);
-        },
-      );
-      await _closeStage();
-      if (!mounted) return;
-      setState(() {
-        _after = CalibrationReport.evaluate(patches, readings, _target);
-        _afterReadings = readings;
-        _reportPath = null;
-        _stage = _Stage.result;
-        _runner = null;
-      });
-    } on CalibrationCancelled {
-      await _closeStage();
-      if (mounted) setState(() => _stage = _Stage.result);
-    } catch (e) {
-      appLogger.w('Calibration verify stopped', error: e);
-      await _closeStage();
-      if (mounted) {
-        setState(() => _stage = _Stage.result);
-        showErrorSnackBar(context, t.calibration.stopped(error: e.toString()));
-      }
+    final meter = port == null ? SimulatedMeter() : _env.meter(port);
+    final stage = simulated ? FlutterPatchStage() : await _env.openStage(_target, lutPath: lut);
+    if (!mounted) {
+      await stage.close();
+      return;
     }
+    final white = model.maxD65White;
+    final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d)
+      ..appliedCorrection = simulated ? (rgb) => correctSignal(model, _target, rgb, white: white) : null;
+    setState(() {
+      _patchStage = stage;
+      _runner = runner;
+    });
+    final patches = PatchSet.verify.patches;
+    final readings = await runner.measure(
+      patches,
+      (_aim?.windowPercent ?? 25).toDouble(),
+      onProgress: (progress) {
+        if (mounted) setState(() => _progress = progress);
+      },
+    );
+    await _closeStage();
+    if (!mounted) return;
+    setState(() {
+      _after = CalibrationReport.evaluate(patches, readings, _target);
+      _afterReadings = readings;
+      _reportPath = null;
+      // A several-mode run carries on to the next mode instead.
+      if (_batchLabel == null) _stage = _Stage.result;
+      _runner = null;
+    });
   }
 
   Future<void> _closeStage() async {
@@ -376,35 +830,36 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (stage != null) await stage.close();
   }
 
-  void _cancelRun() => _runner?.cancel();
+  void _cancelRun() {
+    _batchCancelled = true;
+    _runner?.cancel();
+  }
 
   Future<void> _use() async {
     final model = _model;
     final lut = _lutPath;
     final before = _before;
     if (model == null || lut == null || before == null) return;
-    final settings = SettingsService.instance;
-    final presets = settings.read(SettingsService.pictureTuningPresets);
-    final white = model.maxD65White;
-    await settings.write(
-      SettingsService.pictureTuningPresets,
-      applyCalibration(presets, target: _target, white: white, black: model.black.y, lutPath: lut),
-    );
-    await settings.write(
-      SettingsService.lastCalibration,
-      CalibrationSummary(
-        date: DateTime.now(),
-        meter: _meterName,
-        target: '${_target.primaries.name}|${_target.gamma.name}',
-        white: white,
-        black: model.black.y,
-        averageError: (_after ?? before).averageGreyError,
-        lutPath: lut,
-        preset: presets.active,
-      ),
+    // Saved for the picture mode the run measured (PLAN_SHA_105); without Home
+    // Assistant, as the unnamed mode. If the projector is in another mode now
+    // (changed with its own remote, which reaches Home Assistant late), the
+    // run can't be trusted for either.
+    final mode = _runMode ?? _currentModeKey;
+    if (_projector.known && mode.isNotEmpty && _projector.pictureMode != mode) {
+      showErrorSnackBar(context, t.calibration.modes.changedByHand(mode: mode));
+      return;
+    }
+    await _storeForMode(
+      mode: mode,
+      model: model,
+      lut: lut,
+      target: _target,
+      averageError: (_after ?? before).averageGreyError,
+      meter: _meterName,
+      reportPath: _reportPath,
     );
     if (!mounted) return;
-    showSuccessSnackBar(context, t.calibration.saved(name: presets.active));
+    showSuccessSnackBar(context, t.calibration.modes.savedFor(mode: mode.isEmpty ? t.calibration.modes.unnamed : mode));
     Navigator.of(context).pop();
   }
 
@@ -456,6 +911,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       warnings: [for (final w in _warnings) _warningText(w)],
       readings: _readings,
       afterReadings: _afterReadings,
+      notes: [if (_expectedMode case final mode?) '${t.pictureTuning.projector.pictureMode}: $mode', ?_settleNote],
       labels: {
         'title': t.calibration.resultTitle,
         'gamut': r.gamutTitle,
@@ -509,7 +965,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _setupBackArmed = true;
     } else if (event is KeyUpEvent && _setupBackArmed) {
       _setupBackArmed = false;
-      setState(() => _stage = _Stage.checklist);
+      _backToChecklist();
     }
     return KeyEventResult.handled;
   }
@@ -540,7 +996,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
           if (running) {
             _cancelRun();
           } else if (_stage == _Stage.setup) {
-            setState(() => _stage = _Stage.checklist);
+            _backToChecklist();
+          } else if (_stage == _Stage.summary) {
+            unawaited(_finishSummary());
           }
         },
         child: Scaffold(
@@ -564,10 +1022,14 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
               onContinue: () => unawaited(_finishChecklist()),
               onCancel: () => Navigator.of(context).pop(),
               projectorStatus: _remote.status,
+              homeAssistantConnected: _remote.connected,
+              projectorMode: _projector.known ? _projector.pictureMode : null,
+              projectorOff: _projector.projectorOff,
             ),
             _Stage.setup => _buildSetup(context),
             _Stage.running => _buildRunning(context),
             _Stage.result => _buildResult(context),
+            _Stage.summary => _buildSummary(context),
           },
         ),
       ),
@@ -584,6 +1046,88 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   }
 
   T _cycle<T>(List<T> values, T current, int delta) => values[(values.indexOf(current) + delta) % values.length];
+
+  // ---- picture modes on set-up (PLAN_SHA_105) ----
+
+  bool get _modesKnown => _projector.known && _projector.pictureModes.isNotEmpty;
+
+  List<ModeCalibration> get _storedCalibrations =>
+      SettingsService.instance.read(SettingsService.calibrationsByMode).ordered;
+
+  List<_ModeChoice> get _modeChoices => [
+    _ModeChoice.thisMode,
+    _ModeChoice.all,
+    if (_pickedModes.isNotEmpty) _ModeChoice.picked,
+  ];
+
+  String _modeChoiceLabel(_ModeChoice choice) {
+    final m = t.calibration.modes;
+    return switch (choice) {
+      _ModeChoice.thisMode => switch (_projector.pictureMode) {
+        final mode? => m.thisMode(mode: mode),
+        null => m.thisModeUnknown,
+      },
+      _ModeChoice.all => m.all(count: _projector.pictureModes.length),
+      _ModeChoice.picked => m.picked(count: _pickedModes.length),
+    };
+  }
+
+  /// The set-up's laser dimming line, or null with no Home Assistant.
+  (String, bool)? _dimmingLine(CalibrationProjectorStatus status) {
+    final c = t.calibration.checklist;
+    return switch (status.kind) {
+      CalibrationProjectorKind.notConnected => null,
+      CalibrationProjectorKind.waiting => (c.dynamicHaWaiting, false),
+      CalibrationProjectorKind.off => (c.dynamicHaOff, false),
+      CalibrationProjectorKind.notOff => (c.dynamicHaNotOff(value: status.dynamicControl ?? '?'), true),
+      CalibrationProjectorKind.noAnswer => (c.dynamicHaNoAnswer, true),
+    };
+  }
+
+  /// A list of the projector's modes to tick; OK keeps the ticked ones.
+  Future<void> _pickModes() async {
+    final modes = _projector.pictureModes;
+    final picked = await showDialog<Set<String>>(
+      context: context,
+      builder: (context) {
+        final chosen = <String>{..._pickedModes};
+        return StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: Text(t.calibration.modes.pickTitle),
+            content: SizedBox(
+              width: 420,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final (i, mode) in modes.indexed)
+                    CheckboxListTile(
+                      key: ValueKey('calibration-pick-$mode'),
+                      autofocus: i == 0,
+                      value: chosen.contains(mode),
+                      title: Text(mode),
+                      onChanged: (on) => setDialogState(() => on == true ? chosen.add(mode) : chosen.remove(mode)),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.calibration.cancel)),
+              TextButton(
+                key: const ValueKey('calibration-pick-done'),
+                onPressed: () => Navigator.of(context).pop(chosen),
+                child: Text(t.calibration.modes.done),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _pickedModes = picked;
+      _modeChoice = picked.isEmpty ? _ModeChoice.thisMode : _ModeChoice.picked;
+    });
+  }
 
   Widget _buildSetup(BuildContext context) {
     final choices = _meterChoices;
@@ -644,12 +1188,21 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                       value: _setLabel(_set),
                       onStep: (d) => setState(() => _set = _set == PatchSet.quick ? PatchSet.full : PatchSet.quick),
                     ),
+                    if (_modesKnown)
+                      CalibrationRow(
+                        key: const ValueKey('calibration-modes'),
+                        label: t.calibration.modes.label,
+                        value: _modeChoiceLabel(_modeChoice),
+                        onStep: (d) => setState(() => _modeChoice = _cycle(_modeChoices, _modeChoice, d)),
+                      ),
                     const SizedBox(height: 36),
                     Wrap(
                       spacing: 12,
                       runSpacing: 12,
                       children: [
                         CalibrationButton(label: t.calibration.start, onPressed: () => unawaited(_start())),
+                        if (_modesKnown)
+                          CalibrationButton(label: t.calibration.modes.pick, onPressed: () => unawaited(_pickModes())),
                         if (_toolReady == true)
                           CalibrationButton(label: t.calibration.findMeters, onPressed: () => unawaited(_findMeters())),
                         CalibrationButton(label: t.calibration.cancel, onPressed: () => Navigator.of(context).pop()),
@@ -681,22 +1234,49 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     CalibrationTip(text: t.calibration.tipWarm, warn: true),
                     CalibrationTip(text: t.calibration.tipProjector, warn: true),
                     CalibrationTip(text: toolLine, warn: _toolReady != true),
+                    if (_projector.projectorOff) CalibrationTip(text: t.calibration.modes.projectorOff, warn: true),
+                    // What Home Assistant did about laser dimming (Amendment 9),
+                    // now asked for on Continue (9a).
+                    ValueListenableBuilder<CalibrationProjectorStatus>(
+                      valueListenable: _remote.status,
+                      builder: (context, status, _) {
+                        final line = _dimmingLine(status);
+                        if (line == null) return const SizedBox.shrink();
+                        return CalibrationTip(text: '${t.calibration.modes.dimming}: ${line.$1}', warn: line.$2);
+                      },
+                    ),
                     const SizedBox(height: 32),
                     Text(
                       t.calibration.lastCalibration,
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      last == null
-                          ? t.calibration.noneYet
-                          : t.calibration.lastSummary(
-                              date: last.date.toLocal().toIso8601String().substring(0, 10),
-                              deltaE: last.averageError.toStringAsFixed(1),
-                              nits: last.white.round(),
+                    if (_storedCalibrations.isEmpty)
+                      Text(
+                        last == null
+                            ? t.calibration.noneYet
+                            : t.calibration.lastSummary(
+                                date: last.date.toLocal().toIso8601String().substring(0, 10),
+                                deltaE: last.averageError.toStringAsFixed(1),
+                                nits: last.white.round(),
+                              ),
+                        style: const TextStyle(fontSize: 19, color: calDim),
+                      )
+                    else
+                      // One line per picture mode (PLAN_SHA_105).
+                      for (final c in _storedCalibrations)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(
+                            t.calibration.modes.lastFor(
+                              mode: c.mode.isEmpty ? t.calibration.modes.unnamed : c.mode,
+                              date: c.summary.date.toLocal().toIso8601String().substring(0, 10),
+                              deltaE: c.summary.averageError.toStringAsFixed(1),
+                              nits: c.summary.white.round(),
                             ),
-                      style: const TextStyle(fontSize: 19, color: calDim),
-                    ),
+                            style: TextStyle(fontSize: 18, color: c.mode == _projector.pictureMode ? calText : calDim),
+                          ),
+                        ),
                   ],
                 ),
               ),
@@ -761,6 +1341,23 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       child: Stack(
         children: [
           Positioned.fill(child: stage != null ? stage.buildView(context) : const ColoredBox(color: Colors.black)),
+          // Several picture modes (PLAN_SHA_105): which mode, and what the
+          // projector is doing between modes.
+          if (_batchLabel case final batch?)
+            Positioned(
+              left: 28,
+              top: 24,
+              child: Text(
+                _settling ? '$batch · ${t.calibration.modes.settling}' : batch,
+                style: const TextStyle(fontSize: 18, color: Color(0xFF8A8F99)),
+              ),
+            ),
+          if (_batchStep case final step?)
+            Positioned.fill(
+              child: Center(
+                child: Text(step, style: const TextStyle(fontSize: 26, color: Color(0xFFBFC3CA))),
+              ),
+            ),
           Positioned(
             left: 0,
             right: 0,
@@ -815,6 +1412,153 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         ],
       ),
     );
+  }
+
+  /// The several-mode run's results (PLAN_SHA_105 Stage 3): one line per
+  /// mode with its greys and colours before and after, its checks and report,
+  /// and Use. Nothing is used until pressed.
+  Widget _buildSummary(BuildContext context) {
+    final m = t.calibration.modes;
+    final anyPassed = _batchResults.any((r) => r.passed && !r.used);
+    return FocusTraversalGroup(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(64, 48, 64, 40),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              m.summaryTitle,
+              style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w600, color: calText),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              m.summarySub(count: _batchResults.where((r) => r.measured).length),
+              style: const TextStyle(fontSize: 18, color: calDim),
+            ),
+            if (_error case final error?) ...[
+              const SizedBox(height: 12),
+              Text(error, style: const TextStyle(fontSize: 18, color: calAmber)),
+            ],
+            const SizedBox(height: 20),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                if (anyPassed)
+                  CalibrationButton(
+                    key: const ValueKey('calibration-use-all'),
+                    autofocus: true,
+                    label: m.useAllGood,
+                    onPressed: () => unawaited(_useAllThatPassed()),
+                  ),
+                CalibrationButton(
+                  key: const ValueKey('calibration-summary-done'),
+                  autofocus: !anyPassed,
+                  label: m.done,
+                  onPressed: () => unawaited(_finishSummary()),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            for (final result in _batchResults)
+              Container(
+                key: ValueKey('calibration-summary-${result.mode}'),
+                margin: const EdgeInsets.only(bottom: 12),
+                color: calPanel,
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            result.mode,
+                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: calText),
+                          ),
+                          const SizedBox(height: 6),
+                          if (result.error case final error?)
+                            Text(error, style: const TextStyle(fontSize: 18, color: calAmber))
+                          else ...[
+                            Text(
+                              '${m.greys(before: result.before!.averageGreyError.toStringAsFixed(1), after: result.after?.averageGreyError.toStringAsFixed(1) ?? '-')}'
+                              '   ${m.colours(before: result.before!.averageColourError.toStringAsFixed(1), after: result.after?.averageColourError.toStringAsFixed(1) ?? '-')}',
+                              style: const TextStyle(fontSize: 18, color: calText),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              result.warnings.isEmpty
+                                  ? t.calibration.checks.ok
+                                  : [for (final w in result.warnings) _warningTextFor(w, result)].join(' · '),
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: result.warnings.isEmpty
+                                    ? calGood
+                                    : (result.warnings.any((w) => w.severe) ? calAmber : calDim),
+                              ),
+                            ),
+                            if (result.settleNote case final note?) ...[
+                              const SizedBox(height: 4),
+                              Text(note, style: const TextStyle(fontSize: 15, color: calDim)),
+                            ],
+                            if (result.reportPath case final path?) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                t.calibration.report.saved(path: path),
+                                style: const TextStyle(fontSize: 14, color: calDim),
+                              ),
+                            ],
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (result.measured)
+                      result.used
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(m.used, style: const TextStyle(fontSize: 18, color: calGood)),
+                            )
+                          : CalibrationButton(
+                              label: result.warnings.any((w) => w.severe) ? t.calibration.useAnyway : t.calibration.use,
+                              onPressed: () => unawaited(_useResult(result)),
+                            ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// [_warningText] for a mode in the summary (its own readings).
+  String _warningTextFor(CalibrationWarning warning, _ModeResult result) {
+    final c = t.calibration.checks;
+    final before = result.before!;
+    switch (warning) {
+      case CalibrationWarning.afterWorse:
+        return c.afterWorse(
+          before: before.averageGreyError.toStringAsFixed(1),
+          after: (result.after?.averageGreyError ?? 0).toStringAsFixed(1),
+        );
+      case CalibrationWarning.afterHigh:
+        return c.afterHigh(value: (result.after?.averageGreyError ?? 0).toStringAsFixed(1));
+      case CalibrationWarning.blackHigh:
+        return c.blackHigh(
+          black: before.black.toStringAsFixed(2),
+          contrast: before.contrast.isFinite ? before.contrast.round().toString() : '∞',
+        );
+      case CalibrationWarning.greysNotRising:
+        return c.greysNotRising;
+      case CalibrationWarning.primaryOutside:
+        return c.primaryOutside;
+      case CalibrationWarning.notVerified:
+        return c.notVerified;
+      case CalibrationWarning.whiteOff:
+        final white = result.readings['grey100'];
+        return c.whiteOff(kelvin: white == null ? '-' : colourTemperature(xyOf(white)).round().toString());
+    }
   }
 
   Widget _card(String title, Widget child, {Widget? legend}) => Container(

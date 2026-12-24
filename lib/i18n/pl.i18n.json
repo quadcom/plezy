@@ -2237,6 +2237,15 @@
       "contrast": "Zwiększa lub zmniejsza różnicę między ciemnym a jasnym. Tylko małe zmiany; 0 jest neutralne.",
       "saturation": "Jak mocne są kolory. 0 jest neutralne; zmieniaj małymi krokami.",
       "gamma": "Rozjaśnia lub przyciemnia półtony bez ruszania czerni i bieli. 0 jest neutralne."
+    },
+    "projector": {
+      "pictureMode": "Tryb obrazu",
+      "filmPictureMode": "Tryb obrazu dla tego filmu",
+      "calibrationApplied": "Kalibracja zastosowana",
+      "notCalibrated": "Bez kalibracji – brak korekty",
+      "needsHomeAssistant": "Wymaga Home Assistant – tryb obrazu bez zmian",
+      "rowLabel": "Tryb obrazu projektora",
+      "help": "Przełącza tryb obrazu projektora przez Home Assistant; kalibracja tego trybu idzie za nim. „Zapisz dla tego filmu” zachowuje tryb dla filmu i przywraca poprzedni po zakończeniu."
     }
   },
   "calibration": {
@@ -2308,7 +2317,6 @@
     "use": "Użyj tej kalibracji",
     "verify": "Sprawdź",
     "discard": "Odrzuć",
-    "saved": "Kalibrację zapisano w „${name}”",
     "stopped": "Kalibracja przerwana: ${error}",
     "noModel": "Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.",
     "checklist": {
@@ -2323,7 +2331,7 @@
       "tripodWhy": "Miernik powinien widzieć ekran tak jak ty. Trzymaj go poza wiązką światła, by nie rzucał cienia.",
       "warmWhy": "Jasność i kolor dryfują, gdy laser się nagrzewa.",
       "presetTitle": "Wybierz tryb obrazu, w którym oglądasz filmy",
-      "presetWhy": "Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry start.",
+      "presetWhy": "Kalibracja pasuje tylko do trybu, w którym ją zmierzono. Reference to dobry początek. Nie zmieniaj go do końca pomiaru.",
       "dynamicTitle": "Przyciemnianie lasera wyłączone",
       "dynamicWhy": "Dynamic Control sam zmienia jasność, więc pomiary byłyby błędne.",
       "dynamicHaWaiting": "Proszę Home Assistant o wyłączenie…",
@@ -2343,7 +2351,8 @@
       "hdrOff": "wyłączone",
       "ticked": "${done} z ${count} gotowe",
       "continueAction": "Dalej",
-      "sonyMenu": "Menu Sony: ${path}"
+      "sonyMenu": "Menu Sony: ${path}",
+      "dynamicHaOnContinue": "Home Assistant wyłączy to po naciśnięciu Dalej"
     },
     "useAnyway": "Użyj mimo to",
     "checks": {
@@ -2371,6 +2380,38 @@
       "save": "Zapisz raport",
       "saved": "Raport zapisany: ${path}",
       "readings": "Wszystkie odczyty"
+    },
+    "modes": {
+      "label": "Tryby obrazu",
+      "thisMode": "Ten tryb (${mode})",
+      "thisModeUnknown": "Ten tryb",
+      "all": "Wszystkie tryby (${count})",
+      "picked": "Wybrane tryby (${count})",
+      "pick": "Wybierz tryby",
+      "pickTitle": "Tryby do kalibracji",
+      "done": "Gotowe",
+      "dimming": "Przyciemnianie lasera",
+      "projectorSays": "Projektor podaje: ${mode}",
+      "runOf": "Tryb ${index} z ${total}: ${mode}",
+      "switching": "Przełączanie projektora na ${mode}…",
+      "settling": "Czekanie, aż obraz się ustabilizuje…",
+      "backTo": "Przywracanie projektora do ${mode}…",
+      "changedByHand": "Tryb obrazu zmienił się podczas pomiaru, więc dla ${mode} nic nie zapisano.",
+      "switchFailed": "Projektor nie przełączył się na ${mode}, więc go pominięto.",
+      "summaryTitle": "Wyniki kalibracji",
+      "summarySub": "Zmierzono tryby obrazu: ${count}. Dla każdego zapisano raport.",
+      "useAllGood": "Użyj wszystkich udanych",
+      "used": "W użyciu",
+      "usedAll": "Kalibracje zapisane dla ich trybów obrazu",
+      "greys": "Szarości ${before} → ${after}",
+      "colours": "Kolory ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · śr. ΔE ${deltaE} · biel ${nits} nitów",
+      "unnamed": "Bez Home Assistant",
+      "savedFor": "Kalibracja zapisana dla ${mode}",
+      "settled": "Stabilny ${seconds} s po zmianie",
+      "notSettled": "Nadal się zmienia po ${seconds} s; zmierzono mimo to",
+      "settleFixed": "Miernik nie mógł tego wykryć, więc odczekano ${seconds} s",
+      "projectorOff": "Projektor jest wyłączony: Home Assistant go nie widzi"
     }
   },
   "plezyfinPeople": {

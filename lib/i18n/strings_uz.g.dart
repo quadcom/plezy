@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$uz extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Eng foydali';
 	@override String get advanced => 'Kengaytirilgan';
 	@override late final _Translations$pictureTuning$help$uz help = _Translations$pictureTuning$help$uz._(_root);
+	@override late final _Translations$pictureTuning$projector$uz projector = _Translations$pictureTuning$projector$uz._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$uz extends Translations$calibration$en {
 	@override String get use => 'Ushbu kalibrlashdan foydalanish';
 	@override String get verify => 'Tekshirish';
 	@override String get discard => 'Rad etish';
-	@override String saved({required Object name}) => 'Kalibrlash “${name}” ga saqlandi';
 	@override String stopped({required Object error}) => 'Kalibrlash to‘xtadi: ${error}';
 	@override String get noModel => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.';
 	@override late final _Translations$calibration$checklist$uz checklist = _Translations$calibration$checklist$uz._(_root);
 	@override String get useAnyway => 'Baribir ishlatish';
 	@override late final _Translations$calibration$checks$uz checks = _Translations$calibration$checks$uz._(_root);
 	@override late final _Translations$calibration$report$uz report = _Translations$calibration$report$uz._(_root);
+	@override late final _Translations$calibration$modes$uz modes = _Translations$calibration$modes$uz._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$uz extends Translations$pictureTuning$hel
 	@override String get gamma => 'Qora va oqni siljitmasdan o\'rta tonlarni yoritadi yoki qoraytiradi. 0 neytral.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$uz extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Tasvir rejimi';
+	@override String get filmPictureMode => 'Ushbu film uchun tasvir rejimi';
+	@override String get calibrationApplied => 'Kalibrlash qo‘llandi';
+	@override String get notCalibrated => 'Kalibrlanmagan – tuzatish yo‘q';
+	@override String get needsHomeAssistant => 'Home Assistant kerak – tasvir rejimi o‘zgarmadi';
+	@override String get rowLabel => 'Proyektor tasvir rejimi';
+	@override String get help => 'Proyektorning tasvir rejimini Home Assistant orqali almashtiradi; shu rejimning kalibrlashi ham keladi. "Ushbu film uchun saqlash" rejimni film uchun saqlaydi va oxirida qaytaradi.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$uz extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$uz extends Translations$calibration$ch
 	@override String get tripodWhy => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.';
 	@override String get warmWhy => 'Lazer qizib borayotganda yorqinlik va rang siljiydi.';
 	@override String get presetTitle => 'Film ko\'radigan tasvir rejimini tanlang';
-	@override String get presetWhy => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.';
+	@override String get presetWhy => 'Kalibrlash faqat o‘lchangan rejimiga mos keladi. Reference yaxshi boshlanish. O‘lchash tugaguncha o‘zgartirmang.';
 	@override String get dynamicTitle => 'Lazer xiralashtirish o\'chiq';
 	@override String get dynamicWhy => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.';
 	@override String get dynamicHaWaiting => 'Home Assistant\'dan o\'chirish so\'ralmoqda…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$uz extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor';
 	@override String get continueAction => 'Davom etish';
 	@override String sonyMenu({required Object path}) => 'Sony menyusi: ${path}';
+	@override String get dynamicHaOnContinue => 'Davom etish tugmasini bosganingizda Home Assistant buni o‘chiradi';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$uz extends Translations$calibration$repor
 	@override String get save => 'Hisobotni saqlash';
 	@override String saved({required Object path}) => 'Hisobot saqlandi: ${path}';
 	@override String get readings => 'Barcha o‘lchovlar';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$uz extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Tasvir rejimlari';
+	@override String thisMode({required Object mode}) => 'Shu rejim (${mode})';
+	@override String get thisModeUnknown => 'Shu rejim';
+	@override String all({required Object count}) => 'Barcha rejimlar (${count})';
+	@override String picked({required Object count}) => 'Tanlangan rejimlar (${count})';
+	@override String get pick => 'Rejimlarni tanlash';
+	@override String get pickTitle => 'Kalibrlanadigan rejimlar';
+	@override String get done => 'Tayyor';
+	@override String get dimming => 'Lazer xiralashtirish';
+	@override String projectorSays({required Object mode}) => 'Proyektor aytadi: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Rejim ${index} / ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'Proyektor ${mode} rejimiga o‘tmoqda…';
+	@override String get settling => 'Tasvir barqarorlashishi kutilmoqda…';
+	@override String backTo({required Object mode}) => 'Proyektor ${mode} rejimiga qaytarilmoqda…';
+	@override String changedByHand({required Object mode}) => 'O‘lchash paytida tasvir rejimi o‘zgardi, shuning uchun ${mode} uchun hech narsa saqlanmadi.';
+	@override String switchFailed({required Object mode}) => 'Proyektor ${mode} rejimiga o‘tmadi, shuning uchun o‘tkazib yuborildi.';
+	@override String get summaryTitle => 'Kalibrlash natijalari';
+	@override String summarySub({required Object count}) => '${count} ta tasvir rejimi o‘lchandi. Har biri uchun hisobot saqlandi.';
+	@override String get useAllGood => 'O‘tganlarning hammasini ishlatish';
+	@override String get used => 'Ishlatilmoqda';
+	@override String get usedAll => 'Kalibrlashlar o‘z rejimlari uchun saqlandi';
+	@override String greys({required Object before, required Object after}) => 'Kulranglar ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Ranglar ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit';
+	@override String get unnamed => 'Home Assistantsiz';
+	@override String savedFor({required Object mode}) => 'Kalibrlash ${mode} uchun saqlandi';
+	@override String settled({required Object seconds}) => 'Almashgandan ${seconds} s keyin barqarorlashdi';
+	@override String notSettled({required Object seconds}) => '${seconds} s dan keyin ham o‘zgarmoqda; baribir o‘lchandi';
+	@override String settleFixed({required Object seconds}) => 'O‘lchagich buni aniqlay olmadi, shuning uchun ${seconds} s kutdi';
+	@override String get projectorOff => 'Proyektor o‘chiq: Home Assistant unga ulana olmayapti';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -5125,6 +5182,13 @@ extension on TranslationsUz {
 			'pictureTuning.help.contrast' => 'Qorong\'i va yorug\' orasidagi farqni oshiradi yoki kamaytiradi. Faqat kichik o\'zgarishlar; 0 neytral.',
 			'pictureTuning.help.saturation' => 'Ranglar qanchalik kuchli ko\'rinishi. 0 neytral; kichik qadamlar bilan o\'zgartiring.',
 			'pictureTuning.help.gamma' => 'Qora va oqni siljitmasdan o\'rta tonlarni yoritadi yoki qoraytiradi. 0 neytral.',
+			'pictureTuning.projector.pictureMode' => 'Tasvir rejimi',
+			'pictureTuning.projector.filmPictureMode' => 'Ushbu film uchun tasvir rejimi',
+			'pictureTuning.projector.calibrationApplied' => 'Kalibrlash qo‘llandi',
+			'pictureTuning.projector.notCalibrated' => 'Kalibrlanmagan – tuzatish yo‘q',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant kerak – tasvir rejimi o‘zgarmadi',
+			'pictureTuning.projector.rowLabel' => 'Proyektor tasvir rejimi',
+			'pictureTuning.projector.help' => 'Proyektorning tasvir rejimini Home Assistant orqali almashtiradi; shu rejimning kalibrlashi ham keladi. "Ushbu film uchun saqlash" rejimni film uchun saqlaydi va oxirida qaytaradi.',
 			'calibration.settingTitle' => 'Proyektorni kalibrlash',
 			'calibration.settingDescription' => 'Ekranni USB o‘lchagich bilan o‘lchash va tasvirni tuzatish',
 			'calibration.calibrate' => 'Kalibrlash',
@@ -5178,6 +5242,8 @@ extension on TranslationsUz {
 			'calibration.greyError' => 'Kulrang shkala xatosi (ΔE)',
 			'calibration.gammaChart' => 'Gamma',
 			'calibration.measured' => 'O‘lchangan',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'oldin',
 			'calibration.after' => 'keyin',
 			'calibration.afterPending' => 'keyin: Tekshirish tugmasini bosing',
@@ -5185,8 +5251,6 @@ extension on TranslationsUz {
 			'calibration.black' => 'Qora',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'O‘rt. ΔE kulrang',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'O‘rt. ΔE ranglar',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => '“${name}” sozlamasiga yoziladi',
@@ -5195,7 +5259,6 @@ extension on TranslationsUz {
 			'calibration.use' => 'Ushbu kalibrlashdan foydalanish',
 			'calibration.verify' => 'Tekshirish',
 			'calibration.discard' => 'Rad etish',
-			'calibration.saved' => ({required Object name}) => 'Kalibrlash “${name}” ga saqlandi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrlash to‘xtadi: ${error}',
 			'calibration.noModel' => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.',
 			'calibration.checklist.subtitle' => 'Har bir bandni belgilash uchun OK bosing. Plezy eslab qoladi, keyingi safar bitta bosish yetadi.',
@@ -5209,7 +5272,7 @@ extension on TranslationsUz {
 			'calibration.checklist.tripodWhy' => 'O\'lchagich ekranni siz ko\'rgandek ko\'rishi kerak. Soya tushirmasligi uchun yorug\'lik nuridan tashqarida tuting.',
 			'calibration.checklist.warmWhy' => 'Lazer qizib borayotganda yorqinlik va rang siljiydi.',
 			'calibration.checklist.presetTitle' => 'Film ko\'radigan tasvir rejimini tanlang',
-			'calibration.checklist.presetWhy' => 'Kalibrlash faqat o\'lchangan rejimga mos keladi. Reference yaxshi boshlanish.',
+			'calibration.checklist.presetWhy' => 'Kalibrlash faqat o‘lchangan rejimiga mos keladi. Reference yaxshi boshlanish. O‘lchash tugaguncha o‘zgartirmang.',
 			'calibration.checklist.dynamicTitle' => 'Lazer xiralashtirish o\'chiq',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control yorqinlikni o\'zi o\'zgartiradi, o\'lchovlar noto\'g\'ri bo\'lardi.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant\'dan o\'chirish so\'ralmoqda…',
@@ -5230,6 +5293,7 @@ extension on TranslationsUz {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} tadan ${done} tasi tayyor',
 			'calibration.checklist.continueAction' => 'Davom etish',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menyusi: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Davom etish tugmasini bosganingizda Home Assistant buni o‘chiradi',
 			'calibration.useAnyway' => 'Baribir ishlatish',
 			'calibration.checks.title' => 'Tekshiruvlar',
 			'calibration.checks.ok' => 'Muammo topilmadi. Tuzatishdan foydalanish mumkin.',
@@ -5253,6 +5317,36 @@ extension on TranslationsUz {
 			'calibration.report.save' => 'Hisobotni saqlash',
 			'calibration.report.saved' => ({required Object path}) => 'Hisobot saqlandi: ${path}',
 			'calibration.report.readings' => 'Barcha o‘lchovlar',
+			'calibration.modes.label' => 'Tasvir rejimlari',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Shu rejim (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Shu rejim',
+			'calibration.modes.all' => ({required Object count}) => 'Barcha rejimlar (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Tanlangan rejimlar (${count})',
+			'calibration.modes.pick' => 'Rejimlarni tanlash',
+			'calibration.modes.pickTitle' => 'Kalibrlanadigan rejimlar',
+			'calibration.modes.done' => 'Tayyor',
+			'calibration.modes.dimming' => 'Lazer xiralashtirish',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Proyektor aytadi: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Rejim ${index} / ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Proyektor ${mode} rejimiga o‘tmoqda…',
+			'calibration.modes.settling' => 'Tasvir barqarorlashishi kutilmoqda…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Proyektor ${mode} rejimiga qaytarilmoqda…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'O‘lchash paytida tasvir rejimi o‘zgardi, shuning uchun ${mode} uchun hech narsa saqlanmadi.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Proyektor ${mode} rejimiga o‘tmadi, shuning uchun o‘tkazib yuborildi.',
+			'calibration.modes.summaryTitle' => 'Kalibrlash natijalari',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} ta tasvir rejimi o‘lchandi. Har biri uchun hisobot saqlandi.',
+			'calibration.modes.useAllGood' => 'O‘tganlarning hammasini ishlatish',
+			'calibration.modes.used' => 'Ishlatilmoqda',
+			'calibration.modes.usedAll' => 'Kalibrlashlar o‘z rejimlari uchun saqlandi',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Kulranglar ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Ranglar ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit',
+			'calibration.modes.unnamed' => 'Home Assistantsiz',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Kalibrlash ${mode} uchun saqlandi',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Almashgandan ${seconds} s keyin barqarorlashdi',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} s dan keyin ham o‘zgarmoqda; baribir o‘lchandi',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'O‘lchagich buni aniqlay olmadi, shuning uchun ${seconds} s kutdi',
+			'calibration.modes.projectorOff' => 'Proyektor o‘chiq: Home Assistant unga ulana olmayapti',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} dagi odamlar',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} gacha qulflangan',
 			'plezyfinPeople.lockedNoTime' => 'Hozircha qulflangan. Keyinroq urinib ko‘ring.',

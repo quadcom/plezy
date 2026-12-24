@@ -2217,6 +2217,15 @@
       "contrast": "Qorong'i va yorug' orasidagi farqni oshiradi yoki kamaytiradi. Faqat kichik o'zgarishlar; 0 neytral.",
       "saturation": "Ranglar qanchalik kuchli ko'rinishi. 0 neytral; kichik qadamlar bilan o'zgartiring.",
       "gamma": "Qora va oqni siljitmasdan o'rta tonlarni yoritadi yoki qoraytiradi. 0 neytral."
+    },
+    "projector": {
+      "pictureMode": "Tasvir rejimi",
+      "filmPictureMode": "Ushbu film uchun tasvir rejimi",
+      "calibrationApplied": "Kalibrlash qo‘llandi",
+      "notCalibrated": "Kalibrlanmagan – tuzatish yo‘q",
+      "needsHomeAssistant": "Home Assistant kerak – tasvir rejimi o‘zgarmadi",
+      "rowLabel": "Proyektor tasvir rejimi",
+      "help": "Proyektorning tasvir rejimini Home Assistant orqali almashtiradi; shu rejimning kalibrlashi ham keladi. \"Ushbu film uchun saqlash\" rejimni film uchun saqlaydi va oxirida qaytaradi."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Ushbu kalibrlashdan foydalanish",
     "verify": "Tekshirish",
     "discard": "Rad etish",
-    "saved": "Kalibrlash “${name}” ga saqlandi",
     "stopped": "Kalibrlash to‘xtadi: ${error}",
     "noModel": "O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "O'lchagich ekranni siz ko'rgandek ko'rishi kerak. Soya tushirmasligi uchun yorug'lik nuridan tashqarida tuting.",
       "warmWhy": "Lazer qizib borayotganda yorqinlik va rang siljiydi.",
       "presetTitle": "Film ko'radigan tasvir rejimini tanlang",
-      "presetWhy": "Kalibrlash faqat o'lchangan rejimga mos keladi. Reference yaxshi boshlanish.",
+      "presetWhy": "Kalibrlash faqat o‘lchangan rejimiga mos keladi. Reference yaxshi boshlanish. O‘lchash tugaguncha o‘zgartirmang.",
       "dynamicTitle": "Lazer xiralashtirish o'chiq",
       "dynamicWhy": "Dynamic Control yorqinlikni o'zi o'zgartiradi, o'lchovlar noto'g'ri bo'lardi.",
       "dynamicHaWaiting": "Home Assistant'dan o'chirish so'ralmoqda…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "o'chiq",
       "ticked": "${count} tadan ${done} tasi tayyor",
       "continueAction": "Davom etish",
-      "sonyMenu": "Sony menyusi: ${path}"
+      "sonyMenu": "Sony menyusi: ${path}",
+      "dynamicHaOnContinue": "Davom etish tugmasini bosganingizda Home Assistant buni o‘chiradi"
     },
     "useAnyway": "Baribir ishlatish",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Hisobotni saqlash",
       "saved": "Hisobot saqlandi: ${path}",
       "readings": "Barcha o‘lchovlar"
+    },
+    "modes": {
+      "label": "Tasvir rejimlari",
+      "thisMode": "Shu rejim (${mode})",
+      "thisModeUnknown": "Shu rejim",
+      "all": "Barcha rejimlar (${count})",
+      "picked": "Tanlangan rejimlar (${count})",
+      "pick": "Rejimlarni tanlash",
+      "pickTitle": "Kalibrlanadigan rejimlar",
+      "done": "Tayyor",
+      "dimming": "Lazer xiralashtirish",
+      "projectorSays": "Proyektor aytadi: ${mode}",
+      "runOf": "Rejim ${index} / ${total}: ${mode}",
+      "switching": "Proyektor ${mode} rejimiga o‘tmoqda…",
+      "settling": "Tasvir barqarorlashishi kutilmoqda…",
+      "backTo": "Proyektor ${mode} rejimiga qaytarilmoqda…",
+      "changedByHand": "O‘lchash paytida tasvir rejimi o‘zgardi, shuning uchun ${mode} uchun hech narsa saqlanmadi.",
+      "switchFailed": "Proyektor ${mode} rejimiga o‘tmadi, shuning uchun o‘tkazib yuborildi.",
+      "summaryTitle": "Kalibrlash natijalari",
+      "summarySub": "${count} ta tasvir rejimi o‘lchandi. Har biri uchun hisobot saqlandi.",
+      "useAllGood": "O‘tganlarning hammasini ishlatish",
+      "used": "Ishlatilmoqda",
+      "usedAll": "Kalibrlashlar o‘z rejimlari uchun saqlandi",
+      "greys": "Kulranglar ${before} → ${after}",
+      "colours": "Ranglar ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · o‘rt. ΔE ${deltaE} · oq ${nits} nit",
+      "unnamed": "Home Assistantsiz",
+      "savedFor": "Kalibrlash ${mode} uchun saqlandi",
+      "settled": "Almashgandan ${seconds} s keyin barqarorlashdi",
+      "notSettled": "${seconds} s dan keyin ham o‘zgarmoqda; baribir o‘lchandi",
+      "settleFixed": "O‘lchagich buni aniqlay olmadi, shuning uchun ${seconds} s kutdi",
+      "projectorOff": "Proyektor o‘chiq: Home Assistant unga ulana olmayapti"
     }
   },
   "plezyfinPeople": {

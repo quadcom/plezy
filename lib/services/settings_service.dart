@@ -1004,6 +1004,30 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Device-local, never exported.
   static const calibrationOpenRun = NullableStringPref('calibration_open_run');
 
+  /// One calibration per projector picture mode (PLAN_SHA_105), keyed by the
+  /// mode's name ('' = made without knowing the mode). Device-local, never
+  /// exported.
+  static final calibrationsByMode = JsonPref<ModeCalibrations>(
+    'calibrations_by_mode',
+    defaultValue: ModeCalibrations.empty,
+    encode: (v) => json.encode(v.toJson()),
+    decode: ModeCalibrations.fromJson,
+  );
+
+  /// The projector picture mode Home Assistant reported last (PLAN_SHA_105),
+  /// so the right calibration applies at start before Home Assistant
+  /// connects. Runtime state.
+  static const projectorLastMode = NullableStringPref('projector_last_mode');
+
+  /// A projector picture mode saved for single films with "Save for this film"
+  /// (PLAN_SHA_105 Stage 4): item key -> mode. Device-local, never exported.
+  static final filmProjectorModes = JsonPref<FilmProjectorModes>(
+    'film_projector_modes',
+    defaultValue: FilmProjectorModes.empty,
+    encode: (v) => json.encode(v.toJson()),
+    decode: FilmProjectorModes.fromJson,
+  );
+
   /// How long a pause lasts before the paused screensaver shows (PLAN_SHA_102).
   /// Device-local.
   static const pausedScreensaverDelay = EnumPref<ScreensaverDelay>(
@@ -1630,6 +1654,8 @@ class SettingsService extends BaseSharedPreferencesService {
     pictureTuningFilmSettings,
     lastCalibration,
     calibrationChecklistDone,
+    calibrationsByMode,
+    filmProjectorModes,
   ];
 
   /// Settings that "Reset All Settings" actually resets.

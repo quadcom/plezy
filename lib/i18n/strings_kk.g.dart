@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$kk extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Ең пайдалы';
 	@override String get advanced => 'Қосымша';
 	@override late final _Translations$pictureTuning$help$kk help = _Translations$pictureTuning$help$kk._(_root);
+	@override late final _Translations$pictureTuning$projector$kk projector = _Translations$pictureTuning$projector$kk._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$kk extends Translations$calibration$en {
 	@override String get use => 'Осы калибрлеуді қолдану';
 	@override String get verify => 'Тексеру';
 	@override String get discard => 'Тастау';
-	@override String saved({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды';
 	@override String stopped({required Object error}) => 'Калибрлеу тоқтады: ${error}';
 	@override String get noModel => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.';
 	@override late final _Translations$calibration$checklist$kk checklist = _Translations$calibration$checklist$kk._(_root);
 	@override String get useAnyway => 'Бәрібір қолдану';
 	@override late final _Translations$calibration$checks$kk checks = _Translations$calibration$checks$kk._(_root);
 	@override late final _Translations$calibration$report$kk report = _Translations$calibration$report$kk._(_root);
+	@override late final _Translations$calibration$modes$kk modes = _Translations$calibration$modes$kk._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$kk extends Translations$pictureTuning$hel
 	@override String get gamma => 'Қара мен ақты қозғамай орта реңктерді ашады не күңгірттейді. 0 — бейтарап.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$kk extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Сурет режимі';
+	@override String get filmPictureMode => 'Осы фильмге арналған сурет режимі';
+	@override String get calibrationApplied => 'Калибрлеу қолданылды';
+	@override String get notCalibrated => 'Калибрленбеген – түзету жоқ';
+	@override String get needsHomeAssistant => 'Home Assistant керек – сурет режимі өзгермеді';
+	@override String get rowLabel => 'Проектордың сурет режимі';
+	@override String get help => 'Проектордың сурет режимін Home Assistant арқылы ауыстырады; сол режимнің калибрлеуі бірге келеді. «Осы фильм үшін сақтау» режимді фильмге сақтап, соңында қайтарады.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$kk extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$kk extends Translations$calibration$ch
 	@override String get tripodWhy => 'Өлшегіш экранды сіз сияқты көруі керек. Көлеңке түсірмеуі үшін жарық сәулесінен тыс ұстаңыз.';
 	@override String get warmWhy => 'Лазер қызып жатқанда жарықтық пен түс ауытқиды.';
 	@override String get presetTitle => 'Фильм көретін сурет режимін таңдаңыз';
-	@override String get presetWhy => 'Калибрлеу тек өлшенген режимге сай келеді. Reference жақсы бастама.';
+	@override String get presetWhy => 'Калибрлеу тек өлшенген режиміне сәйкес келеді. Reference – жақсы бастама. Өлшеу біткенше өзгертпеңіз.';
 	@override String get dynamicTitle => 'Лазер күңгірттеуі өшірулі';
 	@override String get dynamicWhy => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.';
 	@override String get dynamicHaWaiting => 'Home Assistant-тан өшіруді сұрау…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$kk extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} ішінен ${done} дайын';
 	@override String get continueAction => 'Жалғастыру';
 	@override String sonyMenu({required Object path}) => 'Sony мәзірі: ${path}';
+	@override String get dynamicHaOnContinue => 'Жалғастыру түймесін басқанда Home Assistant мұны өшіреді';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$kk extends Translations$calibration$repor
 	@override String get save => 'Есепті сақтау';
 	@override String saved({required Object path}) => 'Есеп сақталды: ${path}';
 	@override String get readings => 'Барлық өлшемдер';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$kk extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Сурет режимдері';
+	@override String thisMode({required Object mode}) => 'Осы режим (${mode})';
+	@override String get thisModeUnknown => 'Осы режим';
+	@override String all({required Object count}) => 'Барлық режим (${count})';
+	@override String picked({required Object count}) => 'Таңдалған режимдер (${count})';
+	@override String get pick => 'Режимдерді таңдау';
+	@override String get pickTitle => 'Калибрлейтін режимдер';
+	@override String get done => 'Дайын';
+	@override String get dimming => 'Лазерді күңгірттеу';
+	@override String projectorSays({required Object mode}) => 'Проектор айтады: ${mode}';
+	@override String runOf({required Object total, required Object index, required Object mode}) => '${total} ішінен ${index}-режим: ${mode}';
+	@override String switching({required Object mode}) => 'Проектор ${mode} режиміне ауысуда…';
+	@override String get settling => 'Суреттің тұрақтануын күту…';
+	@override String backTo({required Object mode}) => 'Проекторды ${mode} режиміне қайтару…';
+	@override String changedByHand({required Object mode}) => 'Өлшеу кезінде сурет режимі өзгерді, сондықтан ${mode} үшін ештеңе сақталмады.';
+	@override String switchFailed({required Object mode}) => 'Проектор ${mode} режиміне ауыспады, сондықтан өткізілді.';
+	@override String get summaryTitle => 'Калибрлеу нәтижелері';
+	@override String summarySub({required Object count}) => '${count} сурет режимі өлшенді. Әрқайсысына есеп сақталды.';
+	@override String get useAllGood => 'Өткендердің бәрін қолдану';
+	@override String get used => 'Қолданыста';
+	@override String get usedAll => 'Калибрлеулер өз режимдеріне сақталды';
+	@override String greys({required Object before, required Object after}) => 'Сұр түстер ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Түстер ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · орт. ΔE ${deltaE} · ақ ${nits} нит';
+	@override String get unnamed => 'Home Assistant-сыз';
+	@override String savedFor({required Object mode}) => 'Калибрлеу ${mode} үшін сақталды';
+	@override String settled({required Object seconds}) => 'Ауысқаннан кейін ${seconds} с ішінде тұрақтанды';
+	@override String notSettled({required Object seconds}) => '${seconds} с өтсе де өзгеруде; бәрібір өлшенді';
+	@override String settleFixed({required Object seconds}) => 'Өлшегіш мұны анықтай алмады, сондықтан ${seconds} с күтті';
+	@override String get projectorOff => 'Проектор өшірулі: Home Assistant оған жете алмайды';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -5125,6 +5182,13 @@ extension on TranslationsKk {
 			'pictureTuning.help.contrast' => 'Қараңғы мен жарықтың арасын үлкейтеді не кішірейтеді. Тек шағын өзгерістер; 0 — бейтарап.',
 			'pictureTuning.help.saturation' => 'Түстердің қаншалықты қанық көрінетіні. 0 — бейтарап; шағын қадаммен өзгертіңіз.',
 			'pictureTuning.help.gamma' => 'Қара мен ақты қозғамай орта реңктерді ашады не күңгірттейді. 0 — бейтарап.',
+			'pictureTuning.projector.pictureMode' => 'Сурет режимі',
+			'pictureTuning.projector.filmPictureMode' => 'Осы фильмге арналған сурет режимі',
+			'pictureTuning.projector.calibrationApplied' => 'Калибрлеу қолданылды',
+			'pictureTuning.projector.notCalibrated' => 'Калибрленбеген – түзету жоқ',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant керек – сурет режимі өзгермеді',
+			'pictureTuning.projector.rowLabel' => 'Проектордың сурет режимі',
+			'pictureTuning.projector.help' => 'Проектордың сурет режимін Home Assistant арқылы ауыстырады; сол режимнің калибрлеуі бірге келеді. «Осы фильм үшін сақтау» режимді фильмге сақтап, соңында қайтарады.',
 			'calibration.settingTitle' => 'Проекторды калибрлеу',
 			'calibration.settingDescription' => 'Экранды USB өлшегішпен өлшеп, суретті түзету',
 			'calibration.calibrate' => 'Калибрлеу',
@@ -5178,6 +5242,8 @@ extension on TranslationsKk {
 			'calibration.greyError' => 'Сұр шкала қатесі (ΔE)',
 			'calibration.gammaChart' => 'Гамма',
 			'calibration.measured' => 'Өлшенген',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'бұрын',
 			'calibration.after' => 'кейін',
 			'calibration.afterPending' => 'кейін: Тексеру түймесін басыңыз',
@@ -5185,8 +5251,6 @@ extension on TranslationsKk {
 			'calibration.black' => 'Қара',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Орт. ΔE сұр',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Орт. ΔE түстер',
 			'calibration.maxError' => 'Ең үлкен ΔE',
 			'calibration.goesInto' => ({required Object name}) => '«${name}» пресетіне түседі',
@@ -5195,7 +5259,6 @@ extension on TranslationsKk {
 			'calibration.use' => 'Осы калибрлеуді қолдану',
 			'calibration.verify' => 'Тексеру',
 			'calibration.discard' => 'Тастау',
-			'calibration.saved' => ({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды',
 			'calibration.stopped' => ({required Object error}) => 'Калибрлеу тоқтады: ${error}',
 			'calibration.noModel' => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.',
 			'calibration.checklist.subtitle' => 'Әр тармақты белгілеу үшін OK басыңыз. Plezy есте сақтайды, келесіде бір басу жетеді.',
@@ -5209,7 +5272,7 @@ extension on TranslationsKk {
 			'calibration.checklist.tripodWhy' => 'Өлшегіш экранды сіз сияқты көруі керек. Көлеңке түсірмеуі үшін жарық сәулесінен тыс ұстаңыз.',
 			'calibration.checklist.warmWhy' => 'Лазер қызып жатқанда жарықтық пен түс ауытқиды.',
 			'calibration.checklist.presetTitle' => 'Фильм көретін сурет режимін таңдаңыз',
-			'calibration.checklist.presetWhy' => 'Калибрлеу тек өлшенген режимге сай келеді. Reference жақсы бастама.',
+			'calibration.checklist.presetWhy' => 'Калибрлеу тек өлшенген режиміне сәйкес келеді. Reference – жақсы бастама. Өлшеу біткенше өзгертпеңіз.',
 			'calibration.checklist.dynamicTitle' => 'Лазер күңгірттеуі өшірулі',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control жарықтықты өзі өзгертеді, өлшемдер қате болар еді.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant-тан өшіруді сұрау…',
@@ -5230,6 +5293,7 @@ extension on TranslationsKk {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} ішінен ${done} дайын',
 			'calibration.checklist.continueAction' => 'Жалғастыру',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony мәзірі: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Жалғастыру түймесін басқанда Home Assistant мұны өшіреді',
 			'calibration.useAnyway' => 'Бәрібір қолдану',
 			'calibration.checks.title' => 'Тексерулер',
 			'calibration.checks.ok' => 'Мәселе табылмады. Түзетуді қолдануға болады.',
@@ -5253,6 +5317,36 @@ extension on TranslationsKk {
 			'calibration.report.save' => 'Есепті сақтау',
 			'calibration.report.saved' => ({required Object path}) => 'Есеп сақталды: ${path}',
 			'calibration.report.readings' => 'Барлық өлшемдер',
+			'calibration.modes.label' => 'Сурет режимдері',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Осы режим (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Осы режим',
+			'calibration.modes.all' => ({required Object count}) => 'Барлық режим (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Таңдалған режимдер (${count})',
+			'calibration.modes.pick' => 'Режимдерді таңдау',
+			'calibration.modes.pickTitle' => 'Калибрлейтін режимдер',
+			'calibration.modes.done' => 'Дайын',
+			'calibration.modes.dimming' => 'Лазерді күңгірттеу',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Проектор айтады: ${mode}',
+			'calibration.modes.runOf' => ({required Object total, required Object index, required Object mode}) => '${total} ішінен ${index}-режим: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Проектор ${mode} режиміне ауысуда…',
+			'calibration.modes.settling' => 'Суреттің тұрақтануын күту…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Проекторды ${mode} режиміне қайтару…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'Өлшеу кезінде сурет режимі өзгерді, сондықтан ${mode} үшін ештеңе сақталмады.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Проектор ${mode} режиміне ауыспады, сондықтан өткізілді.',
+			'calibration.modes.summaryTitle' => 'Калибрлеу нәтижелері',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} сурет режимі өлшенді. Әрқайсысына есеп сақталды.',
+			'calibration.modes.useAllGood' => 'Өткендердің бәрін қолдану',
+			'calibration.modes.used' => 'Қолданыста',
+			'calibration.modes.usedAll' => 'Калибрлеулер өз режимдеріне сақталды',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Сұр түстер ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Түстер ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · орт. ΔE ${deltaE} · ақ ${nits} нит',
+			'calibration.modes.unnamed' => 'Home Assistant-сыз',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Калибрлеу ${mode} үшін сақталды',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Ауысқаннан кейін ${seconds} с ішінде тұрақтанды',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} с өтсе де өзгеруде; бәрібір өлшенді',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'Өлшегіш мұны анықтай алмады, сондықтан ${seconds} с күтті',
+			'calibration.modes.projectorOff' => 'Проектор өшірулі: Home Assistant оған жете алмайды',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} серверіндегі адамдар',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} дейін құлыпталған',
 			'plezyfinPeople.lockedNoTime' => 'Әзірге құлыпталған. Кейінірек қайталаңыз.',

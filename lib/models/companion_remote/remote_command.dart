@@ -78,6 +78,14 @@ enum RemoteCommandType {
   /// A remote's answer about the projector: `{runId?, dynamicControl,
   /// restored?, reason?}`.
   calibrationProjector,
+
+  /// The projector as a remote sees it (PLAN_SHA_105), pushed on connect and
+  /// on every change: `{pictureMode, pictureModes, dynamicControl, connected}`.
+  projectorState,
+
+  /// The host asks a remote to change the projector: `{pictureMode}` or
+  /// `{dynamicControl}`; the remote answers with a [projectorState].
+  projectorSet,
 }
 
 class _RemoteCommandTypeConverter extends IndexedEnumConverter<RemoteCommandType> {

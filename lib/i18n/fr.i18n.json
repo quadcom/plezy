@@ -2217,6 +2217,15 @@
       "contrast": "Élargit ou réduit l'écart entre sombre et clair. Petits changements seulement ; 0 est neutre.",
       "saturation": "L'intensité des couleurs. 0 est neutre ; changez par petits pas.",
       "gamma": "Éclaircit ou assombrit les tons moyens sans bouger le noir ni le blanc. 0 est neutre."
+    },
+    "projector": {
+      "pictureMode": "Mode d'image",
+      "filmPictureMode": "Mode d'image pour ce film",
+      "calibrationApplied": "Calibrage appliqué",
+      "notCalibrated": "Non calibré – aucune correction",
+      "needsHomeAssistant": "Nécessite Home Assistant – mode d'image inchangé",
+      "rowLabel": "Mode d'image du projecteur",
+      "help": "Change le mode d'image du projecteur via Home Assistant ; le calibrage de ce mode suit. « Enregistrer pour ce film » garde le mode pour ce film et revient en arrière à la fin."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Utiliser cette calibration",
     "verify": "Vérifier",
     "discard": "Abandonner",
-    "saved": "Calibration enregistrée dans « ${name} »",
     "stopped": "Calibration arrêtée : ${error}",
     "noModel": "Les mesures ne décrivent pas l'écran. Vérifiez où vise la sonde et réessayez.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "La sonde doit voir l'écran comme vous. Gardez-la hors du faisceau pour qu'elle ne fasse pas d'ombre.",
       "warmWhy": "La luminosité et la couleur dérivent pendant que le laser chauffe.",
       "presetTitle": "Choisissez le mode d'image de vos films",
-      "presetWhy": "Un étalonnage ne vaut que pour le mode mesuré. Reference est un bon départ.",
+      "presetWhy": "Un calibrage ne vaut que pour le mode dans lequel il a été mesuré. Reference est un bon départ. Ne le changez pas avant la fin de la mesure.",
       "dynamicTitle": "Variation du laser désactivée",
       "dynamicWhy": "Dynamic Control change la luminosité tout seul, les mesures seraient donc fausses.",
       "dynamicHaWaiting": "Demande à Home Assistant de le désactiver…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "désactivée",
       "ticked": "${done} sur ${count} faits",
       "continueAction": "Continuer",
-      "sonyMenu": "Menu Sony : ${path}"
+      "sonyMenu": "Menu Sony : ${path}",
+      "dynamicHaOnContinue": "Home Assistant le désactive quand vous appuyez sur Continuer"
     },
     "useAnyway": "Utiliser quand même",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Enregistrer le rapport",
       "saved": "Rapport enregistré : ${path}",
       "readings": "Toutes les mesures"
+    },
+    "modes": {
+      "label": "Modes d'image",
+      "thisMode": "Ce mode (${mode})",
+      "thisModeUnknown": "Ce mode",
+      "all": "Tous les modes (${count})",
+      "picked": "Modes choisis (${count})",
+      "pick": "Choisir les modes",
+      "pickTitle": "Modes à calibrer",
+      "done": "Terminé",
+      "dimming": "Atténuation laser",
+      "projectorSays": "Le projecteur indique : ${mode}",
+      "runOf": "Mode ${index} sur ${total} : ${mode}",
+      "switching": "Passage du projecteur en ${mode}…",
+      "settling": "Attente de la stabilisation de l'image…",
+      "backTo": "Retour du projecteur en ${mode}…",
+      "changedByHand": "Le mode d'image a changé pendant la mesure, rien n'a donc été enregistré pour ${mode}.",
+      "switchFailed": "Le projecteur n'est pas passé en ${mode}, il a donc été ignoré.",
+      "summaryTitle": "Résultats du calibrage",
+      "summarySub": "${count} modes d'image mesurés. Un rapport a été enregistré pour chacun.",
+      "useAllGood": "Utiliser tous ceux qui ont réussi",
+      "used": "Utilisé",
+      "usedAll": "Calibrages enregistrés pour leurs modes d'image",
+      "greys": "Gris ${before} → ${after}",
+      "colours": "Couleurs ${before} → ${after}",
+      "lastFor": "${mode} : ${date} · ΔE moy. ${deltaE} · blanc ${nits} nits",
+      "unnamed": "Sans Home Assistant",
+      "savedFor": "Calibrage enregistré pour ${mode}",
+      "settled": "Stable ${seconds} s après le changement",
+      "notSettled": "Encore instable après ${seconds} s ; mesuré quand même",
+      "settleFixed": "La sonde n'a pas pu le détecter, attente de ${seconds} s",
+      "projectorOff": "Le projecteur est éteint : Home Assistant ne le joint pas"
     }
   },
   "plezyfinPeople": {

@@ -263,6 +263,11 @@ class PictureTuningRemote {
     );
   }
 
+  /// A short line in the corner readout from the player itself (PLAN_SHA_105:
+  /// the projector's picture mode switched, not calibrated).
+  void notice({required String label, required String value, String? note}) =>
+      _show(label: label, value: value, note: note);
+
   void _show({
     required String label,
     required String value,

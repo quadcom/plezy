@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$tr extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'En kullanışlı';
 	@override String get advanced => 'Gelişmiş';
 	@override late final _Translations$pictureTuning$help$tr help = _Translations$pictureTuning$help$tr._(_root);
+	@override late final _Translations$pictureTuning$projector$tr projector = _Translations$pictureTuning$projector$tr._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$tr extends Translations$calibration$en {
 	@override String get use => 'Bu kalibrasyonu kullan';
 	@override String get verify => 'Doğrula';
 	@override String get discard => 'Vazgeç';
-	@override String saved({required Object name}) => 'Kalibrasyon “${name}” içine kaydedildi';
 	@override String stopped({required Object error}) => 'Kalibrasyon durdu: ${error}';
 	@override String get noModel => 'Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.';
 	@override late final _Translations$calibration$checklist$tr checklist = _Translations$calibration$checklist$tr._(_root);
 	@override String get useAnyway => 'Yine de kullan';
 	@override late final _Translations$calibration$checks$tr checks = _Translations$calibration$checks$tr._(_root);
 	@override late final _Translations$calibration$report$tr report = _Translations$calibration$report$tr._(_root);
+	@override late final _Translations$calibration$modes$tr modes = _Translations$calibration$modes$tr._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$tr extends Translations$pictureTuning$hel
 	@override String get gamma => 'Siyahı veya beyazı kaydırmadan ara tonları açar veya koyulaştırır. 0 nötr.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$tr extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Görüntü modu';
+	@override String get filmPictureMode => 'Bu film için görüntü modu';
+	@override String get calibrationApplied => 'Kalibrasyon uygulandı';
+	@override String get notCalibrated => 'Kalibre edilmedi – düzeltme yok';
+	@override String get needsHomeAssistant => 'Home Assistant gerekli – görüntü modu değişmedi';
+	@override String get rowLabel => 'Projektör görüntü modu';
+	@override String get help => 'Projektörün görüntü modunu Home Assistant ile değiştirir; o modun kalibrasyonu da gelir. "Bu film için kaydet" modu bu film için saklar ve bitince geri döner.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$tr extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$tr extends Translations$calibration$ch
 	@override String get tripodWhy => 'Ölçer ekranı senin gördüğün gibi görmeli. Gölge düşürmemesi için ışık hüzmesinin dışında tut.';
 	@override String get warmWhy => 'Lazer ısınırken parlaklık ve renk kayar.';
 	@override String get presetTitle => 'Film izlediğin görüntü modunu seç';
-	@override String get presetWhy => 'Kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıç.';
+	@override String get presetWhy => 'Bir kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıçtır. Ölçüm bitene kadar değiştirmeyin.';
 	@override String get dynamicTitle => 'Lazer karartma kapalı';
 	@override String get dynamicWhy => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.';
 	@override String get dynamicHaWaiting => 'Home Assistant\'tan kapatması isteniyor…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$tr extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} maddeden ${done} tamam';
 	@override String get continueAction => 'Devam';
 	@override String sonyMenu({required Object path}) => 'Sony menüsü: ${path}';
+	@override String get dynamicHaOnContinue => 'Devam\'a bastığınızda Home Assistant bunu kapatır';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$tr extends Translations$calibration$repor
 	@override String get save => 'Raporu kaydet';
 	@override String saved({required Object path}) => 'Rapor kaydedildi: ${path}';
 	@override String get readings => 'Tüm ölçümler';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$tr extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Görüntü modları';
+	@override String thisMode({required Object mode}) => 'Bu mod (${mode})';
+	@override String get thisModeUnknown => 'Bu mod';
+	@override String all({required Object count}) => 'Tüm modlar (${count})';
+	@override String picked({required Object count}) => 'Seçilen modlar (${count})';
+	@override String get pick => 'Mod seç';
+	@override String get pickTitle => 'Kalibre edilecek modlar';
+	@override String get done => 'Bitti';
+	@override String get dimming => 'Lazer karartma';
+	@override String projectorSays({required Object mode}) => 'Projektör diyor ki: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Mod ${index}/${total}: ${mode}';
+	@override String switching({required Object mode}) => 'Projektör ${mode} moduna geçiyor…';
+	@override String get settling => 'Görüntünün oturması bekleniyor…';
+	@override String backTo({required Object mode}) => 'Projektör ${mode} moduna geri alınıyor…';
+	@override String changedByHand({required Object mode}) => 'Ölçüm sırasında görüntü modu değişti, bu yüzden ${mode} için hiçbir şey kaydedilmedi.';
+	@override String switchFailed({required Object mode}) => 'Projektör ${mode} moduna geçmedi, bu yüzden atlandı.';
+	@override String get summaryTitle => 'Kalibrasyon sonuçları';
+	@override String summarySub({required Object count}) => '${count} görüntü modu ölçüldü. Her biri için bir rapor kaydedildi.';
+	@override String get useAllGood => 'Geçenlerin hepsini kullan';
+	@override String get used => 'Kullanımda';
+	@override String get usedAll => 'Kalibrasyonlar görüntü modlarına kaydedildi';
+	@override String greys({required Object before, required Object after}) => 'Griler ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Renkler ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ort. ΔE ${deltaE} · beyaz ${nits} nit';
+	@override String get unnamed => 'Home Assistant olmadan';
+	@override String savedFor({required Object mode}) => 'Kalibrasyon ${mode} için kaydedildi';
+	@override String settled({required Object seconds}) => 'Geçişten ${seconds} sn sonra oturdu';
+	@override String notSettled({required Object seconds}) => '${seconds} sn sonra hâlâ değişiyor; yine de ölçüldü';
+	@override String settleFixed({required Object seconds}) => 'Ölçer bunu anlayamadı, bu yüzden ${seconds} sn beklendi';
+	@override String get projectorOff => 'Projektör kapalı: Home Assistant ona ulaşamıyor';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -5125,6 +5182,13 @@ extension on TranslationsTr {
 			'pictureTuning.help.contrast' => 'Karanlık ile aydınlık arasındaki farkı açar veya daraltır. Yalnızca küçük değişiklikler; 0 nötr.',
 			'pictureTuning.help.saturation' => 'Renklerin ne kadar güçlü göründüğü. 0 nötr; küçük adımlarla değiştir.',
 			'pictureTuning.help.gamma' => 'Siyahı veya beyazı kaydırmadan ara tonları açar veya koyulaştırır. 0 nötr.',
+			'pictureTuning.projector.pictureMode' => 'Görüntü modu',
+			'pictureTuning.projector.filmPictureMode' => 'Bu film için görüntü modu',
+			'pictureTuning.projector.calibrationApplied' => 'Kalibrasyon uygulandı',
+			'pictureTuning.projector.notCalibrated' => 'Kalibre edilmedi – düzeltme yok',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant gerekli – görüntü modu değişmedi',
+			'pictureTuning.projector.rowLabel' => 'Projektör görüntü modu',
+			'pictureTuning.projector.help' => 'Projektörün görüntü modunu Home Assistant ile değiştirir; o modun kalibrasyonu da gelir. "Bu film için kaydet" modu bu film için saklar ve bitince geri döner.',
 			'calibration.settingTitle' => 'Projektörü kalibre et',
 			'calibration.settingDescription' => 'Ekranı USB ölçerle ölç ve görüntüyü düzelt',
 			'calibration.calibrate' => 'Kalibre et',
@@ -5178,6 +5242,8 @@ extension on TranslationsTr {
 			'calibration.greyError' => 'Gri ölçek hatası (ΔE)',
 			'calibration.gammaChart' => 'Gama',
 			'calibration.measured' => 'Ölçülen',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'önce',
 			'calibration.after' => 'sonra',
 			'calibration.afterPending' => 'sonra: Doğrula\'ya basın',
@@ -5185,8 +5251,6 @@ extension on TranslationsTr {
 			'calibration.black' => 'Siyah',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Ort. ΔE gri',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Ort. ΔE renk',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => '“${name}” ön ayarına gider',
@@ -5195,7 +5259,6 @@ extension on TranslationsTr {
 			'calibration.use' => 'Bu kalibrasyonu kullan',
 			'calibration.verify' => 'Doğrula',
 			'calibration.discard' => 'Vazgeç',
-			'calibration.saved' => ({required Object name}) => 'Kalibrasyon “${name}” içine kaydedildi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrasyon durdu: ${error}',
 			'calibration.noModel' => 'Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.',
 			'calibration.checklist.subtitle' => 'Her maddeyi işaretlemek için OK\'a bas. Plezy hatırlar, bir dahaki sefere tek basış yeter.',
@@ -5209,7 +5272,7 @@ extension on TranslationsTr {
 			'calibration.checklist.tripodWhy' => 'Ölçer ekranı senin gördüğün gibi görmeli. Gölge düşürmemesi için ışık hüzmesinin dışında tut.',
 			'calibration.checklist.warmWhy' => 'Lazer ısınırken parlaklık ve renk kayar.',
 			'calibration.checklist.presetTitle' => 'Film izlediğin görüntü modunu seç',
-			'calibration.checklist.presetWhy' => 'Kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıç.',
+			'calibration.checklist.presetWhy' => 'Bir kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıçtır. Ölçüm bitene kadar değiştirmeyin.',
 			'calibration.checklist.dynamicTitle' => 'Lazer karartma kapalı',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant\'tan kapatması isteniyor…',
@@ -5230,6 +5293,7 @@ extension on TranslationsTr {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} maddeden ${done} tamam',
 			'calibration.checklist.continueAction' => 'Devam',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menüsü: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Devam\'a bastığınızda Home Assistant bunu kapatır',
 			'calibration.useAnyway' => 'Yine de kullan',
 			'calibration.checks.title' => 'Kontroller',
 			'calibration.checks.ok' => 'Sorun bulunamadı. Düzeltme kullanılabilir.',
@@ -5253,6 +5317,36 @@ extension on TranslationsTr {
 			'calibration.report.save' => 'Raporu kaydet',
 			'calibration.report.saved' => ({required Object path}) => 'Rapor kaydedildi: ${path}',
 			'calibration.report.readings' => 'Tüm ölçümler',
+			'calibration.modes.label' => 'Görüntü modları',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Bu mod (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Bu mod',
+			'calibration.modes.all' => ({required Object count}) => 'Tüm modlar (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Seçilen modlar (${count})',
+			'calibration.modes.pick' => 'Mod seç',
+			'calibration.modes.pickTitle' => 'Kalibre edilecek modlar',
+			'calibration.modes.done' => 'Bitti',
+			'calibration.modes.dimming' => 'Lazer karartma',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Projektör diyor ki: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Mod ${index}/${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Projektör ${mode} moduna geçiyor…',
+			'calibration.modes.settling' => 'Görüntünün oturması bekleniyor…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Projektör ${mode} moduna geri alınıyor…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'Ölçüm sırasında görüntü modu değişti, bu yüzden ${mode} için hiçbir şey kaydedilmedi.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Projektör ${mode} moduna geçmedi, bu yüzden atlandı.',
+			'calibration.modes.summaryTitle' => 'Kalibrasyon sonuçları',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} görüntü modu ölçüldü. Her biri için bir rapor kaydedildi.',
+			'calibration.modes.useAllGood' => 'Geçenlerin hepsini kullan',
+			'calibration.modes.used' => 'Kullanımda',
+			'calibration.modes.usedAll' => 'Kalibrasyonlar görüntü modlarına kaydedildi',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Griler ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Renkler ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ort. ΔE ${deltaE} · beyaz ${nits} nit',
+			'calibration.modes.unnamed' => 'Home Assistant olmadan',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Kalibrasyon ${mode} için kaydedildi',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Geçişten ${seconds} sn sonra oturdu',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} sn sonra hâlâ değişiyor; yine de ölçüldü',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'Ölçer bunu anlayamadı, bu yüzden ${seconds} sn beklendi',
+			'calibration.modes.projectorOff' => 'Projektör kapalı: Home Assistant ona ulaşamıyor',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} üzerindeki kişiler',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} saatine kadar kilitli',
 			'plezyfinPeople.lockedNoTime' => 'Şimdilik kilitli. Daha sonra tekrar deneyin.',

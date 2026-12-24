@@ -2194,6 +2194,7 @@ class _Translations$pictureTuning$zh_Hant extends Translations$pictureTuning$zh 
 	@override String get mostUseful => '最常用';
 	@override String get advanced => '進階';
 	@override late final _Translations$pictureTuning$help$zh_Hant help = _Translations$pictureTuning$help$zh_Hant._(_root);
+	@override late final _Translations$pictureTuning$projector$zh_Hant projector = _Translations$pictureTuning$projector$zh_Hant._(_root);
 }
 
 // Path: calibration
@@ -2271,13 +2272,13 @@ class _Translations$calibration$zh_Hant extends Translations$calibration$zh {
 	@override String get use => '使用此校正';
 	@override String get verify => '驗證';
 	@override String get discard => '放棄';
-	@override String saved({required Object name}) => '校正已儲存到「${name}」';
 	@override String stopped({required Object error}) => '校正已停止：${error}';
 	@override String get noModel => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。';
 	@override late final _Translations$calibration$checklist$zh_Hant checklist = _Translations$calibration$checklist$zh_Hant._(_root);
 	@override String get useAnyway => '仍然使用';
 	@override late final _Translations$calibration$checks$zh_Hant checks = _Translations$calibration$checks$zh_Hant._(_root);
 	@override late final _Translations$calibration$report$zh_Hant report = _Translations$calibration$report$zh_Hant._(_root);
+	@override late final _Translations$calibration$modes$zh_Hant modes = _Translations$calibration$modes$zh_Hant._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3033,6 +3034,22 @@ class _Translations$pictureTuning$help$zh_Hant extends Translations$pictureTunin
 	@override String get gamma => '在不改變黑和白的情況下提亮或壓暗中間調。0 為中性。';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$zh_Hant extends Translations$pictureTuning$projector$zh {
+	_Translations$pictureTuning$projector$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => '畫面模式';
+	@override String get filmPictureMode => '此影片的畫面模式';
+	@override String get calibrationApplied => '已套用校正';
+	@override String get notCalibrated => '未校正 – 無修正';
+	@override String get needsHomeAssistant => '需要 Home Assistant – 畫面模式未變更';
+	@override String get rowLabel => '投影機畫面模式';
+	@override String get help => '透過 Home Assistant 切換投影機的畫面模式，並隨之套用該模式的校正。「為此影片儲存」會為此影片記住該模式，並在結束時切換回來。';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$zh_Hant extends Translations$calibration$checklist$zh {
 	_Translations$calibration$checklist$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3051,7 +3068,7 @@ class _Translations$calibration$checklist$zh_Hant extends Translations$calibrati
 	@override String get tripodWhy => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。';
 	@override String get warmWhy => '雷射預熱期間亮度和顏色會漂移。';
 	@override String get presetTitle => '選擇你看電影用的畫面模式';
-	@override String get presetWhy => '校正只適用於測量時的模式。Reference 是不錯的起點。';
+	@override String get presetWhy => '校正只適用於測量時的模式。建議從 Reference 開始。測量結束前請勿變更。';
 	@override String get dynamicTitle => '關閉雷射調光';
 	@override String get dynamicWhy => 'Dynamic Control 會自行改變亮度，測量結果會出錯。';
 	@override String get dynamicHaWaiting => '正在請 Home Assistant 關閉…';
@@ -3072,6 +3089,7 @@ class _Translations$calibration$checklist$zh_Hant extends Translations$calibrati
 	@override String ticked({required Object done, required Object count}) => '已完成 ${done}/${count}';
 	@override String get continueAction => '繼續';
 	@override String sonyMenu({required Object path}) => 'Sony 選單：${path}';
+	@override String get dynamicHaOnContinue => '按下「繼續」後 Home Assistant 會將其關閉';
 }
 
 // Path: calibration.checks
@@ -3112,6 +3130,45 @@ class _Translations$calibration$report$zh_Hant extends Translations$calibration$
 	@override String get save => '儲存報告';
 	@override String saved({required Object path}) => '報告已儲存：${path}';
 	@override String get readings => '全部讀數';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$zh_Hant extends Translations$calibration$modes$zh {
+	_Translations$calibration$modes$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '畫面模式';
+	@override String thisMode({required Object mode}) => '此模式（${mode}）';
+	@override String get thisModeUnknown => '此模式';
+	@override String all({required Object count}) => '所有模式（${count}）';
+	@override String picked({required Object count}) => '已選模式（${count}）';
+	@override String get pick => '選擇模式';
+	@override String get pickTitle => '要校正的模式';
+	@override String get done => '完成';
+	@override String get dimming => '雷射調光';
+	@override String projectorSays({required Object mode}) => '投影機顯示：${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => '模式 ${index}/${total}：${mode}';
+	@override String switching({required Object mode}) => '正在將投影機切換到 ${mode}…';
+	@override String get settling => '正在等待畫面穩定…';
+	@override String backTo({required Object mode}) => '正在將投影機切回 ${mode}…';
+	@override String changedByHand({required Object mode}) => '測量過程中畫面模式改變了，因此沒有為 ${mode} 儲存任何內容。';
+	@override String switchFailed({required Object mode}) => '投影機未切換到 ${mode}，已略過。';
+	@override String get summaryTitle => '校正結果';
+	@override String summarySub({required Object count}) => '已測量 ${count} 個畫面模式。每個模式都已儲存報告。';
+	@override String get useAllGood => '使用所有通過的';
+	@override String get used => '使用中';
+	@override String get usedAll => '已為各畫面模式儲存校正';
+	@override String greys({required Object before, required Object after}) => '灰階 ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => '色彩 ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}：${date} · 平均 ΔE ${deltaE} · 白 ${nits} 尼特';
+	@override String get unnamed => '不使用 Home Assistant';
+	@override String savedFor({required Object mode}) => '已為 ${mode} 儲存校正';
+	@override String settled({required Object seconds}) => '切換後 ${seconds} 秒穩定';
+	@override String notSettled({required Object seconds}) => '${seconds} 秒後仍在變化，仍進行了測量';
+	@override String settleFixed({required Object seconds}) => '測量儀無法判斷，因此等待了 ${seconds} 秒';
+	@override String get projectorOff => '投影機已關閉：Home Assistant 無法連線';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -5116,6 +5173,13 @@ extension on TranslationsZhHant {
 			'pictureTuning.help.contrast' => '拉大或縮小暗部與亮部的差距。只做小幅調整；0 為中性。',
 			'pictureTuning.help.saturation' => '顏色的濃淡。0 為中性；小步調整。',
 			'pictureTuning.help.gamma' => '在不改變黑和白的情況下提亮或壓暗中間調。0 為中性。',
+			'pictureTuning.projector.pictureMode' => '畫面模式',
+			'pictureTuning.projector.filmPictureMode' => '此影片的畫面模式',
+			'pictureTuning.projector.calibrationApplied' => '已套用校正',
+			'pictureTuning.projector.notCalibrated' => '未校正 – 無修正',
+			'pictureTuning.projector.needsHomeAssistant' => '需要 Home Assistant – 畫面模式未變更',
+			'pictureTuning.projector.rowLabel' => '投影機畫面模式',
+			'pictureTuning.projector.help' => '透過 Home Assistant 切換投影機的畫面模式，並隨之套用該模式的校正。「為此影片儲存」會為此影片記住該模式，並在結束時切換回來。',
 			'calibration.settingTitle' => '校正投影機',
 			'calibration.settingDescription' => '用 USB 校色器量測螢幕並校正畫面',
 			'calibration.calibrate' => '校正',
@@ -5169,6 +5233,8 @@ extension on TranslationsZhHant {
 			'calibration.greyError' => '灰階誤差（ΔE）',
 			'calibration.gammaChart' => '伽瑪',
 			'calibration.measured' => '量測值',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => '之前',
 			'calibration.after' => '之後',
 			'calibration.afterPending' => '之後：請按驗證',
@@ -5176,8 +5242,6 @@ extension on TranslationsZhHant {
 			'calibration.black' => '黑',
 			'calibration.contrast' => '對比',
 			'calibration.avgGreys' => '平均 ΔE 灰階',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => '平均 ΔE 顏色',
 			'calibration.maxError' => '最大 ΔE',
 			'calibration.goesInto' => ({required Object name}) => '寫入預設「${name}」',
@@ -5186,7 +5250,6 @@ extension on TranslationsZhHant {
 			'calibration.use' => '使用此校正',
 			'calibration.verify' => '驗證',
 			'calibration.discard' => '放棄',
-			'calibration.saved' => ({required Object name}) => '校正已儲存到「${name}」',
 			'calibration.stopped' => ({required Object error}) => '校正已停止：${error}',
 			'calibration.noModel' => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。',
 			'calibration.checklist.subtitle' => '按 OK 勾選每一項。Plezy 會記住，下次按一下即可繼續。',
@@ -5200,7 +5263,7 @@ extension on TranslationsZhHant {
 			'calibration.checklist.tripodWhy' => '校色器應以你的視角看螢幕。讓它避開光路，以免投下陰影。',
 			'calibration.checklist.warmWhy' => '雷射預熱期間亮度和顏色會漂移。',
 			'calibration.checklist.presetTitle' => '選擇你看電影用的畫面模式',
-			'calibration.checklist.presetWhy' => '校正只適用於測量時的模式。Reference 是不錯的起點。',
+			'calibration.checklist.presetWhy' => '校正只適用於測量時的模式。建議從 Reference 開始。測量結束前請勿變更。',
 			'calibration.checklist.dynamicTitle' => '關閉雷射調光',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control 會自行改變亮度，測量結果會出錯。',
 			'calibration.checklist.dynamicHaWaiting' => '正在請 Home Assistant 關閉…',
@@ -5221,6 +5284,7 @@ extension on TranslationsZhHant {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '已完成 ${done}/${count}',
 			'calibration.checklist.continueAction' => '繼續',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 選單：${path}',
+			'calibration.checklist.dynamicHaOnContinue' => '按下「繼續」後 Home Assistant 會將其關閉',
 			'calibration.useAnyway' => '仍然使用',
 			'calibration.checks.title' => '檢查',
 			'calibration.checks.ok' => '未發現問題。可以使用此校正。',
@@ -5244,6 +5308,36 @@ extension on TranslationsZhHant {
 			'calibration.report.save' => '儲存報告',
 			'calibration.report.saved' => ({required Object path}) => '報告已儲存：${path}',
 			'calibration.report.readings' => '全部讀數',
+			'calibration.modes.label' => '畫面模式',
+			'calibration.modes.thisMode' => ({required Object mode}) => '此模式（${mode}）',
+			'calibration.modes.thisModeUnknown' => '此模式',
+			'calibration.modes.all' => ({required Object count}) => '所有模式（${count}）',
+			'calibration.modes.picked' => ({required Object count}) => '已選模式（${count}）',
+			'calibration.modes.pick' => '選擇模式',
+			'calibration.modes.pickTitle' => '要校正的模式',
+			'calibration.modes.done' => '完成',
+			'calibration.modes.dimming' => '雷射調光',
+			'calibration.modes.projectorSays' => ({required Object mode}) => '投影機顯示：${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => '模式 ${index}/${total}：${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => '正在將投影機切換到 ${mode}…',
+			'calibration.modes.settling' => '正在等待畫面穩定…',
+			'calibration.modes.backTo' => ({required Object mode}) => '正在將投影機切回 ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => '測量過程中畫面模式改變了，因此沒有為 ${mode} 儲存任何內容。',
+			'calibration.modes.switchFailed' => ({required Object mode}) => '投影機未切換到 ${mode}，已略過。',
+			'calibration.modes.summaryTitle' => '校正結果',
+			'calibration.modes.summarySub' => ({required Object count}) => '已測量 ${count} 個畫面模式。每個模式都已儲存報告。',
+			'calibration.modes.useAllGood' => '使用所有通過的',
+			'calibration.modes.used' => '使用中',
+			'calibration.modes.usedAll' => '已為各畫面模式儲存校正',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => '灰階 ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => '色彩 ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}：${date} · 平均 ΔE ${deltaE} · 白 ${nits} 尼特',
+			'calibration.modes.unnamed' => '不使用 Home Assistant',
+			'calibration.modes.savedFor' => ({required Object mode}) => '已為 ${mode} 儲存校正',
+			'calibration.modes.settled' => ({required Object seconds}) => '切換後 ${seconds} 秒穩定',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} 秒後仍在變化，仍進行了測量',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => '測量儀無法判斷，因此等待了 ${seconds} 秒',
+			'calibration.modes.projectorOff' => '投影機已關閉：Home Assistant 無法連線',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} 上的使用者',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '鎖定至 ${time}',
 			'plezyfinPeople.lockedNoTime' => '暫時已鎖定，請稍後再試。',

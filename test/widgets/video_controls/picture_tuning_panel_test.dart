@@ -5,6 +5,7 @@ import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_catalog.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_controller.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
+import 'package:plezy/services/projector/projector_link.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/video_controls/sheets/picture_tuning_panel.dart';
@@ -25,13 +26,20 @@ void main() {
     WidgetTester tester, {
     VoidCallback? onCalibrate,
     String? Function()? itemKey,
+    ProjectorLink? projector,
   }) async {
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     final player = FakeTuningPlayer();
-    final controller = PictureTuningController(player: player, settings: settings, itemKey: itemKey)..attach();
+    final controller = PictureTuningController(
+      player: player,
+      settings: settings,
+      itemKey: itemKey,
+      projector: projector,
+      onNotice: projector == null ? null : ({required label, required value, note}) {},
+    )..attach();
     addTearDown(controller.dispose);
     await tester.runAsync(() async {
       await player.loadFile();
@@ -294,5 +302,49 @@ void main() {
     await tester.pump();
     expect(state.edits, {'target-peak': '200'});
     expect(find.text('200 nits'), findsOneWidget);
+  });
+
+  testWidgets('the picture mode row switches the projector and Save for this film keeps the mode (PLAN_SHA_105)', (
+    tester,
+  ) async {
+    const modes = ['Reference', 'Cinema Film 2', 'Bright Cinema'];
+    final asked = <Map<String, dynamic>>[];
+    final link = ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {});
+    link
+      ..attach(
+        send: (request) {
+          asked.add(request);
+          Future<void>.microtask(() => link.handle({'pictureMode': request['pictureMode'], 'pictureModes': modes}));
+        },
+        connected: () => true,
+      )
+      ..handle({'pictureMode': 'Bright Cinema', 'pictureModes': modes});
+    await open(tester, itemKey: () => 'server-1:close-encounters', projector: link);
+    final row = find.byKey(const ValueKey('picture-tuning-projector-mode'));
+    expect(row, findsOneWidget);
+    expect(find.descendant(of: row, matching: find.textContaining('Bright Cinema')), findsOneWidget);
+
+    final state = tester.state<PictureTuningPanelState>(find.byType(PictureTuningPanel));
+    await tester.runAsync(() => state.stepProjectorMode(-1));
+    await tester.pump();
+    expect(asked.single, {'pictureMode': 'Cinema Film 2'});
+    expect(link.pictureMode, 'Cinema Film 2');
+
+    await tester.runAsync(state.saveForFilm);
+    await tester.pump();
+    expect(settings.read(SettingsService.filmProjectorModes).modeFor('server-1:close-encounters'), 'Cinema Film 2');
+
+    await tester.runAsync(state.forgetFilm);
+    await tester.pump();
+    expect(settings.read(SettingsService.filmProjectorModes).modeFor('server-1:close-encounters'), isNull);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('no picture mode row without Home Assistant', (tester) async {
+    await open(
+      tester,
+      projector: ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {}),
+    );
+    expect(find.byKey(const ValueKey('picture-tuning-projector-mode')), findsNothing);
   });
 }

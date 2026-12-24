@@ -8,6 +8,7 @@ import '../../models/companion_remote/remote_command.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/key_event_simulator.dart';
 import '../calibration/calibration_remote.dart';
+import '../projector/projector_link.dart';
 import '../picture_tuning/picture_tuning_remote.dart';
 
 class CompanionRemoteReceiver {
@@ -172,6 +173,9 @@ class CompanionRemoteReceiver {
       case RemoteCommandType.calibrationProjector:
         CalibrationRemote.instance.handle(command.data);
 
+      case RemoteCommandType.projectorState:
+        ProjectorLink.instance.handle(command.data);
+
       case RemoteCommandType.ping:
       case RemoteCommandType.pong:
       case RemoteCommandType.ack:
@@ -181,6 +185,7 @@ class CompanionRemoteReceiver {
       case RemoteCommandType.playMediaResult:
       case RemoteCommandType.pictureTuningState:
       case RemoteCommandType.calibrationState:
+      case RemoteCommandType.projectorSet:
         break;
 
       default:
@@ -208,7 +213,10 @@ bool _isViewerInput(RemoteCommandType type) => switch (type) {
   RemoteCommandType.pictureTuningState ||
   // The calibration's projector talk is between Plezy and Home Assistant.
   RemoteCommandType.calibrationState ||
-  RemoteCommandType.calibrationProjector => false,
+  RemoteCommandType.calibrationProjector ||
+  // So is the projector's picture mode (PLAN_SHA_105).
+  RemoteCommandType.projectorState ||
+  RemoteCommandType.projectorSet => false,
   RemoteCommandType.dpadUp ||
   RemoteCommandType.dpadDown ||
   RemoteCommandType.dpadLeft ||

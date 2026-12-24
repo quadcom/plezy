@@ -30,7 +30,11 @@ void main() {
       // Plezy pushes 44, ha-plezy answers with 45.
       expect(RemoteCommandType.calibrationState.index, 44);
       expect(RemoteCommandType.calibrationProjector.index, 45);
-      expect(RemoteCommandType.calibrationProjector.index, RemoteCommandType.values.length - 1);
+      // The projector's picture mode (PLAN_SHA_105): ha-plezy pushes 46,
+      // Plezy asks for a change with 47.
+      expect(RemoteCommandType.projectorState.index, 46);
+      expect(RemoteCommandType.projectorSet.index, 47);
+      expect(RemoteCommandType.projectorSet.index, RemoteCommandType.values.length - 1);
     });
 
     test('round-trips through JSON with its payload', () {

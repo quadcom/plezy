@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$bg extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Най-полезни';
 	@override String get advanced => 'Разширени';
 	@override late final _Translations$pictureTuning$help$bg help = _Translations$pictureTuning$help$bg._(_root);
+	@override late final _Translations$pictureTuning$projector$bg projector = _Translations$pictureTuning$projector$bg._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$bg extends Translations$calibration$en {
 	@override String get use => 'Използвай това калибриране';
 	@override String get verify => 'Проверка';
 	@override String get discard => 'Отхвърляне';
-	@override String saved({required Object name}) => 'Калибрирането е запазено в „${name}“';
 	@override String stopped({required Object error}) => 'Калибрирането е спряно: ${error}';
 	@override String get noModel => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.';
 	@override late final _Translations$calibration$checklist$bg checklist = _Translations$calibration$checklist$bg._(_root);
 	@override String get useAnyway => 'Използвай въпреки това';
 	@override late final _Translations$calibration$checks$bg checks = _Translations$calibration$checks$bg._(_root);
 	@override late final _Translations$calibration$report$bg report = _Translations$calibration$report$bg._(_root);
+	@override late final _Translations$calibration$modes$bg modes = _Translations$calibration$modes$bg._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$bg extends Translations$pictureTuning$hel
 	@override String get gamma => 'Изсветлява или затъмнява средните тонове, без да мести черното и бялото. 0 е неутрално.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$bg extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Режим на картината';
+	@override String get filmPictureMode => 'Режим на картината за този филм';
+	@override String get calibrationApplied => 'Калибрирането е приложено';
+	@override String get notCalibrated => 'Не е калибриран – без корекция';
+	@override String get needsHomeAssistant => 'Нужен е Home Assistant – режимът не е сменен';
+	@override String get rowLabel => 'Режим на картината на проектора';
+	@override String get help => 'Сменя режима на картината на проектора чрез Home Assistant; калибрирането на този режим следва. „Запази за този филм“ пази режима за филма и връща предишния накрая.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$bg extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$bg extends Translations$calibration$ch
 	@override String get tripodWhy => 'Измервателят трябва да вижда екрана като вас. Дръжте го извън лъча, за да не хвърля сянка.';
 	@override String get warmWhy => 'Яркостта и цветът се менят, докато лазерът загрява.';
 	@override String get presetTitle => 'Изберете режима на картината, в който гледате филми';
-	@override String get presetWhy => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало.';
+	@override String get presetWhy => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало. Не го сменяйте до края на измерването.';
 	@override String get dynamicTitle => 'Затъмняването на лазера изключено';
 	@override String get dynamicWhy => 'Dynamic Control сам променя яркостта, така че измерванията биха били грешни.';
 	@override String get dynamicHaWaiting => 'Home Assistant е помолен да го изключи…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$bg extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} от ${count} готови';
 	@override String get continueAction => 'Продължи';
 	@override String sonyMenu({required Object path}) => 'Меню на Sony: ${path}';
+	@override String get dynamicHaOnContinue => 'Home Assistant ще го изключи, когато натиснете „Продължи“';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$bg extends Translations$calibration$repor
 	@override String get save => 'Запази отчета';
 	@override String saved({required Object path}) => 'Отчетът е запазен: ${path}';
 	@override String get readings => 'Всички измервания';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$bg extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Режими на картината';
+	@override String thisMode({required Object mode}) => 'Този режим (${mode})';
+	@override String get thisModeUnknown => 'Този режим';
+	@override String all({required Object count}) => 'Всички режими (${count})';
+	@override String picked({required Object count}) => 'Избрани режими (${count})';
+	@override String get pick => 'Избор на режими';
+	@override String get pickTitle => 'Режими за калибриране';
+	@override String get done => 'Готово';
+	@override String get dimming => 'Затъмняване на лазера';
+	@override String projectorSays({required Object mode}) => 'Проекторът казва: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Режим ${index} от ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'Проекторът се превключва на ${mode}…';
+	@override String get settling => 'Изчакване картината да се стабилизира…';
+	@override String backTo({required Object mode}) => 'Връщане на проектора към ${mode}…';
+	@override String changedByHand({required Object mode}) => 'Режимът на картината се смени по време на измерването, затова за ${mode} нищо не е запазено.';
+	@override String switchFailed({required Object mode}) => 'Проекторът не превключи на ${mode}, затова е пропуснат.';
+	@override String get summaryTitle => 'Резултати от калибрирането';
+	@override String summarySub({required Object count}) => 'Измерени режими: ${count}. За всеки е запазен отчет.';
+	@override String get useAllGood => 'Използвай всички успешни';
+	@override String get used => 'Използва се';
+	@override String get usedAll => 'Калибриранията са запазени за техните режими';
+	@override String greys({required Object before, required Object after}) => 'Сиви ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Цветове ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ср. ΔE ${deltaE} · бяло ${nits} нита';
+	@override String get unnamed => 'Без Home Assistant';
+	@override String savedFor({required Object mode}) => 'Калибрирането е запазено за ${mode}';
+	@override String settled({required Object seconds}) => 'Стабилна ${seconds} s след превключването';
+	@override String notSettled({required Object seconds}) => 'Все още се променя след ${seconds} s; измерено въпреки това';
+	@override String settleFixed({required Object seconds}) => 'Уредът не можа да го отчете, затова изчака ${seconds} s';
+	@override String get projectorOff => 'Проекторът е изключен: Home Assistant не го достига';
 }
 
 /// The flat map containing all translations for locale <bg>.
@@ -5125,6 +5182,13 @@ extension on TranslationsBg {
 			'pictureTuning.help.contrast' => 'Увеличава или намалява разликата между тъмно и светло. Само малки промени; 0 е неутрално.',
 			'pictureTuning.help.saturation' => 'Колко наситени изглеждат цветовете. 0 е неутрално; променяйте на малки стъпки.',
 			'pictureTuning.help.gamma' => 'Изсветлява или затъмнява средните тонове, без да мести черното и бялото. 0 е неутрално.',
+			'pictureTuning.projector.pictureMode' => 'Режим на картината',
+			'pictureTuning.projector.filmPictureMode' => 'Режим на картината за този филм',
+			'pictureTuning.projector.calibrationApplied' => 'Калибрирането е приложено',
+			'pictureTuning.projector.notCalibrated' => 'Не е калибриран – без корекция',
+			'pictureTuning.projector.needsHomeAssistant' => 'Нужен е Home Assistant – режимът не е сменен',
+			'pictureTuning.projector.rowLabel' => 'Режим на картината на проектора',
+			'pictureTuning.projector.help' => 'Сменя режима на картината на проектора чрез Home Assistant; калибрирането на този режим следва. „Запази за този филм“ пази режима за филма и връща предишния накрая.',
 			'calibration.settingTitle' => 'Калибриране на проектора',
 			'calibration.settingDescription' => 'Измерване на екрана с USB уред и коригиране на картината',
 			'calibration.calibrate' => 'Калибриране',
@@ -5178,6 +5242,8 @@ extension on TranslationsBg {
 			'calibration.greyError' => 'Грешка в сивата скала (ΔE)',
 			'calibration.gammaChart' => 'Гама',
 			'calibration.measured' => 'Измерено',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'преди',
 			'calibration.after' => 'след',
 			'calibration.afterPending' => 'след: натиснете Проверка',
@@ -5185,8 +5251,6 @@ extension on TranslationsBg {
 			'calibration.black' => 'Черно',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Ср. ΔE сиви',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'Ср. ΔE цветове',
 			'calibration.maxError' => 'Макс. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Отива в профил „${name}“',
@@ -5195,7 +5259,6 @@ extension on TranslationsBg {
 			'calibration.use' => 'Използвай това калибриране',
 			'calibration.verify' => 'Проверка',
 			'calibration.discard' => 'Отхвърляне',
-			'calibration.saved' => ({required Object name}) => 'Калибрирането е запазено в „${name}“',
 			'calibration.stopped' => ({required Object error}) => 'Калибрирането е спряно: ${error}',
 			'calibration.noModel' => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.',
 			'calibration.checklist.subtitle' => 'Натиснете OK, за да отметнете всяка точка. Plezy помни, така че следващия път стига едно натискане.',
@@ -5209,7 +5272,7 @@ extension on TranslationsBg {
 			'calibration.checklist.tripodWhy' => 'Измервателят трябва да вижда екрана като вас. Дръжте го извън лъча, за да не хвърля сянка.',
 			'calibration.checklist.warmWhy' => 'Яркостта и цветът се менят, докато лазерът загрява.',
 			'calibration.checklist.presetTitle' => 'Изберете режима на картината, в който гледате филми',
-			'calibration.checklist.presetWhy' => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало.',
+			'calibration.checklist.presetWhy' => 'Калибрирането важи само за режима, в който е измерено. Reference е добро начало. Не го сменяйте до края на измерването.',
 			'calibration.checklist.dynamicTitle' => 'Затъмняването на лазера изключено',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control сам променя яркостта, така че измерванията биха били грешни.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant е помолен да го изключи…',
@@ -5230,6 +5293,7 @@ extension on TranslationsBg {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} от ${count} готови',
 			'calibration.checklist.continueAction' => 'Продължи',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Меню на Sony: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'Home Assistant ще го изключи, когато натиснете „Продължи“',
 			'calibration.useAnyway' => 'Използвай въпреки това',
 			'calibration.checks.title' => 'Проверки',
 			'calibration.checks.ok' => 'Няма открити проблеми. Корекцията може да се използва.',
@@ -5253,6 +5317,36 @@ extension on TranslationsBg {
 			'calibration.report.save' => 'Запази отчета',
 			'calibration.report.saved' => ({required Object path}) => 'Отчетът е запазен: ${path}',
 			'calibration.report.readings' => 'Всички измервания',
+			'calibration.modes.label' => 'Режими на картината',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Този режим (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Този режим',
+			'calibration.modes.all' => ({required Object count}) => 'Всички режими (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Избрани режими (${count})',
+			'calibration.modes.pick' => 'Избор на режими',
+			'calibration.modes.pickTitle' => 'Режими за калибриране',
+			'calibration.modes.done' => 'Готово',
+			'calibration.modes.dimming' => 'Затъмняване на лазера',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'Проекторът казва: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Режим ${index} от ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'Проекторът се превключва на ${mode}…',
+			'calibration.modes.settling' => 'Изчакване картината да се стабилизира…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'Връщане на проектора към ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'Режимът на картината се смени по време на измерването, затова за ${mode} нищо не е запазено.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'Проекторът не превключи на ${mode}, затова е пропуснат.',
+			'calibration.modes.summaryTitle' => 'Резултати от калибрирането',
+			'calibration.modes.summarySub' => ({required Object count}) => 'Измерени режими: ${count}. За всеки е запазен отчет.',
+			'calibration.modes.useAllGood' => 'Използвай всички успешни',
+			'calibration.modes.used' => 'Използва се',
+			'calibration.modes.usedAll' => 'Калибриранията са запазени за техните режими',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Сиви ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Цветове ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ср. ΔE ${deltaE} · бяло ${nits} нита',
+			'calibration.modes.unnamed' => 'Без Home Assistant',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Калибрирането е запазено за ${mode}',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Стабилна ${seconds} s след превключването',
+			'calibration.modes.notSettled' => ({required Object seconds}) => 'Все още се променя след ${seconds} s; измерено въпреки това',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'Уредът не можа да го отчете, затова изчака ${seconds} s',
+			'calibration.modes.projectorOff' => 'Проекторът е изключен: Home Assistant не го достига',
 			'plezyfinPeople.title' => ({required Object server}) => 'Хора в ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Заключено до ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Засега е заключено. Опитайте по-късно.',

@@ -2217,6 +2217,15 @@
       "contrast": "Øker eller minsker avstanden mellom mørkt og lyst. Bare små endringer; 0 er nøytralt.",
       "saturation": "Hvor sterke fargene ser ut. 0 er nøytralt; endre i små steg.",
       "gamma": "Gjør mellomtoner lysere eller mørkere uten å flytte svart eller hvitt. 0 er nøytralt."
+    },
+    "projector": {
+      "pictureMode": "Bildemodus",
+      "filmPictureMode": "Bildemodus for denne filmen",
+      "calibrationApplied": "Kalibrering brukt",
+      "notCalibrated": "Ikke kalibrert – ingen korrigering",
+      "needsHomeAssistant": "Trenger Home Assistant – bildemodus ikke endret",
+      "rowLabel": "Projektorens bildemodus",
+      "help": "Bytter projektorens bildemodus via Home Assistant; kalibreringen for den modusen følger med. «Lagre for denne filmen» beholder modusen for filmen og bytter tilbake når den stopper."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Bruk denne kalibreringen",
     "verify": "Kontroller",
     "discard": "Forkast",
-    "saved": "Kalibrering lagret i «${name}»",
     "stopped": "Kalibrering stoppet: ${error}",
     "noModel": "Målingene beskriver ikke skjermen. Sjekk hvor måleren peker, og prøv igjen.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Måleren skal se skjermen slik du gjør. Hold den utenfor lysstrålen så den ikke kaster skygge.",
       "warmWhy": "Lysstyrke og farge driver mens laseren blir varm.",
       "presetTitle": "Velg bildemodusen du ser film i",
-      "presetWhy": "En kalibrering passer bare modusen den ble målt i. Reference er en god start.",
+      "presetWhy": "En kalibrering passer bare til modusen den ble målt i. Reference er en god start. Ikke endre den før målingen er ferdig.",
       "dynamicTitle": "Laserdemping av",
       "dynamicWhy": "Dynamic Control endrer lysstyrken selv, så målingene ville blitt feil.",
       "dynamicHaWaiting": "Ber Home Assistant om å slå den av…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "av",
       "ticked": "${done} av ${count} ferdig",
       "continueAction": "Fortsett",
-      "sonyMenu": "Sony-meny: ${path}"
+      "sonyMenu": "Sony-meny: ${path}",
+      "dynamicHaOnContinue": "Home Assistant slår dette av når du trykker Fortsett"
     },
     "useAnyway": "Bruk likevel",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Lagre rapport",
       "saved": "Rapport lagret: ${path}",
       "readings": "Alle målinger"
+    },
+    "modes": {
+      "label": "Bildemoduser",
+      "thisMode": "Denne modusen (${mode})",
+      "thisModeUnknown": "Denne modusen",
+      "all": "Alle moduser (${count})",
+      "picked": "Valgte moduser (${count})",
+      "pick": "Velg moduser",
+      "pickTitle": "Moduser som skal kalibreres",
+      "done": "Ferdig",
+      "dimming": "Laserdemping",
+      "projectorSays": "Projektoren sier: ${mode}",
+      "runOf": "Modus ${index} av ${total}: ${mode}",
+      "switching": "Bytter projektoren til ${mode}…",
+      "settling": "Venter på at bildet stabiliserer seg…",
+      "backTo": "Setter projektoren tilbake til ${mode}…",
+      "changedByHand": "Bildemodusen ble endret under målingen, så ingenting ble lagret for ${mode}.",
+      "switchFailed": "Projektoren byttet ikke til ${mode}, så den ble hoppet over.",
+      "summaryTitle": "Kalibreringsresultater",
+      "summarySub": "${count} bildemoduser målt. En rapport ble lagret for hver.",
+      "useAllGood": "Bruk alle som besto",
+      "used": "I bruk",
+      "usedAll": "Kalibreringer lagret for bildemodusene sine",
+      "greys": "Gråtoner ${before} → ${after}",
+      "colours": "Farger ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · snitt ΔE ${deltaE} · hvit ${nits} nits",
+      "unnamed": "Uten Home Assistant",
+      "savedFor": "Kalibrering lagret for ${mode}",
+      "settled": "Stabilt ${seconds} s etter byttet",
+      "notSettled": "Endrer seg fortsatt etter ${seconds} s; målt likevel",
+      "settleFixed": "Måleren kunne ikke se det, så det ble ventet ${seconds} s",
+      "projectorOff": "Projektoren er av: Home Assistant når den ikke"
     }
   },
   "plezyfinPeople": {

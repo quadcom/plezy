@@ -15,6 +15,17 @@ abstract class PatchDisplay {
   Future<void> show(CalibrationPatch patch, double windowPercent);
 }
 
+/// How long the projector took to settle after a picture-mode change.
+class SettleResult {
+  const SettleResult({required this.elapsed, required this.settled, required this.luminance});
+
+  final Duration elapsed;
+
+  /// False when it was still changing at the time limit (measured anyway).
+  final bool settled;
+  final double luminance;
+}
+
 class CalibrationCancelled implements Exception {
   const CalibrationCancelled();
 }
@@ -149,6 +160,42 @@ class CalibrationRunner {
       log?.call('Calibration read ${patch.id}: readings never agreed, kept the median');
     }
     return kept;
+  }
+
+  /// After a projector picture-mode change (PLAN_SHA_105): shows a white
+  /// patch and reads it every [interval] until [steadyReads] readings in a row
+  /// sit within [tolerance] of their mean, or [maxWait] passes. The projector
+  /// can't say when it has settled, so the meter decides.
+  Future<SettleResult> waitUntilSteady(
+    double window, {
+    Duration interval = const Duration(seconds: 3),
+    int steadyReads = 3,
+    double tolerance = 0.01,
+    Duration maxWait = const Duration(seconds: 120),
+    DateTime Function() clock = DateTime.now,
+  }) async {
+    final white = PatchSet.quick.patches.first;
+    _check();
+    await display.show(white, window);
+    meter.onPatch(white.rgb, window);
+    final started = clock();
+    final ys = <double>[];
+    while (true) {
+      _check();
+      final xyz = await meter.read();
+      ys.add(xyz.y);
+      final elapsed = clock().difference(started);
+      log?.call('Calibration settle read #${ys.length} after ${elapsed.inSeconds} s: Y ${xyz.y.toStringAsFixed(3)}');
+      if (ys.length >= steadyReads) {
+        final last = ys.sublist(ys.length - steadyReads);
+        final mean = last.reduce((a, b) => a + b) / last.length;
+        if (mean > 0 && last.every((y) => (y - mean).abs() <= mean * tolerance)) {
+          return SettleResult(elapsed: elapsed, settled: true, luminance: mean);
+        }
+      }
+      if (elapsed >= maxWait) return SettleResult(elapsed: elapsed, settled: false, luminance: xyz.y);
+      await Future<void>.delayed(interval);
+    }
   }
 
   Future<AimResult> aimCheck({void Function(int windowPercent, double luminance)? onReading}) async {

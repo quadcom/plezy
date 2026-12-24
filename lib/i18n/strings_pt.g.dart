@@ -2201,6 +2201,7 @@ class _Translations$pictureTuning$pt extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'Mais úteis';
 	@override String get advanced => 'Avançado';
 	@override late final _Translations$pictureTuning$help$pt help = _Translations$pictureTuning$help$pt._(_root);
+	@override late final _Translations$pictureTuning$projector$pt projector = _Translations$pictureTuning$projector$pt._(_root);
 }
 
 // Path: calibration
@@ -2278,13 +2279,13 @@ class _Translations$calibration$pt extends Translations$calibration$en {
 	@override String get use => 'Usar esta calibração';
 	@override String get verify => 'Verificar';
 	@override String get discard => 'Descartar';
-	@override String saved({required Object name}) => 'Calibração guardada em «${name}»';
 	@override String stopped({required Object error}) => 'Calibração parada: ${error}';
 	@override String get noModel => 'As leituras não descrevem o ecrã. Verifica para onde aponta o medidor e tenta de novo.';
 	@override late final _Translations$calibration$checklist$pt checklist = _Translations$calibration$checklist$pt._(_root);
 	@override String get useAnyway => 'Usar mesmo assim';
 	@override late final _Translations$calibration$checks$pt checks = _Translations$calibration$checks$pt._(_root);
 	@override late final _Translations$calibration$report$pt report = _Translations$calibration$report$pt._(_root);
+	@override late final _Translations$calibration$modes$pt modes = _Translations$calibration$modes$pt._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3042,6 +3043,22 @@ class _Translations$pictureTuning$help$pt extends Translations$pictureTuning$hel
 	@override String get gamma => 'Clareia ou escurece os tons médios sem mexer no preto nem no branco. 0 é neutro.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$pt extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => 'Modo de imagem';
+	@override String get filmPictureMode => 'Modo de imagem para este filme';
+	@override String get calibrationApplied => 'Calibração aplicada';
+	@override String get notCalibrated => 'Não calibrado – sem correção';
+	@override String get needsHomeAssistant => 'Requer o Home Assistant – modo de imagem não alterado';
+	@override String get rowLabel => 'Modo de imagem do projetor';
+	@override String get help => 'Muda o modo de imagem do projetor pelo Home Assistant; a calibração desse modo acompanha. "Guardar para este filme" mantém o modo para este filme e volta atrás no fim.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$pt extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$pt._(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3060,7 +3077,7 @@ class _Translations$calibration$checklist$pt extends Translations$calibration$ch
 	@override String get tripodWhy => 'O medidor deve ver o ecrã como você. Mantenha-o fora do feixe de luz para não fazer sombra.';
 	@override String get warmWhy => 'O brilho e a cor variam enquanto o laser aquece.';
 	@override String get presetTitle => 'Escolha o modo de imagem em que vê filmes';
-	@override String get presetWhy => 'Uma calibração só serve para o modo em que foi medida. Reference é um bom início.';
+	@override String get presetWhy => 'Uma calibração só serve para o modo em que foi medida. Reference é um bom começo. Não o mude até a medição terminar.';
 	@override String get dynamicTitle => 'Escurecimento do laser desligado';
 	@override String get dynamicWhy => 'O Dynamic Control muda o brilho sozinho, por isso as leituras ficariam erradas.';
 	@override String get dynamicHaWaiting => 'A pedir ao Home Assistant para desligar…';
@@ -3081,6 +3098,7 @@ class _Translations$calibration$checklist$pt extends Translations$calibration$ch
 	@override String ticked({required Object done, required Object count}) => '${done} de ${count} feitos';
 	@override String get continueAction => 'Continuar';
 	@override String sonyMenu({required Object path}) => 'Menu Sony: ${path}';
+	@override String get dynamicHaOnContinue => 'O Home Assistant desliga isto quando carregar em Continuar';
 }
 
 // Path: calibration.checks
@@ -3121,6 +3139,45 @@ class _Translations$calibration$report$pt extends Translations$calibration$repor
 	@override String get save => 'Guardar relatório';
 	@override String saved({required Object path}) => 'Relatório guardado: ${path}';
 	@override String get readings => 'Todas as leituras';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$pt extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Modos de imagem';
+	@override String thisMode({required Object mode}) => 'Este modo (${mode})';
+	@override String get thisModeUnknown => 'Este modo';
+	@override String all({required Object count}) => 'Todos os modos (${count})';
+	@override String picked({required Object count}) => 'Modos escolhidos (${count})';
+	@override String get pick => 'Escolher modos';
+	@override String get pickTitle => 'Modos a calibrar';
+	@override String get done => 'Concluído';
+	@override String get dimming => 'Atenuação do laser';
+	@override String projectorSays({required Object mode}) => 'O projetor indica: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'Modo ${index} de ${total}: ${mode}';
+	@override String switching({required Object mode}) => 'A mudar o projetor para ${mode}…';
+	@override String get settling => 'A aguardar que a imagem estabilize…';
+	@override String backTo({required Object mode}) => 'A repor o projetor em ${mode}…';
+	@override String changedByHand({required Object mode}) => 'O modo de imagem mudou durante a medição, por isso nada foi guardado para ${mode}.';
+	@override String switchFailed({required Object mode}) => 'O projetor não mudou para ${mode}, por isso foi ignorado.';
+	@override String get summaryTitle => 'Resultados da calibração';
+	@override String summarySub({required Object count}) => '${count} modos de imagem medidos. Foi guardado um relatório para cada um.';
+	@override String get useAllGood => 'Usar todos os aprovados';
+	@override String get used => 'Em uso';
+	@override String get usedAll => 'Calibrações guardadas para os seus modos de imagem';
+	@override String greys({required Object before, required Object after}) => 'Cinzentos ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => 'Cores ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ΔE médio ${deltaE} · branco ${nits} nits';
+	@override String get unnamed => 'Sem Home Assistant';
+	@override String savedFor({required Object mode}) => 'Calibração guardada para ${mode}';
+	@override String settled({required Object seconds}) => 'Estável ${seconds} s após a mudança';
+	@override String notSettled({required Object seconds}) => 'Ainda a mudar após ${seconds} s; medido na mesma';
+	@override String settleFixed({required Object seconds}) => 'O medidor não conseguiu detetar, por isso esperou ${seconds} s';
+	@override String get projectorOff => 'O projetor está desligado: o Home Assistant não o alcança';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5125,6 +5182,13 @@ extension on TranslationsPt {
 			'pictureTuning.help.contrast' => 'Aumenta ou diminui a distância entre escuro e claro. Só mudanças pequenas; 0 é neutro.',
 			'pictureTuning.help.saturation' => 'A intensidade das cores. 0 é neutro; mude em passos pequenos.',
 			'pictureTuning.help.gamma' => 'Clareia ou escurece os tons médios sem mexer no preto nem no branco. 0 é neutro.',
+			'pictureTuning.projector.pictureMode' => 'Modo de imagem',
+			'pictureTuning.projector.filmPictureMode' => 'Modo de imagem para este filme',
+			'pictureTuning.projector.calibrationApplied' => 'Calibração aplicada',
+			'pictureTuning.projector.notCalibrated' => 'Não calibrado – sem correção',
+			'pictureTuning.projector.needsHomeAssistant' => 'Requer o Home Assistant – modo de imagem não alterado',
+			'pictureTuning.projector.rowLabel' => 'Modo de imagem do projetor',
+			'pictureTuning.projector.help' => 'Muda o modo de imagem do projetor pelo Home Assistant; a calibração desse modo acompanha. "Guardar para este filme" mantém o modo para este filme e volta atrás no fim.',
 			'calibration.settingTitle' => 'Calibrar projetor',
 			'calibration.settingDescription' => 'Mede o ecrã com um medidor USB e corrige a imagem',
 			'calibration.calibrate' => 'Calibrar',
@@ -5178,6 +5242,8 @@ extension on TranslationsPt {
 			'calibration.greyError' => 'Erro de cinzentos (ΔE)',
 			'calibration.gammaChart' => 'Gama',
 			'calibration.measured' => 'Medido',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => 'antes',
 			'calibration.after' => 'depois',
 			'calibration.afterPending' => 'depois: carrega em Verificar',
@@ -5185,8 +5251,6 @@ extension on TranslationsPt {
 			'calibration.black' => 'Preto',
 			'calibration.contrast' => 'Contraste',
 			'calibration.avgGreys' => 'ΔE médio cinzentos',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => 'ΔE médio cores',
 			'calibration.maxError' => 'ΔE máx.',
 			'calibration.goesInto' => ({required Object name}) => 'Vai para a predefinição «${name}»',
@@ -5195,7 +5259,6 @@ extension on TranslationsPt {
 			'calibration.use' => 'Usar esta calibração',
 			'calibration.verify' => 'Verificar',
 			'calibration.discard' => 'Descartar',
-			'calibration.saved' => ({required Object name}) => 'Calibração guardada em «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Calibração parada: ${error}',
 			'calibration.noModel' => 'As leituras não descrevem o ecrã. Verifica para onde aponta o medidor e tenta de novo.',
 			'calibration.checklist.subtitle' => 'Prima OK para marcar cada item. O Plezy lembra-se: da próxima vez basta um toque.',
@@ -5209,7 +5272,7 @@ extension on TranslationsPt {
 			'calibration.checklist.tripodWhy' => 'O medidor deve ver o ecrã como você. Mantenha-o fora do feixe de luz para não fazer sombra.',
 			'calibration.checklist.warmWhy' => 'O brilho e a cor variam enquanto o laser aquece.',
 			'calibration.checklist.presetTitle' => 'Escolha o modo de imagem em que vê filmes',
-			'calibration.checklist.presetWhy' => 'Uma calibração só serve para o modo em que foi medida. Reference é um bom início.',
+			'calibration.checklist.presetWhy' => 'Uma calibração só serve para o modo em que foi medida. Reference é um bom começo. Não o mude até a medição terminar.',
 			'calibration.checklist.dynamicTitle' => 'Escurecimento do laser desligado',
 			'calibration.checklist.dynamicWhy' => 'O Dynamic Control muda o brilho sozinho, por isso as leituras ficariam erradas.',
 			'calibration.checklist.dynamicHaWaiting' => 'A pedir ao Home Assistant para desligar…',
@@ -5230,6 +5293,7 @@ extension on TranslationsPt {
 			'calibration.checklist.ticked' => ({required Object done, required Object count}) => '${done} de ${count} feitos',
 			'calibration.checklist.continueAction' => 'Continuar',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Menu Sony: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => 'O Home Assistant desliga isto quando carregar em Continuar',
 			'calibration.useAnyway' => 'Usar mesmo assim',
 			'calibration.checks.title' => 'Verificações',
 			'calibration.checks.ok' => 'Nenhum problema encontrado. A correção pode ser usada.',
@@ -5253,6 +5317,36 @@ extension on TranslationsPt {
 			'calibration.report.save' => 'Guardar relatório',
 			'calibration.report.saved' => ({required Object path}) => 'Relatório guardado: ${path}',
 			'calibration.report.readings' => 'Todas as leituras',
+			'calibration.modes.label' => 'Modos de imagem',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'Este modo (${mode})',
+			'calibration.modes.thisModeUnknown' => 'Este modo',
+			'calibration.modes.all' => ({required Object count}) => 'Todos os modos (${count})',
+			'calibration.modes.picked' => ({required Object count}) => 'Modos escolhidos (${count})',
+			'calibration.modes.pick' => 'Escolher modos',
+			'calibration.modes.pickTitle' => 'Modos a calibrar',
+			'calibration.modes.done' => 'Concluído',
+			'calibration.modes.dimming' => 'Atenuação do laser',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'O projetor indica: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'Modo ${index} de ${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'A mudar o projetor para ${mode}…',
+			'calibration.modes.settling' => 'A aguardar que a imagem estabilize…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'A repor o projetor em ${mode}…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => 'O modo de imagem mudou durante a medição, por isso nada foi guardado para ${mode}.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'O projetor não mudou para ${mode}, por isso foi ignorado.',
+			'calibration.modes.summaryTitle' => 'Resultados da calibração',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} modos de imagem medidos. Foi guardado um relatório para cada um.',
+			'calibration.modes.useAllGood' => 'Usar todos os aprovados',
+			'calibration.modes.used' => 'Em uso',
+			'calibration.modes.usedAll' => 'Calibrações guardadas para os seus modos de imagem',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Cinzentos ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Cores ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · ΔE médio ${deltaE} · branco ${nits} nits',
+			'calibration.modes.unnamed' => 'Sem Home Assistant',
+			'calibration.modes.savedFor' => ({required Object mode}) => 'Calibração guardada para ${mode}',
+			'calibration.modes.settled' => ({required Object seconds}) => 'Estável ${seconds} s após a mudança',
+			'calibration.modes.notSettled' => ({required Object seconds}) => 'Ainda a mudar após ${seconds} s; medido na mesma',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'O medidor não conseguiu detetar, por isso esperou ${seconds} s',
+			'calibration.modes.projectorOff' => 'O projetor está desligado: o Home Assistant não o alcança',
 			'plezyfinPeople.title' => ({required Object server}) => 'Pessoas em ${server}',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => 'Bloqueado até ${time}',
 			'plezyfinPeople.lockedNoTime' => 'Bloqueado por enquanto. Tente mais tarde.',

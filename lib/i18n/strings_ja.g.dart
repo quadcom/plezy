@@ -2193,6 +2193,7 @@ class _Translations$pictureTuning$ja extends Translations$pictureTuning$en {
 	@override String get mostUseful => 'よく使う設定';
 	@override String get advanced => '詳細設定';
 	@override late final _Translations$pictureTuning$help$ja help = _Translations$pictureTuning$help$ja._(_root);
+	@override late final _Translations$pictureTuning$projector$ja projector = _Translations$pictureTuning$projector$ja._(_root);
 }
 
 // Path: calibration
@@ -2270,13 +2271,13 @@ class _Translations$calibration$ja extends Translations$calibration$en {
 	@override String get use => 'この校正を使う';
 	@override String get verify => '検証';
 	@override String get discard => '破棄';
-	@override String saved({required Object name}) => '校正を「${name}」に保存しました';
 	@override String stopped({required Object error}) => '校正を中止しました：${error}';
 	@override String get noModel => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。';
 	@override late final _Translations$calibration$checklist$ja checklist = _Translations$calibration$checklist$ja._(_root);
 	@override String get useAnyway => 'それでも使用';
 	@override late final _Translations$calibration$checks$ja checks = _Translations$calibration$checks$ja._(_root);
 	@override late final _Translations$calibration$report$ja report = _Translations$calibration$report$ja._(_root);
+	@override late final _Translations$calibration$modes$ja modes = _Translations$calibration$modes$ja._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3032,6 +3033,22 @@ class _Translations$pictureTuning$help$ja extends Translations$pictureTuning$hel
 	@override String get gamma => '黒と白を動かさずに中間調を明るく・暗くします。0 が基準です。';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$ja extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => '画質モード';
+	@override String get filmPictureMode => 'この映画の画質モード';
+	@override String get calibrationApplied => 'キャリブレーション適用中';
+	@override String get notCalibrated => '未キャリブレーション – 補正なし';
+	@override String get needsHomeAssistant => 'Home Assistant が必要です – 画質モードは変更されません';
+	@override String get rowLabel => 'プロジェクターの画質モード';
+	@override String get help => 'Home Assistant 経由でプロジェクターの画質モードを切り替え、そのモードのキャリブレーションも適用します。「この映画用に保存」でモードをこの映画に記録し、終了時に元に戻します。';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$ja extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3050,7 +3067,7 @@ class _Translations$calibration$checklist$ja extends Translations$calibration$ch
 	@override String get tripodWhy => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。';
 	@override String get warmWhy => 'レーザーが温まる間は明るさと色がずれます。';
 	@override String get presetTitle => '映画を観る画質モードを選ぶ';
-	@override String get presetWhy => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。';
+	@override String get presetWhy => 'キャリブレーションは測定したモードにしか合いません。Reference から始めるのがおすすめです。測定が終わるまで変更しないでください。';
 	@override String get dynamicTitle => 'レーザー調光をオフ';
 	@override String get dynamicWhy => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。';
 	@override String get dynamicHaWaiting => 'Home Assistant にオフを依頼しています…';
@@ -3071,6 +3088,7 @@ class _Translations$calibration$checklist$ja extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count} 項目中 ${done} 完了';
 	@override String get continueAction => '続ける';
 	@override String sonyMenu({required Object path}) => 'Sony メニュー：${path}';
+	@override String get dynamicHaOnContinue => '「続ける」を押すと Home Assistant がオフにします';
 }
 
 // Path: calibration.checks
@@ -3111,6 +3129,45 @@ class _Translations$calibration$report$ja extends Translations$calibration$repor
 	@override String get save => 'レポートを保存';
 	@override String saved({required Object path}) => 'レポートを保存しました：${path}';
 	@override String get readings => 'すべての測定値';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$ja extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '画質モード';
+	@override String thisMode({required Object mode}) => 'このモード (${mode})';
+	@override String get thisModeUnknown => 'このモード';
+	@override String all({required Object count}) => 'すべてのモード (${count})';
+	@override String picked({required Object count}) => '選択したモード (${count})';
+	@override String get pick => 'モードを選択';
+	@override String get pickTitle => 'キャリブレーションするモード';
+	@override String get done => '完了';
+	@override String get dimming => 'レーザー調光';
+	@override String projectorSays({required Object mode}) => 'プロジェクターの表示: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => 'モード ${index}/${total}: ${mode}';
+	@override String switching({required Object mode}) => 'プロジェクターを ${mode} に切り替え中…';
+	@override String get settling => '画面が安定するのを待っています…';
+	@override String backTo({required Object mode}) => 'プロジェクターを ${mode} に戻しています…';
+	@override String changedByHand({required Object mode}) => '測定中に画質モードが変わったため、${mode} には何も保存されませんでした。';
+	@override String switchFailed({required Object mode}) => 'プロジェクターが ${mode} に切り替わらなかったため、スキップしました。';
+	@override String get summaryTitle => 'キャリブレーション結果';
+	@override String summarySub({required Object count}) => '${count} 個の画質モードを測定しました。それぞれのレポートを保存しました。';
+	@override String get useAllGood => '合格したものをすべて使う';
+	@override String get used => '使用中';
+	@override String get usedAll => '各画質モードのキャリブレーションを保存しました';
+	@override String greys({required Object before, required Object after}) => 'グレー ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => '色 ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit';
+	@override String get unnamed => 'Home Assistant なし';
+	@override String savedFor({required Object mode}) => '${mode} のキャリブレーションを保存しました';
+	@override String settled({required Object seconds}) => '切り替えから ${seconds} 秒で安定しました';
+	@override String notSettled({required Object seconds}) => '${seconds} 秒経っても変化中のため、そのまま測定しました';
+	@override String settleFixed({required Object seconds}) => 'メーターで判断できなかったため、${seconds} 秒待ちました';
+	@override String get projectorOff => 'プロジェクターの電源が切れています: Home Assistant から接続できません';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5115,6 +5172,13 @@ extension on TranslationsJa {
 			'pictureTuning.help.contrast' => '暗い部分と明るい部分の差を広げたり狭めたりします。小さな変更だけに。0 が基準です。',
 			'pictureTuning.help.saturation' => '色の濃さです。0 が基準。少しずつ変えてください。',
 			'pictureTuning.help.gamma' => '黒と白を動かさずに中間調を明るく・暗くします。0 が基準です。',
+			'pictureTuning.projector.pictureMode' => '画質モード',
+			'pictureTuning.projector.filmPictureMode' => 'この映画の画質モード',
+			'pictureTuning.projector.calibrationApplied' => 'キャリブレーション適用中',
+			'pictureTuning.projector.notCalibrated' => '未キャリブレーション – 補正なし',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant が必要です – 画質モードは変更されません',
+			'pictureTuning.projector.rowLabel' => 'プロジェクターの画質モード',
+			'pictureTuning.projector.help' => 'Home Assistant 経由でプロジェクターの画質モードを切り替え、そのモードのキャリブレーションも適用します。「この映画用に保存」でモードをこの映画に記録し、終了時に元に戻します。',
 			'calibration.settingTitle' => 'プロジェクターを校正',
 			'calibration.settingDescription' => 'USB 測色器で画面を測定して映像を補正します',
 			'calibration.calibrate' => '校正',
@@ -5168,6 +5232,8 @@ extension on TranslationsJa {
 			'calibration.greyError' => 'グレースケール誤差（ΔE）',
 			'calibration.gammaChart' => 'ガンマ',
 			'calibration.measured' => '測定値',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => '前',
 			'calibration.after' => '後',
 			'calibration.afterPending' => '後：検証を押してください',
@@ -5175,8 +5241,6 @@ extension on TranslationsJa {
 			'calibration.black' => '黒',
 			'calibration.contrast' => 'コントラスト',
 			'calibration.avgGreys' => '平均 ΔE（グレー）',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => '平均 ΔE（色）',
 			'calibration.maxError' => '最大 ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'プリセット「${name}」に保存',
@@ -5185,7 +5249,6 @@ extension on TranslationsJa {
 			'calibration.use' => 'この校正を使う',
 			'calibration.verify' => '検証',
 			'calibration.discard' => '破棄',
-			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
 			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
 			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',
 			'calibration.checklist.subtitle' => 'OK を押して各項目にチェックを付けます。Plezy が覚えるので、次回は 1 回押すだけで進めます。',
@@ -5199,7 +5262,7 @@ extension on TranslationsJa {
 			'calibration.checklist.tripodWhy' => 'メーターはあなたと同じようにスクリーンを見る必要があります。影ができないよう光の通り道から外してください。',
 			'calibration.checklist.warmWhy' => 'レーザーが温まる間は明るさと色がずれます。',
 			'calibration.checklist.presetTitle' => '映画を観る画質モードを選ぶ',
-			'calibration.checklist.presetWhy' => 'キャリブレーションは測定したモードにだけ合います。Reference から始めるのがおすすめ。',
+			'calibration.checklist.presetWhy' => 'キャリブレーションは測定したモードにしか合いません。Reference から始めるのがおすすめです。測定が終わるまで変更しないでください。',
 			'calibration.checklist.dynamicTitle' => 'レーザー調光をオフ',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control は自動で明るさを変えるため、測定値が狂います。',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant にオフを依頼しています…',
@@ -5220,6 +5283,7 @@ extension on TranslationsJa {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count} 項目中 ${done} 完了',
 			'calibration.checklist.continueAction' => '続ける',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony メニュー：${path}',
+			'calibration.checklist.dynamicHaOnContinue' => '「続ける」を押すと Home Assistant がオフにします',
 			'calibration.useAnyway' => 'それでも使用',
 			'calibration.checks.title' => 'チェック',
 			'calibration.checks.ok' => '問題は見つかりませんでした。補正を使用できます。',
@@ -5243,6 +5307,36 @@ extension on TranslationsJa {
 			'calibration.report.save' => 'レポートを保存',
 			'calibration.report.saved' => ({required Object path}) => 'レポートを保存しました：${path}',
 			'calibration.report.readings' => 'すべての測定値',
+			'calibration.modes.label' => '画質モード',
+			'calibration.modes.thisMode' => ({required Object mode}) => 'このモード (${mode})',
+			'calibration.modes.thisModeUnknown' => 'このモード',
+			'calibration.modes.all' => ({required Object count}) => 'すべてのモード (${count})',
+			'calibration.modes.picked' => ({required Object count}) => '選択したモード (${count})',
+			'calibration.modes.pick' => 'モードを選択',
+			'calibration.modes.pickTitle' => 'キャリブレーションするモード',
+			'calibration.modes.done' => '完了',
+			'calibration.modes.dimming' => 'レーザー調光',
+			'calibration.modes.projectorSays' => ({required Object mode}) => 'プロジェクターの表示: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => 'モード ${index}/${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => 'プロジェクターを ${mode} に切り替え中…',
+			'calibration.modes.settling' => '画面が安定するのを待っています…',
+			'calibration.modes.backTo' => ({required Object mode}) => 'プロジェクターを ${mode} に戻しています…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => '測定中に画質モードが変わったため、${mode} には何も保存されませんでした。',
+			'calibration.modes.switchFailed' => ({required Object mode}) => 'プロジェクターが ${mode} に切り替わらなかったため、スキップしました。',
+			'calibration.modes.summaryTitle' => 'キャリブレーション結果',
+			'calibration.modes.summarySub' => ({required Object count}) => '${count} 個の画質モードを測定しました。それぞれのレポートを保存しました。',
+			'calibration.modes.useAllGood' => '合格したものをすべて使う',
+			'calibration.modes.used' => '使用中',
+			'calibration.modes.usedAll' => '各画質モードのキャリブレーションを保存しました',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => 'グレー ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => '色 ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · 平均 ΔE ${deltaE} · 白 ${nits} nit',
+			'calibration.modes.unnamed' => 'Home Assistant なし',
+			'calibration.modes.savedFor' => ({required Object mode}) => '${mode} のキャリブレーションを保存しました',
+			'calibration.modes.settled' => ({required Object seconds}) => '切り替えから ${seconds} 秒で安定しました',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds} 秒経っても変化中のため、そのまま測定しました',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => 'メーターで判断できなかったため、${seconds} 秒待ちました',
+			'calibration.modes.projectorOff' => 'プロジェクターの電源が切れています: Home Assistant から接続できません',
 			'plezyfinPeople.title' => ({required Object server}) => '${server} のユーザー',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time} までロック中',
 			'plezyfinPeople.lockedNoTime' => '現在ロックされています。後でもう一度お試しください。',

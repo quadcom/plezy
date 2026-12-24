@@ -2193,6 +2193,7 @@ class _Translations$pictureTuning$ko extends Translations$pictureTuning$en {
 	@override String get mostUseful => '가장 유용함';
 	@override String get advanced => '고급';
 	@override late final _Translations$pictureTuning$help$ko help = _Translations$pictureTuning$help$ko._(_root);
+	@override late final _Translations$pictureTuning$projector$ko projector = _Translations$pictureTuning$projector$ko._(_root);
 }
 
 // Path: calibration
@@ -2270,13 +2271,13 @@ class _Translations$calibration$ko extends Translations$calibration$en {
 	@override String get use => '이 보정 사용';
 	@override String get verify => '확인';
 	@override String get discard => '버리기';
-	@override String saved({required Object name}) => '보정을 “${name}”에 저장했습니다';
 	@override String stopped({required Object error}) => '보정이 중단됨: ${error}';
 	@override String get noModel => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.';
 	@override late final _Translations$calibration$checklist$ko checklist = _Translations$calibration$checklist$ko._(_root);
 	@override String get useAnyway => '그래도 사용';
 	@override late final _Translations$calibration$checks$ko checks = _Translations$calibration$checks$ko._(_root);
 	@override late final _Translations$calibration$report$ko report = _Translations$calibration$report$ko._(_root);
+	@override late final _Translations$calibration$modes$ko modes = _Translations$calibration$modes$ko._(_root);
 }
 
 // Path: plezyfinPeople
@@ -3032,6 +3033,22 @@ class _Translations$pictureTuning$help$ko extends Translations$pictureTuning$hel
 	@override String get gamma => '검정과 흰색은 그대로 두고 중간 톤을 밝게 하거나 어둡게 합니다. 0이 기준입니다.';
 }
 
+// Path: pictureTuning.projector
+class _Translations$pictureTuning$projector$ko extends Translations$pictureTuning$projector$en {
+	_Translations$pictureTuning$projector$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pictureMode => '화질 모드';
+	@override String get filmPictureMode => '이 영화의 화질 모드';
+	@override String get calibrationApplied => '캘리브레이션 적용됨';
+	@override String get notCalibrated => '캘리브레이션 안 됨 – 보정 없음';
+	@override String get needsHomeAssistant => 'Home Assistant 필요 – 화질 모드가 바뀌지 않음';
+	@override String get rowLabel => '프로젝터 화질 모드';
+	@override String get help => 'Home Assistant로 프로젝터의 화질 모드를 바꾸며, 그 모드의 캘리브레이션도 함께 적용됩니다. "이 영화에 저장"은 이 영화의 모드를 기억하고 끝나면 원래대로 돌립니다.';
+}
+
 // Path: calibration.checklist
 class _Translations$calibration$checklist$ko extends Translations$calibration$checklist$en {
 	_Translations$calibration$checklist$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3050,7 +3067,7 @@ class _Translations$calibration$checklist$ko extends Translations$calibration$ch
 	@override String get tripodWhy => '측정기는 사용자와 같은 시점으로 화면을 봐야 합니다. 그림자가 생기지 않게 빛줄기 밖에 두세요.';
 	@override String get warmWhy => '레이저가 데워지는 동안 밝기와 색이 변합니다.';
 	@override String get presetTitle => '영화를 볼 때 쓰는 화질 모드를 고르세요';
-	@override String get presetWhy => '캘리브레이션은 측정한 모드에만 맞습니다. Reference가 좋은 시작입니다.';
+	@override String get presetWhy => '캘리브레이션은 측정한 모드에만 맞습니다. Reference로 시작하는 것이 좋습니다. 측정이 끝날 때까지 바꾸지 마세요.';
 	@override String get dynamicTitle => '레이저 디밍 끄기';
 	@override String get dynamicWhy => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.';
 	@override String get dynamicHaWaiting => 'Home Assistant에 끄기를 요청하는 중…';
@@ -3071,6 +3088,7 @@ class _Translations$calibration$checklist$ko extends Translations$calibration$ch
 	@override String ticked({required Object count, required Object done}) => '${count}개 중 ${done}개 완료';
 	@override String get continueAction => '계속';
 	@override String sonyMenu({required Object path}) => 'Sony 메뉴: ${path}';
+	@override String get dynamicHaOnContinue => '계속을 누르면 Home Assistant가 끕니다';
 }
 
 // Path: calibration.checks
@@ -3111,6 +3129,45 @@ class _Translations$calibration$report$ko extends Translations$calibration$repor
 	@override String get save => '보고서 저장';
 	@override String saved({required Object path}) => '보고서 저장됨: ${path}';
 	@override String get readings => '모든 측정값';
+}
+
+// Path: calibration.modes
+class _Translations$calibration$modes$ko extends Translations$calibration$modes$en {
+	_Translations$calibration$modes$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => '화질 모드';
+	@override String thisMode({required Object mode}) => '이 모드 (${mode})';
+	@override String get thisModeUnknown => '이 모드';
+	@override String all({required Object count}) => '모든 모드 (${count})';
+	@override String picked({required Object count}) => '선택한 모드 (${count})';
+	@override String get pick => '모드 선택';
+	@override String get pickTitle => '캘리브레이션할 모드';
+	@override String get done => '완료';
+	@override String get dimming => '레이저 디밍';
+	@override String projectorSays({required Object mode}) => '프로젝터 상태: ${mode}';
+	@override String runOf({required Object index, required Object total, required Object mode}) => '모드 ${index}/${total}: ${mode}';
+	@override String switching({required Object mode}) => '프로젝터를 ${mode}(으)로 전환 중…';
+	@override String get settling => '화면이 안정되기를 기다리는 중…';
+	@override String backTo({required Object mode}) => '프로젝터를 ${mode}(으)로 되돌리는 중…';
+	@override String changedByHand({required Object mode}) => '측정 중에 화질 모드가 바뀌어 ${mode}에는 아무것도 저장하지 않았습니다.';
+	@override String switchFailed({required Object mode}) => '프로젝터가 ${mode}(으)로 전환되지 않아 건너뛰었습니다.';
+	@override String get summaryTitle => '캘리브레이션 결과';
+	@override String summarySub({required Object count}) => '화질 모드 ${count}개를 측정했습니다. 각각의 보고서를 저장했습니다.';
+	@override String get useAllGood => '통과한 것 모두 사용';
+	@override String get used => '사용 중';
+	@override String get usedAll => '각 화질 모드에 캘리브레이션을 저장했습니다';
+	@override String greys({required Object before, required Object after}) => '회색 ${before} → ${after}';
+	@override String colours({required Object before, required Object after}) => '색상 ${before} → ${after}';
+	@override String lastFor({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · 평균 ΔE ${deltaE} · 흰색 ${nits} nit';
+	@override String get unnamed => 'Home Assistant 없이';
+	@override String savedFor({required Object mode}) => '${mode}에 캘리브레이션을 저장했습니다';
+	@override String settled({required Object seconds}) => '전환 후 ${seconds}초 만에 안정됨';
+	@override String notSettled({required Object seconds}) => '${seconds}초 후에도 변하는 중이지만 측정했습니다';
+	@override String settleFixed({required Object seconds}) => '측정기가 판단하지 못해 ${seconds}초 기다렸습니다';
+	@override String get projectorOff => '프로젝터가 꺼져 있습니다: Home Assistant가 연결할 수 없습니다';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -5115,6 +5172,13 @@ extension on TranslationsKo {
 			'pictureTuning.help.contrast' => '어두운 곳과 밝은 곳의 차이를 넓히거나 좁힙니다. 작은 변경만 하세요. 0이 기준입니다.',
 			'pictureTuning.help.saturation' => '색이 얼마나 진하게 보이는지입니다. 0이 기준이며 조금씩 바꾸세요.',
 			'pictureTuning.help.gamma' => '검정과 흰색은 그대로 두고 중간 톤을 밝게 하거나 어둡게 합니다. 0이 기준입니다.',
+			'pictureTuning.projector.pictureMode' => '화질 모드',
+			'pictureTuning.projector.filmPictureMode' => '이 영화의 화질 모드',
+			'pictureTuning.projector.calibrationApplied' => '캘리브레이션 적용됨',
+			'pictureTuning.projector.notCalibrated' => '캘리브레이션 안 됨 – 보정 없음',
+			'pictureTuning.projector.needsHomeAssistant' => 'Home Assistant 필요 – 화질 모드가 바뀌지 않음',
+			'pictureTuning.projector.rowLabel' => '프로젝터 화질 모드',
+			'pictureTuning.projector.help' => 'Home Assistant로 프로젝터의 화질 모드를 바꾸며, 그 모드의 캘리브레이션도 함께 적용됩니다. "이 영화에 저장"은 이 영화의 모드를 기억하고 끝나면 원래대로 돌립니다.',
 			'calibration.settingTitle' => '프로젝터 보정',
 			'calibration.settingDescription' => 'USB 측정기로 화면을 측정하고 영상을 보정합니다',
 			'calibration.calibrate' => '보정',
@@ -5168,6 +5232,8 @@ extension on TranslationsKo {
 			'calibration.greyError' => '그레이스케일 오차(ΔE)',
 			'calibration.gammaChart' => '감마',
 			'calibration.measured' => '측정값',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.before' => '이전',
 			'calibration.after' => '이후',
 			'calibration.afterPending' => '이후: 확인을 누르세요',
@@ -5175,8 +5241,6 @@ extension on TranslationsKo {
 			'calibration.black' => '검은색',
 			'calibration.contrast' => '명암비',
 			'calibration.avgGreys' => '평균 ΔE 회색',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.avgColours' => '평균 ΔE 색상',
 			'calibration.maxError' => '최대 ΔE',
 			'calibration.goesInto' => ({required Object name}) => '프리셋 “${name}”에 저장됨',
@@ -5185,7 +5249,6 @@ extension on TranslationsKo {
 			'calibration.use' => '이 보정 사용',
 			'calibration.verify' => '확인',
 			'calibration.discard' => '버리기',
-			'calibration.saved' => ({required Object name}) => '보정을 “${name}”에 저장했습니다',
 			'calibration.stopped' => ({required Object error}) => '보정이 중단됨: ${error}',
 			'calibration.noModel' => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.',
 			'calibration.checklist.subtitle' => 'OK를 눌러 각 항목을 체크하세요. Plezy가 기억하므로 다음에는 한 번만 누르면 됩니다.',
@@ -5199,7 +5262,7 @@ extension on TranslationsKo {
 			'calibration.checklist.tripodWhy' => '측정기는 사용자와 같은 시점으로 화면을 봐야 합니다. 그림자가 생기지 않게 빛줄기 밖에 두세요.',
 			'calibration.checklist.warmWhy' => '레이저가 데워지는 동안 밝기와 색이 변합니다.',
 			'calibration.checklist.presetTitle' => '영화를 볼 때 쓰는 화질 모드를 고르세요',
-			'calibration.checklist.presetWhy' => '캘리브레이션은 측정한 모드에만 맞습니다. Reference가 좋은 시작입니다.',
+			'calibration.checklist.presetWhy' => '캘리브레이션은 측정한 모드에만 맞습니다. Reference로 시작하는 것이 좋습니다. 측정이 끝날 때까지 바꾸지 마세요.',
 			'calibration.checklist.dynamicTitle' => '레이저 디밍 끄기',
 			'calibration.checklist.dynamicWhy' => 'Dynamic Control이 스스로 밝기를 바꾸므로 측정값이 틀리게 됩니다.',
 			'calibration.checklist.dynamicHaWaiting' => 'Home Assistant에 끄기를 요청하는 중…',
@@ -5220,6 +5283,7 @@ extension on TranslationsKo {
 			'calibration.checklist.ticked' => ({required Object count, required Object done}) => '${count}개 중 ${done}개 완료',
 			'calibration.checklist.continueAction' => '계속',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony 메뉴: ${path}',
+			'calibration.checklist.dynamicHaOnContinue' => '계속을 누르면 Home Assistant가 끕니다',
 			'calibration.useAnyway' => '그래도 사용',
 			'calibration.checks.title' => '점검',
 			'calibration.checks.ok' => '문제가 없습니다. 보정을 사용해도 됩니다.',
@@ -5243,6 +5307,36 @@ extension on TranslationsKo {
 			'calibration.report.save' => '보고서 저장',
 			'calibration.report.saved' => ({required Object path}) => '보고서 저장됨: ${path}',
 			'calibration.report.readings' => '모든 측정값',
+			'calibration.modes.label' => '화질 모드',
+			'calibration.modes.thisMode' => ({required Object mode}) => '이 모드 (${mode})',
+			'calibration.modes.thisModeUnknown' => '이 모드',
+			'calibration.modes.all' => ({required Object count}) => '모든 모드 (${count})',
+			'calibration.modes.picked' => ({required Object count}) => '선택한 모드 (${count})',
+			'calibration.modes.pick' => '모드 선택',
+			'calibration.modes.pickTitle' => '캘리브레이션할 모드',
+			'calibration.modes.done' => '완료',
+			'calibration.modes.dimming' => '레이저 디밍',
+			'calibration.modes.projectorSays' => ({required Object mode}) => '프로젝터 상태: ${mode}',
+			'calibration.modes.runOf' => ({required Object index, required Object total, required Object mode}) => '모드 ${index}/${total}: ${mode}',
+			'calibration.modes.switching' => ({required Object mode}) => '프로젝터를 ${mode}(으)로 전환 중…',
+			'calibration.modes.settling' => '화면이 안정되기를 기다리는 중…',
+			'calibration.modes.backTo' => ({required Object mode}) => '프로젝터를 ${mode}(으)로 되돌리는 중…',
+			'calibration.modes.changedByHand' => ({required Object mode}) => '측정 중에 화질 모드가 바뀌어 ${mode}에는 아무것도 저장하지 않았습니다.',
+			'calibration.modes.switchFailed' => ({required Object mode}) => '프로젝터가 ${mode}(으)로 전환되지 않아 건너뛰었습니다.',
+			'calibration.modes.summaryTitle' => '캘리브레이션 결과',
+			'calibration.modes.summarySub' => ({required Object count}) => '화질 모드 ${count}개를 측정했습니다. 각각의 보고서를 저장했습니다.',
+			'calibration.modes.useAllGood' => '통과한 것 모두 사용',
+			'calibration.modes.used' => '사용 중',
+			'calibration.modes.usedAll' => '각 화질 모드에 캘리브레이션을 저장했습니다',
+			'calibration.modes.greys' => ({required Object before, required Object after}) => '회색 ${before} → ${after}',
+			'calibration.modes.colours' => ({required Object before, required Object after}) => '색상 ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · 평균 ΔE ${deltaE} · 흰색 ${nits} nit',
+			'calibration.modes.unnamed' => 'Home Assistant 없이',
+			'calibration.modes.savedFor' => ({required Object mode}) => '${mode}에 캘리브레이션을 저장했습니다',
+			'calibration.modes.settled' => ({required Object seconds}) => '전환 후 ${seconds}초 만에 안정됨',
+			'calibration.modes.notSettled' => ({required Object seconds}) => '${seconds}초 후에도 변하는 중이지만 측정했습니다',
+			'calibration.modes.settleFixed' => ({required Object seconds}) => '측정기가 판단하지 못해 ${seconds}초 기다렸습니다',
+			'calibration.modes.projectorOff' => '프로젝터가 꺼져 있습니다: Home Assistant가 연결할 수 없습니다',
 			'plezyfinPeople.title' => ({required Object server}) => '${server}의 사용자',
 			'plezyfinPeople.lockedUntil' => ({required Object time}) => '${time}까지 잠김',
 			'plezyfinPeople.lockedNoTime' => '지금은 잠겨 있습니다. 나중에 다시 시도하세요.',

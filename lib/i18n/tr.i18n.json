@@ -2217,6 +2217,15 @@
       "contrast": "Karanlık ile aydınlık arasındaki farkı açar veya daraltır. Yalnızca küçük değişiklikler; 0 nötr.",
       "saturation": "Renklerin ne kadar güçlü göründüğü. 0 nötr; küçük adımlarla değiştir.",
       "gamma": "Siyahı veya beyazı kaydırmadan ara tonları açar veya koyulaştırır. 0 nötr."
+    },
+    "projector": {
+      "pictureMode": "Görüntü modu",
+      "filmPictureMode": "Bu film için görüntü modu",
+      "calibrationApplied": "Kalibrasyon uygulandı",
+      "notCalibrated": "Kalibre edilmedi – düzeltme yok",
+      "needsHomeAssistant": "Home Assistant gerekli – görüntü modu değişmedi",
+      "rowLabel": "Projektör görüntü modu",
+      "help": "Projektörün görüntü modunu Home Assistant ile değiştirir; o modun kalibrasyonu da gelir. \"Bu film için kaydet\" modu bu film için saklar ve bitince geri döner."
     }
   },
   "calibration": {
@@ -2288,7 +2297,6 @@
     "use": "Bu kalibrasyonu kullan",
     "verify": "Doğrula",
     "discard": "Vazgeç",
-    "saved": "Kalibrasyon “${name}” içine kaydedildi",
     "stopped": "Kalibrasyon durdu: ${error}",
     "noModel": "Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.",
     "checklist": {
@@ -2303,7 +2311,7 @@
       "tripodWhy": "Ölçer ekranı senin gördüğün gibi görmeli. Gölge düşürmemesi için ışık hüzmesinin dışında tut.",
       "warmWhy": "Lazer ısınırken parlaklık ve renk kayar.",
       "presetTitle": "Film izlediğin görüntü modunu seç",
-      "presetWhy": "Kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıç.",
+      "presetWhy": "Bir kalibrasyon yalnızca ölçüldüğü moda uyar. Reference iyi bir başlangıçtır. Ölçüm bitene kadar değiştirmeyin.",
       "dynamicTitle": "Lazer karartma kapalı",
       "dynamicWhy": "Dynamic Control parlaklığı kendisi değiştirir, ölçümler yanlış olur.",
       "dynamicHaWaiting": "Home Assistant'tan kapatması isteniyor…",
@@ -2323,7 +2331,8 @@
       "hdrOff": "kapalı",
       "ticked": "${count} maddeden ${done} tamam",
       "continueAction": "Devam",
-      "sonyMenu": "Sony menüsü: ${path}"
+      "sonyMenu": "Sony menüsü: ${path}",
+      "dynamicHaOnContinue": "Devam'a bastığınızda Home Assistant bunu kapatır"
     },
     "useAnyway": "Yine de kullan",
     "checks": {
@@ -2351,6 +2360,38 @@
       "save": "Raporu kaydet",
       "saved": "Rapor kaydedildi: ${path}",
       "readings": "Tüm ölçümler"
+    },
+    "modes": {
+      "label": "Görüntü modları",
+      "thisMode": "Bu mod (${mode})",
+      "thisModeUnknown": "Bu mod",
+      "all": "Tüm modlar (${count})",
+      "picked": "Seçilen modlar (${count})",
+      "pick": "Mod seç",
+      "pickTitle": "Kalibre edilecek modlar",
+      "done": "Bitti",
+      "dimming": "Lazer karartma",
+      "projectorSays": "Projektör diyor ki: ${mode}",
+      "runOf": "Mod ${index}/${total}: ${mode}",
+      "switching": "Projektör ${mode} moduna geçiyor…",
+      "settling": "Görüntünün oturması bekleniyor…",
+      "backTo": "Projektör ${mode} moduna geri alınıyor…",
+      "changedByHand": "Ölçüm sırasında görüntü modu değişti, bu yüzden ${mode} için hiçbir şey kaydedilmedi.",
+      "switchFailed": "Projektör ${mode} moduna geçmedi, bu yüzden atlandı.",
+      "summaryTitle": "Kalibrasyon sonuçları",
+      "summarySub": "${count} görüntü modu ölçüldü. Her biri için bir rapor kaydedildi.",
+      "useAllGood": "Geçenlerin hepsini kullan",
+      "used": "Kullanımda",
+      "usedAll": "Kalibrasyonlar görüntü modlarına kaydedildi",
+      "greys": "Griler ${before} → ${after}",
+      "colours": "Renkler ${before} → ${after}",
+      "lastFor": "${mode}: ${date} · ort. ΔE ${deltaE} · beyaz ${nits} nit",
+      "unnamed": "Home Assistant olmadan",
+      "savedFor": "Kalibrasyon ${mode} için kaydedildi",
+      "settled": "Geçişten ${seconds} sn sonra oturdu",
+      "notSettled": "${seconds} sn sonra hâlâ değişiyor; yine de ölçüldü",
+      "settleFixed": "Ölçer bunu anlayamadı, bu yüzden ${seconds} sn beklendi",
+      "projectorOff": "Projektör kapalı: Home Assistant ona ulaşamıyor"
     }
   },
   "plezyfinPeople": {
