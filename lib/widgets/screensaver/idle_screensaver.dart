@@ -7,6 +7,7 @@ import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_item.dart';
 import '../../services/idle_screensaver_pool.dart';
+import '../../services/jellyfin_client.dart' show ScreensaverStill;
 import '../../services/scrub_preview_source.dart';
 import '../../utils/platform_detector.dart';
 import 'screensaver_burn_in_guard.dart';
@@ -18,13 +19,21 @@ import 'screensaver_slideshow.dart';
 /// One film on the idle screensaver (PLAN_SHA_103): what to show and the
 /// frames to show it with.
 class IdleScreensaverFilm {
-  const IdleScreensaverFilm({required this.item, this.frames});
+  const IdleScreensaverFilm({required this.item, this.frames, this.stills = const [], this.stillPath});
 
   final MediaItem item;
 
   /// Trick-play frames for the film; null or unavailable -> its backdrops.
   final ScrubPreviewSource? frames;
+
+  /// PlezyFin's sharp stills for the film (PLAN_SHA_106 step 2), when the
+  /// server has made them; shown first, from the first quarter only.
+  final List<ScreensaverStill> stills;
+  final String Function(ScreensaverStill still)? stillPath;
 }
+
+/// The idle screensaver shows stills from this much of a film (no spoilers).
+const double idleScreensaverStillsShare = 0.25;
 
 /// The idle screensaver (PLAN_SHA_103, layout A from PLAN_SHA_106): films
 /// cycling, each with a full-screen slideshow of its own frames from the first
@@ -206,17 +215,26 @@ class _FilmViewState extends State<_FilmView> {
     final item = widget.film.item;
     final frames = widget.film.frames;
     final duration = Duration(milliseconds: item.durationMs ?? 0);
-    // PLAN_SHA_106: PlezyFin's stills will come first here (not built yet).
-    _pictures = firstScreensaverPictures([
-      if (frames != null && frames.isAvailable && duration > Duration.zero)
-        TrickplayScreensaverPictures(
-          frames,
-          screensaverFrameTimes(
+    final hasFrames = frames != null && frames.isAvailable && duration > Duration.zero;
+    final times = hasFrames
+        ? screensaverFrameTimes(
             from: Duration.zero,
             to: idleScreensaverFrameWindow(duration: duration, firstSheetSpan: frames.firstSheetSpan),
             count: 6,
-          ),
+          )
+        : const <Duration>[];
+    final stillPath = widget.film.stillPath;
+    _pictures = firstScreensaverPictures([
+      if (stillPath != null && widget.film.stills.isNotEmpty && duration > Duration.zero)
+        stillsScreensaverPictures(
+          item: item,
+          stills: widget.film.stills,
+          pathFor: stillPath,
+          before: duration * idleScreensaverStillsShare,
+          frames: hasFrames ? frames : null,
+          frameTimes: times,
         ),
+      if (hasFrames) TrickplayScreensaverPictures(frames, times),
       artScreensaverPictures(item),
     ]);
   }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +9,7 @@ import '../../../focus/key_event_utils.dart';
 import '../../../focus/transport_keys.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_item.dart';
+import '../../../services/jellyfin_client.dart' show ScreensaverStill, ScreensaverStills, ScreensaverStillsStatus;
 import '../../../services/scrub_preview_source.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../widgets/screensaver/screensaver_burn_in_guard.dart';
@@ -33,6 +36,8 @@ class PausedScreensaver extends StatefulWidget {
     required this.onDismiss,
     required this.onResume,
     this.frames,
+    this.loadStills,
+    this.stillPath,
     this.clock = DateTime.now,
   });
 
@@ -41,6 +46,12 @@ class PausedScreensaver extends StatefulWidget {
 
   /// Trick-play frames for this file; null or unavailable -> backdrops.
   final ScrubPreviewSource? frames;
+
+  /// PlezyFin's sharp stills for this film (PLAN_SHA_106 step 2), asked for
+  /// once when the screensaver opens; null when the server doesn't make them.
+  /// Shown instead of the frames when any come before the pause point.
+  final Future<ScreensaverStills?> Function()? loadStills;
+  final String Function(ScreensaverStill still)? stillPath;
   final VoidCallback onDismiss;
   final ValueChanged<TransportCommand> onResume;
   final DateTime Function() clock;
@@ -52,22 +63,38 @@ class PausedScreensaver extends StatefulWidget {
 class _PausedScreensaverState extends State<PausedScreensaver> {
   final FocusNode _focusNode = FocusNode(debugLabel: 'paused_screensaver');
   FocusNode? _previousFocus;
-  late final ScreensaverPictures _pictures;
+  late ScreensaverPictures _pictures;
   bool _closed = false;
 
   @override
   void initState() {
     super.initState();
     final frames = widget.frames;
-    // PLAN_SHA_106: PlezyFin's stills will come first here (not built yet).
+    final played = widget.progress.played;
+    final times = screensaverFrameTimes(from: Duration.zero, to: played, first: played);
     _pictures = firstScreensaverPictures([
-      if (frames != null && frames.isAvailable)
-        TrickplayScreensaverPictures(
-          frames,
-          screensaverFrameTimes(from: Duration.zero, to: widget.progress.played, first: widget.progress.played),
-        ),
+      if (frames != null && frames.isAvailable) TrickplayScreensaverPictures(frames, times),
       artScreensaverPictures(widget.item),
     ]);
+    final loadStills = widget.loadStills;
+    final stillPath = widget.stillPath;
+    if (loadStills != null && stillPath != null) {
+      unawaited(
+        loadStills().then((result) {
+          if (!mounted || _closed || result == null || result.status != ScreensaverStillsStatus.ready) return;
+          final stills = stillsScreensaverPictures(
+            item: widget.item,
+            stills: result.stills,
+            pathFor: stillPath,
+            before: played,
+            paused: true,
+            frames: frames,
+            frameTimes: times,
+          );
+          if (stills != null) setState(() => _pictures = stills);
+        }, onError: (Object _) {}),
+      );
+    }
     _previousFocus = FocusManager.instance.primaryFocus;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focusNode.requestFocus();
@@ -139,6 +166,7 @@ class _PausedScreensaverState extends State<PausedScreensaver> {
               fit: StackFit.expand,
               children: [
                 ScreensaverSlideshow(
+                  key: ObjectKey(_pictures),
                   slideCount: _pictures.count,
                   slideBuilder: _pictures.build,
                   blur: _pictures.blur,

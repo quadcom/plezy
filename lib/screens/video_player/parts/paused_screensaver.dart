@@ -74,11 +74,17 @@ extension _VideoPlayerPausedScreensaverMethods on VideoPlayerScreenState {
 
   Widget _buildPausedScreensaver() {
     final state = player!.state;
+    final item = _currentMetadata;
+    final client = context.tryGetMediaClientForServer(serverIdOrNull(item.serverId));
+    final stillsClient = client is JellyfinClient ? client : null;
     return PausedScreensaver(
-      key: ValueKey('paused_screensaver_${_currentMetadata.globalKey}'),
-      item: _currentMetadata,
+      key: ValueKey('paused_screensaver_${item.globalKey}'),
+      item: item,
       progress: ScreensaverProgress(position: state.position, duration: state.duration, rate: state.rate),
       frames: DevicePerformance.isReduced ? null : (_screensaverFrames ?? _scrubPreviewSource),
+      // PlezyFin's sharp stills (PLAN_SHA_106 step 2), when the server makes them.
+      loadStills: stillsClient == null ? null : () => stillsClient.fetchScreensaverStills(item.id),
+      stillPath: stillsClient == null ? null : (still) => stillsClient.screensaverStillPath(item.id, still),
       onDismiss: _pausedScreensaver.dismiss,
       onResume: (_) {
         _pausedScreensaver.dismiss();

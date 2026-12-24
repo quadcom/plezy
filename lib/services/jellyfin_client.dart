@@ -112,6 +112,7 @@ part 'jellyfin_client/parts/server_downloads.dart';
 part 'jellyfin_client/parts/titles.dart';
 part 'jellyfin_client/parts/watchlist.dart';
 part 'jellyfin_client/parts/people.dart';
+part 'jellyfin_client/parts/screensaver_stills.dart';
 
 /// Canonical declarations of the [JellyfinClient] internals that the `part`
 /// mixins call into.
@@ -226,7 +227,8 @@ class JellyfinClient
         _JellyfinServerDownloadMethods,
         _JellyfinTitleMethods,
         _JellyfinWatchlistMethods,
-        _JellyfinPeopleMethods
+        _JellyfinPeopleMethods,
+        _JellyfinScreensaverStillsMethods
     implements
         MediaServerClient,
         SeasonEpisodePagingClient,

@@ -22,6 +22,7 @@ class ScreensaverSlideshow extends StatefulWidget {
     this.fade = const Duration(milliseconds: 1600),
     this.dim = 0.55,
     this.blur = 2.5,
+    this.preloadLead = const Duration(seconds: 3),
   });
 
   final int slideCount;
@@ -35,13 +36,20 @@ class ScreensaverSlideshow extends StatefulWidget {
   /// Gaussian blur sigma in logical pixels; 0 = sharp.
   final double blur;
 
+  /// How long before a cross-fade the next slide is built off screen, so a
+  /// picture that comes over the network (PlezyFin's stills, art) has loaded
+  /// by the time it fades in. One slide ahead only.
+  final Duration preloadLead;
+
   @override
   State<ScreensaverSlideshow> createState() => _ScreensaverSlideshowState();
 }
 
 class _ScreensaverSlideshowState extends State<ScreensaverSlideshow> {
   Timer? _timer;
+  Timer? _preloadTimer;
   int _index = 0;
+  bool _preloading = false;
 
   @override
   void initState() {
@@ -61,16 +69,33 @@ class _ScreensaverSlideshowState extends State<ScreensaverSlideshow> {
   void _restart() {
     _timer?.cancel();
     _timer = null;
+    _preloadTimer?.cancel();
+    _preloadTimer = null;
+    _preloading = false;
     if (widget.slideCount < 2) return;
+    _schedulePreload();
     _timer = Timer.periodic(widget.interval, (_) {
       if (!mounted) return;
-      setState(() => _index = (_index + 1) % widget.slideCount);
+      setState(() {
+        _index = (_index + 1) % widget.slideCount;
+        _preloading = false;
+      });
+      _schedulePreload();
+    });
+  }
+
+  void _schedulePreload() {
+    _preloadTimer?.cancel();
+    final wait = widget.interval - widget.preloadLead;
+    _preloadTimer = Timer(wait.isNegative ? Duration.zero : wait, () {
+      if (mounted) setState(() => _preloading = true);
     });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _preloadTimer?.cancel();
     super.dispose();
   }
 
@@ -107,6 +132,18 @@ class _ScreensaverSlideshowState extends State<ScreensaverSlideshow> {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // The next slide, built off screen and never painted, so its
+          // picture is already loaded when it fades in.
+          if (_preloading && widget.slideCount > 1)
+            Offstage(
+              child: TickerMode(
+                enabled: false,
+                child: KeyedSubtree(
+                  key: ValueKey<String>('preload_${(_index + 1) % widget.slideCount}'),
+                  child: widget.slideBuilder(context, (_index + 1) % widget.slideCount),
+                ),
+              ),
+            ),
           ClipRect(child: layer),
           if (widget.dim > 0) ColoredBox(color: Colors.black.withValues(alpha: widget.dim.clamp(0.0, 1.0))),
         ],

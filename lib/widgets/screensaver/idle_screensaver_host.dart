@@ -19,6 +19,7 @@ import '../../providers/multi_server_provider.dart';
 import '../../screens/media_detail_screen.dart' show mediaDetailRoute;
 import '../../services/device_performance.dart';
 import '../../services/idle_screensaver_pool.dart';
+import '../../services/jellyfin_client.dart' show JellyfinClient, ScreensaverStillsStatus;
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/platform_detector.dart';
@@ -273,6 +274,20 @@ class _IdleScreensaverHostState extends State<IdleScreensaverHost> with WidgetsB
           film = IdleScreensaverFilm(item: shown, frames: frames);
         } else {
           film = IdleScreensaverFilm(item: shown);
+        }
+        // PlezyFin's sharp stills (PLAN_SHA_106 step 2): one small list
+        // request per film, only when the server makes them.
+        if (client is JellyfinClient) {
+          final stills = await client.fetchScreensaverStills(shown.id);
+          if (stills != null && stills.status == ScreensaverStillsStatus.ready && stills.stills.isNotEmpty) {
+            final id = shown.id;
+            film = IdleScreensaverFilm(
+              item: film.item,
+              frames: film.frames,
+              stills: stills.stills,
+              stillPath: (still) => client.screensaverStillPath(id, still),
+            );
+          }
         }
       } catch (e, st) {
         appLogger.d('Idle screensaver: no details for a film', error: e, stackTrace: st);

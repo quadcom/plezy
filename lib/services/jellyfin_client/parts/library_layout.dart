@@ -15,24 +15,42 @@ abstract final class PlezyFinLayoutStore {
 }
 
 mixin _JellyfinLibraryLayoutMethods on _JellyfinClientInternals {
-  Future<String?>? _plezyFinVersion;
+  Future<Map<String, dynamic>?>? _plezyFinPublicInfo;
 
-  /// The server's PlezyFin layout level from `/System/Info/Public`, or null
-  /// for stock Jellyfin. A failed read is retried on the next call.
-  Future<String?> plezyFinVersion() => _plezyFinVersion ??= _readPlezyFinVersion();
+  /// `/System/Info/Public`, read once per client; null when it failed (then
+  /// the next call reads it again).
+  Future<Map<String, dynamic>?> _plezyFinInfo() => _plezyFinPublicInfo ??= _readPlezyFinInfo();
 
-  Future<String?> _readPlezyFinVersion() async {
+  Future<Map<String, dynamic>?> _readPlezyFinInfo() async {
     try {
       final response = await _http.get('/System/Info/Public');
       throwIfHttpError(response);
       final data = response.data;
-      final version = data is Map<String, dynamic> ? data['PlezyFinVersion'] : null;
-      return version is String && version.isNotEmpty ? version : null;
+      return data is Map<String, dynamic> ? data : const {};
     } catch (e) {
       appLogger.d('JellyfinClient: PlezyFin check failed: $e');
-      _plezyFinVersion = null;
+      _plezyFinPublicInfo = null;
       return null;
     }
+  }
+
+  /// The server's PlezyFin layout level from `/System/Info/Public`, or null
+  /// for stock Jellyfin. A failed read is retried on the next call.
+  Future<String?> plezyFinVersion() async {
+    final version = (await _plezyFinInfo())?['PlezyFinVersion'];
+    return version is String && version.isNotEmpty ? version : null;
+  }
+
+  /// The optional PlezyFin features this server lists in
+  /// `/System/Info/Public` `PlezyFinFeatures` (e.g. `screensaver-stills`,
+  /// PLAN_SHA_106); empty for stock Jellyfin or an older PlezyFin.
+  Future<Set<String>> plezyFinFeatures() async {
+    final features = (await _plezyFinInfo())?['PlezyFinFeatures'];
+    if (features is! List) return const {};
+    return {
+      for (final f in features)
+        if (f is String && f.isNotEmpty) f,
+    };
   }
 
   /// This server's half of its libraries' layout keys.
