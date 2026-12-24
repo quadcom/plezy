@@ -9,6 +9,7 @@ import '../../../focus/key_event_utils.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../services/picture_tuning/picture_tuning_catalog.dart';
 import '../../../services/picture_tuning/picture_tuning_controller.dart';
+import '../../../services/picture_tuning/picture_tuning_labels.dart';
 import '../../../services/picture_tuning/picture_tuning_presets.dart';
 import '../../../services/settings_service.dart';
 import '../../../utils/dialogs.dart';
@@ -96,6 +97,7 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     super.initState();
     _edits = Map.of(_controller.liveValues);
     _controller.contentType.addListener(_onContentTypeChanged);
+    _controller.externalEdits.addListener(_onExternalEdits);
     // The remote's Back only reaches the panel when focus is inside it; the
     // first row's autofocus can lose to the player underneath (plan 93
     // Amendment 2), so claim it once the panel is up.
@@ -119,12 +121,23 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
   void dispose() {
     _statsTimer?.cancel();
     _controller.contentType.removeListener(_onContentTypeChanged);
+    _controller.externalEdits.removeListener(_onExternalEdits);
     if (_showCurve) unawaited(_controller.setShowCurve(false));
     // Leaving a comparison shows the edits again, so what stays on screen is
     // what the panel last showed as "A".
     if (_comparingSaved) unawaited(_controller.applyLive(_edits));
     _firstRowFocus.dispose();
     super.dispose();
+  }
+
+  /// A remote changed the picture while the panel is open (PLAN_SHA_104):
+  /// show its values as the edits.
+  void _onExternalEdits() {
+    if (!mounted) return;
+    setState(() {
+      _edits = Map.of(_controller.liveValues);
+      _comparingSaved = false;
+    });
   }
 
   void _onContentTypeChanged() {
@@ -341,49 +354,11 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
 
   // ---- Labels --------------------------------------------------------------
 
-  String _typeLabel(PictureContentType type) => switch (type) {
-    PictureContentType.sdr => t.pictureTuning.typeSdr,
-    PictureContentType.hdr => t.pictureTuning.typeHdr,
-    PictureContentType.hdr10Plus => t.pictureTuning.typeHdr10Plus,
-    PictureContentType.dolbyVision => t.pictureTuning.typeDolbyVision,
-  };
+  String _typeLabel(PictureContentType type) => pictureTuningTypeLabel(type);
 
-  static String groupLabel(PictureTuningGroup group) => switch (group) {
-    PictureTuningGroup.output => t.pictureTuning.groups.output,
-    PictureTuningGroup.toneCurve => t.pictureTuning.groups.toneCurve,
-    PictureTuningGroup.sceneMeasuring => t.pictureTuning.groups.sceneMeasuring,
-    PictureTuningGroup.contrast => t.pictureTuning.groups.contrast,
-    PictureTuningGroup.colour => t.pictureTuning.groups.colour,
-    PictureTuningGroup.cleanUp => t.pictureTuning.groups.cleanUp,
-    PictureTuningGroup.basic => t.pictureTuning.groups.basic,
-  };
+  static String groupLabel(PictureTuningGroup group) => pictureTuningGroupLabel(group);
 
-  static String rowLabel(String property) {
-    return switch (property) {
-      'target-peak' => t.pictureTuning.rows.targetPeak,
-      'target-contrast' => t.pictureTuning.rows.targetContrast,
-      'target-prim' => t.pictureTuning.rows.targetPrim,
-      'target-trc' => t.pictureTuning.rows.targetTrc,
-      'tone-mapping' => t.pictureTuning.rows.toneMapping,
-      'tone-mapping-param' => t.pictureTuning.rows.toneMappingParam,
-      'hdr-compute-peak' => t.pictureTuning.rows.hdrComputePeak,
-      'hdr-peak-percentile' => t.pictureTuning.rows.hdrPeakPercentile,
-      'hdr-peak-decay-rate' => t.pictureTuning.rows.hdrPeakDecayRate,
-      'hdr-scene-threshold-low' => t.pictureTuning.rows.hdrSceneThresholdLow,
-      'hdr-scene-threshold-high' => t.pictureTuning.rows.hdrSceneThresholdHigh,
-      'hdr-contrast-recovery' => t.pictureTuning.rows.hdrContrastRecovery,
-      'hdr-contrast-smoothness' => t.pictureTuning.rows.hdrContrastSmoothness,
-      'gamut-mapping-mode' => t.pictureTuning.rows.gamutMappingMode,
-      'deband' => t.pictureTuning.rows.deband,
-      'deband-iterations' => t.pictureTuning.rows.debandIterations,
-      'deband-threshold' => t.pictureTuning.rows.debandThreshold,
-      'brightness' => t.pictureTuning.rows.brightness,
-      'contrast' => t.pictureTuning.rows.contrast,
-      'saturation' => t.pictureTuning.rows.saturation,
-      'gamma' => t.pictureTuning.rows.gamma,
-      _ => property,
-    };
-  }
+  static String rowLabel(String property) => pictureTuningRowLabel(property);
 
   /// The help line for [property] ("preset" for the preset row): what it
   /// changes on screen, when to touch it and a safe start (Amendment 1).

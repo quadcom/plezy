@@ -30,6 +30,18 @@ class PictureTuningController {
   /// The controller attached to [player], if the tuner is on for it.
   static PictureTuningController? forPlayer(Player player) => _byPlayer[player];
 
+  /// The controller of the player on screen now (the last one attached and not
+  /// yet disposed): what a remote's picture commands act on (PLAN_SHA_104).
+  static final ValueNotifier<PictureTuningController?> active = ValueNotifier(null);
+
+  /// Bumped after every change to what is in force or saved (values applied,
+  /// presets or a film's own values written), so a remote can report it.
+  final ValueNotifier<int> revision = ValueNotifier(0);
+
+  /// Bumped when values were changed from outside the side panel (a remote),
+  /// so an open panel shows them instead of its own copy.
+  final ValueNotifier<int> externalEdits = ValueNotifier(0);
+
   /// True once mpv reports vo=gpu-next; the tuner row stays hidden until then.
   final ValueNotifier<bool> available = ValueNotifier(false);
 
@@ -56,12 +68,21 @@ class PictureTuningController {
 
   PictureTuningPresets get presets => settings.read(SettingsService.pictureTuningPresets);
 
-  Future<void> savePresets(PictureTuningPresets value) => settings.write(SettingsService.pictureTuningPresets, value);
+  Future<void> savePresets(PictureTuningPresets value) async {
+    await settings.write(SettingsService.pictureTuningPresets, value);
+    _bump();
+  }
 
   PictureTuningFilmSettings get filmSettings => settings.read(SettingsService.pictureTuningFilmSettings);
 
-  Future<void> saveFilmSettings(PictureTuningFilmSettings value) =>
-      settings.write(SettingsService.pictureTuningFilmSettings, value);
+  Future<void> saveFilmSettings(PictureTuningFilmSettings value) async {
+    await settings.write(SettingsService.pictureTuningFilmSettings, value);
+    _bump();
+  }
+
+  void _bump() {
+    if (!_disposed) revision.value++;
+  }
 
   /// The item playing now, or null when per-film settings can't apply.
   String? get currentItemKey => itemKey?.call();
@@ -95,6 +116,9 @@ class PictureTuningController {
 
   void attach() {
     _byPlayer[player] = this;
+    active.value = this;
+    available.addListener(_bump);
+    contentType.addListener(_bump);
     _subscriptions
       ..add(player.streams.fileLoaded.listen((_) => _fileGeneration++))
       ..add(player.streams.playbackRestart.listen((_) => _onPlaybackRestart()));
@@ -174,6 +198,13 @@ class PictureTuningController {
   /// back the baseline for anything the tuner had set that [values] leaves out.
   Future<void> applyLive(Map<String, String> values) => _enqueue(() => _applyInternal(values));
 
+  /// [applyLive] for a change made outside the side panel (a remote): an open
+  /// panel then takes these values as its edits.
+  Future<void> applyExternal(Map<String, String> values) async {
+    await applyLive(values);
+    if (!_disposed) externalEdits.value++;
+  }
+
   Future<void> _applyInternal(Map<String, String> values) async {
     if (_disposed) return;
     await _captureBaseline();
@@ -190,6 +221,7 @@ class PictureTuningController {
       }
     }
     _live = Map.unmodifiable(next);
+    _bump();
   }
 
   Future<void> _write(String property, String value) async {
@@ -218,7 +250,10 @@ class PictureTuningController {
     }
     _subscriptions.clear();
     if (identical(_byPlayer[player], this)) _byPlayer[player] = null;
+    if (identical(active.value, this)) active.value = null;
     available.dispose();
     contentType.dispose();
+    revision.dispose();
+    externalEdits.dispose();
   }
 }

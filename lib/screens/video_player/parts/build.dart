@@ -477,6 +477,9 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 // After a long pause: title, poster, times over a slideshow of
                 // what was watched (PLAN_SHA_102).
                 if (_pausedScreensaver.value && player != null) _buildPausedScreensaver(),
+                // The setting a remote (Home Assistant) is changing, in the
+                // bottom-right corner; never takes focus (PLAN_SHA_104).
+                const PictureTuningReadoutOverlay(),
                 // Black overlay during exit (no spinner - just covers transparency)
                 VideoPlayerExitOverlay(isExiting: _isExiting),
               ],

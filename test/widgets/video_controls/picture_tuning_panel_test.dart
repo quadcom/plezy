@@ -285,4 +285,14 @@ void main() {
     await tester.pump();
     expect(opened, isTrue);
   });
+
+  testWidgets('an open panel shows values a remote changed (PLAN_SHA_104)', (tester) async {
+    final (_, controller) = await open(tester);
+    final state = tester.state<PictureTuningPanelState>(find.byType(PictureTuningPanel));
+    expect(state.edits, isEmpty);
+    await tester.runAsync(() => controller.applyExternal(const {'target-peak': '200'}));
+    await tester.pump();
+    expect(state.edits, {'target-peak': '200'});
+    expect(find.text('200 nits'), findsOneWidget);
+  });
 }

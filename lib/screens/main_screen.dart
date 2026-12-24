@@ -43,6 +43,7 @@ import '../connection/connection.dart';
 import '../connection/connection_registry.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../services/connectivity_probe.dart';
+import '../services/picture_tuning/picture_tuning_remote.dart';
 import '../services/server_retry.dart';
 import '../widgets/offline_server_card.dart';
 import '../profiles/active_profile_provider.dart';
@@ -1066,6 +1067,7 @@ class _MainScreenState extends State<MainScreen>
   StreamSubscription<RemoteVoiceEvent>? _remoteVoiceSub;
   bool _remoteVoiceCardOpen = false;
   ValueListenable<PendingRemotePairing?>? _pairingListenable;
+  void Function(Map<String, dynamic> state)? _pictureTuningSend;
 
   /// A remote (Home Assistant) asked to pair: show its code, over the player
   /// if one is open.
@@ -1171,6 +1173,13 @@ class _MainScreenState extends State<MainScreen>
       sendPlayMediaResult({'serverId': serverId, 'ratingKey': ratingKey, 'ok': reason == null, 'reason': ?reason});
     };
     receiver.onSearchAction = _openSearch;
+    // Picture tuning from a remote (PLAN_SHA_104): answers and pushes go to
+    // the connected remote only, so a panel edit with nobody connected logs
+    // nothing.
+    final pictureTuningSend = _pictureTuningSend = (Map<String, dynamic> state) {
+      if (companionRemote.isConnected) companionRemote.sendCommand(RemoteCommandType.pictureTuningState, data: state);
+    };
+    PictureTuningRemote.instance.send = pictureTuningSend;
   }
 
   void _goHome() {
@@ -1351,6 +1360,8 @@ class _MainScreenState extends State<MainScreen>
         receiver.onPlayMedia = null;
         receiver.onPlayMediaResult = null;
         receiver.navigationOwner = null;
+        final pictureTuning = PictureTuningRemote.instance;
+        if (identical(pictureTuning.send, _pictureTuningSend)) pictureTuning.send = null;
       }
     }
     final shelfCallback = _systemShelfTapCallback;

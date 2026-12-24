@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -5,6 +7,7 @@ import '../../focus/input_mode_tracker.dart';
 import '../../models/companion_remote/remote_command.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/key_event_simulator.dart';
+import '../picture_tuning/picture_tuning_remote.dart';
 
 class CompanionRemoteReceiver {
   CompanionRemoteReceiver._();
@@ -162,6 +165,9 @@ class CompanionRemoteReceiver {
         }
         onPlayMedia?.call(serverId, ratingKey);
 
+      case RemoteCommandType.pictureTuning:
+        unawaited(PictureTuningRemote.instance.handle(command.data));
+
       case RemoteCommandType.ping:
       case RemoteCommandType.pong:
       case RemoteCommandType.ack:
@@ -169,6 +175,7 @@ class CompanionRemoteReceiver {
       case RemoteCommandType.disconnect:
       case RemoteCommandType.syncState:
       case RemoteCommandType.playMediaResult:
+      case RemoteCommandType.pictureTuningState:
         break;
 
       default:
@@ -189,7 +196,11 @@ bool _isViewerInput(RemoteCommandType type) => switch (type) {
   // A peer naming an item to play says nothing about whether THIS device has
   // a pointer, so it must not flip the host into keyboard mode.
   RemoteCommandType.playMedia ||
-  RemoteCommandType.playMediaResult => false,
+  RemoteCommandType.playMediaResult ||
+  // Picture tuning from Home Assistant changes the picture, not the focus:
+  // it must not flip the host into keyboard mode either.
+  RemoteCommandType.pictureTuning ||
+  RemoteCommandType.pictureTuningState => false,
   RemoteCommandType.dpadUp ||
   RemoteCommandType.dpadDown ||
   RemoteCommandType.dpadLeft ||

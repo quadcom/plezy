@@ -60,6 +60,14 @@ enum RemoteCommandType {
 
   /// The host's answer to [playMedia]: `{serverId, ratingKey, ok, reason}`.
   playMediaResult,
+
+  /// A picture tuner request from a remote (PLAN_SHA_104): `{op, id?, ...}`,
+  /// op = get | set | step | preset | saveForFilm | forgetFilm | resetAll.
+  pictureTuning,
+
+  /// The host's picture tuner state: the answer to every [pictureTuning]
+  /// request, and pushed on its own whenever the tuner changes.
+  pictureTuningState,
 }
 
 class _RemoteCommandTypeConverter extends IndexedEnumConverter<RemoteCommandType> {

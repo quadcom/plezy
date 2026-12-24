@@ -22,7 +22,11 @@ void main() {
       expect(RemoteCommandType.playMedia.index, 40);
       // ha-plezy reads the reply at 41 (local/plans/ha-theatre-remote.md).
       expect(RemoteCommandType.playMediaResult.index, 41);
-      expect(RemoteCommandType.playMediaResult.index, RemoteCommandType.values.length - 1);
+      // Picture tuning over the remote (PLAN_SHA_104); ha-plezy sends 42 and
+      // reads 43.
+      expect(RemoteCommandType.pictureTuning.index, 42);
+      expect(RemoteCommandType.pictureTuningState.index, 43);
+      expect(RemoteCommandType.pictureTuningState.index, RemoteCommandType.values.length - 1);
     });
 
     test('round-trips through JSON with its payload', () {

@@ -143,6 +143,7 @@ import 'old_school/old_school_reminder_host.dart';
 import 'media_detail_screen.dart';
 import '../models/old_school.dart';
 import '../widgets/video_controls/old_school_controls.dart';
+import '../widgets/video_controls/picture_tuning_readout.dart';
 import 'video_player/tv_background_suspend_policy.dart';
 import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
