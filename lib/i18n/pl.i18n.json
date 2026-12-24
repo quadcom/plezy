@@ -23,7 +23,15 @@
     "delayOff": "Wył.",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Wygaszacz podczas pauzy",
-    "settingDescription": "Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części"
+    "settingDescription": "Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części",
+    "minutesLeft": "Zostało ${minutes} min",
+    "openHint": "OK: otwórz ten film",
+    "idleSettingTitle": "Wygaszacz ekranu",
+    "idleSettingDescription": "Po chwili bez naciskania przycisków pokazuj filmy z bibliotek wraz ze szczegółami",
+    "blackAfterTitle": "Czarny ekran po",
+    "blackAfterDescription": "Wygaś wygaszacz do czerni, aby ekran nie świecił całą noc",
+    "delayHours": "${hours} godz.",
+    "never": "Nigdy"
   },
   "auth": {
     "connectToMediaBrowser": "Połącz z ${product}",

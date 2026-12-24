@@ -139,6 +139,14 @@ class _Translations$screensaver$uz extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} daq';
 	@override String get settingTitle => 'Pauza ekran saqlovchisi';
 	@override String get settingDescription => 'Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi';
+	@override String minutesLeft({required Object minutes}) => '${minutes} daq qoldi';
+	@override String get openHint => 'OK: filmni ochish';
+	@override String get idleSettingTitle => 'Ekran saqlovchi';
+	@override String get idleSettingDescription => 'Bir muddat tugma bosilmasa, kutubxonalaringizdagi filmlarni tafsilotlari bilan ko\'rsatish';
+	@override String get blackAfterTitle => 'Ekran qorayadi';
+	@override String get blackAfterDescription => 'Ekran tun bo\'yi yonib turmasligi uchun ekran saqlovchi qorayadi';
+	@override String delayHours({required Object hours}) => '${hours} soat';
+	@override String get never => 'Hech qachon';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsUz {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} daq',
 			'screensaver.settingTitle' => 'Pauza ekran saqlovchisi',
 			'screensaver.settingDescription' => 'Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} daq qoldi',
+			'screensaver.openHint' => 'OK: filmni ochish',
+			'screensaver.idleSettingTitle' => 'Ekran saqlovchi',
+			'screensaver.idleSettingDescription' => 'Bir muddat tugma bosilmasa, kutubxonalaringizdagi filmlarni tafsilotlari bilan ko\'rsatish',
+			'screensaver.blackAfterTitle' => 'Ekran qorayadi',
+			'screensaver.blackAfterDescription' => 'Ekran tun bo\'yi yonib turmasligi uchun ekran saqlovchi qorayadi',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} soat',
+			'screensaver.never' => 'Hech qachon',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}ga ulanish',
 			'auth.quickConnect' => 'Tezkor ulanish',
 			'auth.useQuickConnect' => 'Tezkor ulanishdan foydalanish',
@@ -3623,6 +3639,8 @@ extension on TranslationsUz {
 			'fileInfo.subtitleFormat' => 'Yordamchi format',
 			'fileInfo.provider' => 'Provayder',
 			'fileInfo.matchScore' => 'Moslik darajasi',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Alohida uzatilishi mumkin',
 			'fileInfo.sidecarPath' => 'Yordamchi fayl yoʻli',
 			'fileInfo.sourceStream' => 'Nusxa olingan manba',
@@ -3631,8 +3649,6 @@ extension on TranslationsUz {
 			'fileInfo.overallBitrate' => 'Umumiy bitreyt',
 			'fileInfo.path' => 'Yoʻl',
 			'fileInfo.fileName' => 'Fayl nomi',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Hajmi',
 			'fileInfo.totalSize' => 'Umumiy hajm',
 			'fileInfo.container' => 'Konteyner',
@@ -4137,6 +4153,8 @@ extension on TranslationsUz {
 			'libraries.groupings.tracks' => 'Taronalar',
 			'libraries.groupings.folders' => 'Jildlar',
 			'libraries.filterCategories.genre' => 'Janr',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Yil',
 			'libraries.filterCategories.contentRating' => 'Kontent reytingi',
 			'libraries.filterCategories.tag' => 'Teg',
@@ -4145,8 +4163,6 @@ extension on TranslationsUz {
 			'libraries.filterCategories.favorites' => 'Tanlanganlar',
 			'libraries.sortLabels.title' => 'Nomi',
 			'libraries.sortLabels.dateAdded' => 'Qoʻshilgan sanasi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Chıqqan sanasi',
 			'libraries.sortLabels.rating' => 'Reyting',
 			'libraries.sortLabels.communityRating' => 'Hamjamiyat reytingi',
@@ -4651,6 +4667,8 @@ extension on TranslationsUz {
 			'downloads.options' => 'Yuklamalar parametrlari',
 			'downloads.groupings.library' => 'Kutubxona',
 			'downloads.unknownLibrary' => 'Nomaʼlum kutubxona',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Nomaʼlum serial',
 			'downloads.unknownSeason' => 'Nomaʼlum mavsum',
 			'downloads.unknownAlbum' => 'Nomaʼlum albom',
@@ -4659,8 +4677,6 @@ extension on TranslationsUz {
 			'downloads.errorDownloadFailed' => 'Yuklab boʻlmadi',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Keyingi ishlov berishda xatolik: ${error}',
 			'downloads.notificationDownloading' => 'Yuklanmoqda...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Yuklash tugallandi',
 			'downloads.notificationPaused' => 'Yuklash toʻxtatib turildi',
 			'shaders.title' => 'Sheyderlar',
@@ -5165,6 +5181,8 @@ extension on TranslationsUz {
 			'calibration.black' => 'Qora',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'O‘rt. ΔE kulrang',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'O‘rt. ΔE ranglar',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => '“${name}” sozlamasiga yoziladi',
@@ -5173,8 +5191,6 @@ extension on TranslationsUz {
 			'calibration.use' => 'Ushbu kalibrlashdan foydalanish',
 			'calibration.verify' => 'Tekshirish',
 			'calibration.discard' => 'Rad etish',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrlash “${name}” ga saqlandi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrlash to‘xtadi: ${error}',
 			'calibration.noModel' => 'O‘lchovlar ekranni tasvirlay olmaydi. O‘lchagich qayerga qaratilganini tekshirib, qayta urinib ko‘ring.',

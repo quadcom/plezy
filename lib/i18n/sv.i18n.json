@@ -23,7 +23,15 @@
     "delayOff": "Av",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Skärmsläckare vid paus",
-    "settingDescription": "När videon har varit pausad en stund visas titel, affisch och tider över ett bildspel av det du har sett"
+    "settingDescription": "När videon har varit pausad en stund visas titel, affisch och tider över ett bildspel av det du har sett",
+    "minutesLeft": "${minutes} min kvar",
+    "openHint": "OK: öppna filmen",
+    "idleSettingTitle": "Skärmsläckare",
+    "idleSettingDescription": "Efter en stund utan knapptryck visas filmer från dina bibliotek med detaljer",
+    "blackAfterTitle": "Svart skärm efter",
+    "blackAfterDescription": "Låt skärmsläckaren tona ut till svart så att skärmen inte lyser hela natten",
+    "delayHours": "${hours} h",
+    "never": "Aldrig"
   },
   "auth": {
     "connectToMediaBrowser": "Anslut till ${product}",

@@ -23,7 +23,15 @@
     "delayOff": "Fra",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Pauseskærmskåner",
-    "settingDescription": "Når videoen har været sat på pause et stykke tid, vises titel, plakat og tider over et diasshow af det, du har set"
+    "settingDescription": "Når videoen har været sat på pause et stykke tid, vises titel, plakat og tider over et diasshow af det, du har set",
+    "minutesLeft": "${minutes} min tilbage",
+    "openHint": "OK: åbn denne film",
+    "idleSettingTitle": "Pauseskærm",
+    "idleSettingDescription": "Efter et stykke tid uden tastetryk vises film fra dine biblioteker med detaljer",
+    "blackAfterTitle": "Sort skærm efter",
+    "blackAfterDescription": "Lad pauseskærmen tone ud i sort, så skærmen ikke lyser hele natten",
+    "delayHours": "${hours} t",
+    "never": "Aldrig"
   },
   "auth": {
     "connectToMediaBrowser": "Opret forbindelse til ${product}",

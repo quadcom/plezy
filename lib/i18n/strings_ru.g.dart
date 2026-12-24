@@ -139,6 +139,14 @@ class _Translations$screensaver$ru extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} мин';
 	@override String get settingTitle => 'Заставка на паузе';
 	@override String get settingDescription => 'Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного';
+	@override String minutesLeft({required Object minutes}) => 'Осталось ${minutes} мин';
+	@override String get openHint => 'OK: открыть фильм';
+	@override String get idleSettingTitle => 'Заставка';
+	@override String get idleSettingDescription => 'После простоя без нажатий показывать фильмы из ваших библиотек с описанием';
+	@override String get blackAfterTitle => 'Чёрный экран через';
+	@override String get blackAfterDescription => 'Заставка гаснет до чёрного, чтобы экран не светился всю ночь';
+	@override String delayHours({required Object hours}) => '${hours} ч';
+	@override String get never => 'Никогда';
 }
 
 // Path: auth
@@ -3159,6 +3167,14 @@ extension on TranslationsRu {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} мин',
 			'screensaver.settingTitle' => 'Заставка на паузе',
 			'screensaver.settingDescription' => 'Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Осталось ${minutes} мин',
+			'screensaver.openHint' => 'OK: открыть фильм',
+			'screensaver.idleSettingTitle' => 'Заставка',
+			'screensaver.idleSettingDescription' => 'После простоя без нажатий показывать фильмы из ваших библиотек с описанием',
+			'screensaver.blackAfterTitle' => 'Чёрный экран через',
+			'screensaver.blackAfterDescription' => 'Заставка гаснет до чёрного, чтобы экран не светился всю ночь',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} ч',
+			'screensaver.never' => 'Никогда',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Подключиться к ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Использовать Quick Connect',
@@ -3643,6 +3659,8 @@ extension on TranslationsRu {
 			'fileInfo.subtitleFormat' => 'Формат файла-спутника',
 			'fileInfo.provider' => 'Провайдер',
 			'fileInfo.matchScore' => 'Оценка совпадения',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Может передаваться отдельно',
 			'fileInfo.sidecarPath' => 'Путь к файлу-спутнику',
 			'fileInfo.sourceStream' => 'Скопировано из',
@@ -3651,8 +3669,6 @@ extension on TranslationsRu {
 			'fileInfo.overallBitrate' => 'Общий битрейт',
 			'fileInfo.path' => 'Путь',
 			'fileInfo.fileName' => 'Имя файла',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Размер',
 			'fileInfo.totalSize' => 'Общий размер',
 			'fileInfo.container' => 'Контейнер',
@@ -4157,6 +4173,8 @@ extension on TranslationsRu {
 			'libraries.groupings.tracks' => 'Треки',
 			'libraries.groupings.folders' => 'Папки',
 			'libraries.filterCategories.genre' => 'Жанр',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Год',
 			'libraries.filterCategories.contentRating' => 'Возрастной рейтинг',
 			'libraries.filterCategories.tag' => 'Тег',
@@ -4165,8 +4183,6 @@ extension on TranslationsRu {
 			'libraries.filterCategories.favorites' => 'Избранное',
 			'libraries.sortLabels.title' => 'Название',
 			'libraries.sortLabels.dateAdded' => 'Дата добавления',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Дата выхода',
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Оценка сообщества',
@@ -4671,6 +4687,8 @@ extension on TranslationsRu {
 			'downloads.options' => 'Параметры загрузок',
 			'downloads.groupings.library' => 'Библиотека',
 			'downloads.unknownLibrary' => 'Неизвестная библиотека',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Неизвестный сериал',
 			'downloads.unknownSeason' => 'Неизвестный сезон',
 			'downloads.unknownAlbum' => 'Неизвестный альбом',
@@ -4679,8 +4697,6 @@ extension on TranslationsRu {
 			'downloads.errorDownloadFailed' => 'Не удалось выполнить загрузку',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Не удалось выполнить постобработку: ${error}',
 			'downloads.notificationDownloading' => 'Загрузка...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Загрузка завершена',
 			'downloads.notificationPaused' => 'Загрузка приостановлена',
 			'shaders.title' => 'Шейдеры',
@@ -5185,6 +5201,8 @@ extension on TranslationsRu {
 			'calibration.black' => 'Черный',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Ср. ΔE серых',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Ср. ΔE цветов',
 			'calibration.maxError' => 'Макс. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Попадет в пресет «${name}»',
@@ -5193,8 +5211,6 @@ extension on TranslationsRu {
 			'calibration.use' => 'Использовать эту калибровку',
 			'calibration.verify' => 'Проверить',
 			'calibration.discard' => 'Отбросить',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Калибровка сохранена в «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Калибровка остановлена: ${error}',
 			'calibration.noModel' => 'Показания не описывают экран. Проверьте, куда направлен колориметр, и повторите.',

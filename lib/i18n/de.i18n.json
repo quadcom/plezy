@@ -23,7 +23,15 @@
     "delayOff": "Aus",
     "delayMinutes": "${minutes} Min.",
     "settingTitle": "Pausen-Bildschirmschoner",
-    "settingDescription": "Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen"
+    "settingDescription": "Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen",
+    "minutesLeft": "Noch ${minutes} Min.",
+    "openHint": "OK: Film öffnen",
+    "idleSettingTitle": "Bildschirmschoner",
+    "idleSettingDescription": "Nach einer Weile ohne Tastendruck Filme aus deinen Mediatheken mit ihren Details zeigen",
+    "blackAfterTitle": "Bildschirm schwarz nach",
+    "blackAfterDescription": "Den Bildschirmschoner schwarz werden lassen, damit der Bildschirm nicht die ganze Nacht leuchtet",
+    "delayHours": "${hours} Std.",
+    "never": "Nie"
   },
   "auth": {
     "connectToMediaBrowser": "Mit ${product} verbinden",

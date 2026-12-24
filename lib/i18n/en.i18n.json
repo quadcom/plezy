@@ -23,7 +23,15 @@
     "delayOff": "Off",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Paused screensaver",
-    "settingDescription": "After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched"
+    "settingDescription": "After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched",
+    "minutesLeft": "${minutes} min left",
+    "openHint": "OK: open this film",
+    "idleSettingTitle": "Screensaver",
+    "idleSettingDescription": "After a while with no buttons pressed, show films from your libraries with their details",
+    "blackAfterTitle": "Turn screen black after",
+    "blackAfterDescription": "Fade the screensaver to black so the screen isn't lit all night",
+    "delayHours": "${hours} h",
+    "never": "Never"
   },
   "auth": {
     "connectToMediaBrowser": "Connect to ${product}",

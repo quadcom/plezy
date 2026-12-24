@@ -20,6 +20,7 @@ import '../mpv/player/player_native.dart';
 import '../services/scrub_preview_source.dart';
 import '../services/device_performance.dart';
 import '../media/media_kind.dart';
+import '../widgets/screensaver/idle_screensaver_inhibit.dart';
 import '../widgets/screensaver/screensaver_frames.dart';
 import 'video_player/paused_screensaver_controller.dart';
 import 'video_player/widgets/paused_screensaver.dart';
@@ -1388,6 +1389,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   @override
   void initState() {
     super.initState();
+    // The idle screensaver stands down while a player is open (PLAN_SHA_103).
+    IdleScreensaverInhibitor.acquire();
     if (widget.oldSchool case final oldSchool?) {
       _os.slotTune = oldSchool.tune;
       _os.playingPreRoll = oldSchool.startsInPreRoll;
@@ -2495,6 +2498,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   @override
   void dispose() {
+    IdleScreensaverInhibitor.release();
     for (final line in _playerLogThrottle.flush()) {
       appLogger.e('[Player LOG ERROR] $line');
     }

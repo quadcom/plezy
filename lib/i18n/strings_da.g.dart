@@ -139,6 +139,14 @@ class _Translations$screensaver$da extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} min';
 	@override String get settingTitle => 'Pauseskærmskåner';
 	@override String get settingDescription => 'Når videoen har været sat på pause et stykke tid, vises titel, plakat og tider over et diasshow af det, du har set';
+	@override String minutesLeft({required Object minutes}) => '${minutes} min tilbage';
+	@override String get openHint => 'OK: åbn denne film';
+	@override String get idleSettingTitle => 'Pauseskærm';
+	@override String get idleSettingDescription => 'Efter et stykke tid uden tastetryk vises film fra dine biblioteker med detaljer';
+	@override String get blackAfterTitle => 'Sort skærm efter';
+	@override String get blackAfterDescription => 'Lad pauseskærmen tone ud i sort, så skærmen ikke lyser hele natten';
+	@override String delayHours({required Object hours}) => '${hours} t';
+	@override String get never => 'Aldrig';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsDa {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Pauseskærmskåner',
 			'screensaver.settingDescription' => 'Når videoen har været sat på pause et stykke tid, vises titel, plakat og tider over et diasshow af det, du har set',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} min tilbage',
+			'screensaver.openHint' => 'OK: åbn denne film',
+			'screensaver.idleSettingTitle' => 'Pauseskærm',
+			'screensaver.idleSettingDescription' => 'Efter et stykke tid uden tastetryk vises film fra dine biblioteker med detaljer',
+			'screensaver.blackAfterTitle' => 'Sort skærm efter',
+			'screensaver.blackAfterDescription' => 'Lad pauseskærmen tone ud i sort, så skærmen ikke lyser hele natten',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} t',
+			'screensaver.never' => 'Aldrig',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Opret forbindelse til ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Brug Quick Connect',
@@ -3623,6 +3639,8 @@ extension on TranslationsDa {
 			'fileInfo.subtitleFormat' => 'Sidecar-format',
 			'fileInfo.provider' => 'Udbydder',
 			'fileInfo.matchScore' => 'Matchscore',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Kan leveres separat',
 			'fileInfo.sidecarPath' => 'Sidecar-sti',
 			'fileInfo.sourceStream' => 'Kopieret fra',
@@ -3631,8 +3649,6 @@ extension on TranslationsDa {
 			'fileInfo.overallBitrate' => 'Samlet bitrate',
 			'fileInfo.path' => 'Sti',
 			'fileInfo.fileName' => 'Filnavn',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Størrelse',
 			'fileInfo.totalSize' => 'Samlet størrelse',
 			'fileInfo.container' => 'Container',
@@ -4137,6 +4153,8 @@ extension on TranslationsDa {
 			'libraries.groupings.tracks' => 'Numre',
 			'libraries.groupings.folders' => 'Mapper',
 			'libraries.filterCategories.genre' => 'Genre',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'År',
 			'libraries.filterCategories.contentRating' => 'Aldersvurdering',
 			'libraries.filterCategories.tag' => 'Tag',
@@ -4145,8 +4163,6 @@ extension on TranslationsDa {
 			'libraries.filterCategories.favorites' => 'Favoritter',
 			'libraries.sortLabels.title' => 'Titel',
 			'libraries.sortLabels.dateAdded' => 'Tilføjet dato',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Udgivelsesdato',
 			'libraries.sortLabels.rating' => 'Vurdering',
 			'libraries.sortLabels.communityRating' => 'Fællesskabsvurdering',
@@ -4651,6 +4667,8 @@ extension on TranslationsDa {
 			'downloads.options' => 'Valgmuligheder for downloads',
 			'downloads.groupings.library' => 'Bibliotek',
 			'downloads.unknownLibrary' => 'Ukendt bibliotek',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Ukendt serie',
 			'downloads.unknownSeason' => 'Ukendt sæson',
 			'downloads.unknownAlbum' => 'Ukendt album',
@@ -4659,8 +4677,6 @@ extension on TranslationsDa {
 			'downloads.errorDownloadFailed' => 'Download mislykkedes',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Efterbehandling mislykkedes: ${error}',
 			'downloads.notificationDownloading' => 'Downloader...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Download fuldført',
 			'downloads.notificationPaused' => 'Download sat på pause',
 			'shaders.title' => 'Shadere',
@@ -5165,6 +5181,8 @@ extension on TranslationsDa {
 			'calibration.black' => 'Sort',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Gns. ΔE grå',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Gns. ΔE farver',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Gemmes i forudindstillingen “${name}”',
@@ -5173,8 +5191,6 @@ extension on TranslationsDa {
 			'calibration.use' => 'Brug denne kalibrering',
 			'calibration.verify' => 'Kontrollér',
 			'calibration.discard' => 'Kassér',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrering gemt i “${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrering stoppet: ${error}',
 			'calibration.noModel' => 'Målingerne kan ikke beskrive skærmen. Tjek, hvor måleren peger, og prøv igen.',

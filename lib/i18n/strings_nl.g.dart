@@ -139,6 +139,14 @@ class _Translations$screensaver$nl extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} min';
 	@override String get settingTitle => 'Pauzescreensaver';
 	@override String get settingDescription => 'Als de video een tijdje gepauzeerd is, titel, poster en tijden tonen boven een diavoorstelling van wat je hebt gezien';
+	@override String minutesLeft({required Object minutes}) => 'Nog ${minutes} min';
+	@override String get openHint => 'OK: deze film openen';
+	@override String get idleSettingTitle => 'Schermbeveiliging';
+	@override String get idleSettingDescription => 'Na een tijdje zonder knopdruk films uit je bibliotheken met hun details tonen';
+	@override String get blackAfterTitle => 'Scherm zwart na';
+	@override String get blackAfterDescription => 'De schermbeveiliging naar zwart laten gaan zodat het scherm niet de hele nacht brandt';
+	@override String delayHours({required Object hours}) => '${hours} u';
+	@override String get never => 'Nooit';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsNl {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Pauzescreensaver',
 			'screensaver.settingDescription' => 'Als de video een tijdje gepauzeerd is, titel, poster en tijden tonen boven een diavoorstelling van wat je hebt gezien',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Nog ${minutes} min',
+			'screensaver.openHint' => 'OK: deze film openen',
+			'screensaver.idleSettingTitle' => 'Schermbeveiliging',
+			'screensaver.idleSettingDescription' => 'Na een tijdje zonder knopdruk films uit je bibliotheken met hun details tonen',
+			'screensaver.blackAfterTitle' => 'Scherm zwart na',
+			'screensaver.blackAfterDescription' => 'De schermbeveiliging naar zwart laten gaan zodat het scherm niet de hele nacht brandt',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} u',
+			'screensaver.never' => 'Nooit',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Verbinding maken met ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect gebruiken',
@@ -3623,6 +3639,8 @@ extension on TranslationsNl {
 			'fileInfo.subtitleFormat' => 'Sidecar-formaat',
 			'fileInfo.provider' => 'Provider',
 			'fileInfo.matchScore' => 'Matchscore',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Kan afzonderlijk worden geleverd',
 			'fileInfo.sidecarPath' => 'Sidecar-pad',
 			'fileInfo.sourceStream' => 'Gekopieerd van',
@@ -3631,8 +3649,6 @@ extension on TranslationsNl {
 			'fileInfo.overallBitrate' => 'Totale bitrate',
 			'fileInfo.path' => 'Pad',
 			'fileInfo.fileName' => 'Bestandsnaam',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Grootte',
 			'fileInfo.totalSize' => 'Totale grootte',
 			'fileInfo.container' => 'Container',
@@ -4137,6 +4153,8 @@ extension on TranslationsNl {
 			'libraries.groupings.tracks' => 'Nummers',
 			'libraries.groupings.folders' => 'Mappen',
 			'libraries.filterCategories.genre' => 'Genre',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Jaar',
 			'libraries.filterCategories.contentRating' => 'Leeftijdsclassificatie',
 			'libraries.filterCategories.tag' => 'Tag',
@@ -4145,8 +4163,6 @@ extension on TranslationsNl {
 			'libraries.filterCategories.favorites' => 'Favorieten',
 			'libraries.sortLabels.title' => 'Titel',
 			'libraries.sortLabels.dateAdded' => 'Toegevoegd op',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Uitgavedatum',
 			'libraries.sortLabels.rating' => 'Beoordeling',
 			'libraries.sortLabels.communityRating' => 'Beoordeling door community',
@@ -4651,6 +4667,8 @@ extension on TranslationsNl {
 			'downloads.options' => 'Downloadopties',
 			'downloads.groupings.library' => 'Bibliotheek',
 			'downloads.unknownLibrary' => 'Onbekende bibliotheek',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Onbekende serie',
 			'downloads.unknownSeason' => 'Onbekend seizoen',
 			'downloads.unknownAlbum' => 'Onbekend album',
@@ -4659,8 +4677,6 @@ extension on TranslationsNl {
 			'downloads.errorDownloadFailed' => 'Download mislukt',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Nabewerking mislukt: ${error}',
 			'downloads.notificationDownloading' => 'Downloaden...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Download voltooid',
 			'downloads.notificationPaused' => 'Download gepauzeerd',
 			'shaders.title' => 'Shaders',
@@ -5165,6 +5181,8 @@ extension on TranslationsNl {
 			'calibration.black' => 'Zwart',
 			'calibration.contrast' => 'Contrast',
 			'calibration.avgGreys' => 'Gem. ΔE grijs',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Gem. ΔE kleuren',
 			'calibration.maxError' => 'Max. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Gaat naar voorinstelling ‘${name}’',
@@ -5173,8 +5191,6 @@ extension on TranslationsNl {
 			'calibration.use' => 'Deze kalibratie gebruiken',
 			'calibration.verify' => 'Controleren',
 			'calibration.discard' => 'Weggooien',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibratie opgeslagen in ‘${name}’',
 			'calibration.stopped' => ({required Object error}) => 'Kalibratie gestopt: ${error}',
 			'calibration.noModel' => 'De metingen beschrijven het scherm niet. Controleer waar de meter op gericht is en probeer opnieuw.',

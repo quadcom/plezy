@@ -186,6 +186,30 @@ class Translations$screensaver$en {
 
 	/// en: 'After the video is paused for a while, show its title, poster and times over a slideshow of what you've watched'
 	String get settingDescription => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched';
+
+	/// en: '${minutes} min left'
+	String minutesLeft({required Object minutes}) => '${minutes} min left';
+
+	/// en: 'OK: open this film'
+	String get openHint => 'OK: open this film';
+
+	/// en: 'Screensaver'
+	String get idleSettingTitle => 'Screensaver';
+
+	/// en: 'After a while with no buttons pressed, show films from your libraries with their details'
+	String get idleSettingDescription => 'After a while with no buttons pressed, show films from your libraries with their details';
+
+	/// en: 'Turn screen black after'
+	String get blackAfterTitle => 'Turn screen black after';
+
+	/// en: 'Fade the screensaver to black so the screen isn't lit all night'
+	String get blackAfterDescription => 'Fade the screensaver to black so the screen isn\'t lit all night';
+
+	/// en: '${hours} h'
+	String delayHours({required Object hours}) => '${hours} h';
+
+	/// en: 'Never'
+	String get never => 'Never';
 }
 
 // Path: auth
@@ -8525,6 +8549,14 @@ extension on Translations {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Paused screensaver',
 			'screensaver.settingDescription' => 'After the video is paused for a while, show its title, poster and times over a slideshow of what you\'ve watched',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} min left',
+			'screensaver.openHint' => 'OK: open this film',
+			'screensaver.idleSettingTitle' => 'Screensaver',
+			'screensaver.idleSettingDescription' => 'After a while with no buttons pressed, show films from your libraries with their details',
+			'screensaver.blackAfterTitle' => 'Turn screen black after',
+			'screensaver.blackAfterDescription' => 'Fade the screensaver to black so the screen isn\'t lit all night',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} h',
+			'screensaver.never' => 'Never',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Connect to ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Use Quick Connect',
@@ -9009,6 +9041,8 @@ extension on Translations {
 			'search.scopeHint.listAnd' => ({required Object first, required Object last}) => '${first} and ${last}',
 			'search.scopeHint.titles' => 'titles',
 			'search.scopeHint.actors' => 'actors',
+			_ => null,
+		} ?? switch (path) {
 			'search.scopeHint.keywords' => 'keywords',
 			'search.scopeHint.crew' => 'directors and writers',
 			'search.scopeHint.genres' => 'genres',
@@ -9017,8 +9051,6 @@ extension on Translations {
 			'search.rows.people' => 'People',
 			'search.rows.crew' => 'Directors & writers',
 			'search.rows.keywords' => 'Keywords',
-			_ => null,
-		} ?? switch (path) {
 			'search.rows.genres' => 'Genres',
 			'search.rows.studios' => 'Studios',
 			'search.rows.year' => 'Year',
@@ -9523,6 +9555,8 @@ extension on Translations {
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'connections.sectionTitle' => 'Connections',
 			'connections.addConnection' => 'Add connection',
+			_ => null,
+		} ?? switch (path) {
 			'connections.addConnectionSubtitleNoProfile' => 'Connect a PlezyFin server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: PlezyFin or another profile connection',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expired for ${name}',
@@ -9531,8 +9565,6 @@ extension on Translations {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Edit ${product} connection',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Add or remove URLs for ${serverName}. Plezy will use the reachable URL with the lowest latency.',
 			'accountPreferences.sectionTitle' => 'Account preferences',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.hubSubtitleSingle' => ({required Object account}) => 'Audio, subtitle and library options saved on ${account}',
 			'accountPreferences.hubSubtitleMultiple' => ({required Object count}) => 'Audio, subtitle and library options saved on ${count} accounts',
 			'accountPreferences.pickAccount' => 'Every account stores its own preferences. Pick the one to edit.',
@@ -10037,6 +10069,8 @@ extension on Translations {
 			'collections.deleteCollection' => 'Delete Collection',
 			'collections.deleteConfirm' => ({required Object title}) => 'Delete "${title}"? This can\'t be undone.',
 			'collections.deleted' => 'Collection deleted',
+			_ => null,
+		} ?? switch (path) {
 			'collections.deleteFailed' => 'Failed to delete collection',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Failed to delete collection: ${error}',
 			'playlists.title' => 'Playlists',
@@ -10045,8 +10079,6 @@ extension on Translations {
 			'playlists.delete' => 'Delete Playlist',
 			'playlists.removeItem' => 'Remove from Playlist',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'This playlist is empty',
 			'playlists.deleteConfirm' => 'Delete Playlist?',
@@ -10551,6 +10583,8 @@ extension on Translations {
 			'addServer.serverTimedOut' => 'The server did not respond in time',
 			'addServer.responseNotJson' => 'The server response was not valid JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'The response is missing an ID or server name — is this a ${product} server?',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.embyNotSupported' => ({required Object product}) => 'This is an Emby server. Plezy connects to ${product} servers only.',
 			'addServer.probeFailed' => ({required Object error}) => 'Could not reach the server: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Enter at least one ${product} server URL',
@@ -10559,8 +10593,6 @@ extension on Translations {
 			'addServer.urlDoesNotMatchServer' => ({required Object product}) => 'This URL does not match the ${product} server',
 			'addServer.redirectUnsupported' => 'The server redirected to an unsupported URL',
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'The server redirected to a different host. Enter the final ${product} URL directly.',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.redirectInsecure' => 'The server redirected from HTTPS to an insecure URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'The server redirected to an unsupported URL. Enter the final ${product} URL directly.',
 			'course.lessons' => 'Lessons',

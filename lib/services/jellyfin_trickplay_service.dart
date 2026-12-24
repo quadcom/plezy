@@ -63,6 +63,8 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
   /// [MediaImageCacheManager]. [sheetCacheWarmer] defaults to a disk-only cache
   /// warm. Supplying a custom image builder without a warmer disables prefetch
   /// so the existing platform-free test seam remains sufficient.
+  /// [prefetchAdjacent] false never warms the next sheet (the idle screensaver
+  /// reads one sheet per film, PLAN_SHA_103).
   static JellyfinTrickplayService? create({
     required JellyfinClient client,
     required String itemId,
@@ -71,6 +73,7 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
     int targetTooltipWidth = 160,
     TrickplaySheetImageBuilder? sheetImageBuilder,
     TrickplaySheetCacheWarmer? sheetCacheWarmer,
+    bool prefetchAdjacent = true,
   }) {
     if (manifest.isEmpty) return null;
     final widths = manifest.keys.toList()..sort();
@@ -83,7 +86,9 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
       mediaSourceId: mediaSourceId,
       info: info,
       sheetImageBuilder: sheetImageBuilder ?? _defaultSheetImageBuilder,
-      sheetCacheWarmer: sheetCacheWarmer ?? (sheetImageBuilder == null ? _defaultSheetCacheWarmer : null),
+      sheetCacheWarmer: !prefetchAdjacent
+          ? null
+          : sheetCacheWarmer ?? (sheetImageBuilder == null ? _defaultSheetCacheWarmer : null),
     );
   }
 
@@ -121,6 +126,13 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
 
   @override
   bool get isAvailable => !_disposed && _info.thumbnailCount > 0;
+
+  @override
+  Duration? get firstSheetSpan {
+    final tilesPerSheet = _info.tileWidth * _info.tileHeight;
+    if (tilesPerSheet <= 0 || _info.interval <= 0) return null;
+    return Duration(milliseconds: _info.interval * tilesPerSheet);
+  }
 
   @override
   ScrubFrame? getFrame(Duration time) {

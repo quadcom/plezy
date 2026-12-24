@@ -139,6 +139,14 @@ class _Translations$screensaver$tr extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} dk';
 	@override String get settingTitle => 'Duraklatma ekran koruyucusu';
 	@override String get settingDescription => 'Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir';
+	@override String minutesLeft({required Object minutes}) => '${minutes} dk kaldı';
+	@override String get openHint => 'Tamam: bu filmi aç';
+	@override String get idleSettingTitle => 'Ekran koruyucu';
+	@override String get idleSettingDescription => 'Bir süre tuşa basılmadığında kitaplıklarınızdaki filmleri ayrıntılarıyla göster';
+	@override String get blackAfterTitle => 'Ekranı karart';
+	@override String get blackAfterDescription => 'Ekran bütün gece açık kalmasın diye ekran koruyucuyu siyaha karart';
+	@override String delayHours({required Object hours}) => '${hours} sa';
+	@override String get never => 'Asla';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsTr {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} dk',
 			'screensaver.settingTitle' => 'Duraklatma ekran koruyucusu',
 			'screensaver.settingDescription' => 'Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} dk kaldı',
+			'screensaver.openHint' => 'Tamam: bu filmi aç',
+			'screensaver.idleSettingTitle' => 'Ekran koruyucu',
+			'screensaver.idleSettingDescription' => 'Bir süre tuşa basılmadığında kitaplıklarınızdaki filmleri ayrıntılarıyla göster',
+			'screensaver.blackAfterTitle' => 'Ekranı karart',
+			'screensaver.blackAfterDescription' => 'Ekran bütün gece açık kalmasın diye ekran koruyucuyu siyaha karart',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} sa',
+			'screensaver.never' => 'Asla',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} ile Bağlan',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Hızlı Bağlantıyı Kullan',
@@ -3623,6 +3639,8 @@ extension on TranslationsTr {
 			'fileInfo.subtitleFormat' => 'Yan Dosya Biçimi',
 			'fileInfo.provider' => 'Sağlayıcı',
 			'fileInfo.matchScore' => 'Eşleşme Puanı',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Ayrı Olarak Sunulabilir',
 			'fileInfo.sidecarPath' => 'Yan Dosya Yolu',
 			'fileInfo.sourceStream' => 'Kopyalandığı Yer',
@@ -3631,8 +3649,6 @@ extension on TranslationsTr {
 			'fileInfo.overallBitrate' => 'Genel Bit Hızı',
 			'fileInfo.path' => 'Yol',
 			'fileInfo.fileName' => 'Dosya Adı',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Boyut',
 			'fileInfo.totalSize' => 'Toplam Boyut',
 			'fileInfo.container' => 'Kapsayıcı',
@@ -4137,6 +4153,8 @@ extension on TranslationsTr {
 			'libraries.groupings.tracks' => 'Parçalar',
 			'libraries.groupings.folders' => 'Klasörler',
 			'libraries.filterCategories.genre' => 'Tür',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Yıl',
 			'libraries.filterCategories.contentRating' => 'İçerik Derecelendirmesi',
 			'libraries.filterCategories.tag' => 'Etiket',
@@ -4145,8 +4163,6 @@ extension on TranslationsTr {
 			'libraries.filterCategories.favorites' => 'Favoriler',
 			'libraries.sortLabels.title' => 'Başlık',
 			'libraries.sortLabels.dateAdded' => 'Ekleme Tarihi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Yayınlanma Tarihi',
 			'libraries.sortLabels.rating' => 'Puan',
 			'libraries.sortLabels.communityRating' => 'Topluluk Puanı',
@@ -4651,6 +4667,8 @@ extension on TranslationsTr {
 			'downloads.options' => 'İndirme seçenekleri',
 			'downloads.groupings.library' => 'Kitaplık',
 			'downloads.unknownLibrary' => 'Bilinmeyen kitaplık',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Bilinmeyen Dizi',
 			'downloads.unknownSeason' => 'Bilinmeyen Sezon',
 			'downloads.unknownAlbum' => 'Bilinmeyen Albüm',
@@ -4659,8 +4677,6 @@ extension on TranslationsTr {
 			'downloads.errorDownloadFailed' => 'İndirme başarısız oldu',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Son işleme başarısız oldu: ${error}',
 			'downloads.notificationDownloading' => 'İndiriliyor...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'İndirme tamamlandı',
 			'downloads.notificationPaused' => 'İndirme duraklatıldı',
 			'shaders.title' => 'Gölgelendiriciler',
@@ -5165,6 +5181,8 @@ extension on TranslationsTr {
 			'calibration.black' => 'Siyah',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Ort. ΔE gri',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Ort. ΔE renk',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => '“${name}” ön ayarına gider',
@@ -5173,8 +5191,6 @@ extension on TranslationsTr {
 			'calibration.use' => 'Bu kalibrasyonu kullan',
 			'calibration.verify' => 'Doğrula',
 			'calibration.discard' => 'Vazgeç',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrasyon “${name}” içine kaydedildi',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrasyon durdu: ${error}',
 			'calibration.noModel' => 'Ölçümler ekranı tanımlayamıyor. Ölçerin nereye baktığını kontrol edip yeniden deneyin.',

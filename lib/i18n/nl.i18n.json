@@ -23,7 +23,15 @@
     "delayOff": "Uit",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Pauzescreensaver",
-    "settingDescription": "Als de video een tijdje gepauzeerd is, titel, poster en tijden tonen boven een diavoorstelling van wat je hebt gezien"
+    "settingDescription": "Als de video een tijdje gepauzeerd is, titel, poster en tijden tonen boven een diavoorstelling van wat je hebt gezien",
+    "minutesLeft": "Nog ${minutes} min",
+    "openHint": "OK: deze film openen",
+    "idleSettingTitle": "Schermbeveiliging",
+    "idleSettingDescription": "Na een tijdje zonder knopdruk films uit je bibliotheken met hun details tonen",
+    "blackAfterTitle": "Scherm zwart na",
+    "blackAfterDescription": "De schermbeveiliging naar zwart laten gaan zodat het scherm niet de hele nacht brandt",
+    "delayHours": "${hours} u",
+    "never": "Nooit"
   },
   "auth": {
     "connectToMediaBrowser": "Verbinding maken met ${product}",

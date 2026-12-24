@@ -23,7 +23,15 @@
     "delayOff": "Desactivado",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Salvapantallas en pausa",
-    "settingDescription": "Cuando el vídeo lleva un rato en pausa, muestra el título, el póster y los tiempos sobre una presentación de lo que has visto"
+    "settingDescription": "Cuando el vídeo lleva un rato en pausa, muestra el título, el póster y los tiempos sobre una presentación de lo que has visto",
+    "minutesLeft": "Quedan ${minutes} min",
+    "openHint": "OK: abrir esta película",
+    "idleSettingTitle": "Salvapantallas",
+    "idleSettingDescription": "Tras un rato sin pulsar botones, mostrar películas de tus bibliotecas con sus detalles",
+    "blackAfterTitle": "Pantalla en negro tras",
+    "blackAfterDescription": "Fundir el salvapantallas a negro para que la pantalla no quede encendida toda la noche",
+    "delayHours": "${hours} h",
+    "never": "Nunca"
   },
   "auth": {
     "connectToMediaBrowser": "Conectar a ${product}",

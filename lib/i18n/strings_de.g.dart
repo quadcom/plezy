@@ -139,6 +139,14 @@ class _Translations$screensaver$de extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} Min.';
 	@override String get settingTitle => 'Pausen-Bildschirmschoner';
 	@override String get settingDescription => 'Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen';
+	@override String minutesLeft({required Object minutes}) => 'Noch ${minutes} Min.';
+	@override String get openHint => 'OK: Film öffnen';
+	@override String get idleSettingTitle => 'Bildschirmschoner';
+	@override String get idleSettingDescription => 'Nach einer Weile ohne Tastendruck Filme aus deinen Mediatheken mit ihren Details zeigen';
+	@override String get blackAfterTitle => 'Bildschirm schwarz nach';
+	@override String get blackAfterDescription => 'Den Bildschirmschoner schwarz werden lassen, damit der Bildschirm nicht die ganze Nacht leuchtet';
+	@override String delayHours({required Object hours}) => '${hours} Std.';
+	@override String get never => 'Nie';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsDe {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} Min.',
 			'screensaver.settingTitle' => 'Pausen-Bildschirmschoner',
 			'screensaver.settingDescription' => 'Wenn das Video eine Weile pausiert ist, Titel, Poster und Zeiten über einer Diashow des bereits Gesehenen zeigen',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Noch ${minutes} Min.',
+			'screensaver.openHint' => 'OK: Film öffnen',
+			'screensaver.idleSettingTitle' => 'Bildschirmschoner',
+			'screensaver.idleSettingDescription' => 'Nach einer Weile ohne Tastendruck Filme aus deinen Mediatheken mit ihren Details zeigen',
+			'screensaver.blackAfterTitle' => 'Bildschirm schwarz nach',
+			'screensaver.blackAfterDescription' => 'Den Bildschirmschoner schwarz werden lassen, damit der Bildschirm nicht die ganze Nacht leuchtet',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} Std.',
+			'screensaver.never' => 'Nie',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Mit ${product} verbinden',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect verwenden',
@@ -3623,6 +3639,8 @@ extension on TranslationsDe {
 			'fileInfo.subtitleFormat' => 'Sidecar-Format',
 			'fileInfo.provider' => 'Anbieter',
 			'fileInfo.matchScore' => 'Übereinstimmungswert',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Kann separat bereitgestellt werden',
 			'fileInfo.sidecarPath' => 'Sidecar-Pfad',
 			'fileInfo.sourceStream' => 'Kopiert von',
@@ -3631,8 +3649,6 @@ extension on TranslationsDe {
 			'fileInfo.overallBitrate' => 'Gesamtbitrate',
 			'fileInfo.path' => 'Pfad',
 			'fileInfo.fileName' => 'Dateiname',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Größe',
 			'fileInfo.totalSize' => 'Gesamtgröße',
 			'fileInfo.container' => 'Container',
@@ -4137,6 +4153,8 @@ extension on TranslationsDe {
 			'libraries.groupings.tracks' => 'Titel',
 			'libraries.groupings.folders' => 'Ordner',
 			'libraries.filterCategories.genre' => 'Genre',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Jahr',
 			'libraries.filterCategories.contentRating' => 'Altersfreigabe',
 			'libraries.filterCategories.tag' => 'Tag',
@@ -4145,8 +4163,6 @@ extension on TranslationsDe {
 			'libraries.filterCategories.favorites' => 'Favoriten',
 			'libraries.sortLabels.title' => 'Titel',
 			'libraries.sortLabels.dateAdded' => 'Hinzugefügt am',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Erscheinungsdatum',
 			'libraries.sortLabels.rating' => 'Bewertung',
 			'libraries.sortLabels.communityRating' => 'Communitybewertung',
@@ -4651,6 +4667,8 @@ extension on TranslationsDe {
 			'downloads.options' => 'Download-Optionen',
 			'downloads.groupings.library' => 'Mediathek',
 			'downloads.unknownLibrary' => 'Unbekannte Mediathek',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Unbekannte Serie',
 			'downloads.unknownSeason' => 'Unbekannte Staffel',
 			'downloads.unknownAlbum' => 'Unbekanntes Album',
@@ -4659,8 +4677,6 @@ extension on TranslationsDe {
 			'downloads.errorDownloadFailed' => 'Download fehlgeschlagen',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Nachbearbeitung fehlgeschlagen: ${error}',
 			'downloads.notificationDownloading' => 'Wird heruntergeladen …',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Download abgeschlossen',
 			'downloads.notificationPaused' => 'Download pausiert',
 			'shaders.title' => 'Shader',
@@ -5165,6 +5181,8 @@ extension on TranslationsDe {
 			'calibration.black' => 'Schwarz',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Ø ΔE Graustufen',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Ø ΔE Farben',
 			'calibration.maxError' => 'Max. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Geht in Voreinstellung „${name}“',
@@ -5173,8 +5191,6 @@ extension on TranslationsDe {
 			'calibration.use' => 'Diese Kalibrierung verwenden',
 			'calibration.verify' => 'Prüfen',
 			'calibration.discard' => 'Verwerfen',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrierung in „${name}“ gespeichert',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrierung gestoppt: ${error}',
 			'calibration.noModel' => 'Die Messwerte beschreiben die Leinwand nicht. Prüfe, wohin das Messgerät zeigt, und versuche es erneut.',

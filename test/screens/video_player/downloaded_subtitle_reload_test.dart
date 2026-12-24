@@ -326,6 +326,7 @@ class _SubClient with PlaybackReportRecorder implements MediaServerClient {
     required MediaItem item,
     required MediaSourceInfo mediaSource,
     int targetWidth = 160,
+    bool prefetchAdjacent = true,
   }) async => null;
 
   @override

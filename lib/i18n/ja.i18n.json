@@ -23,7 +23,15 @@
     "delayOff": "オフ",
     "delayMinutes": "${minutes}分",
     "settingTitle": "一時停止スクリーンセーバー",
-    "settingDescription": "しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します"
+    "settingDescription": "しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します",
+    "minutesLeft": "残り${minutes}分",
+    "openHint": "OK: この映画を開く",
+    "idleSettingTitle": "スクリーンセーバー",
+    "idleSettingDescription": "しばらく操作がないと、ライブラリの映画を詳細とともに表示します",
+    "blackAfterTitle": "画面を黒くするまで",
+    "blackAfterDescription": "画面が一晩中点灯しないよう、スクリーンセーバーを黒にフェードします",
+    "delayHours": "${hours}時間",
+    "never": "しない"
   },
   "auth": {
     "connectToMediaBrowser": "${product}に接続",

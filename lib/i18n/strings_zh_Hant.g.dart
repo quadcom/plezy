@@ -140,6 +140,14 @@ class _Translations$screensaver$zh_Hant extends Translations$screensaver$zh {
 	@override String delayMinutes({required Object minutes}) => '${minutes} 分鐘';
 	@override String get settingTitle => '暫停螢幕保護';
 	@override String get settingDescription => '影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間';
+	@override String minutesLeft({required Object minutes}) => '剩餘 ${minutes} 分鐘';
+	@override String get openHint => '確定：開啟這部電影';
+	@override String get idleSettingTitle => '螢幕保護程式';
+	@override String get idleSettingDescription => '一段時間沒有按鍵後，顯示媒體庫中的電影及其詳情';
+	@override String get blackAfterTitle => '黑屏時間';
+	@override String get blackAfterDescription => '讓螢幕保護程式漸暗為黑色，以免螢幕整夜亮著';
+	@override String delayHours({required Object hours}) => '${hours} 小時';
+	@override String get never => '永不';
 }
 
 // Path: auth
@@ -3130,6 +3138,14 @@ extension on TranslationsZhHant {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} 分鐘',
 			'screensaver.settingTitle' => '暫停螢幕保護',
 			'screensaver.settingDescription' => '影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '剩餘 ${minutes} 分鐘',
+			'screensaver.openHint' => '確定：開啟這部電影',
+			'screensaver.idleSettingTitle' => '螢幕保護程式',
+			'screensaver.idleSettingDescription' => '一段時間沒有按鍵後，顯示媒體庫中的電影及其詳情',
+			'screensaver.blackAfterTitle' => '黑屏時間',
+			'screensaver.blackAfterDescription' => '讓螢幕保護程式漸暗為黑色，以免螢幕整夜亮著',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} 小時',
+			'screensaver.never' => '永不',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '連線至 ${product}',
 			'auth.quickConnect' => '快速連線（Quick Connect）',
 			'auth.useQuickConnect' => '使用快速連線（Quick Connect）',
@@ -3614,6 +3630,8 @@ extension on TranslationsZhHant {
 			'fileInfo.subtitleFormat' => '附屬檔案格式',
 			'fileInfo.provider' => '提供者',
 			'fileInfo.matchScore' => '相符度',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => '可分開傳送',
 			'fileInfo.sidecarPath' => '附屬路徑',
 			'fileInfo.sourceStream' => '複製來源',
@@ -3622,8 +3640,6 @@ extension on TranslationsZhHant {
 			'fileInfo.overallBitrate' => '總位元率',
 			'fileInfo.path' => '路徑',
 			'fileInfo.fileName' => '檔案名稱',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => '大小',
 			'fileInfo.totalSize' => '總大小',
 			'fileInfo.container' => '封裝格式',
@@ -4128,6 +4144,8 @@ extension on TranslationsZhHant {
 			'libraries.groupings.tracks' => '曲目',
 			'libraries.groupings.folders' => '資料夾',
 			'libraries.filterCategories.genre' => '類型',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => '年份',
 			'libraries.filterCategories.contentRating' => '分級',
 			'libraries.filterCategories.tag' => '標籤',
@@ -4136,8 +4154,6 @@ extension on TranslationsZhHant {
 			'libraries.filterCategories.favorites' => '我的最愛',
 			'libraries.sortLabels.title' => '標題',
 			'libraries.sortLabels.dateAdded' => '新增日期',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '發行日期',
 			'libraries.sortLabels.rating' => '評分',
 			'libraries.sortLabels.communityRating' => '社群評分',
@@ -4642,6 +4658,8 @@ extension on TranslationsZhHant {
 			'downloads.options' => '下載選項',
 			'downloads.groupings.library' => '媒體庫',
 			'downloads.unknownLibrary' => '未知媒體庫',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => '未知節目',
 			'downloads.unknownSeason' => '未知季度',
 			'downloads.unknownAlbum' => '未知專輯',
@@ -4650,8 +4668,6 @@ extension on TranslationsZhHant {
 			'downloads.errorDownloadFailed' => '下載失敗',
 			'downloads.errorPostProcessing' => ({required Object error}) => '後續處理失敗：${error}',
 			'downloads.notificationDownloading' => '正在下載…',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => '下載完成',
 			'downloads.notificationPaused' => '下載已暫停',
 			'shaders.title' => '著色器',
@@ -5156,6 +5172,8 @@ extension on TranslationsZhHant {
 			'calibration.black' => '黑',
 			'calibration.contrast' => '對比',
 			'calibration.avgGreys' => '平均 ΔE 灰階',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => '平均 ΔE 顏色',
 			'calibration.maxError' => '最大 ΔE',
 			'calibration.goesInto' => ({required Object name}) => '寫入預設「${name}」',
@@ -5164,8 +5182,6 @@ extension on TranslationsZhHant {
 			'calibration.use' => '使用此校正',
 			'calibration.verify' => '驗證',
 			'calibration.discard' => '放棄',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校正已儲存到「${name}」',
 			'calibration.stopped' => ({required Object error}) => '校正已停止：${error}',
 			'calibration.noModel' => '讀數無法描述螢幕。請檢查校色器的方向後再試一次。',

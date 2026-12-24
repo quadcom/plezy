@@ -139,6 +139,14 @@ class _Translations$screensaver$es extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} min';
 	@override String get settingTitle => 'Salvapantallas en pausa';
 	@override String get settingDescription => 'Cuando el vídeo lleva un rato en pausa, muestra el título, el póster y los tiempos sobre una presentación de lo que has visto';
+	@override String minutesLeft({required Object minutes}) => 'Quedan ${minutes} min';
+	@override String get openHint => 'OK: abrir esta película';
+	@override String get idleSettingTitle => 'Salvapantallas';
+	@override String get idleSettingDescription => 'Tras un rato sin pulsar botones, mostrar películas de tus bibliotecas con sus detalles';
+	@override String get blackAfterTitle => 'Pantalla en negro tras';
+	@override String get blackAfterDescription => 'Fundir el salvapantallas a negro para que la pantalla no quede encendida toda la noche';
+	@override String delayHours({required Object hours}) => '${hours} h';
+	@override String get never => 'Nunca';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsEs {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Salvapantallas en pausa',
 			'screensaver.settingDescription' => 'Cuando el vídeo lleva un rato en pausa, muestra el título, el póster y los tiempos sobre una presentación de lo que has visto',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Quedan ${minutes} min',
+			'screensaver.openHint' => 'OK: abrir esta película',
+			'screensaver.idleSettingTitle' => 'Salvapantallas',
+			'screensaver.idleSettingDescription' => 'Tras un rato sin pulsar botones, mostrar películas de tus bibliotecas con sus detalles',
+			'screensaver.blackAfterTitle' => 'Pantalla en negro tras',
+			'screensaver.blackAfterDescription' => 'Fundir el salvapantallas a negro para que la pantalla no quede encendida toda la noche',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} h',
+			'screensaver.never' => 'Nunca',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Conectar a ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Usar Quick Connect',
@@ -3623,6 +3639,8 @@ extension on TranslationsEs {
 			'fileInfo.subtitleFormat' => 'Formato de archivo auxiliar',
 			'fileInfo.provider' => 'Proveedor',
 			'fileInfo.matchScore' => 'Puntuación de coincidencia',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Puede servirse por separado',
 			'fileInfo.sidecarPath' => 'Ruta del archivo auxiliar',
 			'fileInfo.sourceStream' => 'Copiado de',
@@ -3631,8 +3649,6 @@ extension on TranslationsEs {
 			'fileInfo.overallBitrate' => 'Tasa de bits total',
 			'fileInfo.path' => 'Ruta',
 			'fileInfo.fileName' => 'Nombre de archivo',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Tamaño',
 			'fileInfo.totalSize' => 'Tamaño total',
 			'fileInfo.container' => 'Contenedor',
@@ -4137,6 +4153,8 @@ extension on TranslationsEs {
 			'libraries.groupings.tracks' => 'Canciones',
 			'libraries.groupings.folders' => 'Carpetas',
 			'libraries.filterCategories.genre' => 'Género',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Año',
 			'libraries.filterCategories.contentRating' => 'Clasificación por edad',
 			'libraries.filterCategories.tag' => 'Etiqueta',
@@ -4145,8 +4163,6 @@ extension on TranslationsEs {
 			'libraries.filterCategories.favorites' => 'Favoritos',
 			'libraries.sortLabels.title' => 'Título',
 			'libraries.sortLabels.dateAdded' => 'Fecha de adición',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Fecha de estreno',
 			'libraries.sortLabels.rating' => 'Valoración',
 			'libraries.sortLabels.communityRating' => 'Valoración de la comunidad',
@@ -4651,6 +4667,8 @@ extension on TranslationsEs {
 			'downloads.options' => 'Opciones de descargas',
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.unknownLibrary' => 'Biblioteca desconocida',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Serie desconocida',
 			'downloads.unknownSeason' => 'Temporada desconocida',
 			'downloads.unknownAlbum' => 'Álbum desconocido',
@@ -4659,8 +4677,6 @@ extension on TranslationsEs {
 			'downloads.errorDownloadFailed' => 'Error en la descarga',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Error en el posprocesamiento: ${error}',
 			'downloads.notificationDownloading' => 'Descargando...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Descarga completada',
 			'downloads.notificationPaused' => 'Descarga pausada',
 			'shaders.title' => 'Shaders',
@@ -5165,6 +5181,8 @@ extension on TranslationsEs {
 			'calibration.black' => 'Negro',
 			'calibration.contrast' => 'Contraste',
 			'calibration.avgGreys' => 'ΔE medio grises',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'ΔE medio colores',
 			'calibration.maxError' => 'ΔE máx.',
 			'calibration.goesInto' => ({required Object name}) => 'Va al preajuste «${name}»',
@@ -5173,8 +5191,6 @@ extension on TranslationsEs {
 			'calibration.use' => 'Usar esta calibración',
 			'calibration.verify' => 'Verificar',
 			'calibration.discard' => 'Descartar',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Calibración guardada en «${name}»',
 			'calibration.stopped' => ({required Object error}) => 'Calibración detenida: ${error}',
 			'calibration.noModel' => 'Las lecturas no describen la pantalla. Comprueba hacia dónde apunta el medidor e inténtalo de nuevo.',

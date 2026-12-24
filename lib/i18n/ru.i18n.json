@@ -23,7 +23,15 @@
     "delayOff": "Выкл.",
     "delayMinutes": "${minutes} мин",
     "settingTitle": "Заставка на паузе",
-    "settingDescription": "Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного"
+    "settingDescription": "Когда видео какое-то время стоит на паузе, показывать название, постер и время поверх слайд-шоу из просмотренного",
+    "minutesLeft": "Осталось ${minutes} мин",
+    "openHint": "OK: открыть фильм",
+    "idleSettingTitle": "Заставка",
+    "idleSettingDescription": "После простоя без нажатий показывать фильмы из ваших библиотек с описанием",
+    "blackAfterTitle": "Чёрный экран через",
+    "blackAfterDescription": "Заставка гаснет до чёрного, чтобы экран не светился всю ночь",
+    "delayHours": "${hours} ч",
+    "never": "Никогда"
   },
   "auth": {
     "connectToMediaBrowser": "Подключиться к ${product}",

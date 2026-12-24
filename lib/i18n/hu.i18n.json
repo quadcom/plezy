@@ -23,7 +23,15 @@
     "delayOff": "Ki",
     "delayMinutes": "${minutes} perc",
     "settingTitle": "Szüneteltetési képernyővédő",
-    "settingDescription": "Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött"
+    "settingDescription": "Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött",
+    "minutesLeft": "Még ${minutes} perc",
+    "openHint": "OK: film megnyitása",
+    "idleSettingTitle": "Képernyővédő",
+    "idleSettingDescription": "Egy ideig tartó gombnyomás nélküli idő után filmek a könyvtáraidból a részleteikkel",
+    "blackAfterTitle": "Fekete képernyő ennyi után",
+    "blackAfterDescription": "A képernyővédő elsötétül, hogy a képernyő ne világítson egész éjjel",
+    "delayHours": "${hours} óra",
+    "never": "Soha"
   },
   "auth": {
     "connectToMediaBrowser": "Csatlakozás a(z) ${product} szolgáltatáshoz",

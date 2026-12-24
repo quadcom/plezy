@@ -53,5 +53,12 @@ class SheetScrubFrame extends ScrubFrame {
 abstract class ScrubPreviewSource {
   bool get isAvailable;
   ScrubFrame? getFrame(Duration time);
+
+  /// How much of the video the first image sheet covers, when frames come in
+  /// sheets (Jellyfin trickplay); null when unknown or not sheet-based. The
+  /// idle screensaver keeps its frames inside it, one download per film
+  /// (PLAN_SHA_103).
+  Duration? get firstSheetSpan;
+
   void dispose();
 }

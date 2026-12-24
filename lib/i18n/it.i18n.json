@@ -23,7 +23,15 @@
     "delayOff": "Disattivato",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Salvaschermo in pausa",
-    "settingDescription": "Quando il video è in pausa da un po', mostra titolo, locandina e tempi sopra una presentazione di ciò che hai visto"
+    "settingDescription": "Quando il video è in pausa da un po', mostra titolo, locandina e tempi sopra una presentazione di ciò che hai visto",
+    "minutesLeft": "Mancano ${minutes} min",
+    "openHint": "OK: apri questo film",
+    "idleSettingTitle": "Salvaschermo",
+    "idleSettingDescription": "Dopo un po' senza premere tasti, mostra i film delle tue librerie con i loro dettagli",
+    "blackAfterTitle": "Schermo nero dopo",
+    "blackAfterDescription": "Porta il salvaschermo al nero così lo schermo non resta acceso tutta la notte",
+    "delayHours": "${hours} h",
+    "never": "Mai"
   },
   "auth": {
     "connectToMediaBrowser": "Connettiti a ${product}",

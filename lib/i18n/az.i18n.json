@@ -23,7 +23,15 @@
     "delayOff": "Söndürülüb",
     "delayMinutes": "${minutes} dəq",
     "settingTitle": "Fasilə ekran qoruyucusu",
-    "settingDescription": "Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər"
+    "settingDescription": "Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər",
+    "minutesLeft": "${minutes} dəq qalıb",
+    "openHint": "OK: filmi aç",
+    "idleSettingTitle": "Ekran qoruyucu",
+    "idleSettingDescription": "Bir müddət düyməyə basılmadıqda kitabxanalarınızdakı filmləri təfərrüatları ilə göstər",
+    "blackAfterTitle": "Ekran qaralır",
+    "blackAfterDescription": "Ekran bütün gecə yanmasın deyə ekran qoruyucu qaralır",
+    "delayHours": "${hours} saat",
+    "never": "Heç vaxt"
   },
   "auth": {
     "connectToMediaBrowser": "${product}-a qoşul",

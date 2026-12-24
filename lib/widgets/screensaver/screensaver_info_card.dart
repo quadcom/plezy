@@ -70,10 +70,26 @@ class ScreensaverRollingText extends StatelessWidget {
 /// Sized from the screen width (a 960-wide design), so it reads the same on a
 /// TV, a projector and a desktop window.
 class ScreensaverInfoCard extends StatefulWidget {
-  const ScreensaverInfoCard({super.key, required this.item, this.progress, this.clock = DateTime.now});
+  const ScreensaverInfoCard({
+    super.key,
+    required this.item,
+    this.progress,
+    this.clock = DateTime.now,
+    this.showGenres = false,
+    this.showPlot = false,
+    this.note,
+    this.hint,
+  });
 
   final MediaItem item;
   final ScreensaverProgress? progress;
+
+  /// The idle screensaver (PLAN_SHA_103) adds the genres line, a two-line plot,
+  /// a short [note] ("45 min left") and a [hint] ("OK: open").
+  final bool showGenres;
+  final bool showPlot;
+  final String? note;
+  final String? hint;
 
   /// Seam for tests; the "Ends at" time is worked out from it.
   final DateTime Function() clock;
@@ -144,6 +160,42 @@ class _ScreensaverInfoCardState extends State<ScreensaverInfoCard> {
             child: Text(
               details,
               style: TextStyle(color: Colors.white70, fontSize: 16 * s),
+            ),
+          ),
+        if (widget.showGenres && (item.genres?.isNotEmpty ?? false))
+          Padding(
+            padding: EdgeInsets.only(top: 4 * s),
+            child: Text(
+              item.genres!.take(3).join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: Colors.white60, fontSize: 15 * s),
+            ),
+          ),
+        if (widget.showPlot && (item.summary?.trim().isNotEmpty ?? false))
+          Padding(
+            padding: EdgeInsets.only(top: 10 * s),
+            child: Text(
+              item.summary!.trim(),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: Colors.white, fontSize: 16 * s, height: 1.3),
+            ),
+          ),
+        if (widget.note != null)
+          Padding(
+            padding: EdgeInsets.only(top: 10 * s),
+            child: Text(
+              widget.note!,
+              style: TextStyle(color: cornerAmber, fontSize: 15 * s, fontWeight: FontWeight.w700),
+            ),
+          ),
+        if (widget.hint != null)
+          Padding(
+            padding: EdgeInsets.only(top: 10 * s),
+            child: Text(
+              widget.hint!,
+              style: TextStyle(color: Colors.white54, fontSize: 13 * s),
             ),
           ),
         if (progress != null && progress.hasDuration) ...[

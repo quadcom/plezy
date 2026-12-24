@@ -21,6 +21,7 @@ import 'old_school_controller.dart';
 import 'old_school_guide_view.dart';
 import 'old_school_layout.dart';
 import 'old_school_overlays.dart';
+import '../../widgets/screensaver/idle_screensaver_inhibit.dart';
 
 /// Whether Old School can be opened: signed in to a PlezyFin server that
 /// offers it (PlezyFinVersion 2 or later).
@@ -233,47 +234,50 @@ class _OldSchoolScreenState extends State<OldSchoolScreen> {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop || BackKeyCoordinator.consumeIfHandled()) return;
-        _onBack();
-      },
-      child: Focus(
-        canRequestFocus: false,
-        skipTraversal: true,
-        onKeyEvent: (_, event) => handleBackKeyAction(event, _onBack),
-        child: Scaffold(
-          backgroundColor: tk.bg,
-          body: SafeArea(
-            bottom: false,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final layout = OldSchoolLayout.of(constraints.biggest);
-                return Stack(
-                  children: [
-                    Positioned.fill(
-                      child: OldSchoolGuideView(
-                        controller: widget.controller,
-                        layout: layout,
-                        videoActive: false,
-                        onTune: (channel) => unawaited(_tune(channel)),
-                        onEnlarge: () {},
-                        onExit: _leave,
-                      ),
-                    ),
-                    if (_tuning)
-                      Positioned.fromRect(
-                        rect: layout.windowRect,
-                        child: const ColoredBox(
-                          color: Colors.black,
-                          child: Center(child: CircularProgressIndicator()),
+    // The guide is live TV: the idle screensaver never covers it (PLAN_SHA_103).
+    return IdleScreensaverInhibit(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop || BackKeyCoordinator.consumeIfHandled()) return;
+          _onBack();
+        },
+        child: Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onKeyEvent: (_, event) => handleBackKeyAction(event, _onBack),
+          child: Scaffold(
+            backgroundColor: tk.bg,
+            body: SafeArea(
+              bottom: false,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final layout = OldSchoolLayout.of(constraints.biggest);
+                  return Stack(
+                    children: [
+                      Positioned.fill(
+                        child: OldSchoolGuideView(
+                          controller: widget.controller,
+                          layout: layout,
+                          videoActive: false,
+                          onTune: (channel) => unawaited(_tune(channel)),
+                          onEnlarge: () {},
+                          onExit: _leave,
                         ),
                       ),
-                    if (_backNoteVisible) const OldSchoolBackNote(),
-                  ],
-                );
-              },
+                      if (_tuning)
+                        Positioned.fromRect(
+                          rect: layout.windowRect,
+                          child: const ColoredBox(
+                            color: Colors.black,
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                        ),
+                      if (_backNoteVisible) const OldSchoolBackNote(),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),

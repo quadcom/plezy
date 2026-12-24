@@ -139,6 +139,14 @@ class _Translations$screensaver$ja extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes}分';
 	@override String get settingTitle => '一時停止スクリーンセーバー';
 	@override String get settingDescription => 'しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します';
+	@override String minutesLeft({required Object minutes}) => '残り${minutes}分';
+	@override String get openHint => 'OK: この映画を開く';
+	@override String get idleSettingTitle => 'スクリーンセーバー';
+	@override String get idleSettingDescription => 'しばらく操作がないと、ライブラリの映画を詳細とともに表示します';
+	@override String get blackAfterTitle => '画面を黒くするまで';
+	@override String get blackAfterDescription => '画面が一晩中点灯しないよう、スクリーンセーバーを黒にフェードします';
+	@override String delayHours({required Object hours}) => '${hours}時間';
+	@override String get never => 'しない';
 }
 
 // Path: auth
@@ -3129,6 +3137,14 @@ extension on TranslationsJa {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes}分',
 			'screensaver.settingTitle' => '一時停止スクリーンセーバー',
 			'screensaver.settingDescription' => 'しばらく一時停止すると、視聴済み部分のスライドショーの上にタイトル、ポスター、時間を表示します',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '残り${minutes}分',
+			'screensaver.openHint' => 'OK: この映画を開く',
+			'screensaver.idleSettingTitle' => 'スクリーンセーバー',
+			'screensaver.idleSettingDescription' => 'しばらく操作がないと、ライブラリの映画を詳細とともに表示します',
+			'screensaver.blackAfterTitle' => '画面を黒くするまで',
+			'screensaver.blackAfterDescription' => '画面が一晩中点灯しないよう、スクリーンセーバーを黒にフェードします',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours}時間',
+			'screensaver.never' => 'しない',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}に接続',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect を使う',
@@ -3613,6 +3629,8 @@ extension on TranslationsJa {
 			'fileInfo.subtitleFormat' => 'サイドカーフォーマット',
 			'fileInfo.provider' => 'プロバイダー',
 			'fileInfo.matchScore' => '一致スコア',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => '個別に配信可能',
 			'fileInfo.sidecarPath' => 'サイドカーパス',
 			'fileInfo.sourceStream' => 'コピー元',
@@ -3621,8 +3639,6 @@ extension on TranslationsJa {
 			'fileInfo.overallBitrate' => '全体ビットレート',
 			'fileInfo.path' => 'パス',
 			'fileInfo.fileName' => 'ファイル名',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'サイズ',
 			'fileInfo.totalSize' => '合計サイズ',
 			'fileInfo.container' => 'コンテナ',
@@ -4127,6 +4143,8 @@ extension on TranslationsJa {
 			'libraries.groupings.tracks' => '曲',
 			'libraries.groupings.folders' => 'フォルダ',
 			'libraries.filterCategories.genre' => 'ジャンル',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => '年',
 			'libraries.filterCategories.contentRating' => '視聴年齢区分',
 			'libraries.filterCategories.tag' => 'タグ',
@@ -4135,8 +4153,6 @@ extension on TranslationsJa {
 			'libraries.filterCategories.favorites' => 'お気に入り',
 			'libraries.sortLabels.title' => 'タイトル',
 			'libraries.sortLabels.dateAdded' => '追加日',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'リリース日',
 			'libraries.sortLabels.rating' => '評価',
 			'libraries.sortLabels.communityRating' => 'コミュニティ評価',
@@ -4641,6 +4657,8 @@ extension on TranslationsJa {
 			'downloads.options' => 'ダウンロードのオプション',
 			'downloads.groupings.library' => 'ライブラリ',
 			'downloads.unknownLibrary' => '不明なライブラリ',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => '不明な番組',
 			'downloads.unknownSeason' => '不明なシーズン',
 			'downloads.unknownAlbum' => '不明なアルバム',
@@ -4649,8 +4667,6 @@ extension on TranslationsJa {
 			'downloads.errorDownloadFailed' => 'ダウンロードに失敗しました',
 			'downloads.errorPostProcessing' => ({required Object error}) => '後処理に失敗しました: ${error}',
 			'downloads.notificationDownloading' => 'ダウンロード中…',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'ダウンロードが完了しました',
 			'downloads.notificationPaused' => 'ダウンロードを一時停止しました',
 			'shaders.title' => 'シェーダー',
@@ -5155,6 +5171,8 @@ extension on TranslationsJa {
 			'calibration.black' => '黒',
 			'calibration.contrast' => 'コントラスト',
 			'calibration.avgGreys' => '平均 ΔE（グレー）',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => '平均 ΔE（色）',
 			'calibration.maxError' => '最大 ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'プリセット「${name}」に保存',
@@ -5163,8 +5181,6 @@ extension on TranslationsJa {
 			'calibration.use' => 'この校正を使う',
 			'calibration.verify' => '検証',
 			'calibration.discard' => '破棄',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校正を「${name}」に保存しました',
 			'calibration.stopped' => ({required Object error}) => '校正を中止しました：${error}',
 			'calibration.noModel' => '測定値から画面を特定できません。測色器の向きを確認してやり直してください。',

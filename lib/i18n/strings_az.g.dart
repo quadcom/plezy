@@ -139,6 +139,14 @@ class _Translations$screensaver$az extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} dəq';
 	@override String get settingTitle => 'Fasilə ekran qoruyucusu';
 	@override String get settingDescription => 'Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər';
+	@override String minutesLeft({required Object minutes}) => '${minutes} dəq qalıb';
+	@override String get openHint => 'OK: filmi aç';
+	@override String get idleSettingTitle => 'Ekran qoruyucu';
+	@override String get idleSettingDescription => 'Bir müddət düyməyə basılmadıqda kitabxanalarınızdakı filmləri təfərrüatları ilə göstər';
+	@override String get blackAfterTitle => 'Ekran qaralır';
+	@override String get blackAfterDescription => 'Ekran bütün gecə yanmasın deyə ekran qoruyucu qaralır';
+	@override String delayHours({required Object hours}) => '${hours} saat';
+	@override String get never => 'Heç vaxt';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsAz {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} dəq',
 			'screensaver.settingTitle' => 'Fasilə ekran qoruyucusu',
 			'screensaver.settingDescription' => 'Video bir müddət fasilədə qalanda adını, posterini və vaxtlarını baxdıqlarınızın slayd şousu üzərində göstər',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} dəq qalıb',
+			'screensaver.openHint' => 'OK: filmi aç',
+			'screensaver.idleSettingTitle' => 'Ekran qoruyucu',
+			'screensaver.idleSettingDescription' => 'Bir müddət düyməyə basılmadıqda kitabxanalarınızdakı filmləri təfərrüatları ilə göstər',
+			'screensaver.blackAfterTitle' => 'Ekran qaralır',
+			'screensaver.blackAfterDescription' => 'Ekran bütün gecə yanmasın deyə ekran qoruyucu qaralır',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} saat',
+			'screensaver.never' => 'Heç vaxt',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}-a qoşul',
 			'auth.quickConnect' => 'Sürətli Qoşulma',
 			'auth.useQuickConnect' => 'Sürətli Qoşulmanı istifadə et',
@@ -3623,6 +3639,8 @@ extension on TranslationsAz {
 			'fileInfo.subtitleFormat' => 'Sidecar formatı',
 			'fileInfo.provider' => 'Provayder',
 			'fileInfo.matchScore' => 'Uyğunluq balı',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Ayrıca ötürülə bilər',
 			'fileInfo.sidecarPath' => 'Sidecar yolu',
 			'fileInfo.sourceStream' => 'Kopyalanan mənbə',
@@ -3631,8 +3649,6 @@ extension on TranslationsAz {
 			'fileInfo.overallBitrate' => 'Ümumi bit sürəti',
 			'fileInfo.path' => 'Yol',
 			'fileInfo.fileName' => 'Fayl adı',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Həcm',
 			'fileInfo.totalSize' => 'Ümumi ölçü',
 			'fileInfo.container' => 'Konteyner',
@@ -4137,6 +4153,8 @@ extension on TranslationsAz {
 			'libraries.groupings.tracks' => 'Mahnılar',
 			'libraries.groupings.folders' => 'Qovluqlar',
 			'libraries.filterCategories.genre' => 'Janr',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'İl',
 			'libraries.filterCategories.contentRating' => 'Məzmun reytinqi',
 			'libraries.filterCategories.tag' => 'Teq',
@@ -4145,8 +4163,6 @@ extension on TranslationsAz {
 			'libraries.filterCategories.favorites' => 'Sevimlilər',
 			'libraries.sortLabels.title' => 'Ad',
 			'libraries.sortLabels.dateAdded' => 'Əlavə olunma tarixi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Buraxılış tarixi',
 			'libraries.sortLabels.rating' => 'Reytinq',
 			'libraries.sortLabels.communityRating' => 'İcma reytinqi',
@@ -4651,6 +4667,8 @@ extension on TranslationsAz {
 			'downloads.options' => 'Yükləmə seçimləri',
 			'downloads.groupings.library' => 'Kitabxana',
 			'downloads.unknownLibrary' => 'Məlum olmayan kitabxana',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Məlum olmayan serial',
 			'downloads.unknownSeason' => 'Məlum olmayan mövsüm',
 			'downloads.unknownAlbum' => 'Məlum olmayan albom',
@@ -4659,8 +4677,6 @@ extension on TranslationsAz {
 			'downloads.errorDownloadFailed' => 'Yükləmə uğursuz oldu',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Sonrakı emal uğursuz oldu: ${error}',
 			'downloads.notificationDownloading' => 'Yüklənir...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Yükləmə tamamlandı',
 			'downloads.notificationPaused' => 'Yükləmə dayandırıldı',
 			'shaders.title' => 'Şeyderlər',
@@ -5165,6 +5181,8 @@ extension on TranslationsAz {
 			'calibration.black' => 'Qara',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Orta ΔE boz',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Orta ΔE rəng',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => '“${name}” şablonuna gedir',
@@ -5173,8 +5191,6 @@ extension on TranslationsAz {
 			'calibration.use' => 'Bu kalibrləmədən istifadə et',
 			'calibration.verify' => 'Yoxla',
 			'calibration.discard' => 'İmtina',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrləmə “${name}” daxilində saxlanıldı',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrləmə dayandı: ${error}',
 			'calibration.noModel' => 'Ölçmələr ekranı təsvir edə bilmir. Ölçənin hara baxdığını yoxlayıb yenidən cəhd edin.',

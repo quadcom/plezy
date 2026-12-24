@@ -23,7 +23,15 @@
     "delayOff": "Av",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Pauseskjermsparer",
-    "settingDescription": "Når videoen har stått på pause en stund, vises tittel, plakat og tider over en lysbildefremvisning av det du har sett"
+    "settingDescription": "Når videoen har stått på pause en stund, vises tittel, plakat og tider over en lysbildefremvisning av det du har sett",
+    "minutesLeft": "${minutes} min igjen",
+    "openHint": "OK: åpne denne filmen",
+    "idleSettingTitle": "Skjermsparer",
+    "idleSettingDescription": "Etter en stund uten tastetrykk vises filmer fra bibliotekene dine med detaljer",
+    "blackAfterTitle": "Svart skjerm etter",
+    "blackAfterDescription": "La skjermspareren tone ut i svart så skjermen ikke lyser hele natten",
+    "delayHours": "${hours} t",
+    "never": "Aldri"
   },
   "auth": {
     "connectToMediaBrowser": "Koble til ${product}",

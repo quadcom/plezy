@@ -635,11 +635,13 @@ abstract class MediaServerClient {
   /// because the server doesn't advertise the capability, or the item has no
   /// `trickplayByWidth` entries. [targetWidth] picks the smallest stored
   /// frame width at least that wide (else the largest): the seek bar's small
-  /// tooltip by default, bigger for a screensaver.
+  /// tooltip by default, bigger for a screensaver. [prefetchAdjacent] false
+  /// never warms the next sheet ahead of time.
   Future<ScrubPreviewSource?> createScrubPreviewSource({
     required MediaItem item,
     required MediaSourceInfo mediaSource,
     int targetWidth = 160,
+    bool prefetchAdjacent = true,
   });
 
   /// Watched threshold (0.0–1.0). An item is considered "watched" when

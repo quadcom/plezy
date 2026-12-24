@@ -139,6 +139,14 @@ class Translations$screensaver$zh extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} 分钟';
 	@override String get settingTitle => '暂停屏幕保护';
 	@override String get settingDescription => '视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间';
+	@override String minutesLeft({required Object minutes}) => '剩余 ${minutes} 分钟';
+	@override String get openHint => '确定：打开这部电影';
+	@override String get idleSettingTitle => '屏幕保护';
+	@override String get idleSettingDescription => '一段时间没有按键后，显示媒体库中的电影及其详情';
+	@override String get blackAfterTitle => '黑屏时间';
+	@override String get blackAfterDescription => '让屏幕保护渐暗为黑色，以免屏幕整夜亮着';
+	@override String delayHours({required Object hours}) => '${hours} 小时';
+	@override String get never => '从不';
 }
 
 // Path: auth
@@ -3129,6 +3137,14 @@ extension on TranslationsZh {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} 分钟',
 			'screensaver.settingTitle' => '暂停屏幕保护',
 			'screensaver.settingDescription' => '视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '剩余 ${minutes} 分钟',
+			'screensaver.openHint' => '确定：打开这部电影',
+			'screensaver.idleSettingTitle' => '屏幕保护',
+			'screensaver.idleSettingDescription' => '一段时间没有按键后，显示媒体库中的电影及其详情',
+			'screensaver.blackAfterTitle' => '黑屏时间',
+			'screensaver.blackAfterDescription' => '让屏幕保护渐暗为黑色，以免屏幕整夜亮着',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} 小时',
+			'screensaver.never' => '从不',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '连接到 ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => '使用 Quick Connect',
@@ -3613,6 +3629,8 @@ extension on TranslationsZh {
 			'fileInfo.subtitleFormat' => '外挂文件格式',
 			'fileInfo.provider' => '提供方',
 			'fileInfo.matchScore' => '匹配分数',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => '可单独提供',
 			'fileInfo.sidecarPath' => '外挂文件路径',
 			'fileInfo.sourceStream' => '复制来源',
@@ -3621,8 +3639,6 @@ extension on TranslationsZh {
 			'fileInfo.overallBitrate' => '总比特率',
 			'fileInfo.path' => '路径',
 			'fileInfo.fileName' => '文件名',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => '大小',
 			'fileInfo.totalSize' => '总大小',
 			'fileInfo.container' => '容器',
@@ -4127,6 +4143,8 @@ extension on TranslationsZh {
 			'libraries.groupings.tracks' => '曲目',
 			'libraries.groupings.folders' => '文件夹',
 			'libraries.filterCategories.genre' => '类型',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => '年份',
 			'libraries.filterCategories.contentRating' => '内容分级',
 			'libraries.filterCategories.tag' => '标签',
@@ -4135,8 +4153,6 @@ extension on TranslationsZh {
 			'libraries.filterCategories.favorites' => '收藏夹',
 			'libraries.sortLabels.title' => '标题',
 			'libraries.sortLabels.dateAdded' => '添加日期',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '发行日期',
 			'libraries.sortLabels.rating' => '评分',
 			'libraries.sortLabels.communityRating' => '社区评分',
@@ -4641,6 +4657,8 @@ extension on TranslationsZh {
 			'downloads.options' => '下载选项',
 			'downloads.groupings.library' => '媒体库',
 			'downloads.unknownLibrary' => '未知媒体库',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => '未知节目',
 			'downloads.unknownSeason' => '未知季',
 			'downloads.unknownAlbum' => '未知专辑',
@@ -4649,8 +4667,6 @@ extension on TranslationsZh {
 			'downloads.errorDownloadFailed' => '下载失败',
 			'downloads.errorPostProcessing' => ({required Object error}) => '后处理失败：${error}',
 			'downloads.notificationDownloading' => '正在下载…',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => '下载完成',
 			'downloads.notificationPaused' => '下载已暂停',
 			'shaders.title' => '着色器',
@@ -5155,6 +5171,8 @@ extension on TranslationsZh {
 			'calibration.black' => '黑',
 			'calibration.contrast' => '对比度',
 			'calibration.avgGreys' => '平均 ΔE 灰阶',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => '平均 ΔE 颜色',
 			'calibration.maxError' => '最大 ΔE',
 			'calibration.goesInto' => ({required Object name}) => '写入预设“${name}”',
@@ -5163,8 +5181,6 @@ extension on TranslationsZh {
 			'calibration.use' => '使用此校准',
 			'calibration.verify' => '验证',
 			'calibration.discard' => '放弃',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '校准已保存到“${name}”',
 			'calibration.stopped' => ({required Object error}) => '校准已停止：${error}',
 			'calibration.noModel' => '读数无法描述屏幕。请检查校色仪的朝向后重试。',

@@ -23,7 +23,15 @@
     "delayOff": "Désactivé",
     "delayMinutes": "${minutes} min",
     "settingTitle": "Économiseur d'écran en pause",
-    "settingDescription": "Quand la vidéo est en pause depuis un moment, afficher le titre, l'affiche et les durées sur un diaporama de ce que vous avez vu"
+    "settingDescription": "Quand la vidéo est en pause depuis un moment, afficher le titre, l'affiche et les durées sur un diaporama de ce que vous avez vu",
+    "minutesLeft": "${minutes} min restantes",
+    "openHint": "OK : ouvrir ce film",
+    "idleSettingTitle": "Économiseur d'écran",
+    "idleSettingDescription": "Après un moment sans appui sur une touche, afficher des films de vos bibliothèques avec leurs détails",
+    "blackAfterTitle": "Écran noir après",
+    "blackAfterDescription": "Faire passer l'économiseur au noir pour que l'écran ne reste pas allumé toute la nuit",
+    "delayHours": "${hours} h",
+    "never": "Jamais"
   },
   "auth": {
     "connectToMediaBrowser": "Se connecter à ${product}",

@@ -23,7 +23,15 @@
     "delayOff": "Kapalı",
     "delayMinutes": "${minutes} dk",
     "settingTitle": "Duraklatma ekran koruyucusu",
-    "settingDescription": "Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir"
+    "settingDescription": "Video bir süre duraklatıldığında, izlediğiniz kısmın slayt gösterisi üzerinde başlığı, afişi ve süreleri gösterir",
+    "minutesLeft": "${minutes} dk kaldı",
+    "openHint": "Tamam: bu filmi aç",
+    "idleSettingTitle": "Ekran koruyucu",
+    "idleSettingDescription": "Bir süre tuşa basılmadığında kitaplıklarınızdaki filmleri ayrıntılarıyla göster",
+    "blackAfterTitle": "Ekranı karart",
+    "blackAfterDescription": "Ekran bütün gece açık kalmasın diye ekran koruyucuyu siyaha karart",
+    "delayHours": "${hours} sa",
+    "never": "Asla"
   },
   "auth": {
     "connectToMediaBrowser": "${product} ile Bağlan",

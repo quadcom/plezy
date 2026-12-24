@@ -18,6 +18,7 @@ import '../../utils/snackbar_helper.dart';
 import 'calibration_checklist.dart';
 import 'calibration_environment.dart';
 import 'calibration_widgets.dart';
+import '../../widgets/screensaver/idle_screensaver_inhibit.dart';
 
 enum _Stage { checklist, setup, running, result }
 
@@ -513,42 +514,45 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       });
     }
     _builtStage = _stage;
-    return PopScope(
-      // Back on set-up returns to the checklist; while measuring it cancels.
-      canPop: _stage == _Stage.checklist || _stage == _Stage.result,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        if (running) {
-          _cancelRun();
-        } else if (_stage == _Stage.setup) {
-          setState(() => _stage = _Stage.checklist);
-        }
-      },
-      child: Scaffold(
-        // While measuring, the patch is mpv's native video, which sits BELOW
-        // Flutter's UI layer on Windows (mpv_player.cpp: child of the view,
-        // under the engine's topmost DComp visual). An opaque Scaffold hid it:
-        // the meter read the black UI, not the patch (theater PC, 2026-12-22).
-        // The player screen leaves its Scaffold transparent for the same
-        // reason; the Video widget paints black until its first frame.
-        backgroundColor: running ? Colors.transparent : const Color(0xFF0E0F12),
-        body: switch (_stage) {
-          _Stage.checklist => CalibrationChecklist(
-            meterStatus: _meterStatus,
-            meterFound: _meterFound,
-            checkingMeter: _checkingMeter,
-            onCheckMeter: () => unawaited(_checkMeter()),
-            primaries: _primaries,
-            gamma: _gamma,
-            hdrOutput: SettingsService.instance.read(SettingsService.enableHDR),
-            doneBefore: SettingsService.instance.read(SettingsService.calibrationChecklistDone),
-            onContinue: () => unawaited(_finishChecklist()),
-            onCancel: () => Navigator.of(context).pop(),
-          ),
-          _Stage.setup => _buildSetup(context),
-          _Stage.running => _buildRunning(context),
-          _Stage.result => _buildResult(context),
+    // The meter reads the screen: the idle screensaver never covers it (PLAN_SHA_103).
+    return IdleScreensaverInhibit(
+      child: PopScope(
+        // Back on set-up returns to the checklist; while measuring it cancels.
+        canPop: _stage == _Stage.checklist || _stage == _Stage.result,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          if (running) {
+            _cancelRun();
+          } else if (_stage == _Stage.setup) {
+            setState(() => _stage = _Stage.checklist);
+          }
         },
+        child: Scaffold(
+          // While measuring, the patch is mpv's native video, which sits BELOW
+          // Flutter's UI layer on Windows (mpv_player.cpp: child of the view,
+          // under the engine's topmost DComp visual). An opaque Scaffold hid it:
+          // the meter read the black UI, not the patch (theater PC, 2026-12-22).
+          // The player screen leaves its Scaffold transparent for the same
+          // reason; the Video widget paints black until its first frame.
+          backgroundColor: running ? Colors.transparent : const Color(0xFF0E0F12),
+          body: switch (_stage) {
+            _Stage.checklist => CalibrationChecklist(
+              meterStatus: _meterStatus,
+              meterFound: _meterFound,
+              checkingMeter: _checkingMeter,
+              onCheckMeter: () => unawaited(_checkMeter()),
+              primaries: _primaries,
+              gamma: _gamma,
+              hdrOutput: SettingsService.instance.read(SettingsService.enableHDR),
+              doneBefore: SettingsService.instance.read(SettingsService.calibrationChecklistDone),
+              onContinue: () => unawaited(_finishChecklist()),
+              onCancel: () => Navigator.of(context).pop(),
+            ),
+            _Stage.setup => _buildSetup(context),
+            _Stage.running => _buildRunning(context),
+            _Stage.result => _buildResult(context),
+          },
+        ),
       ),
     );
   }

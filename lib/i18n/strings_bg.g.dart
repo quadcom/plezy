@@ -139,6 +139,14 @@ class _Translations$screensaver$bg extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} мин';
 	@override String get settingTitle => 'Скрийнсейвър при пауза';
 	@override String get settingDescription => 'Когато видеото е на пауза известно време, показва заглавието, плаката и времената върху слайдшоу от изгледаното';
+	@override String minutesLeft({required Object minutes}) => 'Остават ${minutes} мин';
+	@override String get openHint => 'OK: отвори филма';
+	@override String get idleSettingTitle => 'Скрийнсейвър';
+	@override String get idleSettingDescription => 'След известно време без натискане на бутони показва филми от библиотеките ви с подробности';
+	@override String get blackAfterTitle => 'Черен екран след';
+	@override String get blackAfterDescription => 'Скрийнсейвърът угасва до черно, за да не свети екранът цяла нощ';
+	@override String delayHours({required Object hours}) => '${hours} ч';
+	@override String get never => 'Никога';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsBg {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} мин',
 			'screensaver.settingTitle' => 'Скрийнсейвър при пауза',
 			'screensaver.settingDescription' => 'Когато видеото е на пауза известно време, показва заглавието, плаката и времената върху слайдшоу от изгледаното',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Остават ${minutes} мин',
+			'screensaver.openHint' => 'OK: отвори филма',
+			'screensaver.idleSettingTitle' => 'Скрийнсейвър',
+			'screensaver.idleSettingDescription' => 'След известно време без натискане на бутони показва филми от библиотеките ви с подробности',
+			'screensaver.blackAfterTitle' => 'Черен екран след',
+			'screensaver.blackAfterDescription' => 'Скрийнсейвърът угасва до черно, за да не свети екранът цяла нощ',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} ч',
+			'screensaver.never' => 'Никога',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Свържи се с ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Използвай Quick Connect',
@@ -3623,6 +3639,8 @@ extension on TranslationsBg {
 			'fileInfo.subtitleFormat' => 'Сайдкар формат',
 			'fileInfo.provider' => 'Доставчик',
 			'fileInfo.matchScore' => 'Степен на съвпадение',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Може да се предоставя отделно',
 			'fileInfo.sidecarPath' => 'Път на сайдкар файла',
 			'fileInfo.sourceStream' => 'Копирано от',
@@ -3631,8 +3649,6 @@ extension on TranslationsBg {
 			'fileInfo.overallBitrate' => 'Общ битрейт',
 			'fileInfo.path' => 'Път',
 			'fileInfo.fileName' => 'Име на файла',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Размер',
 			'fileInfo.totalSize' => 'Общ размер',
 			'fileInfo.container' => 'Контейнер',
@@ -4137,6 +4153,8 @@ extension on TranslationsBg {
 			'libraries.groupings.tracks' => 'Песни',
 			'libraries.groupings.folders' => 'Папки',
 			'libraries.filterCategories.genre' => 'Жанр',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Година',
 			'libraries.filterCategories.contentRating' => 'Възрастов рейтинг',
 			'libraries.filterCategories.tag' => 'Таг',
@@ -4145,8 +4163,6 @@ extension on TranslationsBg {
 			'libraries.filterCategories.favorites' => 'Любими',
 			'libraries.sortLabels.title' => 'Заглавие',
 			'libraries.sortLabels.dateAdded' => 'Дата на добавяне',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Дата на излизане',
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Оценка от общността',
@@ -4651,6 +4667,8 @@ extension on TranslationsBg {
 			'downloads.options' => 'Опции за изтеглянията',
 			'downloads.groupings.library' => 'Библиотека',
 			'downloads.unknownLibrary' => 'Неизвестна библиотека',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Неизвестен сериал',
 			'downloads.unknownSeason' => 'Неизвестен сезон',
 			'downloads.unknownAlbum' => 'Неизвестен албум',
@@ -4659,8 +4677,6 @@ extension on TranslationsBg {
 			'downloads.errorDownloadFailed' => 'Изтеглянето е неуспешно',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Последващата обработка е неуспешна: ${error}',
 			'downloads.notificationDownloading' => 'Изтегляне...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Изтеглянето завърши',
 			'downloads.notificationPaused' => 'Изтеглянето е на пауза',
 			'shaders.title' => 'Шейдъри',
@@ -5165,6 +5181,8 @@ extension on TranslationsBg {
 			'calibration.black' => 'Черно',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Ср. ΔE сиви',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Ср. ΔE цветове',
 			'calibration.maxError' => 'Макс. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Отива в профил „${name}“',
@@ -5173,8 +5191,6 @@ extension on TranslationsBg {
 			'calibration.use' => 'Използвай това калибриране',
 			'calibration.verify' => 'Проверка',
 			'calibration.discard' => 'Отхвърляне',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Калибрирането е запазено в „${name}“',
 			'calibration.stopped' => ({required Object error}) => 'Калибрирането е спряно: ${error}',
 			'calibration.noModel' => 'Показанията не описват екрана. Проверете накъде сочи уредът и опитайте отново.',

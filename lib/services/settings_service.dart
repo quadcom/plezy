@@ -179,6 +179,38 @@ extension ScreensaverDelayResolve on ScreensaverDelay {
   };
 }
 
+/// How long the app sits with no input, outside the player, before the idle
+/// screensaver shows (PLAN_SHA_103). [deviceDefault] is 5 minutes on a TV or
+/// desktop and off on phones and tablets.
+enum IdleScreensaverDelay { deviceDefault, off, twoMinutes, fiveMinutes, tenMinutes, twentyMinutes }
+
+extension IdleScreensaverDelayResolve on IdleScreensaverDelay {
+  /// The wait before showing, or null for off. [bigScreen]: a TV or desktop.
+  Duration? resolve({required bool bigScreen}) => switch (this) {
+    IdleScreensaverDelay.deviceDefault => bigScreen ? const Duration(minutes: 5) : null,
+    IdleScreensaverDelay.off => null,
+    IdleScreensaverDelay.twoMinutes => const Duration(minutes: 2),
+    IdleScreensaverDelay.fiveMinutes => const Duration(minutes: 5),
+    IdleScreensaverDelay.tenMinutes => const Duration(minutes: 10),
+    IdleScreensaverDelay.twentyMinutes => const Duration(minutes: 20),
+  };
+}
+
+/// How long the idle screensaver runs before it fades to black, so a projector
+/// or TV isn't lit by a slideshow all night (PLAN_SHA_103).
+enum ScreensaverBlackAfter { deviceDefault, off, thirtyMinutes, oneHour, twoHours }
+
+extension ScreensaverBlackAfterResolve on ScreensaverBlackAfter {
+  /// The time before black, or null for never.
+  Duration? resolve() => switch (this) {
+    ScreensaverBlackAfter.deviceDefault => const Duration(hours: 1),
+    ScreensaverBlackAfter.off => null,
+    ScreensaverBlackAfter.thirtyMinutes => const Duration(minutes: 30),
+    ScreensaverBlackAfter.oneHour => const Duration(hours: 1),
+    ScreensaverBlackAfter.twoHours => const Duration(hours: 2),
+  };
+}
+
 enum PlaybackBufferTier { auto, large, extraLarge }
 
 extension PlaybackBufferTierNativeValue on PlaybackBufferTier {
@@ -972,6 +1004,22 @@ class SettingsService extends BaseSharedPreferencesService {
     'paused_screensaver_delay',
     values: ScreensaverDelay.values,
     defaultValue: ScreensaverDelay.deviceDefault,
+  );
+
+  /// How long the app sits with no input before the idle screensaver shows
+  /// (PLAN_SHA_103). Device-local.
+  static const idleScreensaverDelay = EnumPref<IdleScreensaverDelay>(
+    'idle_screensaver_delay',
+    values: IdleScreensaverDelay.values,
+    defaultValue: IdleScreensaverDelay.deviceDefault,
+  );
+
+  /// How long the idle screensaver runs before it fades to black
+  /// (PLAN_SHA_103). Device-local.
+  static const idleScreensaverBlackAfter = EnumPref<ScreensaverBlackAfter>(
+    'idle_screensaver_black_after',
+    values: ScreensaverBlackAfter.values,
+    defaultValue: ScreensaverBlackAfter.deviceDefault,
   );
 
   /// The calibration's "Before you start" checklist was finished once

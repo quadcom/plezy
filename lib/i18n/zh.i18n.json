@@ -23,7 +23,15 @@
     "delayOff": "关闭",
     "delayMinutes": "${minutes} 分钟",
     "settingTitle": "暂停屏幕保护",
-    "settingDescription": "视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间"
+    "settingDescription": "视频暂停一段时间后，在已观看内容的幻灯片上显示标题、海报和时间",
+    "minutesLeft": "剩余 ${minutes} 分钟",
+    "openHint": "确定：打开这部电影",
+    "idleSettingTitle": "屏幕保护",
+    "idleSettingDescription": "一段时间没有按键后，显示媒体库中的电影及其详情",
+    "blackAfterTitle": "黑屏时间",
+    "blackAfterDescription": "让屏幕保护渐暗为黑色，以免屏幕整夜亮着",
+    "delayHours": "${hours} 小时",
+    "never": "从不"
   },
   "auth": {
     "connectToMediaBrowser": "连接到 ${product}",

@@ -25,6 +25,44 @@ import 'settings_utils.dart';
 class AppearanceSettingsScreen extends StatelessWidget {
   const AppearanceSettingsScreen({super.key});
 
+  /// The idle screensaver's wait and its fade to black (PLAN_SHA_103).
+  List<Widget> _screensaverTiles() {
+    final bigScreen = PlatformDetector.isTV() || PlatformDetector.isDesktopOS();
+    String minutes(Duration? d) => d == null
+        ? t.screensaver.delayOff
+        : d.inMinutes >= 60 && d.inMinutes % 60 == 0
+        ? t.screensaver.delayHours(hours: '${d.inMinutes ~/ 60}')
+        : t.screensaver.delayMinutes(minutes: '${d.inMinutes}');
+    String delayLabel(IdleScreensaverDelay delay) => switch (delay) {
+      IdleScreensaverDelay.deviceDefault => t.screensaver.delayDefault(
+        value: minutes(delay.resolve(bigScreen: bigScreen)),
+      ),
+      _ => minutes(delay.resolve(bigScreen: bigScreen)),
+    };
+    String blackLabel(ScreensaverBlackAfter after) {
+      final d = after.resolve();
+      final value = d == null ? t.screensaver.never : minutes(d);
+      return after == ScreensaverBlackAfter.deviceDefault ? t.screensaver.delayDefault(value: value) : value;
+    }
+
+    return [
+      SettingSelectionTile<IdleScreensaverDelay>(
+        pref: SettingsService.idleScreensaverDelay,
+        icon: Symbols.slideshow_rounded,
+        title: t.screensaver.idleSettingTitle,
+        subtitleBuilder: (delay) => '${delayLabel(delay)} · ${t.screensaver.idleSettingDescription}',
+        options: IdleScreensaverDelay.values.map((d) => DialogOption(value: d, title: delayLabel(d))).toList(),
+      ),
+      SettingSelectionTile<ScreensaverBlackAfter>(
+        pref: SettingsService.idleScreensaverBlackAfter,
+        icon: Symbols.dark_mode_rounded,
+        title: t.screensaver.blackAfterTitle,
+        subtitleBuilder: (after) => '${blackLabel(after)} · ${t.screensaver.blackAfterDescription}',
+        options: ScreensaverBlackAfter.values.map((a) => DialogOption(value: a, title: blackLabel(a))).toList(),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     // Nullable watch: hosts without the profile session scope (tests) simply
@@ -43,6 +81,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
             _themeSelector(),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
+            ..._screensaverTiles(),
           ],
         ),
 

@@ -139,6 +139,14 @@ class _Translations$screensaver$hu extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} perc';
 	@override String get settingTitle => 'Szüneteltetési képernyővédő';
 	@override String get settingDescription => 'Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött';
+	@override String minutesLeft({required Object minutes}) => 'Még ${minutes} perc';
+	@override String get openHint => 'OK: film megnyitása';
+	@override String get idleSettingTitle => 'Képernyővédő';
+	@override String get idleSettingDescription => 'Egy ideig tartó gombnyomás nélküli idő után filmek a könyvtáraidból a részleteikkel';
+	@override String get blackAfterTitle => 'Fekete képernyő ennyi után';
+	@override String get blackAfterDescription => 'A képernyővédő elsötétül, hogy a képernyő ne világítson egész éjjel';
+	@override String delayHours({required Object hours}) => '${hours} óra';
+	@override String get never => 'Soha';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsHu {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} perc',
 			'screensaver.settingTitle' => 'Szüneteltetési képernyővédő',
 			'screensaver.settingDescription' => 'Ha a videó egy ideje szünetel, a cím, a plakát és az idők megjelennek a már megnézett részek diavetítése fölött',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Még ${minutes} perc',
+			'screensaver.openHint' => 'OK: film megnyitása',
+			'screensaver.idleSettingTitle' => 'Képernyővédő',
+			'screensaver.idleSettingDescription' => 'Egy ideig tartó gombnyomás nélküli idő után filmek a könyvtáraidból a részleteikkel',
+			'screensaver.blackAfterTitle' => 'Fekete képernyő ennyi után',
+			'screensaver.blackAfterDescription' => 'A képernyővédő elsötétül, hogy a képernyő ne világítson egész éjjel',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} óra',
+			'screensaver.never' => 'Soha',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Csatlakozás a(z) ${product} szolgáltatáshoz',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect használata',
@@ -3623,6 +3639,8 @@ extension on TranslationsHu {
 			'fileInfo.subtitleFormat' => 'Kísérő formátum',
 			'fileInfo.provider' => 'Szolgáltató',
 			'fileInfo.matchScore' => 'Egyezési pontszám',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Külön is kiszolgálható',
 			'fileInfo.sidecarPath' => 'Kísérő fájl útvonala',
 			'fileInfo.sourceStream' => 'Másolva innen',
@@ -3631,8 +3649,6 @@ extension on TranslationsHu {
 			'fileInfo.overallBitrate' => 'Összesített bitráta',
 			'fileInfo.path' => 'Elérési út',
 			'fileInfo.fileName' => 'Fájlnév',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Méret',
 			'fileInfo.totalSize' => 'Teljes méret',
 			'fileInfo.container' => 'Konténer',
@@ -4137,6 +4153,8 @@ extension on TranslationsHu {
 			'libraries.groupings.tracks' => 'Zeneszámok',
 			'libraries.groupings.folders' => 'Mappák',
 			'libraries.filterCategories.genre' => 'Műfaj',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Év',
 			'libraries.filterCategories.contentRating' => 'Korhatár-besorolás',
 			'libraries.filterCategories.tag' => 'Címke',
@@ -4145,8 +4163,6 @@ extension on TranslationsHu {
 			'libraries.filterCategories.favorites' => 'Kedvencek',
 			'libraries.sortLabels.title' => 'Cím',
 			'libraries.sortLabels.dateAdded' => 'Hozzáadás dátuma',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Bemutató dátuma',
 			'libraries.sortLabels.rating' => 'Értékelés',
 			'libraries.sortLabels.communityRating' => 'Közösségi értékelés',
@@ -4651,6 +4667,8 @@ extension on TranslationsHu {
 			'downloads.options' => 'Letöltések lehetőségei',
 			'downloads.groupings.library' => 'Könyvtár',
 			'downloads.unknownLibrary' => 'Ismeretlen könyvtár',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Ismeretlen sorozat',
 			'downloads.unknownSeason' => 'Ismeretlen évad',
 			'downloads.unknownAlbum' => 'Ismeretlen album',
@@ -4659,8 +4677,6 @@ extension on TranslationsHu {
 			'downloads.errorDownloadFailed' => 'A letöltés nem sikerült',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Az utófeldolgozás nem sikerült: ${error}',
 			'downloads.notificationDownloading' => 'Letöltés...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Letöltés kész',
 			'downloads.notificationPaused' => 'Letöltés szüneteltetve',
 			'shaders.title' => 'Shaderek',
@@ -5165,6 +5181,8 @@ extension on TranslationsHu {
 			'calibration.black' => 'Fekete',
 			'calibration.contrast' => 'Kontraszt',
 			'calibration.avgGreys' => 'Átl. ΔE szürke',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Átl. ΔE színek',
 			'calibration.maxError' => 'Max. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Ide kerül: „${name}” beállítás',
@@ -5173,8 +5191,6 @@ extension on TranslationsHu {
 			'calibration.use' => 'Ennek a kalibrálásnak a használata',
 			'calibration.verify' => 'Ellenőrzés',
 			'calibration.discard' => 'Elvetés',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrálás mentve ide: „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibrálás leállt: ${error}',
 			'calibration.noModel' => 'A mérések nem írják le a vásznat. Ellenőrizd, hová mutat a mérő, és próbáld újra.',

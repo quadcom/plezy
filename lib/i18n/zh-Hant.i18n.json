@@ -23,7 +23,15 @@
     "delayOff": "關閉",
     "delayMinutes": "${minutes} 分鐘",
     "settingTitle": "暫停螢幕保護",
-    "settingDescription": "影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間"
+    "settingDescription": "影片暫停一段時間後，在已觀看內容的幻燈片上顯示標題、海報和時間",
+    "minutesLeft": "剩餘 ${minutes} 分鐘",
+    "openHint": "確定：開啟這部電影",
+    "idleSettingTitle": "螢幕保護程式",
+    "idleSettingDescription": "一段時間沒有按鍵後，顯示媒體庫中的電影及其詳情",
+    "blackAfterTitle": "黑屏時間",
+    "blackAfterDescription": "讓螢幕保護程式漸暗為黑色，以免螢幕整夜亮著",
+    "delayHours": "${hours} 小時",
+    "never": "永不"
   },
   "auth": {
     "connectToMediaBrowser": "連線至 ${product}",

@@ -84,6 +84,8 @@ List<SettingsSearchEntry> settingsSearchEntries() {
     ..._page(s.appearance, (_) => const AppearanceSettingsScreen(), [
       s.theme,
       s.visualEffects,
+      t.screensaver.idleSettingTitle,
+      t.screensaver.blackAfterTitle,
       s.viewMode,
       s.libraryDensity,
       s.gridSpacing,

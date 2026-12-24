@@ -139,6 +139,14 @@ class _Translations$screensaver$pl extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} min';
 	@override String get settingTitle => 'Wygaszacz podczas pauzy';
 	@override String get settingDescription => 'Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części';
+	@override String minutesLeft({required Object minutes}) => 'Zostało ${minutes} min';
+	@override String get openHint => 'OK: otwórz ten film';
+	@override String get idleSettingTitle => 'Wygaszacz ekranu';
+	@override String get idleSettingDescription => 'Po chwili bez naciskania przycisków pokazuj filmy z bibliotek wraz ze szczegółami';
+	@override String get blackAfterTitle => 'Czarny ekran po';
+	@override String get blackAfterDescription => 'Wygaś wygaszacz do czerni, aby ekran nie świecił całą noc';
+	@override String delayHours({required Object hours}) => '${hours} godz.';
+	@override String get never => 'Nigdy';
 }
 
 // Path: auth
@@ -3159,6 +3167,14 @@ extension on TranslationsPl {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Wygaszacz podczas pauzy',
 			'screensaver.settingDescription' => 'Gdy film jest wstrzymany przez chwilę, pokazuje tytuł, plakat i czasy na pokazie slajdów z obejrzanej części',
+			'screensaver.minutesLeft' => ({required Object minutes}) => 'Zostało ${minutes} min',
+			'screensaver.openHint' => 'OK: otwórz ten film',
+			'screensaver.idleSettingTitle' => 'Wygaszacz ekranu',
+			'screensaver.idleSettingDescription' => 'Po chwili bez naciskania przycisków pokazuj filmy z bibliotek wraz ze szczegółami',
+			'screensaver.blackAfterTitle' => 'Czarny ekran po',
+			'screensaver.blackAfterDescription' => 'Wygaś wygaszacz do czerni, aby ekran nie świecił całą noc',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} godz.',
+			'screensaver.never' => 'Nigdy',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Połącz z ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Użyj Quick Connect',
@@ -3643,6 +3659,8 @@ extension on TranslationsPl {
 			'fileInfo.subtitleFormat' => 'Format pliku towarzyszącego',
 			'fileInfo.provider' => 'Dostawca',
 			'fileInfo.matchScore' => 'Wynik dopasowania',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Może być dostarczany osobno',
 			'fileInfo.sidecarPath' => 'Ścieżka pliku towarzyszącego',
 			'fileInfo.sourceStream' => 'Skopiowano z',
@@ -3651,8 +3669,6 @@ extension on TranslationsPl {
 			'fileInfo.overallBitrate' => 'Całkowita przepływność',
 			'fileInfo.path' => 'Ścieżka',
 			'fileInfo.fileName' => 'Nazwa pliku',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Rozmiar',
 			'fileInfo.totalSize' => 'Całkowity rozmiar',
 			'fileInfo.container' => 'Kontener',
@@ -4157,6 +4173,8 @@ extension on TranslationsPl {
 			'libraries.groupings.tracks' => 'Utwory',
 			'libraries.groupings.folders' => 'Foldery',
 			'libraries.filterCategories.genre' => 'Gatunek',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Rok',
 			'libraries.filterCategories.contentRating' => 'Klasyfikacja wiekowa',
 			'libraries.filterCategories.tag' => 'Tag',
@@ -4165,8 +4183,6 @@ extension on TranslationsPl {
 			'libraries.filterCategories.favorites' => 'Ulubione',
 			'libraries.sortLabels.title' => 'Tytuł',
 			'libraries.sortLabels.dateAdded' => 'Data dodania',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Data premiery',
 			'libraries.sortLabels.rating' => 'Ocena',
 			'libraries.sortLabels.communityRating' => 'Ocena społeczności',
@@ -4671,6 +4687,8 @@ extension on TranslationsPl {
 			'downloads.options' => 'Opcje pobrań',
 			'downloads.groupings.library' => 'Biblioteka',
 			'downloads.unknownLibrary' => 'Nieznana biblioteka',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Nieznany serial',
 			'downloads.unknownSeason' => 'Nieznany sezon',
 			'downloads.unknownAlbum' => 'Nieznany album',
@@ -4679,8 +4697,6 @@ extension on TranslationsPl {
 			'downloads.errorDownloadFailed' => 'Pobieranie nie powiodło się',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Przetwarzanie końcowe nie powiodło się: ${error}',
 			'downloads.notificationDownloading' => 'Pobieranie...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Pobieranie zakończone',
 			'downloads.notificationPaused' => 'Pobieranie wstrzymane',
 			'shaders.title' => 'Shadery',
@@ -5185,6 +5201,8 @@ extension on TranslationsPl {
 			'calibration.black' => 'Czerń',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Śr. ΔE szarości',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Śr. ΔE kolorów',
 			'calibration.maxError' => 'Maks. ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Trafi do ustawienia „${name}”',
@@ -5193,8 +5211,6 @@ extension on TranslationsPl {
 			'calibration.use' => 'Użyj tej kalibracji',
 			'calibration.verify' => 'Sprawdź',
 			'calibration.discard' => 'Odrzuć',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibrację zapisano w „${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibracja przerwana: ${error}',
 			'calibration.noModel' => 'Odczyty nie opisują ekranu. Sprawdź, gdzie celuje miernik, i spróbuj ponownie.',

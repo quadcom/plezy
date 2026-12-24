@@ -23,7 +23,15 @@
     "delayOff": "Oʻchiq",
     "delayMinutes": "${minutes} daq",
     "settingTitle": "Pauza ekran saqlovchisi",
-    "settingDescription": "Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi"
+    "settingDescription": "Video bir muddat pauzada tursa, koʻrilgan qismning slayd-shousi ustida nomi, posteri va vaqtlarini koʻrsatadi",
+    "minutesLeft": "${minutes} daq qoldi",
+    "openHint": "OK: filmni ochish",
+    "idleSettingTitle": "Ekran saqlovchi",
+    "idleSettingDescription": "Bir muddat tugma bosilmasa, kutubxonalaringizdagi filmlarni tafsilotlari bilan ko'rsatish",
+    "blackAfterTitle": "Ekran qorayadi",
+    "blackAfterDescription": "Ekran tun bo'yi yonib turmasligi uchun ekran saqlovchi qorayadi",
+    "delayHours": "${hours} soat",
+    "never": "Hech qachon"
   },
   "auth": {
     "connectToMediaBrowser": "${product}ga ulanish",

@@ -139,6 +139,14 @@ class _Translations$screensaver$ko extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes}분';
 	@override String get settingTitle => '일시정지 화면보호기';
 	@override String get settingDescription => '동영상을 한동안 일시정지하면 시청한 부분의 슬라이드쇼 위에 제목, 포스터, 시간을 표시합니다';
+	@override String minutesLeft({required Object minutes}) => '${minutes}분 남음';
+	@override String get openHint => '확인: 이 영화 열기';
+	@override String get idleSettingTitle => '화면 보호기';
+	@override String get idleSettingDescription => '한동안 버튼을 누르지 않으면 라이브러리의 영화를 상세 정보와 함께 표시';
+	@override String get blackAfterTitle => '화면 끄기까지';
+	@override String get blackAfterDescription => '화면이 밤새 켜져 있지 않도록 화면 보호기를 검게 페이드';
+	@override String delayHours({required Object hours}) => '${hours}시간';
+	@override String get never => '안 함';
 }
 
 // Path: auth
@@ -3129,6 +3137,14 @@ extension on TranslationsKo {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes}분',
 			'screensaver.settingTitle' => '일시정지 화면보호기',
 			'screensaver.settingDescription' => '동영상을 한동안 일시정지하면 시청한 부분의 슬라이드쇼 위에 제목, 포스터, 시간을 표시합니다',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes}분 남음',
+			'screensaver.openHint' => '확인: 이 영화 열기',
+			'screensaver.idleSettingTitle' => '화면 보호기',
+			'screensaver.idleSettingDescription' => '한동안 버튼을 누르지 않으면 라이브러리의 영화를 상세 정보와 함께 표시',
+			'screensaver.blackAfterTitle' => '화면 끄기까지',
+			'screensaver.blackAfterDescription' => '화면이 밤새 켜져 있지 않도록 화면 보호기를 검게 페이드',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours}시간',
+			'screensaver.never' => '안 함',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}에 연결',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect 사용',
@@ -3613,6 +3629,8 @@ extension on TranslationsKo {
 			'fileInfo.subtitleFormat' => '사이드카 포맷',
 			'fileInfo.provider' => '제공자',
 			'fileInfo.matchScore' => '일치 점수',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => '별도 제공 가능',
 			'fileInfo.sidecarPath' => '사이드카 경로',
 			'fileInfo.sourceStream' => '복사 출처',
@@ -3621,8 +3639,6 @@ extension on TranslationsKo {
 			'fileInfo.overallBitrate' => '전체 비트레이트',
 			'fileInfo.path' => '경로',
 			'fileInfo.fileName' => '파일 이름',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => '크기',
 			'fileInfo.totalSize' => '총 크기',
 			'fileInfo.container' => '컨테이너',
@@ -4127,6 +4143,8 @@ extension on TranslationsKo {
 			'libraries.groupings.tracks' => '트랙',
 			'libraries.groupings.folders' => '폴더',
 			'libraries.filterCategories.genre' => '장르',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => '연도',
 			'libraries.filterCategories.contentRating' => '시청 등급',
 			'libraries.filterCategories.tag' => '태그',
@@ -4135,8 +4153,6 @@ extension on TranslationsKo {
 			'libraries.filterCategories.favorites' => '즐겨찾기',
 			'libraries.sortLabels.title' => '제목',
 			'libraries.sortLabels.dateAdded' => '추가된 날짜',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => '출시일',
 			'libraries.sortLabels.rating' => '평점',
 			'libraries.sortLabels.communityRating' => '커뮤니티 평점',
@@ -4641,6 +4657,8 @@ extension on TranslationsKo {
 			'downloads.options' => '다운로드 옵션',
 			'downloads.groupings.library' => '라이브러리',
 			'downloads.unknownLibrary' => '알 수 없는 라이브러리',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => '알 수 없는 프로그램',
 			'downloads.unknownSeason' => '알 수 없는 시즌',
 			'downloads.unknownAlbum' => '알 수 없는 앨범',
@@ -4649,8 +4667,6 @@ extension on TranslationsKo {
 			'downloads.errorDownloadFailed' => '다운로드 실패',
 			'downloads.errorPostProcessing' => ({required Object error}) => '후처리 실패: ${error}',
 			'downloads.notificationDownloading' => '다운로드 중...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => '다운로드 완료',
 			'downloads.notificationPaused' => '다운로드 일시 중지',
 			'shaders.title' => '셰이더',
@@ -5155,6 +5171,8 @@ extension on TranslationsKo {
 			'calibration.black' => '검은색',
 			'calibration.contrast' => '명암비',
 			'calibration.avgGreys' => '평균 ΔE 회색',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => '평균 ΔE 색상',
 			'calibration.maxError' => '최대 ΔE',
 			'calibration.goesInto' => ({required Object name}) => '프리셋 “${name}”에 저장됨',
@@ -5163,8 +5181,6 @@ extension on TranslationsKo {
 			'calibration.use' => '이 보정 사용',
 			'calibration.verify' => '확인',
 			'calibration.discard' => '버리기',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => '보정을 “${name}”에 저장했습니다',
 			'calibration.stopped' => ({required Object error}) => '보정이 중단됨: ${error}',
 			'calibration.noModel' => '측정값으로 화면을 파악할 수 없습니다. 측정기가 어디를 향하는지 확인하고 다시 시도하세요.',

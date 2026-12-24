@@ -131,6 +131,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     required MediaItem item,
     required MediaSourceInfo mediaSource,
     int targetWidth = 160,
+    bool prefetchAdjacent = true,
   }) async {
     if (!capabilities.scrubThumbnails) return null;
 
@@ -142,6 +143,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
       mediaSourceId: mediaSource.mediaSourceId,
       manifest: manifest,
       targetTooltipWidth: targetWidth,
+      prefetchAdjacent: prefetchAdjacent,
     );
   }
 

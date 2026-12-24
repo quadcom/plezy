@@ -139,6 +139,14 @@ class _Translations$screensaver$sv extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} min';
 	@override String get settingTitle => 'Skärmsläckare vid paus';
 	@override String get settingDescription => 'När videon har varit pausad en stund visas titel, affisch och tider över ett bildspel av det du har sett';
+	@override String minutesLeft({required Object minutes}) => '${minutes} min kvar';
+	@override String get openHint => 'OK: öppna filmen';
+	@override String get idleSettingTitle => 'Skärmsläckare';
+	@override String get idleSettingDescription => 'Efter en stund utan knapptryck visas filmer från dina bibliotek med detaljer';
+	@override String get blackAfterTitle => 'Svart skärm efter';
+	@override String get blackAfterDescription => 'Låt skärmsläckaren tona ut till svart så att skärmen inte lyser hela natten';
+	@override String delayHours({required Object hours}) => '${hours} h';
+	@override String get never => 'Aldrig';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsSv {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} min',
 			'screensaver.settingTitle' => 'Skärmsläckare vid paus',
 			'screensaver.settingDescription' => 'När videon har varit pausad en stund visas titel, affisch och tider över ett bildspel av det du har sett',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} min kvar',
+			'screensaver.openHint' => 'OK: öppna filmen',
+			'screensaver.idleSettingTitle' => 'Skärmsläckare',
+			'screensaver.idleSettingDescription' => 'Efter en stund utan knapptryck visas filmer från dina bibliotek med detaljer',
+			'screensaver.blackAfterTitle' => 'Svart skärm efter',
+			'screensaver.blackAfterDescription' => 'Låt skärmsläckaren tona ut till svart så att skärmen inte lyser hela natten',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} h',
+			'screensaver.never' => 'Aldrig',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Anslut till ${product}',
 			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Använd Quick Connect',
@@ -3623,6 +3639,8 @@ extension on TranslationsSv {
 			'fileInfo.subtitleFormat' => 'Sidecar-format',
 			'fileInfo.provider' => 'Leverantör',
 			'fileInfo.matchScore' => 'Matchningspoäng',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Kan levereras separat',
 			'fileInfo.sidecarPath' => 'Sidecar-sökväg',
 			'fileInfo.sourceStream' => 'Kopierad från',
@@ -3631,8 +3649,6 @@ extension on TranslationsSv {
 			'fileInfo.overallBitrate' => 'Total bithastighet',
 			'fileInfo.path' => 'Sökväg',
 			'fileInfo.fileName' => 'Filnamn',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Storlek',
 			'fileInfo.totalSize' => 'Total storlek',
 			'fileInfo.container' => 'Container',
@@ -4137,6 +4153,8 @@ extension on TranslationsSv {
 			'libraries.groupings.tracks' => 'Låtar',
 			'libraries.groupings.folders' => 'Mappar',
 			'libraries.filterCategories.genre' => 'Genre',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'År',
 			'libraries.filterCategories.contentRating' => 'Åldersgräns',
 			'libraries.filterCategories.tag' => 'Tagg',
@@ -4145,8 +4163,6 @@ extension on TranslationsSv {
 			'libraries.filterCategories.favorites' => 'Favoriter',
 			'libraries.sortLabels.title' => 'Titel',
 			'libraries.sortLabels.dateAdded' => 'Tillagd',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Releasedatum',
 			'libraries.sortLabels.rating' => 'Betyg',
 			'libraries.sortLabels.communityRating' => 'Användarbetyg',
@@ -4651,6 +4667,8 @@ extension on TranslationsSv {
 			'downloads.options' => 'Alternativ för nedladdningar',
 			'downloads.groupings.library' => 'Bibliotek',
 			'downloads.unknownLibrary' => 'Okänt bibliotek',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Okänd serie',
 			'downloads.unknownSeason' => 'Okänd säsong',
 			'downloads.unknownAlbum' => 'Okänt album',
@@ -4659,8 +4677,6 @@ extension on TranslationsSv {
 			'downloads.errorDownloadFailed' => 'Nedladdningen misslyckades',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Efterbehandlingen misslyckades: ${error}',
 			'downloads.notificationDownloading' => 'Laddar ned...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Nedladdningen är klar',
 			'downloads.notificationPaused' => 'Nedladdningen har pausats',
 			'shaders.title' => 'Shaders',
@@ -5165,6 +5181,8 @@ extension on TranslationsSv {
 			'calibration.black' => 'Svart',
 			'calibration.contrast' => 'Kontrast',
 			'calibration.avgGreys' => 'Snitt ΔE grått',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Snitt ΔE färger',
 			'calibration.maxError' => 'Max ΔE',
 			'calibration.goesInto' => ({required Object name}) => 'Sparas i förinställningen ”${name}”',
@@ -5173,8 +5191,6 @@ extension on TranslationsSv {
 			'calibration.use' => 'Använd den här kalibreringen',
 			'calibration.verify' => 'Kontrollera',
 			'calibration.discard' => 'Kasta',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Kalibreringen sparades i ”${name}”',
 			'calibration.stopped' => ({required Object error}) => 'Kalibreringen stoppades: ${error}',
 			'calibration.noModel' => 'Värdena beskriver inte skärmen. Kontrollera vart mätaren pekar och försök igen.',

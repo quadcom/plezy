@@ -139,6 +139,14 @@ class _Translations$screensaver$kk extends Translations$screensaver$en {
 	@override String delayMinutes({required Object minutes}) => '${minutes} мин';
 	@override String get settingTitle => 'Кідіріс экран сақтағышы';
 	@override String get settingDescription => 'Бейне біраз уақыт кідірісте тұрса, көрілген бөліктің слайд-шоуы үстінде атауын, постерін және уақыттарын көрсету';
+	@override String minutesLeft({required Object minutes}) => '${minutes} мин қалды';
+	@override String get openHint => 'OK: фильмді ашу';
+	@override String get idleSettingTitle => 'Экран сақтағыш';
+	@override String get idleSettingDescription => 'Біраз уақыт батырма басылмаса, кітапханаларыңыздағы фильмдерді мәліметтерімен көрсету';
+	@override String get blackAfterTitle => 'Экран қара болады';
+	@override String get blackAfterDescription => 'Экран түні бойы жанып тұрмас үшін экран сақтағыш қараңғыланады';
+	@override String delayHours({required Object hours}) => '${hours} сағ';
+	@override String get never => 'Ешқашан';
 }
 
 // Path: auth
@@ -3139,6 +3147,14 @@ extension on TranslationsKk {
 			'screensaver.delayMinutes' => ({required Object minutes}) => '${minutes} мин',
 			'screensaver.settingTitle' => 'Кідіріс экран сақтағышы',
 			'screensaver.settingDescription' => 'Бейне біраз уақыт кідірісте тұрса, көрілген бөліктің слайд-шоуы үстінде атауын, постерін және уақыттарын көрсету',
+			'screensaver.minutesLeft' => ({required Object minutes}) => '${minutes} мин қалды',
+			'screensaver.openHint' => 'OK: фильмді ашу',
+			'screensaver.idleSettingTitle' => 'Экран сақтағыш',
+			'screensaver.idleSettingDescription' => 'Біраз уақыт батырма басылмаса, кітапханаларыңыздағы фильмдерді мәліметтерімен көрсету',
+			'screensaver.blackAfterTitle' => 'Экран қара болады',
+			'screensaver.blackAfterDescription' => 'Экран түні бойы жанып тұрмас үшін экран сақтағыш қараңғыланады',
+			'screensaver.delayHours' => ({required Object hours}) => '${hours} сағ',
+			'screensaver.never' => 'Ешқашан',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} қосылу',
 			'auth.quickConnect' => 'Жылдам қосылу',
 			'auth.useQuickConnect' => 'Жылдам қосылуды пайдалану',
@@ -3623,6 +3639,8 @@ extension on TranslationsKk {
 			'fileInfo.subtitleFormat' => 'Қосалқы формат',
 			'fileInfo.provider' => 'Провайдер',
 			'fileInfo.matchScore' => 'Сәйкестік ұпайы',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.externalDelivery' => 'Бөлек жеткізілуі мүмкін',
 			'fileInfo.sidecarPath' => 'Қосалқы файл жолы',
 			'fileInfo.sourceStream' => 'Көшірілген көзі',
@@ -3631,8 +3649,6 @@ extension on TranslationsKk {
 			'fileInfo.overallBitrate' => 'Жалпы биттік жылдамдық',
 			'fileInfo.path' => 'Жол',
 			'fileInfo.fileName' => 'Файл атауы',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.size' => 'Көлемі',
 			'fileInfo.totalSize' => 'Жалпы өлшемі',
 			'fileInfo.container' => 'Контейнер',
@@ -4137,6 +4153,8 @@ extension on TranslationsKk {
 			'libraries.groupings.tracks' => 'Әндер',
 			'libraries.groupings.folders' => 'Қапшықтар',
 			'libraries.filterCategories.genre' => 'Жанр',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.filterCategories.year' => 'Жыл',
 			'libraries.filterCategories.contentRating' => 'Мазмұн рейтингі',
 			'libraries.filterCategories.tag' => 'Тег',
@@ -4145,8 +4163,6 @@ extension on TranslationsKk {
 			'libraries.filterCategories.favorites' => 'Таңдаулылар',
 			'libraries.sortLabels.title' => 'Атауы',
 			'libraries.sortLabels.dateAdded' => 'Қосылған күні',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.sortLabels.releaseDate' => 'Шыққан күні',
 			'libraries.sortLabels.rating' => 'Рейтинг',
 			'libraries.sortLabels.communityRating' => 'Қауымдастық рейтингі',
@@ -4651,6 +4667,8 @@ extension on TranslationsKk {
 			'downloads.options' => 'Жүктеулер параметрлері',
 			'downloads.groupings.library' => 'Кітапхана',
 			'downloads.unknownLibrary' => 'Белгісіз кітапхана',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Белгісіз телешоу',
 			'downloads.unknownSeason' => 'Белгісіз маусым',
 			'downloads.unknownAlbum' => 'Белгісіз альбом',
@@ -4659,8 +4677,6 @@ extension on TranslationsKk {
 			'downloads.errorDownloadFailed' => 'Жүктеу сәтсіз аяқталды',
 			'downloads.errorPostProcessing' => ({required Object error}) => 'Кейінгі өңдеу сәтсіз аяқталды: ${error}',
 			'downloads.notificationDownloading' => 'Жүктелуде...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.notificationComplete' => 'Жүктеу аяқталды',
 			'downloads.notificationPaused' => 'Жүктеу кідіртілді',
 			'shaders.title' => 'Шейдерлер',
@@ -5165,6 +5181,8 @@ extension on TranslationsKk {
 			'calibration.black' => 'Қара',
 			'calibration.contrast' => 'Контраст',
 			'calibration.avgGreys' => 'Орт. ΔE сұр',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.avgColours' => 'Орт. ΔE түстер',
 			'calibration.maxError' => 'Ең үлкен ΔE',
 			'calibration.goesInto' => ({required Object name}) => '«${name}» пресетіне түседі',
@@ -5173,8 +5191,6 @@ extension on TranslationsKk {
 			'calibration.use' => 'Осы калибрлеуді қолдану',
 			'calibration.verify' => 'Тексеру',
 			'calibration.discard' => 'Тастау',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.saved' => ({required Object name}) => 'Калибрлеу «${name}» ішіне сақталды',
 			'calibration.stopped' => ({required Object error}) => 'Калибрлеу тоқтады: ${error}',
 			'calibration.noModel' => 'Көрсеткіштер экранды сипаттай алмайды. Өлшегіштің қайда қарап тұрғанын тексеріп, қайталаңыз.',
