@@ -6023,6 +6023,12 @@ class Translations$receiverVolume$en {
 	/// en: 'Without the Windows desktop (the theater kiosk), Plezy changes Windows' volume itself'
 	String get targetWindowsHint => 'Without the Windows desktop (the theater kiosk), Plezy changes Windows\' volume itself';
 
+	/// en: 'Keep Windows volume at 100%'
+	String get keepWindowsFull => 'Keep Windows volume at 100%';
+
+	/// en: 'Sets the PC's own volume to 100% when Plezy starts and puts it back if it drops. Turn on for the theater PC; leave off on other PCs.'
+	String get keepWindowsFullHint => 'Sets the PC\'s own volume to 100% when Plezy starts and puts it back if it drops. Turn on for the theater PC; leave off on other PCs.';
+
 	/// en: 'Onkyo or Integra receiver'
 	String get targetReceiver => 'Onkyo or Integra receiver';
 
@@ -10889,6 +10895,8 @@ extension on Translations {
 			'receiverVolume.keysTarget' => 'Volume keys control',
 			'receiverVolume.targetWindows' => 'Windows volume',
 			'receiverVolume.targetWindowsHint' => 'Without the Windows desktop (the theater kiosk), Plezy changes Windows\' volume itself',
+			'receiverVolume.keepWindowsFull' => 'Keep Windows volume at 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Sets the PC\'s own volume to 100% when Plezy starts and puts it back if it drops. Turn on for the theater PC; leave off on other PCs.',
 			'receiverVolume.targetReceiver' => 'Onkyo or Integra receiver',
 			'receiverVolume.enableHint' => 'Volume +, Volume - and Mute change the receiver instead of Windows',
 			'receiverVolume.address' => 'Receiver address',

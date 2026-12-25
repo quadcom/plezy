@@ -2100,6 +2100,8 @@
     "keysTarget": "Бутоните за сила на звука управляват",
     "targetWindows": "Звук на Windows",
     "targetWindowsHint": "Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows",
+    "keepWindowsFull": "Сила на звука в Windows на 100%",
+    "keepWindowsFullHint": "Задава звука на компютъра на 100% при стартиране на Plezy и го връща, ако спадне. Включете за кино компютъра; оставете изключено на другите.",
     "targetReceiver": "Ресийвър Onkyo или Integra",
     "enableHint": "Звук +, Звук - и Без звук управляват ресийвъра вместо Windows",
     "address": "Адрес на ресийвъра",

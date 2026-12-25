@@ -43,6 +43,15 @@ MediaItem _film() => MediaItem.jellyfin(
   durationMs: const Duration(minutes: 120).inMilliseconds,
 );
 
+MediaItem _filmWithArt() => MediaItem.jellyfin(
+  id: 'm1',
+  kind: MediaKind.movie,
+  title: 'The Electric State',
+  year: 2025,
+  durationMs: const Duration(minutes: 120).inMilliseconds,
+  backdropPaths: const ['/b/0', '/b/1', '/b/2', '/b/3'],
+);
+
 String _path(ScreensaverStill s) => '/PlezyFin/Stills/m1/${s.index}?tag=${s.tag}';
 
 List<Duration> _times(ScreensaverPictures p) => (p as MixedScreensaverPictures).slides.map((s) => s.at).toList();
@@ -218,6 +227,71 @@ void main() {
 
     // No frames and no art in this test: plain black, never the stills.
     expect(tester.widget<ScreensaverSlideshow>(find.byType(ScreensaverSlideshow)).slideCount, 0);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  // PLAN_SHA_106 step 3: the idle screensaver starts with the film's fan art.
+  test('backdrops source: every backdrop the item has; none -> null', () {
+    final p = backdropScreensaverPictures(_filmWithArt());
+    expect(p, isA<ArtScreensaverPictures>());
+    expect(p!.count, 4);
+    expect((p as ArtScreensaverPictures).paths, ['/b/0', '/b/1', '/b/2', '/b/3']);
+    expect(p.blur, 0);
+    expect(backdropScreensaverPictures(_film()), isNull);
+  });
+
+  testWidgets('the idle screensaver shows fan art before the stills', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              IdleScreensaver(
+                film: IdleScreensaverFilm(item: _filmWithArt(), stills: stills, stillPath: _path),
+                clock: () => DateTime(2026, 12, 24, 21),
+                onDismiss: () {},
+                onOpen: (_) {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 1800));
+
+    final show = tester.widget<ScreensaverSlideshow>(find.byType(ScreensaverSlideshow));
+    expect(show.slideCount, 4, reason: 'the 4 backdrops, not the 3 stills');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('the paused screensaver keeps stills first even when fan art exists', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              PausedScreensaver(
+                item: _filmWithArt(),
+                progress: const ScreensaverProgress(position: Duration(minutes: 20), duration: Duration(minutes: 120)),
+                clock: () => DateTime(2026, 12, 24, 21),
+                onDismiss: () {},
+                onResume: (_) {},
+                loadStills: () async => ScreensaverStills(ScreensaverStillsStatus.ready, stills),
+                stillPath: _path,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 1200));
+
+    final show = tester.widget<ScreensaverSlideshow>(find.byType(ScreensaverSlideshow));
+    expect(show.slideCount, 2, reason: 'stills at 5 and 15 min, before the 20 min pause point');
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));

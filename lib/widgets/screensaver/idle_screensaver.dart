@@ -224,7 +224,10 @@ class _FilmViewState extends State<_FilmView> {
           )
         : const <Duration>[];
     final stillPath = widget.film.stillPath;
+    // Idle order (PLAN_SHA_106 step 3): fan art first, then stills, then
+    // trick-play, then the poster.
     _pictures = firstScreensaverPictures([
+      backdropScreensaverPictures(item),
       if (stillPath != null && widget.film.stills.isNotEmpty && duration > Duration.zero)
         stillsScreensaverPictures(
           item: item,

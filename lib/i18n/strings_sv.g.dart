@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$sv extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Volymknapparna styr';
 	@override String get targetWindows => 'Windows-volym';
 	@override String get targetWindowsHint => 'Utan Windows-skrivbordet (biokiosken) ändrar Plezy själv Windows-volymen';
+	@override String get keepWindowsFull => 'Håll Windows-volymen på 100 %';
+	@override String get keepWindowsFullHint => 'Ställer datorns egen volym på 100 % när Plezy startar och återställer den om den sjunker. Slå på för biodatorn; låt vara av på andra datorer.';
 	@override String get targetReceiver => 'Onkyo- eller Integra-receiver';
 	@override String get enableHint => 'Volym +, Volym - och Ljud av styr receivern i stället för Windows';
 	@override String get address => 'Receiverns adress';
@@ -5072,6 +5074,8 @@ extension on TranslationsSv {
 			'receiverVolume.keysTarget' => 'Volymknapparna styr',
 			'receiverVolume.targetWindows' => 'Windows-volym',
 			'receiverVolume.targetWindowsHint' => 'Utan Windows-skrivbordet (biokiosken) ändrar Plezy själv Windows-volymen',
+			'receiverVolume.keepWindowsFull' => 'Håll Windows-volymen på 100 %',
+			'receiverVolume.keepWindowsFullHint' => 'Ställer datorns egen volym på 100 % när Plezy startar och återställer den om den sjunker. Slå på för biodatorn; låt vara av på andra datorer.',
 			'receiverVolume.targetReceiver' => 'Onkyo- eller Integra-receiver',
 			'receiverVolume.enableHint' => 'Volym +, Volym - och Ljud av styr receivern i stället för Windows',
 			'receiverVolume.address' => 'Receiverns adress',
@@ -5240,10 +5244,10 @@ extension on TranslationsSv {
 			'calibration.resultTitle' => 'Kalibrering klar',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} fält · ${minutes} min',
 			'calibration.greyError' => 'Gråskalefel (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Uppmätt',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Uppmätt',
 			'calibration.before' => 'före',
 			'calibration.after' => 'efter',
 			'calibration.afterPending' => 'efter: tryck på Kontrollera',

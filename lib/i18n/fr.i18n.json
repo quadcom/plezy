@@ -2100,6 +2100,8 @@
     "keysTarget": "Les touches de volume contrôlent",
     "targetWindows": "Volume de Windows",
     "targetWindowsHint": "Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows",
+    "keepWindowsFull": "Garder le volume de Windows à 100 %",
+    "keepWindowsFullHint": "Règle le volume du PC à 100 % au démarrage de Plezy et le rétablit s'il baisse. À activer sur le PC du home cinéma ; à laisser désactivé ailleurs.",
     "targetReceiver": "Ampli-tuner Onkyo ou Integra",
     "enableHint": "Volume +, Volume - et Muet règlent l'amplificateur au lieu de Windows",
     "address": "Adresse de l'amplificateur",

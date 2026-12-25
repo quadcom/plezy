@@ -2100,6 +2100,8 @@
     "keysTarget": "Volumetoetsen bedienen",
     "targetWindows": "Windows-volume",
     "targetWindowsHint": "Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan",
+    "keepWindowsFull": "Windows-volume op 100% houden",
+    "keepWindowsFullHint": "Zet het volume van de pc op 100% wanneer Plezy start en zet het terug als het daalt. Aanzetten op de thuisbioscoop-pc; uit laten op andere pc's.",
     "targetReceiver": "Onkyo- of Integra-receiver",
     "enableHint": "Volume +, Volume - en Dempen regelen de receiver in plaats van Windows",
     "address": "Adres van de receiver",

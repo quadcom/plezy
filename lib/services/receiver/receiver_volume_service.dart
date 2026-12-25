@@ -222,7 +222,7 @@ class ReceiverVolumeService {
 
   /// Starts following the settings. Windows only; safe to call more than once.
   Future<void> start() async {
-    if (_started || !Platform.isWindows) return;
+    if (_started || (!Platform.isWindows && !debugForceWindows)) return;
     _started = true;
     _channel.setMethodCallHandler(_onNativeCall);
     final settings = await SettingsService.getInstance();
@@ -232,9 +232,39 @@ class ReceiverVolumeService {
       settings.listenableOf(SettingsService.receiverPort),
       settings.listenableOf(SettingsService.receiverMaxVolume),
     ]).addListener(() => unawaited(applySettings()));
+    settings.listenableOf(SettingsService.keepWindowsVolumeFull).addListener(() => unawaited(keepWindowsVolumeFull()));
     await applySettings();
-    // Explorer can come and go (a fix-up desktop in the kiosk).
-    _shellTimer = Timer.periodic(shellCheckEvery, (_) => unawaited(applySettings()));
+    await keepWindowsVolumeFull();
+    // Explorer can come and go (a fix-up desktop in the kiosk); the same check
+    // puts a drifted Windows volume back when "Keep at 100%" is on.
+    _shellTimer = Timer.periodic(shellCheckEvery, (_) {
+      unawaited(applySettings());
+      unawaited(keepWindowsVolumeFull());
+    });
+  }
+
+  /// Lets tests run the Windows-only volume paths on any platform.
+  @visibleForTesting
+  bool debugForceWindows = false;
+
+  /// With [SettingsService.keepWindowsVolumeFull] on: puts Windows' master
+  /// volume back to 100% and unmuted when it isn't (cheap: one read, a write
+  /// only when it drifted). Off, or not Windows: never touches it. Returns true
+  /// when it had to change something.
+  Future<bool> keepWindowsVolumeFull() async {
+    if (!Platform.isWindows && !debugForceWindows) return false;
+    final settings = await SettingsService.getInstance();
+    if (!settings.read(SettingsService.keepWindowsVolumeFull)) return false;
+    try {
+      final now = await systemVolume('get');
+      if (now != null && now['volume'] == 100 && now['muted'] != true) return false;
+      await systemVolume('set:100');
+      appLogger.i('Windows volume: back to 100% (was ${now?['volume']}%${now?['muted'] == true ? ', muted' : ''})');
+      return true;
+    } on Object catch (e) {
+      appLogger.w('Windows volume: keeping it at 100% failed', error: e);
+      return false;
+    }
   }
 
   Future<void> _onNativeCall(MethodCall call) async {

@@ -2100,6 +2100,8 @@
     "keysTarget": "Səs düymələri idarə edir",
     "targetWindows": "Windows səsi",
     "targetWindowsHint": "Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir",
+    "keepWindowsFull": "Windows səsini 100%-də saxla",
+    "keepWindowsFullHint": "Plezy başlayanda kompüterin öz səsini 100%-ə qoyur və azalsa geri qaytarır. Teatr kompüteri üçün aktiv edin; digər kompüterlərdə söndürülü saxlayın.",
     "targetReceiver": "Onkyo və ya Integra resiveri",
     "enableHint": "Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir",
     "address": "Resiverin ünvanı",

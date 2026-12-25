@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$fr extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Les touches de volume contrôlent';
 	@override String get targetWindows => 'Volume de Windows';
 	@override String get targetWindowsHint => 'Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows';
+	@override String get keepWindowsFull => 'Garder le volume de Windows à 100 %';
+	@override String get keepWindowsFullHint => 'Règle le volume du PC à 100 % au démarrage de Plezy et le rétablit s\'il baisse. À activer sur le PC du home cinéma ; à laisser désactivé ailleurs.';
 	@override String get targetReceiver => 'Ampli-tuner Onkyo ou Integra';
 	@override String get enableHint => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows';
 	@override String get address => 'Adresse de l\'amplificateur';
@@ -5072,6 +5074,8 @@ extension on TranslationsFr {
 			'receiverVolume.keysTarget' => 'Les touches de volume contrôlent',
 			'receiverVolume.targetWindows' => 'Volume de Windows',
 			'receiverVolume.targetWindowsHint' => 'Sans le bureau Windows (le kiosque home cinéma), Plezy change lui-même le volume de Windows',
+			'receiverVolume.keepWindowsFull' => 'Garder le volume de Windows à 100 %',
+			'receiverVolume.keepWindowsFullHint' => 'Règle le volume du PC à 100 % au démarrage de Plezy et le rétablit s\'il baisse. À activer sur le PC du home cinéma ; à laisser désactivé ailleurs.',
 			'receiverVolume.targetReceiver' => 'Ampli-tuner Onkyo ou Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - et Muet règlent l\'amplificateur au lieu de Windows',
 			'receiverVolume.address' => 'Adresse de l\'amplificateur',
@@ -5240,10 +5244,10 @@ extension on TranslationsFr {
 			'calibration.resultTitle' => 'Calibration terminée',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} mires · ${minutes} min',
 			'calibration.greyError' => 'Erreur des gris (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Mesuré',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Mesuré',
 			'calibration.before' => 'avant',
 			'calibration.after' => 'après',
 			'calibration.afterPending' => 'après : appuyez sur Vérifier',

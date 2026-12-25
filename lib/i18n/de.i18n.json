@@ -2100,6 +2100,8 @@
     "keysTarget": "Lautstärketasten steuern",
     "targetWindows": "Windows-Lautstärke",
     "targetWindowsHint": "Ohne Windows-Desktop (Heimkino-Kiosk) ändert Plezy die Windows-Lautstärke selbst",
+    "keepWindowsFull": "Windows-Lautstärke auf 100 % halten",
+    "keepWindowsFullHint": "Setzt die Lautstärke des PCs beim Start von Plezy auf 100 % und stellt sie wieder her, wenn sie sinkt. Für den Heimkino-PC einschalten, auf anderen PCs aus lassen.",
     "targetReceiver": "Onkyo- oder Integra-Receiver",
     "enableHint": "Lauter, Leiser und Stumm steuern den Receiver statt Windows",
     "address": "Receiver-Adresse",

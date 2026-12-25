@@ -5,6 +5,7 @@
 #include <wrl/client.h>
 
 #include <algorithm>
+#include <cstdlib>
 #include <cmath>
 #include <optional>
 
@@ -596,6 +597,16 @@ static flutter::EncodableValue AdjustSystemVolume(const std::string& action) {
   } else if (action == "mute") {
     muted = !muted;
     endpoint->SetMute(muted, nullptr);
+  } else if (action.rfind("set:", 0) == 0) {
+    // The settings slider / start-up restore: an absolute level, 0-100.
+    int percent = std::atoi(action.c_str() + 4);
+    percent = std::clamp(percent, 0, 100);
+    level = static_cast<float>(percent) / 100.0f;
+    endpoint->SetMasterVolumeLevelScalar(level, nullptr);
+    if (percent > 0 && muted) {
+      endpoint->SetMute(FALSE, nullptr);
+      muted = FALSE;
+    }
   }
   return flutter::EncodableValue(flutter::EncodableMap{
       {flutter::EncodableValue("volume"), flutter::EncodableValue(static_cast<int64_t>(std::lround(level * 100)))},

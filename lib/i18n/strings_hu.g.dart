@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$hu extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'A hangerőgombok vezérlik';
 	@override String get targetWindows => 'Windows hangerő';
 	@override String get targetWindowsHint => 'Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét';
+	@override String get keepWindowsFull => 'Windows hangerő 100%-on tartása';
+	@override String get keepWindowsFullHint => 'A Plezy indulásakor 100%-ra állítja a számítógép hangerejét, és visszaállítja, ha csökken. A házimozi gépen kapcsold be, máshol hagyd kikapcsolva.';
 	@override String get targetReceiver => 'Onkyo vagy Integra erősítő';
 	@override String get enableHint => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett';
 	@override String get address => 'Erősítő címe';
@@ -5072,6 +5074,8 @@ extension on TranslationsHu {
 			'receiverVolume.keysTarget' => 'A hangerőgombok vezérlik',
 			'receiverVolume.targetWindows' => 'Windows hangerő',
 			'receiverVolume.targetWindowsHint' => 'Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét',
+			'receiverVolume.keepWindowsFull' => 'Windows hangerő 100%-on tartása',
+			'receiverVolume.keepWindowsFullHint' => 'A Plezy indulásakor 100%-ra állítja a számítógép hangerejét, és visszaállítja, ha csökken. A házimozi gépen kapcsold be, máshol hagyd kikapcsolva.',
 			'receiverVolume.targetReceiver' => 'Onkyo vagy Integra erősítő',
 			'receiverVolume.enableHint' => 'A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett',
 			'receiverVolume.address' => 'Erősítő címe',
@@ -5240,10 +5244,10 @@ extension on TranslationsHu {
 			'calibration.resultTitle' => 'Kalibrálás kész',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} mező · ${minutes} perc',
 			'calibration.greyError' => 'Szürkeskála-hiba (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Mért',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Mért',
 			'calibration.before' => 'előtte',
 			'calibration.after' => 'utána',
 			'calibration.afterPending' => 'utána: nyomd meg az Ellenőrzést',

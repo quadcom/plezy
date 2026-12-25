@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$it extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'I tasti del volume controllano';
 	@override String get targetWindows => 'Volume di Windows';
 	@override String get targetWindowsHint => 'Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows';
+	@override String get keepWindowsFull => 'Mantieni il volume di Windows al 100%';
+	@override String get keepWindowsFullHint => 'Imposta il volume del PC al 100% all\'avvio di Plezy e lo ripristina se scende. Attivalo sul PC del cinema; lascialo disattivato sugli altri PC.';
 	@override String get targetReceiver => 'Sintoamplificatore Onkyo o Integra';
 	@override String get enableHint => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows';
 	@override String get address => 'Indirizzo del sintoamplificatore';
@@ -5072,6 +5074,8 @@ extension on TranslationsIt {
 			'receiverVolume.keysTarget' => 'I tasti del volume controllano',
 			'receiverVolume.targetWindows' => 'Volume di Windows',
 			'receiverVolume.targetWindowsHint' => 'Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows',
+			'receiverVolume.keepWindowsFull' => 'Mantieni il volume di Windows al 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Imposta il volume del PC al 100% all\'avvio di Plezy e lo ripristina se scende. Attivalo sul PC del cinema; lascialo disattivato sugli altri PC.',
 			'receiverVolume.targetReceiver' => 'Sintoamplificatore Onkyo o Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows',
 			'receiverVolume.address' => 'Indirizzo del sintoamplificatore',
@@ -5240,10 +5244,10 @@ extension on TranslationsIt {
 			'calibration.resultTitle' => 'Calibrazione completata',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} patch · ${minutes} min',
 			'calibration.greyError' => 'Errore dei grigi (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Misurato',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Misurato',
 			'calibration.before' => 'prima',
 			'calibration.after' => 'dopo',
 			'calibration.afterPending' => 'dopo: premi Verifica',

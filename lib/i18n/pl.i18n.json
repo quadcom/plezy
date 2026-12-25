@@ -2120,6 +2120,8 @@
     "keysTarget": "Klawisze głośności sterują",
     "targetWindows": "Głośność Windows",
     "targetWindowsHint": "Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows",
+    "keepWindowsFull": "Utrzymuj głośność Windows na 100%",
+    "keepWindowsFullHint": "Ustawia głośność komputera na 100% przy starcie Plezy i przywraca ją, gdy spadnie. Włącz na komputerze kina domowego; na innych zostaw wyłączone.",
     "targetReceiver": "Amplituner Onkyo lub Integra",
     "enableHint": "Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows",
     "address": "Adres amplitunera",

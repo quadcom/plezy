@@ -2121,6 +2121,8 @@ class Translations$receiverVolume$zh extends Translations$receiverVolume$en {
 	@override String get keysTarget => '音量键控制';
 	@override String get targetWindows => 'Windows 音量';
 	@override String get targetWindowsHint => '没有 Windows 桌面时（家庭影院自助终端模式），Plezy 会自行调整 Windows 音量';
+	@override String get keepWindowsFull => '将 Windows 音量保持在 100%';
+	@override String get keepWindowsFullHint => 'Plezy 启动时把电脑本身的音量设为 100%，降低时自动恢复。影院电脑上打开，其他电脑保持关闭。';
 	@override String get targetReceiver => 'Onkyo 或 Integra 功放';
 	@override String get enableHint => '音量 +、音量 - 和静音将控制功放而不是 Windows';
 	@override String get address => '功放地址';
@@ -5062,6 +5064,8 @@ extension on TranslationsZh {
 			'receiverVolume.keysTarget' => '音量键控制',
 			'receiverVolume.targetWindows' => 'Windows 音量',
 			'receiverVolume.targetWindowsHint' => '没有 Windows 桌面时（家庭影院自助终端模式），Plezy 会自行调整 Windows 音量',
+			'receiverVolume.keepWindowsFull' => '将 Windows 音量保持在 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy 启动时把电脑本身的音量设为 100%，降低时自动恢复。影院电脑上打开，其他电脑保持关闭。',
 			'receiverVolume.targetReceiver' => 'Onkyo 或 Integra 功放',
 			'receiverVolume.enableHint' => '音量 +、音量 - 和静音将控制功放而不是 Windows',
 			'receiverVolume.address' => '功放地址',
@@ -5230,10 +5234,10 @@ extension on TranslationsZh {
 			'calibration.resultTitle' => '校准完成',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} 个色块 · ${minutes} 分钟',
 			'calibration.greyError' => '灰阶误差（ΔE）',
-			'calibration.gammaChart' => '伽马',
-			'calibration.measured' => '测量值',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => '伽马',
+			'calibration.measured' => '测量值',
 			'calibration.before' => '之前',
 			'calibration.after' => '之后',
 			'calibration.afterPending' => '之后：请按验证',

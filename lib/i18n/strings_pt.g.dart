@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$pt extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'As teclas de volume controlam';
 	@override String get targetWindows => 'Volume do Windows';
 	@override String get targetWindowsHint => 'Sem o ambiente de trabalho do Windows (o quiosque do cinema), o Plezy muda o volume do Windows sozinho';
+	@override String get keepWindowsFull => 'Manter o volume do Windows em 100%';
+	@override String get keepWindowsFullHint => 'Define o volume do PC em 100% quando o Plezy inicia e repõe-no se baixar. Ative no PC do cinema; deixe desativado nos outros PCs.';
 	@override String get targetReceiver => 'Recetor Onkyo ou Integra';
 	@override String get enableHint => 'Volume +, Volume - e Mudo controlam o receiver em vez do Windows';
 	@override String get address => 'Endereço do receiver';
@@ -5072,6 +5074,8 @@ extension on TranslationsPt {
 			'receiverVolume.keysTarget' => 'As teclas de volume controlam',
 			'receiverVolume.targetWindows' => 'Volume do Windows',
 			'receiverVolume.targetWindowsHint' => 'Sem o ambiente de trabalho do Windows (o quiosque do cinema), o Plezy muda o volume do Windows sozinho',
+			'receiverVolume.keepWindowsFull' => 'Manter o volume do Windows em 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Define o volume do PC em 100% quando o Plezy inicia e repõe-no se baixar. Ative no PC do cinema; deixe desativado nos outros PCs.',
 			'receiverVolume.targetReceiver' => 'Recetor Onkyo ou Integra',
 			'receiverVolume.enableHint' => 'Volume +, Volume - e Mudo controlam o receiver em vez do Windows',
 			'receiverVolume.address' => 'Endereço do receiver',
@@ -5240,10 +5244,10 @@ extension on TranslationsPt {
 			'calibration.resultTitle' => 'Calibração concluída',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} padrões · ${minutes} min',
 			'calibration.greyError' => 'Erro de cinzentos (ΔE)',
-			'calibration.gammaChart' => 'Gama',
-			'calibration.measured' => 'Medido',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gama',
+			'calibration.measured' => 'Medido',
 			'calibration.before' => 'antes',
 			'calibration.after' => 'depois',
 			'calibration.afterPending' => 'depois: carrega em Verificar',

@@ -2100,6 +2100,8 @@
     "keysTarget": "A hangerőgombok vezérlik",
     "targetWindows": "Windows hangerő",
     "targetWindowsHint": "Windows asztal nélkül (házimozi kioszk) a Plezy maga állítja a Windows hangerejét",
+    "keepWindowsFull": "Windows hangerő 100%-on tartása",
+    "keepWindowsFullHint": "A Plezy indulásakor 100%-ra állítja a számítógép hangerejét, és visszaállítja, ha csökken. A házimozi gépen kapcsold be, máshol hagyd kikapcsolva.",
     "targetReceiver": "Onkyo vagy Integra erősítő",
     "enableHint": "A Hangerő +, Hangerő - és Némítás az erősítőt vezérli a Windows helyett",
     "address": "Erősítő címe",

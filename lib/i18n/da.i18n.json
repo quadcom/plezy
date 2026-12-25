@@ -2100,6 +2100,8 @@
     "keysTarget": "Lydstyrketaster styrer",
     "targetWindows": "Windows-lydstyrke",
     "targetWindowsHint": "Uden Windows-skrivebordet (biografkiosken) ændrer Plezy selv Windows' lydstyrke",
+    "keepWindowsFull": "Hold Windows-lydstyrken på 100 %",
+    "keepWindowsFullHint": "Sætter PC'ens egen lydstyrke til 100 %, når Plezy starter, og sætter den tilbage, hvis den falder. Slå til på biografens PC; lad være slået fra på andre PC'er.",
     "targetReceiver": "Onkyo- eller Integra-receiver",
     "enableHint": "Lydstyrke +, Lydstyrke - og Lydløs styrer receiveren i stedet for Windows",
     "address": "Receiverens adresse",

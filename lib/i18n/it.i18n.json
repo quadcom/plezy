@@ -2100,6 +2100,8 @@
     "keysTarget": "I tasti del volume controllano",
     "targetWindows": "Volume di Windows",
     "targetWindowsHint": "Senza il desktop di Windows (il chiosco home theater), Plezy cambia da sé il volume di Windows",
+    "keepWindowsFull": "Mantieni il volume di Windows al 100%",
+    "keepWindowsFullHint": "Imposta il volume del PC al 100% all'avvio di Plezy e lo ripristina se scende. Attivalo sul PC del cinema; lascialo disattivato sugli altri PC.",
     "targetReceiver": "Sintoamplificatore Onkyo o Integra",
     "enableHint": "Volume +, Volume - e Muto regolano il sintoamplificatore invece di Windows",
     "address": "Indirizzo del sintoamplificatore",

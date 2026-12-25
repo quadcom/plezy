@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$tr extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Ses tuşları şunu kontrol eder';
 	@override String get targetWindows => 'Windows ses düzeyi';
 	@override String get targetWindowsHint => 'Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir';
+	@override String get keepWindowsFull => 'Windows ses düzeyini %100\'de tut';
+	@override String get keepWindowsFullHint => 'Plezy başladığında bilgisayarın ses düzeyini %100 yapar ve düşerse geri getirir. Ev sineması bilgisayarında açın; diğer bilgisayarlarda kapalı bırakın.';
 	@override String get targetReceiver => 'Onkyo veya Integra alıcı';
 	@override String get enableHint => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder';
 	@override String get address => 'Alıcı adresi';
@@ -5072,6 +5074,8 @@ extension on TranslationsTr {
 			'receiverVolume.keysTarget' => 'Ses tuşları şunu kontrol eder',
 			'receiverVolume.targetWindows' => 'Windows ses düzeyi',
 			'receiverVolume.targetWindowsHint' => 'Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir',
+			'receiverVolume.keepWindowsFull' => 'Windows ses düzeyini %100\'de tut',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy başladığında bilgisayarın ses düzeyini %100 yapar ve düşerse geri getirir. Ev sineması bilgisayarında açın; diğer bilgisayarlarda kapalı bırakın.',
 			'receiverVolume.targetReceiver' => 'Onkyo veya Integra alıcı',
 			'receiverVolume.enableHint' => 'Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder',
 			'receiverVolume.address' => 'Alıcı adresi',
@@ -5240,10 +5244,10 @@ extension on TranslationsTr {
 			'calibration.resultTitle' => 'Kalibrasyon bitti',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} alan · ${minutes} dk',
 			'calibration.greyError' => 'Gri ölçek hatası (ΔE)',
-			'calibration.gammaChart' => 'Gama',
-			'calibration.measured' => 'Ölçülen',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gama',
+			'calibration.measured' => 'Ölçülen',
 			'calibration.before' => 'önce',
 			'calibration.after' => 'sonra',
 			'calibration.afterPending' => 'sonra: Doğrula\'ya basın',

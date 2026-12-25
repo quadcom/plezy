@@ -2212,6 +2212,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       );
       if (Platform.isWindows) {
         ReceiverVolumeService.instance.playback = _PlaybackVolume(_volumeController!, currentPlayer);
+        // "Keep Windows volume at 100%": check again as playback starts.
+        unawaited(ReceiverVolumeService.instance.keepWindowsVolumeFull());
       }
 
       player = currentPlayer;
@@ -3281,11 +3283,13 @@ class _PlaybackVolume implements PlaybackVolumeTarget {
   @override
   double get volume => controller.value;
 
+  // The kiosk path shows ReceiverVolumeBadge itself, so the player's own volume
+  // pill stays quiet here (one overlay, PLAN_SHA_107).
   @override
-  void adjust(double delta) => controller.adjust(delta);
+  void adjust(double delta) => controller.adjust(delta, announce: false);
 
   @override
-  void toggleMute() => controller.toggleMute();
+  void toggleMute() => controller.toggleMute(announce: false);
 
   @override
   Future<bool> bitstreaming() async {

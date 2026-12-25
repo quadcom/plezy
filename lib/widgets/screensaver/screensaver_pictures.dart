@@ -13,13 +13,17 @@ import '../optimized_media_image.dart';
 import 'screensaver_slideshow.dart';
 
 /// Where a screensaver's pictures come from (PLAN_SHA_106). The screensavers
-/// take the first source that has pictures, in order:
+/// take the first source that has pictures. The paused screensaver:
 ///
 /// 1. PlezyFin's sharp 1080p screensaver stills ([stillsScreensaverPictures],
 ///    plan 106 step 2), mixed with trick-play frames when only a few are
 ///    allowed,
 /// 2. the film's trick-play frames ([TrickplayScreensaverPictures]),
 /// 3. its backdrops, else its poster ([artScreensaverPictures]).
+///
+/// The idle screensaver (step 3, Adrian 2026-12-24) starts with the film's
+/// fan art - every backdrop it has ([backdropScreensaverPictures]) - then the
+/// stills, then trick-play frames, then the poster.
 ///
 /// Each source also says how much softening suits it, so small trick-play
 /// tiles get a light blur and full-size art stays sharp.
@@ -96,6 +100,13 @@ ScreensaverPictures artScreensaverPictures(MediaItem item) {
   final poster = item.posterThumb(mode: EpisodePosterMode.seasonPoster);
   if (poster != null) return ArtScreensaverPictures(item, [poster], blur: 6);
   return const NoScreensaverPictures();
+}
+
+/// Every backdrop (fan art) the item has, sharp; null when it has none (so the
+/// next source is used). Paths come with the item's details: no extra calls.
+ScreensaverPictures? backdropScreensaverPictures(MediaItem item) {
+  final backdrops = item.heroBackdropPaths;
+  return backdrops.isEmpty ? null : ArtScreensaverPictures(item, backdrops);
 }
 
 /// The first of [sources] that has pictures (nulls skipped), else none.

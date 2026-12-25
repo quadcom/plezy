@@ -2100,6 +2100,8 @@
     "keysTarget": "Las teclas de volumen controlan",
     "targetWindows": "Volumen de Windows",
     "targetWindowsHint": "Sin el escritorio de Windows (el quiosco del cine en casa), Plezy cambia el volumen de Windows por sí mismo",
+    "keepWindowsFull": "Mantener el volumen de Windows al 100 %",
+    "keepWindowsFullHint": "Pone el volumen del PC al 100 % al iniciar Plezy y lo restablece si baja. Actívalo en el PC del cine; déjalo desactivado en otros PC.",
     "targetReceiver": "Receptor Onkyo o Integra",
     "enableHint": "Subir, Bajar y Silencio controlan el receptor en lugar de Windows",
     "address": "Dirección del receptor",

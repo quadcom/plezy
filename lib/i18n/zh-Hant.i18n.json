@@ -2090,6 +2090,8 @@
     "keysTarget": "音量鍵控制",
     "targetWindows": "Windows 音量",
     "targetWindowsHint": "沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量",
+    "keepWindowsFull": "將 Windows 音量保持在 100%",
+    "keepWindowsFullHint": "Plezy 啟動時把電腦本身的音量設為 100%，降低時自動恢復。影院電腦上開啟，其他電腦保持關閉。",
     "targetReceiver": "Onkyo 或 Integra 擴大機",
     "enableHint": "音量 +、音量 - 和靜音會控制擴大機而不是 Windows",
     "address": "擴大機位址",

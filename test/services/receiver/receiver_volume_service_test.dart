@@ -96,6 +96,56 @@ void main() {
 
   tearDown(() => service.reset());
 
+  group('Keep Windows volume at 100%', () {
+    late List<String> calls;
+    late Map<String, Object> windows;
+    setUp(() {
+      calls = [];
+      windows = {'volume': 10, 'muted': false};
+      service
+        ..debugForceWindows = true
+        ..systemVolume = (action) async {
+          calls.add(action);
+          if (action == 'set:100') windows = {'volume': 100, 'muted': false};
+          return Map<Object?, Object?>.from(windows);
+        };
+    });
+
+    test('off (the default): Windows volume is never touched', () async {
+      expect(SettingsService.instance.read(SettingsService.keepWindowsVolumeFull), isFalse);
+      expect(await service.keepWindowsVolumeFull(), isFalse);
+      await service.start();
+      expect(calls, isEmpty);
+    });
+
+    test('on: start-up puts it back to 100%; already 100% and unmuted -> only a read', () async {
+      await SettingsService.instance.write(SettingsService.keepWindowsVolumeFull, true);
+      await service.start();
+      expect(calls, ['get', 'set:100']);
+      calls.clear();
+      expect(await service.keepWindowsVolumeFull(), isFalse, reason: 'nothing drifted');
+      expect(calls, ['get']);
+    });
+
+    test('on: a muted or lowered volume is restored (the playback-start / periodic check)', () async {
+      await SettingsService.instance.write(SettingsService.keepWindowsVolumeFull, true);
+      windows = {'volume': 100, 'muted': true};
+      expect(await service.keepWindowsVolumeFull(), isTrue);
+      windows = {'volume': 35, 'muted': false};
+      expect(await service.keepWindowsVolumeFull(), isTrue);
+      expect(calls, ['get', 'set:100', 'get', 'set:100']);
+    });
+
+    test('turning it on applies at once', () async {
+      await service.start();
+      expect(calls, isEmpty);
+      await SettingsService.instance.write(SettingsService.keepWindowsVolumeFull, true);
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(calls, ['get', 'set:100']);
+    });
+  });
+
   Future<void> turnOn(String host, int port) async {
     final settings = SettingsService.instance;
     await settings.write(SettingsService.receiverAddress, host);

@@ -961,6 +961,12 @@ class SettingsService extends BaseSharedPreferencesService {
   /// receiver shows them). Home Assistant's own maximum only limits HA.
   static const receiverMaxVolume = IntPref('receiver_max_volume', defaultValue: 70);
 
+  /// Windows: keep the PC's own master volume at 100% and unmuted (set at
+  /// start, at playback start, when turned on, and put back if it drifts). Off
+  /// by default, so a normal PC's volume is never touched; the theater turns it
+  /// on (Adrian 2026-12-24: Old School was faint at "100%" with Windows at 10%).
+  static const keepWindowsVolumeFull = BoolPref('keep_windows_volume_full');
+
   /// Windows, gpu-next only: shows the player's picture tuner (PLAN_SHA_93).
   /// Off = no tuner row and today's playback exactly; only the theater PC turns
   /// it on.
@@ -1649,6 +1655,7 @@ class SettingsService extends BaseSharedPreferencesService {
     receiverAddress,
     receiverPort,
     receiverMaxVolume,
+    keepWindowsVolumeFull,
     advancedPicture,
     pictureTuningPresets,
     pictureTuningFilmSettings,

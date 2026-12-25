@@ -12,6 +12,14 @@ import '../../test_helpers/prefs.dart';
 
 class _FakeService extends ReceiverVolumeService {
   final tests = <(String, int)>[];
+  int keepFullCalls = 0;
+
+  @override
+  Future<bool> keepWindowsVolumeFull() async {
+    keepFullCalls++;
+    return true;
+  }
+
   ReceiverTestResult answer = const ReceiverTestResult(reached: true, volume: 0x50, muted: false);
 
   @override
@@ -57,6 +65,18 @@ void main() {
     expect(find.text('60128'), findsOneWidget);
     expect(find.text(t.receiverVolume.test), findsNothing);
     expect(find.text(t.receiverVolume.maxVolumeHint(volume: '70')), findsOneWidget);
+  });
+
+  testWidgets('"Keep Windows volume at 100%" is off by default; turning it on applies at once', (tester) async {
+    await pumpScreen(tester);
+    expect(SettingsService.instance.read(SettingsService.keepWindowsVolumeFull), isFalse);
+    final row = find.text(t.receiverVolume.keepWindowsFull);
+    expect(row, findsOneWidget);
+    expect(service.keepFullCalls, 0);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.keepWindowsVolumeFull), isTrue);
+    expect(service.keepFullCalls, 1);
   });
 
   testWidgets('volume keys go to Windows by default; picking the receiver saves it', (tester) async {

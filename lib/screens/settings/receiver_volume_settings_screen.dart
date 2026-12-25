@@ -132,6 +132,15 @@ class _ReceiverVolumeSettingsScreenState extends State<ReceiverVolumeSettingsScr
               : '${t.receiverVolume.targetWindows} - ${t.receiverVolume.targetWindowsHint}',
           onTap: _pickTarget,
         ),
+        SettingSwitchTile(
+          pref: SettingsService.keepWindowsVolumeFull,
+          icon: Symbols.speaker_rounded,
+          title: t.receiverVolume.keepWindowsFull,
+          subtitle: t.receiverVolume.keepWindowsFullHint,
+          onAfterWrite: (on) async {
+            if (on) await _service.keepWindowsVolumeFull();
+          },
+        ),
         SettingNavigationTile(
           icon: Symbols.lan_rounded,
           title: t.receiverVolume.address,

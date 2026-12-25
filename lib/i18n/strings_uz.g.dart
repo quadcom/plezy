@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$uz extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Ovoz tugmalari boshqaradi';
 	@override String get targetWindows => 'Windows ovozi';
 	@override String get targetWindowsHint => 'Windows ish stoli bo\'lmasa (kinoteatr kioski) Plezy Windows ovozini o\'zi o\'zgartiradi';
+	@override String get keepWindowsFull => 'Windows ovozini 100% da ushlab turish';
+	@override String get keepWindowsFullHint => 'Plezy ishga tushganda kompyuter ovozini 100% ga qo\'yadi va pasaysa qaytaradi. Kinoteatr kompyuterida yoqing; boshqalarida o\'chiq qoldiring.';
 	@override String get targetReceiver => 'Onkyo yoki Integra resiveri';
 	@override String get enableHint => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi';
 	@override String get address => 'Resiver manzili';
@@ -5072,6 +5074,8 @@ extension on TranslationsUz {
 			'receiverVolume.keysTarget' => 'Ovoz tugmalari boshqaradi',
 			'receiverVolume.targetWindows' => 'Windows ovozi',
 			'receiverVolume.targetWindowsHint' => 'Windows ish stoli bo\'lmasa (kinoteatr kioski) Plezy Windows ovozini o\'zi o\'zgartiradi',
+			'receiverVolume.keepWindowsFull' => 'Windows ovozini 100% da ushlab turish',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy ishga tushganda kompyuter ovozini 100% ga qo\'yadi va pasaysa qaytaradi. Kinoteatr kompyuterida yoqing; boshqalarida o\'chiq qoldiring.',
 			'receiverVolume.targetReceiver' => 'Onkyo yoki Integra resiveri',
 			'receiverVolume.enableHint' => 'Ovoz +, Ovoz - va Ovozsiz Windows o\'rniga resiverni boshqaradi',
 			'receiverVolume.address' => 'Resiver manzili',
@@ -5240,10 +5244,10 @@ extension on TranslationsUz {
 			'calibration.resultTitle' => 'Kalibrlash tugadi',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} maydon · ${minutes} daq',
 			'calibration.greyError' => 'Kulrang shkala xatosi (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'O‘lchangan',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'O‘lchangan',
 			'calibration.before' => 'oldin',
 			'calibration.after' => 'keyin',
 			'calibration.afterPending' => 'keyin: Tekshirish tugmasini bosing',

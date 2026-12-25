@@ -2100,6 +2100,8 @@
     "keysTarget": "Volymknapparna styr",
     "targetWindows": "Windows-volym",
     "targetWindowsHint": "Utan Windows-skrivbordet (biokiosken) ändrar Plezy själv Windows-volymen",
+    "keepWindowsFull": "Håll Windows-volymen på 100 %",
+    "keepWindowsFullHint": "Ställer datorns egen volym på 100 % när Plezy startar och återställer den om den sjunker. Slå på för biodatorn; låt vara av på andra datorer.",
     "targetReceiver": "Onkyo- eller Integra-receiver",
     "enableHint": "Volym +, Volym - och Ljud av styr receivern i stället för Windows",
     "address": "Receiverns adress",

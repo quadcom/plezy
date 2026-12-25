@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$kk extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Дыбыс түймелері басқарады';
 	@override String get targetWindows => 'Windows дыбысы';
 	@override String get targetWindowsHint => 'Windows жұмыс үстелі болмаса (кинотеатр киоскі), Plezy Windows дыбысын өзі өзгертеді';
+	@override String get keepWindowsFull => 'Windows дыбысын 100% деңгейде ұстау';
+	@override String get keepWindowsFullHint => 'Plezy іске қосылғанда компьютер дыбысын 100%-ға қояды және төмендесе қайтарады. Кинотеатр компьютерінде қосыңыз; басқаларында өшірулі қалдырыңыз.';
 	@override String get targetReceiver => 'Onkyo немесе Integra ресивері';
 	@override String get enableHint => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады';
 	@override String get address => 'Ресивер мекенжайы';
@@ -5072,6 +5074,8 @@ extension on TranslationsKk {
 			'receiverVolume.keysTarget' => 'Дыбыс түймелері басқарады',
 			'receiverVolume.targetWindows' => 'Windows дыбысы',
 			'receiverVolume.targetWindowsHint' => 'Windows жұмыс үстелі болмаса (кинотеатр киоскі), Plezy Windows дыбысын өзі өзгертеді',
+			'receiverVolume.keepWindowsFull' => 'Windows дыбысын 100% деңгейде ұстау',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy іске қосылғанда компьютер дыбысын 100%-ға қояды және төмендесе қайтарады. Кинотеатр компьютерінде қосыңыз; басқаларында өшірулі қалдырыңыз.',
 			'receiverVolume.targetReceiver' => 'Onkyo немесе Integra ресивері',
 			'receiverVolume.enableHint' => 'Дыбыс +, Дыбыс - және Дыбыссыз Windows орнына ресиверді басқарады',
 			'receiverVolume.address' => 'Ресивер мекенжайы',
@@ -5240,10 +5244,10 @@ extension on TranslationsKk {
 			'calibration.resultTitle' => 'Калибрлеу аяқталды',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} өріс · ${minutes} мин',
 			'calibration.greyError' => 'Сұр шкала қатесі (ΔE)',
-			'calibration.gammaChart' => 'Гамма',
-			'calibration.measured' => 'Өлшенген',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Гамма',
+			'calibration.measured' => 'Өлшенген',
 			'calibration.before' => 'бұрын',
 			'calibration.after' => 'кейін',
 			'calibration.afterPending' => 'кейін: Тексеру түймесін басыңыз',

@@ -2100,6 +2100,8 @@
     "keysTarget": "Ovoz tugmalari boshqaradi",
     "targetWindows": "Windows ovozi",
     "targetWindowsHint": "Windows ish stoli bo'lmasa (kinoteatr kioski) Plezy Windows ovozini o'zi o'zgartiradi",
+    "keepWindowsFull": "Windows ovozini 100% da ushlab turish",
+    "keepWindowsFullHint": "Plezy ishga tushganda kompyuter ovozini 100% ga qo'yadi va pasaysa qaytaradi. Kinoteatr kompyuterida yoqing; boshqalarida o'chiq qoldiring.",
     "targetReceiver": "Onkyo yoki Integra resiveri",
     "enableHint": "Ovoz +, Ovoz - va Ovozsiz Windows o'rniga resiverni boshqaradi",
     "address": "Resiver manzili",

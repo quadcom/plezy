@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$az extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Səs düymələri idarə edir';
 	@override String get targetWindows => 'Windows səsi';
 	@override String get targetWindowsHint => 'Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir';
+	@override String get keepWindowsFull => 'Windows səsini 100%-də saxla';
+	@override String get keepWindowsFullHint => 'Plezy başlayanda kompüterin öz səsini 100%-ə qoyur və azalsa geri qaytarır. Teatr kompüteri üçün aktiv edin; digər kompüterlərdə söndürülü saxlayın.';
 	@override String get targetReceiver => 'Onkyo və ya Integra resiveri';
 	@override String get enableHint => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir';
 	@override String get address => 'Resiverin ünvanı';
@@ -5072,6 +5074,8 @@ extension on TranslationsAz {
 			'receiverVolume.keysTarget' => 'Səs düymələri idarə edir',
 			'receiverVolume.targetWindows' => 'Windows səsi',
 			'receiverVolume.targetWindowsHint' => 'Windows masaüstü olmadıqda (kinoteatr kioskunda) Plezy Windows səsini özü dəyişir',
+			'receiverVolume.keepWindowsFull' => 'Windows səsini 100%-də saxla',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy başlayanda kompüterin öz səsini 100%-ə qoyur və azalsa geri qaytarır. Teatr kompüteri üçün aktiv edin; digər kompüterlərdə söndürülü saxlayın.',
 			'receiverVolume.targetReceiver' => 'Onkyo və ya Integra resiveri',
 			'receiverVolume.enableHint' => 'Səs +, Səs - və Səssiz Windows əvəzinə resiveri idarə edir',
 			'receiverVolume.address' => 'Resiverin ünvanı',
@@ -5240,10 +5244,10 @@ extension on TranslationsAz {
 			'calibration.resultTitle' => 'Kalibrləmə bitdi',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} sahə · ${minutes} dəq',
 			'calibration.greyError' => 'Boz şkala xətası (ΔE)',
-			'calibration.gammaChart' => 'Qamma',
-			'calibration.measured' => 'Ölçülüb',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Qamma',
+			'calibration.measured' => 'Ölçülüb',
 			'calibration.before' => 'əvvəl',
 			'calibration.after' => 'sonra',
 			'calibration.afterPending' => 'sonra: Yoxla düyməsini basın',

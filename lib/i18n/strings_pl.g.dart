@@ -2145,6 +2145,8 @@ class _Translations$receiverVolume$pl extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Klawisze głośności sterują';
 	@override String get targetWindows => 'Głośność Windows';
 	@override String get targetWindowsHint => 'Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows';
+	@override String get keepWindowsFull => 'Utrzymuj głośność Windows na 100%';
+	@override String get keepWindowsFullHint => 'Ustawia głośność komputera na 100% przy starcie Plezy i przywraca ją, gdy spadnie. Włącz na komputerze kina domowego; na innych zostaw wyłączone.';
 	@override String get targetReceiver => 'Amplituner Onkyo lub Integra';
 	@override String get enableHint => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows';
 	@override String get address => 'Adres amplitunera';
@@ -5092,6 +5094,8 @@ extension on TranslationsPl {
 			'receiverVolume.keysTarget' => 'Klawisze głośności sterują',
 			'receiverVolume.targetWindows' => 'Głośność Windows',
 			'receiverVolume.targetWindowsHint' => 'Bez pulpitu Windows (kiosk kina domowego) Plezy sam zmienia głośność Windows',
+			'receiverVolume.keepWindowsFull' => 'Utrzymuj głośność Windows na 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Ustawia głośność komputera na 100% przy starcie Plezy i przywraca ją, gdy spadnie. Włącz na komputerze kina domowego; na innych zostaw wyłączone.',
 			'receiverVolume.targetReceiver' => 'Amplituner Onkyo lub Integra',
 			'receiverVolume.enableHint' => 'Głośniej, Ciszej i Wycisz sterują amplitunerem zamiast Windows',
 			'receiverVolume.address' => 'Adres amplitunera',
@@ -5260,10 +5264,10 @@ extension on TranslationsPl {
 			'calibration.resultTitle' => 'Kalibracja zakończona',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} pól · ${minutes} min',
 			'calibration.greyError' => 'Błąd skali szarości (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Zmierzono',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Zmierzono',
 			'calibration.before' => 'przed',
 			'calibration.after' => 'po',
 			'calibration.afterPending' => 'po: naciśnij Sprawdź',

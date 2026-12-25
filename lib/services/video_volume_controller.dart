@@ -85,10 +85,13 @@ final class VideoVolumeController implements ValueListenable<double> {
   bool ownsPlayer(Player candidate) => identical(player, candidate);
 
   /// Applies and persists a relative change against the latest user intent.
-  void adjust(double delta) {
+  /// [announce] false skips [onUserChange]: the kiosk volume path (keyboard
+  /// volume keys, the remote's Volume +/-) shows its own badge, so the
+  /// player's pill would be a second overlay (PLAN_SHA_107).
+  void adjust(double delta, {bool announce = true}) {
     if (_disposed || !delta.isFinite) return;
     final target = _clamp(value + delta);
-    _applyUserVolume(target, persistedVolume: target);
+    _applyUserVolume(target, persistedVolume: target, announce: announce);
   }
 
   /// Applies an absolute slider preview without persisting intermediate values.
@@ -106,10 +109,10 @@ final class VideoVolumeController implements ValueListenable<double> {
 
   /// Mutes without replacing the preferred volume with zero, or restores the
   /// latest logically preferred non-zero value when already muted.
-  void toggleMute() {
+  void toggleMute({bool announce = true}) {
     if (_disposed) return;
     if (value > 0) {
-      _applyUserVolume(0, persistedVolume: value);
+      _applyUserVolume(0, persistedVolume: value, announce: announce);
       return;
     }
 
@@ -117,14 +120,14 @@ final class VideoVolumeController implements ValueListenable<double> {
         ? _preferredVolume
         : SettingsService.volume.defaultValue;
     final restored = _clamp(preferred);
-    _applyUserVolume(restored, persistedVolume: restored);
+    _applyUserVolume(restored, persistedVolume: restored, announce: announce);
   }
 
   double _clamp(double volume) => _clampForSettings(_settings, volume);
 
-  void _applyUserVolume(double playerVolume, {required double persistedVolume}) {
+  void _applyUserVolume(double playerVolume, {required double persistedVolume, bool announce = true}) {
     _schedule(playerVolume, persistedVolume: persistedVolume);
-    onUserChange?.call(playerVolume);
+    if (announce) onUserChange?.call(playerVolume);
   }
 
   void _schedule(double playerVolume, {required double? persistedVolume}) {

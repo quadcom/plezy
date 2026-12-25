@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$bg extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Бутоните за сила на звука управляват';
 	@override String get targetWindows => 'Звук на Windows';
 	@override String get targetWindowsHint => 'Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows';
+	@override String get keepWindowsFull => 'Сила на звука в Windows на 100%';
+	@override String get keepWindowsFullHint => 'Задава звука на компютъра на 100% при стартиране на Plezy и го връща, ако спадне. Включете за кино компютъра; оставете изключено на другите.';
 	@override String get targetReceiver => 'Ресийвър Onkyo или Integra';
 	@override String get enableHint => 'Звук +, Звук - и Без звук управляват ресийвъра вместо Windows';
 	@override String get address => 'Адрес на ресийвъра';
@@ -5072,6 +5074,8 @@ extension on TranslationsBg {
 			'receiverVolume.keysTarget' => 'Бутоните за сила на звука управляват',
 			'receiverVolume.targetWindows' => 'Звук на Windows',
 			'receiverVolume.targetWindowsHint' => 'Без работния плот на Windows (киоск режим) Plezy сам променя звука на Windows',
+			'receiverVolume.keepWindowsFull' => 'Сила на звука в Windows на 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Задава звука на компютъра на 100% при стартиране на Plezy и го връща, ако спадне. Включете за кино компютъра; оставете изключено на другите.',
 			'receiverVolume.targetReceiver' => 'Ресийвър Onkyo или Integra',
 			'receiverVolume.enableHint' => 'Звук +, Звук - и Без звук управляват ресийвъра вместо Windows',
 			'receiverVolume.address' => 'Адрес на ресийвъра',
@@ -5240,10 +5244,10 @@ extension on TranslationsBg {
 			'calibration.resultTitle' => 'Калибрирането е готово',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} полета · ${minutes} мин',
 			'calibration.greyError' => 'Грешка в сивата скала (ΔE)',
-			'calibration.gammaChart' => 'Гама',
-			'calibration.measured' => 'Измерено',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Гама',
+			'calibration.measured' => 'Измерено',
 			'calibration.before' => 'преди',
 			'calibration.after' => 'след',
 			'calibration.afterPending' => 'след: натиснете Проверка',

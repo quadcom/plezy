@@ -2129,6 +2129,8 @@ class _Translations$receiverVolume$nl extends Translations$receiverVolume$en {
 	@override String get keysTarget => 'Volumetoetsen bedienen';
 	@override String get targetWindows => 'Windows-volume';
 	@override String get targetWindowsHint => 'Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan';
+	@override String get keepWindowsFull => 'Windows-volume op 100% houden';
+	@override String get keepWindowsFullHint => 'Zet het volume van de pc op 100% wanneer Plezy start en zet het terug als het daalt. Aanzetten op de thuisbioscoop-pc; uit laten op andere pc\'s.';
 	@override String get targetReceiver => 'Onkyo- of Integra-receiver';
 	@override String get enableHint => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows';
 	@override String get address => 'Adres van de receiver';
@@ -5072,6 +5074,8 @@ extension on TranslationsNl {
 			'receiverVolume.keysTarget' => 'Volumetoetsen bedienen',
 			'receiverVolume.targetWindows' => 'Windows-volume',
 			'receiverVolume.targetWindowsHint' => 'Zonder Windows-bureaublad (de thuisbioscoopkiosk) past Plezy het Windows-volume zelf aan',
+			'receiverVolume.keepWindowsFull' => 'Windows-volume op 100% houden',
+			'receiverVolume.keepWindowsFullHint' => 'Zet het volume van de pc op 100% wanneer Plezy start en zet het terug als het daalt. Aanzetten op de thuisbioscoop-pc; uit laten op andere pc\'s.',
 			'receiverVolume.targetReceiver' => 'Onkyo- of Integra-receiver',
 			'receiverVolume.enableHint' => 'Volume +, Volume - en Dempen regelen de receiver in plaats van Windows',
 			'receiverVolume.address' => 'Adres van de receiver',
@@ -5240,10 +5244,10 @@ extension on TranslationsNl {
 			'calibration.resultTitle' => 'Kalibratie klaar',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} vlakken · ${minutes} min',
 			'calibration.greyError' => 'Grijsschaalfout (ΔE)',
-			'calibration.gammaChart' => 'Gamma',
-			'calibration.measured' => 'Gemeten',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'Gamma',
+			'calibration.measured' => 'Gemeten',
 			'calibration.before' => 'voor',
 			'calibration.after' => 'na',
 			'calibration.afterPending' => 'na: druk op Controleren',

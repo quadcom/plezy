@@ -2121,6 +2121,8 @@ class _Translations$receiverVolume$ja extends Translations$receiverVolume$en {
 	@override String get keysTarget => '音量キーの操作対象';
 	@override String get targetWindows => 'Windows の音量';
 	@override String get targetWindowsHint => 'Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します';
+	@override String get keepWindowsFull => 'Windows の音量を 100% に保つ';
+	@override String get keepWindowsFullHint => 'Plezy の起動時に PC 本体の音量を 100% にし、下がったら元に戻します。シアター PC ではオン、ほかの PC ではオフのままにしてください。';
 	@override String get targetReceiver => 'Onkyo または Integra のレシーバー';
 	@override String get enableHint => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します';
 	@override String get address => 'AV アンプのアドレス';
@@ -5062,6 +5064,8 @@ extension on TranslationsJa {
 			'receiverVolume.keysTarget' => '音量キーの操作対象',
 			'receiverVolume.targetWindows' => 'Windows の音量',
 			'receiverVolume.targetWindowsHint' => 'Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します',
+			'receiverVolume.keepWindowsFull' => 'Windows の音量を 100% に保つ',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy の起動時に PC 本体の音量を 100% にし、下がったら元に戻します。シアター PC ではオン、ほかの PC ではオフのままにしてください。',
 			'receiverVolume.targetReceiver' => 'Onkyo または Integra のレシーバー',
 			'receiverVolume.enableHint' => '音量 +、音量 -、消音で Windows ではなく AV アンプを操作します',
 			'receiverVolume.address' => 'AV アンプのアドレス',
@@ -5230,10 +5234,10 @@ extension on TranslationsJa {
 			'calibration.resultTitle' => '校正完了',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} パッチ · ${minutes} 分',
 			'calibration.greyError' => 'グレースケール誤差（ΔE）',
-			'calibration.gammaChart' => 'ガンマ',
-			'calibration.measured' => '測定値',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => 'ガンマ',
+			'calibration.measured' => '測定値',
 			'calibration.before' => '前',
 			'calibration.after' => '後',
 			'calibration.afterPending' => '後：検証を押してください',

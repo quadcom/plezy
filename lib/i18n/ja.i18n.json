@@ -2090,6 +2090,8 @@
     "keysTarget": "音量キーの操作対象",
     "targetWindows": "Windows の音量",
     "targetWindowsHint": "Windows デスクトップがない場合（シアターのキオスク）、Plezy が Windows の音量を直接変更します",
+    "keepWindowsFull": "Windows の音量を 100% に保つ",
+    "keepWindowsFullHint": "Plezy の起動時に PC 本体の音量を 100% にし、下がったら元に戻します。シアター PC ではオン、ほかの PC ではオフのままにしてください。",
     "targetReceiver": "Onkyo または Integra のレシーバー",
     "enableHint": "音量 +、音量 -、消音で Windows ではなく AV アンプを操作します",
     "address": "AV アンプのアドレス",

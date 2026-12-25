@@ -2122,6 +2122,8 @@ class _Translations$receiverVolume$zh_Hant extends Translations$receiverVolume$z
 	@override String get keysTarget => '音量鍵控制';
 	@override String get targetWindows => 'Windows 音量';
 	@override String get targetWindowsHint => '沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量';
+	@override String get keepWindowsFull => '將 Windows 音量保持在 100%';
+	@override String get keepWindowsFullHint => 'Plezy 啟動時把電腦本身的音量設為 100%，降低時自動恢復。影院電腦上開啟，其他電腦保持關閉。';
 	@override String get targetReceiver => 'Onkyo 或 Integra 擴大機';
 	@override String get enableHint => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows';
 	@override String get address => '擴大機位址';
@@ -5063,6 +5065,8 @@ extension on TranslationsZhHant {
 			'receiverVolume.keysTarget' => '音量鍵控制',
 			'receiverVolume.targetWindows' => 'Windows 音量',
 			'receiverVolume.targetWindowsHint' => '沒有 Windows 桌面時（家庭劇院資訊站模式），Plezy 會自行調整 Windows 音量',
+			'receiverVolume.keepWindowsFull' => '將 Windows 音量保持在 100%',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy 啟動時把電腦本身的音量設為 100%，降低時自動恢復。影院電腦上開啟，其他電腦保持關閉。',
 			'receiverVolume.targetReceiver' => 'Onkyo 或 Integra 擴大機',
 			'receiverVolume.enableHint' => '音量 +、音量 - 和靜音會控制擴大機而不是 Windows',
 			'receiverVolume.address' => '擴大機位址',
@@ -5231,10 +5235,10 @@ extension on TranslationsZhHant {
 			'calibration.resultTitle' => '校正完成',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} 個色塊 · ${minutes} 分鐘',
 			'calibration.greyError' => '灰階誤差（ΔE）',
-			'calibration.gammaChart' => '伽瑪',
-			'calibration.measured' => '量測值',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => '伽瑪',
+			'calibration.measured' => '量測值',
 			'calibration.before' => '之前',
 			'calibration.after' => '之後',
 			'calibration.afterPending' => '之後：請按驗證',

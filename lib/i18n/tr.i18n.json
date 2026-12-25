@@ -2100,6 +2100,8 @@
     "keysTarget": "Ses tuşları şunu kontrol eder",
     "targetWindows": "Windows ses düzeyi",
     "targetWindowsHint": "Windows masaüstü yokken (ev sineması kiosku) Plezy Windows ses düzeyini kendisi değiştirir",
+    "keepWindowsFull": "Windows ses düzeyini %100'de tut",
+    "keepWindowsFullHint": "Plezy başladığında bilgisayarın ses düzeyini %100 yapar ve düşerse geri getirir. Ev sineması bilgisayarında açın; diğer bilgisayarlarda kapalı bırakın.",
     "targetReceiver": "Onkyo veya Integra alıcı",
     "enableHint": "Ses +, Ses - ve Sessiz, Windows yerine alıcıyı kontrol eder",
     "address": "Alıcı adresi",

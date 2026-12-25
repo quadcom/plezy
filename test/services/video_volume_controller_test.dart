@@ -293,6 +293,33 @@ void main() {
     expect(announced, [65, 0, 65, 0, 0]);
   });
 
+  test('kiosk-path commands (announce: false) change volume without the player pill (PLAN_SHA_107)', () async {
+    final player = _ControlledVolumePlayer(50);
+    final announced = <double>[];
+    final controller = VideoVolumeController(
+      player: player,
+      settings: settings,
+      initialVolume: 50,
+      persistVolume: (_) async {},
+      onUserChange: announced.add,
+    );
+    addTearDown(controller.dispose);
+
+    // Keyboard volume keys and the remote's Volume +/- come through the kiosk
+    // path, which shows ReceiverVolumeBadge itself.
+    controller.adjust(5, announce: false);
+    expect(controller.value, 55);
+    controller.toggleMute(announce: false);
+    expect(controller.value, 0);
+    controller.toggleMute(announce: false);
+    expect(controller.value, 55);
+    expect(announced, isEmpty);
+
+    // The player's own inputs (wheel, slider, shortcut) still announce.
+    controller.adjust(5);
+    expect(announced, [60]);
+  });
+
   test('dispose invalidates pending native and persistence continuations', () async {
     final player = _ControlledVolumePlayer(50);
     final persisted = <double>[];

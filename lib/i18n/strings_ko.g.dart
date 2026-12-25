@@ -2121,6 +2121,8 @@ class _Translations$receiverVolume$ko extends Translations$receiverVolume$en {
 	@override String get keysTarget => '볼륨 키 제어 대상';
 	@override String get targetWindows => 'Windows 볼륨';
 	@override String get targetWindowsHint => 'Windows 바탕 화면이 없을 때(홈시어터 키오스크) Plezy가 Windows 볼륨을 직접 바꿉니다';
+	@override String get keepWindowsFull => 'Windows 볼륨을 100%로 유지';
+	@override String get keepWindowsFullHint => 'Plezy가 시작될 때 PC 자체 볼륨을 100%로 설정하고 낮아지면 되돌립니다. 홈시어터 PC에서는 켜고 다른 PC에서는 꺼 두세요.';
 	@override String get targetReceiver => 'Onkyo 또는 Integra 리시버';
 	@override String get enableHint => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다';
 	@override String get address => '리시버 주소';
@@ -5062,6 +5064,8 @@ extension on TranslationsKo {
 			'receiverVolume.keysTarget' => '볼륨 키 제어 대상',
 			'receiverVolume.targetWindows' => 'Windows 볼륨',
 			'receiverVolume.targetWindowsHint' => 'Windows 바탕 화면이 없을 때(홈시어터 키오스크) Plezy가 Windows 볼륨을 직접 바꿉니다',
+			'receiverVolume.keepWindowsFull' => 'Windows 볼륨을 100%로 유지',
+			'receiverVolume.keepWindowsFullHint' => 'Plezy가 시작될 때 PC 자체 볼륨을 100%로 설정하고 낮아지면 되돌립니다. 홈시어터 PC에서는 켜고 다른 PC에서는 꺼 두세요.',
 			'receiverVolume.targetReceiver' => 'Onkyo 또는 Integra 리시버',
 			'receiverVolume.enableHint' => '볼륨 +, 볼륨 -, 음소거가 Windows 대신 리시버를 조절합니다',
 			'receiverVolume.address' => '리시버 주소',
@@ -5230,10 +5234,10 @@ extension on TranslationsKo {
 			'calibration.resultTitle' => '보정 완료',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · 패치 ${count}개 · ${minutes}분',
 			'calibration.greyError' => '그레이스케일 오차(ΔE)',
-			'calibration.gammaChart' => '감마',
-			'calibration.measured' => '측정값',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.gammaChart' => '감마',
+			'calibration.measured' => '측정값',
 			'calibration.before' => '이전',
 			'calibration.after' => '이후',
 			'calibration.afterPending' => '이후: 확인을 누르세요',

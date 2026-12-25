@@ -2100,6 +2100,8 @@
     "keysTarget": "Volumtastene styrer",
     "targetWindows": "Windows-volum",
     "targetWindowsHint": "Uten Windows-skrivebordet (kinokiosken) endrer Plezy Windows-volumet selv",
+    "keepWindowsFull": "Hold Windows-volumet på 100 %",
+    "keepWindowsFullHint": "Setter PC-ens eget volum til 100 % når Plezy starter, og setter det tilbake hvis det synker. Slå på for kino-PC-en; la det være av på andre PC-er.",
     "targetReceiver": "Onkyo- eller Integra-receiver",
     "enableHint": "Volum +, Volum - og Demp styrer receiveren i stedet for Windows",
     "address": "Receiverens adresse",
