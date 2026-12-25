@@ -19,6 +19,9 @@ static constexpr UINT_PTR kRemoteRepeatTimer = 0x0611;
 // A volume key caught by the low-level keyboard hook (PLAN_SHA_100):
 // wparam = virtual key, lparam = 1 pressed / 0 released.
 static constexpr UINT kVolumeKeyMessage = WM_APP + 0x0612;
+// A volume key from the remote via the PlezyRemoteKeys filter driver
+// (PLAN_SHA_107): wparam = virtual key, lparam = 1 pressed / 0 released.
+static constexpr UINT kDriverVolumeKeyMessage = WM_APP + 0x0613;
 static void InjectKey(WORD vk, bool down);
 
 static constexpr wchar_t kWindowPlacementKey[] = L"Software\\Plezy";
@@ -184,6 +187,7 @@ bool FlutterWindow::OnCreate() {
   RegisterReceiverChannel();
   RegisterDeepLinkChannel();
   voice::RemoteButtons::Register(GetHandle());
+  remote_keys_ = std::make_unique<voice::RemoteKeysDriver>(GetHandle(), kDriverVolumeKeyMessage);
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
@@ -217,6 +221,7 @@ void FlutterWindow::OnDestroy() {
   }
 
   window_channel_ = nullptr;
+  remote_keys_ = nullptr;  // joins its reader thread
   // Joins the Bluetooth worker before the channel it reports to goes away.
   atvv_remote_ = nullptr;
   atvv_channel_ = nullptr;
@@ -247,6 +252,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
     case WM_INPUT:
       for (const auto& change : remote_buttons_.HandleRawInput(lparam)) HandleRemoteButton(change);
       break;  // DefWindowProc must still see WM_INPUT
+    case kDriverVolumeKeyMessage:
+      HandleDriverVolumeKey(static_cast<WORD>(wparam), lparam != 0);
+      return 0;
     case kVolumeKeyMessage: {
       const char* key = wparam == VK_VOLUME_UP ? "up" : wparam == VK_VOLUME_DOWN ? "down" : "mute";
       SendVolumeKeyToDart(key, lparam != 0, "key");
@@ -629,6 +637,17 @@ void FlutterWindow::RegisterReceiverChannel() {
           result->NotImplemented();
         }
       });
+}
+
+// Windows never makes volume keys of these (keyboard-page 0x80/0x81), so with
+// capture off (a desktop running, no receiver) Plezy hands them to Windows as
+// real volume keys; with capture on, Dart routes them (Onkyo / film / Windows).
+void FlutterWindow::HandleDriverVolumeKey(WORD vk, bool pressed) {
+  if (volume_capture_) {
+    SendVolumeKeyToDart(vk == VK_VOLUME_UP ? "up" : "down", pressed, "hid");
+  } else {
+    InjectKey(vk, pressed);
+  }
 }
 
 void FlutterWindow::SendVolumeKeyToDart(const char* key, bool pressed, const char* source) {

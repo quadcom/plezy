@@ -11,6 +11,7 @@
 
 #include "voice/atvv_remote.h"
 #include "voice/remote_buttons.h"
+#include "voice/remote_keys_driver.h"
 #include "win32_window.h"
 
 class FlutterWindow : public Win32Window {
@@ -71,6 +72,9 @@ class FlutterWindow : public Win32Window {
   void RegisterReceiverChannel();
   bool SetVolumeCapture(bool capture);
   void SendVolumeKeyToDart(const char* key, bool pressed, const char* source);
+  // Volume Up/Down from the remote through Plezy's filter driver (PLAN_SHA_107).
+  std::unique_ptr<voice::RemoteKeysDriver> remote_keys_;
+  void HandleDriverVolumeKey(WORD vk, bool pressed);
 
   // plezy:// links (PLAN_SHA_98 pick #22), "com.plezy/deep_link". A link that
   // arrives before Dart has asked for the start link waits in

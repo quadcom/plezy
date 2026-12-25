@@ -38,6 +38,12 @@ constexpr winrt::guid kTx{0xab5e0002, 0x5a21, 0x4f05, {0xbc, 0x7d, 0xaf, 0x01, 0
 constexpr winrt::guid kRx{0xab5e0003, 0x5a21, 0x4f05, {0xbc, 0x7d, 0xaf, 0x01, 0xf6, 0x17, 0xb6, 0x64}};
 constexpr winrt::guid kCtl{0xab5e0004, 0x5a21, 0x4f05, {0xbc, 0x7d, 0xaf, 0x01, 0xf6, 0x17, 0xb6, 0x64}};
 
+// Google's remote-setup service: D343BFC1 opens/closes an IR-programming
+// session (01 / 00), D343BFC2 + D343BFC3 add one key's IR code. Found from a
+// Google TV's Bluetooth log, 2026-12-24 (PLAN_SHA_107).
+constexpr winrt::guid kSetupService{0xd343bfc0, 0x5a21, 0x4f05, {0xbc, 0x7d, 0xaf, 0x01, 0xf6, 0x17, 0xb6, 0x64}};
+constexpr winrt::guid kSetupSession{0xd343bfc1, 0x5a21, 0x4f05, {0xbc, 0x7d, 0xaf, 0x01, 0xf6, 0x17, 0xb6, 0x64}};
+
 constexpr auto kTick = std::chrono::seconds(2);
 constexpr auto kAttachRetry = std::chrono::seconds(15);
 constexpr auto kSubscribeRetry = std::chrono::seconds(10);
@@ -199,9 +205,33 @@ struct AtvvRemote::Impl {
       Push(AtvvEvent{"attached", {}, winrt::to_string(info.Name()), 0});
       Push(AtvvEvent{"conn", {}, {}, device_.ConnectionStatus() == BluetoothConnectionStatus::Connected ? 1 : 0});
       Subscribe();
+      ClearIrTable();
       return true;
     }
     return false;
+  }
+
+  // A key with an IR code stored in the remote goes out as infrared; a key
+  // without one goes over Bluetooth. A remote set up on a Google TV for a TV's
+  // volume keeps those codes, so on a PC its Volume +/- send nothing Plezy can
+  // see. An empty programming session (01 then 00) clears the table. Done on
+  // each attach (once per Plezy run), so a remote that was set up on a Google
+  // TV again and re-paired works with nothing else to do. Never touches any
+  // other service (F000BBC0 is the firmware updater).
+  void ClearIrTable() {
+    try {
+      auto services = device_.GetGattServicesForUuidAsync(kSetupService, BluetoothCacheMode::Cached).get();
+      if (services.Status() != GattCommunicationStatus::Success || services.Services().Size() == 0) return;
+      auto session = FindCharacteristic(services.Services().GetAt(0), kSetupSession);
+      if (!session) return;
+      const auto start = session.WriteValueAsync(ToBuffer({0x01}), GattWriteOption::WriteWithResponse).get();
+      std::this_thread::sleep_for(std::chrono::milliseconds(300));
+      const auto end = session.WriteValueAsync(ToBuffer({0x00}), GattWriteOption::WriteWithResponse).get();
+      const bool ok = start == GattCommunicationStatus::Success && end == GattCommunicationStatus::Success;
+      Log(std::string("Remote: cleared its IR table so Volume +/- come over Bluetooth: ") + (ok ? "ok" : "failed"));
+    } catch (const winrt::hresult_error& e) {
+      Log("Remote: IR table clear failed: " + winrt::to_string(e.message()));
+    }
   }
 
   bool Subscribe() {

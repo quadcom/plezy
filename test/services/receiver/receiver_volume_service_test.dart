@@ -274,6 +274,28 @@ void main() {
       });
     });
 
+    // PLAN_SHA_107: the remote's Volume +/- reach Plezy only through its filter
+    // driver, as "hid" presses with no Windows key twin.
+    test('a held volume key from the driver alone repeats until it is released', () {
+      fakeAsync((async) {
+        unawaited(setUpPresses(async));
+        turnOnSync(async);
+        service.handleKey(VolumeKey.down, pressed: true, source: VolumeKeySource.hid);
+        async.elapse(const Duration(seconds: 1));
+        service.handleKey(VolumeKey.down, pressed: false, source: VolumeKeySource.hid);
+        final held = sent.length;
+        expect(held, greaterThan(1), reason: 'holding repeats');
+        expect(sent.toSet(), {Eiscp.volumeDown});
+        async.elapse(const Duration(seconds: 2));
+        expect(sent, hasLength(held), reason: 'the release stops the repeat');
+        service.handleKey(VolumeKey.up, pressed: true, source: VolumeKeySource.hid);
+        service.handleKey(VolumeKey.up, pressed: false, source: VolumeKeySource.hid);
+        async.elapse(const Duration(seconds: 1));
+        expect(sent.last, Eiscp.volumeUp);
+        expect(sent, hasLength(held + 1), reason: 'a tap is one step');
+      });
+    });
+
     test('mute does not repeat; commands are one step each', () {
       fakeAsync((async) {
         unawaited(setUpPresses(async));
