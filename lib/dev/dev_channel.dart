@@ -288,6 +288,9 @@ class DevChannel {
 
   static String _clock(DateTime t) => t.toIso8601String().substring(11, 23);
 
+  /// The logs folder the port files go in (the MCP server writes its own there too).
+  static Future<Directory> logsDir() => _logsDir();
+
   static Future<Directory> _logsDir() async {
     final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'logs'));
     await dir.create(recursive: true);
@@ -431,6 +434,16 @@ class DevChannel {
     }
     throw FormatException('Unknown cmd "$cmd". Try: ${_commands.join(', ')}.');
   }
+
+  /// Runs one control-line command (`{"cmd": ..., ...}`) and returns its
+  /// result. The MCP server offers the same commands as tools through this.
+  static Future<Object?> handleCommand(Map<String, dynamic> request) => _handle(request);
+
+  /// The control line's commands, for the MCP server's tool list.
+  static List<String> get commands => List.unmodifiable(_commands);
+
+  /// Shows a change on screen and logs it, as the line does for its own changes.
+  static void announce(String what) => _announce(what);
 
   static const _commands = [
     'ping',

@@ -102,6 +102,7 @@ import 'services/sensitive_prefs.dart';
 import 'services/startup_diagnostics.dart';
 import 'utils/dev_log_file.dart';
 import 'dev/dev_channel.dart';
+import 'dev/mcp_server.dart';
 import 'utils/dialogs.dart';
 import 'widgets/dialog_action_button.dart';
 import 'widgets/startup_failure_view.dart';
@@ -164,6 +165,8 @@ void _bootstrapApp() {
   // Developer mode (the file log above, or the switch file) also runs the
   // developer's control line and timing recorder (local/plans/player-inspector.md).
   DevChannel.configure(context: () => rootNavigatorKey.currentContext);
+  // The same actions as MCP tools, for Claude on another computer (local/plans/plezy-mcp.md).
+  McpServer.configure();
   DevLogFile.watchSwitchFile();
 
   AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.runApp);
