@@ -6303,6 +6303,30 @@ class Translations$calibration$en {
 	/// en: 'Grey (monitor)'
 	String get surroundGrey => 'Grey (monitor)';
 
+	/// en: 'Correct'
+	String get correctWhat => 'Correct';
+
+	/// en: 'Greys and colours'
+	String get correctGreysAndColours => 'Greys and colours';
+
+	/// en: 'Greys only'
+	String get correctGreysOnly => 'Greys only';
+
+	/// en: 'Greys and colours (measured map)'
+	String get correctColourMap => 'Greys and colours (measured map)';
+
+	/// en: 'Correction: greys and colours.'
+	String get builtMatrix => 'Correction: greys and colours.';
+
+	/// en: 'Correction: greys and colours, from the measured colour map. Colours the screen can't show are brought in smoothly.'
+	String get builtColourMap => 'Correction: greys and colours, from the measured colour map. Colours the screen can\'t show are brought in smoothly.';
+
+	/// en: 'Correction: greys only. Colours stay as the screen shows them.'
+	String get builtGreysOnly => 'Correction: greys only. Colours stay as the screen shows them.';
+
+	/// en: 'The colour correction made colours worse, so this is greys only. Colours stay as the screen shows them.'
+	String get builtGreysOnlyFallback => 'The colour correction made colours worse, so this is greys only. Colours stay as the screen shows them.';
+
 	/// en: 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.'
 	String get wideTargetWarning => 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.';
 
@@ -6311,6 +6335,12 @@ class Translations$calibration$en {
 
 	/// en: 'Full'
 	String get setFull => 'Full';
+
+	/// en: 'Colour map'
+	String get setMap5 => 'Colour map';
+
+	/// en: 'Colour map (fine)'
+	String get setMap7 => 'Colour map (fine)';
 
 	/// en: '${name} · ${count} patches · ~${minutes} min'
 	String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min';
@@ -6431,6 +6461,9 @@ class Translations$calibration$en {
 
 	/// en: 'Colour ${index}'
 	String patchColour({required Object index}) => 'Colour ${index}';
+
+	/// en: 'Colour map ${codes}'
+	String patchGrid({required Object codes}) => 'Colour map ${codes}';
 
 	/// en: 'Calibration done'
 	String get resultTitle => 'Calibration done';
@@ -8588,6 +8621,9 @@ class Translations$calibration$checks$en {
 
 	/// en: 'Before correction the white was far from D65 (${kelvin} K).'
 	String whiteOff({required Object kelvin}) => 'Before correction the white was far from D65 (${kelvin} K).';
+
+	/// en: 'The correction made the colours worse (${before} → ${after}).'
+	String coloursWorse({required Object before, required Object after}) => 'The correction made the colours worse (${before} → ${after}).';
 }
 
 // Path: calibration.report
@@ -11104,9 +11140,19 @@ extension on Translations {
 			'calibration.surround' => 'Around the patch',
 			'calibration.surroundBlack' => 'Black (projector)',
 			'calibration.surroundGrey' => 'Grey (monitor)',
+			'calibration.correctWhat' => 'Correct',
+			'calibration.correctGreysAndColours' => 'Greys and colours',
+			'calibration.correctGreysOnly' => 'Greys only',
+			'calibration.correctColourMap' => 'Greys and colours (measured map)',
+			'calibration.builtMatrix' => 'Correction: greys and colours.',
+			'calibration.builtColourMap' => 'Correction: greys and colours, from the measured colour map. Colours the screen can\'t show are brought in smoothly.',
+			'calibration.builtGreysOnly' => 'Correction: greys only. Colours stay as the screen shows them.',
+			'calibration.builtGreysOnlyFallback' => 'The colour correction made colours worse, so this is greys only. Colours stay as the screen shows them.',
 			'calibration.wideTargetWarning' => 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.',
 			'calibration.setQuick' => 'Quick',
 			'calibration.setFull' => 'Full',
+			'calibration.setMap5' => 'Colour map',
+			'calibration.setMap7' => 'Colour map (fine)',
 			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min',
 			'calibration.start' => 'Start',
 			'calibration.findMeters' => 'Find meters',
@@ -11147,6 +11193,7 @@ extension on Translations {
 			'calibration.patchMagenta' => 'Magenta',
 			'calibration.patchYellow' => 'Yellow',
 			'calibration.patchColour' => ({required Object index}) => 'Colour ${index}',
+			'calibration.patchGrid' => ({required Object codes}) => 'Colour map ${codes}',
 			'calibration.resultTitle' => 'Calibration done',
 			'calibration.resultSub' => ({required Object meter, required Object target, required Object count, required Object minutes}) => '${meter} · ${target} · ${count} patches · ${minutes} min',
 			'calibration.greyError' => 'Grey scale error (ΔE)',
@@ -11212,6 +11259,7 @@ extension on Translations {
 			'calibration.checks.primaryOutside' => 'A primary colour read outside the visible colours, so the meter mis-read it.',
 			'calibration.checks.notVerified' => 'Not checked with the correction on. Run Verify before using it.',
 			'calibration.checks.whiteOff' => ({required Object kelvin}) => 'Before correction the white was far from D65 (${kelvin} K).',
+			'calibration.checks.coloursWorse' => ({required Object before, required Object after}) => 'The correction made the colours worse (${before} → ${after}).',
 			'calibration.report.gamutTitle' => 'Colour range (CIE 1931)',
 			'calibration.report.measuredGamut' => 'Green triangle: this screen',
 			'calibration.report.coverage' => ({required Object name, required Object percent}) => 'Covers ${name}: ${percent}%',

@@ -6,7 +6,22 @@ import 'dart:io' show ZLibCodec;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-enum PatchKind { white, black, grey, red, green, blue, cyan, magenta, yellow, redRamp, greenRamp, blueRamp, colour }
+enum PatchKind {
+  white,
+  black,
+  grey,
+  red,
+  green,
+  blue,
+  cyan,
+  magenta,
+  yellow,
+  redRamp,
+  greenRamp,
+  blueRamp,
+  colour,
+  grid,
+}
 
 /// One patch: what to show (signal 0..1 per channel, already on 8-bit steps so
 /// the number we compute with is exactly what reaches the screen).
@@ -100,7 +115,27 @@ enum PatchSet {
   full,
 
   /// Run with the correction on, to show the "after" numbers.
-  verify;
+  verify,
+
+  /// Full, plus a 5x5x5 grid of colours: the correction is built from what the
+  /// screen really shows for each (auto-calibration.md Amendment 12), for
+  /// screens that map colours themselves, like the Sony in BT.2020.
+  map5,
+
+  /// The same with a 7x7x7 grid: closer, about an hour.
+  map7;
+
+  /// Grid points per channel for a colour map set; 0 for the others.
+  int get gridSize => switch (this) {
+    PatchSet.map5 => 5,
+    PatchSet.map7 => 7,
+    _ => 0,
+  };
+
+  bool get isMap => gridSize > 0;
+
+  /// The sets offered on set-up, in the order Left/Right cycles them.
+  static const offered = [PatchSet.quick, PatchSet.full, PatchSet.map5, PatchSet.map7];
 
   List<CalibrationPatch> get patches {
     switch (this) {
@@ -118,6 +153,15 @@ enum PatchSet {
         ];
       case PatchSet.verify:
         return [_grey(100), _grey(0), for (var p = 10; p <= 90; p += 10) _grey(p), ..._fullColours, ..._checkerPatches];
+      case PatchSet.map5:
+      case PatchSet.map7:
+        final full = PatchSet.full.patches;
+        final have = {for (final patch in full) patch.codes.join('/')};
+        return [
+          ...full,
+          for (final patch in gridPatches(gridSize))
+            if (!have.contains(patch.codes.join('/'))) patch,
+        ];
     }
   }
 
@@ -125,6 +169,24 @@ enum PatchSet {
   /// and each patch is read at least twice (Amendment 5).
   Duration get estimate => Duration(seconds: (patches.length * 9.5).round() + 40);
 }
+
+/// Grid point [i] of [n] as an 8-bit code (0 and 255 at the ends).
+int gridCode(int i, int n) => _code(i / (n - 1));
+
+/// The grid patch id for codes [r], [g], [b].
+String gridId(int r, int g, int b) => 'grid-$r-$g-$b';
+
+/// Every point of an [n]x[n]x[n] grid, red changing fastest.
+List<CalibrationPatch> gridPatches(int n) => [
+  for (var b = 0; b < n; b++)
+    for (var g = 0; g < n; g++)
+      for (var r = 0; r < n; r++)
+        CalibrationPatch(gridId(gridCode(r, n), gridCode(g, n), gridCode(b, n)), PatchKind.grid, 0, [
+          gridCode(r, n),
+          gridCode(g, n),
+          gridCode(b, n),
+        ]),
+];
 
 /// Window sizes the aim check tries, as a share of the screen's area.
 const List<int> aimWindowSizes = [10, 18, 25, 50, 100];

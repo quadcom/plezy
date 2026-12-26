@@ -210,6 +210,15 @@ class Lab {
     final fz = f(white.z <= 0 ? 0 : xyz.z / white.z);
     return Lab(116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz));
   }
+
+  /// Back to absolute XYZ against the reference white [white].
+  Xyz toXyz(Xyz white) {
+    double inv(double t) => t * t * t > 216 / 24389 ? t * t * t : (116 * t - 16) / (24389 / 27);
+    final fy = (l + 16) / 116;
+    final fx = fy + a / 500;
+    final fz = fy - b / 200;
+    return Xyz(inv(fx) * white.x, inv(fy) * white.y, inv(fz) * white.z);
+  }
 }
 
 /// CIEDE2000 colour difference.
@@ -453,9 +462,35 @@ List<double> correctSignal(DisplayModel model, CalibrationTarget target, List<do
   return [for (var c = 0; c < 3; c++) model.curves[c].inverse(lin[c].clamp(0.0, 1.0))];
 }
 
+/// Greys only (auto-calibration.md Amendment 11): each channel through the
+/// curve and white balance that put the greys right, and no colour matrix, so
+/// colours stay as the screen shows them. For screens whose colours can't be
+/// fixed by mixing (the Sony in BT.2020 made skin tones redder with it).
+List<double> correctSignalGreysOnly(
+  DisplayModel model,
+  CalibrationTarget target,
+  List<double> rgb, {
+  required double white,
+}) => [
+  for (var c = 0; c < 3; c++)
+    model.curves[c].inverse(
+      model.fromXyz
+          .apply(
+            (target.expected([rgb[c], rgb[c], rgb[c]], black: model.black, white: white) - model.black).toList(),
+          )[c]
+          .clamp(0.0, 1.0),
+    ),
+];
+
 /// The 3D LUT in Adobe .cube format, [size] points per side (red changes
-/// fastest, as the format requires).
-String buildCubeLut(DisplayModel model, CalibrationTarget target, {int size = 33, String title = 'Plezy calibration'}) {
+/// fastest, as the format requires). [greysOnly]: Amendment 11.
+String buildCubeLut(
+  DisplayModel model,
+  CalibrationTarget target, {
+  int size = 33,
+  String title = 'Plezy calibration',
+  bool greysOnly = false,
+}) {
   final white = model.maxD65White;
   final out = StringBuffer()
     ..writeln('TITLE "$title"')
@@ -467,7 +502,10 @@ String buildCubeLut(DisplayModel model, CalibrationTarget target, {int size = 33
   for (var b = 0; b < size; b++) {
     for (var g = 0; g < size; g++) {
       for (var r = 0; r < size; r++) {
-        final v = correctSignal(model, target, [r / n, g / n, b / n], white: white);
+        final rgb = [r / n, g / n, b / n];
+        final v = greysOnly
+            ? correctSignalGreysOnly(model, target, rgb, white: white)
+            : correctSignal(model, target, rgb, white: white);
         out.writeln('${v[0].toStringAsFixed(6)} ${v[1].toStringAsFixed(6)} ${v[2].toStringAsFixed(6)}');
       }
     }

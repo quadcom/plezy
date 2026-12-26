@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +8,7 @@ import 'package:path/path.dart' as p;
 import '../../focus/dpad_navigator.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_clear.dart';
+import '../../services/calibration/calibration_colour_map.dart';
 import '../../services/calibration/calibration_math.dart';
 import '../../services/calibration/calibration_meter.dart';
 import '../../services/calibration/calibration_patches.dart';
@@ -161,6 +163,15 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   /// Black around the patch window instead of the constant-light grey: the
   /// default for a projector (auto-calibration.md Amendment 10).
   bool _blackSurround = false;
+
+  /// Correct greys only (Amendment 11); the default for a projector.
+  bool _greysOnly = false;
+
+  /// What the correction on screen was built as, and whether it fell back to
+  /// greys only because colours got worse (Amendment 11).
+  _LutKind _lutKind = _LutKind.matrix;
+  bool _fellBack = false;
+  List<CalibrationPatch> _runPatches = const [];
   CalibrationGamma _gamma = CalibrationGamma.gamma24;
   PatchSet _set = PatchSet.quick;
 
@@ -532,12 +543,21 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       final mode? => '-${mode.replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-').toLowerCase()}',
       null => '',
     };
+    final kind = _greysOnly
+        ? _LutKind.greysOnly
+        : _set.isMap
+        ? _LutKind.colourMap
+        : _LutKind.matrix;
+    final built = await _buildLut(model, patches, readings, kind, stamp);
     final lutPath = await _env.saveLut(
       'calibration-${_target.primaries.name}-${_target.gamma.name}-$stamp$modeTag.cube',
-      buildCubeLut(model, _target, title: 'Plezy calibration $stamp'),
+      built.text,
     );
     if (!mounted) return;
     setState(() {
+      _lutKind = built.kind;
+      _fellBack = false;
+      _runPatches = patches;
       _model = model;
       _lutPath = lutPath;
       _before = before;
@@ -832,14 +852,62 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     );
     await _closeStage();
     if (!mounted) return;
+    final after = CalibrationReport.evaluate(patches, readings, _target);
+    final before = _before;
+    // Amendment 11: colours worse with the correction -> rebuild greys only
+    // and check again (once).
+    if (after != null &&
+        before != null &&
+        _lutKind != _LutKind.greysOnly &&
+        after.averageColourError > before.averageColourError + CalibrationLimits.afterWorseBy) {
+      appLogger.i(
+        'Calibration: colours ${before.averageColourError.toStringAsFixed(1)} -> '
+        '${after.averageColourError.toStringAsFixed(1)} with the ${_lutKind.name} correction; rebuilding greys only',
+      );
+      final built = await _buildLut(model, _runPatches, _readings, _LutKind.greysOnly, 'greys');
+      final path = await _env.saveLut(p.basename(lut).replaceAll('.cube', '-greys.cube'), built.text);
+      await _env.deleteLut(lut);
+      if (!mounted) return;
+      setState(() {
+        _lutPath = path;
+        _lutKind = _LutKind.greysOnly;
+        _fellBack = true;
+      });
+      return _verifyCore();
+    }
     setState(() {
-      _after = CalibrationReport.evaluate(patches, readings, _target);
+      _after = after;
       _afterReadings = readings;
       _reportPath = null;
       // A several-mode run carries on to the next mode instead.
       if (_batchLabel == null) _stage = _Stage.result;
       _runner = null;
     });
+  }
+
+  /// The correction's .cube text for [kind]; a colour map that can't be built
+  /// (grid readings missing) falls back to the matrix.
+  Future<({String text, _LutKind kind})> _buildLut(
+    DisplayModel model,
+    List<CalibrationPatch> patches,
+    Map<String, Xyz> readings,
+    _LutKind requested,
+    String stamp,
+  ) async {
+    var kind = requested;
+    final target = _target;
+    final title = 'Plezy calibration $stamp';
+    if (kind == _LutKind.colourMap) {
+      final map = ColourMap.fromReadings(model, patches, readings, _set.gridSize);
+      if (map != null) {
+        // A few seconds of searching: off the UI thread.
+        final text = await Isolate.run(() => buildColourMapLut(map, target, title: title));
+        return (text: text, kind: _LutKind.colourMap);
+      }
+      appLogger.w('Calibration: colour map grid incomplete; using the matrix correction');
+      kind = _LutKind.matrix;
+    }
+    return (text: buildCubeLut(model, target, title: title, greysOnly: kind == _LutKind.greysOnly), kind: kind);
   }
 
   Future<void> _closeStage() async {
@@ -912,6 +980,11 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       case CalibrationWarning.whiteOff:
         final white = _readings['grey100'];
         return c.whiteOff(kelvin: white == null ? '-' : colourTemperature(xyOf(white)).round().toString());
+      case CalibrationWarning.coloursWorse:
+        return c.coloursWorse(
+          before: before.averageColourError.toStringAsFixed(1),
+          after: (_after?.averageColourError ?? 0).toStringAsFixed(1),
+        );
     }
   }
 
@@ -1057,7 +1130,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   }
 
   String _setLabel(PatchSet set) {
-    final name = set == PatchSet.full ? t.calibration.setFull : t.calibration.setQuick;
+    final name = switch (set) {
+      PatchSet.full => t.calibration.setFull,
+      PatchSet.map5 => t.calibration.setMap5,
+      PatchSet.map7 => t.calibration.setMap7,
+      _ => t.calibration.setQuick,
+    };
     return t.calibration.setSummary(
       name: name,
       count: set.patches.length,
@@ -1248,7 +1326,17 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     CalibrationRow(
                       label: t.calibration.patchSet,
                       value: _setLabel(_set),
-                      onStep: (d) => setState(() => _set = _set == PatchSet.quick ? PatchSet.full : PatchSet.quick),
+                      onStep: (d) => setState(() => _set = _cycle(PatchSet.offered, _set, d)),
+                    ),
+                    CalibrationRow(
+                      key: const ValueKey('calibration-greys-only'),
+                      label: t.calibration.correctWhat,
+                      value: _set.isMap && !_greysOnly
+                          ? t.calibration.correctColourMap
+                          : _greysOnly
+                          ? t.calibration.correctGreysOnly
+                          : t.calibration.correctGreysAndColours,
+                      onStep: (_) => setState(() => _greysOnly = !_greysOnly),
                     ),
                     if (_modesKnown)
                       CalibrationRow(
@@ -1365,6 +1453,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     PatchKind.magenta => t.calibration.patchMagenta,
     PatchKind.yellow => t.calibration.patchYellow,
     PatchKind.colour => t.calibration.patchColour(index: patch.level),
+    PatchKind.grid => t.calibration.patchGrid(codes: patch.codes.join(' / ')),
   };
 
   Widget _buildRunning(BuildContext context) {
@@ -1625,6 +1714,11 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       case CalibrationWarning.whiteOff:
         final white = result.readings['grey100'];
         return c.whiteOff(kelvin: white == null ? '-' : colourTemperature(xyOf(white)).round().toString());
+      case CalibrationWarning.coloursWorse:
+        return c.coloursWorse(
+          before: before.averageColourError.toStringAsFixed(1),
+          after: (result.after?.averageColourError ?? 0).toStringAsFixed(1),
+        );
     }
   }
 
@@ -1748,6 +1842,14 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                           style: TextStyle(fontSize: 18, color: w.severe ? calAmber : calDim),
                         ),
                       ),
+                  // Which correction this is (Amendments 11, 12).
+                  const SizedBox(height: 4),
+                  Text(switch (_lutKind) {
+                    _LutKind.colourMap => t.calibration.builtColourMap,
+                    _LutKind.greysOnly =>
+                      _fellBack ? t.calibration.builtGreysOnlyFallback : t.calibration.builtGreysOnly,
+                    _LutKind.matrix => t.calibration.builtMatrix,
+                  }, style: const TextStyle(fontSize: 17, color: calDim)),
                 ],
               ),
             ),
@@ -1938,3 +2040,6 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     );
   }
 }
+
+/// How a correction was built (auto-calibration.md Amendments 11, 12).
+enum _LutKind { matrix, colourMap, greysOnly }

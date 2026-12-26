@@ -223,7 +223,10 @@ enum CalibrationWarning {
   notVerified(severe: true),
 
   /// Before correction the white was far from D65 (report only).
-  whiteOff(severe: false);
+  whiteOff(severe: false),
+
+  /// The correction made the colours worse than without it (Amendment 11).
+  coloursWorse(severe: true);
 
   /// Severe ones make "Use this calibration" a secondary choice.
   final bool severe;
@@ -259,6 +262,9 @@ List<CalibrationWarning> checkCalibration({
       out.add(CalibrationWarning.afterWorse);
     }
     if (after.averageGreyError > CalibrationLimits.afterHigh) out.add(CalibrationWarning.afterHigh);
+    if (after.averageColourError > before.averageColourError + CalibrationLimits.afterWorseBy) {
+      out.add(CalibrationWarning.coloursWorse);
+    }
   }
   if (before.black > CalibrationLimits.maxBlack || before.contrast < CalibrationLimits.minContrast) {
     out.add(CalibrationWarning.blackHigh);
