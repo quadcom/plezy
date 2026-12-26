@@ -499,6 +499,23 @@ void MpvPlayerPlugin::HandleMethodCall(
     bool success =
         display_mode_manager_.SetDisplayMode(hwnd, get_int("width"), get_int("height"), get_int("refreshRate"));
     result->Success(flutter::EncodableValue(success));
+  } else if (!audio_only_ && method == "setMenuDisplayMode") {
+    // PLAN_SHA_112: the saved Windows mode while no film plays.
+    const auto* args = method_call.arguments();
+    if (!args || !std::holds_alternative<flutter::EncodableMap>(*args)) {
+      result->Error("INVALID_ARGS", "Expected map argument");
+      return;
+    }
+    const auto& map = std::get<flutter::EncodableMap>(*args);
+    auto get_int = [&map](const char* key) -> int {
+      auto it = map.find(flutter::EncodableValue(key));
+      if (it != map.end() && std::holds_alternative<int32_t>(it->second)) return std::get<int32_t>(it->second);
+      return 0;
+    };
+    HWND hwnd = GetWindow();
+    bool success =
+        display_mode_manager_.SetMenuMode(hwnd, get_int("width"), get_int("height"), get_int("refreshRate"));
+    result->Success(flutter::EncodableValue(success));
   } else if (!audio_only_ && method == "restoreDisplayMode") {
     HWND hwnd = GetWindow();
     bool success = display_mode_manager_.RestoreOriginalMode(hwnd);

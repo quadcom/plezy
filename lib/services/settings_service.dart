@@ -967,6 +967,20 @@ class SettingsService extends BaseSharedPreferencesService {
   /// on (Adrian 2026-12-24: Old School was faint at "100%" with Windows at 10%).
   static const keepWindowsVolumeFull = BoolPref('keep_windows_volume_full');
 
+  /// The screen is set to BT.2020 (wide) colour, like the theater's Sony
+  /// (PLAN_SHA_110): menus are converted from sRGB so they don't look
+  /// oversaturated, and the player targets bt.2020 primaries. Device-local.
+  static const wideColorDisplay = BoolPref('wide_color_display');
+
+  /// Desktop: a PC that only runs Plezy (the theater kiosk, PLAN_SHA_111) -
+  /// always full screen, no full-screen buttons or toggles. Device-local.
+  static const dedicatedPlayer = BoolPref('dedicated_player');
+
+  /// Windows: the screen mode Plezy keeps while no film plays (PLAN_SHA_112),
+  /// "WxH@R" in Windows' whole-hertz form (23 = 23.976); "" leaves Windows'
+  /// own mode alone. Film rate matching returns to it after each film.
+  static const menuDisplayMode = StringPref('menu_display_mode');
+
   /// Windows, gpu-next only: shows the player's picture tuner (PLAN_SHA_93).
   /// Off = no tuner row and today's playback exactly; only the theater PC turns
   /// it on.
@@ -1632,6 +1646,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// per-device state plus user-authored player configuration, none of which
   /// should travel between installations.
   static final List<Pref<Object?>> _resetOnlyPrefs = [
+    wideColorDisplay,
+    dedicatedPlayer,
+    menuDisplayMode,
     customDownloadPathType,
     downloadQualityPreset,
     downloadAudioFormat,

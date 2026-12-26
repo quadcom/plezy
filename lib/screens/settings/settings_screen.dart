@@ -24,6 +24,7 @@ import '../../providers/download_provider.dart';
 import '../../providers/libraries_provider.dart';
 import '../../services/donation_service.dart';
 import '../../services/download_storage_service.dart';
+import '../../services/fullscreen_state_manager.dart';
 import '../../media/download_conversion.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../utils/quality_preset_labels.dart';
@@ -72,6 +73,7 @@ import 'settings_utils.dart';
 import '../../widgets/loading_indicator_box.dart';
 import 'receiver_volume_settings_screen.dart';
 import 'remote_voice_settings_screen.dart';
+import '../../utils/external_link.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -306,8 +308,8 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
       trailingIcon: Symbols.open_in_new_rounded,
       onTap: () async {
         final url = Uri.parse(DonationService.donationUrl);
-        if (await canLaunchUrl(url)) {
-          await launchUrl(url, mode: LaunchMode.externalApplication);
+        if (FullscreenStateManager.pinnedFullscreen || await canLaunchUrl(url)) {
+          if (mounted) await openExternalLink(context, url);
         }
       },
     );

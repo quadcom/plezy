@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../../../focus/dpad_navigator.dart';
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
+import '../../../services/fullscreen_state_manager.dart';
 import '../../../services/sleep_timer_service.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../utils/quality_preset_labels.dart';
@@ -394,8 +395,9 @@ class TrackChapterControls extends StatelessWidget {
           buttonIndex++;
         }
 
-        // Fullscreen button (desktop only)
-        if (isDesktop) {
+        // Fullscreen button (desktop only; none while full screen is pinned,
+        // PLAN_SHA_111)
+        if (isDesktop && !FullscreenStateManager.pinnedFullscreen) {
           final currentIndex = buttonIndex;
           buttons.add(
             _buildTrackButton(

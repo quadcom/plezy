@@ -341,6 +341,30 @@ bool DisplayModeManager::SetDisplayMode(HWND window, DWORD width, DWORD height, 
   return changed;
 }
 
+bool DisplayModeManager::SetMenuMode(HWND window, DWORD width, DWORD height, DWORD refresh_rate) {
+  std::lock_guard<std::recursive_mutex> transaction_lock(g_display_override_mutex);
+  if (mode_changed_ || width == 0 || height == 0 || refresh_rate == 0) return false;
+
+  const std::wstring device_name = GetMonitorDeviceName(window);
+  if (device_name.empty()) return false;
+
+  DEVMODEW current = {};
+  current.dmSize = sizeof(current);
+  if (EnumDisplaySettingsW(device_name.c_str(), ENUM_CURRENT_SETTINGS, &current) && current.dmPelsWidth == width &&
+      current.dmPelsHeight == height && current.dmDisplayFrequency == refresh_rate) {
+    return true;  // already there; no blank
+  }
+
+  DEVMODEW dm = {};
+  dm.dmSize = sizeof(dm);
+  dm.dmPelsWidth = width;
+  dm.dmPelsHeight = height;
+  dm.dmDisplayFrequency = refresh_rate;
+  dm.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYFREQUENCY;
+  return ChangeDisplaySettingsExW(device_name.c_str(), &dm, nullptr, CDS_UPDATEREGISTRY, nullptr) ==
+         DISP_CHANGE_SUCCESSFUL;
+}
+
 bool DisplayModeManager::RestoreOriginalMode(HWND) {
   std::lock_guard<std::recursive_mutex> transaction_lock(g_display_override_mutex);
   if (!mode_changed_) return false;

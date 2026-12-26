@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/catalog/catalog_item.dart';
@@ -13,6 +12,7 @@ import '../utils/catalog_navigation_helper.dart';
 import '../utils/app_logger.dart';
 import '../utils/snackbar_helper.dart';
 import 'app_menu.dart';
+import '../utils/external_link.dart';
 
 enum _CatalogMenuActionType { viewDetails, toggleWatchlist, openUrl }
 
@@ -92,18 +92,18 @@ Future<void> showCatalogItemMenu(BuildContext context, CatalogItem item, {Offset
       }
     case _CatalogMenuActionType.openUrl:
       final url = action.url;
-      if (url != null) await _launchCatalogUrl(url);
+      if (url != null && context.mounted) await _launchCatalogUrl(context, url);
   }
 }
 
-Future<void> _launchCatalogUrl(String value) async {
+Future<void> _launchCatalogUrl(BuildContext context, String value) async {
   final uri = Uri.tryParse(value);
   if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
     appLogger.w('Catalog context menu ignored an invalid external URL');
     return;
   }
   try {
-    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final launched = await openExternalLink(context, uri);
     if (!launched) appLogger.w('Catalog context menu could not launch an external URL');
   } catch (error, stackTrace) {
     appLogger.w('Catalog context menu failed to launch an external URL', error: error, stackTrace: stackTrace);

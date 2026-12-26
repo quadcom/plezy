@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../focus/dpad_navigator.dart';
 import '../../i18n/strings.g.dart';
+import '../../services/calibration/calibration_clear.dart';
 import '../../services/calibration/calibration_math.dart';
 import '../../services/calibration/calibration_meter.dart';
 import '../../services/calibration/calibration_patches.dart';
@@ -17,6 +18,7 @@ import '../../services/calibration/calibration_store.dart';
 import '../../services/projector/projector_link.dart';
 import '../../services/settings_service.dart';
 import '../../utils/app_logger.dart';
+import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
 import 'calibration_checklist.dart';
 import 'calibration_environment.dart';
@@ -1051,6 +1053,42 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
 
   T _cycle<T>(List<T> values, T current, int delta) => values[(values.indexOf(current) + delta) % values.length];
 
+  // ---- clear calibration (PLAN_SHA_109) ----
+
+  List<Widget> _clearButtons() {
+    if (!hasStoredCalibration(SettingsService.instance)) return const [];
+    final stored = _storedCalibrations;
+    final current = _projector.pictureMode;
+    return [
+      if (current != null && stored.length > 1 && stored.any((c) => c.mode == current))
+        CalibrationButton(
+          label: t.calibration.clearMode(mode: current),
+          onPressed: () => unawaited(_confirmClear(mode: current)),
+        ),
+      CalibrationButton(
+        label: stored.length > 1 ? t.calibration.clearAll : t.calibration.clear,
+        onPressed: () => unawaited(_confirmClear()),
+      ),
+    ];
+  }
+
+  Future<void> _confirmClear({String? mode}) async {
+    final ok = await showConfirmDialog(
+      context,
+      title: t.calibration.clearConfirmTitle,
+      message: mode == null && _storedCalibrations.length > 1
+          ? t.calibration.clearConfirmAllBody
+          : t.calibration.clearConfirmBody,
+      confirmText: mode == null ? t.calibration.clear : t.calibration.clearMode(mode: mode),
+      isDestructive: true,
+    );
+    if (!ok || !mounted) return;
+    await clearCalibrations(SettingsService.instance, mode: mode);
+    if (!mounted) return;
+    setState(() {});
+    showAppSnackBar(context, t.calibration.cleared);
+  }
+
   // ---- picture modes on set-up (PLAN_SHA_105) ----
 
   bool get _modesKnown => _projector.known && _projector.pictureModes.isNotEmpty;
@@ -1210,6 +1248,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                         if (_toolReady == true)
                           CalibrationButton(label: t.calibration.findMeters, onPressed: () => unawaited(_findMeters())),
                         CalibrationButton(label: t.calibration.cancel, onPressed: () => Navigator.of(context).pop()),
+                        // PLAN_SHA_109: clear with a confirmation.
+                        ..._clearButtons(),
                       ],
                     ),
                     if (_error case final error?) ...[

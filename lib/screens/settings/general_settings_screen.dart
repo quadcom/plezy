@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../i18n/strings.g.dart';
 import '../../navigation/navigation_tabs.dart';
 import '../../profiles/active_profile_provider.dart';
+import '../../services/fullscreen_state_manager.dart';
 import '../../services/settings_service.dart';
 import '../../services/settings_mutation_service.dart';
 import '../../utils/platform_detector.dart';
@@ -75,6 +76,16 @@ class GeneralSettingsScreen extends StatelessWidget {
                 icon: Symbols.fullscreen_rounded,
                 title: t.settings.startInFullscreen,
                 subtitle: t.settings.startInFullscreenDescription,
+              ),
+              // PLAN_SHA_111: a PC that only runs Plezy.
+              SettingSwitchTile(
+                pref: SettingsService.dedicatedPlayer,
+                icon: Symbols.connected_tv_rounded,
+                title: t.settings.dedicatedPlayer,
+                subtitle: t.settings.dedicatedPlayerDescription,
+                onAfterWrite: (on) async {
+                  if (on) await FullscreenStateManager().enterFullscreen();
+                },
               ),
             ],
           ),

@@ -99,6 +99,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$pictureTuning$en pictureTuning = Translations$pictureTuning$en.internal(_root);
 	late final Translations$calibration$en calibration = Translations$calibration$en.internal(_root);
 	late final Translations$plezyfinPeople$en plezyfinPeople = Translations$plezyfinPeople$en.internal(_root);
+	late final Translations$dedicatedPlayer$en dedicatedPlayer = Translations$dedicatedPlayer$en.internal(_root);
 }
 
 // Path: app
@@ -1214,6 +1215,21 @@ class Translations$settings$en {
 	/// en: 'Match display refresh rate in fullscreen'
 	String get matchRefreshRateDescription => 'Match display refresh rate in fullscreen';
 
+	/// en: 'Menu screen mode'
+	String get menuDisplayMode => 'Menu screen mode';
+
+	/// en: 'The screen mode while no film plays. Films at the same rate start without a screen switch.'
+	String get menuDisplayModeDescription => 'The screen mode while no film plays. Films at the same rate start without a screen switch.';
+
+	/// en: 'Keep Windows' mode'
+	String get menuDisplayModeKeep => 'Keep Windows\' mode';
+
+	/// en: 'Wide color screen (BT.2020)'
+	String get wideColorDisplay => 'Wide color screen (BT.2020)';
+
+	/// en: 'Turn on only if your TV or projector is set to BT.2020 color. Menus are converted so they don't look oversaturated, and videos are sent in BT.2020.'
+	String get wideColorDisplayDescription => 'Turn on only if your TV or projector is set to BT.2020 color. Menus are converted so they don\'t look oversaturated, and videos are sent in BT.2020.';
+
 	/// en: 'Match Dynamic Range'
 	String get matchDynamicRange => 'Match Dynamic Range';
 
@@ -1315,6 +1331,12 @@ class Translations$settings$en {
 
 	/// en: 'Open Plezy in fullscreen mode at launch'
 	String get startInFullscreenDescription => 'Open Plezy in fullscreen mode at launch';
+
+	/// en: 'Dedicated player'
+	String get dedicatedPlayer => 'Dedicated player';
+
+	/// en: 'For a PC that only runs Plezy: always full screen, no full-screen buttons, and web links show as a QR code instead of opening a browser.'
+	String get dedicatedPlayerDescription => 'For a PC that only runs Plezy: always full screen, no full-screen buttons, and web links show as a QR code instead of opening a browser.';
 
 	/// en: 'Exit fullscreen on player close'
 	String get exitFullscreenOnPlayerClose => 'Exit fullscreen on player close';
@@ -6326,6 +6348,27 @@ class Translations$calibration$en {
 	/// en: 'None yet'
 	String get noneYet => 'None yet';
 
+	/// en: 'Clear calibration'
+	String get clear => 'Clear calibration';
+
+	/// en: 'Clear all calibrations'
+	String get clearAll => 'Clear all calibrations';
+
+	/// en: 'Clear ${mode}'
+	String clearMode({required Object mode}) => 'Clear ${mode}';
+
+	/// en: 'Clear calibration?'
+	String get clearConfirmTitle => 'Clear calibration?';
+
+	/// en: 'The picture goes back to your preset without the correction. This can't be undone.'
+	String get clearConfirmBody => 'The picture goes back to your preset without the correction. This can\'t be undone.';
+
+	/// en: 'Every saved calibration and its correction files are removed. The picture goes back to your presets without corrections. This can't be undone.'
+	String get clearConfirmAllBody => 'Every saved calibration and its correction files are removed. The picture goes back to your presets without corrections. This can\'t be undone.';
+
+	/// en: 'Calibration cleared'
+	String get cleared => 'Calibration cleared';
+
 	/// en: 'Aim check: finding the patch size…'
 	String get aimChecking => 'Aim check: finding the patch size…';
 
@@ -6514,6 +6557,18 @@ class Translations$plezyfinPeople$en {
 
 	/// en: 'Set PIN'
 	String get setPinAction => 'Set PIN';
+}
+
+// Path: dedicatedPlayer
+class Translations$dedicatedPlayer$en {
+	Translations$dedicatedPlayer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Open on your phone'
+	String get openOnPhone => 'Open on your phone';
 }
 
 // Path: common.ratingSource
@@ -9047,6 +9102,11 @@ extension on Translations {
 			'settings.oldSchoolSmoothAudioDescription' => 'When Old School slows a programme down or speeds it up to fit the schedule, play the sound in stereo with a cleaner stretch so it doesn\'t wobble. Off keeps surround sound',
 			'settings.matchRefreshRate' => 'Match Refresh Rate',
 			'settings.matchRefreshRateDescription' => 'Match display refresh rate in fullscreen',
+			'settings.menuDisplayMode' => 'Menu screen mode',
+			'settings.menuDisplayModeDescription' => 'The screen mode while no film plays. Films at the same rate start without a screen switch.',
+			'settings.menuDisplayModeKeep' => 'Keep Windows\' mode',
+			'settings.wideColorDisplay' => 'Wide color screen (BT.2020)',
+			'settings.wideColorDisplayDescription' => 'Turn on only if your TV or projector is set to BT.2020 color. Menus are converted so they don\'t look oversaturated, and videos are sent in BT.2020.',
 			'settings.matchDynamicRange' => 'Match Dynamic Range',
 			'settings.matchDynamicRangeDescription' => 'Switch HDR on for HDR content, then back to SDR',
 			'settings.displaySwitchDelay' => 'Display Switch Delay',
@@ -9081,6 +9141,8 @@ extension on Translations {
 			'settings.forceTvModeDescription' => 'Force TV layout. For devices that don\'t auto-detect. Requires restart.',
 			'settings.startInFullscreen' => 'Start in fullscreen',
 			'settings.startInFullscreenDescription' => 'Open Plezy in fullscreen mode at launch',
+			'settings.dedicatedPlayer' => 'Dedicated player',
+			'settings.dedicatedPlayerDescription' => 'For a PC that only runs Plezy: always full screen, no full-screen buttons, and web links show as a QR code instead of opening a browser.',
 			'settings.exitFullscreenOnPlayerClose' => 'Exit fullscreen on player close',
 			'settings.exitFullscreenOnPlayerCloseDescription' => 'Automatically exit fullscreen when closing the video player',
 			'settings.autoHidePerformanceOverlay' => 'Auto-Hide Performance Overlay',
@@ -9183,6 +9245,8 @@ extension on Translations {
 			'search.searchIn.year' => 'Year',
 			'search.searchIn.yearSubtitle' => 'When you type a 4-digit year',
 			'search.searchIn.savedToAccount' => 'Saved to your account',
+			_ => null,
+		} ?? switch (path) {
 			'search.searchIn.savedOnDevice' => 'Saved on this device',
 			'search.searchIn.reset' => 'Reset',
 			'search.scopeHint.nothingTicked' => 'Tick at least one thing to search',
@@ -9190,8 +9254,6 @@ extension on Translations {
 			'search.scopeHint.listAnd' => ({required Object first, required Object last}) => '${first} and ${last}',
 			'search.scopeHint.titles' => 'titles',
 			'search.scopeHint.actors' => 'actors',
-			_ => null,
-		} ?? switch (path) {
 			'search.scopeHint.keywords' => 'keywords',
 			'search.scopeHint.crew' => 'directors and writers',
 			'search.scopeHint.genres' => 'genres',
@@ -9697,6 +9759,8 @@ extension on Translations {
 			'profiles.incorrectPin' => 'Incorrect PIN.',
 			'profiles.incorrectPinTryAgain' => 'Incorrect PIN. Please try again.',
 			'profiles.newProfile' => 'New profile',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'e.g. Guests, Kids, Family Room',
 			'profiles.pinProtectionOptional' => 'PIN protection (optional)',
 			'profiles.pinExplain' => '4-digit PIN required to switch profiles.',
@@ -9704,8 +9768,6 @@ extension on Translations {
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'connections.sectionTitle' => 'Connections',
 			'connections.addConnection' => 'Add connection',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnectionSubtitleNoProfile' => 'Connect a PlezyFin server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: PlezyFin or another profile connection',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expired for ${name}',
@@ -10211,6 +10273,8 @@ extension on Translations {
 			'liveTv.failedToStartChannel' => 'Could not start the live channel',
 			'liveTv.failedToBuildStreamUrl' => 'Could not build the stream URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Couldn\'t start the channel: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Couldn\'t switch channel: ${reason}',
 			'collections.title' => 'Collections',
 			'collections.collection' => 'Collection',
@@ -10218,8 +10282,6 @@ extension on Translations {
 			'collections.deleteCollection' => 'Delete Collection',
 			'collections.deleteConfirm' => ({required Object title}) => 'Delete "${title}"? This can\'t be undone.',
 			'collections.deleted' => 'Collection deleted',
-			_ => null,
-		} ?? switch (path) {
 			'collections.deleteFailed' => 'Failed to delete collection',
 			'collections.deleteFailedWithError' => ({required Object error}) => 'Failed to delete collection: ${error}',
 			'playlists.title' => 'Playlists',
@@ -10725,6 +10787,8 @@ extension on Translations {
 			'addServer.invalidCredentials' => 'Invalid username or password',
 			'addServer.authResponseNotJson' => 'The authentication response was not valid JSON',
 			'addServer.authResponseIncomplete' => 'The sign-in response from the server was incomplete',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.quickConnectRejected' => 'Quick Connect was rejected by the server',
 			'addServer.quickConnectNotJson' => 'The Quick Connect response was not valid JSON',
 			'addServer.quickConnectMissingFields' => 'The Quick Connect response is missing a code or secret',
@@ -10732,8 +10796,6 @@ extension on Translations {
 			'addServer.serverTimedOut' => 'The server did not respond in time',
 			'addServer.responseNotJson' => 'The server response was not valid JSON',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'The response is missing an ID or server name — is this a ${product} server?',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.embyNotSupported' => ({required Object product}) => 'This is an Emby server. Plezy connects to ${product} servers only.',
 			'addServer.probeFailed' => ({required Object error}) => 'Could not reach the server: ${error}',
 			'addServer.enterAtLeastOneUrl' => ({required Object product}) => 'Enter at least one ${product} server URL',
@@ -11045,6 +11107,13 @@ extension on Translations {
 			'calibration.lastCalibration' => 'Last calibration',
 			'calibration.lastSummary' => ({required Object date, required Object deltaE, required Object nits}) => '${date} · avg ΔE ${deltaE} · white ${nits} nits',
 			'calibration.noneYet' => 'None yet',
+			'calibration.clear' => 'Clear calibration',
+			'calibration.clearAll' => 'Clear all calibrations',
+			'calibration.clearMode' => ({required Object mode}) => 'Clear ${mode}',
+			'calibration.clearConfirmTitle' => 'Clear calibration?',
+			'calibration.clearConfirmBody' => 'The picture goes back to your preset without the correction. This can\'t be undone.',
+			'calibration.clearConfirmAllBody' => 'Every saved calibration and its correction files are removed. The picture goes back to your presets without corrections. This can\'t be undone.',
+			'calibration.cleared' => 'Calibration cleared',
 			'calibration.aimChecking' => 'Aim check: finding the patch size…',
 			'calibration.aimPassed' => ({required Object percent}) => 'Aim check passed · patch size ${percent}%',
 			'calibration.aimUnsteady' => 'Readings move around: check the tripod',
@@ -11188,6 +11257,7 @@ extension on Translations {
 			'plezyfinPeople.setPinFirstTitle' => 'Set your PIN first',
 			'plezyfinPeople.setPinFirstMessage' => ({required Object name}) => 'You\'re an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.',
 			'plezyfinPeople.setPinAction' => 'Set PIN',
+			'dedicatedPlayer.openOnPhone' => 'Open on your phone',
 			_ => null,
 		};
 	}

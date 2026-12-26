@@ -6,12 +6,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../i18n/strings.g.dart';
 import '../services/android_app_updater.dart';
 import '../services/app_exit_service.dart';
+import '../services/fullscreen_state_manager.dart';
 import '../services/update_service.dart';
 import '../services/windows_app_updater.dart';
 import '../widgets/dialog_action_button.dart';
 import 'app_logger.dart';
 import 'dialogs.dart';
 import 'media_server_http_client.dart';
+import 'external_link.dart';
 
 Future<void> showUpdateAvailableDialog(
   BuildContext context,
@@ -72,8 +74,8 @@ Future<void> showUpdateAvailableDialog(
             DialogActionButton(
               onPressed: () async {
                 final url = Uri.parse(releaseUrl);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                if (FullscreenStateManager.pinnedFullscreen || await canLaunchUrl(url)) {
+                  if (dialogContext.mounted) await openExternalLink(dialogContext, url);
                 }
                 if (dialogContext.mounted) Navigator.pop(dialogContext);
               },

@@ -2147,6 +2147,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         await currentPlayer.setProperty('screenshot-directory', '~/Pictures');
       }
 
+      // A BT.2020 screen (PLAN_SHA_110): map films into its colour space. Set
+      // before the custom config and the picture tuner's calibration, so a
+      // target-prim line there still wins.
+      if (settingsService.read(SettingsService.wideColorDisplay) && !PlayerNative.usesLinuxVideoPlane) {
+        await currentPlayer.setProperty('target-prim', 'bt.2020');
+      }
+
       final customMpvConfig = SettingsService.parseMpvConfigText(settingsService.read(SettingsService.mpvConfigText));
       // Only the Linux video plane owns the four real mpv properties, so only
       // there are they withheld. Elsewhere nothing caches them and a config line

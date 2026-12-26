@@ -32,6 +32,7 @@ import 'services/assistive_technology_service.dart';
 import 'services/device_performance.dart';
 import 'services/video_decode_capabilities.dart';
 import 'services/macos_window_service.dart';
+import 'services/menu_display_mode_service.dart';
 import 'services/native_window_service.dart';
 import 'services/fullscreen_state_manager.dart';
 import 'services/settings_service.dart';
@@ -104,6 +105,7 @@ import 'dev/dev_channel.dart';
 import 'utils/dialogs.dart';
 import 'widgets/dialog_action_button.dart';
 import 'widgets/startup_failure_view.dart';
+import 'widgets/wide_color_display_filter.dart';
 
 const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false);
 const String _sentryDsn = 'https://6a1a6ef8c72140099b2798973c1bfb2f@bugs.plezy.app/1';
@@ -1025,6 +1027,10 @@ void _startNonessentialInitialization(SettingsService settings) {
     }
   });
 
+  // Windows: the chosen menu screen mode (PLAN_SHA_112), e.g. 4K 23.976 Hz on
+  // the theater projector.
+  bestEffort('Menu screen mode', MenuDisplayModeService.apply);
+
   bestEffort('Gamepad', () {
     GamepadService.instance.start();
   });
@@ -1820,7 +1826,11 @@ class _AppShell extends StatelessWidget {
                       return AgentControlScope(
                         commandContext: () => rootNavigatorKey.currentState?.overlay?.context,
                         // Lets the developer tools draw the app to a picture in any build.
-                        child: RepaintBoundary(key: DevActions.screenshotKey, child: shell),
+                        // Inside the boundary so dev screenshots show what the screen gets.
+                        child: RepaintBoundary(
+                          key: DevActions.screenshotKey,
+                          child: WideColorDisplayFilter(child: shell),
+                        ),
                       );
                     },
                   ),

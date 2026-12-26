@@ -97,6 +97,12 @@ class DisplayModeManager {
   // Returns true if a mode change has been applied (and not yet restored).
   bool IsModeChanged() const { return mode_changed_; }
 
+  // Make [width]x[height]@[refresh_rate] the monitor's saved Windows mode (the
+  // menu screen mode, PLAN_SHA_112). Not a temporary override: no recovery
+  // record, CDS_UPDATEREGISTRY. Refused while a film override is live, so the
+  // snapshot taken at film start (and restored after it) stays the menu mode.
+  bool SetMenuMode(HWND window, DWORD width, DWORD height, DWORD refresh_rate);
+
   // --- HDR ---
 
   // Check if the display supports HDR (not just ACM/WCG).

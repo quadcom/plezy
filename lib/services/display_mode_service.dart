@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../utils/app_logger.dart';
 import 'fullscreen_state_manager.dart';
+import 'menu_display_mode_service.dart';
 import 'settings_service.dart';
 
 /// Orchestrates Windows display mode matching (refresh rate, HDR) during video playback.
@@ -98,6 +99,9 @@ class DisplayModeService {
         if (restored == true) {
           _displayModeChanged = false;
           appLogger.d('Restored display mode');
+          // Back to the menu screen mode if the snapshot was something else
+          // (PLAN_SHA_112).
+          await MenuDisplayModeService.apply();
         } else {
           appLogger.w('Native display mode restore was not accepted; retaining retry state');
         }

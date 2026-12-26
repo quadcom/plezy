@@ -523,7 +523,10 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   bool get _showDownloads => downloadsEnabled();
 
   /// macOS has the system green button; mobile/TV have no OS fullscreen toggle.
-  bool get _showFullscreenToggle => Platform.isWindows || Platform.isLinux;
+  // Pinned full screen (TV mode on a PC, or a dedicated player) has nothing to
+  // toggle (PLAN_SHA_111).
+  bool get _showFullscreenToggle =>
+      (Platform.isWindows || Platform.isLinux) && !FullscreenStateManager.pinnedFullscreen;
 
   @override
   void initState() {

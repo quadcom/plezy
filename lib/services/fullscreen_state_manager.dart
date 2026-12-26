@@ -4,6 +4,7 @@ import 'package:window_manager/window_manager.dart';
 import '../utils/platform_detector.dart';
 import 'macos_window_service.dart';
 import 'native_window_service.dart';
+import 'settings_service.dart';
 
 class FullscreenStateManager extends ChangeNotifier with WindowListener {
   static final FullscreenStateManager _instance = FullscreenStateManager._internal();
@@ -23,8 +24,12 @@ class FullscreenStateManager extends ChangeNotifier with WindowListener {
   /// In TV mode on a computer (the theater PC, which boots straight into Plezy
   /// on a projector) Plezy stays fullscreen: no window frame, and nothing -
   /// Escape, F11, leaving the player - drops back to a window (Adrian,
-  /// 2026-12-21). Turning TV mode off gives a normal window again.
-  static bool get pinnedFullscreen => PlatformDetector.isDesktopOS() && PlatformDetector.isTV();
+  /// 2026-12-21). Turning TV mode off gives a normal window again. The
+  /// "Dedicated player" setting pins it too, and pinned hides the full-screen
+  /// buttons (PLAN_SHA_111: "This PC is a dedicated plezzy player").
+  static bool get pinnedFullscreen =>
+      PlatformDetector.isDesktopOS() &&
+      (PlatformDetector.isTV() || (SettingsService.instanceOrNull?.read(SettingsService.dedicatedPlayer) ?? false));
 
   /// Whether the fullscreen currently active was entered while a scope opened
   /// by [beginScope] was on screen.

@@ -387,6 +387,11 @@
     "oldSchoolSmoothAudioDescription": "When Old School slows a programme down or speeds it up to fit the schedule, play the sound in stereo with a cleaner stretch so it doesn't wobble. Off keeps surround sound",
     "matchRefreshRate": "Match Refresh Rate",
     "matchRefreshRateDescription": "Match display refresh rate in fullscreen",
+    "menuDisplayMode": "Menu screen mode",
+    "menuDisplayModeDescription": "The screen mode while no film plays. Films at the same rate start without a screen switch.",
+    "menuDisplayModeKeep": "Keep Windows' mode",
+    "wideColorDisplay": "Wide color screen (BT.2020)",
+    "wideColorDisplayDescription": "Turn on only if your TV or projector is set to BT.2020 color. Menus are converted so they don't look oversaturated, and videos are sent in BT.2020.",
     "matchDynamicRange": "Match Dynamic Range",
     "matchDynamicRangeDescription": "Switch HDR on for HDR content, then back to SDR",
     "displaySwitchDelay": "Display Switch Delay",
@@ -421,6 +426,8 @@
     "forceTvModeDescription": "Force TV layout. For devices that don't auto-detect. Requires restart.",
     "startInFullscreen": "Start in fullscreen",
     "startInFullscreenDescription": "Open Plezy in fullscreen mode at launch",
+    "dedicatedPlayer": "Dedicated player",
+    "dedicatedPlayerDescription": "For a PC that only runs Plezy: always full screen, no full-screen buttons, and web links show as a QR code instead of opening a browser.",
     "exitFullscreenOnPlayerClose": "Exit fullscreen on player close",
     "exitFullscreenOnPlayerCloseDescription": "Automatically exit fullscreen when closing the video player",
     "autoHidePerformanceOverlay": "Auto-Hide Performance Overlay",
@@ -2595,6 +2602,13 @@
     "lastCalibration": "Last calibration",
     "lastSummary": "${date} · avg ΔE ${deltaE} · white ${nits} nits",
     "noneYet": "None yet",
+    "clear": "Clear calibration",
+    "clearAll": "Clear all calibrations",
+    "clearMode": "Clear ${mode}",
+    "clearConfirmTitle": "Clear calibration?",
+    "clearConfirmBody": "The picture goes back to your preset without the correction. This can't be undone.",
+    "clearConfirmAllBody": "Every saved calibration and its correction files are removed. The picture goes back to your presets without corrections. This can't be undone.",
+    "cleared": "Calibration cleared",
     "aimChecking": "Aim check: finding the patch size…",
     "aimPassed": "Aim check passed · patch size ${percent}%",
     "aimUnsteady": "Readings move around: check the tripod",
@@ -2748,5 +2762,8 @@
     "setPinFirstTitle": "Set your PIN first",
     "setPinFirstMessage": "You're an administrator without a PlezyFin PIN. Set one first, so you can switch back to ${name} later.",
     "setPinAction": "Set PIN"
+  },
+  "dedicatedPlayer": {
+    "openOnPhone": "Open on your phone"
   }
 }

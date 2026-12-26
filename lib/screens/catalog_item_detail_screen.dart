@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../focus/focusable_action_bar.dart';
 import '../focus/focusable_button.dart';
@@ -60,6 +59,7 @@ import '../widgets/seerr_request_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
 import '../media/media_backend.dart';
+import '../utils/external_link.dart';
 
 /// Detail screen for a catalog item (Explore tab). Renders from provider
 /// data — no media server required — and resolves library availability in
@@ -711,7 +711,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       return;
     }
     try {
-      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final opened = await openExternalLink(context, uri);
       if (!opened) appLogger.d('Catalog external URL could not be opened: $value');
     } catch (e) {
       appLogger.d('Catalog external URL failed to open: $value', error: e);

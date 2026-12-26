@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,10 +8,13 @@ import '../../i18n/strings.g.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../models/player_setting_scope.dart';
 import '../../utils/quality_preset_labels.dart';
+import '../../services/menu_display_mode_service.dart';
 import '../../services/settings_service.dart';
 import '../../utils/platform_detector.dart';
 import '../calibration/calibration_screen.dart';
 import '../video_player/video_mini_player.dart';
+import '../../widgets/app_icon.dart';
+import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_builder.dart';
 import '../../widgets/settings_page.dart';
@@ -78,6 +82,8 @@ class PlaybackSettingsScreen extends StatelessWidget {
                 if (Platform.isAndroid && PlatformDetector.isTV()) _oldSchoolFilmRateTile(),
                 if (Platform.isAndroid && PlatformDetector.isTV()) _oldSchoolMatchSourceOnBarTile(),
                 if (Platform.isWindows) _matchRefreshRateTile(),
+                if (Platform.isWindows) _menuDisplayModeTile(context),
+                if (Platform.isWindows) _wideColorDisplayTile(),
                 if (Platform.isWindows) _matchDynamicRangeTile(),
                 if (Platform.isWindows) _advancedPictureTile(),
                 if (Platform.isWindows && svc.read(SettingsService.advancedPicture)) _calibrateTile(context),
@@ -509,6 +515,46 @@ class PlaybackSettingsScreen extends StatelessWidget {
     icon: Symbols.display_settings_rounded,
     title: t.settings.matchRefreshRate,
     subtitle: t.settings.matchRefreshRateDescription,
+  );
+
+  /// PLAN_SHA_112: the screen mode kept while no film plays.
+  Widget _menuDisplayModeTile(BuildContext context) => SettingValueBuilder<String>(
+    pref: SettingsService.menuDisplayMode,
+    builder: (context, value, _) {
+      final mode = MenuDisplayMode.parse(value);
+      return FocusableListTile(
+        leading: const AppIcon(Symbols.desktop_windows_rounded, fill: 1),
+        title: Text(t.settings.menuDisplayMode),
+        subtitle: Text('${mode?.label ?? t.settings.menuDisplayModeKeep} · ${t.settings.menuDisplayModeDescription}'),
+        trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+        onTap: () => unawaited(_pickMenuDisplayMode(context, mode)),
+      );
+    },
+  );
+
+  Future<void> _pickMenuDisplayMode(BuildContext context, MenuDisplayMode? current) async {
+    final modes = await MenuDisplayModeService.availableModes();
+    if (!context.mounted) return;
+    final picked = await showSelectionDialog<String>(
+      context: context,
+      title: t.settings.menuDisplayMode,
+      options: [
+        DialogOption(value: '', title: t.settings.menuDisplayModeKeep),
+        for (final m in modes) DialogOption(value: m.encoded, title: m.label),
+      ],
+      currentValue: current?.encoded ?? '',
+    );
+    if (picked == null) return;
+    await SettingsService.instance.write(SettingsService.menuDisplayMode, picked.value);
+    await MenuDisplayModeService.apply();
+  }
+
+  /// PLAN_SHA_110: a screen set to BT.2020 colour.
+  Widget _wideColorDisplayTile() => SettingSwitchTile(
+    pref: SettingsService.wideColorDisplay,
+    icon: Symbols.palette_rounded,
+    title: t.settings.wideColorDisplay,
+    subtitle: t.settings.wideColorDisplayDescription,
   );
 
   Widget _matchDynamicRangeTile() => SettingSwitchTile(
