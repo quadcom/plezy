@@ -6294,6 +6294,18 @@ class Translations$calibration$en {
 	/// en: 'Patch set'
 	String get patchSet => 'Patch set';
 
+	/// en: 'Around the patch'
+	String get surround => 'Around the patch';
+
+	/// en: 'Black (projector)'
+	String get surroundBlack => 'Black (projector)';
+
+	/// en: 'Grey (monitor)'
+	String get surroundGrey => 'Grey (monitor)';
+
+	/// en: 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.'
+	String get wideTargetWarning => 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.';
+
 	/// en: 'Quick'
 	String get setQuick => 'Quick';
 
@@ -11089,6 +11101,10 @@ extension on Translations {
 			'calibration.correction' => 'Correction',
 			'calibration.correctionDefault' => 'Meter default',
 			'calibration.patchSet' => 'Patch set',
+			'calibration.surround' => 'Around the patch',
+			'calibration.surroundBlack' => 'Black (projector)',
+			'calibration.surroundGrey' => 'Grey (monitor)',
+			'calibration.wideTargetWarning' => 'Wide color screen is on: calibrate in BT.2020, or films go back to BT.709 color.',
 			'calibration.setQuick' => 'Quick',
 			'calibration.setFull' => 'Full',
 			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min',

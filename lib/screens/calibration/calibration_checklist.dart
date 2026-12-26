@@ -57,7 +57,12 @@ class CalibrationChecklist extends StatefulWidget {
     this.homeAssistantConnected = false,
     this.projectorMode,
     this.projectorOff = false,
+    this.extraActions = const [],
   });
+
+  /// More buttons after Cancel: Clear calibration (PLAN_SHA_109 Amendment 1,
+  /// on this first page so a calibration can be cleared without the steps).
+  final List<Widget> extraActions;
 
   /// Home Assistant says the projector is off (PLAN_SHA_105).
   final bool projectorOff;
@@ -308,6 +313,7 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                 CalibrationButton(autofocus: widget.doneBefore, label: c.continueAction, onPressed: widget.onContinue),
                 const SizedBox(width: 12),
                 CalibrationButton(label: t.calibration.cancel, onPressed: widget.onCancel),
+                for (final action in widget.extraActions) ...[const SizedBox(width: 12), action],
                 const SizedBox(width: 28),
                 Text(
                   c.ticked(done: _ticked.length, count: CalibrationChecklistItem.values.length),

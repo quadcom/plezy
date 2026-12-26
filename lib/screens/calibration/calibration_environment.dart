@@ -35,7 +35,9 @@ abstract class CalibrationEnvironment {
   CalibrationMeter meter(SpotreadPort port);
 
   /// Opens the picture for [target], with [lutPath] applied (verify) or none.
-  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath});
+  /// [blackSurround]: black around the patch window instead of the
+  /// constant-light grey (projectors, auto-calibration.md Amendment 10).
+  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath, bool blackSurround = false});
 
   /// Saves a correction LUT and returns its path.
   Future<String> saveLut(String fileName, String contents);
@@ -68,8 +70,8 @@ class AppCalibrationEnvironment implements CalibrationEnvironment {
   CalibrationMeter meter(SpotreadPort port) => tools.meter(port);
 
   @override
-  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath}) =>
-      MpvPatchStage.open(target, lutPath: lutPath);
+  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath, bool blackSurround = false}) async =>
+      (await MpvPatchStage.open(target, lutPath: lutPath))..blackSurround = blackSurround;
 
   @override
   Future<String> saveLut(String fileName, String contents) async {
@@ -108,8 +110,9 @@ class MpvPatchStage implements PatchStage {
   final Directory _dir;
   final CalibrationTarget _target;
 
-  /// The surround around the patch window (developer runs can switch it to
-  /// black to compare; the wizard always uses the constant-light grey).
+  /// The surround around the patch window: the constant-light grey for
+  /// monitors, black for projectors (Amendment 10: on a projector the meter
+  /// reads the grey beside a dark window; contrast came out 49:1).
   bool blackSurround = false;
   File? _current;
   var _counter = 0;
@@ -163,19 +166,19 @@ class MpvPatchStage implements PatchStage {
   @override
   Future<void> show(CalibrationPatch patch, double windowPercent) async {
     final file = File(p.join(_dir.path, 'patch-${_counter++}.png'));
+    // Black is read on an all-black frame, so nothing bright sits beside it
+    // (Amendment 10).
+    final window = patch.codes.every((c) => c == 0) ? 100.0 : windowPercent;
     final surround = blackSurround
         ? 0
         : constantLightSurround(
             codes: patch.codes,
-            windowPercent: windowPercent,
+            windowPercent: window,
             gamma: _target.gamma.nominal,
             lumaWeights: _target.primaries == CalibrationPrimaries.bt2020 ? rec2020Luma : rec709Luma,
           );
     lastSurround = surround;
-    await file.writeAsBytes(
-      encodePatchPng(codes: patch.codes, windowPercent: windowPercent, surround: surround),
-      flush: true,
-    );
+    await file.writeAsBytes(encodePatchPng(codes: patch.codes, windowPercent: window, surround: surround), flush: true);
     final shown = player.streams.playbackRestart.first.timeout(const Duration(seconds: 10));
     await player.open(Media(file.path, title: 'Plezy calibration'));
     await shown;

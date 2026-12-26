@@ -8,6 +8,7 @@ import 'package:plezy/screens/calibration/calibration_screen.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
 import 'package:plezy/services/calibration/calibration_meter.dart';
 import 'package:plezy/services/calibration/calibration_remote.dart';
+import 'package:plezy/services/calibration/calibration_store.dart';
 import 'package:plezy/services/projector/projector_link.dart';
 import 'package:plezy/services/settings_service.dart';
 
@@ -37,7 +38,8 @@ class _FakeEnvironment implements CalibrationEnvironment {
   CalibrationMeter meter(SpotreadPort port) => SimulatedMeter(delay: Duration.zero);
 
   @override
-  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath}) async => FlutterPatchStage();
+  Future<PatchStage> openStage(CalibrationTarget target, {String? lutPath, bool blackSurround = false}) async =>
+      FlutterPatchStage();
 
   @override
   Future<String> saveLut(String fileName, String contents) async {
@@ -456,6 +458,45 @@ void main() {
       expect(CalibrationChecklist.sonyGamma(CalibrationGamma.gamma22), '2.2');
       expect(CalibrationChecklist.sonyGamma(CalibrationGamma.bt1886), '2.4');
       expect(CalibrationChecklist.sonyColourSpace(CalibrationPrimaries.bt2020), 'BT.2020');
+    });
+
+    testWidgets('a wide-colour screen asks for BT.2020 and measures on black (110 A1, Amendment 10)', (tester) async {
+      await settings.write(SettingsService.wideColorDisplay, true);
+      await open(tester, _FakeEnvironment(), pastChecklist: false);
+      expect(find.text(t.calibration.checklist.spaceTitle(space: 'BT.2020', gamma: '2.4')), findsOneWidget);
+      await tester.tap(find.text(t.calibration.checklist.continueAction));
+      await tester.pumpAndSettle();
+      expect(find.text('BT.2020  ›'), findsOneWidget);
+      expect(find.text('${t.calibration.surroundBlack}  ›'), findsOneWidget);
+      expect(find.text(t.calibration.wideTargetWarning), findsNothing);
+    });
+
+    testWidgets('Clear calibration is on the checklist page, behind a confirmation (109 A1)', (tester) async {
+      await settings.write(
+        SettingsService.lastCalibration,
+        CalibrationSummary(
+          date: DateTime.utc(2026, 12, 22),
+          meter: 'i1',
+          target: 'bt709|gamma24',
+          white: 141,
+          black: 0.9,
+          averageError: 11,
+          lutPath: '',
+          preset: 'Theater',
+        ),
+      );
+      await open(tester, _FakeEnvironment(), pastChecklist: false);
+      await tester.tap(find.text(t.calibration.clear));
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.clearConfirmTitle), findsOneWidget);
+      await tester.tap(find.text(t.common.cancel).last);
+      await tester.pumpAndSettle();
+      expect(settings.read(SettingsService.lastCalibration), isNotNull);
+      await tester.tap(find.text(t.calibration.clear));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.calibration.clear).last);
+      await tester.pumpAndSettle();
+      expect(settings.read(SettingsService.lastCalibration), isNull);
     });
   });
 

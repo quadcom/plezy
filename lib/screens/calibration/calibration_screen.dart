@@ -157,6 +157,10 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   bool _searching = false;
   int _meterIndex = 0;
   CalibrationPrimaries _primaries = CalibrationPrimaries.bt709;
+
+  /// Black around the patch window instead of the constant-light grey: the
+  /// default for a projector (auto-calibration.md Amendment 10).
+  bool _blackSurround = false;
   CalibrationGamma _gamma = CalibrationGamma.gamma24;
   PatchSet _set = PatchSet.quick;
 
@@ -204,6 +208,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _primaries = CalibrationPrimaries.tryParse(parts.first) ?? _primaries;
       if (parts.length > 1) _gamma = CalibrationGamma.tryParse(parts[1]) ?? _gamma;
     }
+    // A BT.2020 screen (PLAN_SHA_110 Amendment 1): calibrate in BT.2020, or the
+    // calibration would put films back to BT.709 colour. Projectors read the
+    // patch on black (Amendment 10).
+    final wide = SettingsService.instance.read(SettingsService.wideColorDisplay);
+    if (wide) _primaries = CalibrationPrimaries.bt2020;
+    _blackSurround = wide || _projector.known;
     // Home Assistant turns the projector's laser dimming off once Continue is
     // pressed (the picture mode is chosen by then: Amendment 9a, folded into
     // PLAN_SHA_105) and puts it back when this screen closes.
@@ -458,7 +468,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     if (!mounted) return;
     if (_modeChangedByHand || _batchCancelled && _batchLabel != null) throw const CalibrationCancelled();
 
-    final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target);
+    final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target, blackSurround: _blackSurround);
     if (!mounted) {
       await stage.close();
       return;
@@ -798,7 +808,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _error = null;
     });
     final meter = port == null ? SimulatedMeter() : _env.meter(port);
-    final stage = simulated ? FlutterPatchStage() : await _env.openStage(_target, lutPath: lut);
+    final stage = simulated
+        ? FlutterPatchStage()
+        : await _env.openStage(_target, lutPath: lut, blackSurround: _blackSurround);
     if (!mounted) {
       await stage.close();
       return;
@@ -1031,6 +1043,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
               homeAssistantConnected: _remote.connected,
               projectorMode: _projector.known ? _projector.pictureMode : null,
               projectorOff: _projector.projectorOff,
+              // PLAN_SHA_109 Amendment 1: clear from the first page.
+              extraActions: _clearButtons(),
             ),
             _Stage.setup => _buildSetup(context),
             _Stage.running => _buildRunning(context),
@@ -1226,6 +1240,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                       onStep: (d) => setState(() => _gamma = _cycle(CalibrationGamma.values, _gamma, d)),
                     ),
                     CalibrationRow(
+                      key: const ValueKey('calibration-surround'),
+                      label: t.calibration.surround,
+                      value: _blackSurround ? t.calibration.surroundBlack : t.calibration.surroundGrey,
+                      onStep: (_) => setState(() => _blackSurround = !_blackSurround),
+                    ),
+                    CalibrationRow(
                       label: t.calibration.patchSet,
                       value: _setLabel(_set),
                       onStep: (d) => setState(() => _set = _set == PatchSet.quick ? PatchSet.full : PatchSet.quick),
@@ -1237,6 +1257,11 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                         value: _modeChoiceLabel(_modeChoice),
                         onStep: (d) => setState(() => _modeChoice = _cycle(_modeChoices, _modeChoice, d)),
                       ),
+                    if (SettingsService.instance.read(SettingsService.wideColorDisplay) &&
+                        _primaries != CalibrationPrimaries.bt2020) ...[
+                      const SizedBox(height: 12),
+                      Text(t.calibration.wideTargetWarning, style: const TextStyle(fontSize: 18, color: calAmber)),
+                    ],
                     const SizedBox(height: 36),
                     Wrap(
                       spacing: 12,
@@ -1248,8 +1273,6 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                         if (_toolReady == true)
                           CalibrationButton(label: t.calibration.findMeters, onPressed: () => unawaited(_findMeters())),
                         CalibrationButton(label: t.calibration.cancel, onPressed: () => Navigator.of(context).pop()),
-                        // PLAN_SHA_109: clear with a confirmation.
-                        ..._clearButtons(),
                       ],
                     ),
                     if (_error case final error?) ...[
