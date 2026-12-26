@@ -981,6 +981,12 @@ class SettingsService extends BaseSharedPreferencesService {
   /// own mode alone. Film rate matching returns to it after each film.
   static const menuDisplayMode = StringPref('menu_display_mode');
 
+  /// The MCP server's bearer token (PLAN_SHA_113 amendment): kept, so a Claude
+  /// Code registration keeps working across restarts and developer-mode toggles.
+  /// Made on first start; "New token" on the Developer tools page replaces it.
+  /// Device-local, never exported.
+  static const mcpToken = StringPref('mcp_token');
+
   /// Windows, gpu-next only: shows the player's picture tuner (PLAN_SHA_93).
   /// Off = no tuner row and today's playback exactly; only the theater PC turns
   /// it on.
@@ -1649,6 +1655,7 @@ class SettingsService extends BaseSharedPreferencesService {
     wideColorDisplay,
     dedicatedPlayer,
     menuDisplayMode,
+    mcpToken,
     customDownloadPathType,
     downloadQualityPreset,
     downloadAudioFormat,

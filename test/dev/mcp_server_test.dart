@@ -7,10 +7,12 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plezy/dev/dev_actions.dart';
 import 'package:plezy/dev/mcp_server.dart';
+import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/app_logger.dart';
 import 'package:plezy/utils/dev_log_file.dart';
 
 import '../test_helpers/io_fakes.dart';
+import '../test_helpers/prefs.dart';
 
 /// Plezy's MCP server (local/plans/plezy-mcp.md): JSON-RPC over a real
 /// loopback HTTP connection, the way Claude reaches it from another computer.
@@ -57,6 +59,9 @@ void main() {
     tempRoot = Directory.systemTemp.createTempSync('mcp_server_test');
     PathProviderPlatform.instance = FakePathProvider(tempRoot);
     setLoggerLevel(false);
+    resetSharedPreferencesForTest();
+    SettingsService.resetForTesting();
+    await SettingsService.getInstance();
     echoRuns = 0;
     DevActions.all.add(echo);
     McpServer.configure();
@@ -277,5 +282,21 @@ void main() {
     final response = await request.close();
     await response.drain<void>();
     expect(response.statusCode, HttpStatus.methodNotAllowed);
+  });
+
+  test('the token is kept across restarts until renewed (fixed token)', () async {
+    final first = McpServer.token!;
+    expect(SettingsService.instance.read(SettingsService.mcpToken), first);
+    await DevLogFile.setSwitch(false);
+    await McpServer.settled;
+    await DevLogFile.setSwitch(true);
+    await McpServer.settled;
+    expect(McpServer.token, first, reason: 'a restart keeps the token');
+    expect(logsFile('mcp-token').readAsStringSync(), first);
+    final renewed = await McpServer.renewToken();
+    expect(renewed, isNot(first));
+    expect(McpServer.token, renewed);
+    expect(logsFile('mcp-token').readAsStringSync(), renewed);
+    expect((await post({'jsonrpc': '2.0', 'id': 1, 'method': 'ping'}, token: first)).status, HttpStatus.unauthorized);
   });
 }

@@ -13,6 +13,7 @@ import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/settings_section.dart';
 import 'logs_screen.dart';
+import '../../dev/mcp_server.dart';
 
 /// Developer tools (local/plans/dev-tools.md): shown only in developer mode,
 /// from Settings > Advanced. Every button runs the same action an agent can
@@ -80,6 +81,25 @@ class _DevToolsScreenState extends State<DevToolsScreen> {
             Symbols.lan_rounded,
             'Agent connection',
             DevChannel.port == 0 ? 'Opening...' : '127.0.0.1:${DevChannel.port} (this device only)',
+          ),
+          // PLAN_SHA_113: the MCP server for Claude over the network, with its kept token.
+          _info(
+            Symbols.hub_rounded,
+            'MCP server',
+            McpServer.port == 0
+                ? 'Opening...'
+                : '0.0.0.0:${McpServer.port}/mcp. Token: logs/mcp-token (kept across restarts)',
+          ),
+          FocusableListTile(
+            leading: const AppIcon(Symbols.key_rounded, fill: 1),
+            title: const Text('New MCP token'),
+            subtitle: const Text('Anything using the old token must be given the new one'),
+            onTap: () async {
+              await McpServer.renewToken();
+              if (!context.mounted) return;
+              setState(() {});
+              await _showResult(context, 'New MCP token', 'Written to logs/mcp-token.');
+            },
           ),
           _info(
             Symbols.cloud_off_rounded,

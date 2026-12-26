@@ -12,6 +12,7 @@ import '../utils/app_logger.dart';
 import '../utils/dev_log_file.dart';
 import 'dev_actions.dart';
 import 'dev_channel.dart';
+import '../services/settings_service.dart';
 
 /// Plezy as an MCP server (local/plans/plezy-mcp.md, PLAN_SHA_113), so Claude
 /// can run the developer actions as tools instead of guessing with key presses.
@@ -95,7 +96,7 @@ class McpServer {
       server = await HttpServer.bind(InternetAddress.anyIPv4, 0);
     }
     _server = server;
-    _token = _newToken();
+    _token = await _storedToken();
     server.listen(
       (request) => unawaited(_serve(request)),
       onError: (Object e) => appLogger.w('MCP server: listener error', error: e),
@@ -124,6 +125,36 @@ class McpServer {
       }
     } catch (_) {}
     appLogger.i('MCP server: closed');
+  }
+
+  /// The kept token, made on first use (PLAN_SHA_113 amendment: Adrian asked for a
+  /// fixed one so Claude Code's registration doesn't go stale).
+  static Future<String> _storedToken() async {
+    final settings = await SettingsService.getInstance();
+    final kept = settings.read(SettingsService.mcpToken);
+    if (kept.length >= 32) return kept;
+    final token = _newToken();
+    await settings.write(SettingsService.mcpToken, token);
+    return token;
+  }
+
+  /// Replaces the kept token (Developer tools > New token); a running server
+  /// switches to it at once and rewrites logs/mcp-token. Returns the new token.
+  static Future<String> renewToken() async {
+    final token = _newToken();
+    final settings = await SettingsService.getInstance();
+    await settings.write(SettingsService.mcpToken, token);
+    if (_server != null) {
+      _token = token;
+      try {
+        final dir = await DevChannel.logsDir();
+        await File(p.join(dir.path, 'mcp-token')).writeAsString(token);
+      } catch (e) {
+        appLogger.w('MCP server: token file not written', error: e);
+      }
+    }
+    appLogger.i('MCP server: token renewed');
+    return token;
   }
 
   /// 32 random bytes, base64url without padding (safe in a header and a file).
