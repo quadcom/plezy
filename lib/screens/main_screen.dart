@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../dev/agent_bridges.dart';
 import '../media/ids.dart';
 import '../media/media_kind.dart';
 import '../services/deep_links/deep_link.dart';
@@ -371,7 +372,8 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen>
-    with RouteAware, WindowListener, WidgetsBindingObserver, MountedSetStateMixin {
+    with RouteAware, WindowListener, WidgetsBindingObserver, MountedSetStateMixin
+    implements MainScreenAgentControl {
   NavigationTabId _currentTab = NavigationTabId.discover;
   String? _selectedLibraryGlobalKey;
   Future<void>? _windowCloseFuture;
@@ -516,6 +518,8 @@ class _MainScreenState extends State<MainScreen>
   @override
   void initState() {
     super.initState();
+    // Developer actions switch sections through this (nav.screen, PLAN_SHA_113).
+    MainScreenAgentBridge.current = this;
     _isOffline = widget.isOfflineMode;
     _offlineUntilConnected = widget.isOfflineMode;
 
@@ -1391,8 +1395,22 @@ class _MainScreenState extends State<MainScreen>
     if (shelfCallback != null && identical(systemShelf.onShelfItemTap, shelfCallback)) {
       systemShelf.onShelfItemTap = null;
     }
+    if (identical(MainScreenAgentBridge.current, this)) MainScreenAgentBridge.current = null;
 
     super.dispose();
+  }
+
+  @override
+  NavigationTabId get agentCurrentTab => _currentTab;
+
+  @override
+  List<NavigationTabId> get agentVisibleTabs => [for (final tab in _getVisibleTabs(_isOffline)) tab.id];
+
+  @override
+  bool agentSelectTab(NavigationTabId tab) {
+    if (!agentVisibleTabs.contains(tab)) return false;
+    _selectTab(tab);
+    return true;
   }
 
   @override
