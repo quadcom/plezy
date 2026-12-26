@@ -14,21 +14,47 @@ import 'package:universal_gamepad/universal_gamepad.dart';
 
 import '../media/ids.dart';
 import '../mpv/mpv.dart';
+import '../navigation/navigation_tabs.dart';
 import '../navigation/profile_navigation_scope.dart';
 import '../navigation/settings_shortcut.dart';
+import '../providers/companion_remote_provider.dart';
 import '../providers/multi_server_provider.dart';
+import '../screens/calibration/calibration_screen.dart';
+import '../screens/settings/about_screen.dart';
+import '../screens/settings/appearance_settings_screen.dart';
 import '../screens/settings/dev_tools_screen.dart';
+import '../screens/settings/external_player_screen.dart';
+import '../screens/settings/general_settings_screen.dart';
+import '../screens/settings/home_sections_screen.dart';
+import '../screens/settings/keyboard_shortcuts_screen.dart';
+import '../screens/settings/licenses_screen.dart';
+import '../screens/settings/logs_screen.dart';
+import '../screens/settings/mpv_config_screen.dart';
+import '../screens/settings/playback_settings_screen.dart';
+import '../screens/settings/receiver_volume_settings_screen.dart';
+import '../screens/settings/remote_voice_settings_screen.dart';
+import '../screens/settings/services_settings_screen.dart';
+import '../screens/settings/subtitle_styling_screen.dart';
 import '../services/agent_control_service.dart';
+import '../services/calibration/calibration_clear.dart';
+import '../services/calibration/calibration_math.dart';
+import '../services/calibration/calibration_patches.dart';
 import '../services/image_cache_service.dart';
+import '../services/keyboard_shortcuts_service.dart';
 import '../services/settings_mutation_service.dart';
+import '../services/settings_service.dart';
 import '../services/update_service.dart';
 import '../utils/app_logger.dart' show MemoryLogOutput;
 import '../utils/dev_log_file.dart';
 import '../utils/key_event_simulator.dart' as key_sim;
 import '../utils/media_navigation_helper.dart';
+import 'agent_bridges.dart';
 import 'dev_calibration.dart';
 import 'server_write_guard.dart';
 import 'startup_timeline.dart';
+
+/// An on-screen accessibility node found by its text (ui.tap, ui.focus).
+typedef _TextMatch = ({SemanticsNode node, SemanticsOwner owner, Rect rect, String text});
 
 /// One input of a [DevAction].
 class DevActionInput {
@@ -265,6 +291,19 @@ class DevActions {
       description: 'Game controllers the gamepad library sees.',
       run: (_) async => (await Gamepad.instance.listGamepads()).map((g) => {'id': g.id, 'name': g.name}).toList(),
     ),
+    DevAction(
+      name: 'companion.pairing_code',
+      group: 'look',
+      description:
+          'The code shown while a remote\'s pairing request (Home Assistant) is open on screen, or null when none is.',
+      run: (_) async => pairingCode(),
+    ),
+    DevAction(
+      name: 'companion.pair_status',
+      group: 'look',
+      description: 'Paired remotes (Home Assistant), whether the remote server runs, and any pairing request open now.',
+      run: (_) async => pairStatus(),
+    ),
 
     // navigate
     DevAction(
@@ -317,6 +356,74 @@ class DevActions {
         DevActionInput('serverId', 'string', 'Server id (default: the first server).'),
       ],
       run: (args) => openItem(args['itemId'] as String, serverId: args['serverId'] as String?),
+    ),
+    DevAction(
+      name: 'settings.open',
+      group: 'navigate',
+      description:
+          'Opens a Settings page directly (controls = the video player controls page). nav.settings still works.',
+      changes: true,
+      inputs: const [DevActionInput('page', 'choice', 'Which page.', required: true, choices: settingsPageNames)],
+      run: (args) => openSettingsPage(args['page'] as String),
+    ),
+    DevAction(
+      name: 'calibration.open',
+      group: 'navigate',
+      description:
+          'Opens the calibration screen (like Settings > Video playback > Calibrate) and returns calibration.status.',
+      changes: true,
+      inputs: const [
+        DevActionInput('skip_checklist', 'bool', 'Go past the "Before you start" checklist to set-up (default on).'),
+      ],
+      run: (args) => openCalibration(skipChecklist: (args['skip_checklist'] as bool?) ?? true),
+    ),
+    DevAction(
+      name: 'nav.screen',
+      group: 'navigate',
+      description:
+          'Switches the main screen to a section (home = discover). Closes pages and the player over it first.',
+      changes: true,
+      inputs: [
+        DevActionInput('screen', 'choice', 'Which section.', required: true, choices: _screenTabs.keys.toList()),
+      ],
+      run: (args) => openScreen(args['screen'] as String),
+    ),
+    DevAction(
+      name: 'ui.tap',
+      group: 'navigate',
+      description:
+          'Presses the button, row or link whose on-screen text matches (the text ui.read lists), like a tap. '
+          'Whole-line matches win over partial ones; several matches need index.',
+      changes: true,
+      inputs: const [
+        DevActionInput('text', 'string', 'The text or label to find (case and spacing ignored).', required: true),
+        DevActionInput('index', 'int', 'Which match when several (0 = first, in screen order).'),
+        DevActionInput('exact', 'bool', 'Only whole-line matches (default false).'),
+      ],
+      run: (args) => actOnText(
+        args['text'] as String,
+        index: args['index'] as int?,
+        exact: (args['exact'] as bool?) ?? false,
+        activate: true,
+      ),
+    ),
+    DevAction(
+      name: 'ui.focus',
+      group: 'navigate',
+      description:
+          'Moves focus to the item whose on-screen text matches, without pressing it (then ui.key select presses it).',
+      changes: true,
+      inputs: const [
+        DevActionInput('text', 'string', 'The text or label to find (case and spacing ignored).', required: true),
+        DevActionInput('index', 'int', 'Which match when several (0 = first, in screen order).'),
+        DevActionInput('exact', 'bool', 'Only whole-line matches (default false).'),
+      ],
+      run: (args) => actOnText(
+        args['text'] as String,
+        index: args['index'] as int?,
+        exact: (args['exact'] as bool?) ?? false,
+        activate: false,
+      ),
     ),
 
     // player
@@ -425,6 +532,95 @@ class DevActions {
       group: 'player',
       description: 'The audio, subtitle and video tracks of the playing video. Switch with mpv.set aid/sid.',
       run: (_) => tracks(),
+    ),
+    DevAction(
+      name: 'calibration.setup',
+      group: 'player',
+      description: 'Changes the calibration set-up choices given (set-up stage only) and returns them all.',
+      changes: true,
+      inputs: [
+        DevActionInput(
+          'primaries',
+          'choice',
+          'Target colour space.',
+          choices: [for (final v in CalibrationPrimaries.values) v.name],
+        ),
+        DevActionInput('gamma', 'choice', 'Target gamma.', choices: [for (final v in CalibrationGamma.values) v.name]),
+        const DevActionInput(
+          'surround',
+          'choice',
+          'Around the patch: black (projectors) or the constant grey.',
+          choices: ['black', 'grey'],
+        ),
+        DevActionInput('patch_set', 'choice', 'Which patches.', choices: [for (final v in PatchSet.offered) v.name]),
+        const DevActionInput('greys_only', 'bool', 'Correct greys only.'),
+      ],
+      run: (args) async => _calibration().agentSetup(
+        primaries: args['primaries'] as String?,
+        gamma: args['gamma'] as String?,
+        blackSurround: args['surround'] == null ? null : args['surround'] == 'black',
+        patchSet: args['patch_set'] as String?,
+        greysOnly: args['greys_only'] as bool?,
+      ),
+    ),
+    DevAction(
+      name: 'calibration.start',
+      group: 'player',
+      description: 'Starts measuring (set-up stage only). Returns at once; follow it with calibration.status.',
+      changes: true,
+      run: (_) async {
+        final calibration = _calibration()..agentStart();
+        await WidgetsBinding.instance.endOfFrame;
+        return calibration.agentStatus();
+      },
+    ),
+    DevAction(
+      name: 'calibration.status',
+      group: 'player',
+      description:
+          'Where the calibration wizard is: stage, phase, patch n of m, patch name, time left, last reading, error.',
+      run: (_) async => _calibration().agentStatus(),
+    ),
+    DevAction(
+      name: 'calibration.result',
+      group: 'player',
+      description:
+          'The result: before/after averages (greys, colours, max), white, black, contrast, checks, correction kind, '
+          'LUT and report paths. On a several-mode run, each mode\'s numbers.',
+      run: (_) async => _calibration().agentResult(),
+    ),
+    DevAction(
+      name: 'calibration.use',
+      group: 'player',
+      description: 'Uses the calibration on the result and closes the screen (on the summary: uses all that passed).',
+      changes: true,
+      run: (_) => _calibration().agentUse(),
+    ),
+    DevAction(
+      name: 'calibration.discard',
+      group: 'player',
+      description: 'Discards the result (its LUT is deleted) and closes the screen (on the summary: Done).',
+      changes: true,
+      run: (_) => _calibration().agentDiscard(),
+    ),
+    DevAction(
+      name: 'calibration.save_report',
+      group: 'player',
+      description: 'Saves the result\'s report (HTML and readings CSV) and returns its path.',
+      changes: true,
+      run: (_) async => {'path': await _calibration().agentSaveReport()},
+    ),
+    DevAction(
+      name: 'calibration.clear',
+      group: 'player',
+      description:
+          'Deletes saved calibrations and their LUT and report files. Skips the confirmation the screen asks for. '
+          'Works with the calibration screen closed too.',
+      changes: true,
+      inputs: const [
+        DevActionInput('mode', 'string', 'Only this picture mode (\'\' = the unnamed one); leave out to clear all.'),
+      ],
+      run: (args) => clearCalibration(mode: args['mode'] as String?),
     ),
 
     // app
@@ -886,10 +1082,304 @@ class DevActions {
     }
   }
 
+  // ---------------------------------------------- direct actions (113 B)
+
+  /// The Settings pages settings.open can open, by short name.
+  static const settingsPageNames = [
+    'settings',
+    'general',
+    'appearance',
+    'home_sections',
+    'playback',
+    'subtitles',
+    'external_player',
+    'mpv_config',
+    'services',
+    'controls',
+    'remote_voice',
+    'receiver_volume',
+    'logs',
+    'about',
+    'licenses',
+    'dev_tools',
+  ];
+
+  static Map<String, Future<Widget> Function()> _defaultSettingsPages() => {
+    'general': () async => const GeneralSettingsScreen(),
+    'appearance': () async => const AppearanceSettingsScreen(),
+    'home_sections': () async => const HomeSectionsScreen(),
+    'playback': () async => const PlaybackSettingsScreen(),
+    'subtitles': () async => const SubtitleStylingScreen(),
+    'external_player': () async => const ExternalPlayerScreen(),
+    'mpv_config': () async => const MpvConfigScreen(),
+    'services': () async => const ServicesSettingsScreen(),
+    'controls': () async => KeyboardShortcutsScreen(keyboardService: await KeyboardShortcutsService.getInstance()),
+    'remote_voice': () async => const RemoteVoiceSettingsScreen(),
+    'receiver_volume': () async => const ReceiverVolumeSettingsScreen(),
+    'logs': () async => const LogsScreen(),
+    'about': () async => const AboutScreen(),
+    'licenses': () async => const LicensesScreen(),
+    'dev_tools': () async => const DevToolsScreen(),
+  };
+
+  /// The pages behind settings.open; tests put stand-ins in.
+  @visibleForTesting
+  static Map<String, Future<Widget> Function()> settingsPages = _defaultSettingsPages();
+
+  /// The calibration screen's route; tests swap in one with a pretend meter.
+  @visibleForTesting
+  static Route<void> Function() calibrationRoute = CalibrationScreen.route;
+
+  static NavigatorState _pageNavigator() {
+    final profile = profileNavigationRegistry.navigator;
+    if (profile != null) return profile;
+    final root = _rootContext();
+    final navigator = root != null && root.mounted ? Navigator.maybeOf(root, rootNavigator: true) : null;
+    if (navigator == null) throw StateError('No profile is open.');
+    return navigator;
+  }
+
+  /// Settings pages are pushed on the profile navigator, as the Settings list
+  /// itself pushes them, so Back leaves them the usual way.
+  static Future<Map<String, dynamic>> openSettingsPage(String page) async {
+    final navigator = _pageNavigator();
+    if (page == 'settings') {
+      unawaited(navigator.push(buildSettingsRoute()));
+    } else {
+      final build = settingsPages[page];
+      if (build == null) throw ArgumentError('No settings page "$page".');
+      final screen = await build();
+      unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => screen)));
+    }
+    await WidgetsBinding.instance.endOfFrame;
+    return {'opened': page, ...screenInfo()};
+  }
+
+  static CalibrationAgentControl _calibration() {
+    final calibration = CalibrationAgentBridge.current;
+    if (calibration == null) throw StateError('The calibration screen is not open; run calibration.open first.');
+    return calibration;
+  }
+
+  static Future<Map<String, dynamic>> openCalibration({required bool skipChecklist}) async {
+    if (CalibrationAgentBridge.current == null) {
+      unawaited(_pageNavigator().push(calibrationRoute()));
+      // The screen registers itself when it is built, a frame or two later.
+      for (var i = 0; i < 120 && CalibrationAgentBridge.current == null; i++) {
+        await WidgetsBinding.instance.endOfFrame;
+      }
+    }
+    final calibration = _calibration();
+    if (skipChecklist && calibration.agentStage == 'checklist') await calibration.agentSkipChecklist();
+    await WidgetsBinding.instance.endOfFrame;
+    return calibration.agentStatus();
+  }
+
+  static Future<Map<String, dynamic>> clearCalibration({String? mode}) async {
+    final settings = SettingsService.instance;
+    final deleted = await clearCalibrations(settings, mode: mode);
+    CalibrationAgentBridge.current?.agentRefresh();
+    return {
+      'cleared': mode ?? 'all',
+      'deleted_files': deleted,
+      'remaining': [for (final c in settings.read(SettingsService.calibrationsByMode).ordered) c.mode],
+    };
+  }
+
+  static const Map<String, NavigationTabId> _screenTabs = {
+    'home': NavigationTabId.discover,
+    'discover': NavigationTabId.discover,
+    'explore': NavigationTabId.explore,
+    'libraries': NavigationTabId.libraries,
+    'live_tv': NavigationTabId.liveTv,
+    'search': NavigationTabId.search,
+    'downloads': NavigationTabId.downloads,
+    'settings': NavigationTabId.settings,
+  };
+
+  static String _tabName(NavigationTabId tab) => tab == NavigationTabId.liveTv ? 'live_tv' : tab.name;
+
+  static Future<Map<String, dynamic>> openScreen(String name) async {
+    final main = MainScreenAgentBridge.current;
+    if (main == null) throw StateError('The main screen is not open (no profile chosen yet?).');
+    final tab = _screenTabs[name];
+    if (tab == null) throw ArgumentError('No section "$name".');
+    final shown = [for (final t in main.agentVisibleTabs) _tabName(t)];
+    if (!main.agentVisibleTabs.contains(tab)) throw StateError('"$name" is not shown now. Shown: ${shown.join(', ')}.');
+    // A page or the player over the main screen would hide the section.
+    final root = _rootContext();
+    final rootNavigator = root != null && root.mounted ? Navigator.maybeOf(root, rootNavigator: true) : null;
+    rootNavigator?.popUntil((route) => route.isFirst);
+    profileNavigationRegistry.navigator?.popUntil((route) => route.isFirst);
+    main.agentSelectTab(tab);
+    await WidgetsBinding.instance.endOfFrame;
+    return {'screen': _tabName(main.agentCurrentTab), 'shown': shown, ...screenInfo()};
+  }
+
+  static String _normalise(String text) => text.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+
+  /// On-screen accessibility nodes whose text matches [text], in screen order.
+  /// Whole-line matches win; partial ones count only when there are none.
+  static List<_TextMatch> _findText(String text, {required bool exact}) {
+    final wanted = _normalise(text);
+    if (wanted.isEmpty) throw ArgumentError('text is empty.');
+    final whole = <_TextMatch>[];
+    final partial = <_TextMatch>[];
+    for (final view in RendererBinding.instance.renderViews) {
+      final owner = view.owner?.semanticsOwner;
+      final root = owner?.rootSemanticsNode;
+      if (owner == null || root == null) continue;
+      final ratio = view.flutterView.devicePixelRatio;
+      void walk(SemanticsNode node, Matrix4 parent) {
+        final transform = node.transform == null ? parent : (parent.clone()..multiply(node.transform!));
+        final data = node.getSemanticsData();
+        if (!node.isInvisible && !data.flagsCollection.isHidden) {
+          final lines = [
+            ...data.label.split('\n'),
+            if (data.value.isNotEmpty) data.value,
+            if (data.tooltip.isNotEmpty) data.tooltip,
+          ].map(_normalise).where((l) => l.isNotEmpty).toList();
+          final all = _normalise([data.label, data.value].where((s) => s.isNotEmpty).join(' '));
+          if (lines.isNotEmpty) {
+            final r = MatrixUtils.transformRect(transform, node.rect);
+            final match = (
+              node: node,
+              owner: owner,
+              rect: Rect.fromLTRB(r.left / ratio, r.top / ratio, r.right / ratio, r.bottom / ratio),
+              text: [data.label, data.value].where((s) => s.isNotEmpty).join(' | '),
+            );
+            if (all == wanted || lines.contains(wanted)) {
+              whole.add(match);
+            } else if (!exact && (all.contains(wanted) || lines.any((l) => l.contains(wanted)))) {
+              partial.add(match);
+            }
+          }
+        }
+        node.visitChildren((child) {
+          walk(child, transform);
+          return true;
+        });
+      }
+
+      walk(root, Matrix4.identity());
+    }
+    int byPosition(_TextMatch a, _TextMatch b) {
+      final dy = (a.rect.top - b.rect.top).round();
+      return dy != 0 ? dy : (a.rect.left - b.rect.left).round();
+    }
+
+    return (whole.isNotEmpty ? whole : partial)..sort(byPosition);
+  }
+
+  /// ui.tap ([activate]) and ui.focus: finds the item by its text in the
+  /// accessibility tree (the one ui.read reads) instead of pressing arrow keys.
+  static Future<Map<String, dynamic>> actOnText(
+    String text, {
+    int? index,
+    bool exact = false,
+    required bool activate,
+  }) async {
+    final handle = SemanticsBinding.instance.ensureSemantics();
+    try {
+      WidgetsBinding.instance.scheduleFrame();
+      await WidgetsBinding.instance.endOfFrame;
+      final matches = _findText(text, exact: exact);
+      if (matches.isEmpty) throw StateError('Nothing on screen reads "$text"; ui.read lists what does.');
+      if (index == null && matches.length > 1) {
+        final listed = [for (final (i, m) in matches.indexed) '$i: ${m.text} ${_rect(m.rect)}'].join('; ');
+        throw StateError('${matches.length} items read "$text" - give index. $listed');
+      }
+      final i = index ?? 0;
+      if (i < 0 || i >= matches.length) throw ArgumentError('index must be 0 to ${matches.length - 1}.');
+      final match = matches[i];
+      final String did;
+      if (activate) {
+        // The text may sit on a child of the pressable node: look a few
+        // levels up, never further (a whole-screen tap target would be wrong).
+        SemanticsNode? target = match.node;
+        for (var up = 0; target != null && up < 3; up++) {
+          if (target.getSemanticsData().hasAction(SemanticsAction.tap)) break;
+          target = target.parent;
+        }
+        if (target == null || !target.getSemanticsData().hasAction(SemanticsAction.tap)) {
+          throw StateError('"${match.text}" can\'t be pressed; ui.focus moves focus to it instead.');
+        }
+        match.owner.performAction(target.id, SemanticsAction.tap);
+        did = 'tapped';
+      } else {
+        final node = _focusNodeAt(match.rect.center);
+        if (node == null) throw StateError('"${match.text}" can\'t take focus.');
+        node.requestFocus();
+        did = 'focused';
+      }
+      await WidgetsBinding.instance.endOfFrame;
+      return {did: match.text, 'rect': _rect(match.rect), ...screenInfo()};
+    } finally {
+      handle.dispose();
+    }
+  }
+
+  /// The smallest focusable item covering [point] (logical pixels).
+  static FocusNode? _focusNodeAt(Offset point) {
+    FocusNode? best;
+    double? bestArea;
+    for (final node in FocusManager.instance.rootScope.descendants) {
+      if (node is FocusScopeNode || !node.canRequestFocus || node.context == null) continue;
+      Rect rect;
+      try {
+        rect = node.rect;
+      } catch (_) {
+        continue; // not laid out
+      }
+      if (!rect.contains(point)) continue;
+      final area = rect.width * rect.height;
+      if (bestArea == null || area < bestArea) {
+        best = node;
+        bestArea = area;
+      }
+    }
+    return best;
+  }
+
+  static Map<String, dynamic>? pairingCode() {
+    final pairing = PairingCodeHolder.current;
+    if (pairing == null) return null;
+    return {
+      'code': pairing.formatted,
+      'raw': pairing.code,
+      'device': pairing.device,
+      'expires_in_seconds': pairing.expiresAt.difference(DateTime.now()).inSeconds,
+    };
+  }
+
+  static Map<String, dynamic> pairStatus() {
+    Map<String, dynamic>? host;
+    try {
+      final remote = _rootRead<CompanionRemoteProvider>();
+      host = {
+        'server_running': remote.isHostServerRunning,
+        'paired': [
+          for (final p in remote.pairedRemotes)
+            {
+              'device': p.deviceName,
+              'platform': p.platform,
+              'id': p.clientIdentifier,
+              'paired_at': p.pairedAt.toIso8601String(),
+            },
+        ],
+      };
+    } catch (e) {
+      host = {'error': '$e'};
+    }
+    return {...host, 'pairing_request': pairingCode()};
+  }
+
   @visibleForTesting
   static void debugReset() {
     _rootContext = () => null;
     _announce = (_) {};
     playerLookup = null;
+    settingsPages = _defaultSettingsPages();
+    calibrationRoute = CalibrationScreen.route;
   }
 }

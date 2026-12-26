@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
+import '../../dev/agent_bridges.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_clear.dart';
@@ -114,7 +115,7 @@ class CalibrationScreen extends StatefulWidget {
   State<CalibrationScreen> createState() => _CalibrationScreenState();
 }
 
-class _CalibrationScreenState extends State<CalibrationScreen> {
+class _CalibrationScreenState extends State<CalibrationScreen> implements CalibrationAgentControl {
   late final CalibrationEnvironment _env = widget.environment ?? AppCalibrationEnvironment();
   late final CalibrationRemote _remote = widget.remote ?? CalibrationRemote.instance;
   late final ProjectorLink _realProjector = widget.projector ?? ProjectorLink.instance;
@@ -213,6 +214,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   @override
   void initState() {
     super.initState();
+    // Developer actions drive the wizard through this (PLAN_SHA_113).
+    CalibrationAgentBridge.current = this;
     final last = SettingsService.instance.read(SettingsService.lastCalibration);
     if (last != null) {
       final parts = last.target.split('|');
@@ -253,6 +256,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
 
   @override
   void dispose() {
+    if (identical(CalibrationAgentBridge.current, this)) CalibrationAgentBridge.current = null;
     _realProjector.state.removeListener(_onProjectorChanged);
     _simProjector?.state.removeListener(_onProjectorChanged);
     _remote.end();
@@ -931,11 +935,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     _runner?.cancel();
   }
 
-  Future<void> _use() async {
+  /// True when it was saved (the screen then closes).
+  Future<bool> _use() async {
     final model = _model;
     final lut = _lutPath;
     final before = _before;
-    if (model == null || lut == null || before == null) return;
+    if (model == null || lut == null || before == null) return false;
     // Saved for the picture mode the run measured (PLAN_SHA_105); without Home
     // Assistant, as the unnamed mode. If the projector is in another mode now
     // (changed with its own remote, which reaches Home Assistant late), the
@@ -943,7 +948,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     final mode = _runMode ?? _currentModeKey;
     if (_projector.known && mode.isNotEmpty && _projector.pictureMode != mode) {
       showErrorSnackBar(context, t.calibration.modes.changedByHand(mode: mode));
-      return;
+      return false;
     }
     await _storeForMode(
       mode: mode,
@@ -954,9 +959,10 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       meter: _meterName,
       reportPath: _reportPath,
     );
-    if (!mounted) return;
+    if (!mounted) return true;
     showSuccessSnackBar(context, t.calibration.modes.savedFor(mode: mode.isEmpty ? t.calibration.modes.unnamed : mode));
     Navigator.of(context).pop();
+    return true;
   }
 
   List<CalibrationWarning> get _warnings {
@@ -1034,19 +1040,22 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     );
   }
 
-  Future<void> _saveReport() async {
-    if (_before == null) return;
+  /// Returns the report's path, or null when it couldn't be saved.
+  Future<String?> _saveReport() async {
+    if (_before == null) return null;
     final stamp = (_started ?? DateTime.now()).toIso8601String().replaceAll(RegExp(r'[^0-9]'), '').substring(0, 12);
     try {
       final data = _reportData();
       final path = await _env.saveReport('calibration-report-$stamp.html', buildCalibrationReportHtml(data));
       await _env.saveReport('calibration-readings-$stamp.csv', buildCalibrationReadingsCsv(data));
-      if (!mounted) return;
+      if (!mounted) return path;
       setState(() => _reportPath = path);
       showSuccessSnackBar(context, t.calibration.report.saved(path: path));
+      return path;
     } catch (e) {
       appLogger.w('Calibration: report not saved', error: e);
       if (mounted) showErrorSnackBar(context, t.calibration.stopped(error: e.toString()));
+      return null;
     }
   }
 
@@ -1069,6 +1078,198 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       _backToChecklist();
     }
     return KeyEventResult.handled;
+  }
+
+  // ---- developer actions (PLAN_SHA_113) ----
+
+  void _requireStage(Set<_Stage> stages, String what) {
+    if (!stages.contains(_stage)) {
+      final where = stages.map((s) => s.name).join(' or ');
+      throw StateError('$what only works on $where; the wizard is on ${_stage.name}.');
+    }
+  }
+
+  Map<String, dynamic> get _agentSettings => {
+    'meter': _meterChoices.isEmpty ? null : _meterChoices[_meterIndex.clamp(0, _meterChoices.length - 1)],
+    'primaries': _primaries.name,
+    'gamma': _gamma.name,
+    'surround': _blackSurround ? 'black' : 'grey',
+    'patch_set': _set.name,
+    'patches': _set.patches.length,
+    'estimate_minutes': _set.estimate.inMinutes,
+    'greys_only': _greysOnly,
+    if (_modesKnown) 'modes': _modeChoice.name,
+  };
+
+  static Map<String, dynamic>? _agentReport(CalibrationReport? report) => report == null
+      ? null
+      : {
+          'avg_greys': _round(report.averageGreyError),
+          'avg_colours': _round(report.averageColourError),
+          'max': _round(report.maxError),
+        };
+
+  static double? _round(double v, [int digits = 2]) => v.isFinite ? double.parse(v.toStringAsFixed(digits)) : null;
+
+  @override
+  String get agentStage => _stage.name;
+
+  @override
+  Map<String, dynamic> agentStatus() {
+    final progress = _progress;
+    final reading = progress?.lastReading;
+    return {
+      'stage': _stage.name,
+      if (_stage == _Stage.checklist) 'meter_status': _meterStatus,
+      if (_stage == _Stage.setup || _stage == _Stage.checklist) 'settings': _agentSettings,
+      if (_stage == _Stage.running) ...{
+        'phase': _phase.name,
+        'settling': _settling,
+        'mode_run': ?_batchLabel,
+        'mode_step': ?_batchStep,
+        if (_installProgress case final p?) 'download_percent': (p * 100).round(),
+        if (_aim case final aim?) 'aim': {'window_percent': aim.windowPercent, 'steady': aim.steady, 'dim': aim.tooDim},
+        if (progress != null) ...{
+          'patch_index': progress.index + 1,
+          'patch_count': progress.count,
+          'patch_id': progress.patch.id,
+          'patch_name': _patchName(progress.patch),
+          'time_left_seconds': ?progress.timeLeft?.inSeconds,
+        },
+        if (reading != null) 'last_reading': {'Y': reading.y, 'x': _round(reading.cx, 4), 'y': _round(reading.cy, 4)},
+      },
+      'error': _error,
+    };
+  }
+
+  @override
+  Future<void> agentSkipChecklist() async {
+    _requireStage({_Stage.checklist}, 'Skipping the checklist');
+    await _finishChecklist();
+  }
+
+  @override
+  Map<String, dynamic> agentSetup({
+    String? primaries,
+    String? gamma,
+    bool? blackSurround,
+    String? patchSet,
+    bool? greysOnly,
+  }) {
+    _requireStage({_Stage.setup}, 'calibration.setup');
+    T pick<T extends Enum>(List<T> values, String name, String what) => values.firstWhere(
+      (v) => v.name == name,
+      orElse: () => throw ArgumentError('$what must be one of ${values.map((v) => v.name).join(', ')}.'),
+    );
+    setState(() {
+      if (primaries != null) _primaries = pick(CalibrationPrimaries.values, primaries, 'primaries');
+      if (gamma != null) _gamma = pick(CalibrationGamma.values, gamma, 'gamma');
+      if (blackSurround != null) _blackSurround = blackSurround;
+      if (patchSet != null) _set = pick(PatchSet.offered, patchSet, 'patch_set');
+      if (greysOnly != null) _greysOnly = greysOnly;
+    });
+    return _agentSettings;
+  }
+
+  @override
+  void agentStart() {
+    _requireStage({_Stage.setup}, 'calibration.start');
+    unawaited(_start());
+  }
+
+  @override
+  Map<String, dynamic> agentResult() {
+    _requireStage({_Stage.result, _Stage.summary}, 'calibration.result');
+    if (_stage == _Stage.summary) {
+      return {
+        'stage': 'summary',
+        'modes': [
+          for (final r in _batchResults)
+            {
+              'mode': r.mode,
+              'error': r.error,
+              'before': _agentReport(r.before),
+              'after': _agentReport(r.after),
+              'warnings': [for (final w in r.warnings) w.name],
+              'passed': r.passed,
+              'used': r.used,
+              'lut_path': r.lutPath,
+              'report_path': r.reportPath,
+            },
+        ],
+      };
+    }
+    final before = _before!;
+    final warnings = _warnings;
+    return {
+      'stage': 'result',
+      'meter': _meterName,
+      'target': _target.label,
+      'mode': _runMode,
+      'before': _agentReport(before),
+      'after': _agentReport(_after),
+      'white': _round(before.white, 1),
+      'black': _round(before.black, 4),
+      'contrast': before.contrast.isFinite ? before.contrast.round() : null,
+      'warnings': [for (final w in warnings) w.name],
+      'warnings_text': [for (final w in warnings) _warningText(w)],
+      'severe': warnings.any((w) => w.severe),
+      'correction': _lutKind.name,
+      'fell_back_to_greys': _fellBack,
+      'lut_path': _lutPath,
+      'report_path': _reportPath,
+      'patches': _patchCount,
+      'run_seconds': _runTime.inSeconds,
+    };
+  }
+
+  @override
+  Future<Map<String, dynamic>> agentUse() async {
+    _requireStage({_Stage.result, _Stage.summary}, 'calibration.use');
+    if (_stage == _Stage.summary) {
+      await _useAllThatPassed();
+      return {
+        'used': [
+          for (final r in _batchResults)
+            if (r.used) r.mode,
+        ],
+      };
+    }
+    final mode = _runMode ?? _currentModeKey;
+    final saved = await _use();
+    if (!saved) throw StateError('Not saved: the projector is no longer in "$mode", or there is no correction.');
+    return {'used': true, 'mode': mode};
+  }
+
+  @override
+  Future<Map<String, dynamic>> agentDiscard() async {
+    _requireStage({_Stage.result, _Stage.summary}, 'calibration.discard');
+    if (_stage == _Stage.summary) {
+      final deleted = [
+        for (final r in _batchResults)
+          if (!r.used && r.lutPath != null) r.lutPath!,
+      ];
+      await _finishSummary();
+      return {'deleted': deleted};
+    }
+    final lut = _lutPath;
+    await _discard();
+    return {
+      'deleted': [?lut],
+    };
+  }
+
+  @override
+  Future<String?> agentSaveReport() async {
+    _requireStage({_Stage.result}, 'calibration.save_report');
+    final path = await _saveReport();
+    if (path == null) throw StateError('The report could not be saved (see log.tail).');
+    return path;
+  }
+
+  @override
+  void agentRefresh() {
+    if (mounted) setState(() {});
   }
 
   // ---- views ----

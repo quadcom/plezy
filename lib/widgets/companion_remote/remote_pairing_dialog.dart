@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
+import '../../dev/agent_bridges.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/companion_remote/remote_pairing.dart';
 import '../dialog_action_button.dart';
@@ -40,11 +41,21 @@ class _RemotePairingDialogState extends State<RemotePairingDialog> {
   void initState() {
     super.initState();
     widget.pending.addListener(_onPendingChanged);
+    // Developer actions read the code from here (companion.pairing_code), so
+    // a pairing can be finished without looking at the screen (PLAN_SHA_113).
+    final pairing = widget.pairing;
+    PairingCodeHolder.current = (
+      code: pairing.code,
+      formatted: RemotePairingCrypto.formatCode(pairing.code),
+      device: pairing.deviceName,
+      expiresAt: pairing.expiresAt,
+    );
   }
 
   @override
   void dispose() {
     widget.pending.removeListener(_onPendingChanged);
+    if (PairingCodeHolder.current?.code == widget.pairing.code) PairingCodeHolder.current = null;
     super.dispose();
   }
 
