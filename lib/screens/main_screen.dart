@@ -1278,6 +1278,10 @@ class _MainScreenState extends State<MainScreen>
       case RemoteButtonPressed.netflix:
         await _callRemoteButtonUrl(SettingsService.remoteNetflixButtonUrl, 'Netflix');
         _setRemoteAway(false);
+      case RemoteButtonPressed.power:
+        // Works while "away" too, so the theater can be switched off from the
+        // SHIELD side; Home Assistant toggles the room (one POST per press).
+        await _callRemoteButtonUrl(SettingsService.remotePowerButtonUrl, 'Power');
       case RemoteButtonPressed.home:
         if (_remoteAway) return;
         if (ModalRoute.of(context)?.isCurrent != true) {

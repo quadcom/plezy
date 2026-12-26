@@ -950,6 +950,12 @@ class SettingsService extends BaseSharedPreferencesService {
   static const remoteYoutubeButtonUrl = StringPref('remote_youtube_button_url', defaultValue: '');
   static const remoteNetflixButtonUrl = StringPref('remote_netflix_button_url', defaultValue: '');
 
+  /// Windows: the URL Plezy POSTs to when the remote's Power button is pressed
+  /// (Adrian 2026-12-26: "the power button [must] power up the theater
+  /// components just like the shield does"); a Home Assistant webhook that
+  /// toggles the theater. Empty = the button does nothing.
+  static const remotePowerButtonUrl = StringPref('remote_power_button_url', defaultValue: '');
+
   /// Windows: send the TV remote's Volume +, Volume - and Mute to an Onkyo /
   /// Integra receiver over the network (eISCP) instead of Windows' own volume
   /// (PLAN_SHA_100). Off until turned on and [receiverAddress] is set.
@@ -1675,6 +1681,7 @@ class SettingsService extends BaseSharedPreferencesService {
     voiceSpeechModel,
     remoteYoutubeButtonUrl,
     remoteNetflixButtonUrl,
+    remotePowerButtonUrl,
     receiverVolumeEnabled,
     receiverAddress,
     receiverPort,
