@@ -110,8 +110,19 @@ class CalibrationRunner {
     required this.display,
     this.settle = const Duration(milliseconds: 1200),
     this.maxReads = 3,
+    this.singleReadGrid = false,
     this.log,
   });
+
+  /// The wait before reading a new patch: [settle] by default; projectors with
+  /// dimming off show a new picture at once (Amendment 13), and the agree check
+  /// re-reads a patch that wasn't steady.
+  static const projectorSettle = Duration(milliseconds: 500);
+
+  /// Colour-map grid patches are read once (Amendment 13): their two readings
+  /// agreed to ~0.1% on the theater run and the map smooths across neighbours;
+  /// greys, primaries, checker colours and the verify pass keep two.
+  final bool singleReadGrid;
 
   final CalibrationMeter meter;
   final PatchDisplay display;
@@ -144,7 +155,8 @@ class CalibrationRunner {
     meter.onPatch(signal, window);
     await Future<void>.delayed(settle);
     final reads = <Xyz>[];
-    for (var i = 0; i < maxReads; i++) {
+    final limit = singleReadGrid && patch.kind == PatchKind.grid ? 1 : maxReads;
+    for (var i = 0; i < limit; i++) {
       _check();
       final xyz = await meter.read();
       reads.add(xyz);

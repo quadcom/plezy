@@ -484,7 +484,13 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       await stage.close();
       return;
     }
-    final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d);
+    final runner = CalibrationRunner(
+      meter: meter,
+      display: stage,
+      log: appLogger.d,
+      settle: _blackSurround ? CalibrationRunner.projectorSettle : const Duration(milliseconds: 1200),
+      singleReadGrid: true,
+    );
     setState(() {
       _patchStage = stage;
       _runner = runner;
@@ -836,8 +842,12 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       return;
     }
     final white = model.maxD65White;
-    final runner = CalibrationRunner(meter: meter, display: stage, log: appLogger.d)
-      ..appliedCorrection = simulated ? (rgb) => correctSignal(model, _target, rgb, white: white) : null;
+    final runner = CalibrationRunner(
+      meter: meter,
+      display: stage,
+      log: appLogger.d,
+      settle: _blackSurround ? CalibrationRunner.projectorSettle : const Duration(milliseconds: 1200),
+    )..appliedCorrection = simulated ? (rgb) => correctSignal(model, _target, rgb, white: white) : null;
     setState(() {
       _patchStage = stage;
       _runner = runner;

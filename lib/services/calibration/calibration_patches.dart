@@ -167,7 +167,12 @@ enum PatchSet {
 
   /// Rough length, for the set-up screen: the meter is slower on dark patches,
   /// and each patch is read at least twice (Amendment 5).
-  Duration get estimate => Duration(seconds: (patches.length * 9.5).round() + 40);
+  /// Grid patches are read once on a projector (Amendment 13): about 5 s.
+  Duration get estimate {
+    final all = patches;
+    final grid = all.where((p) => p.kind == PatchKind.grid).length;
+    return Duration(seconds: ((all.length - grid) * 8.5 + grid * 5).round() + 40);
+  }
 }
 
 /// Grid point [i] of [n] as an 8-bit code (0 and 255 at the ends).

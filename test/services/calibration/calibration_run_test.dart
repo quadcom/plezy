@@ -266,6 +266,21 @@ void main() {
     });
   });
 
+  test('grid patches are read once when asked, every other patch still twice (Amendment 13)', () async {
+    final meter = _SequenceMeter([Xyz.fromxyY(d65x, d65y, 50)]);
+    final runner = CalibrationRunner(
+      meter: meter,
+      display: _RecordingDisplay(),
+      settle: Duration.zero,
+      singleReadGrid: true,
+    );
+    final grid = gridPatches(5).take(3).toList();
+    await runner.measure([...grid, PatchSet.quick.patches.first], 25);
+    expect(meter.count, 3 + 2);
+    expect(CalibrationRunner.projectorSettle, lessThan(const Duration(milliseconds: 1200)));
+    expect(PatchSet.map7.estimate, lessThan(const Duration(minutes: 50)));
+  });
+
   group('two readings per patch (Amendment 5)', () {
     final white = Xyz.fromxyY(d65x, d65y, 100);
     test('readings agree within 2% luminance and 0.003 in x and y', () {
