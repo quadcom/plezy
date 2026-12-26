@@ -1493,7 +1493,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         : aim.tooDim
         ? t.calibration.aimDim
         : t.calibration.aimPassed(percent: aim.windowPercent);
-    const style = TextStyle(fontSize: 17, color: Color(0xFF8A8F99));
+    // Dim on purpose (Adrian 2026-12-26): the status line is the only other light on screen while the meter reads,
+    // so it stays a dark grey on black - still readable in a dark theater (Amendment 13).
+    const style = TextStyle(fontSize: 17, color: calStatusText);
     return Focus(
       focusNode: _runningFocus,
       autofocus: true,
@@ -1530,7 +1532,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
             bottom: 0,
             child: Container(
               height: 64,
-              color: const Color(0x99000000),
+              color: Colors.black,
               padding: const EdgeInsets.symmetric(horizontal: 28),
               child: Row(
                 children: [
@@ -1547,8 +1549,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     child: LinearProgressIndicator(
                       value: fraction,
                       minHeight: 6,
-                      backgroundColor: calLine,
-                      color: const Color(0xFFBFC3CA),
+                      backgroundColor: const Color(0xFF15161A),
+                      color: calStatusText,
                     ),
                   ),
                   const SizedBox(width: 24),
@@ -2053,3 +2055,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
 
 /// How a correction was built (auto-calibration.md Amendments 11, 12).
 enum _LutKind { matrix, colourMap, greysOnly }
+
+/// The running screen's status line and progress bar: dark grey, so it adds as
+/// little light as possible while the meter reads (Amendment 13).
+const Color calStatusText = Color(0xFF4A4E57);
