@@ -115,9 +115,11 @@ class CalibrationRunner {
   });
 
   /// The wait before reading a new patch: [settle] by default; projectors with
-  /// dimming off show a new picture at once (Amendment 13), and the agree check
-  /// re-reads a patch that wasn't steady.
-  static const projectorSettle = Duration(milliseconds: 500);
+  /// dimming off show a new picture quickly (Amendment 13), and the agree check
+  /// re-reads a patch that wasn't steady. 1 s, not 0.5 s (Amendment 14): grid
+  /// patches are read once, so nothing would catch a reading that started
+  /// while the projector was still changing.
+  static const projectorSettle = Duration(seconds: 1);
 
   /// Colour-map grid patches are read once (Amendment 13): their two readings
   /// agreed to ~0.1% on the theater run and the map smooths across neighbours;

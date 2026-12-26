@@ -167,11 +167,13 @@ enum PatchSet {
 
   /// Rough length, for the set-up screen: the meter is slower on dark patches,
   /// and each patch is read at least twice (Amendment 5).
-  /// Grid patches are read once on a projector (Amendment 13): about 5 s.
+  /// Grid patches are read once on a projector (Amendment 13). Times are from
+  /// the theater's 7x7x7 run on 2026-12-26 plus the 1 s settle (Amendment 14):
+  /// about 8.5 s a grid patch, 9 s for the rest.
   Duration get estimate {
     final all = patches;
     final grid = all.where((p) => p.kind == PatchKind.grid).length;
-    return Duration(seconds: ((all.length - grid) * 8.5 + grid * 5).round() + 40);
+    return Duration(seconds: ((all.length - grid) * 9 + grid * 8.5).round() + 40);
   }
 }
 

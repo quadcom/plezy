@@ -277,8 +277,8 @@ void main() {
     final grid = gridPatches(5).take(3).toList();
     await runner.measure([...grid, PatchSet.quick.patches.first], 25);
     expect(meter.count, 3 + 2);
-    expect(CalibrationRunner.projectorSettle, lessThan(const Duration(milliseconds: 1200)));
-    expect(PatchSet.map7.estimate, lessThan(const Duration(minutes: 50)));
+    expect(CalibrationRunner.projectorSettle, const Duration(seconds: 1));
+    expect(PatchSet.map7.estimate, lessThan(const Duration(minutes: 70)));
   });
 
   group('two readings per patch (Amendment 5)', () {
