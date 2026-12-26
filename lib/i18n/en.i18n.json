@@ -2674,6 +2674,7 @@
       "checkAgain": "Check again",
       "tripodWhy": "The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.",
       "warmWhy": "Brightness and colour drift while the laser warms up.",
+      "projectorOnFor": "Home Assistant says the projector has been on for ${minutes} min",
       "presetTitle": "Pick the picture mode you watch films in",
       "presetWhy": "A calibration only fits the mode it was measured in. Reference is a good start. Don't change it until the run ends.",
       "dynamicTitle": "Laser dimming off",

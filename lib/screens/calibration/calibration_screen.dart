@@ -1329,6 +1329,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
               projectorOff: _projector.projectorOff,
               // PLAN_SHA_109 Amendment 1: clear from the first page.
               extraActions: _clearButtons(),
+              projectorOnFor: _projector.known ? _projector.state.value?.onFor(DateTime.now()) : null,
             ),
             _Stage.setup => _buildSetup(context),
             _Stage.running => _buildRunning(context),
@@ -1597,7 +1598,14 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
                     const SizedBox(height: 14),
                     CalibrationTip(text: t.calibration.tipTripod),
                     CalibrationTip(text: t.calibration.tipDark),
-                    CalibrationTip(text: t.calibration.tipWarm, warn: true),
+                    // Home Assistant's on-time turns the warm-up reminder into a check (PLAN_PLZ_04).
+                    switch (_projector.known ? _projector.state.value?.onFor(DateTime.now()) : null) {
+                      final on? => CalibrationTip(
+                        text: t.calibration.checklist.projectorOnFor(minutes: on.inMinutes),
+                        warn: on < CalibrationChecklist.warmUp,
+                      ),
+                      null => CalibrationTip(text: t.calibration.tipWarm, warn: true),
+                    },
                     CalibrationTip(text: t.calibration.tipProjector, warn: true),
                     CalibrationTip(text: toolLine, warn: _toolReady != true),
                     if (_projector.projectorOff) CalibrationTip(text: t.calibration.modes.projectorOff, warn: true),

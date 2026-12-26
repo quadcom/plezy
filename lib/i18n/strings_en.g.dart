@@ -8517,6 +8517,9 @@ class Translations$calibration$checklist$en {
 	/// en: 'Brightness and colour drift while the laser warms up.'
 	String get warmWhy => 'Brightness and colour drift while the laser warms up.';
 
+	/// en: 'Home Assistant says the projector has been on for ${minutes} min'
+	String projectorOnFor({required Object minutes}) => 'Home Assistant says the projector has been on for ${minutes} min';
+
 	/// en: 'Pick the picture mode you watch films in'
 	String get presetTitle => 'Pick the picture mode you watch films in';
 
@@ -11226,6 +11229,7 @@ extension on Translations {
 			'calibration.checklist.checkAgain' => 'Check again',
 			'calibration.checklist.tripodWhy' => 'The meter should see the screen the way you do. Keep it out of the light beam so it casts no shadow.',
 			'calibration.checklist.warmWhy' => 'Brightness and colour drift while the laser warms up.',
+			'calibration.checklist.projectorOnFor' => ({required Object minutes}) => 'Home Assistant says the projector has been on for ${minutes} min',
 			'calibration.checklist.presetTitle' => 'Pick the picture mode you watch films in',
 			'calibration.checklist.presetWhy' => 'A calibration only fits the mode it was measured in. Reference is a good start. Don\'t change it until the run ends.',
 			'calibration.checklist.dynamicTitle' => 'Laser dimming off',

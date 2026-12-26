@@ -10,7 +10,15 @@ import '../settings_service.dart';
 /// whether the projector answers at all.
 @immutable
 class ProjectorState {
-  const ProjectorState({this.pictureMode, this.pictureModes = const [], this.dynamicControl, this.connected = true});
+  const ProjectorState({
+    this.pictureMode,
+    this.pictureModes = const [],
+    this.dynamicControl,
+    this.connected = true,
+    this.poweredOnAt,
+    this.lightSourceHours,
+    this.operatingHours,
+  });
 
   /// The picture mode in use, or null when the projector doesn't say (off).
   final String? pictureMode;
@@ -23,6 +31,23 @@ class ProjectorState {
 
   /// False when Home Assistant can't reach the projector (it is off).
   final bool connected;
+
+  /// When the projector last turned on, by Home Assistant (null when off or not
+  /// sent). An HA restart can only move it later, so a warm-up check from it can
+  /// be late, never early (HAOS, 2026-12-26; ha-plezy PLAN_PLZ_04).
+  final DateTime? poweredOnAt;
+
+  /// The laser's hours and the projector's own, when Home Assistant knows them.
+  final int? lightSourceHours;
+  final int? operatingHours;
+
+  /// How long the projector has been on at [now], or null when unknown.
+  Duration? onFor(DateTime now) {
+    final since = poweredOnAt;
+    if (since == null || !connected) return null;
+    final d = now.toUtc().difference(since.toUtc());
+    return d.isNegative ? Duration.zero : d;
+  }
 
   /// `{pictureMode, pictureModes, dynamicControl, connected}`; unknown keys are
   /// ignored, so Home Assistant can send more later.
@@ -39,6 +64,9 @@ class ProjectorState {
       pictureModes: modes is List ? [for (final m in modes) ?text(m)] : const [],
       dynamicControl: text(data['dynamicControl']),
       connected: data['connected'] != false,
+      poweredOnAt: DateTime.tryParse(data['poweredOnAt']?.toString() ?? '')?.toUtc(),
+      lightSourceHours: (data['lightSourceHours'] as num?)?.toInt(),
+      operatingHours: (data['operatingHours'] as num?)?.toInt(),
     );
   }
 
@@ -47,6 +75,9 @@ class ProjectorState {
     'pictureModes': pictureModes,
     'dynamicControl': dynamicControl,
     'connected': connected,
+    'poweredOnAt': poweredOnAt?.toIso8601String(),
+    'lightSourceHours': lightSourceHours,
+    'operatingHours': operatingHours,
   };
 
   @override
@@ -55,10 +86,21 @@ class ProjectorState {
       other.pictureMode == pictureMode &&
       listEquals(other.pictureModes, pictureModes) &&
       other.dynamicControl == dynamicControl &&
-      other.connected == connected;
+      other.connected == connected &&
+      other.poweredOnAt == poweredOnAt &&
+      other.lightSourceHours == lightSourceHours &&
+      other.operatingHours == operatingHours;
 
   @override
-  int get hashCode => Object.hash(pictureMode, Object.hashAll(pictureModes), dynamicControl, connected);
+  int get hashCode => Object.hash(
+    pictureMode,
+    Object.hashAll(pictureModes),
+    dynamicControl,
+    connected,
+    poweredOnAt,
+    lightSourceHours,
+    operatingHours,
+  );
 
   @override
   String toString() => 'ProjectorState($pictureMode of $pictureModes, dc=$dynamicControl, connected=$connected)';

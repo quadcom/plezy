@@ -58,7 +58,16 @@ class CalibrationChecklist extends StatefulWidget {
     this.projectorMode,
     this.projectorOff = false,
     this.extraActions = const [],
+    this.projectorOnFor,
   });
+
+  /// How long the projector has been on, from Home Assistant (ha-plezy
+  /// PLAN_PLZ_04 `poweredOnAt`); null when unknown. 30 minutes or more ticks
+  /// "Projector on for at least 30 minutes" by itself.
+  final Duration? projectorOnFor;
+
+  /// The warm-up the Sony needs before readings hold still.
+  static const warmUp = Duration(minutes: 30);
 
   /// More buttons after Cancel: Clear calibration (PLAN_SHA_109 Amendment 1,
   /// on this first page so a calibration can be cleared without the steps).
@@ -125,6 +134,19 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
     super.initState();
     _projector.addListener(_onProjector);
     _applyProjector(_projector.value);
+    _applyWarm();
+  }
+
+  /// Home Assistant's on-time ticks the warm-up item once it reaches 30 minutes,
+  /// and unticks it when it says the projector came on more recently.
+  void _applyWarm() {
+    final on = widget.projectorOnFor;
+    if (on == null) return;
+    if (on >= CalibrationChecklist.warmUp) {
+      _ticked.add(CalibrationChecklistItem.warm);
+    } else {
+      _ticked.remove(CalibrationChecklistItem.warm);
+    }
   }
 
   @override
@@ -179,6 +201,7 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
     if (widget.meterFound && !oldWidget.meterFound) {
       setState(() => _ticked.add(CalibrationChecklistItem.meter));
     }
+    if (oldWidget.projectorOnFor != widget.projectorOnFor) _applyWarm();
   }
 
   void _toggle(CalibrationChecklistItem item) {
@@ -248,7 +271,16 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                   ),
                   item(CalibrationChecklistItem.tripod, t.calibration.tipTripod, c.tripodWhy),
                   _Heading(c.groupProjector),
-                  item(CalibrationChecklistItem.warm, t.calibration.tipWarm, c.warmWhy),
+                  item(
+                    CalibrationChecklistItem.warm,
+                    t.calibration.tipWarm,
+                    c.warmWhy,
+                    status: switch (widget.projectorOnFor) {
+                      final on? => c.projectorOnFor(minutes: on.inMinutes),
+                      null => null,
+                    },
+                    statusWarn: (widget.projectorOnFor ?? CalibrationChecklist.warmUp) < CalibrationChecklist.warmUp,
+                  ),
                   item(
                     CalibrationChecklistItem.preset,
                     c.presetTitle,
