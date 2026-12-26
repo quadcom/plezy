@@ -669,36 +669,48 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
               SizedBox(
                 height: posterHeight != null ? 2 : context.settingsRead(SettingsService.gridSpacing).posterTitleGap,
               ),
-              if (widget.onTap == null && item is MediaItem && !_impliesShowTitle(item) && _hasClickableTitle(item))
-                _ClickableText(
-                  text: item.displayTitle,
-                  style: const TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1),
-                  onTap: () => _navigateToFocusedDetail(context, item, isOffline: widget.isOffline),
-                )
-              else
-                ExcludeSemantics(
-                  child: Text(
-                    switch (item) {
-                      MediaPlaylist(:final title) => title,
-                      final MediaItem episode when _impliesShowTitle(episode) => episode.title ?? episode.displayTitle,
-                      _ => (item as MediaItem).displayTitle,
-                    },
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    style: const TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1),
-                  ),
+              _CardLabelText(
+                child: Column(
+                  mainAxisSize: .min,
+                  crossAxisAlignment: .start,
+                  children: [
+                    if (widget.onTap == null &&
+                        item is MediaItem &&
+                        !_impliesShowTitle(item) &&
+                        _hasClickableTitle(item))
+                      _ClickableText(
+                        text: item.displayTitle,
+                        style: const TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1),
+                        onTap: () => _navigateToFocusedDetail(context, item, isOffline: widget.isOffline),
+                      )
+                    else
+                      ExcludeSemantics(
+                        child: Text(
+                          switch (item) {
+                            MediaPlaylist(:final title) => title,
+                            final MediaItem episode when _impliesShowTitle(episode) =>
+                              episode.title ?? episode.displayTitle,
+                            _ => (item as MediaItem).displayTitle,
+                          },
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: const TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1),
+                        ),
+                      ),
+                    if (item is MediaPlaylist)
+                      _MediaCardHelpers.buildPlaylistMeta(context, item)
+                    else if (item is MediaItem)
+                      _MediaCardHelpers.buildMetadataSubtitle(
+                        context,
+                        item,
+                        isOffline: widget.isOffline,
+                        enableDetailLinks: widget.onTap == null,
+                        showTitleImplied: _impliesShowTitle(item),
+                        catalogItem: _catalogItem,
+                      ),
+                  ],
                 ),
-              if (item is MediaPlaylist)
-                _MediaCardHelpers.buildPlaylistMeta(context, item)
-              else if (item is MediaItem)
-                _MediaCardHelpers.buildMetadataSubtitle(
-                  context,
-                  item,
-                  isOffline: widget.isOffline,
-                  enableDetailLinks: widget.onTap == null,
-                  showTitleImplied: _impliesShowTitle(item),
-                  catalogItem: _catalogItem,
-                ),
+              ),
             ],
           ),
         ),
@@ -707,6 +719,23 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
   }
 
   bool _impliesShowTitle(MediaItem item) => widget.showTitleImplied && item.isEpisode;
+}
+
+/// Card title/caption lines use a tight line height (1.1). Flutter clips a
+/// one-line Text to its box only once it is shortened with "...", and with the
+/// line height applied to the last descent the box ends above the tails of
+/// g/y/p, so shortened titles lost them ("Bringing" read "Bringinq" on the
+/// theater projector, PLAN_SHA_108). Keeping the font's own descent on the last
+/// line grows each line by under a pixel and keeps the tails.
+class _CardLabelText extends StatelessWidget {
+  const _CardLabelText({required this.child});
+
+  final Widget child;
+
+  static const behavior = TextHeightBehavior(applyHeightToLastDescent: false);
+
+  @override
+  Widget build(BuildContext context) => DefaultTextHeightBehavior(textHeightBehavior: behavior, child: child);
 }
 
 class _MediaCardList extends StatelessWidget {
@@ -890,122 +919,124 @@ class _MediaCardList extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  mainAxisAlignment: .start,
-                  children: [
-                    if (enableDetailLinks && item is MediaItem && _hasClickableTitle(item as MediaItem))
-                      _ClickableText(
-                        text: (item as MediaItem).displayTitle,
-                        style: TextStyle(fontWeight: .w600, fontSize: _titleFontSize, height: 1.2),
-                        onTap: () => _navigateToFocusedDetail(context, item as MediaItem, isOffline: isOffline),
-                      )
-                    else
-                      ExcludeSemantics(
-                        child: Text(
-                          _displayTitle(),
-                          maxLines: 2,
-                          overflow: .ellipsis,
+                child: _CardLabelText(
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    mainAxisAlignment: .start,
+                    children: [
+                      if (enableDetailLinks && item is MediaItem && _hasClickableTitle(item as MediaItem))
+                        _ClickableText(
+                          text: (item as MediaItem).displayTitle,
                           style: TextStyle(fontWeight: .w600, fontSize: _titleFontSize, height: 1.2),
-                        ),
-                      ),
-                    const SizedBox(height: 4),
-                    if (metadataLine.isNotEmpty) ...[
-                      ExcludeSemantics(
-                        child: Text(
-                          metadataLine,
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: tokens(context).textMuted.withValues(alpha: 0.9),
-                            fontSize: _metadataFontSize,
-                            fontWeight: .w500,
+                          onTap: () => _navigateToFocusedDetail(context, item as MediaItem, isOffline: isOffline),
+                        )
+                      else
+                        ExcludeSemantics(
+                          child: Text(
+                            _displayTitle(),
+                            maxLines: 2,
+                            overflow: .ellipsis,
+                            style: TextStyle(fontWeight: .w600, fontSize: _titleFontSize, height: 1.2),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                    ],
-                    if (item is MediaItem &&
-                        (item as MediaItem).isEpisode &&
-                        (item as MediaItem).parentIndex != null &&
-                        (item as MediaItem).parentId != null) ...[
-                      _buildEpisodeSubtitleRow(
-                        context,
-                        item as MediaItem,
-                        style: _subtitleStyle(context),
-                        enableDetailLinks: enableDetailLinks,
-                        isOffline: isOffline,
-                      ),
                       const SizedBox(height: 4),
-                    ] else if (subtitle != null) ...[
-                      ExcludeSemantics(
-                        child: Text(subtitle, maxLines: 1, overflow: .ellipsis, style: _subtitleStyle(context)),
-                      ),
-                      const SizedBox(height: 4),
-                    ],
-                    if (!(item is MediaItem &&
-                            SettingsService.instance.read(SettingsService.hideSpoilers) &&
-                            (item as MediaItem).shouldHideSpoiler) &&
-                        _summary() != null) ...[
-                      ExcludeSemantics(
-                        child: Text(
-                          _summary()!,
-                          // The wide episode thumb makes the shortest list
-                          // row: the source line below must not grow it, so
-                          // it trades the summary's last line instead (#1970).
-                          maxLines: _showsSource && _cardShape() == CardShape.wide
-                              ? (_summaryMaxLines > 1 ? _summaryMaxLines - 1 : 1)
-                              : _summaryMaxLines,
-                          overflow: .ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: tokens(context).textMuted.withValues(alpha: 0.7),
-                            fontSize: _summaryFontSize,
-                            height: 1.3,
-                          ),
-                        ),
-                      ),
-                    ],
-                    if (_showsSource) ...[
-                      const SizedBox(height: 4),
-                      ExcludeSemantics(
-                        child: Row(
-                          children: [
-                            // The row centers the badge on the text's line
-                            // box (~0.38em above baseline), but server and
-                            // library names are lowercase-heavy, so their
-                            // optical mass is the x-height band centered
-                            // ~0.26em above baseline — the badge reads as
-                            // floating high. Paint it that ~0.11em lower;
-                            // Transform leaves layout (and the episode
-                            // summary-line trade) untouched.
-                            Transform.translate(
-                              offset: Offset(0, _metadataFontSize * 0.115),
-                              child: BackendBadge(
-                                backend: (item as MediaItem).backend,
-                                size: _metadataFontSize + 2,
-                                color: tokens(context).textMuted.withValues(alpha: 0.6),
-                              ),
+                      if (metadataLine.isNotEmpty) ...[
+                        ExcludeSemantics(
+                          child: Text(
+                            metadataLine,
+                            maxLines: 1,
+                            overflow: .ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: tokens(context).textMuted.withValues(alpha: 0.9),
+                              fontSize: _metadataFontSize,
+                              fontWeight: .w500,
                             ),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                [?(item as MediaItem).serverName, ?libraryName].join(' • '),
-                                maxLines: 1,
-                                overflow: .ellipsis,
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                      ],
+                      if (item is MediaItem &&
+                          (item as MediaItem).isEpisode &&
+                          (item as MediaItem).parentIndex != null &&
+                          (item as MediaItem).parentId != null) ...[
+                        _buildEpisodeSubtitleRow(
+                          context,
+                          item as MediaItem,
+                          style: _subtitleStyle(context),
+                          enableDetailLinks: enableDetailLinks,
+                          isOffline: isOffline,
+                        ),
+                        const SizedBox(height: 4),
+                      ] else if (subtitle != null) ...[
+                        ExcludeSemantics(
+                          child: Text(subtitle, maxLines: 1, overflow: .ellipsis, style: _subtitleStyle(context)),
+                        ),
+                        const SizedBox(height: 4),
+                      ],
+                      if (!(item is MediaItem &&
+                              SettingsService.instance.read(SettingsService.hideSpoilers) &&
+                              (item as MediaItem).shouldHideSpoiler) &&
+                          _summary() != null) ...[
+                        ExcludeSemantics(
+                          child: Text(
+                            _summary()!,
+                            // The wide episode thumb makes the shortest list
+                            // row: the source line below must not grow it, so
+                            // it trades the summary's last line instead (#1970).
+                            maxLines: _showsSource && _cardShape() == CardShape.wide
+                                ? (_summaryMaxLines > 1 ? _summaryMaxLines - 1 : 1)
+                                : _summaryMaxLines,
+                            overflow: .ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: tokens(context).textMuted.withValues(alpha: 0.7),
+                              fontSize: _summaryFontSize,
+                              height: 1.3,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (_showsSource) ...[
+                        const SizedBox(height: 4),
+                        ExcludeSemantics(
+                          child: Row(
+                            children: [
+                              // The row centers the badge on the text's line
+                              // box (~0.38em above baseline), but server and
+                              // library names are lowercase-heavy, so their
+                              // optical mass is the x-height band centered
+                              // ~0.26em above baseline — the badge reads as
+                              // floating high. Paint it that ~0.11em lower;
+                              // Transform leaves layout (and the episode
+                              // summary-line trade) untouched.
+                              Transform.translate(
+                                offset: Offset(0, _metadataFontSize * 0.115),
+                                child: BackendBadge(
+                                  backend: (item as MediaItem).backend,
+                                  size: _metadataFontSize + 2,
                                   color: tokens(context).textMuted.withValues(alpha: 0.6),
-                                  fontSize: _metadataFontSize,
-                                  // Matches the summary line it replaces on
-                                  // wide rows, keeping the trade height-neutral.
-                                  height: 1.3,
                                 ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  [?(item as MediaItem).serverName, ?libraryName].join(' • '),
+                                  maxLines: 1,
+                                  overflow: .ellipsis,
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: tokens(context).textMuted.withValues(alpha: 0.6),
+                                    fontSize: _metadataFontSize,
+                                    // Matches the summary line it replaces on
+                                    // wide rows, keeping the trade height-neutral.
+                                    height: 1.3,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],

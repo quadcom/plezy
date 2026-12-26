@@ -542,6 +542,53 @@ void main() {
     expect(headerText.style?.color, theme.colorScheme.onSurface);
   });
 
+  testWidgets('next row peek fades into the page at the bottom edge (PLAN_SHA_108)', (tester) async {
+    final serverManager = MultiServerManager();
+    final theme = monoTheme(dark: true);
+    MediaHub hub(String id) => MediaHub(
+      id: id,
+      title: 'Hub $id',
+      type: 'movie',
+      items: [testMediaItem(id: '${id}_m', kind: MediaKind.movie, title: 'Movie $id')],
+      size: 1,
+    );
+
+    bool isPeekFade(RasterizedGradient g) =>
+        g.gradient.colors.length == 3 && g.gradient.colors.last == theme.scaffoldBackgroundColor;
+
+    Future<Iterable<RasterizedGradient>> pump(List<MediaHub> hubs) async {
+      await tester.pumpWidget(
+        ChangeNotifierProvider<MultiServerProvider>(
+          create: (_) => testMultiServerProvider(serverManager),
+          child: MaterialApp(
+            theme: theme,
+            home: Scaffold(
+              body: SizedBox(
+                width: 1280,
+                height: 720,
+                child: TvBrowseRail(focusMemory: focusMemory, hubs: hubs, iconForHub: (_, _) => Icons.movie_rounded),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      return tester.widgetList<RasterizedGradient>(find.byType(RasterizedGradient)).where(isPeekFade);
+    }
+
+    // One hub: nothing peeks, so no fade.
+    expect(await pump([hub('a')]), isEmpty);
+
+    // Two hubs: the fade covers the peek + bottom padding, flush with the bottom.
+    final fades = await pump([hub('a'), hub('b')]);
+    expect(fades, hasLength(1));
+    final rect = tester.getRect(find.byWidget(fades.single));
+    final rail = tester.getRect(find.byType(TvBrowseRail));
+    final scale = TvBrowseRailLayout.scaleForSize(const Size(1280, 720));
+    expect(rect.bottom, moreOrLessEquals(rail.bottom, epsilon: 0.01));
+    expect(rect.height, moreOrLessEquals(TvBrowseRailLayout.bottomPeekFadeHeightForScale(scale), epsilon: 0.01));
+  });
+
   testWidgets('two hubs sharing a backend id across servers do not collide on card GlobalKeys', (tester) async {
     final serverManager = MultiServerManager();
     // Multi-server aggregation: two servers return a hub with the SAME backend

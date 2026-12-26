@@ -94,6 +94,10 @@ class TvBrowseRailLayout {
 
   static double nextHubPeekHeightForScale(double scale) => 20 * scale;
 
+  /// The fade over the next row's peek plus the rail's bottom padding.
+  static double bottomPeekFadeHeightForScale(double scale) =>
+      nextHubPeekHeightForScale(scale) + railBottomPaddingForScale(scale);
+
   static double hubSectionHeightFor({required double scale, required double activeRailHeight}) {
     return hubStripHeightForScale(scale) + activeRailHeight;
   }
@@ -1270,6 +1274,37 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                         ),
                       ),
                     ),
+                    // The next row's header peeks in under the active one as a
+                    // "more below" hint; the screen edge cut it in half, which
+                    // read as a layout error on the theater projector. Fade the
+                    // peek (and the bottom padding under it) into the page
+                    // (PLAN_SHA_108).
+                    if (widget.hubs.length > 1)
+                      _RailBleedPositioned(
+                        width: width,
+                        targetBleedLeft: widget.backgroundBleedLeft,
+                        child: Align(
+                          alignment: .bottomCenter,
+                          child: SizedBox(
+                            height: TvBrowseRailLayout.bottomPeekFadeHeightForScale(scale),
+                            width: double.infinity,
+                            child: IgnorePointer(
+                              child: RasterizedGradient(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    theme.scaffoldBackgroundColor.withValues(alpha: 0),
+                                    theme.scaffoldBackgroundColor.withValues(alpha: 0.75),
+                                    theme.scaffoldBackgroundColor,
+                                  ],
+                                  stops: const [0, 0.55, 1],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     Positioned(
                       left: horizontalInset,
                       top: TvBrowseRailLayout.railTopPaddingForScale(scale),
