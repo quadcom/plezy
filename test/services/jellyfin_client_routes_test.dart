@@ -294,8 +294,10 @@ void main() {
 
       final result = await client.fetchLibraryFiltersWithValues('lib-1', libraryKind: MediaKind.movie);
 
-      expect(requests.log, ['GET /Items/Filters?userId=user-1&ParentId=lib-1']);
-      expect(requests.requests.single.url.queryParameters, {'userId': 'user-1', 'ParentId': 'lib-1'});
+      // The PlezyFin feature check (PLAN_SHA_114 stage 3) reads the public
+      // info first; this server lists no `media-filters`, so nothing else.
+      expect(requests.log, ['GET /System/Info/Public?', 'GET /Items/Filters?userId=user-1&ParentId=lib-1']);
+      expect(requests.requests.last.url.queryParameters, {'userId': 'user-1', 'ParentId': 'lib-1'});
       expect(
         requests.requests.where(
           (request) => const {'/Genres', '/OfficialRatings', '/Tags', '/Years'}.contains(request.url.path),

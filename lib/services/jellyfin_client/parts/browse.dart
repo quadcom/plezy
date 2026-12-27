@@ -483,8 +483,9 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
         operators: valueOperators,
       ),
     ];
+    final mediaValues = await _mediaFilterValuesForListing(libraryId, libraryKind);
     final data = await _safeFetchFilterPayload(libraryId);
-    final extra = _extraLibraryFilters(libraryKind);
+    final extra = _extraLibraryFilters(libraryKind, mediaValues: mediaValues);
     if (data == null) {
       return LibraryFilterResult(filters: [...filters, ...extra.filters], cachedValues: extra.values);
     }
@@ -557,8 +558,9 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
   /// on a series, so a show library does not offer them; it gets the series
   /// status instead. Music libraries get none.
   ({List<MediaFilter> filters, Map<String, List<MediaFilterValue>> values}) _extraLibraryFilters(
-    MediaKind? libraryKind,
-  ) {
+    MediaKind? libraryKind, {
+    Map<String, List<MediaFilterValue>>? mediaValues,
+  }) {
     if (libraryKind?.isMusic == true) return (filters: const [], values: const {});
     final isShow = libraryKind == MediaKind.show;
     final titles = t.libraries.filterCategories;
@@ -590,9 +592,23 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       type: 'filter',
       operators: equality,
     );
+    // PlezyFin's picture and sound filters (stage 3), for films and shows
+    // alike. A field the library's answer has no values for is left out.
+    final mediaTitles = {
+      MediaFilterField.videoRange: titles.videoRange,
+      MediaFilterField.dvProfile: titles.dvProfile,
+      MediaFilterField.videoCodec: titles.videoCodec,
+      MediaFilterField.audioFormat: titles.audioFormat,
+    };
+    final mediaFields = [
+      if (mediaValues != null)
+        for (final field in MediaFilterField.plezyFinMediaFields)
+          if (mediaValues[field]?.isNotEmpty == true) field,
+    ];
     final filters = <MediaFilter>[
+      if (!isShow) valueList(MediaFilterField.resolution, titles.resolution, singleChoice: true),
+      for (final field in mediaFields) valueList(field, mediaTitles[field]!),
       if (!isShow) ...[
-        valueList(MediaFilterField.resolution, titles.resolution, singleChoice: true),
         boolean(MediaFilterField.threeD, titles.threeD),
         boolean(MediaFilterField.hasSubtitles, titles.hasSubtitles),
       ],
@@ -614,6 +630,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       person(MediaFilterField.director, titles.director),
     ];
     final values = <String, List<MediaFilterValue>>{
+      for (final field in mediaFields) field: mediaValues![field]!,
       if (!isShow)
         MediaFilterField.resolution: [
           MediaFilterValue(key: MediaFilterField.resolution4k, title: labels.resolution4k),
@@ -642,6 +659,28 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       ],
     };
     return (filters: filters, values: values);
+  }
+
+  /// Implemented by the media-filters part (PLAN_SHA_114 stage 3).
+  Future<bool> offersMediaFilters();
+  Map<String, List<MediaFilterValue>>? cachedLibraryMediaFilterValues(String libraryId);
+  Future<Map<String, List<MediaFilterValue>>?> fetchLibraryMediaFilterValues(String libraryId);
+
+  /// The picture / sound choices to list with a library's filters, or null
+  /// when the server has no such filters (or the library is music).
+  ///
+  /// Never waits on the server's value counts: their first answer can take
+  /// half a minute. They are asked for here, in the background (one request
+  /// per library, kept an hour), and the library's last answer is used when
+  /// there is one; until then every choice is listed.
+  Future<Map<String, List<MediaFilterValue>>?> _mediaFilterValuesForListing(
+    String libraryId,
+    MediaKind? libraryKind,
+  ) async {
+    if (libraryKind?.isMusic == true) return null;
+    if (!await offersMediaFilters()) return null;
+    unawaited(fetchLibraryMediaFilterValues(libraryId));
+    return cachedLibraryMediaFilterValues(libraryId) ?? PlezyFinMediaFilters.defaultValues();
   }
 
   /// Studio names per library, kept for this connection: a library's

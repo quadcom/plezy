@@ -116,6 +116,61 @@ abstract final class MediaFilterField {
   /// Jellyfin's `SeriesStatus` names, sent as they are.
   static const seriesStatusValues = ['Continuing', 'Ended'];
 
+  // PLAN_SHA_114 stage 3: fields only a PlezyFin server answers (PLAN_PFN_151,
+  // feature `media-filters`). Values OR within a field; films and shows alike
+  // (a show matches through its episodes).
+
+  /// One or more of [videoRangeValues] (`VideoRanges`).
+  static const videoRange = 'videoRange';
+
+  /// Dolby Vision profile numbers (`DvProfiles`).
+  static const dvProfile = 'dvProfile';
+
+  /// Video codecs by the server's stored names (`VideoCodecs`).
+  static const videoCodec = 'videoCodec';
+
+  /// One or more of [audioFormatValues] (`AudioFormats`); any audio track.
+  static const audioFormat = 'audioFormat';
+
+  /// The four PlezyFin media fields, in the order the sheet lists them.
+  static const plezyFinMediaFields = [videoRange, dvProfile, videoCodec, audioFormat];
+
+  /// The server's names, in its order. `HDR10` means a PQ picture, so Dolby
+  /// Vision and HDR10+ files with an HDR10 base count too. Anything else gets
+  /// a 400, so only these are ever sent.
+  static const videoRangeValues = ['SDR', 'HDR10', 'HDR10Plus', 'HLG', 'DolbyVision'];
+
+  /// Shown before the server's counts arrive.
+  static const dvProfileValues = ['5', '7', '8'];
+
+  /// Shown before the server's counts arrive; the server takes any name.
+  static const videoCodecValues = ['hevc', 'h264', 'av1', 'vp9', 'mpeg2video', 'vc1', 'mpeg4'];
+
+  /// The server's names; anything else gets a 400, so only these are sent.
+  static const audioFormatValues = [
+    'Atmos',
+    'DTSX',
+    'TrueHD',
+    'DTSHDMA',
+    'DTS',
+    'DDPlus',
+    'DD',
+    'AAC',
+    'FLAC',
+    'PCM',
+    'Opus',
+    'MP3',
+  ];
+
+  /// [raw] spelled as in [allowed] (case ignored), or null when it isn't one.
+  static String? canonicalValue(List<String> allowed, String raw) {
+    final needle = raw.trim().toLowerCase();
+    for (final value in allowed) {
+      if (value.toLowerCase() == needle) return value;
+    }
+    return null;
+  }
+
   /// `/Items` takes one person list with one role list, so an actor and a
   /// director cannot both be asked for: picking one clears the other.
   static String? exclusiveWith(String field) => switch (field) {
@@ -228,7 +283,12 @@ class MediaFilterValue {
   final String title;
   final String? type;
 
-  MediaFilterValue({required this.key, required this.title, this.type});
+  /// A second line under the title on the value page (what "HDR10" also
+  /// covers). Not stored: saved filters keep only the value ids.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? subtitle;
+
+  MediaFilterValue({required this.key, required this.title, this.type, this.subtitle});
 
   factory MediaFilterValue.fromJson(Map<String, dynamic> json) => _$MediaFilterValueFromJson(json);
 

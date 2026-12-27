@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -600,6 +601,110 @@ void main() {
       ]);
     });
   });
+
+  group('PLAN_SHA_114 stage 3: picture and sound', () {
+    MediaFilter media(String field, String title) => MediaFilter(
+      filter: field,
+      filterType: MediaFilterType.tag,
+      key: 'jellyfin:$field',
+      title: title,
+      type: 'filter',
+      operators: const [LibraryFilterOperator.is_],
+    );
+    final picture = media(MediaFilterField.videoRange, 'Picture');
+    final sound = media(MediaFilterField.audioFormat, 'Sound');
+    // What the listing carries before the server's counts arrive: every
+    // choice, with friendly labels.
+    final fixed = {
+      MediaFilterField.videoRange: [
+        _value('SDR', 'SDR'),
+        MediaFilterValue(key: 'HDR10', title: 'HDR10', subtitle: 'Includes Dolby Vision and HDR10+ files'),
+        _value('HDR10Plus', 'HDR10+'),
+        _value('HLG', 'HLG'),
+        _value('DolbyVision', 'Dolby Vision'),
+      ],
+      MediaFilterField.audioFormat: [_value('Atmos', 'Dolby Atmos'), _value('DTSX', 'DTS:X')],
+    };
+
+    testWidgets('several picture kinds can be ticked at once, shown by their friendly names', (tester) async {
+      final applied = <List<LibraryFilter>>[];
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [picture, sound],
+        cachedValues: fixed,
+        onChanged: applied.add,
+      );
+
+      await tester.tap(find.text('Picture'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CheckboxListTile), findsNWidgets(5));
+      expect(find.text('HDR10+'), findsOneWidget);
+      expect(find.text('Includes Dolby Vision and HDR10+ files'), findsOneWidget);
+
+      await tester.tap(find.text('Dolby Vision'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('HDR10+'));
+      await tester.pumpAndSettle();
+      expect(applied.last, const [
+        LibraryFilter(field: 'videoRange', values: ['DolbyVision', 'HDR10Plus']),
+      ]);
+    });
+
+    testWidgets('the library\'s own choices replace the fixed list on an open page when they arrive', (tester) async {
+      final arrived = ValueNotifier<Map<String, List<MediaFilterValue>>>(const {});
+      addTearDown(arrived.dispose);
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [picture, sound],
+        cachedValues: fixed,
+        liveValues: arrived,
+      );
+
+      await tester.tap(find.text('Picture'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CheckboxListTile), findsNWidgets(5));
+
+      arrived.value = {
+        MediaFilterField.videoRange: [_value('SDR', 'SDR'), _value('DolbyVision', 'Dolby Vision')],
+      };
+      await tester.pumpAndSettle();
+      expect(find.byType(CheckboxListTile), findsNWidgets(2));
+      expect(find.text('HLG'), findsNothing);
+
+      // Fields the answer doesn't carry keep the listing's values.
+      await _goBack(tester);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sound'));
+      await tester.pumpAndSettle();
+      expect(find.text('DTS:X'), findsOneWidget);
+    });
+
+    testWidgets('a page opened after the answer reads the library\'s own choices', (tester) async {
+      final arrived = ValueNotifier<Map<String, List<MediaFilterValue>>>({
+        MediaFilterField.audioFormat: [_value('Atmos', 'Dolby Atmos')],
+      });
+      addTearDown(arrived.dispose);
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [picture, sound],
+        cachedValues: fixed,
+        liveValues: arrived,
+        selectedFilters: const [
+          LibraryFilter(field: 'audioFormat', values: ['Atmos']),
+        ],
+      );
+      // The restored choice reads by its friendly name.
+      expect(find.text('Dolby Atmos'), findsOneWidget);
+
+      await tester.tap(find.text('Sound'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CheckboxListTile), findsOneWidget);
+      expect(find.text('DTS:X'), findsNothing);
+    });
+  });
 }
 
 Future<_SheetHarness> _pumpSheet(
@@ -610,6 +715,7 @@ Future<_SheetHarness> _pumpSheet(
   ValueChanged<List<LibraryFilter>>? onChanged,
   List<MediaFilter>? filters,
   FilterValueSearch? searchFilterValues,
+  ValueListenable<Map<String, List<MediaFilterValue>>>? liveValues,
 }) async {
   final config = ValueNotifier(
     _SheetConfig(
@@ -640,6 +746,7 @@ Future<_SheetHarness> _pumpSheet(
                     libraryKey: value.libraryKey,
                     loadFilterValues: value.loader,
                     cachedValues: value.cachedValues,
+                    liveValues: liveValues,
                   ),
                 ),
               );

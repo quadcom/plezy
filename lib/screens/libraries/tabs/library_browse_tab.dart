@@ -299,6 +299,11 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   /// `_loadContent` and consumed by the FiltersBottomSheet so the sheet
   /// doesn't need to call back into the client for value listings.
   Map<String, List<MediaFilterValue>> _mediaBrowserFilterValues = const {};
+
+  /// PlezyFin's picture and sound choices for this library once the server's
+  /// counts arrive (their first answer can take half a minute). An open
+  /// filter sheet listens, so its pages update in place.
+  final ValueNotifier<Map<String, List<MediaFilterValue>>> _lateFilterValues = ValueNotifier(const {});
   final ValueNotifier<int> _currentFirstVisibleIndex = ValueNotifier<int>(0);
   LibraryAlphaScrollMetrics _scrollMetrics = LibraryAlphaScrollMetrics.empty;
 
@@ -416,6 +421,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _sortChipFocusNode.dispose();
     _alphaJumpBarFocusNode.dispose();
     _currentFirstVisibleIndex.dispose();
+    _lateFilterValues.dispose();
     _isScrollActive.dispose();
     disposeGridFocusNodes();
     super.dispose();
@@ -737,6 +743,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
               _filters = result.filters;
               _mediaBrowserFilterValues = result.cachedValues;
             });
+            _followMediaFilterValues(generation, libraryGlobalKey, library, client, result.filters);
           })
           .catchError((Object e, StackTrace st) {
             if (!isCurrentLibraryLoad(generation, libraryGlobalKey)) return;
@@ -746,6 +753,29 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
               stackTrace: st,
             );
           }),
+    );
+  }
+
+  /// When the library lists PlezyFin's picture / sound filters, take the
+  /// server's own choices for them once they arrive. The client asked for
+  /// them in the background while listing the filters; this joins that same
+  /// request (or reads its kept answer), so no second request goes out.
+  void _followMediaFilterValues(
+    int generation,
+    String libraryGlobalKey,
+    MediaLibrary library,
+    Object client,
+    List<MediaFilter> filters,
+  ) {
+    if (client is! JellyfinClient) return;
+    if (!filters.any((filter) => MediaFilterField.plezyFinMediaFields.contains(filter.filter))) return;
+    unawaited(
+      client.fetchLibraryMediaFilterValues(library.id).then((values) {
+        if (values == null || !mounted || !isCurrentLibraryLoad(generation, libraryGlobalKey)) return;
+        final arrived = {for (final field in MediaFilterField.plezyFinMediaFields) field: ?values[field]};
+        _lateFilterValues.value = arrived;
+        setState(() => _mediaBrowserFilterValues = {..._mediaBrowserFilterValues, ...arrived});
+      }),
     );
   }
 
@@ -784,6 +814,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       _scrollMetrics = LibraryAlphaScrollMetrics.empty;
       _measuredListRowHeight = null;
     });
+    _lateFilterValues.value = const {};
     _notifyFiltersActive();
   }
 
@@ -1333,6 +1364,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       // Pre-populated values arrive from Jellyfin filter discovery. An empty
       // map falls through to lazy `getFilterValues`.
       cachedValues: _mediaBrowserFilterValues.isEmpty ? null : _mediaBrowserFilterValues,
+      liveValues: _lateFilterValues,
       onFiltersChanged: onChanged,
     );
   }
@@ -1396,6 +1428,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       loadFilterValues: _loadFilterValues,
       cachedValues: _mediaBrowserFilterValues,
       searchFilterValues: _searchFilterValues,
+      liveValues: _lateFilterValues,
     );
     if (!mounted || listEquals(pending, _selectedFilters)) return;
     await _applyFilters(pending);

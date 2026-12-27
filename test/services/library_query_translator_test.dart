@@ -416,6 +416,80 @@ void main() {
           isNot(contains('SeriesStatus')),
         );
       });
+
+      group('stage 3: PlezyFin picture and sound (PLAN_PFN_151)', () {
+        test('picture ranges go out as the server spells them, comma-joined; unknown ones never', () {
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'videoRange', values: ['DolbyVision', 'hdr10plus', 'Bogus', 'HDR10']),
+            ])['VideoRanges'],
+            'DolbyVision,HDR10Plus,HDR10',
+          );
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'videoRange', values: ['Bogus']),
+            ]),
+            isNot(contains('VideoRanges')),
+          );
+        });
+
+        test('Dolby Vision profiles send whole numbers only', () {
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'dvProfile', values: ['5', '8', 'x', '8', '7.1']),
+            ])['DvProfiles'],
+            '5,8',
+          );
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'dvProfile', values: ['x']),
+            ]),
+            isNot(contains('DvProfiles')),
+          );
+        });
+
+        test('video codecs send the stored names, comma-joined', () {
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'videoCodec', values: ['hevc', 'av1', 'bad,name', ' ']),
+            ])['VideoCodecs'],
+            'hevc,av1',
+          );
+        });
+
+        test('sound formats go out as the server spells them; unknown ones never', () {
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'audioFormat', values: ['atmos', 'DTSX', 'TrueHD', 'Dolby', 'DDPlus']),
+            ])['AudioFormats'],
+            'Atmos,DTSX,TrueHD,DDPlus',
+          );
+          expect(
+            paramsFor(const [
+              LibraryFilter(field: 'audioFormat', values: ['Dolby']),
+            ]),
+            isNot(contains('AudioFormats')),
+          );
+        });
+
+        test('they combine with each other and with stock filters', () {
+          final params = paramsFor(const [
+            LibraryFilter(field: 'genre', values: ['Action']),
+            LibraryFilter(field: 'videoRange', values: ['DolbyVision']),
+            LibraryFilter(field: 'dvProfile', values: ['7']),
+            LibraryFilter(field: 'videoCodec', values: ['hevc']),
+            LibraryFilter(field: 'audioFormat', values: ['Atmos', 'TrueHD']),
+            LibraryFilter(field: 'resolution', values: ['4k']),
+          ]);
+          expect(params['Genres'], 'Action');
+          expect(params['VideoRanges'], 'DolbyVision');
+          expect(params['DvProfiles'], '7');
+          expect(params['VideoCodecs'], 'hevc');
+          expect(params['AudioFormats'], 'Atmos,TrueHD');
+          expect(params['MinWidth'], '3200');
+          expect(params, isNot(contains('Filters')));
+        });
+      });
     });
   });
 

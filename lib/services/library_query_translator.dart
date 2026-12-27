@@ -214,6 +214,27 @@ class JellyfinLibraryQueryTranslator implements LibraryQueryTranslator {
         case MediaFilterField.seriesStatus:
           final statuses = values.where(MediaFilterField.seriesStatusValues.contains).toList();
           if (statuses.isNotEmpty) params['SeriesStatus'] = statuses.join(',');
+        // PLAN_SHA_114 stage 3 (PlezyFin PLAN_PFN_151): comma lists, any
+        // value matches. The server refuses an unknown range or sound name
+        // with a 400, so only its own names go out.
+        case MediaFilterField.videoRange:
+          final ranges = _canonicalList(values, MediaFilterField.videoRangeValues);
+          if (ranges.isNotEmpty) params['VideoRanges'] = ranges.join(',');
+        case MediaFilterField.dvProfile:
+          final profiles = <int>{
+            for (final value in values)
+              if (int.tryParse(value.trim()) case final int profile when profile >= 0) profile,
+          };
+          if (profiles.isNotEmpty) params['DvProfiles'] = profiles.join(',');
+        case MediaFilterField.videoCodec:
+          final codecs = <String>{
+            for (final value in values)
+              if (value.trim() case final String codec when codec.isNotEmpty && !codec.contains(',')) codec,
+          };
+          if (codecs.isNotEmpty) params['VideoCodecs'] = codecs.join(',');
+        case MediaFilterField.audioFormat:
+          final formats = _canonicalList(values, MediaFilterField.audioFormatValues);
+          if (formats.isNotEmpty) params['AudioFormats'] = formats.join(',');
       }
     }
     if (wireFilters.isNotEmpty) {
@@ -264,6 +285,11 @@ class JellyfinLibraryQueryTranslator implements LibraryQueryTranslator {
         break;
     }
   }
+
+  /// [values] spelled as the server names them, unknown ones dropped,
+  /// repeats removed, in the order picked.
+  static List<String> _canonicalList(List<String> values, List<String> allowed) =>
+      <String>{for (final value in values) ?MediaFilterField.canonicalValue(allowed, value)}.toList();
 
   static String _number(double value) => value == value.truncateToDouble() ? value.toInt().toString() : '$value';
 

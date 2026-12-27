@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -124,6 +125,7 @@ Future<void> showAnchoredFilterPanel(
   required FilterValuesLoader loadFilterValues,
   Map<String, List<MediaFilterValue>> cachedValues = const {},
   FilterValueSearch? searchFilterValues,
+  ValueListenable<Map<String, List<MediaFilterValue>>>? liveValues,
 }) {
   return showAnchoredPanel<void>(
     context,
@@ -137,6 +139,7 @@ Future<void> showAnchoredFilterPanel(
       loadFilterValues: loadFilterValues,
       cachedValues: cachedValues.isEmpty ? null : cachedValues,
       searchFilterValues: searchFilterValues,
+      liveValues: liveValues,
     ),
   );
 }

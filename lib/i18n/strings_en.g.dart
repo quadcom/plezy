@@ -7280,6 +7280,18 @@ class Translations$libraries$filterCategories$en {
 
 	/// en: 'Show status'
 	String get seriesStatus => 'Show status';
+
+	/// en: 'Picture'
+	String get videoRange => 'Picture';
+
+	/// en: 'Dolby Vision profile'
+	String get dvProfile => 'Dolby Vision profile';
+
+	/// en: 'Video format'
+	String get videoCodec => 'Video format';
+
+	/// en: 'Sound'
+	String get audioFormat => 'Sound';
 }
 
 // Path: libraries.sortLabels
@@ -7478,6 +7490,63 @@ class Translations$libraries$advancedFilters$en {
 
 	/// en: 'One person at a time: picking someone here clears the ${field} filter'
 	String onePersonFilter({required Object field}) => 'One person at a time: picking someone here clears the ${field} filter';
+
+	/// en: 'SDR'
+	String get rangeSdr => 'SDR';
+
+	/// en: 'HDR10'
+	String get rangeHdr10 => 'HDR10';
+
+	/// en: 'Includes Dolby Vision and HDR10+ files with an HDR10 base'
+	String get rangeHdr10Note => 'Includes Dolby Vision and HDR10+ files with an HDR10 base';
+
+	/// en: 'HDR10+'
+	String get rangeHdr10Plus => 'HDR10+';
+
+	/// en: 'HLG'
+	String get rangeHlg => 'HLG';
+
+	/// en: 'Dolby Vision'
+	String get rangeDolbyVision => 'Dolby Vision';
+
+	/// en: 'Profile ${value}'
+	String dvProfileNumber({required Object value}) => 'Profile ${value}';
+
+	/// en: 'Dolby Atmos'
+	String get audioAtmos => 'Dolby Atmos';
+
+	/// en: 'DTS:X'
+	String get audioDtsX => 'DTS:X';
+
+	/// en: 'Dolby TrueHD'
+	String get audioTrueHd => 'Dolby TrueHD';
+
+	/// en: 'DTS-HD MA'
+	String get audioDtsHdMa => 'DTS-HD MA';
+
+	/// en: 'DTS'
+	String get audioDts => 'DTS';
+
+	/// en: 'Dolby Digital Plus'
+	String get audioDdPlus => 'Dolby Digital Plus';
+
+	/// en: 'Dolby Digital'
+	String get audioDd => 'Dolby Digital';
+
+	/// en: 'AAC'
+	String get audioAac => 'AAC';
+
+	/// en: 'FLAC'
+	String get audioFlac => 'FLAC';
+
+	/// en: 'PCM'
+	String get audioPcm => 'PCM';
+
+	/// en: 'Opus'
+	String get audioOpus => 'Opus';
+
+	/// en: 'MP3'
+	String get audioMp3 => 'MP3';
 
 	/// en: 'Speak'
 	String get voiceInput => 'Speak';
@@ -10179,6 +10248,10 @@ extension on Translations {
 			'libraries.filterCategories.director' => 'Director',
 			'libraries.filterCategories.releaseYear' => 'Released between',
 			'libraries.filterCategories.seriesStatus' => 'Show status',
+			'libraries.filterCategories.videoRange' => 'Picture',
+			'libraries.filterCategories.dvProfile' => 'Dolby Vision profile',
+			'libraries.filterCategories.videoCodec' => 'Video format',
+			'libraries.filterCategories.audioFormat' => 'Sound',
 			'libraries.sortLabels.title' => 'Title',
 			'libraries.sortLabels.dateAdded' => 'Date Added',
 			'libraries.sortLabels.releaseDate' => 'Release Date',
@@ -10239,6 +10312,25 @@ extension on Translations {
 			'libraries.advancedFilters.noMatches' => 'No matches',
 			'libraries.advancedFilters.searchFailed' => 'Couldn\'t search right now',
 			'libraries.advancedFilters.onePersonFilter' => ({required Object field}) => 'One person at a time: picking someone here clears the ${field} filter',
+			'libraries.advancedFilters.rangeSdr' => 'SDR',
+			'libraries.advancedFilters.rangeHdr10' => 'HDR10',
+			'libraries.advancedFilters.rangeHdr10Note' => 'Includes Dolby Vision and HDR10+ files with an HDR10 base',
+			'libraries.advancedFilters.rangeHdr10Plus' => 'HDR10+',
+			'libraries.advancedFilters.rangeHlg' => 'HLG',
+			'libraries.advancedFilters.rangeDolbyVision' => 'Dolby Vision',
+			'libraries.advancedFilters.dvProfileNumber' => ({required Object value}) => 'Profile ${value}',
+			'libraries.advancedFilters.audioAtmos' => 'Dolby Atmos',
+			'libraries.advancedFilters.audioDtsX' => 'DTS:X',
+			'libraries.advancedFilters.audioTrueHd' => 'Dolby TrueHD',
+			'libraries.advancedFilters.audioDtsHdMa' => 'DTS-HD MA',
+			'libraries.advancedFilters.audioDts' => 'DTS',
+			'libraries.advancedFilters.audioDdPlus' => 'Dolby Digital Plus',
+			'libraries.advancedFilters.audioDd' => 'Dolby Digital',
+			'libraries.advancedFilters.audioAac' => 'AAC',
+			'libraries.advancedFilters.audioFlac' => 'FLAC',
+			'libraries.advancedFilters.audioPcm' => 'PCM',
+			'libraries.advancedFilters.audioOpus' => 'Opus',
+			'libraries.advancedFilters.audioMp3' => 'MP3',
 			'libraries.advancedFilters.voiceInput' => 'Speak',
 			'libraries.advancedFilters.voicePrompt' => 'Say what to look for',
 			'about.title' => 'About',
@@ -10471,6 +10563,8 @@ extension on Translations {
 			'liveTv.noFavoriteChannelsHint' => 'Show all channels, then long-press a channel to add it to your favorites.',
 			'liveTv.showAllChannels' => 'Show All Channels',
 			'liveTv.favoritesLoadFailed' => 'Could not load favorites. Check your connection and try again.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Could not update favorites. Check your connection and try again.',
 			'liveTv.joinSession' => 'Join Session in Progress',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Watch from start (${minutes} min ago)',
@@ -10494,8 +10588,6 @@ extension on Translations {
 			'liveTv.deleteRuleMessage' => ({required Object title}) => 'Future episodes of ${title} will not be recorded.',
 			'liveTv.recordingScheduled' => 'Recording scheduled',
 			'liveTv.alreadyScheduled' => 'This program is already scheduled',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.dvrAdminRequired' => 'DVR settings require an admin account',
 			'liveTv.recordingFailed' => 'Couldn\'t schedule recording',
 			'liveTv.recordingTargetMissing' => 'Couldn\'t determine recording library',
@@ -10985,6 +11077,8 @@ extension on Translations {
 			'seerr.requestSubmitted' => 'Request submitted',
 			'seerr.requestFailed' => ({required Object error}) => 'Request failed: ${error}',
 			'seerr.requestsLoadFailed' => 'Couldn\'t load request options',
+			_ => null,
+		} ?? switch (path) {
 			'seerr.nothingToRequest' => 'Everything is already available or requested.',
 			'seerr.statusAvailable' => 'Available',
 			'seerr.statusPartiallyAvailable' => 'Partially available',
@@ -11008,8 +11102,6 @@ extension on Translations {
 			'services.title' => 'Services',
 			'services.hubSubtitle' => 'Request new titles and connect integrations.',
 			'services.integrations' => 'Integrations',
-			_ => null,
-		} ?? switch (path) {
 			'services.notConnected' => 'Not connected',
 			'services.connectedAs' => ({required Object username}) => 'Connected as @${username}',
 			'services.names.seerr' => 'Seerr',
@@ -11499,6 +11591,8 @@ extension on Translations {
 			'calibration.report.greySteps' => 'Grey steps',
 			'calibration.report.save' => 'Save report',
 			'calibration.report.saved' => ({required Object path}) => 'Report saved: ${path}',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.report.readings' => 'Every reading',
 			'calibration.modes.label' => 'Picture modes',
 			'calibration.modes.thisMode' => ({required Object mode}) => 'This mode (${mode})',
@@ -11522,8 +11616,6 @@ extension on Translations {
 			'calibration.modes.used' => 'In use',
 			'calibration.modes.usedAll' => 'Calibrations saved for their picture modes',
 			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Greys ${before} → ${after}',
-			_ => null,
-		} ?? switch (path) {
 			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Colours ${before} → ${after}',
 			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · avg ΔE ${deltaE} · white ${nits} nits',
 			'calibration.modes.unnamed' => 'Without Home Assistant',

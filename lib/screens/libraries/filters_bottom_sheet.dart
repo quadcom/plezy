@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -55,6 +56,11 @@ class FiltersBottomSheet extends StatefulWidget {
   /// pages search nothing.
   final FilterValueSearch? searchFilterValues;
 
+  /// Values that arrive after the sheet opens (PlezyFin's picture and sound
+  /// choices, whose first answer can take half a minute). A field listed
+  /// here wins over [cachedValues], and an open page for it updates in place.
+  final ValueListenable<Map<String, List<MediaFilterValue>>>? liveValues;
+
   const FiltersBottomSheet({
     super.key,
     required this.filters,
@@ -66,6 +72,7 @@ class FiltersBottomSheet extends StatefulWidget {
     this.onBack,
     this.cachedValues,
     this.searchFilterValues,
+    this.liveValues,
   });
 
   @override
@@ -90,14 +97,40 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     _selection = List<LibraryFilter>.of(widget.selectedFilters);
     _sortFilters();
     _rememberSelectedNames();
+    widget.liveValues?.addListener(_onLiveValues);
     _initialFocusNode = FocusNode(debugLabel: 'FiltersBottomSheetInitialFocus');
+  }
+
+  /// [FiltersBottomSheet.cachedValues] with the late arrivals laid over it.
+  Map<String, List<MediaFilterValue>>? get _knownValues {
+    final live = widget.liveValues?.value;
+    if (live == null || live.isEmpty) return widget.cachedValues;
+    return {...?widget.cachedValues, ...live};
+  }
+
+  /// Late values came in: name restored choices with them, and refresh the
+  /// open page when it is one of theirs.
+  void _onLiveValues() {
+    if (!mounted) return;
+    _rememberSelectedNames();
+    final current = _currentFilter;
+    if (current == null) {
+      // The category list: its rows may now read restored choices by name.
+      setState(() {});
+      return;
+    }
+    if (_isLoadingValues || _filterValuesError != null) return;
+    if (current.editorKind != FilterEditorKind.valueList) return;
+    final next = widget.liveValues?.value[current.filter];
+    if (next == null || identical(next, _filterValues)) return;
+    setState(() => _filterValues = next);
   }
 
   /// Teach the summary rows the names of restored values the listing already
   /// carries (resolution, ratings, genres), so a saved filter reads "4K"
   /// rather than "1 selected" before its page is opened.
   void _rememberSelectedNames() {
-    final cached = widget.cachedValues;
+    final cached = _knownValues;
     if (cached == null) return;
     for (final clause in _selection) {
       final values = cached[clause.field];
@@ -119,6 +152,10 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
   @override
   void didUpdateWidget(covariant FiltersBottomSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.liveValues, widget.liveValues)) {
+      oldWidget.liveValues?.removeListener(_onLiveValues);
+      widget.liveValues?.addListener(_onLiveValues);
+    }
     final ownerChanged = oldWidget.serverId != widget.serverId || oldWidget.libraryKey != widget.libraryKey;
     if (ownerChanged) {
       _filterValuesLoadGeneration++;
@@ -131,13 +168,16 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     if (ownerChanged || !identical(oldWidget.filters, widget.filters)) {
       _sortFilters();
     }
-    if (ownerChanged || !identical(oldWidget.cachedValues, widget.cachedValues)) {
+    if (ownerChanged ||
+        !identical(oldWidget.cachedValues, widget.cachedValues) ||
+        !identical(oldWidget.liveValues, widget.liveValues)) {
       _rememberSelectedNames();
     }
   }
 
   @override
   void dispose() {
+    widget.liveValues?.removeListener(_onLiveValues);
     _filterValuesLoadGeneration++;
     _initialFocusNode.dispose();
     super.dispose();
@@ -207,7 +247,7 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     final filterKey = filter.filter;
     final serverId = widget.serverId;
     final libraryKey = widget.libraryKey;
-    final cachedValues = widget.cachedValues;
+    final cachedValues = _knownValues;
     final loader = widget.loadFilterValues;
     // Drilling in is a setState page swap inside one sheet, and sheets are
     // bottom-anchored, so any height change during the load drags the header

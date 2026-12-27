@@ -198,10 +198,12 @@ class _FilterValuePageState extends State<FilterValuePage> {
             onTap: () => _toggle(value),
           );
         }
+        final subtitle = value.subtitle;
         return FocusableCheckboxListTile(
           value: selected.contains(id),
           onChanged: (_) => _toggle(value),
           title: Text(value.title),
+          subtitle: subtitle == null ? null : Text(subtitle),
         );
       },
     );

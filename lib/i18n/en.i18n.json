@@ -1322,7 +1322,11 @@
       "actor": "Actor",
       "director": "Director",
       "releaseYear": "Released between",
-      "seriesStatus": "Show status"
+      "seriesStatus": "Show status",
+      "videoRange": "Picture",
+      "dvProfile": "Dolby Vision profile",
+      "videoCodec": "Video format",
+      "audioFormat": "Sound"
     },
     "sortLabels": {
       "title": "Title",
@@ -1387,6 +1391,25 @@
       "noMatches": "No matches",
       "searchFailed": "Couldn't search right now",
       "onePersonFilter": "One person at a time: picking someone here clears the ${field} filter",
+      "rangeSdr": "SDR",
+      "rangeHdr10": "HDR10",
+      "rangeHdr10Note": "Includes Dolby Vision and HDR10+ files with an HDR10 base",
+      "rangeHdr10Plus": "HDR10+",
+      "rangeHlg": "HLG",
+      "rangeDolbyVision": "Dolby Vision",
+      "dvProfileNumber": "Profile ${value}",
+      "audioAtmos": "Dolby Atmos",
+      "audioDtsX": "DTS:X",
+      "audioTrueHd": "Dolby TrueHD",
+      "audioDtsHdMa": "DTS-HD MA",
+      "audioDts": "DTS",
+      "audioDdPlus": "Dolby Digital Plus",
+      "audioDd": "Dolby Digital",
+      "audioAac": "AAC",
+      "audioFlac": "FLAC",
+      "audioPcm": "PCM",
+      "audioOpus": "Opus",
+      "audioMp3": "MP3",
       "voiceInput": "Speak",
       "voicePrompt": "Say what to look for"
     }
