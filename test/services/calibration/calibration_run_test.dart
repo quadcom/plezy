@@ -279,6 +279,20 @@ void main() {
     expect(meter.count, 3 + 2);
     expect(CalibrationRunner.projectorSettle, const Duration(seconds: 1));
     expect(PatchSet.map7.estimate, lessThan(const Duration(minutes: 70)));
+    expect(PatchSet.map6.estimate, lessThan(const Duration(minutes: 45)));
+  });
+
+  test('a run read in two parts counts its progress through the whole run (Amendment 18)', () async {
+    final runner = CalibrationRunner(
+      meter: _SequenceMeter([Xyz.fromxyY(d65x, d65y, 50)]),
+      display: _RecordingDisplay(),
+      settle: Duration.zero,
+      singleReadGrid: true,
+    );
+    final seen = <(int, int)>[];
+    final grid = gridPatches(5).take(3).toList();
+    await runner.measure(grid, 25, done: 10, total: 13, onProgress: (p) => seen.add((p.index, p.count)));
+    expect(seen, [(10, 13), (11, 13), (12, 13)]);
   });
 
   group('two readings per patch (Amendment 5)', () {

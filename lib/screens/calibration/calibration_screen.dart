@@ -560,14 +560,29 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
       _phase = _Phase.measure;
     });
 
-    final patches = _set.patches;
-    final readings = await runner.measure(
-      patches,
-      aim.windowPercent.toDouble(),
-      onProgress: (progress) {
-        if (mounted) setState(() => _progress = progress);
-      },
-    );
+    final window = aim.windowPercent.toDouble();
+    void onProgress(CalibrationProgress progress) {
+      if (mounted) setState(() => _progress = progress);
+    }
+
+    // The fine colour map reads the primaries' ramps first and picks its
+    // grid levels from them (auto-calibration.md Amendment 18); the other
+    // sets read everything in one go.
+    var patches = _set.firstPatches;
+    var readings = await runner.measure(patches, window, onProgress: onProgress, total: _set.patches.length);
+    final levels = _set.isMap ? _gridLevelsFor(patches, readings) : null;
+    if (_set.choosesLevels && levels != null && mounted) {
+      final grid = gridPatchesNotIn(patches, levels);
+      final more = await runner.measure(
+        grid,
+        window,
+        onProgress: onProgress,
+        done: patches.length,
+        total: patches.length + grid.length,
+      );
+      patches = [...patches, ...grid];
+      readings = {...readings, ...more};
+    }
     await _closeStage();
     if (!mounted) return;
 
@@ -586,7 +601,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
         : _set.isMap
         ? _LutKind.colourMap
         : _LutKind.matrix;
-    final built = await _buildLut(model, patches, readings, kind, stamp);
+    final built = await _buildLut(model, patches, readings, kind, stamp, levels: levels);
     final lutPath = await _env.saveLut(
       'calibration-${_target.primaries.name}-${_target.gamma.name}-$stamp$modeTag.cube',
       built.text,
@@ -979,20 +994,41 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
     });
   }
 
+  /// The colour map's grid levels per channel: the set's own, or for the
+  /// fine set the ones picked from the first pass's primary ramps
+  /// (Amendment 18 item 2; the set's defaults when the first pass can't be
+  /// fitted).
+  List<List<int>> _gridLevelsFor(List<CalibrationPatch> first, Map<String, Xyz> readings) {
+    final fixed = [_set.gridLevels, _set.gridLevels, _set.gridLevels];
+    if (!_set.choosesLevels) return fixed;
+    final model = fitDisplay(first, readings);
+    if (model == null) return fixed;
+    final choice = chooseGridLevels(model, first, readings);
+    const names = ['red', 'green', 'blue'];
+    for (var c = 0; c < 3; c++) {
+      final costs = choice[c].costs.entries.map((e) => '${e.key}: ${e.value.toStringAsFixed(2)}').join(', ');
+      appLogger.i('Calibration: ${names[c]} grid levels ${choice[c].levels.join(' ')} (drop cost ΔE $costs)');
+    }
+    return [for (final c in choice) c.levels];
+  }
+
   /// The correction's .cube text for [kind]; a colour map that can't be built
-  /// (grid readings missing) falls back to the matrix.
+  /// (grid readings missing) falls back to the matrix. [levels]: the colour
+  /// map's grid codes per channel (the set's own when not given).
   Future<({String text, _LutKind kind})> _buildLut(
     DisplayModel model,
     List<CalibrationPatch> patches,
     Map<String, Xyz> readings,
     _LutKind requested,
-    String stamp,
-  ) async {
+    String stamp, {
+    List<List<int>>? levels,
+  }) async {
     var kind = requested;
     final target = _target;
     final title = 'Plezy calibration $stamp';
     if (kind == _LutKind.colourMap) {
-      final map = ColourMap.fromReadings(model, patches, readings, _set.gridSize);
+      final grid = levels ?? [_set.gridLevels, _set.gridLevels, _set.gridLevels];
+      final map = ColourMap.fromReadingsAt(model, patches, readings, grid);
       if (map != null) {
         // A few seconds of searching: off the UI thread.
         final text = await Isolate.run(() => buildColourMapLut(map, target, title: title));
@@ -1451,6 +1487,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
     final name = switch (set) {
       PatchSet.full => t.calibration.setFull,
       PatchSet.map5 => t.calibration.setMap5,
+      PatchSet.map6 => t.calibration.setMap6,
       PatchSet.map7 => t.calibration.setMap7,
       _ => t.calibration.setQuick,
     };

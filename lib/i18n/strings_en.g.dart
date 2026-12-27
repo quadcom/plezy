@@ -6340,7 +6340,10 @@ class Translations$calibration$en {
 	String get setMap5 => 'Colour map';
 
 	/// en: 'Colour map (fine)'
-	String get setMap7 => 'Colour map (fine)';
+	String get setMap6 => 'Colour map (fine)';
+
+	/// en: 'Colour map (finest)'
+	String get setMap7 => 'Colour map (finest)';
 
 	/// en: '${name} · ${count} patches · ~${minutes} min'
 	String setSummary({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min';
@@ -11235,7 +11238,8 @@ extension on Translations {
 			'calibration.setQuick' => 'Quick',
 			'calibration.setFull' => 'Full',
 			'calibration.setMap5' => 'Colour map',
-			'calibration.setMap7' => 'Colour map (fine)',
+			'calibration.setMap6' => 'Colour map (fine)',
+			'calibration.setMap7' => 'Colour map (finest)',
 			'calibration.setSummary' => ({required Object name, required Object count, required Object minutes}) => '${name} · ${count} patches · ~${minutes} min',
 			'calibration.start' => 'Start',
 			'calibration.findMeters' => 'Find meters',

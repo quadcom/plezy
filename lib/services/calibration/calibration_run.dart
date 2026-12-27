@@ -231,22 +231,30 @@ class CalibrationRunner {
     return AimResult(windowPercent: chosen, whiteLuminance: mean, steady: readingsSteady(repeats), tooDim: mean < 1);
   }
 
+  /// Reads every patch in turn, keyed by patch id.
+  ///
+  /// A run read in parts (the fine colour map reads its grid after choosing
+  /// the levels) passes [done], the patches already read, and [total], the
+  /// whole run's count, so the progress counts through the whole run.
   Future<Map<String, Xyz>> measure(
     List<CalibrationPatch> patches,
     double window, {
     void Function(CalibrationProgress progress)? onProgress,
+    int done = 0,
+    int? total,
   }) async {
     final out = <String, Xyz>{};
     final started = DateTime.now();
+    final count = math.max(total ?? 0, done + patches.length);
     Xyz? last;
     for (var i = 0; i < patches.length; i++) {
       Duration? left;
       if (i > 0) {
         final perPatch = DateTime.now().difference(started) ~/ i;
-        left = perPatch * (patches.length - i);
+        left = perPatch * (count - done - i);
       }
       onProgress?.call(
-        CalibrationProgress(index: i, count: patches.length, patch: patches[i], lastReading: last, timeLeft: left),
+        CalibrationProgress(index: done + i, count: count, patch: patches[i], lastReading: last, timeLeft: left),
       );
       last = await _measure(patches[i], window);
       out[patches[i].id] = last;

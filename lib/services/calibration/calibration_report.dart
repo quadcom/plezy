@@ -446,7 +446,7 @@ List<List<String>> calibrationReadingRows(CalibrationReportData data) {
   List<String> row(String set, String id, Xyz v) => [
     set,
     id,
-    codes[id] ?? '',
+    codes[id] ?? gridIdCodes(id)?.join('/') ?? '',
     v.x.toStringAsFixed(4),
     v.y.toStringAsFixed(4),
     v.z.toStringAsFixed(4),

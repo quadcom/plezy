@@ -122,20 +122,48 @@ enum PatchSet {
   /// screens that map colours themselves, like the Sony in BT.2020.
   map5,
 
-  /// The same with a 7x7x7 grid: closer, about an hour.
+  /// The fine colour map (auto-calibration.md Amendment 18): six levels per
+  /// channel, 216 grid colours. The run first reads each primary at the seven
+  /// map7 codes and drops, per channel, the middle level the screen least
+  /// needs (chooseChannelLevels); 0, 43, 85, 128, 213, 255 when the ramps
+  /// look ordinary. On the 2026-12-26 Sony run this predicted the other 7x7x7
+  /// colours within 0.36 ΔE on average (max 1.7) with 37% fewer grid patches.
+  map6,
+
+  /// The same with a 7x7x7 grid: the finest, about 50 minutes.
   map7;
 
-  /// Grid points per channel for a colour map set; 0 for the others.
-  int get gridSize => switch (this) {
-    PatchSet.map5 => 5,
-    PatchSet.map7 => 7,
-    _ => 0,
+  /// The grid levels (8-bit codes, the same on every channel) of a colour map
+  /// set before any per-run choice; empty for the others.
+  List<int> get gridLevels => switch (this) {
+    PatchSet.map5 => uniformGridLevels(5),
+    PatchSet.map6 => defaultFineLevels,
+    PatchSet.map7 => uniformGridLevels(7),
+    _ => const [],
   };
+
+  /// Grid points per channel for a colour map set; 0 for the others.
+  int get gridSize => gridLevels.length;
 
   bool get isMap => gridSize > 0;
 
+  /// True when the run reads the primaries' ramps first and picks the grid
+  /// levels from them (Amendment 18 item 2).
+  bool get choosesLevels => this == PatchSet.map6;
+
   /// The sets offered on set-up, in the order Left/Right cycles them.
-  static const offered = [PatchSet.quick, PatchSet.full, PatchSet.map5, PatchSet.map7];
+  static const offered = [PatchSet.quick, PatchSet.full, PatchSet.map5, PatchSet.map6, PatchSet.map7];
+
+  /// What a level-choosing set reads before the grid: the Full set plus each
+  /// primary alone at the seven map7 codes. The others: all their patches.
+  List<CalibrationPatch> get firstPatches {
+    if (!choosesLevels) return patches;
+    final first = PatchSet.full.patches;
+    for (var c = 0; c < 3; c++) {
+      first.addAll(gridPatchesNotIn(first, _axisOnly(c)));
+    }
+    return first;
+  }
 
   List<CalibrationPatch> get patches {
     switch (this) {
@@ -154,13 +182,12 @@ enum PatchSet {
       case PatchSet.verify:
         return [_grey(100), _grey(0), for (var p = 10; p <= 90; p += 10) _grey(p), ..._fullColours, ..._checkerPatches];
       case PatchSet.map5:
+      case PatchSet.map6:
       case PatchSet.map7:
-        final full = PatchSet.full.patches;
-        final have = {for (final patch in full) patch.codes.join('/')};
+        final first = choosesLevels ? firstPatches : PatchSet.full.patches;
         return [
-          ...full,
-          for (final patch in gridPatches(gridSize))
-            if (!have.contains(patch.codes.join('/'))) patch,
+          ...first,
+          ...gridPatchesNotIn(first, [gridLevels, gridLevels, gridLevels]),
         ];
     }
   }
@@ -180,19 +207,55 @@ enum PatchSet {
 /// Grid point [i] of [n] as an 8-bit code (0 and 255 at the ends).
 int gridCode(int i, int n) => _code(i / (n - 1));
 
+/// The codes of an evenly spaced grid with [n] points per channel.
+List<int> uniformGridLevels(int n) => [for (var i = 0; i < n; i++) gridCode(i, n)];
+
+/// The seven codes the level choice starts from (the map7 levels).
+final List<int> sevenLevels = uniformGridLevels(7);
+
+/// The fine set's levels when the ramps look ordinary (Amendment 18): the
+/// seven without 170, so the step up to full keeps 213, where the Sony in
+/// BT.2020 stops getting brighter in red.
+const List<int> defaultFineLevels = [0, 43, 85, 128, 213, 255];
+
 /// The grid patch id for codes [r], [g], [b].
 String gridId(int r, int g, int b) => 'grid-$r-$g-$b';
 
+/// The codes in a grid patch id ([gridId]); null for other ids.
+List<int>? gridIdCodes(String id) {
+  final m = RegExp(r'^grid-(\d+)-(\d+)-(\d+)$').firstMatch(id);
+  if (m == null) return null;
+  return [for (var i = 1; i <= 3; i++) int.parse(m.group(i)!)];
+}
+
 /// Every point of an [n]x[n]x[n] grid, red changing fastest.
-List<CalibrationPatch> gridPatches(int n) => [
-  for (var b = 0; b < n; b++)
-    for (var g = 0; g < n; g++)
-      for (var r = 0; r < n; r++)
-        CalibrationPatch(gridId(gridCode(r, n), gridCode(g, n), gridCode(b, n)), PatchKind.grid, 0, [
-          gridCode(r, n),
-          gridCode(g, n),
-          gridCode(b, n),
-        ]),
+List<CalibrationPatch> gridPatches(int n) {
+  final levels = uniformGridLevels(n);
+  return gridPatchesAt([levels, levels, levels]);
+}
+
+/// Every point of the grid with [levels] codes per channel (red, green, blue),
+/// red changing fastest.
+List<CalibrationPatch> gridPatchesAt(List<List<int>> levels) => [
+  for (final b in levels[2])
+    for (final g in levels[1])
+      for (final r in levels[0]) CalibrationPatch(gridId(r, g, b), PatchKind.grid, 0, [r, g, b]),
+];
+
+/// The grid points of [levels] that [have] doesn't already show (black, white
+/// and the full colours are measured once, under their own ids).
+List<CalibrationPatch> gridPatchesNotIn(List<CalibrationPatch> have, List<List<int>> levels) {
+  final shown = {for (final patch in have) patch.codes.join('/')};
+  return [
+    for (final patch in gridPatchesAt(levels))
+      if (!shown.contains(patch.codes.join('/'))) patch,
+  ];
+}
+
+/// The levels that read channel [c] alone at the seven codes: [sevenLevels]
+/// on [c], 0 on the others.
+List<List<int>> _axisOnly(int c) => [
+  for (var k = 0; k < 3; k++) k == c ? sevenLevels : const [0],
 ];
 
 /// Window sizes the aim check tries, as a share of the screen's area.

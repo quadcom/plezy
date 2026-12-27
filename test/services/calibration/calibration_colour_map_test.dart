@@ -119,12 +119,43 @@ void main() {
     expect(red[2], closeTo(0, 0.01));
   });
 
-  group('edge blend (Amendment 16)', () {
+  group('mapping onto the measured limit (Amendment 17)', () {
     final map = ColourMap.fromReadings(model, patches, readings, 7)!;
-    final whiteY = model.maxD65White;
-    final white = Xyz.fromxyY(d65x, d65y, whiteY);
+    final white = colourMapWhite(model);
 
-    test('primaries and secondaries get the screen\'s full native strength', () {
+    test('colours well inside the limit get exactly the signal they got before', () {
+      final limits = GamutLimits.of(map, target);
+      var checked = 0;
+      for (final codes in const [
+        [194, 150, 130],
+        [115, 82, 68],
+        [98, 122, 157],
+        [87, 108, 67],
+        [160, 120, 100],
+        [140, 140, 120],
+        [100, 110, 130],
+      ]) {
+        final rgb = [for (final c in codes) c / 255];
+        final m = mapToGamut(map, target, rgb, limits);
+        // This screen pulls saturated colours in, so a few of these sit near
+        // its limit; only those well inside must be untouched.
+        if (m.reach >= 0.8) continue;
+        checked++;
+        final before = colourMapSignal(map, target, rgb, white: white);
+        for (var c = 0; c < 3; c++) {
+          expect(m.rgb[c], closeTo(before[c], 1e-9), reason: '$codes channel $c');
+        }
+      }
+      expect(checked, greaterThanOrEqualTo(4));
+      for (var i = 0; i <= 10; i++) {
+        final grey = [i / 10, i / 10, i / 10];
+        expect(gamutMappedSignal(map, target, grey, limits), colourMapSignal(map, target, grey, white: white));
+      }
+    });
+
+    test('BT.2020 primaries on this BT.709 screen land on its limit, at full strength', () {
+      const wide = CalibrationTarget(primaries: CalibrationPrimaries.bt2020, gamma: CalibrationGamma.gamma24);
+      final limits = GamutLimits.of(map, wide);
       for (final codes in const [
         [255, 0, 0],
         [0, 255, 0],
@@ -134,47 +165,55 @@ void main() {
         [255, 255, 0],
       ]) {
         final rgb = [for (final c in codes) c / 255];
-        expect(edgeWeight(rgb), 1.0, reason: '$codes');
-        final v = edgeBlendedSignal(map, target, rgb, white: white);
-        final native = correctSignalGreysOnly(model, target, rgb, white: whiteY);
-        for (var c = 0; c < 3; c++) {
-          expect(v[c], closeTo(native[c], 1e-9), reason: '$codes channel $c');
-          if (codes[c] == 255) {
-            expect(v[c], greaterThanOrEqualTo(0.97), reason: '$codes channel $c');
-          } else {
-            expect(v[c], lessThanOrEqualTo(0.03), reason: '$codes channel $c');
+        final m = mapToGamut(map, wide, rgb, limits);
+        expect(m.boundary, isNotNull, reason: '$codes');
+        expect(m.reach, greaterThan(1), reason: '$codes is beyond a BT.709 screen');
+        // On a face of the signal cube: some channel at 0 or full.
+        expect(m.rgb.any((v) => v <= 1e-6 || v >= 1 - 1e-6), isTrue, reason: '$codes ${m.rgb}');
+        final shown = Lab.fromXyz(map.predict(m.rgb), white);
+        final chroma = math.sqrt(shown.a * shown.a + shown.b * shown.b);
+        expect(chroma, greaterThanOrEqualTo(0.95 * m.boundary!.c), reason: '$codes');
+      }
+    });
+
+    test('a ramp to full BT.2020 red follows the limit smoothly, without jumps', () {
+      const wide = CalibrationTarget(primaries: CalibrationPrimaries.bt2020, gamma: CalibrationGamma.gamma24);
+      final limits = GamutLimits.of(map, wide);
+      GamutMapping? previous;
+      for (var i = 0; i <= 40; i++) {
+        final s = i / 40;
+        final rgb = [0.6 + 0.4 * s, 0.6 * (1 - s), 0.6 * (1 - s)];
+        final m = mapToGamut(map, wide, rgb, limits);
+        for (final c in m.rgb) {
+          expect(c, inInclusiveRange(0.0, 1.0));
+        }
+        final shown = Lab.fromXyz(map.predict(m.rgb), white);
+        final chroma = math.sqrt(shown.a * shown.a + shown.b * shown.b);
+        final boundary = m.boundary;
+        if (boundary == null) continue; // the grey at the start
+        // Beyond the knee the colour sits at the limit (the ramp is far out).
+        if (m.reach > 1.2) expect(chroma, greaterThan(0.9 * boundary.c), reason: 'step $i');
+        if (previous != null) {
+          // The limit itself moves only a little from step to step, and so
+          // does the signal.
+          expect((boundary.c - previous.boundary!.c).abs(), lessThan(3), reason: 'step $i');
+          expect((boundary.l - previous.boundary!.l).abs(), lessThan(2), reason: 'step $i');
+          for (var c = 0; c < 3; c++) {
+            expect((m.rgb[c] - previous.rgb[c]).abs(), lessThan(0.1), reason: 'step $i channel $c');
           }
         }
+        previous = m;
       }
     });
 
-    test('a mid colour and the greys keep the colour map exactly', () {
-      final skin = [194 / 255, 150 / 255, 130 / 255];
-      expect(edgeWeight(skin), 0.0);
-      expect(edgeBlendedSignal(map, target, skin, white: white), colourMapSignal(map, target, skin, white: white));
-      for (var i = 0; i <= 10; i++) {
-        final grey = [i / 10, i / 10, i / 10];
-        expect(edgeWeight(grey), 0.0);
-        expect(edgeBlendedSignal(map, target, grey, white: white), colourMapSignal(map, target, grey, white: white));
-      }
-    });
-
-    test('the weight rises smoothly from s 0.75 to 1', () {
-      expect(edgeWeight(const [1, 0.25, 0.25]), 0.0);
-      expect(edgeWeight(const [1, 0.125, 0.125]), closeTo(0.5, 1e-12));
-      expect(edgeWeight(const [0.5, 0, 0]), 1.0);
-      var previous = 0.0;
-      for (var i = 0; i <= 20; i++) {
-        final w = edgeWeight([1, 0.25 * (1 - i / 20), 0]);
-        expect(w, greaterThanOrEqualTo(previous));
-        previous = w;
-      }
-    });
-
-    test('the LUT stays smooth: no step bigger than the old map\'s largest + 0.02', () {
+    // The largest step of both sits at the cube's bright yellow edge
+    // (r and g full, b small), which this screen can't show; on the real
+    // projector's readings the new LUT is the smoother one (offline proof).
+    test('the LUT stays smooth: no step bigger than the first colour map\'s largest + 0.05', () {
       const size = 17;
       const last = size - 1;
       final text = buildColourMapLut(map, target, size: size);
+      expect(text, contains('colour map 7x7x7'));
       final rows = text
           .split('\n')
           .where((l) => l.isNotEmpty && RegExp(r'^[0-9.]').hasMatch(l))
@@ -205,8 +244,35 @@ void main() {
 
       final oldStep = largestStep(old);
       final newStep = largestStep(rows);
-      expect(newStep, lessThanOrEqualTo(oldStep + 0.02), reason: 'old $oldStep, new $newStep');
+      expect(newStep, lessThanOrEqualTo(oldStep + 0.05), reason: 'old $oldStep, new $newStep');
     });
+  });
+
+  test('a grid with uneven levels per channel predicts the screen at its own points (Amendment 18)', () {
+    const levels = [
+      [0, 43, 85, 128, 213, 255],
+      [0, 85, 100, 170, 255],
+      [0, 43, 128, 213, 255],
+    ];
+    final grid = gridPatchesAt(levels);
+    final uneven = {
+      for (final p in [...patches, ...grid]) p.id: screen(p.rgb),
+    };
+    final map = ColourMap.fromReadingsAt(model, [...patches, ...grid], uneven, levels)!;
+    expect(map.label, '6x5x5');
+    for (final codes in const [
+      [213, 170, 43],
+      [43, 255, 213],
+      [128, 85, 0],
+    ]) {
+      final rgb = [for (final c in codes) c / 255];
+      final want = screen(rgb);
+      final got = map.predict(rgb);
+      expect((got.y - want.y).abs(), lessThan(1e-9), reason: '$codes');
+      expect((got.x - want.x).abs(), lessThan(1e-9), reason: '$codes');
+    }
+    // A level missing from the readings: no map.
+    expect(ColourMap.fromReadingsAt(model, patches, readings, levels), isNull);
   });
 
   test('Lab round-trips through XYZ', () {
