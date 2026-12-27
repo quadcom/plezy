@@ -18,6 +18,7 @@ import 'package:plezy/providers/offline_mode_provider.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
 import 'package:plezy/screens/video_player_screen.dart';
 import 'package:plezy/services/download_storage_service.dart';
+import 'package:plezy/services/jellyfin_client.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
@@ -27,6 +28,8 @@ import 'package:plezy/utils/video_player_navigation.dart';
 import 'package:plezy/widgets/video_controls/video_controls.dart';
 import 'package:provider/provider.dart';
 
+import '../../test_helpers/backend_client_fixtures.dart';
+import '../../test_helpers/http_fixtures.dart';
 import '../../test_helpers/io_fakes.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/mock_player_channels.dart';
@@ -64,8 +67,9 @@ void main() {
     installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
-    // The fake client isn't a JellyfinClient; act as a server that takes the hint.
-    debugTranscodeStartHintOverride = (_) async => true;
+    // The fake client isn't a JellyfinClient; act as a server that takes the
+    // hint, but only when the open really names a server.
+    debugTranscodeStartHintOverride = (client) async => client != null;
   });
 
   tearDown(() async {
@@ -130,6 +134,45 @@ void main() {
       expect(media.start, const Duration(minutes: 91, seconds: 40));
       expect(Uri.parse(media.uri).queryParameters.containsKey(plezyStartTicksParam), isFalse);
     });
+  });
+
+  testWidgets('a fresh start at a resume point asks its own server and sends PlezyStartTicks', (tester) async {
+    // No override: the real check, against a real client's /System/Info/Public.
+    debugTranscodeStartHintOverride = null;
+    const position = Duration(hours: 1, minutes: 56, seconds: 21);
+    final paths = <String>[];
+    final client = _hintServer(paths);
+    final fakePlayer = _OpenPlayer(position: Duration.zero);
+    await withMockPlayerChannels(
+      methodChannelName: 'com.plezy/mpv_player',
+      eventChannelName: 'com.plezy/mpv_player/events',
+      testBody: () async {
+        final key = await _pushScreen(
+          tester,
+          db: db,
+          fakePlayer: fakePlayer,
+          client: client,
+          preset: TranscodeQualityPreset.p1080_8mbps,
+          initialPosition: position,
+        );
+        unawaited(key.currentState!.debugStartPlaybackForTesting());
+        for (var i = 0; i < 400 && fakePlayer.opened.isEmpty; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
+        }
+
+        expect(fakePlayer.opened, hasLength(1));
+        final media = fakePlayer.opened.single;
+        final uri = Uri.parse(media.uri);
+        expect(uri.path, '/Videos/pick/master.m3u8');
+        expect(media.start, position);
+        expect(uri.queryParameters[plezyStartTicksParam], '${position.inMilliseconds * 10_000}');
+        expect(paths, contains('/System/Info/Public'));
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+      },
+    );
   });
 
   testWidgets('a quality switch opens the converted stream at the playhead with PlezyStartTicks and no seek', (
@@ -310,7 +353,9 @@ Future<GlobalKey<VideoPlayerScreenState>> _pushScreen(
   WidgetTester tester, {
   required AppDatabase db,
   required _OpenPlayer fakePlayer,
-  required _OpenClient client,
+  required MediaServerClient client,
+  TranscodeQualityPreset preset = TranscodeQualityPreset.original,
+  Duration? initialPosition,
 }) async {
   final multi = testMultiServer(clients: [client]);
   final offlineWatch = OfflineWatchSyncService(database: db, serverManager: multi.manager);
@@ -352,8 +397,9 @@ Future<GlobalKey<VideoPlayerScreenState>> _pushScreen(
       builder: (_) => VideoPlayerScreen(
         key: key,
         metadata: testMediaItem(id: 'pick', serverId: 'srv-1', backend: MediaBackend.jellyfin),
-        selectedQualityPreset: TranscodeQualityPreset.original,
+        selectedQualityPreset: preset,
         selectedAudioStreamId: 1,
+        initialPosition: initialPosition,
       ),
     ).push(navigator.currentState!),
   );
@@ -363,6 +409,55 @@ Future<GlobalKey<VideoPlayerScreenState>> _pushScreen(
   fakePlayer.emitPlaybackRestart();
   await tester.pump();
   return key;
+}
+
+/// A PlezyFin server that lists `hls-start-hint` and converts what it is asked.
+JellyfinClient _hintServer(List<String> paths) {
+  const source = {
+    'Id': 'src-1',
+    'Container': 'mkv',
+    'RunTimeTicks': 84000000000,
+    'SupportsDirectPlay': false,
+    'SupportsDirectStream': false,
+    'SupportsTranscoding': true,
+    'MediaStreams': [
+      {'Type': 'Video', 'Index': 0, 'Codec': 'hevc', 'Width': 3840, 'Height': 2160},
+      {'Type': 'Audio', 'Index': 1, 'Codec': 'aac', 'Language': 'eng', 'Channels': 6},
+    ],
+  };
+  final client = testJellyfinClient(
+    handler: (request) async {
+      final path = request.url.path;
+      paths.add(path);
+      if (path == '/System/Info/Public') {
+        return jsonResponse({
+          'Id': 'srv-1',
+          'PlezyFinVersion': '3',
+          'PlezyFinFeatures': [transcodeStartHintFeature],
+        });
+      }
+      if (path.endsWith('/PlaybackInfo')) {
+        return jsonResponse({
+          'PlaySessionId': 'ps-1',
+          'MediaSources': [
+            {...source, 'TranscodingUrl': '/Videos/pick/master.m3u8?MediaSourceId=src-1&PlaySessionId=ps-1'},
+          ],
+        });
+      }
+      if (path.endsWith('/Items/pick')) {
+        return jsonResponse({
+          'Id': 'pick',
+          'Name': 'Pick',
+          'Type': 'Movie',
+          'RunTimeTicks': 84000000000,
+          'MediaSources': [source],
+        });
+      }
+      return jsonResponse(<String, Object?>{});
+    },
+  );
+  addTearDown(client.close);
+  return client;
 }
 
 class _OpenPlayer extends FakeSyncPlayer {

@@ -1209,7 +1209,9 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       final convertedNetworkOpen = result.isTranscoding && !isLocalMedia;
       // Only once the server says its first ffmpeg can start there: until then
       // the hint costs an extra ffmpeg (libavformat probes segment 0 first).
-      final sendStartHint = convertedNetworkOpen && await serverTakesTranscodeStartHint(mediaClient());
+      // The session's client, not [mediaClient]: a first start only fills that one in after
+      // the open (beforeTrackSetup), so asking it here never sent the hint.
+      final sendStartHint = convertedNetworkOpen && await serverTakesTranscodeStartHint(session.reportingClient);
       final videoUrl = sendStartHint
           ? withTranscodeStartPosition(result.videoUrl!, openResumePosition)
           : result.videoUrl!;
