@@ -84,6 +84,7 @@ import '../services/sleep_timer_service.dart';
 import '../services/subtitle_preference.dart';
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
+import '../services/transcode_start_position.dart';
 import '../services/ambient_lighting_service.dart';
 import '../services/video_filter_manager.dart';
 import '../services/video_volume_controller.dart';
@@ -118,6 +119,7 @@ import 'video_player/player_output_format.dart';
 import 'video_player/companion_remote_binding.dart';
 import 'video_player/media_controls_screen_controller.dart';
 import 'video_player/media_reload_outcome.dart';
+import 'video_player/transcode_start_timing.dart';
 import 'video_player/spurious_eof_recovery.dart';
 import 'video_player/live_stream_retry.dart';
 import 'video_player/live_timeline_report.dart';
@@ -836,6 +838,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   // overlaps with MPV property configuration. Awaited inside `_startPlayback`
   // immediately before `player.open()` needs the video URL.
   Future<PlaybackContext>? _playbackDataFuture;
+
+  /// Times the start-up resolve kicked off with [_playbackDataFuture], for the
+  /// converted-start timing line (PLAN_SHA_115); consumed by the first open.
+  TranscodeStartTiming? _startupResolveTiming;
+
+  /// The converted start being timed; a newer open or dispose cancels it.
+  TranscodeStartTiming? _transcodeStartTiming;
 
   // The item currently loaded in the player: resolver output + effective
   // selections, swapped atomically by [_commitPlaybackSession]. Null until
@@ -1828,21 +1837,28 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
           serverManager: context.read<MultiServerProvider>().serverManager,
           database: context.read<AppDatabase>(),
         );
-        _playbackDataFuture = playbackResolver.resolve(
-          PlaybackInitializationOptions(
-            metadata: _currentMetadata,
-            selectedMediaIndex: _effectiveSelectedMediaIndex,
-            selectedMediaSourceId: _requestedMediaSourceId,
-            preferredVersionSignature: widget.preferredVersionSignature,
-            qualityPreset: _selectedQualityPreset,
-            selectedAudioStreamId: _selectedAudioStreamId,
-            preferredAudioTrack: _preferredAudioTrack,
-            preferredSubtitleTrack: _preferredSubtitleTrack,
-            sessionIdentifier: _playbackSessionIdentifier,
-            transcodeSessionId: _playbackTranscodeSessionId,
-          ),
-          offlineLibraryMode: false,
-        );
+        final resolveTiming = TranscodeStartTiming(reason: 'start')..markResolveStarted();
+        _startupResolveTiming = resolveTiming;
+        _playbackDataFuture = playbackResolver
+            .resolve(
+              PlaybackInitializationOptions(
+                metadata: _currentMetadata,
+                selectedMediaIndex: _effectiveSelectedMediaIndex,
+                selectedMediaSourceId: _requestedMediaSourceId,
+                preferredVersionSignature: widget.preferredVersionSignature,
+                qualityPreset: _selectedQualityPreset,
+                selectedAudioStreamId: _selectedAudioStreamId,
+                preferredAudioTrack: _preferredAudioTrack,
+                preferredSubtitleTrack: _preferredSubtitleTrack,
+                sessionIdentifier: _playbackSessionIdentifier,
+                transcodeSessionId: _playbackTranscodeSessionId,
+              ),
+              offlineLibraryMode: false,
+            )
+            .then((resolved) {
+              resolveTiming.markResolved();
+              return resolved;
+            });
         // If MPV setup below throws before `_startPlayback` awaits this,
         // tell Dart we've "handled" the future so it's not reported as an
         // unhandled async error. The later `await` still receives the error.
@@ -2528,6 +2544,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _playerInitializationGeneration++;
     _frameRate.dispose();
     _readAheadRamp.dispose();
+    _transcodeStartTiming?.cancel();
     final reminders = OldSchoolReminderService.instance;
     if (reminders.tuneInPlace == _oldSchoolReminderTune) reminders.tuneInPlace = null;
     _os.dispose();

@@ -784,8 +784,12 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   /// to a specific version when the item has multiple sources.
   /// [startTimeTicks] is forwarded to Jellyfin's playback negotiation for
   /// resume-aware stream metadata. Our video transcode profile is HLS, and
-  /// Jellyfin omits `StartTimeTicks` from the returned HLS URL, so the player
-  /// still performs the initial seek.
+  /// Jellyfin omits `StartTimeTicks` from the returned HLS URL (it must stay
+  /// off it: the server copies the master playlist's query onto every segment
+  /// URL, and the segment route refuses it). The playlist always starts at
+  /// 0:00; the player opens it at the resume point with mpv's `start=`, and
+  /// the open path names that point to the server as `PlezyStartTicks`
+  /// instead (see `withTranscodeStartPosition`, PLAN_SHA_115).
   /// [audioStreamIndex] / [subtitleStreamIndex] tell the server which streams
   /// to pick for the transcode profile (Jellyfin's negotiation factors them in
   /// when picking codec compatibility).

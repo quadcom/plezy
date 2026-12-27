@@ -546,6 +546,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
         final playbackResolver = PlaybackSourceResolver(serverManager: serverManager, database: database);
         await stoppedProgressFuture;
         if (!isCurrentReload()) return MediaReloadOutcome.superseded;
+        final startTiming = TranscodeStartTiming(reason: reason)..markResolveStarted();
         final playbackContext = await playbackResolver.resolve(
           PlaybackInitializationOptions(
             metadata: metadata,
@@ -562,6 +563,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
           ),
           offlineLibraryMode: _offlineLibraryMode,
         );
+        startTiming.markResolved();
         if (!isCurrentReload()) return MediaReloadOutcome.superseded;
         final result = playbackContext.result;
         final mediaClient = playbackContext.reportingClient;
@@ -628,6 +630,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
           isLocalMedia: _offlineLibraryMode || result.usesLocalMedia,
           isCurrent: isCurrentReload,
           outcome: attempt.outcome,
+          startTiming: startTiming,
           staleGuard: isCurrentReload,
           // Captured before the reload detached the player from the sync
           // layer; a live read would see the detached state.

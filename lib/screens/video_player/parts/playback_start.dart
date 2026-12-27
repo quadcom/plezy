@@ -253,6 +253,9 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
 
       Duration? resumePosition;
       MediaServerClient? mediaClientForTracks;
+      // The start-up resolve's timing belongs to this first open only.
+      final startTiming = _offlineLibraryMode ? null : _startupResolveTiming;
+      _startupResolveTiming = null;
 
       // A null result (staleness guard or hook aborted the flow) needs no
       // handling here: the finally below is the only post-open work.
@@ -267,6 +270,7 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
         isLocalMedia: _isOfflinePlayback,
         isCurrent: isCurrentStart,
         outcome: attempt.outcome,
+        startTiming: startTiming,
         // When a Watch Together session is active the sync layer owns the
         // start: open paused everywhere and let the host coordinate one
         // simultaneous group start.

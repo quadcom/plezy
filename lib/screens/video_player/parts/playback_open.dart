@@ -4,6 +4,14 @@ part of '../../video_player_screen.dart';
 /// a stall, as mpv's `cache-pause-wait`.
 const Duration transcodeCachePauseWait = Duration(seconds: 4);
 
+/// ffmpeg options for a converted (HLS) stream's init-file and segment
+/// fetches: reconnect on network errors, and ride out the 404s of a
+/// server-side transcode swap for a few seconds (see
+/// `_applyNetworkStreamTuning`).
+const String transcodeDemuxerLavfOptions =
+    'reconnect=1,reconnect_streamed=1,reconnect_on_network_error=1,'
+    'reconnect_on_http_error=%7%4xx,5xx,reconnect_delay_max=4';
+
 /// Outcome of the pre-open display negotiation for one open: which
 /// pre-switch ran (ExoPlayer only), whether playback must open paused behind
 /// a startup gate, and which post-open follow-up releases it.
@@ -765,9 +773,23 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // content. 20s sits above the segment-serve latency of a struggling
     // transcode (reads that deliver any bytes reset the clock) and a false
     // trip is a Range-resumed reconnect, not an error.
+    //
+    // mpv hands these options to every connection the hls demuxer opens
+    // (`demuxer-lavf-propagate-opts`, on by default), so they govern each
+    // init-file and segment fetch. reconnect_on_http_error: while the server
+    // swaps one ffmpeg for another (a start that lands past 0:00, a quality
+    // switch) it answers the init file or a segment with 404 for a second or
+    // two. Without the retry libavformat skips that segment, or fails the
+    // init file and the stream ends early, which the spurious-EOF recovery
+    // then answers with a whole reopen at the same position (The Holiday,
+    // 2026-12-26: four in a row). With it the same file is asked for again
+    // after 0, 1 and 3 s; reconnect_delay_max=4 stops the backoff there, so a
+    // stream that is really gone still fails in seconds (PLAN_SHA_115). The
+    // `%7%` is mpv's length-quoting: the list's comma would otherwise end the
+    // option. Measured with libavformat 6.1 against a test server.
     if (isNetworkVod && isTranscoding) {
       await player.setProperty('network-timeout', '20');
-      await player.setProperty('demuxer-lavf-o', 'reconnect=1,reconnect_streamed=1,reconnect_on_network_error=1');
+      await player.setProperty('demuxer-lavf-o', transcodeDemuxerLavfOptions);
       // A fresh transcode serves its first segments barely ahead of real time.
       // With mpv's defaults (start at once, refill 1 s) playback flapped
       // play/stall/play for the first seconds; buffer before starting and
@@ -967,6 +989,10 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // startup gate, sidecar guard) derives from it, so a failed or aborted
     // open settles them all at once.
     required PlaybackOpenOutcome outcome,
+    // The converted-start timing begun with this flow's resolve (start: the
+    // start-up resolve; reload: its own). Only a converted network open is
+    // followed and logged (PLAN_SHA_115); anything else drops it.
+    TranscodeStartTiming? startTiming,
     // Whether an active Watch Together session owns the (group) start. The
     // start flow reads it live right after the frame-rate negotiation (its
     // original position); the reload flow captured it before detaching the
@@ -1080,12 +1106,33 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
 
       // Sidecars ride along with open() so tracks are discovered in a single
       // prepare/loadfile cycle.
+      final openResumePosition = resumePosition();
       final openTiming = _playbackOpenTiming(
         isTranscoding: result.isTranscoding,
-        resumePosition: resumePosition(),
+        resumePosition: openResumePosition,
         durationMs: metadata.durationMs,
       );
-      if (!isCurrent()) return false;
+      // A converted stream opens at the resume point with the player's own
+      // `start=`, never open-then-seek: the HLS playlist always begins at
+      // segment 0, and libavformat fetches the init file, probes the first
+      // segment or two, then jumps straight to segment floor(pos / 3). The
+      // master playlist URL names that point so the server's first ffmpeg
+      // can start there (PLAN_SHA_115).
+      final convertedNetworkOpen = result.isTranscoding && !isLocalMedia;
+      final videoUrl = convertedNetworkOpen
+          ? withTranscodeStartPosition(result.videoUrl!, openResumePosition)
+          : result.videoUrl!;
+      _transcodeStartTiming?.cancel();
+      _transcodeStartTiming = null;
+      final transcodeTiming = convertedNetworkOpen ? (startTiming ?? TranscodeStartTiming(reason: 'open')) : null;
+      if (transcodeTiming != null) {
+        _transcodeStartTiming = transcodeTiming;
+        transcodeTiming.watch(player: currentPlayer, outcome: outcome);
+      }
+      if (!isCurrent()) {
+        transcodeTiming?.cancel();
+        return false;
+      }
       if (currentPlayer is PlayerNative) {
         // Open on the tracks about to be picked, so picking them is not a
         // refresh seek and another range request (see OpenTrackHint).
@@ -1105,7 +1152,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       final openResult = await _openMediaOnPlayer(
         player: currentPlayer,
         settingsService: settingsService,
-        videoUrl: result.videoUrl!,
+        videoUrl: videoUrl,
         mediaTitle: mpvMediaTitle(metadata),
         isTranscoding: result.isTranscoding,
         isLocalMedia: isLocalMedia,
@@ -1116,7 +1163,14 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
         play: deferAutomotiveStart ? shouldAutoPlay && !PlatformDetector.isAutomotive() : shouldAutoPlay,
         externalSubtitlesAtOpen: openSubtitleSelection.sidecarsAtOpen,
         shouldContinue: isCurrent,
-        onOpening: onOpening,
+        onOpening: () {
+          transcodeTiming?.markOpenIssued(
+            startPosition: openResumePosition,
+            startTicksSent: Uri.tryParse(videoUrl)?.queryParameters.containsKey(plezyStartTicksParam) ?? false,
+            preBuffer: transcodeCachePauseWait,
+          );
+          onOpening?.call();
+        },
         onOpened: onOpened,
         onMediaAvailabilityChanged: onMediaAvailabilityChanged,
       );
