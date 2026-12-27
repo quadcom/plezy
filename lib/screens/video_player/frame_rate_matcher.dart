@@ -1,5 +1,11 @@
 import 'dart:async';
 
+/// What a first-frame display negotiation was made for: the item, the frame
+/// rate its source declares, and the matching settings in force. A later
+/// open of the same item with an equal key presents what the display was
+/// already matched to.
+typedef DisplayNegotiationKey = ({String item, double? sourceFps, bool matchRate, bool matchResolution});
+
 /// Per-screen state for display matching: the retry counter for backends
 /// that detect fps only after rendering, whether a switch was already applied
 /// for the current item, the MediaSession pause-suppression window armed
@@ -20,6 +26,23 @@ class FrameRateMatcher {
 
   Timer? _mediaPauseSuppressionTimer;
   Completer<bool>? _displayNegotiation;
+  DisplayNegotiationKey? _negotiatedFor;
+
+  /// A first-frame negotiation for [key] finished (the display switched, or
+  /// already ran at the presented rate). Kept across [resetForNewItem], which
+  /// runs before every open, reloads included.
+  void recordNegotiatedDisplay(DisplayNegotiationKey key) => _negotiatedFor = key;
+
+  /// The display may no longer be what the last negotiation left: it timed
+  /// out or failed, another item opened, or the mode was handed back.
+  void forgetNegotiatedDisplay() => _negotiatedFor = null;
+
+  /// Whether a reload of the same item in this screen may open without the
+  /// first-frame hold: the display was negotiated for exactly [key] earlier.
+  /// First opens, other items and changed settings or source rates still
+  /// negotiate.
+  bool skipsFirstFrameHold({required bool sameItemReload, required DisplayNegotiationKey? key}) =>
+      sameItemReload && key != null && _negotiatedFor == key;
 
   /// While non-null, the first frame must stay behind the loading UI: the
   /// open is negotiating the display from what mpv presents, and revealing

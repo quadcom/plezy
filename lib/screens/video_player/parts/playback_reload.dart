@@ -644,6 +644,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
           primarySubtitleTranscoding: () => result.isTranscoding,
           ensureAudioFocus: () => currentPlayer.requestAudioFocus(),
           clearFirstFrameForOpen: false,
+          sameItemReload: !isItemChange,
           deferAutomotiveStart: false,
           beforeArm: () async {
             if (!isCurrentReload()) return false;

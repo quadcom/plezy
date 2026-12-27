@@ -23,7 +23,7 @@ void main() {
       timing.markOpenIssued(
         startPosition: const Duration(hours: 1, minutes: 31, seconds: 40),
         startTicksSent: true,
-        preBuffer: const Duration(seconds: 4),
+        preBuffer: const Duration(seconds: 2),
       );
       now += 1830;
       timing.markFileLoaded();
@@ -36,7 +36,7 @@ void main() {
         timing.summaryLine(),
         'Transcode start (source switch): resolve 412 ms, resolved→open 96 ms, open→loaded 1830 ms, '
         'loaded→first frame 2210 ms, first frame→playing 3900 ms, total 8448 ms; '
-        'start 1:31:40 (segment 1833), PlezyStartTicks sent; pre-buffer 4 s',
+        'start 1:31:40 (segment 1833), PlezyStartTicks sent; pre-buffer 2 s',
       );
     });
 
@@ -128,6 +128,49 @@ void main() {
       expect(timing.isFinished, isTrue);
       expect(timing.stalls, 1);
       player.dispose();
+    });
+  });
+
+  test('onMoving runs once, when playback counts as moving, and never after cancel', () {
+    fakeAsync((async) {
+      final player = _TimingPlayer();
+      final outcome = PlaybackOpenOutcome.armForTesting(player);
+      final timing = TranscodeStartTiming(reason: 'source switch', clockMs: () => 0);
+      var moved = 0;
+      timing.watch(player: player, outcome: outcome, onMoving: () => moved++);
+
+      player.setPosition(const Duration(minutes: 2));
+      player.emitFileStarted();
+      player.emitPlaybackRestart();
+      async.flushMicrotasks();
+      player.emitPlaying(true);
+      // The first frame and a short frame-step window are not moving yet.
+      player.movePosition(const Duration(minutes: 2, milliseconds: 420));
+      async.flushMicrotasks();
+      expect(moved, 0);
+
+      player.movePosition(const Duration(minutes: 2, seconds: 1, milliseconds: 100));
+      player.movePosition(const Duration(minutes: 2, seconds: 2));
+      async.flushMicrotasks();
+      expect(moved, 1);
+
+      final cancelled = _TimingPlayer();
+      final cancelledOutcome = PlaybackOpenOutcome.armForTesting(cancelled);
+      final superseded = TranscodeStartTiming(reason: 'source switch', clockMs: () => 0);
+      var supersededMoved = 0;
+      superseded.watch(player: cancelled, outcome: cancelledOutcome, onMoving: () => supersededMoved++);
+      cancelled.emitFileStarted();
+      cancelled.emitPlaybackRestart();
+      async.flushMicrotasks();
+      superseded.cancel();
+      cancelled.emitPlaying(true);
+      cancelled.movePosition(const Duration(seconds: 5));
+      async.flushMicrotasks();
+      expect(supersededMoved, 0);
+
+      timing.cancel();
+      player.dispose();
+      cancelled.dispose();
     });
   });
 

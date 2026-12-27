@@ -10,12 +10,12 @@ import '../../utils/formatters.dart';
 /// to the picture moving (PLAN_SHA_115 step 4). It writes one log line when
 /// playback starts moving and, [settleWindow] later, one line counting the
 /// stalls since, so a start can be read next to the server's ffmpeg log and
-/// the 4 s pre-buffer (`cache-pause-wait`, step 3) can be judged later:
+/// the 2 s start pre-buffer (`cache-pause-wait`, step 3) can be judged later:
 ///
 /// ```
 /// Transcode start (source switch): resolve 412 ms, resolved→open 96 ms, open→loaded 1830 ms,
 ///   loaded→first frame 2210 ms, first frame→playing 3900 ms, total 8448 ms; start 1:31:40
-///   (segment 1833), PlezyStartTicks sent; pre-buffer 4 s
+///   (segment 1833), PlezyStartTicks sent; pre-buffer 2 s
 /// Transcode start settle (source switch): 1 stall, 2.1 s buffering in the first 30 s of play
 /// ```
 ///
@@ -60,6 +60,7 @@ class TranscodeStartTiming {
   bool _finished = false;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
   Timer? _timer;
+  void Function()? _onMoving;
 
   bool get isFinished => _finished;
   int get stalls => _stalls;
@@ -147,7 +148,10 @@ class TranscodeStartTiming {
   /// Follows [outcome] and [player] from the open to [settleWindow] after
   /// playback moved, then writes the lines. A failed or aborted open writes
   /// nothing (its failure has its own log); [cancel] stops it early.
-  void watch({required Player player, required PlaybackOpenOutcome outcome}) {
+  /// [onMoving] runs once, when playback counts as moving (the summary
+  /// line's "playing"), and never after [cancel].
+  void watch({required Player player, required PlaybackOpenOutcome outcome, void Function()? onMoving}) {
+    _onMoving = onMoving;
     unawaited(
       outcome.fileLoaded.then((loaded) {
         if (loaded && !_finished) markFileLoaded();
@@ -181,6 +185,9 @@ class TranscodeStartTiming {
         if (moved < movingThreshold || player.state.buffering || !player.state.playing) return;
         markPlaying(movedFor: moved);
         _logSummary();
+        final onMoving = _onMoving;
+        _onMoving = null;
+        onMoving?.call();
         _timer?.cancel();
         _timer = Timer(settleWindow, () {
           if (_finished) return;
@@ -201,6 +208,7 @@ class TranscodeStartTiming {
   void cancel() {
     if (_finished) return;
     _finished = true;
+    _onMoving = null;
     _timer?.cancel();
     _timer = null;
     for (final subscription in _subscriptions) {

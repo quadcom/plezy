@@ -1,8 +1,30 @@
 part of '../../video_player_screen.dart';
 
-/// How much a transcoded stream buffers before it starts, and refills after
-/// a stall, as mpv's `cache-pause-wait`.
+/// How much a converted (transcoded) stream buffers before it starts, as
+/// mpv's `cache-pause-wait`. Short, for the 2-second start goal (Adrian,
+/// 2026-12-27); once playback really moves it goes back up to
+/// [transcodeCachePauseWait] (see [restoreTranscodeStallRefill]).
+const Duration transcodeStartCachePauseWait = Duration(seconds: 2);
+
+/// How much a converted stream refills after a stall once it is playing, as
+/// mpv's `cache-pause-wait`: enough that it waits once instead of flapping
+/// play/stall/play. Same refill as the Watch Together host uses.
 const Duration transcodeCachePauseWait = Duration(seconds: 4);
+
+/// A converted start is playing: put mpv's stall refill back from
+/// [transcodeStartCachePauseWait] to [transcodeCachePauseWait]. Only while
+/// the start value is still in place, so a refill someone else set since
+/// (the Watch Together host) is left alone, and only while [isCurrent]
+/// holds after the read, so a newer open's start value is never overwritten.
+/// Returns whether it wrote the refill.
+Future<bool> restoreTranscodeStallRefill(Player player, {bool Function()? isCurrent}) async {
+  if (player.disposed) return false;
+  final wait = double.tryParse(await player.getProperty('cache-pause-wait') ?? '');
+  if (wait != transcodeStartCachePauseWait.inSeconds) return false;
+  if (player.disposed || (isCurrent != null && !isCurrent())) return false;
+  await player.setProperty('cache-pause-wait', '${transcodeCachePauseWait.inSeconds}');
+  return true;
+}
 
 /// ffmpeg options for a converted (HLS) stream's init-file and segment
 /// fetches: reconnect on network errors, and ride out the 404s of a
@@ -42,6 +64,17 @@ class _FrameRateStartupPlan {
   /// switch the decoded stream triggered (Apple TV), then resume.
   bool needsFirstFrameSwitch = false;
 
+  /// Android mpv: a reload of the same item whose display this screen
+  /// already negotiated at a first frame (a quality, audio or version
+  /// switch, a stream recovery). It opens playing, with no measurement
+  /// window, and the post-first-frame fallback stays off.
+  bool displayAlreadyMatched = false;
+
+  /// What a first-frame negotiation of this open is recorded as, once it
+  /// finishes; null when this open must never be skipped later (live TV,
+  /// Old School).
+  DisplayNegotiationKey? negotiationKey;
+
   /// The first-frame signal, taken from the attempt's open outcome *before*
   /// open() so the gate can't miss a synchronously-fast restart event.
   /// Non-null exactly while [needsFirstFrameSwitch] is set, which is final
@@ -60,7 +93,7 @@ class _FrameRateStartupPlan {
   /// Whether the plan already owns the per-item switch — keeps the
   /// post-first-frame fallback from double-switching while a planned
   /// follow-up is still pending.
-  bool get countsAsApplied => needsFirstFrameSwitch || preOpenExoHandled;
+  bool get countsAsApplied => needsFirstFrameSwitch || preOpenExoHandled || displayAlreadyMatched;
 
   /// See [_startupFrameReady]. Also begins the first-frame UI hold on
   /// [frameRate], which the gate release ends with this plan's token.
@@ -247,15 +280,34 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     required Future<void> Function() ensureAudioFocus,
     int preKnownWidth = 0,
     int preKnownHeight = 0,
+    String? itemKey,
+    bool sameItemReload = false,
   }) async {
     if (Platform.isAndroid) _logExtraMatchingSkip();
+    // A first-frame negotiation describes one item's display; any other open
+    // (a new item, a first start) must negotiate its own.
+    if (!sameItemReload) _frameRate.forgetNegotiatedDisplay();
     // needsDecoderRefreshAfterDisplaySwitch is how this file distinguishes
     // the two Android backends (true = the mpv core).
     final isAndroidMpv = currentPlayer.needsDecoderRefreshAfterDisplaySwitch;
     if (isAndroidMpv) {
       final plan = _FrameRateStartupPlan(fps: null);
-      final matchingEnabled = _matchesFrameRate(settingsService) || _matchesResolution(settingsService);
-      plan.needsFirstFrameSwitch = hasVideoUrl && matchingEnabled;
+      final matchesRate = _matchesFrameRate(settingsService);
+      final matchesResolution = _matchesResolution(settingsService);
+      plan.needsFirstFrameSwitch = hasVideoUrl && (matchesRate || matchesResolution);
+      // Live TV and Old School keep negotiating every open: neither is a
+      // same-film source switch, and Old School switches the display itself.
+      plan.negotiationKey = itemKey == null || widget.isLive || widget.isOldSchool
+          ? null
+          : (item: itemKey, sourceFps: preKnownFps, matchRate: matchesRate, matchResolution: matchesResolution);
+      if (plan.needsFirstFrameSwitch &&
+          _frameRate.skipsFirstFrameHold(sameItemReload: sameItemReload, key: plan.negotiationKey)) {
+        // The display already runs at what this film presents: the hold
+        // (open paused, step ten frames, rewind) would only cost ~2 s.
+        appLogger.d('Display matching: same film, display already matched; no first-frame hold');
+        plan.needsFirstFrameSwitch = false;
+        plan.displayAlreadyMatched = true;
+      }
       return plan;
     }
 
@@ -397,6 +449,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     }
     if (!startupReady) {
       appLogger.w('Display matching: startup frame timed out; resuming without negotiating the display');
+      _frameRate.forgetNegotiatedDisplay();
       await resumeAfterRefresh('startup frame timeout');
       return;
     }
@@ -416,6 +469,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // for (the measurement window, the hold around the switch); a bound
     // Watch Together room would broadcast them as intents and service remote
     // requests against the player mid-measurement.
+    var negotiated = false;
     await _withWatchTogetherDetached(startupHold: watchTogetherStartupHold, () async {
       try {
         await holdResumedClock();
@@ -440,11 +494,20 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
             targetPosition: measurement.windowStart,
           );
         }
+        negotiated = true;
       } catch (e) {
         appLogger.w('Failed to negotiate the display at the first frame', error: e);
       }
     });
     if (!isCurrent()) return;
+    // A later reload of this item (quality, audio or version switch, stream
+    // recovery) may then skip the hold; a failed negotiation proves nothing.
+    final key = plan.negotiationKey;
+    if (negotiated && key != null) {
+      _frameRate.recordNegotiatedDisplay(key);
+    } else {
+      _frameRate.forgetNegotiatedDisplay();
+    }
     await resumeAfterRefresh('first-frame display negotiation');
   }
 
@@ -793,10 +856,14 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       // A fresh transcode serves its first segments barely ahead of real time.
       // With mpv's defaults (start at once, refill 1 s) playback flapped
       // play/stall/play for the first seconds; buffer before starting and
-      // refill more per stall so it waits once instead. Same refill as the
-      // Watch Together host uses.
+      // refill more per stall so it waits once instead. The start waits only
+      // [transcodeStartCachePauseWait]; once playback moves,
+      // [_openResolvedMedia] raises the refill to [transcodeCachePauseWait].
+      // Not at the first frame: mpv shows it while still paused for the
+      // cache, and the wait is read live, so raising it there would stretch
+      // the start back to 4 s.
       await player.setProperty('cache-pause-initial', 'yes');
-      await player.setProperty('cache-pause-wait', '${transcodeCachePauseWait.inSeconds}');
+      await player.setProperty('cache-pause-wait', '${transcodeStartCachePauseWait.inSeconds}');
     } else {
       await player.setProperty('cache-pause-initial', 'no');
       // mpv's documented default network-timeout.
@@ -829,6 +896,20 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       );
     }
     await player.setProperty('stream-buffer-size', '${ringBytes ?? mpvDefaultStreamBufferBytes}');
+  }
+
+  /// A converted start of [currentPlayer] is moving: a later stall refills
+  /// [transcodeCachePauseWait] again (see [restoreTranscodeStallRefill]).
+  Future<void> _raiseTranscodeStallRefill(Player currentPlayer, bool Function() isCurrent) async {
+    bool stillCurrent() => mounted && player == currentPlayer && isCurrent();
+    if (!stillCurrent()) return;
+    try {
+      if (await restoreTranscodeStallRefill(currentPlayer, isCurrent: stillCurrent)) {
+        appLogger.d('Transcode start: playing; stall refill back to ${transcodeCachePauseWait.inSeconds} s');
+      }
+    } catch (e) {
+      appLogger.w('Transcode start: could not raise the stall refill', error: e);
+    }
   }
 
   /// Open [videoUrl] on [player]: stream tuning → open → native subtitle style.
@@ -1026,6 +1107,11 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // start: true — the flag is dropped here, right before the frame-rate
     // reset; reload dropped it earlier, at its eager-identity boundary.
     required bool clearFirstFrameForOpen,
+    // reload: true when the reload reopens the item already playing (quality,
+    // audio or version switch, stream recovery); start and item changes:
+    // false. Lets Android mpv skip the first-frame hold when this screen
+    // already negotiated the item's display.
+    bool sameItemReload = false,
     // start: true — open never auto-plays on automotive and [afterMediaOpened]
     // re-issues the play intent instead; reload: false — the vehicle verdict
     // is read inside [_openMediaOnPlayer] at the player.open itself, which is
@@ -1074,6 +1160,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       hasVideoUrl: result.videoUrl != null,
       isTranscoding: result.isTranscoding,
       ensureAudioFocus: ensureAudioFocus,
+      itemKey: metadata.globalKey,
+      sameItemReload: sameItemReload,
     );
     if (frameRatePlan == null || (staleGuard != null && !staleGuard())) return false;
 
@@ -1130,7 +1218,15 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       final transcodeTiming = convertedNetworkOpen ? (startTiming ?? TranscodeStartTiming(reason: 'open')) : null;
       if (transcodeTiming != null) {
         _transcodeStartTiming = transcodeTiming;
-        transcodeTiming.watch(player: currentPlayer, outcome: outcome);
+        // The same opens [_applyNetworkStreamTuning] gives the short start
+        // buffer. The timing is cancelled by the next open and on dispose,
+        // so a superseded open never raises the refill.
+        final tunedStartBuffer = !widget.isLive;
+        transcodeTiming.watch(
+          player: currentPlayer,
+          outcome: outcome,
+          onMoving: tunedStartBuffer ? () => unawaited(_raiseTranscodeStallRefill(currentPlayer, isCurrent)) : null,
+        );
       }
       if (!isCurrent()) {
         transcodeTiming?.cancel();
@@ -1170,7 +1266,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
           transcodeTiming?.markOpenIssued(
             startPosition: openResumePosition,
             startTicksSent: Uri.tryParse(videoUrl)?.queryParameters.containsKey(plezyStartTicksParam) ?? false,
-            preBuffer: transcodeCachePauseWait,
+            preBuffer: transcodeStartCachePauseWait,
           );
           onOpening?.call();
         },

@@ -78,4 +78,66 @@ void main() {
     expect(matcher.displayNegotiation, isNull);
     matcher.dispose();
   });
+
+  group('same-film first-frame hold skip', () {
+    const film = (item: 'srv-1/pick', sourceFps: 23.976, matchRate: true, matchResolution: false);
+
+    test('a first open has nothing recorded and keeps the hold', () {
+      final matcher = FrameRateMatcher();
+      expect(matcher.skipsFirstFrameHold(sameItemReload: false, key: film), isFalse);
+      expect(matcher.skipsFirstFrameHold(sameItemReload: true, key: film), isFalse);
+      matcher.dispose();
+    });
+
+    test('a reload of the same film after a finished negotiation skips the hold', () {
+      final matcher = FrameRateMatcher()..recordNegotiatedDisplay(film);
+      // resetForNewItem runs before every open, reloads included: the record survives it.
+      matcher.resetForNewItem();
+      expect(matcher.skipsFirstFrameHold(sameItemReload: true, key: film), isTrue);
+      expect(
+        matcher.skipsFirstFrameHold(
+          sameItemReload: true,
+          key: (item: 'srv-1/pick', sourceFps: 23.976, matchRate: true, matchResolution: false),
+        ),
+        isTrue,
+        reason: 'keys compare by value',
+      );
+      matcher.dispose();
+    });
+
+    test('another item, a fresh open, a new source rate or changed settings keep the hold', () {
+      final matcher = FrameRateMatcher()..recordNegotiatedDisplay(film);
+      expect(
+        matcher.skipsFirstFrameHold(
+          sameItemReload: true,
+          key: (item: 'srv-1/next-episode', sourceFps: 23.976, matchRate: true, matchResolution: false),
+        ),
+        isFalse,
+      );
+      expect(matcher.skipsFirstFrameHold(sameItemReload: false, key: film), isFalse);
+      expect(
+        matcher.skipsFirstFrameHold(
+          sameItemReload: true,
+          key: (item: 'srv-1/pick', sourceFps: 25.0, matchRate: true, matchResolution: false),
+        ),
+        isFalse,
+      );
+      expect(
+        matcher.skipsFirstFrameHold(
+          sameItemReload: true,
+          key: (item: 'srv-1/pick', sourceFps: 23.976, matchRate: true, matchResolution: true),
+        ),
+        isFalse,
+      );
+      expect(matcher.skipsFirstFrameHold(sameItemReload: true, key: null), isFalse, reason: 'live TV, Old School');
+      matcher.dispose();
+    });
+
+    test('a timed-out or failed negotiation, or a handed-back mode, forgets the record', () {
+      final matcher = FrameRateMatcher()..recordNegotiatedDisplay(film);
+      matcher.forgetNegotiatedDisplay();
+      expect(matcher.skipsFirstFrameHold(sameItemReload: true, key: film), isFalse);
+      matcher.dispose();
+    });
+  });
 }

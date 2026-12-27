@@ -41,6 +41,11 @@ import '../../test_helpers/watch_together_fakes.dart';
 /// playlist URL carries PlezyStartTicks (never StartTimeTicks) so the server's
 /// first ffmpeg can start there; and the HLS fetches ride out a transcode
 /// swap's 404s instead of ending the stream.
+///
+/// Amendment 1 (2-second starts): a converted start buffers 2 s, and only once
+/// it moves does a stall refill 4 s again; and on Android mpv a same-film
+/// source switch skips the first-frame display hold once this screen already
+/// negotiated the film's display.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -99,8 +104,9 @@ void main() {
     Future<void> Function(GlobalKey<VideoPlayerScreenState> key, _OpenPlayer player, _OpenClient client) body, {
     required bool transcodes,
     Duration position = const Duration(minutes: 91, seconds: 40),
+    _OpenPlayer Function(Duration position)? makePlayer,
   }) async {
-    final fakePlayer = _OpenPlayer(position: position);
+    final fakePlayer = makePlayer?.call(position) ?? _OpenPlayer(position: position);
     final client = _OpenClient(transcodes: transcodes);
     await withMockPlayerChannels(
       methodChannelName: 'com.plezy/mpv_player',
@@ -194,8 +200,108 @@ void main() {
       // mpv's %len% quoting keeps the comma inside the value.
       expect(options, contains('reconnect_on_http_error=%7%4xx,5xx'));
       expect(options, contains('reconnect_delay_max=4'));
-      expect(player.properties['cache-pause-wait'], '${transcodeCachePauseWait.inSeconds}');
       expect(player.properties['network-timeout'], '20');
+    });
+  });
+
+  group('2 s start pre-buffer (Amendment 1)', () {
+    testWidgets('a converted start buffers 2 s; once it moves, a stall refills 4 s again', (tester) async {
+      await runWithScreen(transcodes: true, makePlayer: (position) => _LiveOpenPlayer(position: position), tester, (
+        key,
+        fake,
+        client,
+      ) async {
+        final player = fake as _LiveOpenPlayer;
+        await switchSource(tester, key, newPreset: TranscodeQualityPreset.p1080_8mbps);
+        expect(player.properties['cache-pause-initial'], 'yes');
+        expect(player.properties['cache-pause-wait'], '${transcodeStartCachePauseWait.inSeconds}');
+        expect(transcodeStartCachePauseWait, const Duration(seconds: 2));
+
+        // The first frame alone does not raise it: mpv shows that frame while
+        // still paused for the cache, and reads the wait live.
+        player.emitPlaying(true);
+        player.movePosition(const Duration(minutes: 91, seconds: 40, milliseconds: 400));
+        await tester.pump();
+        expect(player.properties['cache-pause-wait'], '2');
+
+        player.movePosition(const Duration(minutes: 91, seconds: 41, milliseconds: 200));
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 10));
+        }
+        expect(player.properties['cache-pause-wait'], '${transcodeCachePauseWait.inSeconds}');
+      });
+    });
+
+    test('the stall refill goes back to 4 s only while the start value is still in place', () async {
+      final player = _PropertyPlayer();
+      player.properties['cache-pause-wait'] = '2.000000';
+      expect(await restoreTranscodeStallRefill(player), isTrue);
+      expect(player.properties['cache-pause-wait'], '4');
+
+      // The Watch Together host set its own refill since: left alone.
+      player.properties['cache-pause-wait'] = '5';
+      expect(await restoreTranscodeStallRefill(player), isFalse);
+      expect(player.properties['cache-pause-wait'], '5');
+      await player.dispose();
+    });
+
+    test('a newer open keeps its own start value', () async {
+      final player = _PropertyPlayer();
+      player.properties['cache-pause-wait'] = '2';
+      expect(await restoreTranscodeStallRefill(player, isCurrent: () => false), isFalse);
+      expect(player.properties['cache-pause-wait'], '2');
+      await player.dispose();
+    });
+  });
+
+  group('same-film source switch on Android mpv (Amendment 1)', () {
+    testWidgets('the first switch measures at the first frame; the next one of the same film opens without the hold', (
+      tester,
+    ) async {
+      await SettingsService.instance.write(SettingsService.matchContentFrameRate, true);
+      await runWithScreen(
+        transcodes: true,
+        makePlayer: (position) => _LiveOpenPlayer(position: position, mpvCore: true),
+        tester,
+        (key, fake, client) async {
+          final player = fake as _LiveOpenPlayer;
+          expect(
+            await switchSource(tester, key, newPreset: TranscodeQualityPreset.p1080_8mbps),
+            PlaybackSourceChangeOutcome.applied,
+          );
+          expect(player.playFlags.last, isFalse, reason: 'the first negotiation opens paused behind the hold');
+          expect(
+            player.propertyReads,
+            contains('video-dec-params/w'),
+            reason: 'the display is measured once the first frame shows',
+          );
+
+          player.propertyReads.clear();
+          expect(
+            await switchSource(tester, key, newPreset: TranscodeQualityPreset.p720_2mbps),
+            PlaybackSourceChangeOutcome.applied,
+          );
+          expect(
+            player.propertyReads,
+            isNot(contains('video-dec-params/w')),
+            reason: 'the display already runs at this film\'s rate: no measurement window',
+          );
+        },
+      );
+    });
+
+    testWidgets('without display matching nothing is held or measured', (tester) async {
+      await SettingsService.instance.write(SettingsService.matchContentFrameRate, false);
+      await runWithScreen(
+        transcodes: true,
+        makePlayer: (position) => _LiveOpenPlayer(position: position, mpvCore: true),
+        tester,
+        (key, fake, client) async {
+          final player = fake as _LiveOpenPlayer;
+          await switchSource(tester, key, newPreset: TranscodeQualityPreset.p1080_8mbps);
+          expect(player.propertyReads, isNot(contains('video-dec-params/w')));
+        },
+      );
     });
   });
 }
@@ -263,6 +369,7 @@ class _OpenPlayer extends FakeSyncPlayer {
   _OpenPlayer({required super.position}) : super(playing: true, duration: const Duration(minutes: 140));
 
   final opened = <Media>[];
+  final playFlags = <bool>[];
 
   @override
   Future<void> stop() async {
@@ -293,6 +400,7 @@ class _OpenPlayer extends FakeSyncPlayer {
     Duration? timelineDuration,
   }) async {
     opened.add(media);
+    playFlags.add(play);
     setPosition(media.start ?? Duration.zero);
     emitPlaying(play);
     emitFileStarted();
@@ -301,6 +409,87 @@ class _OpenPlayer extends FakeSyncPlayer {
 
   @override
   Future<void> selectSubtitleTrack(SubtitleTrack track) async {}
+}
+
+/// An [_OpenPlayer] whose open outcome sees the load through to a first
+/// frame (its load streams stay open, as a live player's do), whose playhead
+/// can be moved, and which answers `cache-pause-wait` from what was set.
+/// [mpvCore] makes it the Android mpv core, which negotiates the display at
+/// the first frame.
+class _LiveOpenPlayer extends _OpenPlayer {
+  _LiveOpenPlayer({required super.position, this.mpvCore = false});
+
+  final bool mpvCore;
+  final propertyReads = <String>[];
+  final _positionController = StreamController<Duration>.broadcast();
+  final _fileLoadedController = StreamController<void>.broadcast();
+  final _fileLoadFailedController = StreamController<void>.broadcast();
+  final _primaryMediaReadyController = StreamController<void>.broadcast();
+
+  void movePosition(Duration position) {
+    setPosition(position);
+    _positionController.add(position);
+  }
+
+  @override
+  bool get needsDecoderRefreshAfterDisplaySwitch => mpvCore;
+
+  @override
+  Future<String?> getProperty(String name) async {
+    propertyReads.add(name);
+    return switch (name) {
+      'cache-pause-wait' => properties[name],
+      // A decoded frame is there at once; no frame-step window (no time-pos).
+      'video-dec-params/w' => '1920',
+      _ => null,
+    };
+  }
+
+  @override
+  PlayerStreams get streams {
+    final base = super.streams;
+    return PlayerStreams(
+      playing: base.playing,
+      completed: base.completed,
+      buffering: base.buffering,
+      position: _positionController.stream,
+      duration: base.duration,
+      seekable: base.seekable,
+      buffer: base.buffer,
+      volume: base.volume,
+      rate: base.rate,
+      tracks: base.tracks,
+      track: base.track,
+      log: base.log,
+      error: base.error,
+      audioDevice: base.audioDevice,
+      audioDevices: base.audioDevices,
+      bufferRanges: base.bufferRanges,
+      playbackRestart: base.playbackRestart,
+      fileStarted: base.fileStarted,
+      fileLoaded: _fileLoadedController.stream,
+      fileLoadFailed: _fileLoadFailedController.stream,
+      primaryMediaReady: _primaryMediaReadyController.stream,
+      backendSwitched: base.backendSwitched,
+    );
+  }
+
+  @override
+  Future<void> dispose({bool preserveDisplayMode = false}) async {
+    if (!disposed) {
+      await _positionController.close();
+      await _fileLoadedController.close();
+      await _fileLoadFailedController.close();
+      await _primaryMediaReadyController.close();
+    }
+    await super.dispose(preserveDisplayMode: preserveDisplayMode);
+  }
+}
+
+/// Reads back what was set, as mpv does.
+class _PropertyPlayer extends FakeSyncPlayer {
+  @override
+  Future<String?> getProperty(String name) async => properties[name];
 }
 
 /// Answers every playback request with a converted master playlist (or a

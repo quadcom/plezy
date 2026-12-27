@@ -305,6 +305,9 @@ extension _VideoPlayerLifecycleMethods on VideoPlayerScreenState {
     // must hand the panel back to the launcher's mode, as dispose does. The
     // restore reload re-runs the frame-rate startup plan for the next open.
     if (mounted && !_shuttingDown && player == currentPlayer && !currentPlayer.disposed) {
+      // The restore reload is a same-item reload, but the panel is back on
+      // the launcher's mode: it must negotiate again.
+      _frameRate.forgetNegotiatedDisplay();
       try {
         await currentPlayer.clearVideoFrameRate();
       } catch (e) {
