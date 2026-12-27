@@ -1310,7 +1310,19 @@
       "tag": "Tag",
       "unwatched": "Unwatched",
       "unplayed": "Unplayed",
-      "favorites": "Favorites"
+      "favorites": "Favorites",
+      "resolution": "Resolution",
+      "threeD": "3D",
+      "hasSubtitles": "Has subtitles",
+      "hasTrailer": "Has trailer",
+      "hasExtras": "Has extras",
+      "communityRating": "Audience rating",
+      "criticRating": "Critic rating",
+      "studio": "Studio",
+      "actor": "Actor",
+      "director": "Director",
+      "releaseYear": "Released between",
+      "seriesStatus": "Show status"
     },
     "sortLabels": {
       "title": "Title",
@@ -1360,7 +1372,23 @@
       "dateLastDays": "Last ${count} days",
       "dateLastYear": "Past year",
       "dateOlderThanDays": "Older than ${count} days",
-      "dateOlderThanYear": "Older than a year"
+      "dateOlderThanYear": "Older than a year",
+      "resolution4k": "4K",
+      "resolution1080": "1080p (Full HD)",
+      "resolution720": "720p (HD)",
+      "resolutionSd": "SD (below 720p)",
+      "communityRatingAtLeast": "${value} and up out of 10",
+      "criticRatingAtLeast": "${value}% and up",
+      "seriesContinuing": "Still running",
+      "seriesEnded": "Ended",
+      "selectAllMatches": "Select all ${count} matches",
+      "searchPeople": "Type a name",
+      "searchMinLetters": "Type at least 2 letters",
+      "noMatches": "No matches",
+      "searchFailed": "Couldn't search right now",
+      "onePersonFilter": "One person at a time: picking someone here clears the ${field} filter",
+      "voiceInput": "Speak",
+      "voicePrompt": "Say what to look for"
     }
   },
   "about": {

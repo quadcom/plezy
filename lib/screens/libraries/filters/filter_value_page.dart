@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
-import '../../../focus/focusable_text_field.dart';
 import '../../../focus/input_mode_tracker.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/library_query.dart';
@@ -11,6 +10,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import 'filter_operator_row.dart';
 import 'filter_summary.dart';
+import 'filter_text_input.dart';
 
 /// Multi-select page for a field whose values the backend can enumerate.
 ///
@@ -97,20 +97,52 @@ class _FilterValuePageState extends State<FilterValuePage> {
     widget.onChanged(values.isEmpty ? const [] : [LibraryFilter(field: widget.filter.filter, op: op, values: values)]);
   }
 
+  void _remember(String id, MediaFilterValue value) => FilterValueNames.remember(
+    serverId: widget.serverId,
+    libraryKey: widget.libraryKey,
+    field: widget.filter.filter,
+    value: id,
+    title: value.title,
+  );
+
   void _toggle(MediaFilterValue value) {
     final id = _idOf(value);
-    final selected = List<String>.from(widget.clause?.values ?? const []);
+    final current = widget.clause?.values ?? const <String>[];
+    if (widget.filter.singleChoice) {
+      // One value at a time: picking another replaces it, picking it again
+      // clears the field.
+      if (current.contains(id)) {
+        _emit(const [], _operator);
+        return;
+      }
+      _remember(id, value);
+      _emit([id], _operator);
+      return;
+    }
+    final selected = List<String>.from(current);
     if (!selected.remove(id)) {
       selected.add(id);
-      FilterValueNames.remember(
-        serverId: widget.serverId,
-        libraryKey: widget.libraryKey,
-        field: widget.filter.filter,
-        value: id,
-        title: value.title,
-      );
+      _remember(id, value);
     }
     _emit(selected, _operator);
+  }
+
+  /// Ticks every value the typed text matches: "contains" over the list in
+  /// one press, so a remote rarely has to tick tags one by one.
+  void _selectAllVisible(List<MediaFilterValue> visible) {
+    final selected = List<String>.from(widget.clause?.values ?? const []);
+    for (final value in visible) {
+      final id = _idOf(value);
+      if (selected.contains(id)) continue;
+      selected.add(id);
+      _remember(id, value);
+    }
+    _emit(selected, _operator);
+  }
+
+  /// What the mic heard: filter the list by it.
+  void _onVoiceText(String text) {
+    if (_search != text.trim()) setState(() => _search = text.trim());
   }
 
   @override
@@ -119,7 +151,10 @@ class _FilterValuePageState extends State<FilterValuePage> {
     final visible = _visibleValues;
     final autofocusFirst = InputModeTracker.isKeyboardMode(context);
     final showOperatorRow = widget.filter.supportsExclusion;
-    final headerCount = showOperatorRow ? 2 : 1;
+    final single = widget.filter.singleChoice;
+    final unticked = visible.where((value) => !selected.contains(_idOf(value))).length;
+    final showSelectAll = !single && _search.isNotEmpty && visible.length > 1 && unticked > 0;
+    final headerCount = 1 + (showOperatorRow ? 1 : 0) + (showSelectAll ? 1 : 0);
     final list = ListView.builder(
       controller: _scrollController,
       primary: false,
@@ -133,6 +168,7 @@ class _FilterValuePageState extends State<FilterValuePage> {
             selected: selected.isEmpty,
             focusNode: widget.initialFocusNode,
             autofocus: autofocusFirst,
+            showRadio: single,
             onPressed: () => _emit(const [], LibraryFilterOperator.is_),
           );
         }
@@ -143,8 +179,25 @@ class _FilterValuePageState extends State<FilterValuePage> {
             onChanged: (op) => _emit(selected, op),
           );
         }
+        if (showSelectAll && index == headerCount - 1) {
+          return FocusableListTile(
+            key: const ValueKey('filter-select-all-matches'),
+            leading: const AppIcon(Symbols.done_all_rounded, fill: 1),
+            title: Text(t.libraries.advancedFilters.selectAllMatches(count: visible.length.toString())),
+            onTap: () => _selectAllVisible(visible),
+          );
+        }
         final value = visible[index - headerCount];
         final id = _idOf(value);
+        if (single) {
+          final isSelected = selected.contains(id);
+          return FocusableListTile(
+            leading: AppIcon(filterRadioIcon(isSelected), fill: 1),
+            title: Text(value.title),
+            selected: isSelected,
+            onTap: () => _toggle(value),
+          );
+        }
         return FocusableCheckboxListTile(
           value: selected.contains(id),
           onChanged: (_) => _toggle(value),
@@ -163,8 +216,9 @@ class _FilterValuePageState extends State<FilterValuePage> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          child: FocusableTextField(
+          child: FilterTextInput(
             controller: _searchController,
+            onVoiceText: _onVoiceText,
             decoration: InputDecoration(
               isDense: true,
               prefixIcon: const AppIcon(Symbols.search_rounded, fill: 1, size: 20),

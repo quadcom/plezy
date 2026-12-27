@@ -144,8 +144,8 @@ class JellyfinLibraryQueryTranslator implements LibraryQueryTranslator {
 
   /// Lower neutral clauses onto `/Items` parameters.
   ///
-  /// MediaBrowser has no generic per-field negation, so only the two booleans
-  /// support exclusion (`IsPlayed`, `isFavorite=false`) — that limit is
+  /// MediaBrowser has no generic per-field negation, so only the booleans
+  /// support exclusion (`IsPlayed`, `Is3D=false`, `HasSubtitles=false`, …) — that limit is
   /// declared per field in `fetchLibraryFiltersWithValues`, so the UI cannot
   /// build a clause this drops. Multi-value clauses OR.
   /// A second clause on the same field would have to AND, which `/Items`
@@ -155,7 +155,16 @@ class JellyfinLibraryQueryTranslator implements LibraryQueryTranslator {
     final claimed = <String>{};
     for (final clause in clauses) {
       final values = clause.values.where((value) => value.isNotEmpty).toList();
-      if (values.isEmpty || !claimed.add(clause.field)) continue;
+      if (values.isEmpty) continue;
+      // A year range is two clauses on one field, and they map to two
+      // different parameters, so both are kept.
+      if (clause.field == MediaFilterField.releaseYear) {
+        _applyReleaseYear(clause.op, values.first, params);
+        continue;
+      }
+      // Actor and director share `PersonIds`/`PersonTypes`: the first wins.
+      final claimKey = MediaFilterField.exclusiveWith(clause.field) != null ? 'person' : clause.field;
+      if (!claimed.add(claimKey)) continue;
       final negated = clause.op.isNegated;
       switch (clause.field) {
         case MediaFilterField.unwatched:
@@ -176,12 +185,93 @@ class JellyfinLibraryQueryTranslator implements LibraryQueryTranslator {
         case MediaFilterField.year:
           final years = values.map(int.tryParse).whereType<int>().toList();
           if (years.isNotEmpty) params['Years'] = years.join(',');
+        case MediaFilterField.threeD:
+          if (values.first == '1') params['Is3D'] = negated ? 'false' : 'true';
+        case MediaFilterField.hasSubtitles:
+          if (values.first == '1') params['HasSubtitles'] = negated ? 'false' : 'true';
+        case MediaFilterField.hasTrailer:
+          if (values.first == '1') params['HasTrailer'] = negated ? 'false' : 'true';
+        case MediaFilterField.hasExtras:
+          if (values.first == '1') params['HasSpecialFeature'] = negated ? 'false' : 'true';
+        case MediaFilterField.resolution:
+          _applyResolution(values, params);
+        case MediaFilterField.communityRating:
+          final rating = double.tryParse(values.first);
+          if (rating != null) params['MinCommunityRating'] = _number(rating);
+        case MediaFilterField.criticRating:
+          final rating = double.tryParse(values.first);
+          if (rating != null) params['MinCriticRating'] = _number(rating);
+        case MediaFilterField.studio:
+          // Names, pipe-separated (`studios` is a pipe-delimited list).
+          params['Studios'] = values.join('|');
+        case MediaFilterField.actor || MediaFilterField.director:
+          // Jellyfin person ids are GUIDs; anything else is a leftover from
+          // another server (a Plex numeric id) and would fail the request.
+          final ids = values.where(_isGuid).toList();
+          if (ids.isEmpty) break;
+          params['PersonIds'] = ids.join(',');
+          params['PersonTypes'] = clause.field == MediaFilterField.actor ? 'Actor' : 'Director';
+        case MediaFilterField.seriesStatus:
+          final statuses = values.where(MediaFilterField.seriesStatusValues.contains).toList();
+          if (statuses.isNotEmpty) params['SeriesStatus'] = statuses.join(',');
       }
     }
     if (wireFilters.isNotEmpty) {
       params['Filters'] = wireFilters.join(',');
     }
   }
+
+  /// Picture widths per resolution value, inclusive; null is open-ended.
+  /// By width, because a 2.39:1 film at 1920x800 is still 1080p.
+  static const _resolutionWidths = <String, ({int? min, int? max})>{
+    MediaFilterField.resolution4k: (min: 3200, max: null),
+    MediaFilterField.resolution1080: (min: 1800, max: 3199),
+    MediaFilterField.resolution720: (min: 1200, max: 1799),
+    MediaFilterField.resolutionSd: (min: null, max: 1199),
+  };
+
+  /// The editor offers one resolution at a time. Should a stored clause hold
+  /// several, the span from the lowest to the highest is asked for: `/Items`
+  /// has one width range, not a list of them.
+  static void _applyResolution(List<String> values, Map<String, dynamic> params) {
+    final ranges = values.map((value) => _resolutionWidths[value]).whereType<({int? min, int? max})>().toList();
+    if (ranges.isEmpty) return;
+    final openBelow = ranges.any((range) => range.min == null);
+    final openAbove = ranges.any((range) => range.max == null);
+    if (!openBelow) {
+      params['MinWidth'] = ranges.map((range) => range.min!).reduce((a, b) => a < b ? a : b).toString();
+    }
+    if (!openAbove) {
+      params['MaxWidth'] = ranges.map((range) => range.max!).reduce((a, b) => a > b ? a : b).toString();
+    }
+  }
+
+  /// `releaseYear>>=2000` is from 1 January 2000; `releaseYear<<=2010` is up
+  /// to the end of 2010.
+  static void _applyReleaseYear(LibraryFilterOperator op, String value, Map<String, dynamic> params) {
+    final year = int.tryParse(value);
+    if (year == null || year < 1 || year > 9999) return;
+    final padded = year.toString().padLeft(4, '0');
+    switch (op) {
+      case LibraryFilterOperator.atLeast:
+        params['MinPremiereDate'] = '$padded-01-01T00:00:00.000Z';
+      case LibraryFilterOperator.atMost:
+        params['MaxPremiereDate'] = '$padded-12-31T23:59:59.999Z';
+      case LibraryFilterOperator.is_:
+        params['MinPremiereDate'] = '$padded-01-01T00:00:00.000Z';
+        params['MaxPremiereDate'] = '$padded-12-31T23:59:59.999Z';
+      default:
+        break;
+    }
+  }
+
+  static String _number(double value) => value == value.truncateToDouble() ? value.toInt().toString() : '$value';
+
+  static final _guidPattern = RegExp(
+    r'^[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}$',
+  );
+
+  static bool _isGuid(String value) => _guidPattern.hasMatch(value);
 
   static String _includeTypesFor(LibraryQuery query) {
     if (query.includeKinds.isNotEmpty) {

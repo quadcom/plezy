@@ -123,6 +123,7 @@ Future<void> showAnchoredFilterPanel(
   required String libraryKey,
   required FilterValuesLoader loadFilterValues,
   Map<String, List<MediaFilterValue>> cachedValues = const {},
+  FilterValueSearch? searchFilterValues,
 }) {
   return showAnchoredPanel<void>(
     context,
@@ -135,6 +136,7 @@ Future<void> showAnchoredFilterPanel(
       libraryKey: libraryKey,
       loadFilterValues: loadFilterValues,
       cachedValues: cachedValues.isEmpty ? null : cachedValues,
+      searchFilterValues: searchFilterValues,
     ),
   );
 }

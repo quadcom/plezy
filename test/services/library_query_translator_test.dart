@@ -254,6 +254,169 @@ void main() {
       expect(params['StartIndex'], '50');
       expect(params['Limit'], '25');
     });
+
+    group('PLAN_SHA_114 fields', () {
+      Map<String, dynamic> paramsFor(List<LibraryFilter> filters) =>
+          translator.toQueryParameters(LibraryQuery(filters: filters));
+
+      test('resolution maps to a picture-width range', () {
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'resolution', values: ['4k']),
+          ]),
+          allOf(containsPair('MinWidth', '3200'), isNot(contains('MaxWidth'))),
+        );
+        final hd = paramsFor(const [
+          LibraryFilter(field: 'resolution', values: ['1080']),
+        ]);
+        expect(hd['MinWidth'], '1800');
+        expect(hd['MaxWidth'], '3199');
+        final p720 = paramsFor(const [
+          LibraryFilter(field: 'resolution', values: ['720']),
+        ]);
+        expect(p720['MinWidth'], '1200');
+        expect(p720['MaxWidth'], '1799');
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'resolution', values: ['sd']),
+          ]),
+          allOf(containsPair('MaxWidth', '1199'), isNot(contains('MinWidth'))),
+        );
+      });
+
+      test('several stored resolutions ask for their span; unknown ones are ignored', () {
+        final span = paramsFor(const [
+          LibraryFilter(field: 'resolution', values: ['720', '1080', '480']),
+        ]);
+        expect(span['MinWidth'], '1200');
+        expect(span['MaxWidth'], '3199');
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'resolution', values: ['480']),
+          ]),
+          isNot(anyOf(contains('MinWidth'), contains('MaxWidth'))),
+        );
+      });
+
+      test('3D, subtitles, trailer and extras send true, or false when negated', () {
+        final yes = paramsFor(const [
+          LibraryFilter(field: 'is3d', values: ['1']),
+          LibraryFilter(field: 'hasSubtitles', values: ['1']),
+          LibraryFilter(field: 'hasTrailer', values: ['1']),
+          LibraryFilter(field: 'hasExtras', values: ['1']),
+        ]);
+        expect(yes['Is3D'], 'true');
+        expect(yes['HasSubtitles'], 'true');
+        expect(yes['HasTrailer'], 'true');
+        expect(yes['HasSpecialFeature'], 'true');
+        final no = paramsFor(const [
+          LibraryFilter(field: 'is3d', op: LibraryFilterOperator.isNot, values: ['1']),
+          LibraryFilter(field: 'hasSubtitles', op: LibraryFilterOperator.isNot, values: ['1']),
+          LibraryFilter(field: 'hasTrailer', op: LibraryFilterOperator.isNot, values: ['1']),
+          LibraryFilter(field: 'hasExtras', op: LibraryFilterOperator.isNot, values: ['1']),
+        ]);
+        expect(no['Is3D'], 'false');
+        expect(no['HasSubtitles'], 'false');
+        expect(no['HasTrailer'], 'false');
+        expect(no['HasSpecialFeature'], 'false');
+        // None of them touch the Filters list.
+        expect(no, isNot(contains('Filters')));
+      });
+
+      test('minimum ratings map to MinCommunityRating and MinCriticRating', () {
+        final params = paramsFor(const [
+          LibraryFilter(field: 'communityRating', values: ['7']),
+          LibraryFilter(field: 'criticRating', values: ['80']),
+        ]);
+        expect(params['MinCommunityRating'], '7');
+        expect(params['MinCriticRating'], '80');
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'communityRating', values: ['7.5']),
+          ])['MinCommunityRating'],
+          '7.5',
+        );
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'communityRating', values: ['high']),
+          ]),
+          isNot(contains('MinCommunityRating')),
+        );
+      });
+
+      test('studios join by name with the pipe', () {
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'studio', values: ['Pixar', 'Studio Ghibli']),
+          ])['Studios'],
+          'Pixar|Studio Ghibli',
+        );
+      });
+
+      test('actor and director send PersonIds with their role', () {
+        const id1 = '0123456789abcdef0123456789abcdef';
+        const id2 = '01234567-89ab-cdef-0123-456789abcdef';
+        final actor = paramsFor(const [
+          LibraryFilter(field: 'actor', values: [id1, id2]),
+        ]);
+        expect(actor['PersonIds'], '$id1,$id2');
+        expect(actor['PersonTypes'], 'Actor');
+        final director = paramsFor(const [
+          LibraryFilter(field: 'director', values: [id1]),
+        ]);
+        expect(director['PersonIds'], id1);
+        expect(director['PersonTypes'], 'Director');
+      });
+
+      test('only one person field reaches the wire: the first wins', () {
+        const id1 = '0123456789abcdef0123456789abcdef';
+        const id2 = 'fedcba9876543210fedcba9876543210';
+        final params = paramsFor(const [
+          LibraryFilter(field: 'director', values: [id2]),
+          LibraryFilter(field: 'actor', values: [id1]),
+        ]);
+        expect(params['PersonIds'], id2);
+        expect(params['PersonTypes'], 'Director');
+      });
+
+      test('person ids that are not GUIDs (another server\'s leftovers) are dropped', () {
+        final params = paramsFor(const [
+          LibraryFilter(field: 'actor', values: ['12345']),
+        ]);
+        expect(params, isNot(contains('PersonIds')));
+        expect(params, isNot(contains('PersonTypes')));
+      });
+
+      test('release year bounds map to premiere date bounds, both kept', () {
+        final params = paramsFor(const [
+          LibraryFilter(field: 'releaseYear', op: LibraryFilterOperator.atLeast, values: ['1990']),
+          LibraryFilter(field: 'releaseYear', op: LibraryFilterOperator.atMost, values: ['1999']),
+        ]);
+        expect(params['MinPremiereDate'], '1990-01-01T00:00:00.000Z');
+        expect(params['MaxPremiereDate'], '1999-12-31T23:59:59.999Z');
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'releaseYear', op: LibraryFilterOperator.atMost, values: ['abc']),
+          ]),
+          isNot(contains('MaxPremiereDate')),
+        );
+      });
+
+      test('series status sends known Jellyfin names comma-separated', () {
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'seriesStatus', values: ['Continuing', 'Ended', 'Bogus']),
+          ])['SeriesStatus'],
+          'Continuing,Ended',
+        );
+        expect(
+          paramsFor(const [
+            LibraryFilter(field: 'seriesStatus', values: ['Bogus']),
+          ]),
+          isNot(contains('SeriesStatus')),
+        );
+      });
+    });
   });
 
   group('LibraryQueryTranslator.parseSortParam', () {

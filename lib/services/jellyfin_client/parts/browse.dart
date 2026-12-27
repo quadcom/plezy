@@ -484,7 +484,10 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       ),
     ];
     final data = await _safeFetchFilterPayload(libraryId);
-    if (data == null) return LibraryFilterResult(filters: filters, cachedValues: const {});
+    final extra = _extraLibraryFilters(libraryKind);
+    if (data == null) {
+      return LibraryFilterResult(filters: [...filters, ...extra.filters], cachedValues: extra.values);
+    }
     List<String> stringList(Object? raw) {
       if (raw is! List) return const [];
       return raw.whereType<String>().where((s) => s.isNotEmpty).toList();
@@ -540,7 +543,160 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       }
       values[key] = sorted.map((v) => MediaFilterValue(key: v, title: v)).toList();
     }
+    filters.addAll(extra.filters);
+    values.addAll(extra.values);
     return LibraryFilterResult(filters: filters, cachedValues: values);
+  }
+
+  /// Filters the stock `/Items` call answers beyond `/Items/Filters`' facets
+  /// (PLAN_SHA_114 stage 2). Their fixed choices come with them; studios
+  /// load when opened ([fetchLibraryStudioValues]) and people are searched
+  /// ([searchLibraryPeople]), so listing them costs no request.
+  ///
+  /// File facts (resolution, 3D, subtitles) live on films and episodes, not
+  /// on a series, so a show library does not offer them; it gets the series
+  /// status instead. Music libraries get none.
+  ({List<MediaFilter> filters, Map<String, List<MediaFilterValue>> values}) _extraLibraryFilters(
+    MediaKind? libraryKind,
+  ) {
+    if (libraryKind?.isMusic == true) return (filters: const [], values: const {});
+    final isShow = libraryKind == MediaKind.show;
+    final titles = t.libraries.filterCategories;
+    final labels = t.libraries.advancedFilters;
+    const boolOps = [LibraryFilterOperator.is_, LibraryFilterOperator.isNot];
+    const equality = [LibraryFilterOperator.is_];
+    MediaFilter boolean(String field, String title) => MediaFilter(
+      filter: field,
+      filterType: MediaFilterType.boolean,
+      key: 'jellyfin:$field',
+      title: title,
+      type: 'filter',
+      operators: boolOps,
+    );
+    MediaFilter valueList(String field, String title, {bool singleChoice = false}) => MediaFilter(
+      filter: field,
+      filterType: MediaFilterType.tag,
+      key: 'jellyfin:$field',
+      title: title,
+      type: 'filter',
+      operators: equality,
+      singleChoice: singleChoice,
+    );
+    MediaFilter person(String field, String title) => MediaFilter(
+      filter: field,
+      filterType: MediaFilterType.search,
+      key: '',
+      title: title,
+      type: 'filter',
+      operators: equality,
+    );
+    final filters = <MediaFilter>[
+      if (!isShow) ...[
+        valueList(MediaFilterField.resolution, titles.resolution, singleChoice: true),
+        boolean(MediaFilterField.threeD, titles.threeD),
+        boolean(MediaFilterField.hasSubtitles, titles.hasSubtitles),
+      ],
+      boolean(MediaFilterField.hasTrailer, titles.hasTrailer),
+      boolean(MediaFilterField.hasExtras, titles.hasExtras),
+      if (isShow) valueList(MediaFilterField.seriesStatus, titles.seriesStatus),
+      MediaFilter(
+        filter: MediaFilterField.releaseYear,
+        filterType: MediaFilterType.integer,
+        key: '',
+        title: titles.releaseYear,
+        type: 'filter',
+        operators: const [LibraryFilterOperator.atLeast, LibraryFilterOperator.atMost],
+      ),
+      valueList(MediaFilterField.communityRating, titles.communityRating, singleChoice: true),
+      valueList(MediaFilterField.criticRating, titles.criticRating, singleChoice: true),
+      valueList(MediaFilterField.studio, titles.studio),
+      person(MediaFilterField.actor, titles.actor),
+      person(MediaFilterField.director, titles.director),
+    ];
+    final values = <String, List<MediaFilterValue>>{
+      if (!isShow)
+        MediaFilterField.resolution: [
+          MediaFilterValue(key: MediaFilterField.resolution4k, title: labels.resolution4k),
+          MediaFilterValue(key: MediaFilterField.resolution1080, title: labels.resolution1080),
+          MediaFilterValue(key: MediaFilterField.resolution720, title: labels.resolution720),
+          MediaFilterValue(key: MediaFilterField.resolutionSd, title: labels.resolutionSd),
+        ],
+      if (isShow)
+        MediaFilterField.seriesStatus: [
+          MediaFilterValue(key: 'Continuing', title: labels.seriesContinuing),
+          MediaFilterValue(key: 'Ended', title: labels.seriesEnded),
+        ],
+      MediaFilterField.communityRating: [
+        for (final value in const ['9', '8', '7', '6', '5'])
+          MediaFilterValue(
+            key: value,
+            title: labels.communityRatingAtLeast(value: value),
+          ),
+      ],
+      MediaFilterField.criticRating: [
+        for (final value in const ['90', '80', '70', '60', '50'])
+          MediaFilterValue(
+            key: value,
+            title: labels.criticRatingAtLeast(value: value),
+          ),
+      ],
+    };
+    return (filters: filters, values: values);
+  }
+
+  /// Studio names per library, kept for this connection: a library's
+  /// studios change rarely, and the page may be opened many times.
+  final Map<String, List<MediaFilterValue>> _studioValues = {};
+
+  /// The studios of the films or shows in [libraryId], by name. One
+  /// `/Studios` request per library per connection.
+  Future<List<MediaFilterValue>> fetchLibraryStudioValues(String libraryId) async {
+    final cached = _studioValues[libraryId];
+    if (cached != null) return cached;
+    final rows = await _fetchItemsArray('/Studios', {
+      'userId': connection.userId,
+      'parentId': libraryId,
+      'enableImages': 'false',
+      'enableUserData': 'false',
+      'enableTotalRecordCount': 'false',
+    });
+    final names = <String>{
+      for (final row in rows)
+        if (row['Name'] case final String name when name.trim().isNotEmpty) name,
+    }.toList()..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    final values = [for (final name in names) MediaFilterValue(key: name, title: name)];
+    if (_studioValues.length > 20) _studioValues.clear();
+    return _studioValues[libraryId] = values;
+  }
+
+  /// How many people one filter search shows.
+  static const _filterPeopleLimit = 25;
+
+  /// People in [libraryId] whose name contains [term], in the given role
+  /// (`Actor` or `Director`). One `/Persons` request, no pictures.
+  Future<List<MediaFilterValue>> searchLibraryPeople(
+    String libraryId,
+    String term, {
+    required String personType,
+    AbortController? abort,
+  }) async {
+    final query = term.trim();
+    if (query.isEmpty) return const [];
+    final rows = await _fetchItemsArray('/Persons', {
+      'searchTerm': query,
+      'userId': connection.userId,
+      'parentId': libraryId,
+      'personTypes': personType,
+      'limit': '$_filterPeopleLimit',
+      'enableImages': 'false',
+      'enableUserData': 'false',
+      'enableTotalRecordCount': 'false',
+    }, abort: abort);
+    return [
+      for (final row in rows)
+        if ((row['Id'], row['Name']) case (final String id, final String name) when id.isNotEmpty && name.isNotEmpty)
+          MediaFilterValue(key: id, title: name),
+    ];
   }
 
   Future<Map<String, dynamic>?> _safeFetchFilterPayload(String libraryId) async {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../focus/focusable_text_field.dart';
 import '../../../focus/input_mode_tracker.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/library_query.dart';
@@ -10,6 +9,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import 'filter_operator_row.dart';
 import 'filter_summary.dart';
+import 'filter_text_input.dart';
 
 /// Inclusive numeric bounds for a field the server declares as an integer
 /// (`year`, `mediaSize`, `duration`, …).
@@ -88,7 +88,7 @@ class _FilterNumberPageState extends State<FilterNumberPage> {
   Widget _bound(String label, TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: FocusableTextField(
+      child: FilterTextInput(
         controller: controller,
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],

@@ -16,10 +16,13 @@ import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/overlay_sheet.dart';
 import 'filters/filter_operator_row.dart';
 import 'filters/filter_range_page.dart';
+import 'filters/filter_search_page.dart';
 import 'filters/filter_summary.dart';
 import 'filters/filter_text_page.dart';
 import 'filters/filter_value_page.dart';
 import 'state_messages.dart';
+
+export 'filters/filter_search_page.dart' show FilterValueSearch;
 
 typedef FilterValuesLoader = Future<List<MediaFilterValue>> Function(MediaFilter filter);
 
@@ -48,6 +51,10 @@ class FiltersBottomSheet extends StatefulWidget {
   /// MediaBrowser libraries where values arrive with the category listing.
   final Map<String, List<MediaFilterValue>>? cachedValues;
 
+  /// Looks up values by name for typed-lookup fields (people). Null: those
+  /// pages search nothing.
+  final FilterValueSearch? searchFilterValues;
+
   const FiltersBottomSheet({
     super.key,
     required this.filters,
@@ -58,6 +65,7 @@ class FiltersBottomSheet extends StatefulWidget {
     required this.loadFilterValues,
     this.onBack,
     this.cachedValues,
+    this.searchFilterValues,
   });
 
   @override
@@ -81,7 +89,31 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     super.initState();
     _selection = List<LibraryFilter>.of(widget.selectedFilters);
     _sortFilters();
+    _rememberSelectedNames();
     _initialFocusNode = FocusNode(debugLabel: 'FiltersBottomSheetInitialFocus');
+  }
+
+  /// Teach the summary rows the names of restored values the listing already
+  /// carries (resolution, ratings, genres), so a saved filter reads "4K"
+  /// rather than "1 selected" before its page is opened.
+  void _rememberSelectedNames() {
+    final cached = widget.cachedValues;
+    if (cached == null) return;
+    for (final clause in _selection) {
+      final values = cached[clause.field];
+      if (values == null) continue;
+      for (final value in values) {
+        final id = libraryFilterValueId(value.key, clause.field);
+        if (!clause.values.contains(id)) continue;
+        FilterValueNames.remember(
+          serverId: widget.serverId,
+          libraryKey: widget.libraryKey,
+          field: clause.field,
+          value: id,
+          title: value.title,
+        );
+      }
+    }
   }
 
   @override
@@ -98,6 +130,9 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     }
     if (ownerChanged || !identical(oldWidget.filters, widget.filters)) {
       _sortFilters();
+    }
+    if (ownerChanged || !identical(oldWidget.cachedValues, widget.cachedValues)) {
+      _rememberSelectedNames();
     }
   }
 
@@ -125,7 +160,22 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
     widget.onFiltersChanged(List<LibraryFilter>.of(next));
   }
 
-  void _setField(String field, List<LibraryFilter> clauses) => _commitSelection(_selection.withField(field, clauses));
+  void _setField(String field, List<LibraryFilter> clauses) {
+    var next = _selection.withField(field, clauses);
+    // Actor and director cannot both be asked of the server (one person
+    // list, one role list): setting one clears the other.
+    final sibling = MediaFilterField.exclusiveWith(field);
+    if (sibling != null && clauses.isNotEmpty) next = next.withField(sibling, const []);
+    _commitSelection(next);
+  }
+
+  /// The note on a person page when the other person field is set.
+  String? _exclusiveNote(MediaFilter filter) {
+    final sibling = MediaFilterField.exclusiveWith(filter.filter);
+    if (sibling == null || _selection.clauseFor(sibling) == null) return null;
+    final title = widget.filters.where((f) => f.filter == sibling).firstOrNull?.title ?? sibling;
+    return t.libraries.advancedFilters.onePersonFilter(field: title);
+  }
 
   void _clearFilters() {
     _filterValuesLoadGeneration++;
@@ -327,6 +377,17 @@ class _FiltersBottomSheetState extends State<FiltersBottomSheet> {
       FilterEditorKind.text => FilterTextPage(
         filter: filter,
         clause: clauses.firstOrNull,
+        initialFocusNode: _initialFocusNode,
+        onBack: _goBack,
+        onChanged: (next) => _setField(filter.filter, next),
+      ),
+      FilterEditorKind.search => FilterSearchPage(
+        filter: filter,
+        clause: clauses.firstOrNull,
+        serverId: widget.serverId,
+        libraryKey: widget.libraryKey,
+        search: widget.searchFilterValues,
+        note: _exclusiveNote(filter),
         initialFocusNode: _initialFocusNode,
         onBack: _goBack,
         onChanged: (next) => _setField(filter.filter, next),

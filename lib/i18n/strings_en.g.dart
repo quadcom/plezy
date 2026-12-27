@@ -7244,6 +7244,42 @@ class Translations$libraries$filterCategories$en {
 
 	/// en: 'Favorites'
 	String get favorites => 'Favorites';
+
+	/// en: 'Resolution'
+	String get resolution => 'Resolution';
+
+	/// en: '3D'
+	String get threeD => '3D';
+
+	/// en: 'Has subtitles'
+	String get hasSubtitles => 'Has subtitles';
+
+	/// en: 'Has trailer'
+	String get hasTrailer => 'Has trailer';
+
+	/// en: 'Has extras'
+	String get hasExtras => 'Has extras';
+
+	/// en: 'Audience rating'
+	String get communityRating => 'Audience rating';
+
+	/// en: 'Critic rating'
+	String get criticRating => 'Critic rating';
+
+	/// en: 'Studio'
+	String get studio => 'Studio';
+
+	/// en: 'Actor'
+	String get actor => 'Actor';
+
+	/// en: 'Director'
+	String get director => 'Director';
+
+	/// en: 'Released between'
+	String get releaseYear => 'Released between';
+
+	/// en: 'Show status'
+	String get seriesStatus => 'Show status';
 }
 
 // Path: libraries.sortLabels
@@ -7400,6 +7436,54 @@ class Translations$libraries$advancedFilters$en {
 
 	/// en: 'Older than a year'
 	String get dateOlderThanYear => 'Older than a year';
+
+	/// en: '4K'
+	String get resolution4k => '4K';
+
+	/// en: '1080p (Full HD)'
+	String get resolution1080 => '1080p (Full HD)';
+
+	/// en: '720p (HD)'
+	String get resolution720 => '720p (HD)';
+
+	/// en: 'SD (below 720p)'
+	String get resolutionSd => 'SD (below 720p)';
+
+	/// en: '${value} and up out of 10'
+	String communityRatingAtLeast({required Object value}) => '${value} and up out of 10';
+
+	/// en: '${value}% and up'
+	String criticRatingAtLeast({required Object value}) => '${value}% and up';
+
+	/// en: 'Still running'
+	String get seriesContinuing => 'Still running';
+
+	/// en: 'Ended'
+	String get seriesEnded => 'Ended';
+
+	/// en: 'Select all ${count} matches'
+	String selectAllMatches({required Object count}) => 'Select all ${count} matches';
+
+	/// en: 'Type a name'
+	String get searchPeople => 'Type a name';
+
+	/// en: 'Type at least 2 letters'
+	String get searchMinLetters => 'Type at least 2 letters';
+
+	/// en: 'No matches'
+	String get noMatches => 'No matches';
+
+	/// en: 'Couldn't search right now'
+	String get searchFailed => 'Couldn\'t search right now';
+
+	/// en: 'One person at a time: picking someone here clears the ${field} filter'
+	String onePersonFilter({required Object field}) => 'One person at a time: picking someone here clears the ${field} filter';
+
+	/// en: 'Speak'
+	String get voiceInput => 'Speak';
+
+	/// en: 'Say what to look for'
+	String get voicePrompt => 'Say what to look for';
 }
 
 // Path: explore.rows
@@ -10083,6 +10167,18 @@ extension on Translations {
 			'libraries.filterCategories.unwatched' => 'Unwatched',
 			'libraries.filterCategories.unplayed' => 'Unplayed',
 			'libraries.filterCategories.favorites' => 'Favorites',
+			'libraries.filterCategories.resolution' => 'Resolution',
+			'libraries.filterCategories.threeD' => '3D',
+			'libraries.filterCategories.hasSubtitles' => 'Has subtitles',
+			'libraries.filterCategories.hasTrailer' => 'Has trailer',
+			'libraries.filterCategories.hasExtras' => 'Has extras',
+			'libraries.filterCategories.communityRating' => 'Audience rating',
+			'libraries.filterCategories.criticRating' => 'Critic rating',
+			'libraries.filterCategories.studio' => 'Studio',
+			'libraries.filterCategories.actor' => 'Actor',
+			'libraries.filterCategories.director' => 'Director',
+			'libraries.filterCategories.releaseYear' => 'Released between',
+			'libraries.filterCategories.seriesStatus' => 'Show status',
 			'libraries.sortLabels.title' => 'Title',
 			'libraries.sortLabels.dateAdded' => 'Date Added',
 			'libraries.sortLabels.releaseDate' => 'Release Date',
@@ -10129,6 +10225,22 @@ extension on Translations {
 			'libraries.advancedFilters.dateLastYear' => 'Past year',
 			'libraries.advancedFilters.dateOlderThanDays' => ({required Object count}) => 'Older than ${count} days',
 			'libraries.advancedFilters.dateOlderThanYear' => 'Older than a year',
+			'libraries.advancedFilters.resolution4k' => '4K',
+			'libraries.advancedFilters.resolution1080' => '1080p (Full HD)',
+			'libraries.advancedFilters.resolution720' => '720p (HD)',
+			'libraries.advancedFilters.resolutionSd' => 'SD (below 720p)',
+			'libraries.advancedFilters.communityRatingAtLeast' => ({required Object value}) => '${value} and up out of 10',
+			'libraries.advancedFilters.criticRatingAtLeast' => ({required Object value}) => '${value}% and up',
+			'libraries.advancedFilters.seriesContinuing' => 'Still running',
+			'libraries.advancedFilters.seriesEnded' => 'Ended',
+			'libraries.advancedFilters.selectAllMatches' => ({required Object count}) => 'Select all ${count} matches',
+			'libraries.advancedFilters.searchPeople' => 'Type a name',
+			'libraries.advancedFilters.searchMinLetters' => 'Type at least 2 letters',
+			'libraries.advancedFilters.noMatches' => 'No matches',
+			'libraries.advancedFilters.searchFailed' => 'Couldn\'t search right now',
+			'libraries.advancedFilters.onePersonFilter' => ({required Object field}) => 'One person at a time: picking someone here clears the ${field} filter',
+			'libraries.advancedFilters.voiceInput' => 'Speak',
+			'libraries.advancedFilters.voicePrompt' => 'Say what to look for',
 			'about.title' => 'About',
 			'about.openSourceLicenses' => 'Open Source Licenses',
 			'about.versionLabel' => ({required Object version}) => 'Version ${version}',
@@ -10382,6 +10494,8 @@ extension on Translations {
 			'liveTv.deleteRuleMessage' => ({required Object title}) => 'Future episodes of ${title} will not be recorded.',
 			'liveTv.recordingScheduled' => 'Recording scheduled',
 			'liveTv.alreadyScheduled' => 'This program is already scheduled',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.dvrAdminRequired' => 'DVR settings require an admin account',
 			'liveTv.recordingFailed' => 'Couldn\'t schedule recording',
 			'liveTv.recordingTargetMissing' => 'Couldn\'t determine recording library',
@@ -10410,8 +10524,6 @@ extension on Translations {
 			'liveTv.failedToStartChannel' => 'Could not start the live channel',
 			'liveTv.failedToBuildStreamUrl' => 'Could not build the stream URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Couldn\'t start the channel: ${reason}',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Couldn\'t switch channel: ${reason}',
 			'collections.title' => 'Collections',
 			'collections.collection' => 'Collection',
@@ -10896,6 +11008,8 @@ extension on Translations {
 			'services.title' => 'Services',
 			'services.hubSubtitle' => 'Request new titles and connect integrations.',
 			'services.integrations' => 'Integrations',
+			_ => null,
+		} ?? switch (path) {
 			'services.notConnected' => 'Not connected',
 			'services.connectedAs' => ({required Object username}) => 'Connected as @${username}',
 			'services.names.seerr' => 'Seerr',
@@ -10924,8 +11038,6 @@ extension on Translations {
 			'addServer.invalidCredentials' => 'Invalid username or password',
 			'addServer.authResponseNotJson' => 'The authentication response was not valid JSON',
 			'addServer.authResponseIncomplete' => 'The sign-in response from the server was incomplete',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.quickConnectRejected' => 'Quick Connect was rejected by the server',
 			'addServer.quickConnectNotJson' => 'The Quick Connect response was not valid JSON',
 			'addServer.quickConnectMissingFields' => 'The Quick Connect response is missing a code or secret',
@@ -11412,6 +11524,8 @@ extension on Translations {
 			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Greys ${before} → ${after}',
 			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Colours ${before} → ${after}',
 			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · avg ΔE ${deltaE} · white ${nits} nits',
+			_ => null,
+		} ?? switch (path) {
 			'calibration.modes.unnamed' => 'Without Home Assistant',
 			'calibration.modes.savedFor' => ({required Object mode}) => 'Calibration saved for ${mode}',
 			'calibration.modes.settled' => ({required Object seconds}) => 'Settled ${seconds} s after the switch',

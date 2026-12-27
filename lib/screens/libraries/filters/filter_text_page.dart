@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../focus/focusable_text_field.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/library_query.dart';
 import '../../../media/media_filter.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import 'filter_operator_row.dart';
+import 'filter_text_input.dart';
 
 /// Free-text page for a field with no enumerable values, such as a title,
 /// studio or file-path field.
@@ -93,10 +93,9 @@ class _FilterTextPageState extends State<FilterTextPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // The sheet's entry focus lands here and never on the field below: a
-        // focused text input opens the TV keyboard on arrival
-        // (`TvTextInputAutoOpenBehavior.automatic`), burying the sheet before
-        // the viewer asked to type.
+        // The sheet's entry focus lands here and never on the field below:
+        // the field holds its keyboard on first focus, but the entry stop is
+        // still the row, so arriving never puts the caret in a box.
         FilterClearRow(
           selected: _controller.text.trim().isEmpty,
           focusNode: widget.initialFocusNode,
@@ -107,9 +106,8 @@ class _FilterTextPageState extends State<FilterTextPage> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: FocusableTextField(
+          child: FilterTextInput(
             controller: _controller,
-            autofocus: false,
             decoration: InputDecoration(
               labelText: widget.filter.title,
               hintText: t.libraries.advancedFilters.textHint,
@@ -119,6 +117,10 @@ class _FilterTextPageState extends State<FilterTextPage> {
             onChanged: (_) => _emit(),
             onSubmitted: (_) => _emit(),
             onBack: widget.onBack,
+            onVoiceText: (_) {
+              setState(() {});
+              _emit();
+            },
           ),
         ),
         if (modes.length > 1)

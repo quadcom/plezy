@@ -21,6 +21,10 @@ enum FilterEditorKind {
 
   /// Free-text with a match mode.
   text,
+
+  /// Typed lookup of server values too many to list (people): the viewer
+  /// types a name and ticks matches. Values are opaque server ids.
+  search,
 }
 
 /// Unit a numeric field is stored in. The editor asks for the unit a person
@@ -53,6 +57,10 @@ abstract final class MediaFilterType {
   static const date = 'date';
   static const string = 'string';
   static const tag = 'tag';
+
+  /// Values found by a typed lookup rather than listed up front — see
+  /// [FilterEditorKind.search].
+  static const search = 'search';
 }
 
 /// Field names Plezy gives its own meaning to, independent of backend.
@@ -67,6 +75,54 @@ abstract final class MediaFilterField {
   /// Substring match over the item's full file path. No Jellyfin filter
   /// offers it.
   static const file = 'file';
+
+  // PLAN_SHA_114 stage 2: fields the stock Jellyfin `/Items` call answers.
+
+  /// One of [resolutionValues], by picture width (cropped films keep their
+  /// width, not their height).
+  static const resolution = 'resolution';
+  static const threeD = 'is3d';
+  static const hasSubtitles = 'hasSubtitles';
+  static const hasTrailer = 'hasTrailer';
+  static const hasExtras = 'hasExtras';
+
+  /// Minimum community rating, 0-10.
+  static const communityRating = 'communityRating';
+
+  /// Minimum critic rating, 0-100.
+  static const criticRating = 'criticRating';
+
+  /// Studio names.
+  static const studio = 'studio';
+
+  /// Person ids, as an actor.
+  static const actor = 'actor';
+
+  /// Person ids, as a director.
+  static const director = 'director';
+
+  /// Release year bounds (`atLeast` / `atMost`).
+  static const releaseYear = 'releaseYear';
+
+  /// One or more of [seriesStatusValues].
+  static const seriesStatus = 'seriesStatus';
+
+  static const resolution4k = '4k';
+  static const resolution1080 = '1080';
+  static const resolution720 = '720';
+  static const resolutionSd = 'sd';
+  static const resolutionValues = [resolution4k, resolution1080, resolution720, resolutionSd];
+
+  /// Jellyfin's `SeriesStatus` names, sent as they are.
+  static const seriesStatusValues = ['Continuing', 'Ended'];
+
+  /// `/Items` takes one person list with one role list, so an actor and a
+  /// director cannot both be asked for: picking one clears the other.
+  static String? exclusiveWith(String field) => switch (field) {
+    actor => director,
+    director => actor,
+    _ => null,
+  };
 }
 
 /// One filter category offered for a library, with the comparisons the
@@ -102,6 +158,11 @@ class MediaFilter {
   @JsonKey(includeFromJson: false, includeToJson: false)
   final List<LibraryFilterOperator> operators;
 
+  /// A value list where only one value can be picked (resolution, minimum
+  /// ratings): its values are not alternatives the server can OR.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final bool singleChoice;
+
   MediaFilter({
     required this.filter,
     required this.filterType,
@@ -110,6 +171,7 @@ class MediaFilter {
     required this.type,
     List<LibraryFilterOperator>? operators,
     this.unit = MediaFilterUnit.none,
+    this.singleChoice = false,
   }) : operators = operators ?? defaultOperatorsFor(filterType);
 
   factory MediaFilter.fromJson(Map<String, dynamic> json) => _$MediaFilterFromJson(json);
@@ -121,11 +183,16 @@ class MediaFilter {
 
   bool get isBoolean => filterType == MediaFilterType.boolean;
 
+  /// Whether a clause's values are server ids that need a remembered name to
+  /// read well (value lists and typed lookups).
+  bool get hasNamedValues => hasValueList || filterType == MediaFilterType.search;
+
   /// Whether the user can express "not this" for this field.
   bool get supportsExclusion => operators.any((op) => op.isNegated);
 
   FilterEditorKind get editorKind {
     if (isBoolean) return FilterEditorKind.toggle;
+    if (filterType == MediaFilterType.search) return FilterEditorKind.search;
     if (hasValueList) return FilterEditorKind.valueList;
     return switch (filterType) {
       MediaFilterType.integer => FilterEditorKind.number,

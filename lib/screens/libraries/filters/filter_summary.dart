@@ -65,7 +65,7 @@ String _clauseSummary(
   required String libraryKey,
 }) {
   final String labels;
-  if (filter.hasValueList) {
+  if (filter.hasNamedValues) {
     // Value ids can be opaque, so a restored selection can carry values the
     // name cache has never seen. Summarising those as a count is truthful;
     // echoing `Not 190` at the viewer is not. Opening the field remembers the

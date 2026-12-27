@@ -445,6 +445,161 @@ void main() {
     expect(find.text('Cached Genre'), findsOneWidget);
     expect(loadCount, 0);
   });
+
+  group('PLAN_SHA_114', () {
+    final resolution = MediaFilter(
+      filter: MediaFilterField.resolution,
+      filterType: MediaFilterType.tag,
+      key: 'jellyfin:resolution',
+      title: 'Resolution',
+      type: 'filter',
+      operators: const [LibraryFilterOperator.is_],
+      singleChoice: true,
+    );
+    final resolutionValues = {
+      MediaFilterField.resolution: [_value('4k', '4K'), _value('1080', '1080p (Full HD)'), _value('sd', 'SD')],
+    };
+    MediaFilter person(String field, String title) => MediaFilter(
+      filter: field,
+      filterType: MediaFilterType.search,
+      key: '',
+      title: title,
+      type: 'filter',
+      operators: const [LibraryFilterOperator.is_],
+    );
+    const actorId = '0123456789abcdef0123456789abcdef';
+
+    testWidgets('a single-choice list replaces its value instead of adding to it', (tester) async {
+      final applied = <List<LibraryFilter>>[];
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [resolution],
+        cachedValues: resolutionValues,
+        onChanged: applied.add,
+      );
+
+      await tester.tap(find.text('Resolution'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CheckboxListTile), findsNothing);
+
+      await tester.tap(find.text('4K'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1080p (Full HD)'));
+      await tester.pumpAndSettle();
+      expect(applied.last, const [
+        LibraryFilter(field: 'resolution', values: ['1080']),
+      ]);
+
+      // Picking the chosen value again clears the field.
+      await tester.tap(find.text('1080p (Full HD)'));
+      await tester.pumpAndSettle();
+      expect(applied.last, isEmpty);
+    });
+
+    testWidgets('a restored value the listing names reads by name on the category row', (tester) async {
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [resolution],
+        cachedValues: resolutionValues,
+        selectedFilters: const [
+          LibraryFilter(field: 'resolution', values: ['sd']),
+        ],
+      );
+      expect(find.text('SD'), findsOneWidget);
+    });
+
+    testWidgets('typing in a long list offers to tick every match at once', (tester) async {
+      final applied = <List<LibraryFilter>>[];
+      final tags = [
+        for (var i = 0; i < 18; i++) _value(i.isEven ? 'action-$i' : 'drama-$i', i.isEven ? 'Action $i' : 'Drama $i'),
+      ];
+      await _pumpSheet(tester, loader: (_) async => const [], cachedValues: {'tag': tags}, onChanged: applied.add);
+
+      await tester.tap(find.text('Tag'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('filter-select-all-matches')), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'action');
+      await tester.pumpAndSettle();
+      expect(find.text('Select all 9 matches'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('filter-select-all-matches')));
+      await tester.pumpAndSettle();
+      expect(applied.last.single.field, 'tag');
+      expect(applied.last.single.values, [for (var i = 0; i < 18; i += 2) 'action-$i']);
+      // Everything shown is ticked, so the offer goes away.
+      expect(find.byKey(const ValueKey('filter-select-all-matches')), findsNothing);
+    });
+
+    testWidgets('a person page searches after a pause in typing and ticks the pick', (tester) async {
+      final applied = <List<LibraryFilter>>[];
+      final searches = <String>[];
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [person(MediaFilterField.actor, 'Actor')],
+        onChanged: applied.add,
+        searchFilterValues: (filter, term) async {
+          searches.add('${filter.filter}:$term');
+          return [_value(actorId, 'Tom Hanks')];
+        },
+      );
+
+      await tester.tap(find.text('Actor'));
+      await tester.pumpAndSettle();
+      expect(find.text('Type at least 2 letters'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 't');
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(searches, isEmpty);
+
+      await tester.enterText(find.byType(TextField), 'to');
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.enterText(find.byType(TextField), 'tom');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(searches, ['actor:tom']);
+
+      await tester.tap(find.text('Tom Hanks'));
+      await tester.pumpAndSettle();
+      expect(applied.last, const [
+        LibraryFilter(field: 'actor', values: [actorId]),
+      ]);
+
+      await _goBack(tester);
+      await tester.pumpAndSettle();
+      expect(find.text('Tom Hanks'), findsOneWidget);
+    });
+
+    testWidgets('picking an actor clears a director, and the page says so first', (tester) async {
+      final applied = <List<LibraryFilter>>[];
+      await _pumpSheet(
+        tester,
+        loader: (_) async => const [],
+        filters: [person(MediaFilterField.actor, 'Actor'), person(MediaFilterField.director, 'Director')],
+        selectedFilters: const [
+          LibraryFilter(field: 'director', values: ['fedcba9876543210fedcba9876543210']),
+        ],
+        onChanged: applied.add,
+        searchFilterValues: (_, _) async => [_value(actorId, 'Tom Hanks')],
+      );
+
+      await tester.tap(find.text('Actor'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('clears the Director filter'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'tom');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tom Hanks'));
+      await tester.pumpAndSettle();
+      expect(applied.last, const [
+        LibraryFilter(field: 'actor', values: [actorId]),
+      ]);
+    });
+  });
 }
 
 Future<_SheetHarness> _pumpSheet(
@@ -453,6 +608,8 @@ Future<_SheetHarness> _pumpSheet(
   List<LibraryFilter> selectedFilters = const [],
   Map<String, List<MediaFilterValue>>? cachedValues,
   ValueChanged<List<LibraryFilter>>? onChanged,
+  List<MediaFilter>? filters,
+  FilterValueSearch? searchFilterValues,
 }) async {
   final config = ValueNotifier(
     _SheetConfig(
@@ -475,7 +632,8 @@ Future<_SheetHarness> _pumpSheet(
                   valueListenable: config,
                   builder: (_, value, _) => FiltersBottomSheet(
                     key: const ValueKey('filters-sheet'),
-                    filters: _filters,
+                    filters: filters ?? _filters,
+                    searchFilterValues: searchFilterValues,
                     selectedFilters: value.selectedFilters,
                     onFiltersChanged: onChanged ?? (_) {},
                     serverId: value.serverId,

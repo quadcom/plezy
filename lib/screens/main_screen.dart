@@ -72,6 +72,7 @@ import '../models/companion_remote/remote_command.dart';
 import '../services/companion_remote/companion_remote_receiver.dart';
 import '../services/receiver/receiver_volume_service.dart';
 import '../services/voice/remote_voice_service.dart';
+import '../services/voice/voice_text_target.dart';
 import '../services/voice_search_service.dart';
 import '../widgets/voice_listening_dialog.dart';
 import '../services/companion_remote/remote_pairing.dart';
@@ -1236,6 +1237,9 @@ class _MainScreenState extends State<MainScreen>
   Future<void> _onRemoteVoice(RemoteVoiceEvent event) async {
     if (event is RemoteButtonPressed) return _onRemoteButton(event.usage);
     if (event is! RemoteVoiceStarted || !mounted || _remoteVoiceCardOpen || _remoteAway) return;
+    // A filter text box on screen takes the words instead (PLAN_SHA_114).
+    final target = VoiceTextTargets.current;
+    if (target != null) return _remoteVoiceIntoTarget(target);
     final route = ModalRoute.of(context);
     if (route == null || !route.isCurrent || _isOffline) {
       appLogger.d('Remote voice: ignored (player or another screen is on top, or offline)');
@@ -1255,6 +1259,31 @@ class _MainScreenState extends State<MainScreen>
       final text = result.text;
       if (result.outcome == VoiceSearchOutcome.heard && text != null) {
         _openSearch(text);
+      } else if (result.outcome == VoiceSearchOutcome.failed) {
+        showAppSnackBar(context, t.search.voiceNoMatch);
+      }
+    } finally {
+      _remoteVoiceCardOpen = false;
+    }
+  }
+
+  /// The remote's mic while a filter text box is showing: the same listening
+  /// card, then the words go into that box rather than to Search.
+  Future<void> _remoteVoiceIntoTarget(VoiceTextTarget target) async {
+    _remoteVoiceCardOpen = true;
+    try {
+      final voice = RemoteVoiceService.instance;
+      final result = await showVoiceListeningDialog(
+        context,
+        prompt: target.prompt ?? t.search.voicePrompt,
+        listen: voice.nextResult,
+        events: voice.cardEvents(),
+        cancel: () async {},
+      );
+      if (!mounted) return;
+      final text = result.text?.trim();
+      if (result.outcome == VoiceSearchOutcome.heard && text != null && text.isNotEmpty) {
+        if (target.isActive()) target.onHeard(text);
       } else if (result.outcome == VoiceSearchOutcome.failed) {
         showAppSnackBar(context, t.search.voiceNoMatch);
       }

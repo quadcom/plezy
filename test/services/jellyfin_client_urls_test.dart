@@ -9,6 +9,7 @@ import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/media/library_query.dart';
 import 'package:plezy/media/media_backend.dart';
+import 'package:plezy/media/media_filter.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_playlist.dart';
@@ -3515,6 +3516,27 @@ void main() {
         'year',
         'contentRating',
         'tag',
+        // PLAN_SHA_114: what the stock /Items call answers.
+        'resolution',
+        'is3d',
+        'hasSubtitles',
+        'hasTrailer',
+        'hasExtras',
+        'releaseYear',
+        'communityRating',
+        'criticRating',
+        'studio',
+        'actor',
+        'director',
+      ]);
+      // Music libraries get none of those.
+      expect(musicResult.filters.map((filter) => filter.filter), [
+        'unwatched',
+        'favorite',
+        'genre',
+        'year',
+        'contentRating',
+        'tag',
       ]);
       expect(result.filters.first.filterType, 'boolean');
       expect(result.filters.first.key, 'jellyfin:unwatched');
@@ -3527,6 +3549,76 @@ void main() {
       expect(result.cachedValues.containsKey('favorite'), isFalse);
       expect(result.cachedValues['genre']!.map((value) => value.key), ['Action', 'Drama']);
       expect(result.cachedValues['year']!.map((value) => value.key), ['2024', '1999']);
+      expect(result.cachedValues['resolution']!.map((value) => value.key), ['4k', '1080', '720', 'sd']);
+      expect(result.cachedValues['communityRating']!.map((value) => value.key), ['9', '8', '7', '6', '5']);
+      expect(result.cachedValues.containsKey('studio'), isFalse);
+      final byField = {for (final filter in result.filters) filter.filter: filter};
+      expect(byField['resolution']!.singleChoice, isTrue);
+      expect(byField['studio']!.singleChoice, isFalse);
+      expect(byField['actor']!.editorKind, FilterEditorKind.search);
+      expect(byField['releaseYear']!.editorKind, FilterEditorKind.number);
+      expect(byField['is3d']!.supportsExclusion, isTrue);
+    });
+
+    test('a show library offers series status and no file facts (PLAN_SHA_114)', () async {
+      final scoped = JellyfinClient.forTesting(
+        connection: _conn(),
+        httpClient: MockClient(
+          (req) async => jsonResponse({
+            'Genres': ['Drama'],
+          }),
+        ),
+      );
+      addTearDown(scoped.close);
+
+      final result = await scoped.fetchLibraryFiltersWithValues('lib-1', libraryKind: MediaKind.show);
+      final fields = result.filters.map((filter) => filter.filter).toList();
+      expect(fields, contains('seriesStatus'));
+      expect(fields, containsAll(['hasTrailer', 'studio', 'actor', 'director', 'releaseYear']));
+      expect(fields, isNot(anyOf(contains('resolution'), contains('is3d'), contains('hasSubtitles'))));
+      expect(result.cachedValues['seriesStatus']!.map((value) => value.key), ['Continuing', 'Ended']);
+    });
+
+    test('studio values come from /Studios once per library; people from /Persons (PLAN_SHA_114)', () async {
+      final requests = <Uri>[];
+      final scoped = JellyfinClient.forTesting(
+        connection: _conn(),
+        httpClient: MockClient((req) async {
+          requests.add(req.url);
+          if (req.url.path == '/Studios') {
+            return jsonResponse({
+              'Items': [
+                {'Name': 'Pixar', 'Id': 's1'},
+                {'Name': 'A24', 'Id': 's2'},
+                {'Name': 'Pixar', 'Id': 's3'},
+              ],
+            });
+          }
+          return jsonResponse({
+            'Items': [
+              {'Name': 'Tom Hanks', 'Id': 'p1'},
+              {'Name': '', 'Id': 'p2'},
+            ],
+          });
+        }),
+      );
+      addTearDown(scoped.close);
+
+      final studios = await scoped.fetchLibraryStudioValues('lib-1');
+      await scoped.fetchLibraryStudioValues('lib-1');
+      expect(studios.map((value) => value.title), ['A24', 'Pixar']);
+      expect(requests.where((uri) => uri.path == '/Studios'), hasLength(1));
+      expect(requests.first.queryParameters['parentId'], 'lib-1');
+      expect(requests.first.queryParameters['enableImages'], 'false');
+
+      final people = await scoped.searchLibraryPeople('lib-1', ' tom ', personType: 'Actor');
+      expect(people.map((value) => (value.key, value.title)), [('p1', 'Tom Hanks')]);
+      final personRequest = requests.last;
+      expect(personRequest.path, '/Persons');
+      expect(personRequest.queryParameters['searchTerm'], 'tom');
+      expect(personRequest.queryParameters['parentId'], 'lib-1');
+      expect(personRequest.queryParameters['personTypes'], 'Actor');
+      expect(personRequest.queryParameters['limit'], '25');
     });
 
     test('fetchLibraryPagedContent uses sentinel total fallback when server omits total', () async {

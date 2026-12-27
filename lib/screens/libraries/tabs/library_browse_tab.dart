@@ -17,6 +17,7 @@ import '../../../focus/input_mode_tracker.dart';
 import '../../../media/media_filter.dart';
 import '../../../media/media_sort.dart';
 import '../../../widgets/settings_builder.dart';
+import '../../../services/jellyfin_client.dart';
 import '../../../services/library_query_translator.dart';
 import '../../../services/media_type_codes.dart';
 import '../../../utils/error_message_utils.dart';
@@ -1327,6 +1328,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       serverId: widget.library.serverId!,
       libraryKey: widget.library.globalKey,
       loadFilterValues: _loadFilterValues,
+      searchFilterValues: _searchFilterValues,
       onBack: onBack,
       // Pre-populated values arrive from Jellyfin filter discovery. An empty
       // map falls through to lazy `getFilterValues`.
@@ -1356,9 +1358,26 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
   Future<List<MediaFilterValue>> _loadFilterValues(MediaFilter filter) async {
     // MediaBrowser canonical filter values come from the cached filter
-    // discovery payload. If that payload missed a category, there is no
-    // endpoint to query.
-    return const [];
+    // discovery payload. Studios are the one list fetched when opened
+    // (PLAN_SHA_114); anything else the payload missed has no endpoint.
+    if (filter.filter != MediaFilterField.studio) return const [];
+    final client = context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId));
+    if (client is! JellyfinClient) return const [];
+    return client.fetchLibraryStudioValues(widget.library.id);
+  }
+
+  /// People by name for the actor and director pages: one `/Persons`
+  /// request per pause in typing.
+  Future<List<MediaFilterValue>> _searchFilterValues(MediaFilter filter, String term) async {
+    final personType = switch (filter.filter) {
+      MediaFilterField.actor => 'Actor',
+      MediaFilterField.director => 'Director',
+      _ => null,
+    };
+    if (personType == null) return const [];
+    final client = context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId));
+    if (client is! JellyfinClient) return const [];
+    return client.searchLibraryPeople(widget.library.id, term, personType: personType);
   }
 
   /// Desktop counterpart of the filter sheet: the same editor hosted in a
@@ -1376,6 +1395,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       libraryKey: widget.library.globalKey,
       loadFilterValues: _loadFilterValues,
       cachedValues: _mediaBrowserFilterValues,
+      searchFilterValues: _searchFilterValues,
     );
     if (!mounted || listEquals(pending, _selectedFilters)) return;
     await _applyFilters(pending);
