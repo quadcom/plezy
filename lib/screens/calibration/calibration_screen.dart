@@ -1209,7 +1209,30 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
   @override
   Future<void> agentSkipChecklist() async {
     _requireStage({_Stage.checklist}, 'Skipping the checklist');
+    // An agent skips the hand ticks, never what Home Assistant reports
+    // (Amendment 15): a red item stops it as it stops Continue.
+    final red = _agentRedItems();
+    if (red.isNotEmpty) throw StateError('The checklist is not green: ${red.join('; ')}.');
     await _finishChecklist();
+  }
+
+  /// The checklist items Home Assistant reports as not ready (Amendment 15).
+  List<String> _agentRedItems() {
+    final state = _realProjector.known ? _realProjector.state.value : null;
+    if (state == null) return const [];
+    if (!state.connected) return const ['the projector is off'];
+    final red = <String>[];
+    final on = state.onFor(DateTime.now());
+    if (on != null && on < CalibrationChecklist.warmUp) red.add('projector on for only ${on.inMinutes} min');
+    final temp = state.colourTemperature;
+    if (temp != null && !ChecklistChecks.colourTempOk(temp)) red.add('Color Temp. is $temp, not D65');
+    final space = state.colourSpace;
+    if (space != null && !ChecklistChecks.colourSpaceOk(space, _primaries)) red.add('Color Space is $space');
+    final gamma = state.gamma;
+    if (gamma != null && !ChecklistChecks.gammaOk(gamma, CalibrationChecklist.sonyGamma(_gamma))) {
+      red.add('Gamma Correction is $gamma');
+    }
+    return red;
   }
 
   @override

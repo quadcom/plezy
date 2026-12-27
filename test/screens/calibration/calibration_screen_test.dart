@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/dev/agent_bridges.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/screens/calibration/calibration_checklist.dart';
 import 'package:plezy/screens/calibration/calibration_environment.dart';
@@ -373,6 +374,14 @@ void main() {
           connected: () => true,
         )
         ..handle({'pictureMode': 'Bright Cinema', 'pictureModes': modes});
+    });
+
+    testWidgets('an agent cannot skip a checklist Home Assistant reports red (Amendment 15)', (tester) async {
+      link.handle({'pictureMode': 'Bright Cinema', 'pictureModes': modes, 'colourTemperature': 'D75'});
+      await open(tester, _FakeEnvironment(), pastChecklist: false, projector: link);
+      final agent = tester.state(find.byType(CalibrationScreen)) as CalibrationAgentControl;
+      await expectLater(agent.agentSkipChecklist(), throwsA(isA<StateError>()));
+      expect(agent.agentStage, 'checklist');
     });
 
     testWidgets('the checklist shows the mode the projector reports', (tester) async {
