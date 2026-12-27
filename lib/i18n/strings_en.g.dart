@@ -11522,10 +11522,10 @@ extension on Translations {
 			'calibration.modes.used' => 'In use',
 			'calibration.modes.usedAll' => 'Calibrations saved for their picture modes',
 			'calibration.modes.greys' => ({required Object before, required Object after}) => 'Greys ${before} → ${after}',
-			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Colours ${before} → ${after}',
-			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · avg ΔE ${deltaE} · white ${nits} nits',
 			_ => null,
 		} ?? switch (path) {
+			'calibration.modes.colours' => ({required Object before, required Object after}) => 'Colours ${before} → ${after}',
+			'calibration.modes.lastFor' => ({required Object mode, required Object date, required Object deltaE, required Object nits}) => '${mode}: ${date} · avg ΔE ${deltaE} · white ${nits} nits',
 			'calibration.modes.unnamed' => 'Without Home Assistant',
 			'calibration.modes.savedFor' => ({required Object mode}) => 'Calibration saved for ${mode}',
 			'calibration.modes.settled' => ({required Object seconds}) => 'Settled ${seconds} s after the switch',
