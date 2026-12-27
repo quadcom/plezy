@@ -483,6 +483,16 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
   Future<void> _measureOnce({bool settleFirst = false}) async {
     final port = _meterPort;
     final meter = port == null ? SimulatedMeter() : _env.meter(port);
+    try {
+      await _measureWith(meter, settleFirst: settleFirst);
+    } finally {
+      // Ends spotread's long-running session (Amendment 18) on success, error
+      // or cancel, so the next pass can open the meter.
+      await meter.close();
+    }
+  }
+
+  Future<void> _measureWith(CalibrationMeter meter, {required bool settleFirst}) async {
     _started = DateTime.now();
     setState(() {
       _stage = _Stage.running;
@@ -921,13 +931,19 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
       _runner = runner;
     });
     final patches = PatchSet.verify.patches;
-    final readings = await runner.measure(
-      patches,
-      (_aim?.windowPercent ?? 25).toDouble(),
-      onProgress: (progress) {
-        if (mounted) setState(() => _progress = progress);
-      },
-    );
+    final Map<String, Xyz> readings;
+    try {
+      readings = await runner.measure(
+        patches,
+        (_aim?.windowPercent ?? 25).toDouble(),
+        onProgress: (progress) {
+          if (mounted) setState(() => _progress = progress);
+        },
+      );
+    } finally {
+      // Before the greys-only re-check below opens its own meter.
+      await meter.close();
+    }
     await _closeStage();
     if (!mounted) return;
     final after = CalibrationReport.evaluate(patches, readings, _target);

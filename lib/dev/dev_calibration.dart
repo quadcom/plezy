@@ -60,6 +60,7 @@ class DevCalibration {
     final list = parsePatches(patches);
     final tools = ArgyllTools(rootDirectory: getApplicationSupportDirectory);
     MpvPatchStage? stage;
+    CalibrationMeter? opened;
     var routePushed = false;
     final rows = <List<Object>>[];
     final kept = <String, List<double>>{};
@@ -68,6 +69,7 @@ class DevCalibration {
       final ports = await tools.findMeters();
       if (ports.isEmpty) throw StateError('No meter found.');
       final meter = _RecordingMeter(tools.meter(ports.first));
+      opened = meter;
       stage = await MpvPatchStage.open(target, lutPath: lutPath);
       stage.blackSurround = blackSurround;
       final display = _RecordingDisplay(stage, meter);
@@ -135,6 +137,7 @@ class DevCalibration {
       return {'csv': '$base.csv', 'json': '$base.json', 'patches': list.length, 'reads': rows.length};
     } finally {
       if (routePushed && navigator.mounted && navigator.canPop()) navigator.pop();
+      await opened?.close();
       await stage?.close();
       _running = false;
     }
@@ -170,6 +173,9 @@ class _RecordingMeter extends CalibrationMeter {
     onRead?.call(_Read(_repeat, xyz));
     return xyz;
   }
+
+  @override
+  Future<void> close() => inner.close();
 }
 
 class _RecordingDisplay implements PatchDisplay {
