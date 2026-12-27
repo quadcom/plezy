@@ -143,6 +143,36 @@ void main() {
       expect(remote.readout.value!.fraction, 1.0);
     });
 
+    // tone-map-tuner.md Amendment 5: the remote's step follows the panel's
+    // rule - stops at the ends, never onto Default or auto.
+    test('a step never reaches Default or auto and never wraps', () async {
+      await play();
+      var state = await remote.handle({'op': 'step', 'property': 'target-peak', 'delta': -1});
+      // mpv's auto on HDR output has no known number: Default sits below the list.
+      expect((state['values'] as Map)['target-peak'], isNull);
+      state = await remote.handle({'op': 'step', 'property': 'target-peak', 'delta': 1});
+      expect((state['values'] as Map)['target-peak'], '20');
+      for (var i = 0; i < 3; i++) {
+        state = await remote.handle({'op': 'step', 'property': 'target-peak', 'delta': -1});
+      }
+      expect((state['values'] as Map)['target-peak'], '20');
+      expect(remote.readout.value!.fraction, 0.0);
+      await remote.handle({'op': 'set', 'property': 'brightness', 'value': '-20'});
+      state = await remote.handle({'op': 'step', 'property': 'brightness', 'delta': -1});
+      expect((state['values'] as Map)['brightness'], '-20');
+    });
+
+    test('with SDR output the first step from Default starts next to mpv\'s 203 nits', () async {
+      await settings.write(SettingsService.enableHDR, false);
+      await play();
+      var state = await remote.handle({'op': 'step', 'property': 'target-peak', 'delta': -1});
+      expect((state['values'] as Map)['target-peak'], '200');
+      await remote.handle({'op': 'set', 'property': 'target-peak', 'value': null});
+      state = await remote.handle({'op': 'step', 'property': 'target-peak', 'delta': 1});
+      expect((state['values'] as Map)['target-peak'], '205');
+      expect((state['defaults'] as Map)['target-peak'], {'value': '203', 'label': '203 nits'});
+    });
+
     test('a change from the panel is pushed', () async {
       final (_, controller) = await play();
       await controller.applyLive(const {'deband': 'yes'});

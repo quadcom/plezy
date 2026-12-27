@@ -2533,7 +2533,8 @@
     "presetName": "Preset name",
     "reset": "Reset",
     "saved": "Saved to ${name}",
-    "okResetsHint": "OK on a number puts it back to the default",
+    "okResetsHint": "OK on a number puts it back to the default; OK again picks auto where there is one",
+    "calibratedValue": "${value} (calibrated)",
     "mostUseful": "Most useful",
     "advanced": "Advanced",
     "help": {

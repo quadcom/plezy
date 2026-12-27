@@ -23,6 +23,19 @@ String pictureTuningGroupLabel(PictureTuningGroup group) => switch (group) {
   PictureTuningGroup.basic => t.pictureTuning.groups.basic,
 };
 
+/// A row's value as the panel and the corner readout show it
+/// (tone-map-tuner.md Amendment 5). A value equal to [calibrated] (the
+/// calibration's own, which is this row's Default) is marked "(calibrated)";
+/// "not set" shows the number mpv uses then ([defaultNumber]) when known.
+String pictureTuningValueText(PictureTuningRow row, String? value, {String? defaultNumber, String? calibrated}) {
+  if (value != null) {
+    final text = formatPictureTuningValue(row, value);
+    return value == calibrated ? t.pictureTuning.calibratedValue(value: text) : text;
+  }
+  if (defaultNumber == null) return t.pictureTuning.notSet;
+  return '${t.pictureTuning.notSet} · ${formatPictureTuningValue(row, defaultNumber)}';
+}
+
 String pictureTuningRowLabel(String property) {
   return switch (property) {
     'target-peak' => t.pictureTuning.rows.targetPeak,

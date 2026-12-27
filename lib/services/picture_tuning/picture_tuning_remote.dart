@@ -144,7 +144,9 @@ class PictureTuningRemote {
         } else {
           final delta = data['delta'];
           if (delta is! num || delta == 0) return answer(ok: false, reason: 'bad_request');
-          value = row.step(edits[row.property], delta > 0 ? 1 : -1, baseline: controller.baseline[row.property]);
+          // The panel's rule (Amendment 5): stops at the ends, never onto
+          // Default or 'auto'; from those, starts next to where Default sits.
+          value = row.step(edits[row.property], delta > 0 ? 1 : -1, baseline: controller.defaultPosition(row.property));
         }
         final next = Map<String, String>.of(edits);
         if (value == null) {
@@ -248,15 +250,19 @@ class PictureTuningRemote {
   // ---- Corner readout -------------------------------------------------------
 
   void _showRow(PictureTuningController controller, PictureTuningRow row, String? value) {
-    final baseline = controller.baseline[row.property];
-    final last = row.values.length - 1;
-    double? at(String? v) => row.isNumber && last > 0 ? row.indexOf(v) / last : null;
+    final defaultAt = row.fractionOf(controller.defaultPosition(row.property));
     _show(
       group: pictureTuningGroupLabel(row.group),
       label: pictureTuningRowLabel(row.property),
-      value: _valueText(row, value, baseline),
-      fraction: row.isNumber ? at(value ?? baseline) : null,
-      defaultFraction: row.isNumber && baseline != null ? at(baseline) : null,
+      value: pictureTuningValueText(
+        row,
+        value,
+        defaultNumber: controller.defaultNumber(row.property),
+        calibrated: controller.calibratedDefault(row.property),
+      ),
+      // Default and 'auto' sit where Default's number is.
+      fraction: row.isNumber ? row.fractionOf(value) ?? defaultAt : null,
+      defaultFraction: defaultAt,
       note: controller.currentFilmHasOwnSettings
           ? t.pictureTuning.filmHasOwn
           : '${t.pictureTuning.preset}: ${controller.presets.active}',
@@ -287,12 +293,6 @@ class PictureTuningRemote {
     );
   }
 
-  static String _valueText(PictureTuningRow row, String? value, String? baseline) {
-    if (value != null) return formatPictureTuningValue(row, value);
-    if (baseline == null) return t.pictureTuning.notSet;
-    return '${t.pictureTuning.notSet} · ${formatPictureTuningValue(row, baseline)}';
-  }
-
   // ---- State ----------------------------------------------------------------
 
   Map<String, dynamic> _state({required String op, Object? id, required bool ok, String? reason, bool rows = false}) {
@@ -316,10 +316,16 @@ class PictureTuningRemote {
     out['canSaveForFilm'] = controller.currentItemKey != null;
     out['values'] = {for (final row in pictureTuningRows) row.property: edits[row.property]};
     out['savedValues'] = {for (final row in pictureTuningRows) row.property: saved[row.property]};
+    // Where each row's Default sits: the calibration's value when one sets
+    // the row (marked calibrated), else what mpv uses (Amendment 5).
     out['defaults'] = {
       for (final row in pictureTuningRows)
-        if (controller.baseline[row.property] case final String baseline)
-          row.property: {'value': baseline, 'label': formatPictureTuningValue(row, baseline)},
+        if (controller.defaultPosition(row.property) case final String position)
+          row.property: {
+            'value': position,
+            'label': pictureTuningValueText(row, position, calibrated: controller.calibratedDefault(row.property)),
+            if (position == controller.calibratedDefault(row.property)) 'calibrated': true,
+          },
     };
     return out;
   }

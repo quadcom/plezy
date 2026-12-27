@@ -254,13 +254,29 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     await _controller.applyLive(next);
   }
 
+  /// Left/right (Amendment 5): a number row stops at its lowest and highest
+  /// number and never steps onto Default or 'auto'; from those, the first step
+  /// starts next to where Default sits.
   @visibleForTesting
-  Future<void> stepRow(PictureTuningRow row, int delta) =>
-      _setValue(row.property, row.step(_edits[row.property], delta, baseline: _controller.baseline[row.property]));
+  Future<void> stepRow(PictureTuningRow row, int delta) => _setValue(
+    row.property,
+    row.step(_edits[row.property], delta, baseline: _controller.defaultPosition(row.property)),
+  );
 
+  /// OK: a choice row cycles; a number row goes back to Default (the
+  /// calibrated value when a calibration sets it), and from Default to 'auto'
+  /// where the row has it.
   @visibleForTesting
-  Future<void> activateRow(PictureTuningRow row) =>
-      _setValue(row.property, row.isNumber ? null : row.cycle(_edits[row.property]));
+  Future<void> activateRow(PictureTuningRow row) => _setValue(
+    row.property,
+    row.activate(_edits[row.property], defaultValue: _controller.calibratedDefault(row.property)),
+  );
+
+  /// Whether [row] shows its Default: "not set", or the calibration's own value.
+  bool _atDefault(PictureTuningRow row) {
+    final value = _edits[row.property];
+    return value == null || value == _controller.calibratedDefault(row.property);
+  }
 
   Future<void> _stepPreset(int delta) async {
     final presets = _controller.presets;
@@ -434,13 +450,12 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
     setState(() => _helpProperty = property);
   }
 
-  String _valueText(PictureTuningRow row) {
-    final value = _edits[row.property];
-    if (value != null) return formatPictureTuningValue(row, value);
-    final baseline = _controller.baseline[row.property];
-    if (baseline == null) return t.pictureTuning.notSet;
-    return '${t.pictureTuning.notSet} · ${formatPictureTuningValue(row, baseline)}';
-  }
+  String _valueText(PictureTuningRow row) => pictureTuningValueText(
+    row,
+    _edits[row.property],
+    defaultNumber: _controller.defaultNumber(row.property),
+    calibrated: _controller.calibratedDefault(row.property),
+  );
 
   // ---- Build ---------------------------------------------------------------
 
@@ -508,7 +523,7 @@ class PictureTuningPanelState extends State<PictureTuningPanel> {
           key: ValueKey('picture-tuning-${row.property}'),
           label: rowLabel(row.property),
           value: _valueText(row),
-          dimValue: _edits[row.property] == null,
+          dimValue: _atDefault(row),
           changed: _edits[row.property] != saved[row.property],
           onStep: (delta) => unawaited(stepRow(row, delta)),
           onActivate: () => unawaited(activateRow(row)),

@@ -56,29 +56,86 @@ class PictureTuningRow {
     return best;
   }
 
-  /// The value one step left (`delta` -1) or right (+1) of [current].
-  ///
-  /// From "not set", the first step on a number row starts next to [baseline]
-  /// (the value mpv holds now) rather than at the end of the list, so a nudge
-  /// stays a nudge.
-  String? step(String? current, int delta, {String? baseline}) {
-    var index = indexOf(current);
-    if (current == null && isNumber && delta != 0) {
-      final fromBaseline = baseline == null ? 0 : indexOf(baseline);
-      if (fromBaseline > 0) {
-        final baselineValue = double.tryParse(baseline ?? '');
-        final nearest = double.tryParse(values[fromBaseline] ?? '');
-        // The nearest listed value already counts as one step when it lies in
-        // the direction pressed; otherwise step on from it.
-        if (baselineValue != null && nearest != null) {
-          final ahead = delta > 0 ? nearest > baselineValue : nearest < baselineValue;
-          if (ahead) return values[fromBaseline];
-        }
-        index = fromBaseline;
+  /// The index of a number row's first number: everything before it ("not
+  /// set" and words like 'auto') is never reached by left/right.
+  int get firstNumberIndex {
+    for (var i = 1; i < values.length; i++) {
+      if (_numberOf(values[i]) != null) return i;
+    }
+    return values.length;
+  }
+
+  /// The words a number row offers in front of its numbers ('auto',
+  /// 'default'): reached with OK from "Default", never by stepping.
+  List<String> get words => [
+    if (isNumber)
+      for (var i = 1; i < firstNumberIndex; i++) values[i]!,
+  ];
+
+  /// [value] as a number for comparing positions; mpv's 'inf' counts as the
+  /// largest. Null for "not set" and words.
+  static double? _numberOf(String? value) {
+    if (value == 'inf') return double.infinity;
+    final parsed = double.tryParse(value ?? '');
+    return parsed != null && parsed.isFinite ? parsed : null;
+  }
+
+  /// The listed number nearest [number], or -1 when the row has none.
+  int _nearestNumberIndex(double number) {
+    var best = -1;
+    var bestDistance = double.infinity;
+    for (var i = firstNumberIndex; i < values.length; i++) {
+      final candidate = _numberOf(values[i]);
+      if (candidate == null) continue;
+      final distance = candidate.isInfinite || number.isInfinite
+          ? (candidate == number ? 0.0 : double.infinity)
+          : (candidate - number).abs();
+      if (best < 0 || distance < bestDistance) {
+        bestDistance = distance;
+        best = i;
       }
     }
-    final next = (index + delta).clamp(0, values.length - 1);
-    return values[next];
+    return best;
+  }
+
+  /// The value one step left (`delta` -1) or right (+1) of [current].
+  ///
+  /// Number rows (tone-map-tuner.md Amendment 5) step only through their
+  /// numbers and stop at the lowest and highest: "not set" (Default) and words
+  /// like 'auto' are never reached by stepping, so there is no wrap-around.
+  /// From Default (or a word), the first step starts next to [baseline] - the
+  /// number Default stands for (the calibrated value, else what mpv holds) -
+  /// in the direction pressed, so a nudge stays a nudge. When that number is
+  /// unknown, Default sits below the list: right goes to the lowest number and
+  /// left changes nothing.
+  ///
+  /// Choice rows step through every value and stop at the ends.
+  String? step(String? current, int delta, {String? baseline}) {
+    if (!isNumber) {
+      return values[(indexOf(current) + delta).clamp(0, values.length - 1)];
+    }
+    final first = firstNumberIndex;
+    final last = values.length - 1;
+    if (delta == 0 || first > last) return current;
+    final listed = current == null ? -1 : values.indexOf(current);
+    if (listed >= first) return values[(listed + delta).clamp(first, last)];
+
+    // Off the list: Default, a word, or a number the list doesn't hold (typed
+    // in the custom config, or a calibration's measured value). Step from that
+    // number, else from the number Default stands for.
+    final anchor = _numberOf(current) ?? _numberOf(baseline);
+    if (anchor == null) return delta > 0 ? values[first] : current;
+    final nearest = _nearestNumberIndex(anchor);
+    if (nearest < 0) return current;
+    final nearestValue = _numberOf(values[nearest])!;
+    // The nearest listed number already counts as one step when it lies in
+    // the direction pressed; otherwise step on from it.
+    if (delta > 0 ? nearestValue > anchor : nearestValue < anchor) return values[nearest];
+    final next = values[(nearest + delta).clamp(first, last)];
+    final nextValue = _numberOf(next)!;
+    // Past the end already (Default's number beyond the list): stay put.
+    if (delta > 0 ? nextValue <= anchor : nextValue >= anchor) return current;
+    return next;
   }
 
   /// OK on a choice row moves to the next choice, wrapping round to "not set".
@@ -86,7 +143,44 @@ class PictureTuningRow {
     final index = indexOf(current);
     return values[(index + 1) % values.length];
   }
+
+  /// What OK on this row gives (Amendment 5). A choice row [cycle]s. A number
+  /// row goes back to Default ([defaultValue]: the calibrated value when a
+  /// calibration sets this row, else null for "not set"); from Default, OK
+  /// moves through the row's [words] ('auto') and then back to Default. So
+  /// Default and 'auto' are reached with OK, never with left/right.
+  String? activate(String? current, {String? defaultValue}) {
+    if (!isNumber) return cycle(current);
+    final options = words;
+    if (current == defaultValue) {
+      return options.isEmpty ? defaultValue : options.first;
+    }
+    final word = current == null ? -1 : options.indexOf(current);
+    if (word >= 0 && word + 1 < options.length) return options[word + 1];
+    return defaultValue;
+  }
+
+  /// Where [value] sits along a number row's numbers, 0 (lowest) to 1
+  /// (highest), for a position bar; null for a choice row, "not set" or a word.
+  double? fractionOf(String? value) {
+    if (!isNumber) return null;
+    final first = firstNumberIndex;
+    final last = values.length - 1;
+    if (first >= last) return null;
+    var index = value == null ? -1 : values.indexOf(value);
+    if (index < first) {
+      final number = _numberOf(value);
+      if (number == null) return null;
+      index = _nearestNumberIndex(number);
+      if (index < 0) return null;
+    }
+    return (index - first) / (last - first);
+  }
 }
+
+/// mpv's own number for 'auto' where it is fixed: with SDR output mpv takes
+/// target-peak=auto as 203 nits (its documented SDR reference white).
+const Map<String, String> mpvSdrAutoNumbers = {'target-peak': '203'};
 
 List<String?> _numbers(double from, double to, double step, {int decimals = 0, List<String> extra = const []}) {
   final out = <String?>[null, ...extra];
@@ -103,7 +197,10 @@ final List<PictureTuningRow> pictureTuningRows = List.unmodifiable([
     property: 'target-peak',
     group: PictureTuningGroup.output,
     kind: PictureTuningRowKind.number,
-    values: _numbers(50, 400, 5, extra: const ['auto']),
+    // 20 nits and up (Amendment 5): going below the screen's real peak is how
+    // HDR is brightened on a projector, so the list reaches well under a
+    // calibrated 60.
+    values: _numbers(20, 400, 5, extra: const ['auto']),
     unit: 'nits',
   ),
   const PictureTuningRow(

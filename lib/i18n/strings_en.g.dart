@@ -6234,8 +6234,11 @@ class Translations$pictureTuning$en {
 	/// en: 'Saved to ${name}'
 	String saved({required Object name}) => 'Saved to ${name}';
 
-	/// en: 'OK on a number puts it back to the default'
-	String get okResetsHint => 'OK on a number puts it back to the default';
+	/// en: 'OK on a number puts it back to the default; OK again picks auto where there is one'
+	String get okResetsHint => 'OK on a number puts it back to the default; OK again picks auto where there is one';
+
+	/// en: '${value} (calibrated)'
+	String calibratedValue({required Object value}) => '${value} (calibrated)';
 
 	/// en: 'Most useful'
 	String get mostUseful => 'Most useful';
@@ -11178,7 +11181,8 @@ extension on Translations {
 			'pictureTuning.presetName' => 'Preset name',
 			'pictureTuning.reset' => 'Reset',
 			'pictureTuning.saved' => ({required Object name}) => 'Saved to ${name}',
-			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default',
+			'pictureTuning.okResetsHint' => 'OK on a number puts it back to the default; OK again picks auto where there is one',
+			'pictureTuning.calibratedValue' => ({required Object value}) => '${value} (calibrated)',
 			'pictureTuning.mostUseful' => 'Most useful',
 			'pictureTuning.advanced' => 'Advanced',
 			'pictureTuning.help.preset' => 'Your saved looks. Left or right switches between them; the one shown is used for every film of this kind.',

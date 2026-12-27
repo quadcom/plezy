@@ -18,8 +18,10 @@ void main() {
 
     test('ranges follow the plan', () {
       final peak = row('target-peak');
-      expect(peak.values, containsAll(['auto', '50', '400']));
-      expect(peak.values.where((v) => v != null && v != 'auto'), hasLength(71)); // 50..400 step 5
+      expect(peak.values, containsAll(['auto', '20', '400']));
+      // Amendment 5: 20..400 in steps of 5, well under a calibrated 60.
+      expect(peak.values.where((v) => v != null && v != 'auto'), hasLength(77));
+      expect(peak.values[peak.firstNumberIndex], '20');
       expect(row('hdr-contrast-recovery').values.last, '2.00');
       expect(row('brightness').values, containsAll(['-20', '0', '20']));
       expect(row('tone-mapping').values, contains('st2094-40'));
@@ -36,13 +38,90 @@ void main() {
       expect(recovery.step(null, -1, baseline: '0.300000'), '0.25');
     });
 
-    test('stepping stops at the ends and left of the first value is "not set"', () {
+    // Amendment 5 (Adrian, 2026-12-26): left from the lowest number reached
+    // 'auto', then Default, and the next step jumped back up near 120 - an
+    // endless loop.
+    test('stepping stops at both ends and never reaches Default or auto', () {
       final brightness = row('brightness');
       expect(brightness.step('20', 1), '20');
-      expect(brightness.step('-20', -1), isNull);
+      expect(brightness.step('-20', -1), '-20');
       final peak = row('target-peak');
-      expect(peak.step(null, 1, baseline: 'auto'), '50');
-      expect(peak.step('auto', -1), isNull);
+      expect(peak.step('20', -1), '20');
+      expect(peak.step('400', 1), '400');
+      final contrast = row('target-contrast');
+      expect(contrast.step('500', -1), '500');
+      expect(contrast.step('inf', 1), 'inf');
+      expect(contrast.step('inf', -1), '100000');
+      expect(row('tone-mapping-param').step('0.05', -1), '0.05');
+    });
+
+    test('walking a number row all the way down and up never loops', () {
+      for (final r in pictureTuningRows.where((r) => r.isNumber)) {
+        String? value;
+        final seen = <String?>[];
+        for (var i = 0; i < r.values.length + 5; i++) {
+          value = r.step(value, -1, baseline: r.values[r.values.length ~/ 2]);
+          seen.add(value);
+        }
+        expect(value, r.values[r.firstNumberIndex], reason: r.property);
+        expect(seen.where((v) => v == null || r.words.contains(v)), isEmpty, reason: r.property);
+        for (var i = 0; i < r.values.length + 5; i++) {
+          value = r.step(value, 1);
+          expect(value == null || r.words.contains(value), isFalse, reason: r.property);
+        }
+        expect(value, r.values.last, reason: r.property);
+      }
+    });
+
+    test('from Default or auto the first step is next to Default\'s number', () {
+      final peak = row('target-peak');
+      // A calibrated 60: the next number either way.
+      expect(peak.step(null, -1, baseline: '60'), '55');
+      expect(peak.step(null, 1, baseline: '60'), '65');
+      expect(peak.step('auto', -1, baseline: '60'), '55');
+      expect(peak.step('auto', 1, baseline: '120'), '125');
+      // A number the list doesn't hold: the nearest one ahead counts as a step.
+      expect(peak.step(null, 1, baseline: '203'), '205');
+      expect(peak.step(null, -1, baseline: '203'), '200');
+      expect(peak.step('63', -1), '60');
+      expect(peak.step('63', 1), '65');
+      // Unknown number (mpv's auto on HDR output): Default sits below the list.
+      expect(peak.step(null, 1, baseline: 'auto'), '20');
+      expect(peak.step(null, -1, baseline: 'auto'), isNull);
+      expect(peak.step('auto', -1), 'auto');
+      // Default's number past the end of the list: no step backwards.
+      expect(peak.step(null, -1, baseline: '10'), isNull);
+      expect(peak.step(null, 1, baseline: '10'), '20');
+      expect(peak.step(null, 1, baseline: '1000'), isNull);
+    });
+
+    test('OK on a number row resets it; from Default it moves to auto and back', () {
+      final peak = row('target-peak');
+      expect(peak.words, ['auto']);
+      expect(peak.activate('150'), isNull);
+      expect(peak.activate(null), 'auto');
+      expect(peak.activate('auto'), isNull);
+      // With a calibration, Default is the calibrated value.
+      expect(peak.activate('40', defaultValue: '60'), '60');
+      expect(peak.activate('60', defaultValue: '60'), 'auto');
+      expect(peak.activate('auto', defaultValue: '60'), '60');
+      expect(peak.activate(null, defaultValue: '60'), '60');
+      // A row without words just stays at Default.
+      final brightness = row('brightness');
+      expect(brightness.words, isEmpty);
+      expect(brightness.activate('5'), isNull);
+      expect(brightness.activate(null), isNull);
+      // Choice rows still cycle.
+      expect(row('deband').activate('yes'), isNull);
+    });
+
+    test('the position bar runs along the numbers only', () {
+      final peak = row('target-peak');
+      expect(peak.fractionOf('20'), 0);
+      expect(peak.fractionOf('400'), 1);
+      expect(peak.fractionOf(null), isNull);
+      expect(peak.fractionOf('auto'), isNull);
+      expect(row('deband').fractionOf('yes'), isNull);
     });
 
     test('OK on a choice cycles round through "not set"', () {

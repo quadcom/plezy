@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/services/calibration/calibration_math.dart';
+import 'package:plezy/services/calibration/calibration_store.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_catalog.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_controller.dart';
 import 'package:plezy/services/picture_tuning/picture_tuning_presets.dart';
@@ -123,12 +125,12 @@ void main() {
     await press(tester, LogicalKeyboardKey.arrowDown);
     await press(tester, LogicalKeyboardKey.arrowRight);
 
-    expect(player.writes, [('target-peak', '50')]);
-    expect(controller.liveValues, {'target-peak': '50'});
-    expect(find.text('50 nits'), findsOneWidget);
+    expect(player.writes, [('target-peak', '20')]);
+    expect(controller.liveValues, {'target-peak': '20'});
+    expect(find.text('20 nits'), findsOneWidget);
 
     await press(tester, LogicalKeyboardKey.arrowRight);
-    expect(player.writes.last, ('target-peak', '55'));
+    expect(player.writes.last, ('target-peak', '25'));
   });
 
   testWidgets('OK on a number puts it back to the default', (tester) async {
@@ -152,7 +154,7 @@ void main() {
 
     final saved = settings.read(SettingsService.pictureTuningPresets);
     expect(saved.active, 'Theater');
-    expect(saved.activePreset.valuesFor(PictureContentType.hdr), {'target-peak': '50'});
+    expect(saved.activePreset.valuesFor(PictureContentType.hdr), {'target-peak': '20'});
     await tester.pumpAndSettle();
   });
 
@@ -167,8 +169,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(PictureTuningPanel), findsNothing);
-    expect(controller.liveValues, {'target-peak': '50'});
-    expect(player.writes.last, ('target-peak', '50'));
+    expect(controller.liveValues, {'target-peak': '20'});
+    expect(player.writes.last, ('target-peak', '20'));
     // Nothing was saved anywhere.
     expect(settings.read(SettingsService.pictureTuningPresets).presets, isEmpty);
     expect(settings.read(SettingsService.pictureTuningFilmSettings).films, isEmpty);
@@ -192,7 +194,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(PictureTuningPanel), findsNothing);
-    expect(controller.liveValues, {'target-peak': '50'});
+    expect(controller.liveValues, {'target-peak': '20'});
   });
 
   testWidgets('Save for this film stores the values for this film only, outside the preset list', (tester) async {
@@ -207,7 +209,7 @@ void main() {
     await tester.pump();
 
     final films = settings.read(SettingsService.pictureTuningFilmSettings);
-    expect(films.valuesFor('server-1:film-a'), {'target-peak': '50'});
+    expect(films.valuesFor('server-1:film-a'), {'target-peak': '20'});
     // Never a named preset (Adrian: the list would grow without end).
     final presetsAfter = settings.read(SettingsService.pictureTuningPresets);
     expect(presetsAfter.names, presetsBefore.names);
@@ -346,5 +348,76 @@ void main() {
       projector: ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {}),
     );
     expect(find.byKey(const ValueKey('picture-tuning-projector-mode')), findsNothing);
+  });
+
+  // tone-map-tuner.md Amendment 5 (Adrian, 2026-12-26): no wrap-around.
+  testWidgets('left at the lowest number stays there; Default and auto come only with OK', (tester) async {
+    final (player, controller) = await open(tester);
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(controller.liveValues, {'target-peak': '20'});
+    for (var i = 0; i < 4; i++) {
+      await press(tester, LogicalKeyboardKey.arrowLeft);
+    }
+    expect(controller.liveValues, {'target-peak': '20'});
+    expect(find.text('20 nits'), findsOneWidget);
+
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(controller.liveValues, isEmpty);
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(controller.liveValues, {'target-peak': 'auto'});
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(controller.liveValues, isEmpty);
+  });
+
+  testWidgets('with a calibration, Default is the calibrated peak, marked, and steps start next to it', (tester) async {
+    await tester.runAsync(
+      () => settings.write(
+        SettingsService.calibrationsByMode,
+        ModeCalibrations.empty.withMode(
+          ModeCalibration(
+            mode: unnamedPictureMode,
+            summary: CalibrationSummary(
+              date: DateTime.utc(2026, 12, 26),
+              meter: 'i1',
+              target: 'bt709|gamma24',
+              white: 60,
+              black: 0.05,
+              averageError: 0.8,
+              lutPath: 'cal.cube',
+              preset: 'Theater',
+            ),
+            values: calibrationValues(target: const CalibrationTarget(), white: 60, black: 0.05, lutPath: 'cal.cube'),
+          ),
+        ),
+      ),
+    );
+    final (_, controller) = await open(
+      tester,
+      projector: ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {}),
+    );
+    final state = tester.state<PictureTuningPanelState>(find.byType(PictureTuningPanel));
+    final peak = pictureTuningRows.firstWhere((r) => r.property == 'target-peak');
+    expect(controller.liveValues['target-peak'], '60');
+    expect(find.text(t.pictureTuning.calibratedValue(value: '60 nits')), findsOneWidget);
+
+    await tester.runAsync(() => state.stepRow(peak, -1));
+    await tester.pump();
+    expect(controller.liveValues['target-peak'], '55');
+    expect(find.text('55 nits'), findsOneWidget);
+
+    // OK puts the calibrated value back, never mpv's own.
+    await tester.runAsync(() => state.activateRow(peak));
+    await tester.pump();
+    expect(controller.liveValues['target-peak'], '60');
+
+    // OK from Default picks auto; a step from auto starts next to 60.
+    await tester.runAsync(() => state.activateRow(peak));
+    await tester.pump();
+    expect(controller.liveValues['target-peak'], 'auto');
+    await tester.runAsync(() => state.stepRow(peak, 1));
+    await tester.pump();
+    expect(controller.liveValues['target-peak'], '65');
+    await tester.pumpAndSettle();
   });
 }

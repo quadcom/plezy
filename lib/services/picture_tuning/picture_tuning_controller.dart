@@ -115,6 +115,28 @@ class PictureTuningController {
   /// The calibration in force for the projector's picture mode now, if any.
   ModeCalibration? get currentCalibration => calibrations.forMode(projector.pictureMode);
 
+  /// What "Default" is for [property] when a calibration sets it
+  /// (tone-map-tuner.md Amendment 5): the calibration's peak or contrast for
+  /// the picture mode in force. Null when no calibration sets it; Default is
+  /// then "not set" (mpv's own value).
+  String? calibratedDefault(String property) =>
+      calibrationFillsAutoProperties.contains(property) ? currentCalibration?.values[property] : null;
+
+  /// What mpv shows for [property] while the tuner leaves it "not set": the
+  /// value mpv held before the tuner wrote anything, with mpv's 'auto' turned
+  /// into its number where that is fixed (target-peak on SDR output: 203).
+  /// The first left/right from "not set" steps from here.
+  String? defaultNumber(String property) {
+    final base = _baseline[property];
+    if (base == 'auto' && !settings.read(SettingsService.enableHDR)) return mpvSdrAutoNumbers[property] ?? base;
+    return base;
+  }
+
+  /// Where Default sits on a number row: the calibrated value when a
+  /// calibration sets this row, else [defaultNumber]. The first left/right
+  /// from Default (or 'auto') steps from here, and the readout marks it.
+  String? defaultPosition(String property) => calibratedDefault(property) ?? defaultNumber(property);
+
   /// The active preset's values for this content type with the picture mode's
   /// calibration laid over, then this film's own values on top: what the tuner
   /// applies when the film starts.
