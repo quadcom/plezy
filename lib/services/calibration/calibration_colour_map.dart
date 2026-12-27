@@ -9,6 +9,16 @@
 /// show it, found by searching the measured grid. Colours the screen can't
 /// show are brought in smoothly towards grey at the same lightness and hue,
 /// instead of being clipped by the screen.
+///
+/// At the edge of the signal cube the map hands over to the screen's own
+/// colours (Amendment 16): the first projector run pulled full green and red
+/// well inside what the projector can show, because the reach search stops
+/// short of the real limit. So each node is blended by how saturated its
+/// signal is, s = (max - min) / max: below 0.75 it is the colour map alone,
+/// at 1 (one channel at 0: primaries, secondaries, any full-strength colour)
+/// it is the greys-only correction alone, which keeps the grey scale and white
+/// point right and leaves the screen's native colour at full strength, and in
+/// between a smoothstep blend of the two. Greys (s = 0) are never touched.
 library;
 
 import 'dart:math' as math;
@@ -142,7 +152,9 @@ class ColourMap {
 /// Builds the colour-map correction as a .cube LUT. Every node: the colour the
 /// target asks for; if the screen can show it, the signal that shows it; if
 /// not, the same lightness and hue with its colourfulness compressed into what
-/// the screen can show (a soft knee from 85% of the screen's limit).
+/// the screen can show (a soft knee from 85% of the screen's limit). Near the
+/// cube's edge this hands over to the screen's native colours; see
+/// [edgeBlendedSignal].
 String buildColourMapLut(ColourMap map, CalibrationTarget target, {int size = 33, String title = 'Plezy calibration'}) {
   final model = map.model;
   final whiteY = model.maxD65White;
@@ -158,12 +170,36 @@ String buildColourMapLut(ColourMap map, CalibrationTarget target, {int size = 33
     for (var g = 0; g < size; g++) {
       for (var r = 0; r < size; r++) {
         final rgb = [r / last, g / last, b / last];
-        final v = colourMapSignal(map, target, rgb, white: white);
+        final v = edgeBlendedSignal(map, target, rgb, white: white);
         out.writeln('${v[0].toStringAsFixed(6)} ${v[1].toStringAsFixed(6)} ${v[2].toStringAsFixed(6)}');
       }
     }
   }
   return out.toString();
+}
+
+/// How much of the screen's native colour a LUT node gets (Amendment 16):
+/// smoothstep(0.75, 1.0, s) of the signal's saturation s = (max - min) / max,
+/// 0 for black and greys.
+double edgeWeight(List<double> rgb) {
+  final hi = rgb.reduce(math.max);
+  if (hi <= 0) return 0;
+  final s = (hi - rgb.reduce(math.min)) / hi;
+  final t = ((s - 0.75) / 0.25).clamp(0.0, 1.0);
+  return t * t * (3 - 2 * t);
+}
+
+/// The LUT node for one colour [rgb] (in the target): the colour map
+/// ([colourMapSignal]) blended by [edgeWeight] towards the greys-only
+/// correction ([correctSignalGreysOnly]), so full-strength colours keep the
+/// screen's whole native saturation. Values 0..1.
+List<double> edgeBlendedSignal(ColourMap map, CalibrationTarget target, List<double> rgb, {required Xyz white}) {
+  final w = edgeWeight(rgb);
+  if (w <= 0) return colourMapSignal(map, target, rgb, white: white);
+  final native = correctSignalGreysOnly(map.model, target, rgb, white: white.y);
+  if (w >= 1) return [for (final v in native) v.clamp(0.0, 1.0)];
+  final mapped = colourMapSignal(map, target, rgb, white: white);
+  return [for (var c = 0; c < 3; c++) ((1 - w) * mapped[c] + w * native[c]).clamp(0.0, 1.0)];
 }
 
 /// The corrected signal for one colour [rgb] (in the target); see

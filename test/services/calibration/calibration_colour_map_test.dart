@@ -119,6 +119,96 @@ void main() {
     expect(red[2], closeTo(0, 0.01));
   });
 
+  group('edge blend (Amendment 16)', () {
+    final map = ColourMap.fromReadings(model, patches, readings, 7)!;
+    final whiteY = model.maxD65White;
+    final white = Xyz.fromxyY(d65x, d65y, whiteY);
+
+    test('primaries and secondaries get the screen\'s full native strength', () {
+      for (final codes in const [
+        [255, 0, 0],
+        [0, 255, 0],
+        [0, 0, 255],
+        [0, 255, 255],
+        [255, 0, 255],
+        [255, 255, 0],
+      ]) {
+        final rgb = [for (final c in codes) c / 255];
+        expect(edgeWeight(rgb), 1.0, reason: '$codes');
+        final v = edgeBlendedSignal(map, target, rgb, white: white);
+        final native = correctSignalGreysOnly(model, target, rgb, white: whiteY);
+        for (var c = 0; c < 3; c++) {
+          expect(v[c], closeTo(native[c], 1e-9), reason: '$codes channel $c');
+          if (codes[c] == 255) {
+            expect(v[c], greaterThanOrEqualTo(0.97), reason: '$codes channel $c');
+          } else {
+            expect(v[c], lessThanOrEqualTo(0.03), reason: '$codes channel $c');
+          }
+        }
+      }
+    });
+
+    test('a mid colour and the greys keep the colour map exactly', () {
+      final skin = [194 / 255, 150 / 255, 130 / 255];
+      expect(edgeWeight(skin), 0.0);
+      expect(edgeBlendedSignal(map, target, skin, white: white), colourMapSignal(map, target, skin, white: white));
+      for (var i = 0; i <= 10; i++) {
+        final grey = [i / 10, i / 10, i / 10];
+        expect(edgeWeight(grey), 0.0);
+        expect(edgeBlendedSignal(map, target, grey, white: white), colourMapSignal(map, target, grey, white: white));
+      }
+    });
+
+    test('the weight rises smoothly from s 0.75 to 1', () {
+      expect(edgeWeight(const [1, 0.25, 0.25]), 0.0);
+      expect(edgeWeight(const [1, 0.125, 0.125]), closeTo(0.5, 1e-12));
+      expect(edgeWeight(const [0.5, 0, 0]), 1.0);
+      var previous = 0.0;
+      for (var i = 0; i <= 20; i++) {
+        final w = edgeWeight([1, 0.25 * (1 - i / 20), 0]);
+        expect(w, greaterThanOrEqualTo(previous));
+        previous = w;
+      }
+    });
+
+    test('the LUT stays smooth: no step bigger than the old map\'s largest + 0.02', () {
+      const size = 17;
+      const last = size - 1;
+      final text = buildColourMapLut(map, target, size: size);
+      final rows = text
+          .split('\n')
+          .where((l) => l.isNotEmpty && RegExp(r'^[0-9.]').hasMatch(l))
+          .map((l) => l.split(' ').map(double.parse).toList())
+          .toList();
+      expect(rows, hasLength(size * size * size));
+      final old = <List<double>>[
+        for (var b = 0; b < size; b++)
+          for (var g = 0; g < size; g++)
+            for (var r = 0; r < size; r++) colourMapSignal(map, target, [r / last, g / last, b / last], white: white),
+      ];
+      double largestStep(List<List<double>> lut) {
+        var largest = 0.0;
+        for (var b = 0; b < size; b++) {
+          for (var g = 0; g < size; g++) {
+            for (var r = 0; r < size; r++) {
+              final i = r + size * (g + size * b);
+              for (final j in [if (r < last) i + 1, if (g < last) i + size, if (b < last) i + size * size]) {
+                for (var c = 0; c < 3; c++) {
+                  largest = math.max(largest, (lut[i][c] - lut[j][c]).abs());
+                }
+              }
+            }
+          }
+        }
+        return largest;
+      }
+
+      final oldStep = largestStep(old);
+      final newStep = largestStep(rows);
+      expect(newStep, lessThanOrEqualTo(oldStep + 0.02), reason: 'old $oldStep, new $newStep');
+    });
+  });
+
   test('Lab round-trips through XYZ', () {
     final white = Xyz.fromxyY(d65x, d65y, 100);
     for (final xyz in [const Xyz(20, 25, 30), const Xyz(0.5, 0.4, 0.3), const Xyz(80, 60, 10)]) {
