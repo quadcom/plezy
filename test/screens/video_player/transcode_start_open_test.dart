@@ -59,9 +59,12 @@ void main() {
     installFakeSubtitleFonts();
     await DownloadStorageService.instance.initialize(SettingsService.instance);
     db = AppDatabase.forTesting(NativeDatabase.memory());
+    // The fake client isn't a JellyfinClient; act as a server that takes the hint.
+    debugTranscodeStartHintOverride = (_) async => true;
   });
 
   tearDown(() async {
+    debugTranscodeStartHintOverride = null;
     await db.close();
     DownloadStorageService.resetForTesting();
     SettingsService.resetForTesting();
@@ -110,6 +113,18 @@ void main() {
       },
     );
   }
+
+  testWidgets('without the server\'s hls-start-hint feature no PlezyStartTicks is sent, but start= still is', (
+    tester,
+  ) async {
+    debugTranscodeStartHintOverride = null;
+    await runWithScreen(transcodes: true, tester, (key, player, client) async {
+      await switchSource(tester, key, newPreset: TranscodeQualityPreset.p1080_8mbps);
+      final media = player.opened.single;
+      expect(media.start, const Duration(minutes: 91, seconds: 40));
+      expect(Uri.parse(media.uri).queryParameters.containsKey(plezyStartTicksParam), isFalse);
+    });
+  });
 
   testWidgets('a quality switch opens the converted stream at the playhead with PlezyStartTicks and no seek', (
     tester,

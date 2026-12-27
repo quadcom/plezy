@@ -1119,7 +1119,10 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       // master playlist URL names that point so the server's first ffmpeg
       // can start there (PLAN_SHA_115).
       final convertedNetworkOpen = result.isTranscoding && !isLocalMedia;
-      final videoUrl = convertedNetworkOpen
+      // Only once the server says its first ffmpeg can start there: until then
+      // the hint costs an extra ffmpeg (libavformat probes segment 0 first).
+      final sendStartHint = convertedNetworkOpen && await serverTakesTranscodeStartHint(mediaClient());
+      final videoUrl = sendStartHint
           ? withTranscodeStartPosition(result.videoUrl!, openResumePosition)
           : result.videoUrl!;
       _transcodeStartTiming?.cancel();

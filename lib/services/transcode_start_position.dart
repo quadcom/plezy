@@ -13,10 +13,33 @@
 /// segment would fail. Servers that do not know the parameter ignore it.
 library;
 
+import 'package:flutter/foundation.dart';
+
+import '../media/media_server_client.dart';
 import '../utils/jellyfin_time.dart';
+import 'jellyfin_client.dart';
 
 /// Query parameter PlezyFin reads on a converted stream's master playlist.
 const String plezyStartTicksParam = 'PlezyStartTicks';
+
+/// The `PlezyFinFeatures` entry a server lists once it honours
+/// [plezyStartTicksParam] with exactly one ffmpeg per start (it answers
+/// libavformat's segment-0 probe without restarting the job). Plezy only adds
+/// the parameter when the server lists it (PLAN_SHA_115, plezyfin PFN_152).
+const String transcodeStartHintFeature = 'hls-start-hint';
+
+/// Tests replace the server check; null = ask the server.
+@visibleForTesting
+Future<bool> Function(MediaServerClient? client)? debugTranscodeStartHintOverride;
+
+/// Whether [client]'s server lists [transcodeStartHintFeature] (cached with
+/// the rest of `/System/Info/Public`).
+Future<bool> serverTakesTranscodeStartHint(MediaServerClient? client) async {
+  final override = debugTranscodeStartHintOverride;
+  if (override != null) return override(client);
+  if (client is! JellyfinClient) return false;
+  return (await client.plezyFinFeatures()).contains(transcodeStartHintFeature);
+}
 
 /// Length of one converted-stream segment (PlezyFin's HLS segment length).
 const Duration transcodeSegmentLength = Duration(seconds: 3);
