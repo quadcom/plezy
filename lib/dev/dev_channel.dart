@@ -50,6 +50,21 @@ class DevChannel {
     'dev_log_to_file',
   };
 
+  /// Home Assistant links for the remote's buttons (plezy-mcp.md Amendment 2):
+  /// writable through the line so an agent can set them without a restart, but
+  /// never listed or echoed, since each link is a secret webhook.
+  static final _secretSettings = {
+    for (final pref in [
+      SettingsService.remotePowerButtonUrl,
+      SettingsService.remoteYoutubeButtonUrl,
+      SettingsService.remoteNetflixButtonUrl,
+    ])
+      pref.key: pref,
+  };
+
+  static Object? _masked(String key, Object? value) =>
+      _secretSettings.containsKey(key) ? ((value is String && value.isNotEmpty) ? 'set' : 'empty') : value;
+
   static const _timingProperties = [
     'time-pos',
     'pause',
@@ -401,16 +416,22 @@ class DevChannel {
         };
       case 'settings.get':
         final pref = _pref(r['key'] as String);
-        return pref.toJson(SettingsService.instance.read(pref));
+        return _masked(pref.key, pref.toJson(SettingsService.instance.read(pref)));
       case 'settings.set':
         final pref = _pref(r['key'] as String);
         final settings = SettingsService.instance;
         final before = pref.toJson(settings.read(pref));
         await _writeSetting(pref, pref.fromJson(r['value']));
-        _changes.add((kind: 'setting', name: pref.key, before: before, player: null));
         final now = pref.toJson(settings.read(pref));
-        _announce('setting ${pref.key} = $now (was $before)');
-        return {'key': pref.key, 'before': before, 'now': now};
+        final shownBefore = _masked(pref.key, before);
+        final shownNow = _masked(pref.key, now);
+        // A secret link is not kept for Undo all: its old value would be shown
+        // on the Developer tools page.
+        if (!_secretSettings.containsKey(pref.key)) {
+          _changes.add((kind: 'setting', name: pref.key, before: before, player: null));
+        }
+        _announce('setting ${pref.key} = $shownNow (was $shownBefore)');
+        return {'key': pref.key, 'before': shownBefore, 'now': shownNow};
       case 'revert':
         return _revert();
       case 'actions.list':
@@ -482,6 +503,8 @@ class DevChannel {
     for (final pref in SettingsService.editableAppPrefs) {
       if (pref.key == key) return pref;
     }
+    final secret = _secretSettings[key];
+    if (secret != null) return secret;
     throw StateError('Unknown setting "$key".');
   }
 
