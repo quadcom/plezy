@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/screens/calibration/calibration_checklist.dart';
 import 'package:plezy/services/calibration/calibration_math.dart';
-import 'package:plezy/services/calibration/calibration_remote.dart';
 import 'package:plezy/services/projector/projector_link.dart';
 
 /// The projector's on-time from Home Assistant (ha-plezy PLAN_PLZ_04) ticks the
@@ -44,7 +43,6 @@ void main() {
             doneBefore: false,
             onContinue: () {},
             onCancel: () {},
-            projectorStatus: ValueNotifier(const CalibrationProjectorStatus(CalibrationProjectorKind.waiting)),
             projectorOnFor: onFor,
           ),
         ),

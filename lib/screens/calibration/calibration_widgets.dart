@@ -91,11 +91,20 @@ class _CalibrationRowState extends State<CalibrationRow> {
 
 /// A button: white when focused, as in the tuner panel.
 class CalibrationButton extends StatefulWidget {
-  const CalibrationButton({super.key, required this.label, required this.onPressed, this.autofocus = false});
+  const CalibrationButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.autofocus = false,
+    this.focusNode,
+  });
 
   final String label;
   final VoidCallback? onPressed;
   final bool autofocus;
+
+  /// Lets the owner move the focus here (the checklist's Continue).
+  final FocusNode? focusNode;
 
   @override
   State<CalibrationButton> createState() => _CalibrationButtonState();
@@ -110,6 +119,7 @@ class _CalibrationButtonState extends State<CalibrationButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
     return Focus(
+      focusNode: widget.focusNode,
       autofocus: widget.autofocus,
       canRequestFocus: enabled,
       onKeyEvent: (_, event) => handleOneShotSelect(event, _press),

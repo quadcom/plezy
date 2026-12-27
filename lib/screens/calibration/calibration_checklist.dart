@@ -1,11 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../focus/dpad_navigator.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/calibration/calibration_math.dart';
-import '../../services/calibration/calibration_remote.dart';
+import '../../services/projector/projector_link.dart';
+import 'calibration_checklist_checks.dart';
 import 'calibration_widgets.dart';
 
 /// The Sony VPL-XW5000ES menu paths the checklist names, from Sony's own Help
@@ -37,9 +37,15 @@ enum CalibrationChecklistItem {
 }
 
 /// The calibration's first page (auto-calibration.md Amendment 1): what to set
-/// on the meter, the projector and in the room before measuring. OK ticks an
-/// item; Continue moves on whatever is ticked. Once finished, later runs open
-/// with every item ticked and Continue focused.
+/// on the meter, the projector and in the room before measuring.
+///
+/// Continue works only once every item is green (Amendment 15). Every run
+/// starts unticked: OK ticks the items only a person can check; the meter is
+/// green only while one is found; items Home Assistant can see are set from
+/// the live projector state and can't be ticked by hand while it reports a
+/// value. Laser dimming and the enhancers are green when Home Assistant
+/// handles them, since it turns them off for the run and back on afterwards
+/// (Amendment 15 change).
 class CalibrationChecklist extends StatefulWidget {
   const CalibrationChecklist({
     super.key,
@@ -53,17 +59,18 @@ class CalibrationChecklist extends StatefulWidget {
     required this.doneBefore,
     required this.onContinue,
     required this.onCancel,
-    this.projectorStatus,
     this.homeAssistantConnected = false,
+    this.projectorState,
     this.projectorMode,
     this.projectorOff = false,
     this.extraActions = const [],
     this.projectorOnFor,
+    this.manualTicks,
   });
 
   /// How long the projector has been on, from Home Assistant (ha-plezy
-  /// PLAN_PLZ_04 `poweredOnAt`); null when unknown. 30 minutes or more ticks
-  /// "Projector on for at least 30 minutes" by itself.
+  /// PLAN_PLZ_04 `poweredOnAt`); null when unknown. 30 minutes or more turns
+  /// "Projector on for at least 30 minutes" green.
   final Duration? projectorOnFor;
 
   /// The warm-up the Sony needs before readings hold still.
@@ -73,20 +80,21 @@ class CalibrationChecklist extends StatefulWidget {
   /// on this first page so a calibration can be cleared without the steps).
   final List<Widget> extraActions;
 
-  /// Home Assistant says the projector is off (PLAN_SHA_105).
+  /// Home Assistant's live projector state (companion type 46), or null when
+  /// no Home Assistant reports one. Its fields set the items it can see.
+  final ProjectorState? projectorState;
+
+  /// The last-known projector is off (PLAN_SHA_105), shown under the picture
+  /// mode item even when Home Assistant has gone away.
   final bool projectorOff;
 
-  /// A paired remote is connected: Home Assistant will turn laser dimming off
-  /// when Continue is pressed (Amendment 9a, in PLAN_SHA_105).
+  /// A paired remote is connected: Home Assistant turns laser dimming off when
+  /// Continue is pressed (Amendment 9a, in PLAN_SHA_105) and back afterwards.
   final bool homeAssistantConnected;
 
-  /// The picture mode Home Assistant reports, shown under "Pick the picture
-  /// mode" (PLAN_SHA_105); null when unknown.
+  /// The picture mode last reported, shown under "Pick the picture mode"
+  /// (PLAN_SHA_105); null when unknown.
   final String? projectorMode;
-
-  /// What Home Assistant says about laser dimming (Amendment 9); defaults to
-  /// [CalibrationRemote.instance]'s.
-  final ValueListenable<CalibrationProjectorStatus>? projectorStatus;
 
   /// One line about the meter: found (its name), not found, or what Check
   /// again will do first.
@@ -102,9 +110,15 @@ class CalibrationChecklist extends StatefulWidget {
   /// Plezy's HDR output setting (Settings > Video playback).
   final bool hdrOutput;
 
+  /// The checklist was finished before: Continue takes the focus once every
+  /// item is green. It never ticks anything (Amendment 15).
   final bool doneBefore;
   final VoidCallback onContinue;
   final VoidCallback onCancel;
+
+  /// The items ticked by hand, kept by the screen so Back from set-up doesn't
+  /// lose them within one visit; a fresh set when null.
+  final Set<CalibrationChecklistItem>? manualTicks;
 
   /// The Sony's Gamma Correction value for a target gamma: it has 2.2 and 2.4,
   /// and no BT.1886, whose nearest is 2.4.
@@ -117,125 +131,196 @@ class CalibrationChecklist extends StatefulWidget {
   State<CalibrationChecklist> createState() => CalibrationChecklistState();
 }
 
+/// One item's state: green or not, the line under it, and whether OK may
+/// tick it ([locked] when the meter or Home Assistant decides).
+@immutable
+class _Check {
+  const _Check({required this.green, this.status, this.warn = false, this.bad = false, this.locked = false});
+
+  final bool green;
+  final String? status;
+
+  /// Not green yet, said in amber (searching, warming up).
+  final bool warn;
+
+  /// Home Assistant says it is wrong (red).
+  final bool bad;
+  final bool locked;
+}
+
 @visibleForTesting
 class CalibrationChecklistState extends State<CalibrationChecklist> {
-  late final Set<CalibrationChecklistItem> _ticked = widget.doneBefore
-      ? {...CalibrationChecklistItem.values}
-      : {if (widget.meterFound) CalibrationChecklistItem.meter};
-
-  @visibleForTesting
-  Set<CalibrationChecklistItem> get ticked => _ticked;
-
-  late ValueListenable<CalibrationProjectorStatus> _projector =
-      widget.projectorStatus ?? CalibrationRemote.instance.status;
-
-  @override
-  void initState() {
-    super.initState();
-    _projector.addListener(_onProjector);
-    _applyProjector(_projector.value);
-    _applyWarm();
-  }
-
-  /// Home Assistant's on-time ticks the warm-up item once it reaches 30 minutes,
-  /// and unticks it when it says the projector came on more recently.
-  void _applyWarm() {
-    final on = widget.projectorOnFor;
-    if (on == null) return;
-    if (on >= CalibrationChecklist.warmUp) {
-      _ticked.add(CalibrationChecklistItem.warm);
-    } else {
-      _ticked.remove(CalibrationChecklistItem.warm);
-    }
-  }
+  late final Set<CalibrationChecklistItem> _manual = widget.manualTicks ?? <CalibrationChecklistItem>{};
+  final FocusNode _continueFocus = FocusNode(debugLabel: 'calibration-checklist-continue');
 
   @override
   void dispose() {
-    _projector.removeListener(_onProjector);
+    _continueFocus.dispose();
     super.dispose();
   }
 
-  void _onProjector() {
-    if (mounted) setState(() => _applyProjector(_projector.value));
-  }
+  bool get _allGreen => CalibrationChecklistItem.values.every((item) => _check(item).green);
 
-  /// Home Assistant's answer ticks "Laser dimming off" by itself, and unticks
-  /// it when it says dimming is still on. No answer leaves the tick to OK.
-  void _applyProjector(CalibrationProjectorStatus status) {
-    switch (status.kind) {
-      case CalibrationProjectorKind.off:
-        _ticked.add(CalibrationChecklistItem.dynamicControl);
-      case CalibrationProjectorKind.notOff:
-        _ticked.remove(CalibrationChecklistItem.dynamicControl);
-      case CalibrationProjectorKind.notConnected:
-      case CalibrationProjectorKind.waiting:
-      case CalibrationProjectorKind.noAnswer:
-        break;
-    }
-  }
+  /// The items that are green now.
+  @visibleForTesting
+  Set<CalibrationChecklistItem> get ticked => {
+    for (final item in CalibrationChecklistItem.values)
+      if (_check(item).green) item,
+  };
 
-  /// The status line under "Laser dimming off", or null when no remote is
-  /// connected (the item is a manual tick, as before).
-  (String, bool)? _projectorLine(CalibrationProjectorStatus status) {
+  /// Whether OK can tick [item] now (false while the meter or Home Assistant
+  /// decides it).
+  @visibleForTesting
+  bool canTick(CalibrationChecklistItem item) => !_check(item).locked;
+
+  _Check _check(CalibrationChecklistItem item) {
     final c = t.calibration.checklist;
-    return switch (status.kind) {
-      // Before Continue nothing has been asked yet (Amendment 9a).
-      CalibrationProjectorKind.notConnected => widget.homeAssistantConnected ? (c.dynamicHaOnContinue, false) : null,
-      CalibrationProjectorKind.waiting => (c.dynamicHaWaiting, false),
-      CalibrationProjectorKind.off => (c.dynamicHaOff, false),
-      CalibrationProjectorKind.notOff => (c.dynamicHaNotOff(value: status.dynamicControl ?? '?'), true),
-      CalibrationProjectorKind.noAnswer => (c.dynamicHaNoAnswer, true),
-    };
-  }
+    final state = widget.projectorState;
+    // Home Assistant is there but can't reach the projector: everything it
+    // would check is red until the projector is on.
+    final off = state != null && !state.connected;
+    _Check manual({String? status, bool warn = false}) =>
+        _Check(green: _manual.contains(item), status: status, warn: warn);
+    _Check ha({required bool green, required String status}) =>
+        _Check(green: green, status: status, bad: !green, locked: true);
+    _Check projectorOff([String? status]) =>
+        _Check(green: false, status: status ?? c.projectorOffItem, bad: true, locked: true);
 
-  @override
-  void didUpdateWidget(CalibrationChecklist oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    final projector = widget.projectorStatus ?? CalibrationRemote.instance.status;
-    if (!identical(projector, _projector)) {
-      _projector.removeListener(_onProjector);
-      _projector = projector..addListener(_onProjector);
-      _applyProjector(projector.value);
+    switch (item) {
+      case CalibrationChecklistItem.meter:
+        return _Check(green: widget.meterFound, status: widget.meterStatus, warn: !widget.meterFound, locked: true);
+      case CalibrationChecklistItem.tripod:
+      case CalibrationChecklistItem.dark:
+      case CalibrationChecklistItem.hdr:
+        return manual();
+      case CalibrationChecklistItem.warm:
+        if (off) return projectorOff();
+        final on = widget.projectorOnFor;
+        if (on == null) return manual();
+        final warm = on >= CalibrationChecklist.warmUp;
+        return _Check(
+          green: warm,
+          status: c.projectorOnFor(minutes: on.inMinutes),
+          warn: !warm,
+          locked: true,
+        );
+      case CalibrationChecklistItem.preset:
+        if (off) return projectorOff(t.calibration.modes.projectorOff);
+        if (state?.pictureMode case final mode?) {
+          return ha(green: true, status: t.calibration.modes.projectorSays(mode: mode));
+        }
+        if (widget.projectorOff) return manual(status: t.calibration.modes.projectorOff, warn: true);
+        return manual(
+          status: widget.projectorMode == null ? null : t.calibration.modes.projectorSays(mode: widget.projectorMode!),
+        );
+      case CalibrationChecklistItem.dynamicControl:
+        if (off) return projectorOff();
+        if (!widget.homeAssistantConnected) return manual();
+        final now = state?.dynamicControl;
+        return ha(green: true, status: now == null ? c.haHandles : c.haHandlesNow(value: now));
+      case CalibrationChecklistItem.enhancers:
+        if (off) return projectorOff();
+        final enhancers = state?.enhancers;
+        if (enhancers == null) return manual();
+        final on = ChecklistChecks.enhancersOn(enhancers);
+        return ha(
+          green: true,
+          status: on.isEmpty ? c.enhancersHaHandles : c.enhancersHaHandlesNow(names: on.join(', ')),
+        );
+      case CalibrationChecklistItem.colourTemp:
+        if (off) return projectorOff();
+        final value = state?.colourTemperature;
+        if (value == null) return manual();
+        final ok = ChecklistChecks.colourTempOk(value);
+        return ha(
+          green: ok,
+          status: ok ? c.haSays(value: value) : c.haSaysChange(value: value),
+        );
+      case CalibrationChecklistItem.colourSpace:
+        if (off) return projectorOff();
+        final space = state?.colourSpace;
+        final gamma = state?.gamma;
+        if (space == null && gamma == null) return manual();
+        final spaceOk = space == null ? null : ChecklistChecks.colourSpaceOk(space, widget.primaries);
+        final gammaOk = gamma == null
+            ? null
+            : ChecklistChecks.gammaOk(gamma, CalibrationChecklist.sonyGamma(widget.gamma));
+        if (spaceOk == false || gammaOk == false) {
+          return ha(
+            green: false,
+            status: c.spaceSaysChange(space: space ?? '?', gamma: gamma ?? '?'),
+          );
+        }
+        final says = c.spaceSays(space: space ?? '?', gamma: gamma ?? '?');
+        // Only one of the two sent and it matches: the other is still a tick.
+        if (spaceOk == null || gammaOk == null) return manual(status: says);
+        return ha(green: true, status: says);
     }
-    // A meter that turns up after Check again ticks its own item.
-    if (widget.meterFound && !oldWidget.meterFound) {
-      setState(() => _ticked.add(CalibrationChecklistItem.meter));
-    }
-    if (oldWidget.projectorOnFor != widget.projectorOnFor) _applyWarm();
   }
 
   void _toggle(CalibrationChecklistItem item) {
+    if (_check(item).locked) return;
+    final wasGreen = _allGreen;
     setState(() {
-      if (!_ticked.remove(item)) _ticked.add(item);
+      if (!_manual.remove(item)) _manual.add(item);
     });
+    // The OK that turns the last item green moves the focus to Continue, so
+    // one more OK carries on (on a TV the list would otherwise need scrolling).
+    if (!wasGreen && _allGreen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _allGreen) _continueFocus.requestFocus();
+      });
+    }
+  }
+
+  String _shortName(CalibrationChecklistItem item) {
+    final s = t.calibration.checklist.short;
+    return switch (item) {
+      CalibrationChecklistItem.meter => s.meter,
+      CalibrationChecklistItem.tripod => s.tripod,
+      CalibrationChecklistItem.warm => s.warm,
+      CalibrationChecklistItem.preset => s.preset,
+      CalibrationChecklistItem.dynamicControl => s.dynamicControl,
+      CalibrationChecklistItem.enhancers => s.enhancers,
+      CalibrationChecklistItem.colourTemp => s.colourTemp,
+      CalibrationChecklistItem.colourSpace => s.colourSpace,
+      CalibrationChecklistItem.dark => s.dark,
+      CalibrationChecklistItem.hdr => s.hdr,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
     final c = t.calibration.checklist;
-    final projectorLine = _projectorLine(_projector.value);
+    final checks = {for (final item in CalibrationChecklistItem.values) item: _check(item)};
+    final open = [
+      for (final e in checks.entries)
+        if (!e.value.green) e.key,
+    ];
+    final allGreen = open.isEmpty;
+    // The focus starts on the first item that isn't green, so OK works on it
+    // at once; with everything green, on Continue (once finished before) or
+    // the top of the list. A disabled Continue never takes the focus.
+    final CalibrationChecklistItem? focusItem = allGreen
+        ? (widget.doneBefore ? null : CalibrationChecklistItem.meter)
+        : open.first;
     String sony(String path) => c.sonyMenu(path: path);
-    Widget item(
-      CalibrationChecklistItem key,
-      String title,
-      String why, {
-      String? path,
-      String? status,
-      bool statusWarn = false,
-      Widget? action,
-      bool autofocus = false,
-    }) => _ChecklistRow(
-      autofocus: autofocus,
-      key: ValueKey('calibration-checklist-${key.name}'),
-      title: title,
-      why: why,
-      path: path,
-      status: status,
-      statusWarn: statusWarn,
-      ticked: _ticked.contains(key),
-      onToggle: () => _toggle(key),
-      action: action,
-    );
+    Widget item(CalibrationChecklistItem key, String title, String why, {String? path, Widget? action}) {
+      final check = checks[key]!;
+      return _ChecklistRow(
+        autofocus: key == focusItem,
+        key: ValueKey('calibration-checklist-${key.name}'),
+        title: title,
+        why: why,
+        path: path,
+        status: check.status,
+        statusWarn: check.warn,
+        bad: check.bad,
+        ticked: check.green,
+        onToggle: () => _toggle(key),
+        action: action,
+      );
+    }
 
     // The list scrolls; the count and the buttons stay in a bar at the foot,
     // so Continue is always on screen.
@@ -254,16 +339,13 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                     style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600, color: calText),
                   ),
                   const SizedBox(height: 8),
-                  Text(c.subtitle, style: const TextStyle(fontSize: 20, color: calDim)),
+                  Text(c.subtitleGreen, style: const TextStyle(fontSize: 20, color: calDim)),
                   const SizedBox(height: 20),
                   _Heading(t.calibration.meter),
                   item(
                     CalibrationChecklistItem.meter,
                     c.meterTitle,
                     c.meterWhy,
-                    status: widget.meterStatus,
-                    statusWarn: !widget.meterFound,
-                    autofocus: !widget.doneBefore,
                     action: CalibrationButton(
                       label: widget.checkingMeter ? t.calibration.meterSearching : c.checkAgain,
                       onPressed: widget.checkingMeter ? null : widget.onCheckMeter,
@@ -271,36 +353,18 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
                   ),
                   item(CalibrationChecklistItem.tripod, t.calibration.tipTripod, c.tripodWhy),
                   _Heading(c.groupProjector),
-                  item(
-                    CalibrationChecklistItem.warm,
-                    t.calibration.tipWarm,
-                    c.warmWhy,
-                    status: switch (widget.projectorOnFor) {
-                      final on? => c.projectorOnFor(minutes: on.inMinutes),
-                      null => null,
-                    },
-                    statusWarn: (widget.projectorOnFor ?? CalibrationChecklist.warmUp) < CalibrationChecklist.warmUp,
-                  ),
+                  item(CalibrationChecklistItem.warm, t.calibration.tipWarm, c.warmWhy),
                   item(
                     CalibrationChecklistItem.preset,
                     c.presetTitle,
                     c.presetWhy,
                     path: sony(SonyMenuPaths.calibPreset),
-                    status: widget.projectorOff
-                        ? t.calibration.modes.projectorOff
-                        : switch (widget.projectorMode) {
-                            final mode? => t.calibration.modes.projectorSays(mode: mode),
-                            null => null,
-                          },
-                    statusWarn: widget.projectorOff,
                   ),
                   item(
                     CalibrationChecklistItem.dynamicControl,
                     c.dynamicTitle,
                     c.dynamicWhy,
                     path: sony(SonyMenuPaths.dynamicControl),
-                    status: projectorLine?.$1,
-                    statusWarn: projectorLine?.$2 ?? false,
                   ),
                   item(
                     CalibrationChecklistItem.enhancers,
@@ -342,14 +406,28 @@ class CalibrationChecklistState extends State<CalibrationChecklist> {
             ),
             child: Row(
               children: [
-                CalibrationButton(autofocus: widget.doneBefore, label: c.continueAction, onPressed: widget.onContinue),
+                CalibrationButton(
+                  key: const ValueKey('calibration-checklist-continue'),
+                  focusNode: _continueFocus,
+                  autofocus: allGreen && widget.doneBefore,
+                  label: c.continueAction,
+                  onPressed: allGreen ? widget.onContinue : null,
+                ),
                 const SizedBox(width: 12),
                 CalibrationButton(label: t.calibration.cancel, onPressed: widget.onCancel),
                 for (final action in widget.extraActions) ...[const SizedBox(width: 12), action],
                 const SizedBox(width: 28),
-                Text(
-                  c.ticked(done: _ticked.length, count: CalibrationChecklistItem.values.length),
-                  style: const TextStyle(fontSize: 18, color: calDim),
+                Expanded(
+                  child: Text(
+                    allGreen
+                        ? c.allGreen
+                        : '${c.ticked(done: checks.length - open.length, count: checks.length)}  ·  '
+                              '${c.notGreen(items: open.map(_shortName).join(', '))}',
+                    key: const ValueKey('calibration-checklist-summary'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 18, color: allGreen ? calGood : calDim),
+                  ),
                 ),
               ],
             ),
@@ -389,6 +467,7 @@ class _ChecklistRow extends StatefulWidget {
     this.path,
     this.status,
     this.statusWarn = false,
+    this.bad = false,
     this.action,
     this.autofocus = false,
   });
@@ -400,6 +479,9 @@ class _ChecklistRow extends StatefulWidget {
   final String? path;
   final String? status;
   final bool statusWarn;
+
+  /// Home Assistant says this is wrong: a red box and line.
+  final bool bad;
   final Widget? action;
   final bool autofocus;
 
@@ -443,12 +525,24 @@ class _ChecklistRowState extends State<_ChecklistRow> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: widget.ticked ? calGood : null,
-                  border: Border.all(color: widget.ticked ? calGood : calDim, width: 2),
+                  border: Border.all(
+                    color: widget.ticked
+                        ? calGood
+                        : widget.bad
+                        ? calBefore
+                        : calDim,
+                    width: 2,
+                  ),
                 ),
                 child: widget.ticked
                     ? const Text(
                         '✓',
                         style: TextStyle(fontSize: 18, color: Colors.black, fontWeight: FontWeight.w700),
+                      )
+                    : widget.bad
+                    ? const Text(
+                        '✕',
+                        style: TextStyle(fontSize: 18, color: calBefore, fontWeight: FontWeight.w700),
                       )
                     : null,
               ),
@@ -465,7 +559,17 @@ class _ChecklistRowState extends State<_ChecklistRow> {
                     ],
                     if (widget.status case final status?) ...[
                       const SizedBox(height: 4),
-                      Text(status, style: TextStyle(fontSize: 17, color: widget.statusWarn ? calAmber : calGood)),
+                      Text(
+                        status,
+                        style: TextStyle(
+                          fontSize: 17,
+                          color: widget.bad
+                              ? calBefore
+                              : widget.statusWarn
+                              ? calAmber
+                              : calGood,
+                        ),
+                      ),
                     ],
                   ],
                 ),

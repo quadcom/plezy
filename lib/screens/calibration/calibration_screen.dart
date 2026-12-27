@@ -24,6 +24,7 @@ import '../../utils/app_logger.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
 import 'calibration_checklist.dart';
+import 'calibration_checklist_checks.dart';
 import 'calibration_environment.dart';
 import 'calibration_widgets.dart';
 import '../../widgets/screensaver/idle_screensaver_inhibit.dart';
@@ -71,6 +72,17 @@ class _ModeResult {
 }
 
 enum _Phase { install, aim, measure, verify }
+
+/// Home Assistant didn't get the projector ready for measuring (Amendment 15
+/// change); the message is shown as the run's stop reason.
+class _ProjectorNotReady implements Exception {
+  const _ProjectorNotReady(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
 
 /// Projector calibration (local/plans/auto-calibration.md, PLAN_SHA_95): set-up,
 /// measuring and result, built to the unreviewed 2026-12-21 mock-up. Windows,
@@ -152,6 +164,10 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
   bool _settling = false;
 
   _Stage _stage = _Stage.checklist;
+
+  /// The checklist items ticked by hand on this visit; each visit starts with
+  /// none (auto-calibration.md Amendment 15).
+  final Set<CalibrationChecklistItem> _checklistTicks = {};
   bool _checkingMeter = false;
   _Phase _phase = _Phase.measure;
 
@@ -482,6 +498,8 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
     await _remote.readyToMeasure();
     if (!mounted) return;
     if (_modeChangedByHand || _batchCancelled && _batchLabel != null) throw const CalibrationCancelled();
+    await _requireProjectorReady();
+    if (!mounted) return;
 
     final stage = _simulatedChosen ? FlutterPatchStage() : await _env.openStage(_target, blackSurround: _blackSurround);
     if (!mounted) {
@@ -577,6 +595,52 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
       _runTime = DateTime.now().difference(_started!);
       _runner = null;
     });
+  }
+
+  /// Home Assistant turns laser dimming and the picture enhancers off for the
+  /// run and back on afterwards (Amendment 9a; auto-calibration.md Amendment 15
+  /// change). Measuring starts only once it confirmed dimming is off and every
+  /// enhancer it reports reads off (waiting up to the remote's answer time for
+  /// them); otherwise the run stops with a red line on set-up. Without Home
+  /// Assistant the checklist's ticks stand.
+  Future<void> _requireProjectorReady() async {
+    if (!_remote.connected || _remote.runId == null) return;
+    final c = t.calibration.checklist;
+    final status = _remote.status.value;
+    switch (status.kind) {
+      case CalibrationProjectorKind.off:
+        break;
+      case CalibrationProjectorKind.notOff:
+        throw _ProjectorNotReady(c.dynamicHaNotOff(value: status.dynamicControl ?? '?'));
+      case CalibrationProjectorKind.notConnected:
+      case CalibrationProjectorKind.waiting:
+      case CalibrationProjectorKind.noAnswer:
+        throw _ProjectorNotReady(c.dynamicHaNoAnswer);
+    }
+    final link = _realProjector;
+    List<String> stillOn() => link.known ? ChecklistChecks.enhancersOn(link.state.value?.enhancers) : const [];
+    if (stillOn().isNotEmpty) {
+      final done = Completer<void>();
+      void listener() {
+        if (stillOn().isEmpty && !done.isCompleted) done.complete();
+      }
+
+      link.state.addListener(listener);
+      final timer = Timer(_remote.answerTimeout, () {
+        if (!done.isCompleted) done.complete();
+      });
+      try {
+        await done.future;
+      } finally {
+        timer.cancel();
+        link.state.removeListener(listener);
+      }
+    }
+    final on = stillOn();
+    if (on.isNotEmpty) {
+      appLogger.w('Calibration: enhancers still on after the hand-off: $on');
+      throw _ProjectorNotReady(c.enhancersStillOn(names: on.join(', ')));
+    }
   }
 
   // ---- several picture modes (PLAN_SHA_105 Stage 3) ----
@@ -1323,13 +1387,16 @@ class _CalibrationScreenState extends State<CalibrationScreen> implements Calibr
               doneBefore: SettingsService.instance.read(SettingsService.calibrationChecklistDone),
               onContinue: () => unawaited(_finishChecklist()),
               onCancel: () => Navigator.of(context).pop(),
-              projectorStatus: _remote.status,
               homeAssistantConnected: _remote.connected,
+              // Only the real Home Assistant sets items (Amendment 15); the
+              // developer's pretend projector leaves them as ticks.
+              projectorState: _realProjector.known ? _realProjector.state.value : null,
               projectorMode: _projector.known ? _projector.pictureMode : null,
               projectorOff: _projector.projectorOff,
               // PLAN_SHA_109 Amendment 1: clear from the first page.
               extraActions: _clearButtons(),
               projectorOnFor: _projector.known ? _projector.state.value?.onFor(DateTime.now()) : null,
+              manualTicks: _checklistTicks,
             ),
             _Stage.setup => _buildSetup(context),
             _Stage.running => _buildRunning(context),

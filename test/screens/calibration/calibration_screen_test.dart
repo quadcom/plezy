@@ -67,6 +67,20 @@ void main() {
     settings = await SettingsService.getInstance();
   });
 
+  /// Ticks every checklist item OK can tick: Continue needs them all green
+  /// (auto-calibration.md Amendment 15).
+  Future<void> tickAll(WidgetTester tester) async {
+    final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+    for (final item in CalibrationChecklistItem.values) {
+      if (state.ticked.contains(item) || !state.canTick(item)) continue;
+      final row = find.byKey(ValueKey('calibration-checklist-${item.name}'));
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pump();
+    }
+    expect(state.ticked, hasLength(CalibrationChecklistItem.values.length));
+  }
+
   Future<void> open(
     WidgetTester tester,
     _FakeEnvironment env, {
@@ -102,6 +116,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     if (pastChecklist) {
+      await tickAll(tester);
       await tester.tap(find.text(t.calibration.checklist.continueAction));
       await tester.pumpAndSettle();
     }
@@ -198,8 +213,14 @@ void main() {
       await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote);
       final c = t.calibration.checklist;
       expect(sent, isEmpty);
-      expect(find.text(c.dynamicHaOnContinue), findsOneWidget);
+      // Home Assistant turns dimming off for the run, so the item is green
+      // and can't be ticked by hand (Amendment 15 change).
+      expect(find.text(c.haHandles), findsOneWidget);
+      final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked, contains(CalibrationChecklistItem.dynamicControl));
+      expect(state.canTick(CalibrationChecklistItem.dynamicControl), isFalse);
 
+      await tickAll(tester);
       await tester.tap(find.text(c.continueAction));
       await tester.pumpAndSettle();
       expect(sent.single['state'], 'preparing');
@@ -222,6 +243,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(t.calibration.beforeYouStart), findsOneWidget);
       expect(sent.last, {'runId': first, 'state': 'idle'});
+      // The ticks made on this visit are kept.
+      expect(
+        tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist)).ticked,
+        hasLength(CalibrationChecklistItem.values.length),
+      );
       await tester.tap(find.text(t.calibration.checklist.continueAction));
       await tester.pumpAndSettle();
       expect(sent.last['state'], 'preparing');
@@ -238,6 +264,73 @@ void main() {
         findsOneWidget,
       );
       remote.end();
+    });
+
+    testWidgets('dimming still on after the hand-off stops the run before measuring (Amendment 15 change)', (
+      tester,
+    ) async {
+      await open(tester, _FakeEnvironment(), remote: remote);
+      remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'limited'});
+      await tester.pump();
+      await tester.tap(find.text(t.calibration.start));
+      await tester.pump();
+      await pumpUntilFound(
+        tester,
+        find.text(t.calibration.stopped(error: t.calibration.checklist.dynamicHaNotOff(value: 'limited'))),
+      );
+      remote.end();
+    });
+
+    group('enhancers turned off for the run', () {
+      late ProjectorLink link;
+
+      setUp(() {
+        link = ProjectorLink(readLastMode: () => null, writeLastMode: (_) async {})
+          ..attach(send: (_) {}, connected: () => true)
+          ..handle({
+            'pictureMode': 'Reference',
+            'pictureModes': ['Reference'],
+            'dynamicControl': 'limited',
+            'enhancers': {'contrastEnhancer': 'High', 'motionflow': 'off'},
+          });
+      });
+
+      testWidgets('the checklist is green for them while Home Assistant handles them', (tester) async {
+        await open(tester, _FakeEnvironment(), pastChecklist: false, remote: remote, projector: link);
+        final c = t.calibration.checklist;
+        expect(find.text(c.enhancersHaHandlesNow(names: 'Contrast Enhancer (High)')), findsOneWidget);
+        expect(find.text(c.haHandlesNow(value: 'limited')), findsOneWidget);
+        final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+        expect(state.ticked, containsAll([CalibrationChecklistItem.enhancers, CalibrationChecklistItem.preset]));
+      });
+
+      testWidgets('one still on after the wait stops the run with a red line', (tester) async {
+        await open(tester, _FakeEnvironment(), remote: remote, projector: link);
+        remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'off'});
+        await tester.tap(find.text(t.calibration.start));
+        await tester.pump();
+        await pumpUntilFound(
+          tester,
+          find.text(
+            t.calibration.stopped(error: t.calibration.checklist.enhancersStillOn(names: 'Contrast Enhancer (High)')),
+          ),
+        );
+        remote.end();
+      });
+
+      testWidgets('turned off during the wait, the run goes on', (tester) async {
+        await open(tester, _FakeEnvironment(), remote: remote, projector: link);
+        remote.handle({'runId': sent.single['runId'], 'dynamicControl': 'off'});
+        await tester.tap(find.text(t.calibration.start));
+        await tester.pump(const Duration(seconds: 2));
+        link.handle({
+          'pictureMode': 'Reference',
+          'dynamicControl': 'off',
+          'enhancers': {'contrastEnhancer': 'off', 'motionflow': 'off'},
+        });
+        await pumpUntilFound(tester, find.text(t.calibration.resultTitle));
+        remote.end();
+      });
     });
 
     testWidgets('no answer in 10 s says so', (tester) async {
@@ -404,25 +497,30 @@ void main() {
   });
 
   group('Before you start checklist', () {
-    testWidgets('opens first, ticks with OK, and Continue goes on to set-up', (tester) async {
+    testWidgets('opens first and unticked; Continue works only once every item is green', (tester) async {
       await open(tester, _FakeEnvironment(), pastChecklist: false);
       expect(find.text(t.calibration.beforeYouStart), findsOneWidget);
       expect(find.text(t.calibration.checklist.dynamicTitle), findsOneWidget);
       expect(find.textContaining('Dynamic Control › Off'), findsOneWidget);
-      // The simulated meter counts as found, so the meter item starts ticked.
+      // The simulated meter counts as found, so only the meter is green, and
+      // OK can't untick it.
       final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
       expect(state.ticked, {CalibrationChecklistItem.meter});
+      expect(state.canTick(CalibrationChecklistItem.meter), isFalse);
 
-      // The meter row has focus; OK unticks it, OK again ticks it back.
+      // Continue is dimmed: pressing it stays here.
+      await tester.tap(find.text(t.calibration.checklist.continueAction));
+      await tester.pumpAndSettle();
+      expect(find.text(t.calibration.beforeYouStart), findsOneWidget);
+
+      // The focus starts on the first item that isn't green: OK ticks it.
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
-      expect(state.ticked, isEmpty);
-      await tester.ensureVisible(find.text(t.calibration.checklist.dynamicTitle));
-      await tester.tap(find.text(t.calibration.checklist.dynamicTitle));
-      await tester.pump();
-      expect(state.ticked, {CalibrationChecklistItem.dynamicControl});
-      expect(find.text(t.calibration.checklist.ticked(done: 1, count: 10)), findsOneWidget);
+      expect(state.ticked, {CalibrationChecklistItem.meter, CalibrationChecklistItem.tripod});
+      expect(find.textContaining(t.calibration.checklist.ticked(done: 2, count: 10)), findsOneWidget);
 
+      await tickAll(tester);
+      expect(find.text(t.calibration.checklist.allGreen), findsOneWidget);
       await tester.tap(find.text(t.calibration.checklist.continueAction));
       await tester.pumpAndSettle();
       expect(find.text(t.calibration.title), findsOneWidget);
@@ -434,11 +532,24 @@ void main() {
       expect(find.text(t.calibration.checklist.dynamicTitle), findsOneWidget);
     });
 
-    testWidgets('once done, it opens fully ticked and one OK carries on', (tester) async {
+    testWidgets('once done, it still opens unticked; the last OK moves the focus to Continue', (tester) async {
       await settings.write(SettingsService.calibrationChecklistDone, true);
       await open(tester, _FakeEnvironment(), pastChecklist: false);
       final state = tester.state<CalibrationChecklistState>(find.byType(CalibrationChecklist));
+      expect(state.ticked, {CalibrationChecklistItem.meter});
+      // OK on each item in turn (the focus moves down with the arrow key).
+      for (var i = 0; i < 20 && state.ticked.length < CalibrationChecklistItem.values.length; i++) {
+        final focused = FocusManager.instance.primaryFocus;
+        final before = state.ticked.length;
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        if (state.ticked.length == before || identical(FocusManager.instance.primaryFocus, focused)) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+          await tester.pump();
+        }
+      }
       expect(state.ticked, hasLength(CalibrationChecklistItem.values.length));
+      await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect(find.text(t.calibration.title), findsOneWidget);
@@ -464,6 +575,7 @@ void main() {
       await settings.write(SettingsService.wideColorDisplay, true);
       await open(tester, _FakeEnvironment(), pastChecklist: false);
       expect(find.text(t.calibration.checklist.spaceTitle(space: 'BT.2020', gamma: '2.4')), findsOneWidget);
+      await tickAll(tester);
       await tester.tap(find.text(t.calibration.checklist.continueAction));
       await tester.pumpAndSettle();
       expect(find.text('BT.2020  ›'), findsOneWidget);

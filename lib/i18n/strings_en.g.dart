@@ -8588,6 +8588,47 @@ class Translations$calibration$checklist$en {
 
 	/// en: 'Home Assistant turns this off when you press Continue'
 	String get dynamicHaOnContinue => 'Home Assistant turns this off when you press Continue';
+
+	/// en: 'Press OK to tick each item. Items Home Assistant can see turn green by themselves. Continue works once every item is green.'
+	String get subtitleGreen => 'Press OK to tick each item. Items Home Assistant can see turn green by themselves. Continue works once every item is green.';
+
+	/// en: 'Home Assistant turns this off for the run and back on afterwards'
+	String get haHandles => 'Home Assistant turns this off for the run and back on afterwards';
+
+	/// en: 'Home Assistant turns this off for the run and back on afterwards (now: ${value})'
+	String haHandlesNow({required Object value}) => 'Home Assistant turns this off for the run and back on afterwards (now: ${value})';
+
+	/// en: 'Home Assistant turns these off for the run and back on afterwards'
+	String get enhancersHaHandles => 'Home Assistant turns these off for the run and back on afterwards';
+
+	/// en: 'Home Assistant turns these off for the run and back on afterwards (on now: ${names})'
+	String enhancersHaHandlesNow({required Object names}) => 'Home Assistant turns these off for the run and back on afterwards (on now: ${names})';
+
+	/// en: 'Home Assistant says: ${value}'
+	String haSays({required Object value}) => 'Home Assistant says: ${value}';
+
+	/// en: 'Home Assistant says: ${value}. Change it in the projector menu.'
+	String haSaysChange({required Object value}) => 'Home Assistant says: ${value}. Change it in the projector menu.';
+
+	/// en: 'Home Assistant says: colour space ${space}, gamma ${gamma}'
+	String spaceSays({required Object space, required Object gamma}) => 'Home Assistant says: colour space ${space}, gamma ${gamma}';
+
+	/// en: 'Home Assistant says: colour space ${space}, gamma ${gamma}. Change them in the projector menu.'
+	String spaceSaysChange({required Object space, required Object gamma}) => 'Home Assistant says: colour space ${space}, gamma ${gamma}. Change them in the projector menu.';
+
+	/// en: 'Turn the projector on so Home Assistant can check this'
+	String get projectorOffItem => 'Turn the projector on so Home Assistant can check this';
+
+	/// en: 'Not green yet: ${items}'
+	String notGreen({required Object items}) => 'Not green yet: ${items}';
+
+	/// en: 'All green: press Continue'
+	String get allGreen => 'All green: press Continue';
+
+	/// en: 'Home Assistant didn't turn these picture enhancers off: ${names}. Turn them off in the projector menu and start again.'
+	String enhancersStillOn({required Object names}) => 'Home Assistant didn\'t turn these picture enhancers off: ${names}. Turn them off in the projector menu and start again.';
+
+	late final Translations$calibration$checklist$short$en short = Translations$calibration$checklist$short$en.internal(_root);
 }
 
 // Path: calibration.checks
@@ -8774,6 +8815,45 @@ class Translations$calibration$modes$en {
 
 	/// en: 'The projector is off: Home Assistant can't reach it'
 	String get projectorOff => 'The projector is off: Home Assistant can\'t reach it';
+}
+
+// Path: calibration.checklist.short
+class Translations$calibration$checklist$short$en {
+	Translations$calibration$checklist$short$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Meter'
+	String get meter => 'Meter';
+
+	/// en: 'Tripod'
+	String get tripod => 'Tripod';
+
+	/// en: 'Warm-up'
+	String get warm => 'Warm-up';
+
+	/// en: 'Picture mode'
+	String get preset => 'Picture mode';
+
+	/// en: 'Laser dimming'
+	String get dynamicControl => 'Laser dimming';
+
+	/// en: 'Enhancers'
+	String get enhancers => 'Enhancers';
+
+	/// en: 'Colour temperature'
+	String get colourTemp => 'Colour temperature';
+
+	/// en: 'Colour space and gamma'
+	String get colourSpace => 'Colour space and gamma';
+
+	/// en: 'Dark room'
+	String get dark => 'Dark room';
+
+	/// en: 'HDR output'
+	String get hdr => 'HDR output';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -11253,6 +11333,29 @@ extension on Translations {
 			'calibration.checklist.continueAction' => 'Continue',
 			'calibration.checklist.sonyMenu' => ({required Object path}) => 'Sony menu: ${path}',
 			'calibration.checklist.dynamicHaOnContinue' => 'Home Assistant turns this off when you press Continue',
+			'calibration.checklist.subtitleGreen' => 'Press OK to tick each item. Items Home Assistant can see turn green by themselves. Continue works once every item is green.',
+			'calibration.checklist.haHandles' => 'Home Assistant turns this off for the run and back on afterwards',
+			'calibration.checklist.haHandlesNow' => ({required Object value}) => 'Home Assistant turns this off for the run and back on afterwards (now: ${value})',
+			'calibration.checklist.enhancersHaHandles' => 'Home Assistant turns these off for the run and back on afterwards',
+			'calibration.checklist.enhancersHaHandlesNow' => ({required Object names}) => 'Home Assistant turns these off for the run and back on afterwards (on now: ${names})',
+			'calibration.checklist.haSays' => ({required Object value}) => 'Home Assistant says: ${value}',
+			'calibration.checklist.haSaysChange' => ({required Object value}) => 'Home Assistant says: ${value}. Change it in the projector menu.',
+			'calibration.checklist.spaceSays' => ({required Object space, required Object gamma}) => 'Home Assistant says: colour space ${space}, gamma ${gamma}',
+			'calibration.checklist.spaceSaysChange' => ({required Object space, required Object gamma}) => 'Home Assistant says: colour space ${space}, gamma ${gamma}. Change them in the projector menu.',
+			'calibration.checklist.projectorOffItem' => 'Turn the projector on so Home Assistant can check this',
+			'calibration.checklist.notGreen' => ({required Object items}) => 'Not green yet: ${items}',
+			'calibration.checklist.allGreen' => 'All green: press Continue',
+			'calibration.checklist.enhancersStillOn' => ({required Object names}) => 'Home Assistant didn\'t turn these picture enhancers off: ${names}. Turn them off in the projector menu and start again.',
+			'calibration.checklist.short.meter' => 'Meter',
+			'calibration.checklist.short.tripod' => 'Tripod',
+			'calibration.checklist.short.warm' => 'Warm-up',
+			'calibration.checklist.short.preset' => 'Picture mode',
+			'calibration.checklist.short.dynamicControl' => 'Laser dimming',
+			'calibration.checklist.short.enhancers' => 'Enhancers',
+			'calibration.checklist.short.colourTemp' => 'Colour temperature',
+			'calibration.checklist.short.colourSpace' => 'Colour space and gamma',
+			'calibration.checklist.short.dark' => 'Dark room',
+			'calibration.checklist.short.hdr' => 'HDR output',
 			'calibration.useAnyway' => 'Use anyway',
 			'calibration.checks.title' => 'Checks',
 			'calibration.checks.ok' => 'No problems found. The correction looks safe to use.',

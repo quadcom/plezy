@@ -126,4 +126,46 @@ void main() {
     link.handle({'pictureMode': 'Reference', 'dynamicControl': 'off'});
     expect(await link.waitForFreshState(after: before, timeout: const Duration(milliseconds: 20)), isTrue);
   });
+
+  test('reads the enhancers, colour temperature, colour space and gamma (Amendment 15), nulls when absent', () {
+    final s = ProjectorState.fromJson({
+      'pictureMode': 'Reference',
+      'enhancers': {'contrastEnhancer': 'High', 'motionflow': 'off', 'realityCreation': null, 'noiseReduction': ''},
+      'colourTemperature': 'D65',
+      'colourSpace': 'bt2020',
+      'gamma': 2.4,
+      'somethingNew': 'ignored',
+    })!;
+    expect(s.enhancers, {'contrastEnhancer': 'High', 'motionflow': 'off'});
+    expect(s.colourTemperature, 'D65');
+    expect(s.colourSpace, 'bt2020');
+    expect(s.gamma, '2.4');
+    expect(s, ProjectorState.fromJson(s.toJson()));
+
+    final old = ProjectorState.fromJson({'pictureMode': 'Reference', 'dynamicControl': 'off'})!;
+    expect(old.enhancers, isNull);
+    expect(old.colourTemperature, isNull);
+    expect(old.colourSpace, isNull);
+    expect(old.gamma, isNull);
+    expect(ProjectorState.fromJson({'enhancers': <String, dynamic>{}})!.enhancers, isNull);
+    expect(ProjectorState.fromJson({'enhancers': 'off'})!.enhancers, isNull);
+  });
+
+  test('a state with no mode list keeps the last list and every other field', () {
+    link.handle({
+      'pictureMode': 'Reference',
+      'pictureModes': ['Reference', 'Bright Cinema'],
+    });
+    link.handle({
+      'pictureMode': 'Reference',
+      'colourTemperature': 'd65',
+      'enhancers': {'motionflow': 'off'},
+      'poweredOnAt': '2026-12-26T16:43:40Z',
+    });
+    final s = link.state.value!;
+    expect(s.pictureModes, ['Reference', 'Bright Cinema']);
+    expect(s.colourTemperature, 'd65');
+    expect(s.enhancers, {'motionflow': 'off'});
+    expect(s.poweredOnAt, DateTime.utc(2026, 12, 26, 16, 43, 40));
+  });
 }

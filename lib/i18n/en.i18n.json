@@ -2697,7 +2697,32 @@
       "ticked": "${done} of ${count} done",
       "continueAction": "Continue",
       "sonyMenu": "Sony menu: ${path}",
-      "dynamicHaOnContinue": "Home Assistant turns this off when you press Continue"
+      "dynamicHaOnContinue": "Home Assistant turns this off when you press Continue",
+      "subtitleGreen": "Press OK to tick each item. Items Home Assistant can see turn green by themselves. Continue works once every item is green.",
+      "haHandles": "Home Assistant turns this off for the run and back on afterwards",
+      "haHandlesNow": "Home Assistant turns this off for the run and back on afterwards (now: ${value})",
+      "enhancersHaHandles": "Home Assistant turns these off for the run and back on afterwards",
+      "enhancersHaHandlesNow": "Home Assistant turns these off for the run and back on afterwards (on now: ${names})",
+      "haSays": "Home Assistant says: ${value}",
+      "haSaysChange": "Home Assistant says: ${value}. Change it in the projector menu.",
+      "spaceSays": "Home Assistant says: colour space ${space}, gamma ${gamma}",
+      "spaceSaysChange": "Home Assistant says: colour space ${space}, gamma ${gamma}. Change them in the projector menu.",
+      "projectorOffItem": "Turn the projector on so Home Assistant can check this",
+      "notGreen": "Not green yet: ${items}",
+      "allGreen": "All green: press Continue",
+      "enhancersStillOn": "Home Assistant didn't turn these picture enhancers off: ${names}. Turn them off in the projector menu and start again.",
+      "short": {
+        "meter": "Meter",
+        "tripod": "Tripod",
+        "warm": "Warm-up",
+        "preset": "Picture mode",
+        "dynamicControl": "Laser dimming",
+        "enhancers": "Enhancers",
+        "colourTemp": "Colour temperature",
+        "colourSpace": "Colour space and gamma",
+        "dark": "Dark room",
+        "hdr": "HDR output"
+      }
     },
     "useAnyway": "Use anyway",
     "checks": {

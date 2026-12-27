@@ -18,6 +18,10 @@ class ProjectorState {
     this.poweredOnAt,
     this.lightSourceHours,
     this.operatingHours,
+    this.enhancers,
+    this.colourTemperature,
+    this.colourSpace,
+    this.gamma,
   });
 
   /// The picture mode in use, or null when the projector doesn't say (off).
@@ -41,6 +45,17 @@ class ProjectorState {
   final int? lightSourceHours;
   final int? operatingHours;
 
+  /// The picture enhancers by name and state, e.g. `{contrastEnhancer: off,
+  /// motionflow: off}` (ha-plezy PLAN_PLZ_04 Amendment 2); null when not sent.
+  /// A Home Assistant that sends it also turns them off for a calibration run.
+  final Map<String, String>? enhancers;
+
+  /// The Sony's Color Temp. (e.g. "d65"), Color Space (e.g. "bt2020") and Gamma
+  /// Correction (e.g. "2.4"), as Home Assistant sends them; null when not sent.
+  final String? colourTemperature;
+  final String? colourSpace;
+  final String? gamma;
+
   /// How long the projector has been on at [now], or null when unknown.
   Duration? onFor(DateTime now) {
     final since = poweredOnAt;
@@ -49,8 +64,10 @@ class ProjectorState {
     return d.isNegative ? Duration.zero : d;
   }
 
-  /// `{pictureMode, pictureModes, dynamicControl, connected}`; unknown keys are
-  /// ignored, so Home Assistant can send more later.
+  /// `{pictureMode, pictureModes, dynamicControl, connected, poweredOnAt,
+  /// lightSourceHours, operatingHours, enhancers, colourTemperature,
+  /// colourSpace, gamma}`; every key is optional and unknown keys are ignored,
+  /// so Home Assistant can send more later.
   static ProjectorState? fromJson(Map<String, dynamic>? data) {
     if (data == null) return null;
     String? text(Object? v) {
@@ -59,6 +76,11 @@ class ProjectorState {
     }
 
     final modes = data['pictureModes'];
+    final rawEnhancers = data['enhancers'];
+    final enhancers = <String, String>{
+      if (rawEnhancers is Map)
+        for (final e in rawEnhancers.entries) ?text(e.key): ?text(e.value),
+    };
     return ProjectorState(
       pictureMode: text(data['pictureMode']),
       pictureModes: modes is List ? [for (final m in modes) ?text(m)] : const [],
@@ -67,8 +89,27 @@ class ProjectorState {
       poweredOnAt: DateTime.tryParse(data['poweredOnAt']?.toString() ?? '')?.toUtc(),
       lightSourceHours: (data['lightSourceHours'] as num?)?.toInt(),
       operatingHours: (data['operatingHours'] as num?)?.toInt(),
+      enhancers: enhancers.isEmpty ? null : Map.unmodifiable(enhancers),
+      colourTemperature: text(data['colourTemperature']),
+      colourSpace: text(data['colourSpace']),
+      gamma: text(data['gamma']),
     );
   }
+
+  /// This state with [modes] as its mode list.
+  ProjectorState withModes(List<String> modes) => ProjectorState(
+    pictureMode: pictureMode,
+    pictureModes: modes,
+    dynamicControl: dynamicControl,
+    connected: connected,
+    poweredOnAt: poweredOnAt,
+    lightSourceHours: lightSourceHours,
+    operatingHours: operatingHours,
+    enhancers: enhancers,
+    colourTemperature: colourTemperature,
+    colourSpace: colourSpace,
+    gamma: gamma,
+  );
 
   Map<String, dynamic> toJson() => {
     'pictureMode': pictureMode,
@@ -78,6 +119,10 @@ class ProjectorState {
     'poweredOnAt': poweredOnAt?.toIso8601String(),
     'lightSourceHours': lightSourceHours,
     'operatingHours': operatingHours,
+    'enhancers': enhancers,
+    'colourTemperature': colourTemperature,
+    'colourSpace': colourSpace,
+    'gamma': gamma,
   };
 
   @override
@@ -89,7 +134,11 @@ class ProjectorState {
       other.connected == connected &&
       other.poweredOnAt == poweredOnAt &&
       other.lightSourceHours == lightSourceHours &&
-      other.operatingHours == operatingHours;
+      other.operatingHours == operatingHours &&
+      mapEquals(other.enhancers, enhancers) &&
+      other.colourTemperature == colourTemperature &&
+      other.colourSpace == colourSpace &&
+      other.gamma == gamma;
 
   @override
   int get hashCode => Object.hash(
@@ -100,6 +149,13 @@ class ProjectorState {
     poweredOnAt,
     lightSourceHours,
     operatingHours,
+    switch (enhancers) {
+      final e? => Object.hashAllUnordered([for (final entry in e.entries) Object.hash(entry.key, entry.value)]),
+      null => null,
+    },
+    colourTemperature,
+    colourSpace,
+    gamma,
   );
 
   @override
@@ -204,12 +260,7 @@ class ProjectorLink {
     if (next == null) return;
     final previous = state.value;
     if (next.pictureModes.isEmpty && previous != null && previous.pictureModes.isNotEmpty) {
-      next = ProjectorState(
-        pictureMode: next.pictureMode,
-        pictureModes: previous.pictureModes,
-        dynamicControl: next.dynamicControl,
-        connected: next.connected,
-      );
+      next = next.withModes(previous.pictureModes);
     }
     _pushCount++;
     _apply(next);
